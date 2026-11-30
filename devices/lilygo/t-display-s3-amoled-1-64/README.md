@@ -1,6 +1,6 @@
 # LilyGO T-Display-S3 AMOLED 1.64″ (sold as "T-Display S3 AMOLED (DS)")
 
-> **Product:** store handle **`t-display-s3-amoled-1-64`**, title *T-Display S3 AMOLED (DS)*,
+> **Product:** store handle **`t-display-s3-amoled-1-64`**, title _T-Display S3 AMOLED (DS)_,
 > published **2024-07-18**. That one page sells **four different panels**; this record covers
 > the **1.64″**, SKU `H708`, **USD 22.99** (in stock 2026-09-07). The 1.43″ and 1.75″ are
 > [a separate record](../t-display-s3-amoled-1-43-1-75/README.md) with a separate repository.
@@ -11,15 +11,15 @@
 
 ## Identity
 
-| | | Source |
-|---|---|---|
-| Panel | 1.64″ AMOLED, **280 × 456** | repo README @ `e236a4d` |
-| Display driver | **ICNA3311 (CO5300)** — the README writes both names | repo README |
-| CO5300 maker | **Chipone Technology (Beijing) Co., Ltd.** — established from the datasheet cover, decoded through a code-point-offset text layer and confirmed two ways | `information/CO5300_V0.01.pdf` |
-| Touch | **FocalTech FT3168**, I²C | repo README + `information/FT3168.pdf` |
-| PMIC | **Silergy SY6970**, I²C | repo README; `examples/SY6970`, `examples/SY6970_OTG` |
-| SoC | ESP32-S3R8, **16 MB flash, 8 MB OPI PSRAM** | repo README |
-| Panel spec | `SPEC-DO0164FMST02-20240126.pdf` ships in `information/` | tree listing |
+|                   |                                                                                                                                                                                                            | Source                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Panel             | 1.64″ AMOLED, **280 × 456**                                                                                                                                                                                | repo README @ `e236a4d`                               |
+| Display driver    | **ICNA3311 (CO5300)** — the README writes both names                                                                                                                                                       | repo README                                           |
+| CO5300 maker      | **Chipone Technology (Beijing) Co., Ltd.** — established from the datasheet cover, decoded through a code-point-offset text layer and confirmed two ways                                                   | `information/CO5300_V0.01.pdf`                        |
+| Touch             | **FocalTech FT3168**, I²C                                                                                                                                                                                  | repo README + `information/FT3168.pdf`                |
+| PMIC              | **Silergy SY6970**, I²C                                                                                                                                                                                    | repo README; `examples/SY6970`, `examples/SY6970_OTG` |
+| SoC               | ESP32-S3R8, **16 MB flash, 8 MB OPI PSRAM**                                                                                                                                                                | repo README                                           |
+| Panel spec        | `SPEC-DO0164FMST02-20240126.pdf` ships in `information/`                                                                                                                                                   | tree listing                                          |
 | Component records | [`chipone/co5300`](../../../components/chipone/co5300/README.md) · [`focaltech/ft3168`](../../../components/focaltech/ft3168/README.md) · [`silergy/sy6970`](../../../components/silergy/sy6970/README.md) |
 
 ## The naming problem
@@ -27,12 +27,12 @@
 The store page title is **"T-Display S3 AMOLED (DS)"**. "DS" is not explained anywhere. The
 same page sells:
 
-| SKU | Panel | USD 2026-09-07 |
-|---|---|---|
-| `H708` | **1.64 inch** | 22.99 |
-| `H741` | 1.43 inch | 23.99 |
-| `H741-01` | 1.75 inch | 27.86 |
-| `H741-02` | 1.75 inch **half-circle convex mirror** | 30.25 |
+| SKU       | Panel                                   | USD 2026-09-07 |
+| --------- | --------------------------------------- | -------------- |
+| `H708`    | **1.64 inch**                           | 22.99          |
+| `H741`    | 1.43 inch                               | 23.99          |
+| `H741-01` | 1.75 inch                               | 27.86          |
+| `H741-02` | 1.75 inch **half-circle convex mirror** | 30.25          |
 
 …and two different GitHub repositories cover them, with different display controllers and
 different touch controllers. **Buying "T-Display S3 AMOLED (DS)" without specifying the SKU
@@ -61,12 +61,12 @@ tags: `[T-Display-S3-AMOLED-1.64_V1.0][Deep_Sleep_Wake_Up]_firmware_V1.0.0.bin`.
 
 ## Sources
 
-| ID | Source | Class | Retrieved |
-|---|---|---|---|
-| S64-1 | repo README.md @ `e236a4d` | primary | 2026-09-07 |
+| ID    | Source                                        | Class           | Retrieved                                                                                                              |
+| ----- | --------------------------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| S64-1 | repo README.md @ `e236a4d`                    | primary         | 2026-09-07                                                                                                             |
 | S64-2 | `information/CO5300_V0.01.pdf` (13 236 092 B) | credible mirror | 2026-09-07 — **archived**, see [`components/chipone/co5300/artifacts/`](../../../components/chipone/co5300/artifacts/) |
-| S64-3 | `information/FT3168.pdf` (926 072 B) | credible mirror | 2026-09-07 → [`components/focaltech/ft3168/artifacts/`](../../../components/focaltech/ft3168/artifacts/) |
-| S64-4 | LilyGO store feed | primary | 2026-09-07 |
+| S64-3 | `information/FT3168.pdf` (926 072 B)          | credible mirror | 2026-09-07 → [`components/focaltech/ft3168/artifacts/`](../../../components/focaltech/ft3168/artifacts/)               |
+| S64-4 | LilyGO store feed                             | primary         | 2026-09-07                                                                                                             |
 
 ## Gaps
 

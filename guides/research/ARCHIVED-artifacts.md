@@ -9,12 +9,12 @@ board, chip or vendor. They back the two guides in this directory and the site-b
 All are at `archive/guides/research/artifacts/`; directory index:
 [`README.md`](../../archive/guides/research/artifacts/README.md).
 
-| Set | Files | Bytes | Was at |
-|---|---:|---:|---|
-| `certification-and-market-2026-09-11/` | 48 | 1,316,850 | `scratch/market-and-certification/` |
-| `tmp-sweeps-2026-08-26/` | 55 | 27,672,738 | `scratch/{_tmp-sweep-2026-08-26,workspace,misc}/` |
-| `rescued-from-tmp-2026-09-20/` | 1 | 3,792 | `scratch/_rescued-from-tmp-2026-09-20/README.md` |
-| `retrieval-specimens-2026-09-11/` | 2 | 1,052 | `scratch/_rescued-from-tmp-2026-09-20/misc/` |
+| Set                                    | Files |      Bytes | Was at                                            |
+| -------------------------------------- | ----: | ---------: | ------------------------------------------------- |
+| `certification-and-market-2026-09-11/` |    48 |  1,316,850 | `scratch/market-and-certification/`               |
+| `tmp-sweeps-2026-08-26/`               |    55 | 27,672,738 | `scratch/{_tmp-sweep-2026-08-26,workspace,misc}/` |
+| `rescued-from-tmp-2026-09-20/`         |     1 |      3,792 | `scratch/_rescued-from-tmp-2026-09-20/README.md`  |
+| `retrieval-specimens-2026-09-11/`      |     2 |      1,052 | `scratch/_rescued-from-tmp-2026-09-20/misc/`      |
 
 ---
 
@@ -43,15 +43,15 @@ access.
 **To resolve one of those citations:** look under the owning record's `artifacts/certification/`,
 where either the PDF or its `*.ARCHIVED.md` placeholder sits.
 
-What survives in the archive is the harvest *record*, and it is worth having:
+What survives in the archive is the harvest _record_, and it is worth having:
 
-| Path | Why |
-|---|---|
-| `fcc/<ID>/_filing.html` × 27 | Grant text, exhibit index and application metadata — including exhibits `harvest.py` never fetched |
-| `fcc/filing-metadata.json` | ⚠ Holds the **correct** test-firm value for `2AN3WM5PAPERMONO` where a downstream record has it wrong |
-| `fcc/harvest.py`, `harvest-*.json` | ⚠ `MAX_TEST_REPORTS = 1` — for PaperMono this picked an antenna datasheet and **skipped the four reports carrying the actual radio measurements**, including the LoRa duty cycle |
-| `fcc/grantee-*.html`, `srch-*.html` | The grantee-code enumeration that surfaced the **X4 Light**, a device Xteink has never announced |
-| `logs/ua-matrix.txt`, `logs/fcc-controls.txt` | See below |
+| Path                                                              | Why                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fcc/<ID>/_filing.html` × 27                                      | Grant text, exhibit index and application metadata — including exhibits `harvest.py` never fetched                                                                                                                                                                                                                                                                                                                  |
+| `fcc/filing-metadata.json`                                        | ⚠ Holds the **correct** test-firm value for `2AN3WM5PAPERMONO` where a downstream record has it wrong                                                                                                                                                                                                                                                                                                              |
+| `fcc/harvest.py`, `harvest-*.json`                                | ⚠ `MAX_TEST_REPORTS = 1` — for PaperMono this picked an antenna datasheet and **skipped the four reports carrying the actual radio measurements**, including the LoRa duty cycle                                                                                                                                                                                                                                   |
+| `fcc/grantee-*.html`, `srch-*.html`                               | The grantee-code enumeration that surfaced the **X4 Light**, a device Xteink has never announced                                                                                                                                                                                                                                                                                                                    |
+| `logs/ua-matrix.txt`, `logs/fcc-controls.txt`                     | See below                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ~~`xteink-certification-and-pricing.md`~~ **promoted 2026-09-20** | Authored findings held outside `devices/xteink/` because a sibling agent owned that tree on 2026-09-11. **Now in the repository at [`devices/xteink/certification-and-pricing.md`](../../devices/xteink/certification-and-pricing.md)** — 34 repository records cited it through an `archive/…` path, which a cloner cannot resolve. All 34 were repointed. The archive copy stays, with a `.SUPERSEDED.md` sidecar |
 
 ### The single most reusable thing in it: the inverted Cloudflare block
@@ -69,7 +69,7 @@ curl/8.5.0               200
 ```
 
 **The honest `curl` UA works and the disguised browser UA does not.** `AGENTS.md`'s ladder assumes
-the opposite direction, which is why the rule there is *"rotate UAs"*, not *"use a browser UA"*.
+the opposite direction, which is why the rule there is _"rotate UAs"_, not _"use a browser UA"_.
 
 The same logs record that the **official** FCC endpoints are unusable from this host — 403 to
 every UA at `apps.fcc.gov/oetcf/eas/…`, `www.fcc.gov/oet/ea/fccid` and the attachment endpoint;
@@ -96,8 +96,8 @@ HTML LCSC pages served 200 under binary extensions; `ocr_*.png` holding JPEG dat
 copies); and **blocked or empty fetch bodies** from Gitee and LCSC.
 
 ⚠ **Keep the misleading names.** A specimen whose filename has been corrected no longer
-demonstrates anything. `bq25306.txt` is a subtler case: two READMEs call it *"empty of readable
-text — extraction likely failed"* and it is in fact **139 KB of correct datasheet text**. The
+demonstrates anything. `bq25306.txt` is a subtler case: two READMEs call it _"empty of readable
+text — extraction likely failed"_ and it is in fact **139 KB of correct datasheet text**. The
 wrong claim is itself the specimen, and it is preserved in both places with the correction
 recorded.
 
@@ -131,9 +131,9 @@ mv "archive/guides/research/artifacts/<set>" "scratch/<original name>"
 
 Individually:
 
-| Piece | Route | Reliability |
-|---|---|---|
-| FCC exhibits | `https://fccid.io/<GRANTEE>/<PRODUCT>/<doc-id>.pdf` — ⚠ **use a non-browser UA** | good; they are US Government public records, redistribution allowed |
-| Filing pages | `https://fccid.io/<FCC-ID>` | good |
-| Shopify catalogues | see [`guides/markets/ARCHIVED-artifacts.md`](../markets/ARCHIVED-artifacts.md) | ⚠ returns *today's* catalogue |
-| The failure specimens | ⚠ **not reacquirable** — they are what those hosts returned on those dates | — |
+| Piece                 | Route                                                                             | Reliability                                                         |
+| --------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| FCC exhibits          | `https://fccid.io/<GRANTEE>/<PRODUCT>/<doc-id>.pdf` — ⚠ **use a non-browser UA** | good; they are US Government public records, redistribution allowed |
+| Filing pages          | `https://fccid.io/<FCC-ID>`                                                       | good                                                                |
+| Shopify catalogues    | see [`guides/markets/ARCHIVED-artifacts.md`](../markets/ARCHIVED-artifacts.md)    | ⚠ returns _today's_ catalogue                                      |
+| The failure specimens | ⚠ **not reacquirable** — they are what those hosts returned on those dates       | —                                                                   |

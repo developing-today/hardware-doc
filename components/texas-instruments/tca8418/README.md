@@ -2,12 +2,12 @@
 
 > **Exact part on the boards documented here: `TCA8418RTWR`** — 24-pin WQFN (RTW), tape and reel.
 > Record created **2026-09-04** from the M5Stack Cardputer ADV schematic and three independent
-> driver implementations. **No TI datasheet was retrieved in this pass** — see *Gaps*.
+> driver implementations. **No TI datasheet was retrieved in this pass** — see _Gaps_.
 
 ## Function
 
 A dedicated **keypad scan and key-event FIFO** controller on I²C. It owns the matrix: it drives
-the columns, senses the rows, debounces, and presents *events* (key down / key up, encoded as a
+the columns, senses the rows, debounces, and presents _events_ (key down / key up, encoded as a
 single byte) through a 10-deep FIFO, asserting an interrupt when the FIFO is non-empty. Unused
 matrix pins can be repurposed as general GPIO.
 
@@ -17,16 +17,16 @@ have.
 
 ## Key capabilities
 
-| Property | Value | Evidence |
-|---|---|---|
-| Interface | I²C, up to 400 kHz | driver usage |
-| Matrix | up to **8 ROW × 10 COL = 80 keys** | pin complement `ROW0..7`, `COL0..9`, both fully visible on the Cardputer ADV schematic symbol |
-| Event FIFO | 10 deep | Adafruit driver + Bruce comments |
-| Event encoding | one byte: `bit7` = state (1 = press), `bits6..0` = `row × 10 + col + 1` | derived from the vendor decode, below |
-| Interrupt | active-low, open-drain, needs a pull-up | Cardputer ADV fits **3.3 kΩ** |
-| Supply | 3.3 V on both boards seen | schematic |
-| Package | WQFN-24 (RTW) with an exposed pad | schematic symbol has pins 1–24 **plus `EP` (25)** |
-| Reset | active-low `RESET` pin | see the hazard below |
+| Property       | Value                                                                   | Evidence                                                                                      |
+| -------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Interface      | I²C, up to 400 kHz                                                      | driver usage                                                                                  |
+| Matrix         | up to **8 ROW × 10 COL = 80 keys**                                      | pin complement `ROW0..7`, `COL0..9`, both fully visible on the Cardputer ADV schematic symbol |
+| Event FIFO     | 10 deep                                                                 | Adafruit driver + Bruce comments                                                              |
+| Event encoding | one byte: `bit7` = state (1 = press), `bits6..0` = `row × 10 + col + 1` | derived from the vendor decode, below                                                         |
+| Interrupt      | active-low, open-drain, needs a pull-up                                 | Cardputer ADV fits **3.3 kΩ**                                                                 |
+| Supply         | 3.3 V on both boards seen                                               | schematic                                                                                     |
+| Package        | WQFN-24 (RTW) with an exposed pad                                       | schematic symbol has pins 1–24 **plus `EP` (25)**                                             |
+| Reset          | active-low `RESET` pin                                                  | see the hazard below                                                                          |
 
 ### Event decode
 
@@ -46,17 +46,17 @@ will decode correctly only for `col < 8` on `row 0`.
 
 ## Pins seen in use
 
-| Pin | Name | Note |
-|---|---|---|
-| 1–8 | `ROW7`…`ROW0` (descending) | pin 8 is `ROW0` |
-| 9–18 | `COL0`…`COL9` (ascending) | |
-| 19 | `GND` | |
-| 20 | `RESET` | active low |
-| 21 | `VCC` | |
-| 22 | `SDA` | |
-| 23 | `SCL` | |
-| 24 | `INT` | active low, open drain |
-| 25 | `EP` | exposed pad → GND |
+| Pin  | Name                       | Note                   |
+| ---- | -------------------------- | ---------------------- |
+| 1–8  | `ROW7`…`ROW0` (descending) | pin 8 is `ROW0`        |
+| 9–18 | `COL0`…`COL9` (ascending)  |                        |
+| 19   | `GND`                      |                        |
+| 20   | `RESET`                    | active low             |
+| 21   | `VCC`                      |                        |
+| 22   | `SDA`                      |                        |
+| 23   | `SCL`                      |                        |
+| 24   | `INT`                      | active low, open drain |
+| 25   | `EP`                       | exposed pad → GND      |
 
 Read from the rendered M5Stack Cardputer ADV schematic sheet 2. **This ordering is worth
 checking against TI's datasheet before you lay out a board** — it is a reading of one vendor's
@@ -73,12 +73,12 @@ symbol, and vendor symbols are occasionally wrong.
 
 ## Software
 
-| Option | Notes |
-|---|---|
-| **`adafruit/Adafruit TCA8418`** (`^1.0.2`) | the de-facto driver. M5Stack **vendors a modified copy** at `M5Cardputer/src/utility/Adafruit_TCA8418/`; Bruce pulls it from the registry |
-| `M5Cardputer` `TCA8418KeyboardReader` | interrupt-driven wrapper, board-specific remap |
-| Bruce `boards/m5stack-cardputer/interface.cpp` | polling wrapper with key repeat |
-| ESP-IDF | `M5Cardputer-UserDemo` `main/hal/utils/adafruit_tca8418/` |
+| Option                                         | Notes                                                                                                                                     |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **`adafruit/Adafruit TCA8418`** (`^1.0.2`)     | the de-facto driver. M5Stack **vendors a modified copy** at `M5Cardputer/src/utility/Adafruit_TCA8418/`; Bruce pulls it from the registry |
+| `M5Cardputer` `TCA8418KeyboardReader`          | interrupt-driven wrapper, board-specific remap                                                                                            |
+| Bruce `boards/m5stack-cardputer/interface.cpp` | polling wrapper with key repeat                                                                                                           |
+| ESP-IDF                                        | `M5Cardputer-UserDemo` `main/hal/utils/adafruit_tca8418/`                                                                                 |
 
 Minimal initialisation, from the vendor reader:
 
@@ -102,17 +102,17 @@ if ((tca.readRegister(TCA8418_REG_INT_STAT) & 0x01) == 0) isr_flag = false;
 Reading the three implementations side by side, with the caveat that **no datasheet was
 available to check them against**:
 
-* **None of the three touches the GPIO, debounce-configuration, key-lock or GPI-event registers.**
+- **None of the three touches the GPIO, debounce-configuration, key-lock or GPI-event registers.**
   Everything uses defaults. The part's debounce behaviour on these boards is therefore whatever
   TI ships from reset — undocumented in every downstream project.
-* **None reads a device-ID or performs any presence check beyond `begin()` succeeding.** Bruce
+- **None reads a device-ID or performs any presence check beyond `begin()` succeeding.** Bruce
   uses exactly that as its board-detection mechanism, which works but conflates "no TCA8418" with
   "I²C bus broken".
-* **Bruce polls at ~100 ms** with its own repeat timers (`TCA8418_REPEAT_START_MS 350`,
+- **Bruce polls at ~100 ms** with its own repeat timers (`TCA8418_REPEAT_START_MS 350`,
   `TCA8418_REPEAT_MS 150`) rather than using `INT`. Perceptibly less responsive on held keys than
   the vendor library's interrupt path. A deliberate adaptation, not a defect — but a real
   behavioural difference between firmwares on identical hardware.
-* **`matrix(rows, cols)` is load-bearing and silent.** Pins not enrolled are never scanned and
+- **`matrix(rows, cols)` is load-bearing and silent.** Pins not enrolled are never scanned and
   never produce events. A wrong argument produces a partly-working keyboard with no error.
 
 ## Used By
@@ -141,7 +141,7 @@ Its `RESET` **is** controllable — but indirectly, and it is **shared with the 
 That is a better arrangement than the ADV's (recovery is possible) with a caveat (you cannot
 reset the keyboard without also resetting USB).
 
-### LilyGO T-Display K230 Kit — [`devices/lilygo/t-display-k230`](../../../devices/lilygo/t-display-k230/README.md) · *added 2026-09-07*
+### LilyGO T-Display K230 Kit — [`devices/lilygo/t-display-k230`](../../../devices/lilygo/t-display-k230/README.md) · _added 2026-09-07_
 
 On the **nRF9151 keyboard base board**, not the main board. I²C4 shared bus:
 `SDA` ← `GPIO47`, `SCL` ← `GPIO46`, 7-bit address **`0x34`**, `RESET` ← `GPIO43`,
@@ -159,22 +159,22 @@ later re-muxes that pin, the keyboard IRQ stops with no error.
 Full key map (60 named keys, two `SPACE` codes, two `FN` keys, a `LILYGO` key and a `MIC` key):
 [`pinouts-and-buses.md` §8](../../../devices/lilygo/t-display-k230/pinouts-and-buses.md#8-keyboard-matrix--full-decode).
 
-*Source: `archive/devices/lilygo/t-display-k230/artifacts/research-scratch/index-fragments.md` §F2.*
+_Source: `archive/devices/lilygo/t-display-k230/artifacts/research-scratch/index-fragments.md` §F2._
 
 ## Substitutes
 
-| Part | Trade-off |
-|---|---|
-| **74HC138 + N sense GPIOs** | what the Cardputer v1.0/v1.1 do. Free and simple; costs 10 GPIOs and CPU time, and gives no debounce or FIFO |
-| Adafruit/Microchip `MCP23017` etc. | a general expander, not a scanner — you still implement scanning and debounce in firmware |
-| `TCA8418E` | the same part in a different package/temperature grade; not seen here |
-| An MCU with enough pins | the honest alternative when pin count is not the constraint |
+| Part                               | Trade-off                                                                                                    |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **74HC138 + N sense GPIOs**        | what the Cardputer v1.0/v1.1 do. Free and simple; costs 10 GPIOs and CPU time, and gives no debounce or FIFO |
+| Adafruit/Microchip `MCP23017` etc. | a general expander, not a scanner — you still implement scanning and debounce in firmware                    |
+| `TCA8418E`                         | the same part in a different package/temperature grade; not seen here                                        |
+| An MCU with enough pins            | the honest alternative when pin count is not the constraint                                                  |
 
 ## Gaps
 
-* **No TI datasheet retrieved.** Register addresses, debounce timing, electrical limits, the
+- **No TI datasheet retrieved.** Register addresses, debounce timing, electrical limits, the
   official pinout and the GPIO-mode configuration are all **not verified against a primary
   document** in this pass. Everything above comes from a vendor schematic and three drivers.
   `https://www.ti.com/product/TCA8418` is the place to start.
-* Pricing, lifecycle status and package variants: **not researched**.
-* The `EP`/pin-25 numbering is as drawn by M5Stack; TI may number it differently.
+- Pricing, lifecycle status and package variants: **not researched**.
+- The `EP`/pin-25 numbering is as drawn by M5Stack; TI may number it differently.

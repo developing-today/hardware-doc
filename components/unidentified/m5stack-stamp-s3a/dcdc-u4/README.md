@@ -15,17 +15,17 @@ The 5 V → 3.3 V converter on the **M5Stack Stamp-S3A** (board rev v0.3.3), rep
 
 From `Sch_StampS3_v0.3.3.pdf`, marker layer parsed:
 
-| Property | Value |
-|---|---|
-| Designator | `U4` |
-| Ball/pin names, 8 total | `A1 SW`, `A2 VIN`, `B1 EN`, `B2 GND`, `C1 VSEL1`, `C2 VOS`, `D1 VSEL2`, `D2 VSEL3` |
-| Vendor annotation on the sheet | **`IOUT: 0~0.6A`** |
-| Input | `VIN_5V` |
-| Output sense | `VOS` → `VDD_3V3` (a *sense* pin, so the output node is measured remotely rather than through a resistive divider) |
-| External inductor | **`L4` = `MWTC201608S2R2`** — 2.2 µH in a 2016-metric (0806-imperial) package, on the `SW` node |
-| Support passives | `C15` 1 nF, `C16` 10 µF/10 V, `C18` 100 nF/25 V, `C21` 10 µF, `C22` 10 µF, `C25` 10 µF |
-| Enable | `B1 EN` ← `R16` 100 kΩ network |
-| Output-voltage setting | **pin-strapped** via `VSEL1` / `VSEL2` / `VSEL3` — there is **no feedback divider**; `R6` and `R17` from the v0.2 design are deleted |
+| Property                       | Value                                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Designator                     | `U4`                                                                                                                                 |
+| Ball/pin names, 8 total        | `A1 SW`, `A2 VIN`, `B1 EN`, `B2 GND`, `C1 VSEL1`, `C2 VOS`, `D1 VSEL2`, `D2 VSEL3`                                                   |
+| Vendor annotation on the sheet | **`IOUT: 0~0.6A`**                                                                                                                   |
+| Input                          | `VIN_5V`                                                                                                                             |
+| Output sense                   | `VOS` → `VDD_3V3` (a _sense_ pin, so the output node is measured remotely rather than through a resistive divider)                   |
+| External inductor              | **`L4` = `MWTC201608S2R2`** — 2.2 µH in a 2016-metric (0806-imperial) package, on the `SW` node                                      |
+| Support passives               | `C15` 1 nF, `C16` 10 µF/10 V, `C18` 100 nF/25 V, `C21` 10 µF, `C22` 10 µF, `C25` 10 µF                                               |
+| Enable                         | `B1 EN` ← `R16` 100 kΩ network                                                                                                       |
+| Output-voltage setting         | **pin-strapped** via `VSEL1` / `VSEL2` / `VSEL3` — there is **no feedback divider**; `R6` and `R17` from the v0.2 design are deleted |
 
 ## 2. Why this is recorded as unidentified rather than guessed
 
@@ -53,7 +53,7 @@ specification row was evidently carried over from the Stamp-S3 page. See
 
 ## 4. Consequences while it stays unidentified
 
-- **The 0.6 A output limit is a real design constraint** and it is *lower* than the Stamp-S3's
+- **The 0.6 A output limit is a real design constraint** and it is _lower_ than the Stamp-S3's
   1 A. Anything drawing 3.3 V through the module — an application that loads `VDD_3V3` heavily
   via the module's `3V3` pin — has less headroom on an S3A than on an S3. The vendor does not
   mention this anywhere. **`inferred` from the schematic annotation.**
@@ -86,9 +86,9 @@ and the parsed layout beside it.
 
 ## Update — 2026-09-07: **RESOLVED. The schematic prints `JW5712`.**
 
-Appended, not substituted. The statement above — *"The `Sch_StampS3_v0.3.3.pdf` symbol carries
-**no part-number text**"* — is **incorrect for the copy retained in this repository**, and the
-sibling session's `JW5712` argument is confirmed *directly*, not inferentially.
+Appended, not substituted. The statement above — _"The `Sch_StampS3_v0.3.3.pdf` symbol carries
+**no part-number text**"_ — is **incorrect for the copy retained in this repository**, and the
+sibling session's `JW5712` argument is confirmed _directly_, not inferentially.
 
 ### The evidence
 
@@ -110,7 +110,7 @@ part.**
 
 ### Why the earlier pass missed it
 
-The earlier pass parsed the *marker* layer (`CO`/`PI` tokens) and correctly recovered all eight
+The earlier pass parsed the _marker_ layer (`CO`/`PI` tokens) and correctly recovered all eight
 ball names. The value string is ordinary visible text in the page's text layer, ~12 pt below the
 symbol, and it was not in the coordinate window that was read. This is a good argument for
 always running `netlist.py --components`, which reports each `CO<designator>` together with the
@@ -120,16 +120,16 @@ plain-text tokens nearest it, rather than only harvesting the marker layer.
 
 Unchanged from the table above; restated with tokens so it can be re-checked.
 
-| Ball | Name | Token | Net |
-|---|---|---|---|
-| `A1` | `SW` | `PIU40A1` @ 243.50, 477.37 | `L4` `MWTC201608S2R2` 2.2 µH → output node |
-| `A2` | `VIN` | `PIU40A2` @ 171.50, 506.37 | `VIN_5V` |
-| `B1` | `EN` | `PIU40B1` @ 171.50, 477.37 | `R16` 100 kΩ/1 % up to the `VIN` line |
-| `B2` | `GND` | `PIU40B2` @ 171.50, 534.91 | `GND` |
-| `C1` | `VSEL1` | `PIU40C1` @ 243.50, 520.37 | strap |
-| `C2` | `VOS` | `PIU40C2` @ 243.50, 491.37 | `VDD_3V3` — remote sense |
-| `D1` | `VSEL2` | `PIU40D1` @ 243.50, 527.37 | strap |
-| `D2` | `VSEL3` | `PIU40D2` @ 243.50, 534.91 | strap |
+| Ball | Name    | Token                      | Net                                        |
+| ---- | ------- | -------------------------- | ------------------------------------------ |
+| `A1` | `SW`    | `PIU40A1` @ 243.50, 477.37 | `L4` `MWTC201608S2R2` 2.2 µH → output node |
+| `A2` | `VIN`   | `PIU40A2` @ 171.50, 506.37 | `VIN_5V`                                   |
+| `B1` | `EN`    | `PIU40B1` @ 171.50, 477.37 | `R16` 100 kΩ/1 % up to the `VIN` line      |
+| `B2` | `GND`   | `PIU40B2` @ 171.50, 534.91 | `GND`                                      |
+| `C1` | `VSEL1` | `PIU40C1` @ 243.50, 520.37 | strap                                      |
+| `C2` | `VOS`   | `PIU40C2` @ 243.50, 491.37 | `VDD_3V3` — remote sense                   |
+| `D1` | `VSEL2` | `PIU40D1` @ 243.50, 527.37 | strap                                      |
+| `D2` | `VSEL3` | `PIU40D2` @ 243.50, 534.91 | strap                                      |
 
 Annotations on the sheet: **`IOUT: 0~0.6A`** @ (209.45–229.20, 452.93), and the section headings
 `ESP32` @ (44, 403.8) / `DCDC` @ (44, 428.9) / `VDD_3V3` @ (42, 438.6).

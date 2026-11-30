@@ -26,23 +26,23 @@ This is the most important entry on the page, and it is worth quoting in full be
 
 The wikitext also preserves an **earlier, commented-out version** of the same answer, which is worth recording because it is blunter about the mechanism:
 
-> `<!--*Plug the Type-C into the port in a different direction and try`
-> `*Switch between ESP32 or ESP32S3 through Type-C access in different directions-->`
+> `<!--*Plug the Type-C into the port in a different direction and try` > `*Switch between ESP32 or ESP32S3 through Type-C access in different directions-->`
 
 ### Commentary
 
 This confirms, from the vendor, the single most consequential fact about developing on this board. Some further points the FAQ does not make:
 
-- **It is not a fault. It is the design.** USB-C has two sets of high-speed pins (one per rotation) so that the connector is reversible. Waveshare wired *different destinations* to each set: one orientation reaches the **ESP32-S3's native USB** (GPIO19/20), the other reaches the **`U10` USB-UART bridge** feeding the **ESP32-U4WDH**. A normal cable therefore selects a chip by how you hold it.
+- **It is not a fault. It is the design.** USB-C has two sets of high-speed pins (one per rotation) so that the connector is reversible. Waveshare wired _different destinations_ to each set: one orientation reaches the **ESP32-S3's native USB** (GPIO19/20), the other reaches the **`U10` USB-UART bridge** feeding the **ESP32-U4WDH**. A normal cable therefore selects a chip by how you hold it.
 - **Confirm rather than guess.** Before flashing anything:
 
-  ~~~sh
+  ```sh
   esptool --port PORT chip_id
-  ~~~
+  ```
 
-  If it names the wrong chip, unplug, rotate 180°, reconnect. `esptool` refusing with *"This chip is ESP32, not ESP32-S3"* is not an error to work around — it is the orientation indicator working correctly.
-- **C-to-C cables make this non-deterministic.** With a Type-A-to-C cable the orientation is fixed by how you insert the C end. With a **C-to-C** cable, which pair is used is negotiated by the host-side mux, so flipping either end may or may not change anything. `nkinnan` documents exactly this on the clone board: *"If using a C-C cable, which ESP you're talking to will depend on which signal line pair the host-side mux selects."* **Use an A-to-C cable for development.** Waveshare's own "Components Preparation" list specifies *"USB cable (Type-A male to Type-C male) x1"* — now you know why.
-- **A subtlety the FAQ omits:** the bridge `U10` drives the ESP32's `EN` from `RTS#` and `IO0` from `DTR#`. Serial terminals that assert DTR/RTS on port open will reset the secondary chip or drop it into the bootloader unexpectedly. If a monitor session dies the instant you connect, disable DTR/RTS assertion in your terminal program. This is a *different* failure from the orientation one and flipping the cable will not fix it.
+  If it names the wrong chip, unplug, rotate 180°, reconnect. `esptool` refusing with _"This chip is ESP32, not ESP32-S3"_ is not an error to work around — it is the orientation indicator working correctly.
+
+- **C-to-C cables make this non-deterministic.** With a Type-A-to-C cable the orientation is fixed by how you insert the C end. With a **C-to-C** cable, which pair is used is negotiated by the host-side mux, so flipping either end may or may not change anything. `nkinnan` documents exactly this on the clone board: _"If using a C-C cable, which ESP you're talking to will depend on which signal line pair the host-side mux selects."_ **Use an A-to-C cable for development.** Waveshare's own "Components Preparation" list specifies _"USB cable (Type-A male to Type-C male) x1"_ — now you know why.
+- **A subtlety the FAQ omits:** the bridge `U10` drives the ESP32's `EN` from `RTS#` and `IO0` from `DTR#`. Serial terminals that assert DTR/RTS on port open will reset the secondary chip or drop it into the bootloader unexpectedly. If a monitor session dies the instant you connect, disable DTR/RTS assertion in your terminal program. This is a _different_ failure from the orientation one and flipping the cable will not fix it.
 
 See [dual-mcu-architecture.md](dual-mcu-architecture.md) and [development.md](development.md).
 
@@ -56,7 +56,7 @@ See [dual-mcu-architecture.md](dual-mcu-architecture.md) and [development.md](de
 
 ### Commentary
 
-The vendor's answer to "how do I use the thing I bought" is *a link to a third party's YouTube video*. The same link also appears at the top of section 4.
+The vendor's answer to "how do I use the thing I bought" is _a link to a third party's YouTube video_. The same link also appears at the top of section 4.
 
 For a written equivalent covering all the preinstalled apps (nine documented, plus a tenth found on the shipped SD card), see **[factory-demo-apps.md](factory-demo-apps.md)** in this folder. Note this is a **different** Volos video from the one in the wiki's Project Resources list (`8pHF0OAG2TI`); both are catalogued in [wiki-resource-links.md](wiki-resource-links.md).
 
@@ -96,14 +96,14 @@ The wiki links its own generic tutorial: [Install Espressif IDF Plugin](https://
 
 "Tools is correctly configured" is doing a lot of unexplained work. The settings that matter, corroborated by community projects (see [examples/catalog.md](examples/catalog.md)):
 
-| Setting | Value |
-|---|---|
-| Board | **ESP32S3 Dev Module** (not "ESP32 Dev Module" — that is the *other* chip) |
-| Flash Size | **16 MB (128 Mb)** |
-| PSRAM | **OPI PSRAM** — omitting this is the classic cause of allocation failures in the LVGL demo |
-| Flash Mode | QIO 80 MHz |
-| USB CDC On Boot | **Enabled** if using the S3's native USB for the serial monitor |
-| Partition Scheme | one with ≥ 4 MB app if the sketch is large |
+| Setting          | Value                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| Board            | **ESP32S3 Dev Module** (not "ESP32 Dev Module" — that is the _other_ chip)                 |
+| Flash Size       | **16 MB (128 Mb)**                                                                         |
+| PSRAM            | **OPI PSRAM** — omitting this is the classic cause of allocation failures in the LVGL demo |
+| Flash Mode       | QIO 80 MHz                                                                                 |
+| USB CDC On Boot  | **Enabled** if using the S3's native USB for the serial monitor                            |
+| Partition Scheme | one with ≥ 4 MB app if the sketch is large                                                 |
 
 Also install the bundled libraries **offline** where the wiki demands it — LVGL **8.4.0** in particular. LVGL 9.x is not API-compatible and the Library Manager will happily give it to you.
 
@@ -119,7 +119,7 @@ Also install the bundled libraries **offline** where the wiki demands it — LVG
 
 Correct. The first build compiles the entire ESP-IDF/Arduino core and LVGL from source; subsequent builds reuse the cache. Ten to thirty minutes is normal, and the LVGL demo is the slowest.
 
-If the *second* build is also slow, that is a real problem — usually antivirus scanning every object file as it is written. Exclude the build directory and `~/.espressif` / `%USERPROFILE%\AppData\Local\Arduino15`.
+If the _second_ build is also slow, that is a real problem — usually antivirus scanning every object file as it is written. Exclude the build directory and `~/.espressif` / `%USERPROFILE%\AppData\Local\Arduino15`.
 
 ---
 
@@ -133,9 +133,9 @@ If the *second* build is also slow, that is a real problem — usually antivirus
 
 The chip is sitting in the ROM serial bootloader waiting for another download instead of running the image you just flashed — a normal post-flash state when the tool did not (or could not) trigger an automatic reset.
 
-**This board has no reset button**, so the second clause applies: use the **power switch**. The wiki's own BIN-flashing procedure ends with the same instruction — *"After flashing is complete, toggle the switch to reboot the device."*
+**This board has no reset button**, so the second clause applies: use the **power switch**. The wiki's own BIN-flashing procedure ends with the same instruction — _"After flashing is complete, toggle the switch to reboot the device."_
 
-The board *does* have an **ESP32-S3 BOOT button**, described as *"Press and hold the button, power on again to enter download mode."* Do not confuse the two: BOOT gets you *into* the bootloader, the power switch gets you *out*.
+The board _does_ have an **ESP32-S3 BOOT button**, described as _"Press and hold the button, power on again to enter download mode."_ Do not confuse the two: BOOT gets you _into_ the bootloader, the power switch gets you _out_.
 
 ---
 
@@ -167,20 +167,20 @@ Generic Windows advice, relevant because Arduino's ESP32 package and board defin
 > ① Use the `ls` command to view: Enter `ls /dev/ttyS*` or `ls /dev/ttyUSB*` to list all serial port devices.
 > ③ Use the `setserial` command to view: Enter `setserial -g /dev/ttyS*` to view the configuration information of all serial port devices.
 
-*(The duplicated "①" numbering in the Linux list is verbatim from the source.)*
+_(The duplicated "①" numbering in the Linux list is verbatim from the source.)_
 
 ### Commentary
 
 Two omissions matter **specifically on this board**:
 
-- **`ls /dev/ttyUSB*` will not find the ESP32-S3.** In the S3 orientation the board enumerates as a native **USB Serial/JTAG** device — `/dev/ttyACM*` on Linux, `/dev/cu.usbmodem*` on macOS. Only the *other* orientation, going through the `U10` bridge, produces `/dev/ttyUSB*` (`/dev/cu.usbserial-*` on macOS). **The device node name tells you which MCU you are about to flash** — a far more reliable indicator than remembering which way up the plug was.
+- **`ls /dev/ttyUSB*` will not find the ESP32-S3.** In the S3 orientation the board enumerates as a native **USB Serial/JTAG** device — `/dev/ttyACM*` on Linux, `/dev/cu.usbmodem*` on macOS. Only the _other_ orientation, going through the `U10` bridge, produces `/dev/ttyUSB*` (`/dev/cu.usbserial-*` on macOS). **The device node name tells you which MCU you are about to flash** — a far more reliable indicator than remembering which way up the plug was.
 - On Linux you likely need group membership: `sudo usermod -aG dialout $USER`, then log out and back in. Permission errors here look exactly like "no port found".
 
 Best single command regardless of platform:
 
-~~~sh
+```sh
 esptool --port PORT chip_id
-~~~
+```
 
 ---
 
@@ -196,7 +196,7 @@ This is a **CH34x** USB-UART driver, which tells us something the schematic anno
 
 The driver is retained locally at `artifacts/tools/CH34XSER_MAC.7z` (4,123,873 bytes).
 
-On recent macOS, WCH's kernel extension is largely superseded: macOS 11+ ships a built-in `AppleUSBCHCOM` driver that handles most CH34x devices, and installing WCH's kext can *conflict* with it. Try the board **without** any driver first and look for `/dev/cu.usbserial-*` or `/dev/cu.wchusbserial*`. Only install WCH's package if nothing enumerates. Note that `svwhisper`'s flashing instructions (see [examples/catalog.md](examples/catalog.md)) use plain `/dev/cu.usbserial-*` on macOS with no mention of installing anything.
+On recent macOS, WCH's kernel extension is largely superseded: macOS 11+ ships a built-in `AppleUSBCHCOM` driver that handles most CH34x devices, and installing WCH's kext can _conflict_ with it. Try the board **without** any driver first and look for `/dev/cu.usbserial-*` or `/dev/cu.wchusbserial*`. Only install WCH's package if nothing enumerates. Note that `svwhisper`'s flashing instructions (see [examples/catalog.md](examples/catalog.md)) use plain `/dev/cu.usbserial-*` on macOS with no mention of installing anything.
 
 ---
 
@@ -230,7 +230,7 @@ Points that matter for this board:
 
 - **Match the LVGL version.** The bundled library is **8.4.0**; SquareLine must be set to an 8.x export target. An LVGL 9 export will not compile against this project.
 - Create a **360×360** project. The panel is round, so keep interactive elements inside the inscribed circle — roughly a 255 px square is fully safe, or design radially.
-- **A working reference exists.** `joshuacant/BlueKnob` ships its complete SquareLine project as `BlueKnob-UI` and documents the one real gotcha: *"Squareline Studio unfortunately stores paths in a non-relative format so you will need to set the 'Project Export Root' and 'UI Files Export Path' manually."* That project is retained locally under [`examples/selected/`](examples/) — it is a far more useful starting point than the vendor tutorial.
+- **A working reference exists.** `joshuacant/BlueKnob` ships its complete SquareLine project as `BlueKnob-UI` and documents the one real gotcha: _"Squareline Studio unfortunately stores paths in a non-relative format so you will need to set the 'Project Export Root' and 'UI Files Export Path' manually."_ That project is retained locally under [`examples/selected/`](examples/) — it is a far more useful starting point than the vendor tutorial.
 
 ---
 
@@ -238,13 +238,13 @@ Points that matter for this board:
 
 Ten `{{Note}}` boxes appear in the body of the wiki. The ones with real content:
 
-| Where | Advisory |
-|---|---|
+| Where                       | Advisory                                                                                                                                                                                                                                                                                                                                                          |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | §3.3 Components Preparation | > "Before operating, it is recommended to browse the table of contents to quickly understand the document structure. For smooth operation, **please read the FAQ carefully to understand possible problems in advance.** All resources in the document are provided with hyperlinks for easy download." — flagged `warn`, the strongest severity used on the page |
-| §5.1.1 Arduino install | > "The environment setup is carried out on the **Windows 10** system, Linux and Mac users can access [Arduino-esp32 environment setup](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html) for reference" |
-| §6.1.1 VS Code install | > "The environment setup is carried out on the Windows 10 system, Linux and Mac users can access [ESP-IDF environment setup](https://docs.espressif.com/projects/esp-idf/en/v5.1.4/esp32s3/get-started/windows-setup.html) for reference" — **note the pinned `v5.1.4`** |
-| §5.2 / §6.2, SD card demos | > "How to know more about the Arduino ESP32 libraries which explain the use of TF card? Please refer to [Arduino ESP32 library TF card use](https://github.com/espressif/arduino-esp32/tree/master/libraries/SD)" |
-| §5.2 / §6.2, LVGL demos | > "For more learning and use of LVGL, please refer to [LVGL official documentation](https://docs.lvgl.io/master/intro/introduction/index.html)" — links `master`, though the board ships **8.4.0**; use <https://docs.lvgl.io/8.4/> instead |
+| §5.1.1 Arduino install      | > "The environment setup is carried out on the **Windows 10** system, Linux and Mac users can access [Arduino-esp32 environment setup](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html) for reference"                                                                                                                                |
+| §6.1.1 VS Code install      | > "The environment setup is carried out on the Windows 10 system, Linux and Mac users can access [ESP-IDF environment setup](https://docs.espressif.com/projects/esp-idf/en/v5.1.4/esp32s3/get-started/windows-setup.html) for reference" — **note the pinned `v5.1.4`**                                                                                          |
+| §5.2 / §6.2, SD card demos  | > "How to know more about the Arduino ESP32 libraries which explain the use of TF card? Please refer to [Arduino ESP32 library TF card use](https://github.com/espressif/arduino-esp32/tree/master/libraries/SD)"                                                                                                                                                 |
+| §5.2 / §6.2, LVGL demos     | > "For more learning and use of LVGL, please refer to [LVGL official documentation](https://docs.lvgl.io/master/intro/introduction/index.html)" — links `master`, though the board ships **8.4.0**; use <https://docs.lvgl.io/8.4/> instead                                                                                                                       |
 
 That the vendor explicitly tells you to read the FAQ **before** starting, at `warn` severity, is a reasonable signal that the orientation problem in entry 1 generates most of their support load.
 
@@ -254,14 +254,14 @@ That the vendor explicitly tells you to read the FAQ **before** starting, at `wa
 
 Recorded here because they are well-attested elsewhere in this folder or in community projects, and a reader arriving at a troubleshooting page will want them.
 
-| Symptom | Cause | Where it is treated |
-|---|---|---|
-| **No audio at all**, from any app, including S3-side local playback | The PCM5100A `XSMT` mute is on **ESP32-U4WDH GPIO32** (high = un-muted). Reflashing the secondary with firmware that never raises it silences the board globally — including audio originating on the S3, which cannot reach that pin. | [gaps-and-conflicts.md](gaps-and-conflicts.md), [classic-bluetooth.md](classic-bluetooth.md) |
-| **Battery drains fast when idle** | The secondary ESP32 is permanently powered with no S3-controllable enable and draws **~50 mA** running stock firmware. Two independent community projects exist solely to deep-sleep it. | [examples/catalog.md](examples/catalog.md) — `svwhisper/lyngdorf-secondary-sleep`, `joshuacant/BlueKnob` |
-| **Display shows garbage or stays blank** with a "standard SPI" driver | The panel needs **QSPI with 32-bit command frames at 40 MHz**, not 8-bit SPI at 20 MHz. Driver identity is disputed (marketed ST77916, code says SH8601). | [examples/catalog.md](examples/catalog.md), [gaps-and-conflicts.md](gaps-and-conflicts.md) |
-| **Serial monitor disconnects on open** (secondary MCU only) | `U10` drives `EN` from `RTS#` and `IO0` from `DTR#`. Disable DTR/RTS assertion. | [development.md](development.md) |
-| **Large `read-flash` operations fail** when backing up firmware | Reported on the clone board; the workaround is chunked 4 KB reads with retry, in boot mode. | [examples/catalog.md](examples/catalog.md) — `nkinnan` |
-| **No Bluetooth Classic from your S3 sketch** | Silicon limitation. No library can add it. | [classic-bluetooth.md](classic-bluetooth.md) |
+| Symptom                                                               | Cause                                                                                                                                                                                                                                  | Where it is treated                                                                                      |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **No audio at all**, from any app, including S3-side local playback   | The PCM5100A `XSMT` mute is on **ESP32-U4WDH GPIO32** (high = un-muted). Reflashing the secondary with firmware that never raises it silences the board globally — including audio originating on the S3, which cannot reach that pin. | [gaps-and-conflicts.md](gaps-and-conflicts.md), [classic-bluetooth.md](classic-bluetooth.md)             |
+| **Battery drains fast when idle**                                     | The secondary ESP32 is permanently powered with no S3-controllable enable and draws **~50 mA** running stock firmware. Two independent community projects exist solely to deep-sleep it.                                               | [examples/catalog.md](examples/catalog.md) — `svwhisper/lyngdorf-secondary-sleep`, `joshuacant/BlueKnob` |
+| **Display shows garbage or stays blank** with a "standard SPI" driver | The panel needs **QSPI with 32-bit command frames at 40 MHz**, not 8-bit SPI at 20 MHz. Driver identity is disputed (marketed ST77916, code says SH8601).                                                                              | [examples/catalog.md](examples/catalog.md), [gaps-and-conflicts.md](gaps-and-conflicts.md)               |
+| **Serial monitor disconnects on open** (secondary MCU only)           | `U10` drives `EN` from `RTS#` and `IO0` from `DTR#`. Disable DTR/RTS assertion.                                                                                                                                                        | [development.md](development.md)                                                                         |
+| **Large `read-flash` operations fail** when backing up firmware       | Reported on the clone board; the workaround is chunked 4 KB reads with retry, in boot mode.                                                                                                                                            | [examples/catalog.md](examples/catalog.md) — `nkinnan`                                                   |
+| **No Bluetooth Classic from your S3 sketch**                          | Silicon limitation. No library can add it.                                                                                                                                                                                             | [classic-bluetooth.md](classic-bluetooth.md)                                                             |
 
 ---
 

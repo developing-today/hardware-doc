@@ -21,27 +21,27 @@ ESP32-S3  ──SPI2 (write-only)──▶  SSD1677 controller  ──▶  DKE D
    └── GPIO18 BUSY ◀────────────────────┘
 ```
 
-| Element | Part | Record |
-|---|---|---|
-| Panel | DKE `DEPG0397BBS770F3` (vendor demo says `DEPG0397BBS770F3HP-XM`) | [`components/dke/depg0397bbs770f3`](../../../../components/dke/depg0397bbs770f3/README.md) |
-| Controller | Solomon Systech SSD1677, 4-wire SPI | [`components/solomon-systech/ssd1677`](../../../../components/solomon-systech/ssd1677/README.md) |
-| Rail enable + reset | M5IOE1 `IO3` / `IO5` | [`components/m5stack/m5ioe1`](../../../../components/m5stack/m5ioe1/README.md) · [`io-expander.md`](io-expander.md) |
-| Panel 3.3 V LDO | `U5` SSP7615-33DFR, 400 mA | [`../power-architecture.md`](../power-architecture.md#rails-and-what-produces-them) |
-| Host | ESP32-S3R8 | [`components/espressif/esp32-s3r8`](../../../../components/espressif/esp32-s3r8/README.md) |
+| Element             | Part                                                              | Record                                                                                                              |
+| ------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Panel               | DKE `DEPG0397BBS770F3` (vendor demo says `DEPG0397BBS770F3HP-XM`) | [`components/dke/depg0397bbs770f3`](../../../../components/dke/depg0397bbs770f3/README.md)                          |
+| Controller          | Solomon Systech SSD1677, 4-wire SPI                               | [`components/solomon-systech/ssd1677`](../../../../components/solomon-systech/ssd1677/README.md)                    |
+| Rail enable + reset | M5IOE1 `IO3` / `IO5`                                              | [`components/m5stack/m5ioe1`](../../../../components/m5stack/m5ioe1/README.md) · [`io-expander.md`](io-expander.md) |
+| Panel 3.3 V LDO     | `U5` SSP7615-33DFR, 400 mA                                        | [`../power-architecture.md`](../power-architecture.md#rails-and-what-produces-them)                                 |
+| Host                | ESP32-S3R8                                                        | [`components/espressif/esp32-s3r8`](../../../../components/espressif/esp32-s3r8/README.md)                          |
 
 **There is no MISO.** The link is write-only; the only status you get back is the
 `BUSY` line on GPIO18.
 
 ## 2. Prerequisites and exact versions
 
-| Item | Value | Why it matters |
-|---|---|---|
-| ESP-IDF | **5.5.1** | Both vendor projects' `dependencies.lock` |
-| arduino-esp32 | **3.3.10** (managed component) | idem |
-| M5Unified | **0.2.21** | `board_M5PaperMono` ships in this release tag |
-| M5GFX | **0.2.28** | idem |
-| PSRAM | **8 MB octal, `CONFIG_SPIRAM_MODE_OCT=y`** | **Mandatory.** See §7 |
-| Flash | 16 MB, single `factory` app at `0x10000`, size `0xF00000` | No OTA slot |
+| Item          | Value                                                     | Why it matters                                |
+| ------------- | --------------------------------------------------------- | --------------------------------------------- |
+| ESP-IDF       | **5.5.1**                                                 | Both vendor projects' `dependencies.lock`     |
+| arduino-esp32 | **3.3.10** (managed component)                            | idem                                          |
+| M5Unified     | **0.2.21**                                                | `board_M5PaperMono` ships in this release tag |
+| M5GFX         | **0.2.28**                                                | idem                                          |
+| PSRAM         | **8 MB octal, `CONFIG_SPIRAM_MODE_OCT=y`**                | **Mandatory.** See §7                         |
+| Flash         | 16 MB, single `factory` app at `0x10000`, size `0xF00000` | No OTA slot                                   |
 
 PlatformIO, as published by M5Stack:
 
@@ -68,15 +68,15 @@ lib_deps =
 
 ## 3. Resources consumed
 
-| Resource | Value |
-|---|---|
-| SPI bus | **SPI2_HOST**, MOSI GPIO14, SCLK GPIO15, DC GPIO17, CS GPIO16, 3-wire mode, SPI mode 0 |
-| Clock | **40 MHz write** in M5GFX; **20 MHz** in the vendor OTP demo — see §8 |
-| Status line | GPIO18 `BUSY`, input only |
-| Expander pins | `IO3` rail enable, `IO5` reset (both behind I²C `0x4F`) |
-| Rail | `EPD_3V3_L3B`, part of power state **L3A/L3B** |
-| PSRAM | M5GFX framebuffers; OTP demo allocates `3 × 48 000 = 144 000 B` with `MALLOC_CAP_SPIRAM` |
-| Series resistor | 22 Ω on SCLK (`R38`) |
+| Resource        | Value                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| SPI bus         | **SPI2_HOST**, MOSI GPIO14, SCLK GPIO15, DC GPIO17, CS GPIO16, 3-wire mode, SPI mode 0   |
+| Clock           | **40 MHz write** in M5GFX; **20 MHz** in the vendor OTP demo — see §8                    |
+| Status line     | GPIO18 `BUSY`, input only                                                                |
+| Expander pins   | `IO3` rail enable, `IO5` reset (both behind I²C `0x4F`)                                  |
+| Rail            | `EPD_3V3_L3B`, part of power state **L3A/L3B**                                           |
+| PSRAM           | M5GFX framebuffers; OTP demo allocates `3 × 48 000 = 144 000 B` with `MALLOC_CAP_SPIRAM` |
+| Series resistor | 22 Ω on SCLK (`R38`)                                                                     |
 
 Panel RAM packing (OTP demo): MSB-first, **100 bytes per row × 480 rows**; in monochrome
 RAM **1 = white, 0 = black**. Four-grey encoding across two planes is
@@ -86,12 +86,12 @@ RAM **1 = white, 0 = black**. Four-grey encoding across two planes is
 
 **The controller is addressed 800 × 480; the panel is natively 480 × 800 portrait.**
 
-| Layer | Geometry |
-|---|---|
-| Vendor product page, spec table | `480 × 800` |
-| Store title and URL handle | `800x480` |
-| M5GFX panel config | `panel_width = 800`, `panel_height = 480`, **`offset_rotation = 3`** |
-| Vendor OTP demo raw driver | works natively in `800 × 480`, RAM X = visible vertical |
+| Layer                           | Geometry                                                             |
+| ------------------------------- | -------------------------------------------------------------------- |
+| Vendor product page, spec table | `480 × 800`                                                          |
+| Store title and URL handle      | `800x480`                                                            |
+| M5GFX panel config              | `panel_width = 800`, `panel_height = 480`, **`offset_rotation = 3`** |
+| Vendor OTP demo raw driver      | works natively in `800 × 480`, RAM X = visible vertical              |
 
 Through M5GFX you see 480 × 800 and the rotation is done for you. **Anyone writing a raw
 SSD1677 driver from the docs' `480 × 800` figure will get the axes transposed.**
@@ -133,15 +133,15 @@ output, drives `IO3` high, sets those pins push-pull, then pulses `IO5`/`IO6` lo
 
 ### Refresh modes
 
-| Mode | `epd_mode_t` | Vendor lab figure |
-|---|---|---|
-| Quality | `epd_quality = 1` | 4.71 s |
-| Text | `epd_text = 2` | 0.45 s |
-| Fast | `epd_fast = 3` | 0.34 s |
-| Fastest | `epd_fastest = 4` | 0.07 s |
+| Mode    | `epd_mode_t`      | Vendor lab figure |
+| ------- | ----------------- | ----------------- |
+| Quality | `epd_quality = 1` | 4.71 s            |
+| Text    | `epd_text = 2`    | 0.45 s            |
+| Fast    | `epd_fast = 3`    | 0.34 s            |
+| Fastest | `epd_fastest = 4` | 0.07 s            |
 
 > ⚠ **These four numbers are vendor laboratory figures for a LUT set that may no longer
-> be the shipped one.** M5GFX `develop` has *replaced* `lut_quality` and `lut_text`
+> be the shipped one.** M5GFX `develop` has _replaced_ `lut_quality` and `lut_text`
 > outright, leaving 17 lines of the previous `lut_quality` commented out in-tree, and
 > added a new `_refresh_mode1_text()` code path. The factory firmware pins a M5GFX commit
 > (`02107b82…`) older than either current branch. So the published timings correspond to
@@ -150,7 +150,7 @@ output, drives `IO3` high, sets those pins push-pull, then pulses `IO5`/`IO6` lo
 > version-sensitive.
 >
 > The same four numbers appear on the PaperMono-Lite page, whose own caption still says
-> *"laboratory test results for **PaperMono**"* — they were copied, not separately
+> _"laboratory test results for **PaperMono**"_ — they were copied, not separately
 > measured.
 
 ## 6. Minimal procedure — the OTP path (`reported-working` as a vendor recommendation, `inferred` as code)
@@ -194,12 +194,12 @@ the datasheet.
 
 Refresh triggers — the `0x22` Display Update Control value selects waveform and scope:
 
-| Mode | `0x22` | Then |
-|---|---|---|
-| Partial refresh | `0xF8` | `0x20` Master Activation; border floated first with `0x3C = 0x80` |
-| Partial, follow-up | `0x14` | `0x20` |
-| Mono full refresh | `0xFF` | `0x21 = 0x00`, then `0x20` |
-| Four-grey full refresh | `0xD7` | after `0x24` and `0x26` RAM writes, then `0x20` |
+| Mode                   | `0x22` | Then                                                              |
+| ---------------------- | ------ | ----------------------------------------------------------------- |
+| Partial refresh        | `0xF8` | `0x20` Master Activation; border floated first with `0x3C = 0x80` |
+| Partial, follow-up     | `0x14` | `0x20`                                                            |
+| Mono full refresh      | `0xFF` | `0x21 = 0x00`, then `0x20`                                        |
+| Four-grey full refresh | `0xD7` | after `0x24` and `0x26` RAM writes, then `0x20`                   |
 
 The demo issues `0x10 {0x01}` (deep sleep) after every refresh.
 
@@ -243,15 +243,15 @@ while, then do one full refresh.
 
 ## 9. Silicon / board / framework / observed limits
 
-| Class | Limit |
-|---|---|
-| **Silicon (SSD1677)** | 20 MHz maximum write clock (§12.1); 680 gate outputs — the board configures 480 |
-| **Silicon (panel)** | Electrophoretic; image persists unpowered; DC imbalance is cumulative and irreversible |
-| **Board** | Write-only SPI, no MISO. Panel rail and reset only reachable through I²C. 22 Ω on SCLK |
-| **Framework (M5GFX)** | Drives 40 MHz — **above both the SSD1677 and DKE ratings**. Four LUT modes. `offset_rotation = 3` |
-| **Framework (M5GFX)** | Aborts silently without OPI PSRAM (§7) |
+| Class                   | Limit                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Silicon (SSD1677)**   | 20 MHz maximum write clock (§12.1); 680 gate outputs — the board configures 480                                          |
+| **Silicon (panel)**     | Electrophoretic; image persists unpowered; DC imbalance is cumulative and irreversible                                   |
+| **Board**               | Write-only SPI, no MISO. Panel rail and reset only reachable through I²C. 22 Ω on SCLK                                   |
+| **Framework (M5GFX)**   | Drives 40 MHz — **above both the SSD1677 and DKE ratings**. Four LUT modes. `offset_rotation = 3`                        |
+| **Framework (M5GFX)**   | Aborts silently without OPI PSRAM (§7)                                                                                   |
 | **Observed / reported** | Vendor states its own waveforms are "currently unstable"; corroborated in-tree by the `master`→`develop` LUT replacement |
-| **Unresolved** | 4 grey levels (M5Stack) vs `GN — 2Grey Level` in the DKE manual's own optical table |
+| **Unresolved**          | 4 grey levels (M5Stack) vs `GN — 2Grey Level` in the DKE manual's own optical table                                      |
 
 ### The clock conflict, stated plainly
 
@@ -266,35 +266,35 @@ if you have hardware and are chasing refresh artefacts. Tracked as
 
 ## 10. Conflicts and simultaneous use
 
-| Combination | Verdict | Mechanism |
-|---|---|---|
-| Display + [touch](touch.md) | ✅ intended | Different buses. M5GFX resets both together on `IO5`/`IO6` |
-| Display + [microSD](microsd.md) | ✅ no pin conflict | SDMMC is GPIO8–13, panel is GPIO14–18. Both draw from the L3B domain; both power enables are expander pins, so both need a working I²C bus |
-| Display + [Wi-Fi](wifi-and-bluetooth.md) | ⚠ untested together | No pin conflict. A full refresh is seconds of SPI DMA alongside a radio duty cycle; no measurement exists |
-| Display + [LoRa](lora.md) | ✅ separate SPI hosts | Panel on `SPI2_HOST`, LoRa on `SPI3_HOST` |
-| Display + [frontlight](frontlight.md) | ✅ | Different chips entirely — panel rail on M5IOE1 `IO3`, frontlight PWM on M5PM1 `G3` |
-| Display + deep sleep | ✅ by design | The image persists with the rail off. Turn the rail off *after* `BUSY` clears |
+| Combination                                             | Verdict                   | Mechanism                                                                                                                                    |
+| ------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Display + [touch](touch.md)                             | ✅ intended               | Different buses. M5GFX resets both together on `IO5`/`IO6`                                                                                   |
+| Display + [microSD](microsd.md)                         | ✅ no pin conflict        | SDMMC is GPIO8–13, panel is GPIO14–18. Both draw from the L3B domain; both power enables are expander pins, so both need a working I²C bus   |
+| Display + [Wi-Fi](wifi-and-bluetooth.md)                | ⚠ untested together      | No pin conflict. A full refresh is seconds of SPI DMA alongside a radio duty cycle; no measurement exists                                    |
+| Display + [LoRa](lora.md)                               | ✅ separate SPI hosts     | Panel on `SPI2_HOST`, LoRa on `SPI3_HOST`                                                                                                    |
+| Display + [frontlight](frontlight.md)                   | ✅                        | Different chips entirely — panel rail on M5IOE1 `IO3`, frontlight PWM on M5PM1 `G3`                                                          |
+| Display + deep sleep                                    | ✅ by design              | The image persists with the rail off. Turn the rail off _after_ `BUSY` clears                                                                |
 | **Writing "PYG3" to the expander expecting brightness** | ❌ **silent panel death** | You just cut `EPD_3V3_L3B`. Nothing reports an error. See [`../pin-naming-and-the-pyg-ambiguity.md`](../pin-naming-and-the-pyg-ambiguity.md) |
 
 ## 11. Debugging
 
-| Symptom | Likely cause |
-|---|---|
-| Blank screen, board otherwise fine | **OPI PSRAM not enabled** (§7). Check the log at `CORE_DEBUG_LEVEL≥3` |
-| Blank screen, no log line | `EPD_3V3_L3B` never enabled — the enable has a 1 MΩ pulldown and defaults **off** |
-| Panel stops updating mid-session | Something wrote M5IOE1 `IO3` low. Nine times in ten this is the `PYG3` mix-up |
-| `BUSY` never clears | Panel not out of reset (`IO5`), or the rail is off, or SPI is going nowhere (no MISO to tell you) |
-| Ghosting builds up | You are past ~10 partial refreshes. Do a full one |
-| Refresh looks wrong on one build, fine on another | Different M5GFX commit → different LUTs. Pin the commit |
-| Axes transposed in a hand-written driver | 480 × 800 is the *rotated* view; the controller is 800 × 480 |
+| Symptom                                           | Likely cause                                                                                      |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Blank screen, board otherwise fine                | **OPI PSRAM not enabled** (§7). Check the log at `CORE_DEBUG_LEVEL≥3`                             |
+| Blank screen, no log line                         | `EPD_3V3_L3B` never enabled — the enable has a 1 MΩ pulldown and defaults **off**                 |
+| Panel stops updating mid-session                  | Something wrote M5IOE1 `IO3` low. Nine times in ten this is the `PYG3` mix-up                     |
+| `BUSY` never clears                               | Panel not out of reset (`IO5`), or the rail is off, or SPI is going nowhere (no MISO to tell you) |
+| Ghosting builds up                                | You are past ~10 partial refreshes. Do a full one                                                 |
+| Refresh looks wrong on one build, fine on another | Different M5GFX commit → different LUTs. Pin the commit                                           |
+| Axes transposed in a hand-written driver          | 480 × 800 is the _rotated_ view; the controller is 800 × 480                                      |
 
 ## 12. Alternatives and when to choose each
 
-| Approach | Choose when | Cost |
-|---|---|---|
-| **M5GFX / `M5.Display`** | You want fonts, sprites, LVGL-adjacent conveniences and touch integration for free | The unstable-LUT warning; 40 MHz clock; needs OPI PSRAM |
-| **Vendor OTP demo path** | You care about panel lifetime and refresh stability — **the vendor's own recommendation** | You write your own drawing layer. No fonts, no sprites |
-| Third-party drivers (`bb_epaper`, ESPHome `SSD1677`) | Existing ecosystem integration | PaperMono support is **claimed but unverified**; see [`../compatibility-and-status.md`](../compatibility-and-status.md) |
+| Approach                                             | Choose when                                                                               | Cost                                                                                                                    |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **M5GFX / `M5.Display`**                             | You want fonts, sprites, LVGL-adjacent conveniences and touch integration for free        | The unstable-LUT warning; 40 MHz clock; needs OPI PSRAM                                                                 |
+| **Vendor OTP demo path**                             | You care about panel lifetime and refresh stability — **the vendor's own recommendation** | You write your own drawing layer. No fonts, no sprites                                                                  |
+| Third-party drivers (`bb_epaper`, ESPHome `SSD1677`) | Existing ecosystem integration                                                            | PaperMono support is **claimed but unverified**; see [`../compatibility-and-status.md`](../compatibility-and-status.md) |
 
 ## 13. Unresolved questions
 
@@ -310,13 +310,13 @@ if you have hardware and are chasing refresh artefacts. Tracked as
 
 ## Applicability
 
-| Field | Value |
-|---|---|
-| Hardware revision | **V0.6.2** (SKU C153 and C153-LITE; the panel is identical on both) |
-| Framework range | ESP-IDF 5.5.1 · arduino-esp32 3.3.10 · M5Unified 0.2.21 · M5GFX 0.2.28 |
-| Evidence | Pin map and register sequences: **read from vendor source at cited `file:line`**. Safety rules: **`reported-working`** (vendor). Code sketches: **`inferred`**. Timings: **vendor lab figures, version-sensitive, `not-tested`** |
-| Confidence | High on wiring and register sequences; **low on timing and refresh quality** |
-| Last verified | **2026-09-01** |
+| Field             | Value                                                                                                                                                                                                                            |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hardware revision | **V0.6.2** (SKU C153 and C153-LITE; the panel is identical on both)                                                                                                                                                              |
+| Framework range   | ESP-IDF 5.5.1 · arduino-esp32 3.3.10 · M5Unified 0.2.21 · M5GFX 0.2.28                                                                                                                                                           |
+| Evidence          | Pin map and register sequences: **read from vendor source at cited `file:line`**. Safety rules: **`reported-working`** (vendor). Code sketches: **`inferred`**. Timings: **vendor lab figures, version-sensitive, `not-tested`** |
+| Confidence        | High on wiring and register sequences; **low on timing and refresh quality**                                                                                                                                                     |
+| Last verified     | **2026-09-01**                                                                                                                                                                                                                   |
 
 ## Related
 

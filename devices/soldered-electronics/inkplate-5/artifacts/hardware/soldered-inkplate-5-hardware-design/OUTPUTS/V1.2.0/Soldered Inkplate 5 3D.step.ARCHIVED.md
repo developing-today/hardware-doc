@@ -7,30 +7,30 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/soldered-electronics/inkplate-5/artifacts/hardware/soldered-inkplate-5-hardware-design/OUTPUTS/V1.2.0/Soldered Inkplate 5 3D.step` |
-| Archived to | `archive/devices/soldered-electronics/inkplate-5/artifacts/hardware/soldered-inkplate-5-hardware-design/OUTPUTS/V1.2.0/Soldered Inkplate 5 3D.step` |
-| Type | file |
-| Size | 27,802,592 B (26.51 MiB) |
-| SHA-256 | `7ea0a3d53948e734777815e19258492a93cac346c5cf51e3488ec4adc085a124` |
-| Last modified (mtime) | 2026-08-30 05:42:08Z |
-| Upstream repository | SolderedElectronics/Soldered-Inkplate-5-hardware-design |
-| Commit | `80c0d0fe0f14ae7d1e342221ae08a43a4c976611` |
-| Author / committer | Đuro the Soldered Bot <bot@soldered.com> |
-| Commit date | 2024-10-20T19:51:27Z |
-| License | NOASSERTION |
-| Path within upstream repo | `OUTPUTS/V1.2.0/Soldered Inkplate 5 3D.step` |
+| Field                     | Value                                                                                                                                               |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original repo path        | `devices/soldered-electronics/inkplate-5/artifacts/hardware/soldered-inkplate-5-hardware-design/OUTPUTS/V1.2.0/Soldered Inkplate 5 3D.step`         |
+| Archived to               | `archive/devices/soldered-electronics/inkplate-5/artifacts/hardware/soldered-inkplate-5-hardware-design/OUTPUTS/V1.2.0/Soldered Inkplate 5 3D.step` |
+| Type                      | file                                                                                                                                                |
+| Size                      | 27,802,592 B (26.51 MiB)                                                                                                                            |
+| SHA-256                   | `7ea0a3d53948e734777815e19258492a93cac346c5cf51e3488ec4adc085a124`                                                                                  |
+| Last modified (mtime)     | 2026-08-30 05:42:08Z                                                                                                                                |
+| Upstream repository       | SolderedElectronics/Soldered-Inkplate-5-hardware-design                                                                                             |
+| Commit                    | `80c0d0fe0f14ae7d1e342221ae08a43a4c976611`                                                                                                          |
+| Author / committer        | Đuro the Soldered Bot <bot@soldered.com>                                                                                                            |
+| Commit date               | 2024-10-20T19:51:27Z                                                                                                                                |
+| License                   | NOASSERTION                                                                                                                                         |
+| Path within upstream repo | `OUTPUTS/V1.2.0/Soldered Inkplate 5 3D.step`                                                                                                        |
 
 ## Derived from a common base
 
 This material is **not standalone**. It is part of a snapshot of [`SolderedElectronics/Soldered-Inkplate-5-hardware-design`](https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design) taken at a single pinned commit; re-acquiring it means fetching that commit, not hunting the file individually.
 
-| Field | Value |
-| --- | --- |
-| Base repository | [`SolderedElectronics/Soldered-Inkplate-5-hardware-design`](https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design) |
-| Base commit | [`80c0d0fe0f14ae7d1e342221ae08a43a4c976611`](https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design/tree/80c0d0fe0f14ae7d1e342221ae08a43a4c976611) |
-| Tree at that commit | <https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design/tree/80c0d0fe0f14ae7d1e342221ae08a43a4c976611> |
+| Field               | Value                                                                                                                                                                  |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Base repository     | [`SolderedElectronics/Soldered-Inkplate-5-hardware-design`](https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design)                                |
+| Base commit         | [`80c0d0fe0f14ae7d1e342221ae08a43a4c976611`](https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design/tree/80c0d0fe0f14ae7d1e342221ae08a43a4c976611) |
+| Tree at that commit | <https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design/tree/80c0d0fe0f14ae7d1e342221ae08a43a4c976611>                                             |
 
 ```bash
 git clone https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design
@@ -60,7 +60,6 @@ Independent recovery URLs, most reliable first:
 - additional mirror:  
   <https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design>
 
-
 Restore from the local archive:
 
 ```bash
@@ -78,4 +77,3 @@ echo "7ea0a3d53948e734777815e19258492a93cac346c5cf51e3488ec4adc085a124  Soldered
 If every URL above is dead, try the Wayback Machine:
 
     https://web.archive.org/web/2/https://raw.githubusercontent.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design/80c0d0fe0f14ae7d1e342221ae08a43a4c976611/OUTPUTS/V1.2.0/Soldered Inkplate 5 3D.step
-

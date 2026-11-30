@@ -14,13 +14,13 @@
 
 ## 1. What is actually known
 
-| Fact | Evidence |
-|---|---|
-| The actuator is a two-terminal device wired to `LRA_P` and `LRA_N` | **[SCH sheet 5 `5_DAC.png`]** |
-| Those nets are the `OUT+` (pin 7) and `OUT−` (pin 9) of the DRV2605L `U13` | **[SCH sheet 5]** |
-| The connection is via two pads named `PP1` (on `LRA_N`) and `PP2` (on `LRA_P`) — i.e. it is soldered/wired, not a connector with a part number | **[SCH sheet 5]** |
-| Waveshare's marketing calls it an "LRA motor" / describes vibration feedback | **[WEB]** |
-| The DRV2605L is the driver, meaning the actuator must be one the DRV2605L can drive | **[SCH]** |
+| Fact                                                                                                                                           | Evidence                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| The actuator is a two-terminal device wired to `LRA_P` and `LRA_N`                                                                             | **[SCH sheet 5 `5_DAC.png`]** |
+| Those nets are the `OUT+` (pin 7) and `OUT−` (pin 9) of the DRV2605L `U13`                                                                     | **[SCH sheet 5]**             |
+| The connection is via two pads named `PP1` (on `LRA_N`) and `PP2` (on `LRA_P`) — i.e. it is soldered/wired, not a connector with a part number | **[SCH sheet 5]**             |
+| Waveshare's marketing calls it an "LRA motor" / describes vibration feedback                                                                   | **[WEB]**                     |
+| The DRV2605L is the driver, meaning the actuator must be one the DRV2605L can drive                                                            | **[SCH]**                     |
 
 That is the complete list. **Everything else is unknown**, including:
 
@@ -40,16 +40,16 @@ There is **no BOM, no assembly drawing, no mechanical CAD and no BOM line item**
 
 This board fits an **LRA**, and the difference from an ERM changes both the driving strategy and the feel.
 
-| | **LRA** (Linear Resonant Actuator) | **ERM** (Eccentric Rotating Mass) |
-|---|---|---|
-| Mechanism | A mass on a spring, driven by a voice coil along one axis | A DC motor with an off-centre weight |
-| Drive signal | **AC at the resonance frequency `f0`** | DC voltage; amplitude sets speed |
-| Frequency | Fixed by mechanics, typically 170–235 Hz. **Cannot be changed** | Varies with amplitude — you cannot set frequency and strength independently |
-| Start / stop time | ~5–20 ms with active overdrive/braking | ~50–100 ms; noticeably sluggish |
-| Feel | Crisp, "clicky", suited to UI feedback on a knob | Buzzy, muddy, suited to phone ringers |
-| Efficiency | Sharply peaked at `f0`; falls off fast either side | Broad |
-| Lifetime | No brushes, no rotating contacts — long | Brushes wear |
-| Audible noise | Low, if driven at `f0` | Higher |
+|                   | **LRA** (Linear Resonant Actuator)                              | **ERM** (Eccentric Rotating Mass)                                           |
+| ----------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Mechanism         | A mass on a spring, driven by a voice coil along one axis       | A DC motor with an off-centre weight                                        |
+| Drive signal      | **AC at the resonance frequency `f0`**                          | DC voltage; amplitude sets speed                                            |
+| Frequency         | Fixed by mechanics, typically 170–235 Hz. **Cannot be changed** | Varies with amplitude — you cannot set frequency and strength independently |
+| Start / stop time | ~5–20 ms with active overdrive/braking                          | ~50–100 ms; noticeably sluggish                                             |
+| Feel              | Crisp, "clicky", suited to UI feedback on a knob                | Buzzy, muddy, suited to phone ringers                                       |
+| Efficiency        | Sharply peaked at `f0`; falls off fast either side              | Broad                                                                       |
+| Lifetime          | No brushes, no rotating contacts — long                         | Brushes wear                                                                |
+| Audible noise     | Low, if driven at `f0`                                          | Higher                                                                      |
 
 The consequence of the third row is the crux of this page: **an LRA driven off its resonance produces dramatically less acceleration for the same electrical power, and sounds worse doing it.** A 10 Hz error on a high-Q actuator can cost half the output.
 
@@ -59,9 +59,9 @@ The DRV2605L's "smart loop" does three things that all depend on knowing the act
 
 1. **Auto-resonance tracking.** It senses back-EMF between drive pulses to find `f0` and locks the drive to it — including as `f0` drifts with temperature and mounting. This only runs if `N_ERM_LRA` (register `0x1A` bit 7) is set to LRA **and** `LRA_OPEN_LOOP` (`0x1D` bit 0) is clear.
 2. **Automatic overdrive.** It briefly exceeds the rated voltage on attack to get the mass moving in a few milliseconds rather than tens. Bounded by `OD_CLAMP`.
-3. **Automatic braking.** It drives the actuator *anti-phase* at the end of an effect to stop the mass dead. Without this an LRA rings on for 50–100 ms and every "click" smears into the next.
+3. **Automatic braking.** It drives the actuator _anti-phase_ at the end of an effect to stop the mass dead. Without this an LRA rings on for 50–100 ms and every "click" smears into the next.
 
-All three need `A_CAL_COMP` and `A_CAL_BEMF`, which are produced by the auto-calibration routine against the *specific fitted actuator*. Running with the ROM defaults means running with constants characterised for some other actuator entirely.
+All three need `A_CAL_COMP` and `A_CAL_BEMF`, which are produced by the auto-calibration routine against the _specific fitted actuator_. Running with the ROM defaults means running with constants characterised for some other actuator entirely.
 
 **⚠ Neither of Waveshare's two published haptic demos calibrates, and both select an ERM waveform library** — see [DRV2605L §4.3](../../texas-instruments/drv2605l/README.md#43--both-vendor-demos-select-an-erm-library-for-an-lra-actuator) for the evidence and [§5](../../texas-instruments/drv2605l/README.md#5-the-calibration-workflow-for-the-fitted-lra) for the corrected procedure. If your haptics feel weak or mushy on this board, that is almost certainly why, and it is a firmware problem rather than a hardware limitation.
 
@@ -69,12 +69,12 @@ All three need `A_CAL_COMP` and `A_CAL_BEMF`, which are produced by the auto-cal
 
 These are hard bounds from the driver's datasheet **[DOC SLOS854D §6.3]**, so whatever is fitted must satisfy them, and any replacement must too:
 
-| Constraint | Value | Why it binds |
-|---|---|---|
-| Load impedance | **≥ 8 Ω** at `VDD` = 5.2 V | Below this the output stage over-currents; `OC_DETECT` in register `0x00` will assert |
-| LRA frequency range | **125–300 Hz** | The auto-resonance engine's tracking range. Outside it, closed loop will not lock |
-| Drive rail | **3.3 V** on this board **[SCH]** | Peak output cannot exceed the supply, so `OD_CLAMP` above ~3.3 V is meaningless. An actuator rated for 2.5–3.0 V RMS will be under-driven here |
-| Output type | Differential, `OUT+`/`OUT−` | A single-ended actuator with one side grounded will not work |
+| Constraint          | Value                             | Why it binds                                                                                                                                   |
+| ------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Load impedance      | **≥ 8 Ω** at `VDD` = 5.2 V        | Below this the output stage over-currents; `OC_DETECT` in register `0x00` will assert                                                          |
+| LRA frequency range | **125–300 Hz**                    | The auto-resonance engine's tracking range. Outside it, closed loop will not lock                                                              |
+| Drive rail          | **3.3 V** on this board **[SCH]** | Peak output cannot exceed the supply, so `OD_CLAMP` above ~3.3 V is meaningless. An actuator rated for 2.5–3.0 V RMS will be under-driven here |
+| Output type         | Differential, `OUT+`/`OUT−`       | A single-ended actuator with one side grounded will not work                                                                                   |
 
 The 3.3 V rail is worth dwelling on. Many LRAs are specified at 2.0 V RMS or 1.8 V RMS, which is comfortable here. Some larger ones are rated 3.0 V RMS, which on a 3.3 V rail leaves almost no headroom for the overdrive that makes an LRA feel crisp. **[INF]** Given the board runs everything from 3.3 V, the fitted actuator is most likely a 1.8–2.0 V RMS class part — but this is reasoning about design practice, not evidence, and it must not be used as a calibration input.
 
@@ -122,20 +122,20 @@ If you open the unit: LRAs in this size class carry either a laser-etched part n
 4. **Calibrating on the bench, before final assembly.** TI is explicit **[DOC §8.5.6 step 6]** that evaluation "should occur during the final assembly of the device because the auto-calibration process can affect actuator performance and behavior". An LRA's effective `f0` and damping depend on the mass it is bolted to. Calibrate the assembled knob, not a loose actuator.
 5. **Burning `OTP_PROGRAM`.** One-time, irreversible, and on a board whose actuator has no datasheet. Cache in NVS instead.
 6. **Firing haptics from a UI callback and blocking.** Effects run for tens of milliseconds. See [DRV2605L §7](../../texas-instruments/drv2605l/README.md#7-initialisation-and-integration-gotchas).
-7. **Confusing the knob's tactile detents with haptics.** The rotary encoders on this board are mechanical parts with their own physical detents — see [alps-alpine/sscm110100](../../alps-alpine/sscm110100/README.md). The LRA adds *electronic* feedback on top of, not instead of, that mechanical feel. Getting them out of phase (haptic click arriving 40 ms after the mechanical detent) feels worse than no haptics at all, which is another reason braking and short attack times matter.
+7. **Confusing the knob's tactile detents with haptics.** The rotary encoders on this board are mechanical parts with their own physical detents — see [alps-alpine/sscm110100](../../alps-alpine/sscm110100/README.md). The LRA adds _electronic_ feedback on top of, not instead of, that mechanical feel. Getting them out of phase (haptic click arriving 40 ms after the mechanical detent) feels worse than no haptics at all, which is another reason braking and short attack times matter.
 
 ## 6. Replacement
 
-**Replacement compatibility cannot be established** without identifying the original, because you would be matching an unknown. What you *can* say is what a replacement must satisfy:
+**Replacement compatibility cannot be established** without identifying the original, because you would be matching an unknown. What you _can_ say is what a replacement must satisfy:
 
-| Requirement | Value | Source |
-|---|---|---|
-| Type | LRA (or an ERM if you accept the change in feel and reconfigure `N_ERM_LRA`) | — |
-| Impedance | ≥ 8 Ω | [DOC] |
-| `f0` | 125–300 Hz | [DOC] |
-| Rated voltage | ≤ ~3.0 V RMS, given the 3.3 V rail | [SCH] + [DOC] |
-| Terminals | Two, differential, floating | [SCH] |
-| Mechanical | **Unknown** — the existing cavity, orientation and mounting are not documented | — |
+| Requirement   | Value                                                                          | Source        |
+| ------------- | ------------------------------------------------------------------------------ | ------------- |
+| Type          | LRA (or an ERM if you accept the change in feel and reconfigure `N_ERM_LRA`)   | —             |
+| Impedance     | ≥ 8 Ω                                                                          | [DOC]         |
+| `f0`          | 125–300 Hz                                                                     | [DOC]         |
+| Rated voltage | ≤ ~3.0 V RMS, given the 3.3 V rail                                             | [SCH] + [DOC] |
+| Terminals     | Two, differential, floating                                                    | [SCH]         |
+| Mechanical    | **Unknown** — the existing cavity, orientation and mounting are not documented | —             |
 
 And you must re-run auto-calibration after any swap. The mechanical fit is the part that will actually stop you; the electrical envelope is generous.
 
@@ -151,10 +151,10 @@ And you must re-run auto-calibration after any swap. The mechanical fit is the p
 
 ## Authoritative sources
 
-| Title | URL | Retrieved | Local artifact |
-|---|---|---:|---|
-| Board schematic archive (five PNGs; sheet 5 carries `LRA_P`/`LRA_N`/`PP1`/`PP2`) | https://files.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip` |
-| Schematic sheet 5, the only sheet showing the actuator nets | — | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/5_DAC.png` |
-| DRV2605L datasheet SLOS854D — source of every numeric constraint in §3 | https://www.ti.com/lit/gpn/DRV2605L | 2026-08-21 | `../../texas-instruments/drv2605l/artifacts/drv2605l-datasheet.pdf` |
-| Waveshare product page (describes vibration feedback) | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/source-snapshots/waveshare-product-31623.html` |
-| Waveshare wiki | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8 | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/source-snapshots/waveshare-wiki-current.html` |
+| Title                                                                            | URL                                                                                                    |  Retrieved | Local artifact                                                                                                               |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ---------: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Board schematic archive (five PNGs; sheet 5 carries `LRA_P`/`LRA_N`/`PP1`/`PP2`) | https://files.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip`       |
+| Schematic sheet 5, the only sheet showing the actuator nets                      | —                                                                                                      | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/5_DAC.png` |
+| DRV2605L datasheet SLOS854D — source of every numeric constraint in §3           | https://www.ti.com/lit/gpn/DRV2605L                                                                    | 2026-08-21 | `../../texas-instruments/drv2605l/artifacts/drv2605l-datasheet.pdf`                                                          |
+| Waveshare product page (describes vibration feedback)                            | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm                                              | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/source-snapshots/waveshare-product-31623.html`             |
+| Waveshare wiki                                                                   | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8                                             | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/source-snapshots/waveshare-wiki-current.html`              |

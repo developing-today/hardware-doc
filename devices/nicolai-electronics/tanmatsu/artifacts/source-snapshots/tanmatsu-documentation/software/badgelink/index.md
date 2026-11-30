@@ -180,7 +180,6 @@ stringval: "Europe/Amsterdam"
 
 The example command above creates or overwrites an entry in the namespace `test`, with key `example` and type `string`. The value `Hello world` gets written into the entry.
 
-
 #### Deleting an entry
 
 ```
@@ -263,4 +262,3 @@ To retrieve a file from the device you can use the `download` command.
 ```
 ./badgelink.sh fs download /int/example.txt downloaded_file.txt
 ```
-

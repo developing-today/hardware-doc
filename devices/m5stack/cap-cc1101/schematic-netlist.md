@@ -17,24 +17,24 @@
 ## 1. `P1` — Cap-Bus connector, `HDR_14P-P2.54`
 
 Same connector part, same symbol pin names and same host-GPIO aliases as the Cap LoRa-1262. The
-functional aliases differ, because they describe what *this* board does with each line.
+functional aliases differ, because they describe what _this_ board does with each line.
 
-| Pin | Symbol pin name | Host GPIO | Functional net on U219 | Pin token |
-|---|---|---|---|---|
-| 1 | `GPS-TX` | `G15` | `CC1101_G0` | `PIP101` @ 648.00, 506.37 |
-| 2 | `GPS-RX` | `G13` | `CC1101_RF_SW0` | `PIP102` @ 648.00, 498.91 |
-| 3 | `SCL` | `GI` (GPIO1) | `SCL` | `PIP103` @ 647.00, 491.37 |
-| 4 | `SDA` | `GO` (GPIO2) | `SDA` | `PIP104` @ 648.00, 484.37 |
-| 5 | `5VOUT` | — | `+5VOUT` | `PIP105` @ 648.00, 477.37 |
-| 6 | `GND` | — | `GND` | `PIP106` @ 648.00, 470.37 |
-| 7 | `5VIN` | — | `+5VIN` | `PIP107` @ 648.00, 462.91 |
-| **8** | `RESET` | **`G3`** | **`POWER_EN`** | `PIP108` @ 575.00, 462.91 |
-| 9 | `INT` | `G4` | `NFC_IRQ` | `PIP109` @ 575.00, 470.37 |
-| 10 | `BUSY` | `G6` | `NFC_CS` | `PIP1010` @ 575.00, 477.37 |
-| 11 | `SCK` | `G40` | `SPI_SCLK` | `PIP1011` @ 575.00, 484.37 |
-| 12 | `MOSI` | `G14` | `SPI_MOSI` | `PIP1012` @ 575.00, 491.37 |
-| 13 | `MISO` | `G39` | `SPI_MISO` | `PIP1013` @ 575.00, 498.91 |
-| 14 | `CS` | `G5` | `CC1101_CS` | `PIP1014` @ 575.00, 504.84 |
+| Pin   | Symbol pin name | Host GPIO    | Functional net on U219 | Pin token                  |
+| ----- | --------------- | ------------ | ---------------------- | -------------------------- |
+| 1     | `GPS-TX`        | `G15`        | `CC1101_G0`            | `PIP101` @ 648.00, 506.37  |
+| 2     | `GPS-RX`        | `G13`        | `CC1101_RF_SW0`        | `PIP102` @ 648.00, 498.91  |
+| 3     | `SCL`           | `GI` (GPIO1) | `SCL`                  | `PIP103` @ 647.00, 491.37  |
+| 4     | `SDA`           | `GO` (GPIO2) | `SDA`                  | `PIP104` @ 648.00, 484.37  |
+| 5     | `5VOUT`         | —            | `+5VOUT`               | `PIP105` @ 648.00, 477.37  |
+| 6     | `GND`           | —            | `GND`                  | `PIP106` @ 648.00, 470.37  |
+| 7     | `5VIN`          | —            | `+5VIN`                | `PIP107` @ 648.00, 462.91  |
+| **8** | `RESET`         | **`G3`**     | **`POWER_EN`**         | `PIP108` @ 575.00, 462.91  |
+| 9     | `INT`           | `G4`         | `NFC_IRQ`              | `PIP109` @ 575.00, 470.37  |
+| 10    | `BUSY`          | `G6`         | `NFC_CS`               | `PIP1010` @ 575.00, 477.37 |
+| 11    | `SCK`           | `G40`        | `SPI_SCLK`             | `PIP1011` @ 575.00, 484.37 |
+| 12    | `MOSI`          | `G14`        | `SPI_MOSI`             | `PIP1012` @ 575.00, 491.37 |
+| 13    | `MISO`          | `G39`        | `SPI_MISO`             | `PIP1013` @ 575.00, 498.91 |
+| 14    | `CS`            | `G5`         | `CC1101_CS`            | `PIP1014` @ 575.00, 504.84 |
 
 ## 2. Pin 8 — what `POWER_EN` actually controls
 
@@ -79,15 +79,15 @@ it is given above. Do not search for an NFC part on this board on the strength o
 
 Sheet 1 ↔ sheet 3 connectivity is by net name only, and it is the only evidence of it:
 
-| Net | Sheet 1 | Sheet 3 |
-|---|---|---|
-| `CC1101_CS` | 534.06, 301.59 | 101.69, 107.27 |
-| `CC1101_G0` | 706.90, 301.59 | 101.63, 121.64 |
-| `CC1101_RF_SW0` | 715.06, 294.40 | 95.41, 380.66 · 563.75, 373.48 |
-| `CC1101_RF_SW1` | — | 109.79, 128.83 · 95.41, 373.47 · 563.75, 380.66 |
-| `CC1101_RF` | — | 750.13, 359.10 · 750.13, 481.54 |
-| `NFC_IRQ`, `NFC_CS` | 531.24 / 529.74, 265.65 / 272.84 | p2: 192.64 / 191.14 |
-| `I2C_EN` | — | p2: 259.66, 254.87 |
+| Net                 | Sheet 1                          | Sheet 3                                         |
+| ------------------- | -------------------------------- | ----------------------------------------------- |
+| `CC1101_CS`         | 534.06, 301.59                   | 101.69, 107.27                                  |
+| `CC1101_G0`         | 706.90, 301.59                   | 101.63, 121.64                                  |
+| `CC1101_RF_SW0`     | 715.06, 294.40                   | 95.41, 380.66 · 563.75, 373.48                  |
+| `CC1101_RF_SW1`     | —                                | 109.79, 128.83 · 95.41, 373.47 · 563.75, 380.66 |
+| `CC1101_RF`         | —                                | 750.13, 359.10 · 750.13, 481.54                 |
+| `NFC_IRQ`, `NFC_CS` | 531.24 / 529.74, 265.65 / 272.84 | p2: 192.64 / 191.14                             |
+| `I2C_EN`            | —                                | p2: 259.66, 254.87                              |
 
 `CC1101_RF_SW0` / `CC1101_RF_SW1` appear at two x positions on sheet 3 in the same two rows
 (95.41 and 563.75, y 373.47/380.66) — an RF switch with the two control lines crossed between

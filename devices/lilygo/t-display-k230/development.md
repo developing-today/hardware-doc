@@ -11,16 +11,16 @@ status labels is [`commands.md`](commands.md).
 
 This is the first thing to understand about the board.
 
-| Target | Toolchain | Language / framework |
-|---|---|---|
-| **K230** (the main SoC) | XuanTie GCC + Buildroot + Kendryte Linux SDK | C/C++ on Linux, LVGL for UI |
-| **nRF52840** companion | **PlatformIO** `nordicnrf52`, board `nrf52840_dk_adafruit` | Arduino |
-| **nRF9151** companion | **nRF Connect SDK v3.4.0** via `nrfutil sdk-manager` | Zephyr |
-| SD card | `dd` / Rufus | — |
+| Target                  | Toolchain                                                  | Language / framework        |
+| ----------------------- | ---------------------------------------------------------- | --------------------------- |
+| **K230** (the main SoC) | XuanTie GCC + Buildroot + Kendryte Linux SDK               | C/C++ on Linux, LVGL for UI |
+| **nRF52840** companion  | **PlatformIO** `nordicnrf52`, board `nrf52840_dk_adafruit` | Arduino                     |
+| **nRF9151** companion   | **nRF Connect SDK v3.4.0** via `nrfutil sdk-manager`       | Zephyr                      |
+| SD card                 | `dd` / Rufus                                               | —                           |
 
-**Nothing in the ESP32 world applies.** LilyGO's own FAQ: *"Q: Can I use Arduino IDE for
+**Nothing in the ESP32 world applies.** LilyGO's own FAQ: _"Q: Can I use Arduino IDE for
 T-Display K230? A: **No.** T-Display K230 is based on the Kendryte K230 RISC-V SoC and requires
-the K230 SDK toolchain."*
+the K230 SDK toolchain."_
 
 ⚠ The LilyGO **wiki** contradicts this by offering PlatformIO/Arduino instructions for an
 "ESP32-S3 co-processor" — see [`GC-2`](gaps-and-conflicts.md).
@@ -91,14 +91,14 @@ LilyGO changes about the stock SDK without diffing two trees.
 
 ### 2.5 What the overlay actually contains
 
-| Area | Contents |
-|---|---|
-| **U-Boot** (`u-boot-2022.10-overlay`) | `k230_canmv_v3.dts`, `k230d.dtsi`, `k230_board_common.c`, a full **boot-logo** implementation (`display_logo.c/.h`, `k230_logo.c`, `st7701.c`), and `k230_canmv_t_display_defconfig` |
-| **Linux patches** | 30+ numbered patches, `0025`–`0064`. Display/DSI: `0025`, `0026`, `0029`, `0030`, `0031`, `0032`, `0033`, `0038`, `0039`, `0041`, `0042`, `0043`, `0049`, `0051`. Touch: `0034` (**307 KB**). Camera: `0036`. Graphics: `0035` GDMA rotation. LoRa: `0054`. HDMI: `0055`, `0062`. Bluetooth: `0056`, `0057`. Audio: `0058`, `0059`. UARTs: `0060`, `0061`. Thermal: `0063`. Power key: `0064`. |
-| **Rejected patches** | `linux/rejected/0044-drm-canaan-use-wc-allocation-for-dumb-buffers.rejected` — **kept in the tree.** Good practice; it tells you write-combine dumb-buffer allocation was tried and did not apply. |
-| **Buildroot packages** | LVGL (pinned to upstream commit `59dc7e436ae97a25e32656739ea6a943f9f11b6a` with **four** LilyGO patches), `rtl8189fs`, `rtl8723ds`, `rtl8723ds-bt`, `rtl8733bs`, `vvcam` (with `gc2093.c`) |
-| **Rootfs overlay** | `S40bluetoothd`, `S41adb_mtp`, `inittab`, `k230-usb-storage-gadget`, `getty-tty1-rm69a10`, and the boot splash images `logo.xrgb` (2.8 MB) / `logo.yuv` (1.0 MB) |
-| **Launcher** | `k230_phone_ui`, an LVGL application with ~50 UI modules, a 9.5 MB CJK font, a Pinyin dictionary and emoji tables |
+| Area                                  | Contents                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **U-Boot** (`u-boot-2022.10-overlay`) | `k230_canmv_v3.dts`, `k230d.dtsi`, `k230_board_common.c`, a full **boot-logo** implementation (`display_logo.c/.h`, `k230_logo.c`, `st7701.c`), and `k230_canmv_t_display_defconfig`                                                                                                                                                                                                           |
+| **Linux patches**                     | 30+ numbered patches, `0025`–`0064`. Display/DSI: `0025`, `0026`, `0029`, `0030`, `0031`, `0032`, `0033`, `0038`, `0039`, `0041`, `0042`, `0043`, `0049`, `0051`. Touch: `0034` (**307 KB**). Camera: `0036`. Graphics: `0035` GDMA rotation. LoRa: `0054`. HDMI: `0055`, `0062`. Bluetooth: `0056`, `0057`. Audio: `0058`, `0059`. UARTs: `0060`, `0061`. Thermal: `0063`. Power key: `0064`. |
+| **Rejected patches**                  | `linux/rejected/0044-drm-canaan-use-wc-allocation-for-dumb-buffers.rejected` — **kept in the tree.** Good practice; it tells you write-combine dumb-buffer allocation was tried and did not apply.                                                                                                                                                                                             |
+| **Buildroot packages**                | LVGL (pinned to upstream commit `59dc7e436ae97a25e32656739ea6a943f9f11b6a` with **four** LilyGO patches), `rtl8189fs`, `rtl8723ds`, `rtl8723ds-bt`, `rtl8733bs`, `vvcam` (with `gc2093.c`)                                                                                                                                                                                                     |
+| **Rootfs overlay**                    | `S40bluetoothd`, `S41adb_mtp`, `inittab`, `k230-usb-storage-gadget`, `getty-tty1-rm69a10`, and the boot splash images `logo.xrgb` (2.8 MB) / `logo.yuv` (1.0 MB)                                                                                                                                                                                                                               |
+| **Launcher**                          | `k230_phone_ui`, an LVGL application with ~50 UI modules, a 9.5 MB CJK font, a Pinyin dictionary and emoji tables                                                                                                                                                                                                                                                                              |
 
 **The LVGL fork is properly documented**, which is unusual. Upstream commit is pinned in the
 directory name, and the four patches are named for what they do: a pcpp Python preprocessor
@@ -154,9 +154,9 @@ python3 ./scripts/uf2conv.py .pio/build/nrf52840/firmware.hex \
 `platform = nordicnrf52`, `board = nrf52840_dk_adafruit`, `framework = arduino`.
 UF2 family ID **`0xADA52840`** (Adafruit nRF52840 bootloader).
 
-**Entering DFU**, in LilyGO's own words: insert a jumper wire into the `RST` port and *"quickly
+**Entering DFU**, in LilyGO's own words: insert a jumper wire into the `RST` port and _"quickly
 touch the GND hole twice with the other end… (simulating RST being pressed twice). If you find
-this difficult, touching the USB-C metal casing will achieve the same effect."* The board then
+this difficult, touching the USB-C metal casing will achieve the same effect."_ The board then
 enumerates as a USB drive; drag the `.uf2` onto it. Animated guides:
 `image/dfu_reset_guide_en.gif` in that repository.
 
@@ -212,36 +212,36 @@ Programming: SWD (the repository ships `images/swd.png`, 3.1 MB, and an
 
 ## 6. Debug and diagnostics on the running board
 
-| Tool | Where |
-|---|---|
-| **I²C scanner** | Launcher → I2C Scan. Async, multi-bus since v0.2.4. |
-| **Display test** | `ui_display_test.c` |
-| **HDMI test** | `ui_hdmi_test.c` |
-| **I²S test** | `ui_i2s_test.c` |
-| **Multitouch test** | `ui_multitouch.c` |
-| **Mic spectrum** | `ui_mic_spectrum.c` |
-| **DRM motion probe** | `drm_motion_probe.c` (34 KB) |
-| **LVGL scroll probe** | `lvgl_scroll_probe.c` |
-| **LoRa FLRC bench** | `lora_flrc_bench.cpp` |
-| **CoreMark / CoreMark-PRO** | Built into the image (`BR2_PACKAGE_COREMARK`, `_PRO`) |
-| **evtest** | Built in — the right tool for the TCA8418 keyboard and PMU power key |
-| **`linux-tools-gpio`** | Built in (`BR2_PACKAGE_LINUX_TOOLS_GPIO`) — `gpioinfo`, `gpioget`, `gpioset` |
-| **Terminal app** | In the launcher, so you have a shell without SSH |
-| **MTP / ADB** | `S41adb_mtp` init script |
+| Tool                        | Where                                                                        |
+| --------------------------- | ---------------------------------------------------------------------------- |
+| **I²C scanner**             | Launcher → I2C Scan. Async, multi-bus since v0.2.4.                          |
+| **Display test**            | `ui_display_test.c`                                                          |
+| **HDMI test**               | `ui_hdmi_test.c`                                                             |
+| **I²S test**                | `ui_i2s_test.c`                                                              |
+| **Multitouch test**         | `ui_multitouch.c`                                                            |
+| **Mic spectrum**            | `ui_mic_spectrum.c`                                                          |
+| **DRM motion probe**        | `drm_motion_probe.c` (34 KB)                                                 |
+| **LVGL scroll probe**       | `lvgl_scroll_probe.c`                                                        |
+| **LoRa FLRC bench**         | `lora_flrc_bench.cpp`                                                        |
+| **CoreMark / CoreMark-PRO** | Built into the image (`BR2_PACKAGE_COREMARK`, `_PRO`)                        |
+| **evtest**                  | Built in — the right tool for the TCA8418 keyboard and PMU power key         |
+| **`linux-tools-gpio`**      | Built in (`BR2_PACKAGE_LINUX_TOOLS_GPIO`) — `gpioinfo`, `gpioget`, `gpioset` |
+| **Terminal app**            | In the launcher, so you have a shell without SSH                             |
+| **MTP / ADB**               | `S41adb_mtp` init script                                                     |
 
 ---
 
 ## 7. Alternative software stacks
 
-| Stack | Applicability to *this board* |
-|---|---|
-| `kendryte/k230_sdk` (dual-OS) | Builds for CanMV/EVB targets. **No T-Display K230 board profile.** Porting means recreating LilyGO's overlay against a different SDK. |
-| **CanMV / MicroPython** (`kendryte/canmv_k230`) | Runs on K230. **No T-Display K230 board support.** Display, touch and keyboard would all need porting. |
-| **MaixPy** (`sipeed/MaixPy`) | Same situation. |
-| **oreboot** | Has K230 support. Boots Linux from mask ROM over USB. **The most interesting recovery lever available** — see [`factory-firmware.md`](factory-firmware.md). |
-| **k230-debian** (`intx82/k230-debian`) | Debian rootfs experiment, kernel 6.6 branch, last touched 2024-12. Not board-specific. |
-| **RT-Thread / RT-Smart** | The CPU1 OS in the dual-OS SDK; not used by this board's Linux-only image. |
-| **Zephyr** | **No K230 support upstream.** |
+| Stack                                           | Applicability to _this board_                                                                                                                               |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kendryte/k230_sdk` (dual-OS)                   | Builds for CanMV/EVB targets. **No T-Display K230 board profile.** Porting means recreating LilyGO's overlay against a different SDK.                       |
+| **CanMV / MicroPython** (`kendryte/canmv_k230`) | Runs on K230. **No T-Display K230 board support.** Display, touch and keyboard would all need porting.                                                      |
+| **MaixPy** (`sipeed/MaixPy`)                    | Same situation.                                                                                                                                             |
+| **oreboot**                                     | Has K230 support. Boots Linux from mask ROM over USB. **The most interesting recovery lever available** — see [`factory-firmware.md`](factory-firmware.md). |
+| **k230-debian** (`intx82/k230-debian`)          | Debian rootfs experiment, kernel 6.6 branch, last touched 2024-12. Not board-specific.                                                                      |
+| **RT-Thread / RT-Smart**                        | The CPU1 OS in the dual-OS SDK; not used by this board's Linux-only image.                                                                                  |
+| **Zephyr**                                      | **No K230 support upstream.**                                                                                                                               |
 
 See [`projects-and-community.md`](projects-and-community.md) for licences, commits and status.
 
@@ -255,7 +255,7 @@ See [`projects-and-community.md`](projects-and-community.md) for licences, commi
 3. **`/opt/toolchain` hard-coded** → breaks on any non-FHS host.
 4. **Buildroot downloads during the build** → no offline or hermetic build without pre-seeding `dl/`.
 5. **Wrong boot medium** → the documented bricking path. See [`factory-firmware.md`](factory-firmware.md).
-6. **IO bank voltage** → Canaan's own DTS says a wrong setting *will damage the chip*.
+6. **IO bank voltage** → Canaan's own DTS says a wrong setting _will damage the chip_.
 7. **nncase version mismatch** → runtime failure, not build failure. Canaan publishes a
    correspondence table; use it.
 8. **DTR not asserted** on the nRF52840 USB serial → silent console.

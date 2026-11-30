@@ -10,11 +10,11 @@ SquareLine Kft. publishes **SquareLine Studio**, a proprietary drag-and-drop UI 
 
 ## 1. Hosts
 
-| Host | Resolves | Role | Evidence |
-|---|---|---|---|
-| `squareline.io` | yes | Marketing site and downloads **page** | [S1] |
-| `static.squareline.io` | yes → `34.120.198.143` (Google Cloud) | **Actual file host** for all installers | [S2] |
-| `download.squareline.io` | **NXDOMAIN** | Does not exist — a plausible-looking guess that fails | [S2] |
+| Host                     | Resolves                              | Role                                                  | Evidence |
+| ------------------------ | ------------------------------------- | ----------------------------------------------------- | -------- |
+| `squareline.io`          | yes                                   | Marketing site and downloads **page**                 | [S1]     |
+| `static.squareline.io`   | yes → `34.120.198.143` (Google Cloud) | **Actual file host** for all installers               | [S2]     |
+| `download.squareline.io` | **NXDOMAIN**                          | Does not exist — a plausible-looking guess that fails | [S2]     |
 
 `download.squareline.io` is recorded because it is the obvious first guess and it costs a DNS lookup to disprove. It has never resolved from this host.
 
@@ -38,14 +38,14 @@ A range request against this host returns **HTTP 206 whether or not the file exi
 
 Probed 2026-08-30 with `curl -r 0-0` and a browser User-Agent:
 
-| URL suffix | Status | `Content-Type` | Exists? |
-|---|---|---|---|
-| `SquareLine_Studio_Linux_v1_6_1.zip` | 206 | `application/x-zip-compressed` | **yes** |
-| `SquareLine_Studio_Linux_v1_6_0.zip` | 206 | `application/x-zip-compressed` | **yes** |
-| `SquareLine_Studio_Windows_v1_6_1.zip` | 206 | `application/x-zip-compressed` | **yes** |
-| `SquareLine_Studio_Linux_v9_9_9.zip` — *negative control* | 206 | `text/html` | **no** |
-| `SquareLine_Studio_Setup_v1_6_1.exe` — *negative control* | 206 | `text/html` | **no** |
-| `SquareLine_Studio_macOS_v1_6_1.dmg` — *negative control* | 206 | `text/html` | **no** |
+| URL suffix                                                | Status | `Content-Type`                 | Exists? |
+| --------------------------------------------------------- | ------ | ------------------------------ | ------- |
+| `SquareLine_Studio_Linux_v1_6_1.zip`                      | 206    | `application/x-zip-compressed` | **yes** |
+| `SquareLine_Studio_Linux_v1_6_0.zip`                      | 206    | `application/x-zip-compressed` | **yes** |
+| `SquareLine_Studio_Windows_v1_6_1.zip`                    | 206    | `application/x-zip-compressed` | **yes** |
+| `SquareLine_Studio_Linux_v9_9_9.zip` — _negative control_ | 206    | `text/html`                    | **no**  |
+| `SquareLine_Studio_Setup_v1_6_1.exe` — _negative control_ | 206    | `text/html`                    | **no**  |
+| `SquareLine_Studio_macOS_v1_6_1.dmg` — _negative control_ | 206    | `text/html`                    | **no**  |
 
 Validation rule:
 
@@ -72,10 +72,10 @@ Consequences:
 
 Two independent distributions package SquareLine Studio from the same host, and both are more informative than the vendor's own page:
 
-| Source | Value | Ref |
-|---|---|---|
+| Source                      | Value                                                                                                                                                                                          | Ref  |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
 | **AUR** `squareline-studio` | Confirms the `static.squareline.io` URL and the dot→underscore version rule; a 2024 comment records that **1.4.2 shipped with an extra directory level inside the ZIP**, which broke packaging | [S4] |
-| **Gentoo / liguros ebuild** | Confirms the same `SRC_URI`, records `LICENSE="all-rights-reserved"`, and installs to `/opt` with `SquareLine_Studio.x86_64` as the entry point | [S5] |
+| **Gentoo / liguros ebuild** | Confirms the same `SRC_URI`, records `LICENSE="all-rights-reserved"`, and installs to `/opt` with `SquareLine_Studio.x86_64` as the entry point                                                | [S5] |
 
 The 1.4.2 nesting note matters: **ZIP internal layout is not stable across releases.** Verify the top level after any version bump rather than assuming a flat tree.
 
@@ -108,25 +108,25 @@ Missing the `micropython` servers or `lv_font_conv-linux` yields an application 
 
 ## 7. Licensing
 
-| Field | Value |
-|---|---|
-| **Licence** | Proprietary, all rights reserved [S5] |
-| **Tiers** | Free tier with limits; 30-day full-featured trial requiring no account [S1] |
-| **Account required to download** | No |
-| **Account/internet required to activate** | Yes, at first launch [S6] |
-| **Redistribution status** | **restricted** — no evidence of any redistribution grant, and no licence file ships in the archive |
-| **Disposition** | **local-cache** — archived outside the repository; never staged |
+| Field                                     | Value                                                                                              |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Licence**                               | Proprietary, all rights reserved [S5]                                                              |
+| **Tiers**                                 | Free tier with limits; 30-day full-featured trial requiring no account [S1]                        |
+| **Account required to download**          | No                                                                                                 |
+| **Account/internet required to activate** | Yes, at first launch [S6]                                                                          |
+| **Redistribution status**                 | **restricted** — no evidence of any redistribution grant, and no licence file ships in the archive |
+| **Disposition**                           | **local-cache** — archived outside the repository; never staged                                    |
 
 ## 8. Sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|---|---|
-| S1 | SquareLine Studio downloads | SquareLine Kft. | primary | official page | `https://squareline.io/downloads` | 2026-08-30 | JS-shell behaviour; version archive list; free-trial terms |
-| S2 | DNS + range probes from this host | — | primary | live probe | `static.squareline.io`, `download.squareline.io` | 2026-08-30 | Host resolution; the 206 soft-404 behaviour |
-| S3 | `SquareLine_Studio_Linux_v1_6_1.zip` contents | SquareLine Kft. | primary | archive | see [§2](#2-url-pattern) | 2026-08-30 | Layout, bundled LVGL versions, `setup.sh` behaviour |
-| S4 | AUR `squareline-studio` PKGBUILD + comments | AUR contributors | community | repository | `https://aur.archlinux.org/packages/squareline-studio` | 2026-08-30 | URL pattern; version separator rule; 1.4.2 ZIP nesting |
-| S5 | `squareline-studio-1.6.0.ebuild` | liguros / GURU overlay | community | repository | `https://data.gpo.zugaina.org/guru/dev-embedded/squareline-studio/squareline-studio-1.6.0.ebuild` | 2026-08-30 | Same `SRC_URI`; `LICENSE="all-rights-reserved"`; `/opt` entry point |
-| S6 | Waveshare SquareLine Studio wiki | Waveshare | community | wiki | `https://www.waveshare.com/wiki/Waveshare_SquareLine_Studio` | 2026-08-30 | Activation requires internet; 30-day trial without purchase |
+| ID  | Title                                         | Publisher              | Class     | Medium        | URL                                                                                               | Retrieved  | Establishes                                                         |
+| --- | --------------------------------------------- | ---------------------- | --------- | ------------- | ------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------- |
+| S1  | SquareLine Studio downloads                   | SquareLine Kft.        | primary   | official page | `https://squareline.io/downloads`                                                                 | 2026-08-30 | JS-shell behaviour; version archive list; free-trial terms          |
+| S2  | DNS + range probes from this host             | —                      | primary   | live probe    | `static.squareline.io`, `download.squareline.io`                                                  | 2026-08-30 | Host resolution; the 206 soft-404 behaviour                         |
+| S3  | `SquareLine_Studio_Linux_v1_6_1.zip` contents | SquareLine Kft.        | primary   | archive       | see [§2](#2-url-pattern)                                                                          | 2026-08-30 | Layout, bundled LVGL versions, `setup.sh` behaviour                 |
+| S4  | AUR `squareline-studio` PKGBUILD + comments   | AUR contributors       | community | repository    | `https://aur.archlinux.org/packages/squareline-studio`                                            | 2026-08-30 | URL pattern; version separator rule; 1.4.2 ZIP nesting              |
+| S5  | `squareline-studio-1.6.0.ebuild`              | liguros / GURU overlay | community | repository    | `https://data.gpo.zugaina.org/guru/dev-embedded/squareline-studio/squareline-studio-1.6.0.ebuild` | 2026-08-30 | Same `SRC_URI`; `LICENSE="all-rights-reserved"`; `/opt` entry point |
+| S6  | Waveshare SquareLine Studio wiki              | Waveshare              | community | wiki          | `https://www.waveshare.com/wiki/Waveshare_SquareLine_Studio`                                      | 2026-08-30 | Activation requires internet; 30-day trial without purchase         |
 
 ## 9. Evidence boundary
 

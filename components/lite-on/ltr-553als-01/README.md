@@ -12,19 +12,20 @@
 
 ## 1. Identity
 
-| Property | Value |
-|---|---|
-| Part | **LTR-553ALS-01** |
+| Property  | Value                                                                                                            |
+| --------- | ---------------------------------------------------------------------------------------------------------------- |
+| Part      | **LTR-553ALS-01**                                                                                                |
 | Datasheet | `ltr-553als-01-datasheet.pdf` — acquired by an earlier pass; version and provenance URL not recorded at the time |
-| Interface | I²C |
-| Address | **`0x23`** — from LilyGO's own I²C table for the T-Display-S3 Pro, not from the datasheet |
+| Interface | I²C                                                                                                              |
+| Address   | **`0x23`** — from LilyGO's own I²C table for the T-Display-S3 Pro, not from the datasheet                        |
 
 Related record already here:
-[`generic/ambient-light-and-proximity-sensor-selection`](../../generic/ambient-light-and-proximity-sensor-selection/) *(artifacts only; no record yet)*.
+[`generic/ambient-light-and-proximity-sensor-selection`](../../generic/ambient-light-and-proximity-sensor-selection/) _(artifacts only; no record yet)_.
 
 ## 2. Used By
 
 ### LilyGO T-Display-S3 Pro
+
 → [`devices/lilygo/t-display-s3-pro`](../../../devices/lilygo/t-display-s3-pro/README.md)
 
 Ambient-light and proximity sensor at I²C **`0x23`**, on **SDA GPIO5 / SCL GPIO6** — a bus it

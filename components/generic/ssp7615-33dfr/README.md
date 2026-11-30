@@ -9,25 +9,25 @@
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[DS]** | Siproin `SSP7615` datasheet **V1.3 (English)** — local copy `artifacts/ssp7615-datasheet-v1.3-en.pdf` | `not-tested` |
-| **[SCH]** | `PaperMono_SCH_V0.6.2_20260522.pdf`, sheet + designator + pin | `executed-success` for the extraction; `not-tested` electrically |
-| **[SRC]** | M5Stack source at a cited `file:line` | `executed-success` for the read |
-| **[DOC]** | `docs.m5stack.com`, retrieved 2026-09-01 | `not-tested` |
-| **[INF]** | Inference, flagged as such | `inferred` |
+| Marker    | Meaning                                                                                               | Status                                                           |
+| --------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| **[DS]**  | Siproin `SSP7615` datasheet **V1.3 (English)** — local copy `artifacts/ssp7615-datasheet-v1.3-en.pdf` | `not-tested`                                                     |
+| **[SCH]** | `PaperMono_SCH_V0.6.2_20260522.pdf`, sheet + designator + pin                                         | `executed-success` for the extraction; `not-tested` electrically |
+| **[SRC]** | M5Stack source at a cited `file:line`                                                                 | `executed-success` for the read                                  |
+| **[DOC]** | `docs.m5stack.com`, retrieved 2026-09-01                                                              | `not-tested`                                                     |
+| **[INF]** | Inference, flagged as such                                                                            | `inferred`                                                       |
 
 ---
 
 ## 1. Identity and part numbering
 
-| Property | Value | Evidence |
-|---|---|---|
-| Base part | **`SSP7615`** | **[DS]** cover |
-| Ordering part as fitted | **`SSP7615-33DFR`** | **[SCH]** sheet 2 |
-| Manufacturer | **Shanghai Siproin Microelectronics Co., Ltd.** | **[DS]** footer, every page |
-| Function | High-accuracy, low-noise, high-speed CMOS linear voltage regulator | **[DS]** |
-| Datasheet | **V1.3**, English, 13 pp | **[DS]** footer |
+| Property                | Value                                                              | Evidence                    |
+| ----------------------- | ------------------------------------------------------------------ | --------------------------- |
+| Base part               | **`SSP7615`**                                                      | **[DS]** cover              |
+| Ordering part as fitted | **`SSP7615-33DFR`**                                                | **[SCH]** sheet 2           |
+| Manufacturer            | **Shanghai Siproin Microelectronics Co., Ltd.**                    | **[DS]** footer, every page |
+| Function                | High-accuracy, low-noise, high-speed CMOS linear voltage regulator | **[DS]**                    |
+| Datasheet               | **V1.3**, English, 13 pp                                           | **[DS]** footer             |
 
 ### 1.1 Decoding the suffix **[DS Ordering Information]**
 
@@ -43,46 +43,46 @@ SSP7615 - 33 DF R [G]
 
 So **`SSP7615-33DFR`** = **3.3 V output, DFN 1 × 1-4 package, RoHS/Pb-free**. The output voltage is fixed at manufacture; there is no adjust pin and no divider.
 
-> ⚠ **Only the SOT23-5 and DFN packages have an enable pin.** The SOT23-3 variant is `GND` / `VOUT` / `VIN` only. A footprint change between package options is therefore also a *functional* change — this board depends on `EN` on three of its four instances.
+> ⚠ **Only the SOT23-5 and DFN packages have an enable pin.** The SOT23-3 variant is `GND` / `VOUT` / `VIN` only. A footprint change between package options is therefore also a _functional_ change — this board depends on `EN` on three of its four instances.
 
 ---
 
 ## 2. Key limits **[DS Features, Absolute Maximum Ratings]**
 
-| Parameter | Value |
-|---|---|
-| Input voltage | **1.5 V – 8 V** |
-| Output voltage options | 1.2 V – 5.0 V (fixed per ordering code) |
-| **Maximum output current** | **400 mA @ V<sub>OUT</sub> = 3.3 V** |
-| **Dropout voltage** | **200 mV @ I<sub>OUT</sub> = 100 mA** |
-| Quiescent current | **0.5 µA typical** |
-| Shutdown current | **< 1 µA** |
-| PSRR | 60 dB @ 1 kHz |
-| Recommended output capacitor | **1 µF** |
-| Protection | Built-in short-circuit protection and **fold-back** output current limiter |
-| Enable | **Active high, must not float** |
-| Vendor-named applications | radio control, cellphones/radiophones/digital cameras, Bluetooth and wireless handsets, portable consumer equipment |
+| Parameter                    | Value                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Input voltage                | **1.5 V – 8 V**                                                                                                     |
+| Output voltage options       | 1.2 V – 5.0 V (fixed per ordering code)                                                                             |
+| **Maximum output current**   | **400 mA @ V<sub>OUT</sub> = 3.3 V**                                                                                |
+| **Dropout voltage**          | **200 mV @ I<sub>OUT</sub> = 100 mA**                                                                               |
+| Quiescent current            | **0.5 µA typical**                                                                                                  |
+| Shutdown current             | **< 1 µA**                                                                                                          |
+| PSRR                         | 60 dB @ 1 kHz                                                                                                       |
+| Recommended output capacitor | **1 µF**                                                                                                            |
+| Protection                   | Built-in short-circuit protection and **fold-back** output current limiter                                          |
+| Enable                       | **Active high, must not float**                                                                                     |
+| Vendor-named applications    | radio control, cellphones/radiophones/digital cameras, Bluetooth and wireless handsets, portable consumer equipment |
 
 ---
 
 ## 3. Pinout — DFN 1 × 1-4 **[DS Table 3]**
 
-| Pin | Name | Function |
-|---:|---|---|
-| **1** | `VOUT` | Output |
-| **2** | `GND` | Ground |
-| **3** | `EN` | **Enable — active high, "not floating"** |
-| **4** | `VIN` | Input |
+|   Pin | Name   | Function                                 |
+| ----: | ------ | ---------------------------------------- |
+| **1** | `VOUT` | Output                                   |
+| **2** | `GND`  | Ground                                   |
+| **3** | `EN`   | **Enable — active high, "not floating"** |
+| **4** | `VIN`  | Input                                    |
 
 For reference, the other packages **[DS Tables 1–2]**:
 
-| SOT23-3 | | SOT23-5 | |
-|---:|---|---:|---|
-| 1 | `GND` | 1 | `VIN` |
-| 2 | `VOUT` | 2 | `GND` |
-| 3 | `VIN` | 3 | `EN` |
-| | | 4 | `NC` |
-| | | 5 | `VOUT` |
+| SOT23-3 |        | SOT23-5 |        |
+| ------: | ------ | ------: | ------ |
+|       1 | `GND`  |       1 | `VIN`  |
+|       2 | `VOUT` |       2 | `GND`  |
+|       3 | `VIN`  |       3 | `EN`   |
+|         |        |       4 | `NC`   |
+|         |        |       5 | `VOUT` |
 
 The PaperMono's schematic symbol shows five markers — pins 1–4 plus a `GND_EP` exposed pad — matching the DFN package. **[SCH]**
 
@@ -94,20 +94,20 @@ The PaperMono's schematic symbol shows five markers — pins 1–4 plus a `GND_E
 
 → [M5Stack PaperMono (C153)](../../../devices/m5stack/papermono/README.md). **Four instances, all on schematic sheet 2, all taking `VBUS_L0` as input.**
 
-Sheet 1's power architecture is explicit that this is a **parallel**, not cascaded, structure. M5Stack's own words: *"The PaperMono multi-level power switching design is **not a series structure**. The power inputs for the L1 ~ L3B switches all originate from the L0 (SYS_VBUS) source rather than from the preceding power level, allowing each level to be controlled independently."* **[DOC]** These four LDOs are the mechanism.
+Sheet 1's power architecture is explicit that this is a **parallel**, not cascaded, structure. M5Stack's own words: _"The PaperMono multi-level power switching design is **not a series structure**. The power inputs for the L1 ~ L3B switches all originate from the L0 (SYS_VBUS) source rather than from the preceding power level, allowing each level to be controlled independently."_ **[DOC]** These four LDOs are the mechanism.
 
 #### 4.1 Every instance
 
-| # | Ref | Block | Input | **Output rail** | **Enable net** | Enable source | EN pull-down | Caps |
-|---|---|---|---|---|---|---|---|---|
-| 1 | **`U4`** | `L0_SW` | `VBUS_L0` | **`3V3_L0`** — always-on: M5PM1 `VCC`, RX8130CE RTC `VIO`, power-button pull-up (`R1`, 10 kΩ, sheet 5), debug test points | *not resolved* — see §4.2 | — | — | `C14`, `C15` = 10 µF/10 V |
-| 2 | **`U6`** | `L1_SW` | `VBUS_L0` | **`3V3_L1`** — the BMI270 IMU (`U15`, sheet 4) | **`3V3_L1_EN`** | [M5PM1](../../m5stack/m5pm1/README.md) `U7` pin 18, `LDO3V3_EN_PP` → `pm1.setLdoEnable(bool)` | `R24` = 1 MΩ/1 % | `C18`, `C19` = 10 µF/10 V |
-| 3 | **`U5`** | `L3_SW` | `VBUS_L0` | **`EPD_3V3_L3B`** — the e-paper panel's logic rail (FPC `J5`) | **`PYB_EPD_EN`** | [M5IOE1](../../m5stack/m5ioe1/README.md) **`PYG3`** = `M5IOE1_PIN_3`, enum value **2** | `R23` = 1 MΩ/1 % | `C16`, `C17`, `C20` = 10 µF/10 V |
-| 4 | **`U9`** | — | `VBUS_L0` | **`3V3_L2_LoRa`** — the Stamp LoRa-1262 module (`U14`, sheet 4) | **`PYG2_LoRa_EN`** | ⚠ **M5PM1 `U7` pin 20**, `G2_WAKEin(INT0/2)_IRQout_ADC` — *not* the M5IOE1, despite the `PYG` prefix | `R26` = 1 MΩ/1 % | `C22`, `C23` = 10 µF/10 V |
+| #   | Ref      | Block   | Input     | **Output rail**                                                                                                           | **Enable net**            | Enable source                                                                                         | EN pull-down     | Caps                             |
+| --- | -------- | ------- | --------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------- | -------------------------------- |
+| 1   | **`U4`** | `L0_SW` | `VBUS_L0` | **`3V3_L0`** — always-on: M5PM1 `VCC`, RX8130CE RTC `VIO`, power-button pull-up (`R1`, 10 kΩ, sheet 5), debug test points | _not resolved_ — see §4.2 | —                                                                                                     | —                | `C14`, `C15` = 10 µF/10 V        |
+| 2   | **`U6`** | `L1_SW` | `VBUS_L0` | **`3V3_L1`** — the BMI270 IMU (`U15`, sheet 4)                                                                            | **`3V3_L1_EN`**           | [M5PM1](../../m5stack/m5pm1/README.md) `U7` pin 18, `LDO3V3_EN_PP` → `pm1.setLdoEnable(bool)`         | `R24` = 1 MΩ/1 % | `C18`, `C19` = 10 µF/10 V        |
+| 3   | **`U5`** | `L3_SW` | `VBUS_L0` | **`EPD_3V3_L3B`** — the e-paper panel's logic rail (FPC `J5`)                                                             | **`PYB_EPD_EN`**          | [M5IOE1](../../m5stack/m5ioe1/README.md) **`PYG3`** = `M5IOE1_PIN_3`, enum value **2**                | `R23` = 1 MΩ/1 % | `C16`, `C17`, `C20` = 10 µF/10 V |
+| 4   | **`U9`** | —       | `VBUS_L0` | **`3V3_L2_LoRa`** — the Stamp LoRa-1262 module (`U14`, sheet 4)                                                           | **`PYG2_LoRa_EN`**        | ⚠ **M5PM1 `U7` pin 20**, `G2_WAKEin(INT0/2)_IRQout_ADC` — _not_ the M5IOE1, despite the `PYG` prefix | `R26` = 1 MΩ/1 % | `C22`, `C23` = 10 µF/10 V        |
 
 All three switched instances use an identical **1 MΩ enable pull-down**, so an undriven or high-Z enable leaves the rail off — the safe default, and consistent across the design. **[SCH]**
 
-> ⚠ **Instance 4's net name is misleading, and this is a systematic problem on this board.** `PYG2_LoRa_EN` uses the `PYG` prefix that M5Stack's documentation otherwise reserves for M5IOE1 pins, but the schematic wires it to the **M5PM1**. The firmware agrees with the schematic, not the prefix: `LORA_EN_PM1_PIN = M5PM1_GPIO_NUM_2` (`hal_lora.cpp:29`). **[SRC]** M5IOE1 `PYG2` is a *different* pin — the LoRa **antenna switch** (`hal_lora.cpp:31`). Two different chips, two different pins, one prefix.
+> ⚠ **Instance 4's net name is misleading, and this is a systematic problem on this board.** `PYG2_LoRa_EN` uses the `PYG` prefix that M5Stack's documentation otherwise reserves for M5IOE1 pins, but the schematic wires it to the **M5PM1**. The firmware agrees with the schematic, not the prefix: `LORA_EN_PM1_PIN = M5PM1_GPIO_NUM_2` (`hal_lora.cpp:29`). **[SRC]** M5IOE1 `PYG2` is a _different_ pin — the LoRa **antenna switch** (`hal_lora.cpp:31`). Two different chips, two different pins, one prefix.
 
 #### 4.2 `3V3_L0`'s enable was not resolved
 
@@ -157,12 +157,12 @@ ioe1.digitalWrite(M5IOE1_PIN_3, HIGH);     // EPD_3V3_L3B -> U5
 
 ## 7. Alternatives
 
-| Part | vs. SSP7615-33DFR | When |
-|---|---|---|
-| **[SGMicro SGM2036-3.3](../../sgmicro/sgm2036-3.3/README.md)** | Low-noise 3.3 V LDO, documented in this repository | Direct substitute class |
-| TI **TLV757P** / **TPS7A02** | 300 mA / 200 mA, **25 nA** I<sub>Q</sub> on the TPS7A02, excellent documentation | When quiescent current dominates and the vendor's documentation quality matters |
-| **[Joulwatt JW5712](../../joulwatt/jw5712/README.md)** buck | 600 mA switching, 360 nA I<sub>Q</sub>, needs an inductor | Higher current, where the LDO's dropout loss would be significant |
-| **[AW35122](../../awinic/aw35122/README.md)** load switch | Switches without regulating | When the downstream rail does not need its own regulation |
+| Part                                                           | vs. SSP7615-33DFR                                                                | When                                                                            |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **[SGMicro SGM2036-3.3](../../sgmicro/sgm2036-3.3/README.md)** | Low-noise 3.3 V LDO, documented in this repository                               | Direct substitute class                                                         |
+| TI **TLV757P** / **TPS7A02**                                   | 300 mA / 200 mA, **25 nA** I<sub>Q</sub> on the TPS7A02, excellent documentation | When quiescent current dominates and the vendor's documentation quality matters |
+| **[Joulwatt JW5712](../../joulwatt/jw5712/README.md)** buck    | 600 mA switching, 360 nA I<sub>Q</sub>, needs an inductor                        | Higher current, where the LDO's dropout loss would be significant               |
+| **[AW35122](../../awinic/aw35122/README.md)** load switch      | Switches without regulating                                                      | When the downstream rail does not need its own regulation                       |
 
 The PaperMono uses all three of those categories, and the split is instructive: **buck for the big load, LDOs for the quiet rails, load switches where the rail is just `3V3_L2` gated.** **[INF]**
 
@@ -199,18 +199,18 @@ Sourcing notes from this session:
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|---|
-| D1 | SSP7615 datasheet | Shanghai Siproin Microelectronics | primary | datasheet | <https://www.siproin.com/uploads/Datasheets/Pow_driver/LDO/SSP7615_DATASHEET_V1.3_E.pdf> | 2026-09-01 | **V1.3**, English, 13 pp, 1 064 586 B | Manufacturer identity, ordering-code decode, all electrical limits in §2, all three package pinouts in §3 | `artifacts/ssp7615-datasheet-v1.3-en.pdf` |
-| D2 | SSP7615 datasheet (second host, same document) | Siproin | authorized mirror | datasheet | <https://www.siproin-ic.com/wp-content/uploads/2024/07/SSP7615_DATASHEET_V1.3_E.pdf> | 2026-09-01 | V1.3 | Redundant recovery URL | not stored twice |
-| S1 | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack | primary | schematic | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | V0.6.2, 6 sheets | All four instances, rails, enable nets and passive values in §4 | `devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
-| S2 | PaperMono M5PM1/M5IOE1 power-management page | M5Stack | primary | official page | <https://docs.m5stack.com/en/arduino/papermono/m5pm1_m5ioe1> | 2026-09-01 | — | The "not a series structure" architecture statement; `setLdoEnable` / `ldoSetPowerHold` | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/pages/en-arduino-papermono-m5pm1_m5ioe1.html` |
-| S3 | `M5PaperMono-UserDemo/main/hal/hal_lora.cpp` | M5Stack | primary | repository | <https://github.com/m5stack/M5PaperMono-UserDemo> | 2026-09-01 | `main` @ `c1099107271d31a0678d661a896e2b04dbb331ea`, MIT | `LORA_EN_PM1_PIN = M5PM1_GPIO_NUM_2`, resolving the `PYG2` prefix conflict in §4.1 | `archive/devices/m5stack/papermono/artifacts/source-snapshots/M5PaperMono-UserDemo/` |
+| ID  | Title                                          | Publisher                         | Class             | Medium        | URL                                                                                      | Retrieved  | Version                                                  | Establishes                                                                                               | Local path                                                                                                       |
+| --- | ---------------------------------------------- | --------------------------------- | ----------------- | ------------- | ---------------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| D1  | SSP7615 datasheet                              | Shanghai Siproin Microelectronics | primary           | datasheet     | <https://www.siproin.com/uploads/Datasheets/Pow_driver/LDO/SSP7615_DATASHEET_V1.3_E.pdf> | 2026-09-01 | **V1.3**, English, 13 pp, 1 064 586 B                    | Manufacturer identity, ordering-code decode, all electrical limits in §2, all three package pinouts in §3 | `artifacts/ssp7615-datasheet-v1.3-en.pdf`                                                                        |
+| D2  | SSP7615 datasheet (second host, same document) | Siproin                           | authorized mirror | datasheet     | <https://www.siproin-ic.com/wp-content/uploads/2024/07/SSP7615_DATASHEET_V1.3_E.pdf>     | 2026-09-01 | V1.3                                                     | Redundant recovery URL                                                                                    | not stored twice                                                                                                 |
+| S1  | `PaperMono_SCH_V0.6.2_20260522.pdf`            | M5Stack                           | primary           | schematic     | <https://docs.m5stack.com/en/core/PaperMono>                                             | 2026-09-01 | V0.6.2, 6 sheets                                         | All four instances, rails, enable nets and passive values in §4                                           | `devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf`                                |
+| S2  | PaperMono M5PM1/M5IOE1 power-management page   | M5Stack                           | primary           | official page | <https://docs.m5stack.com/en/arduino/papermono/m5pm1_m5ioe1>                             | 2026-09-01 | —                                                        | The "not a series structure" architecture statement; `setLdoEnable` / `ldoSetPowerHold`                   | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/pages/en-arduino-papermono-m5pm1_m5ioe1.html` |
+| S3  | `M5PaperMono-UserDemo/main/hal/hal_lora.cpp`   | M5Stack                           | primary           | repository    | <https://github.com/m5stack/M5PaperMono-UserDemo>                                        | 2026-09-01 | `main` @ `c1099107271d31a0678d661a896e2b04dbb331ea`, MIT | `LORA_EN_PM1_PIN = M5PM1_GPIO_NUM_2`, resolving the `PYG2` prefix conflict in §4.1                        | `archive/devices/m5stack/papermono/artifacts/source-snapshots/M5PaperMono-UserDemo/`                             |
 
 **Local artifacts**
 
-| File | Bytes | SHA-256 | Pages |
-|---|---:|---|---:|
-| `artifacts/ssp7615-datasheet-v1.3-en.pdf` | 1 064 586 | `5ca4f994acdfaaba7532d3fdd656ffe3d040272148006a63340c5eb4e0d79830` | 13 |
+| File                                      |     Bytes | SHA-256                                                            | Pages |
+| ----------------------------------------- | --------: | ------------------------------------------------------------------ | ----: |
+| `artifacts/ssp7615-datasheet-v1.3-en.pdf` | 1 064 586 | `5ca4f994acdfaaba7532d3fdd656ffe3d040272148006a63340c5eb4e0d79830` |    13 |
 
 **Method note.** D1 validated as `%PDF`, 13 pages, text layer intact. LCSC was tried first and rejected: `datasheet.lcsc.com` / `www.lcsc.com/datasheet/...` return **HTTP 200 with `text/html`** for `.pdf` URLs. **Check the `%PDF` magic bytes, never the status code.**

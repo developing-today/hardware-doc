@@ -11,13 +11,8 @@
     "url": "https://github.com/m5stack/M5Cardputer.git"
   },
   "version": "1.1.1",
-  "frameworks": [
-    "arduino"
-  ],
-  "platforms": [
-    "espressif32",
-    "native"
-  ],
+  "frameworks": ["arduino"],
+  "platforms": ["espressif32", "native"],
   "headers": "M5Cardputer.h",
   "dependencies": {
     "M5Unified": "*",

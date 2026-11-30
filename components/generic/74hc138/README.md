@@ -16,26 +16,26 @@ eight column lines is pulled low, and the MCU reads the row lines to see which k
 
 ## Key capabilities
 
-| Property | Value |
-|---|---|
-| Function | 3-to-8 decoder, **active-low** outputs |
-| Enables | `/E1`, `/E2` active low; `E3` active high |
-| Supply | 2–6 V (HC family); **3.3 V** on the boards here |
-| Package | SOIC-16 / TSSOP-16, 16 pins |
+| Property          | Value                                                                            |
+| ----------------- | -------------------------------------------------------------------------------- |
+| Function          | 3-to-8 decoder, **active-low** outputs                                           |
+| Enables           | `/E1`, `/E2` active low; `E3` active high                                        |
+| Supply            | 2–6 V (HC family); **3.3 V** on the boards here                                  |
+| Package           | SOIC-16 / TSSOP-16, 16 pins                                                      |
 | Propagation delay | tens of ns at 3.3 V — irrelevant beside the firmware's `digitalWrite()` overhead |
 
 ## Pinout as fitted (read from the M5Stack schematic)
 
-| Pin | Name | Pin | Name |
-|---|---|---|---|
-| 1 | `A0` | 16 | `VCC` |
-| 2 | `A1` | 15 | `/Y0` |
-| 3 | `A2` | 14 | `/Y1` |
-| 4 | `/E1` | 13 | `/Y2` |
-| 5 | `/E2` | 12 | `/Y3` |
-| 6 | `E3` | 11 | `/Y4` |
-| 7 | `/Y7` | 10 | `/Y5` |
-| 8 | `GND` | 9 | `/Y6` |
+| Pin | Name  | Pin | Name  |
+| --- | ----- | --- | ----- |
+| 1   | `A0`  | 16  | `VCC` |
+| 2   | `A1`  | 15  | `/Y0` |
+| 3   | `A2`  | 14  | `/Y1` |
+| 4   | `/E1` | 13  | `/Y2` |
+| 5   | `/E2` | 12  | `/Y3` |
+| 6   | `E3`  | 11  | `/Y4` |
+| 7   | `/Y7` | 10  | `/Y5` |
+| 8   | `GND` | 9   | `/Y6` |
 
 This is the standard industry pinout; the M5Stack symbol matches it.
 
@@ -45,20 +45,20 @@ This is the standard industry pinout; the M5Stack symbol matches it.
 
 [`devices/m5stack/cardputer-v1.0`](../../../devices/m5stack/cardputer-v1.0/README.md) ·
 [`devices/m5stack/cardputer-v1.1`](../../../devices/m5stack/cardputer-v1.1/README.md)
-*(the two boards share one published schematic file, SHA-256 `6016c1fe…`)*
+_(the two boards share one published schematic file, SHA-256 `6016c1fe…`)_
 
 Designator **U7**, on the keyboard sheet. It is the **entire** keyboard scanner: there is no
 dedicated keypad controller on these boards.
 
-| Signal | Connection |
-|---|---|
-| `A0` (pin 1) | **G8** |
-| `A1` (pin 2) | **G9** |
-| `A2` (pin 3) | **G11** |
-| `/E1`, `/E2` (pins 4, 5) | **GND** — permanently enabled |
-| `E3` (pin 6) | **+3.3 V** — permanently enabled |
-| `/Y0`…`/Y7` | through **22 Ω 1 %** series resistors **R34…R27** to the matrix nets `Y0`…`Y7` |
-| `VCC` / `GND` | +3.3 V / GND |
+| Signal                   | Connection                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| `A0` (pin 1)             | **G8**                                                                         |
+| `A1` (pin 2)             | **G9**                                                                         |
+| `A2` (pin 3)             | **G11**                                                                        |
+| `/E1`, `/E2` (pins 4, 5) | **GND** — permanently enabled                                                  |
+| `E3` (pin 6)             | **+3.3 V** — permanently enabled                                               |
+| `/Y0`…`/Y7`              | through **22 Ω 1 %** series resistors **R34…R27** to the matrix nets `Y0`…`Y7` |
+| `VCC` / `GND`            | +3.3 V / GND                                                                   |
 
 The seven **sense** lines (`G13, G15, G3, G4, G5, G6, G7`) go straight to the MCU as
 `INPUT_PULLUP`; the pressed key pulls one low when its column is selected.
@@ -83,15 +83,15 @@ maths are algebraically equivalent, is at
 
 ## Practical notes
 
-* **No debounce, no FIFO, no interrupt.** Everything is firmware's problem, and the scan is
+- **No debounce, no FIFO, no interrupt.** Everything is firmware's problem, and the scan is
   fully synchronous: eight `set_output()` + seven `digitalRead()` per `update()`.
-* **No diodes in the Cardputer matrix**, so ghosting is possible on three-key combinations that
+- **No diodes in the Cardputer matrix**, so ghosting is possible on three-key combinations that
   form a rectangle. The vendor driver reports all pressed coordinates and does not attempt to
   detect ghosts.
-* The **22 Ω series resistors** are current-limiting/edge-softening on the drive lines, not
+- The **22 Ω series resistors** are current-limiting/edge-softening on the drive lines, not
   pull-ups. They are shared with the ADV design, which is a strong hint the matrix sub-sheet was
   copied wholesale.
-* Because the outputs are **active low**, an unenabled or floating decoder leaves all columns
+- Because the outputs are **active low**, an unenabled or floating decoder leaves all columns
   high and the keyboard simply reports nothing.
 
 ## Substitutes
@@ -102,7 +102,7 @@ eventually took.
 
 ## Gaps
 
-* **No datasheet retained**, and no manufacturer identified — the schematic value is the generic
+- **No datasheet retained**, and no manufacturer identified — the schematic value is the generic
   family number. Any vendor's HC138 datasheet applies; none was fetched in this pass.
-* Package, temperature grade and actual manufacturer on the fitted part: **unknown**. A board
+- Package, temperature grade and actual manufacturer on the fitted part: **unknown**. A board
   photograph of U7's top marking would settle it.

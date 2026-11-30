@@ -1,7 +1,7 @@
 # PaperMono windowed (rectangular partial) refresh — who has it
 
 > The M5Stack PaperMono panel driver gained RAM-window addressing on **2026-08-26**.
-> Whether *your* build has it depends entirely on which `freeink-sdk` commit your
+> Whether _your_ build has it depends entirely on which `freeink-sdk` commit your
 > firmware pins — and the four known consumers do not agree.
 >
 > Mined **2026-09-20** from the cloned SDK history and the four consumer gitlinks.
@@ -22,20 +22,20 @@ check. Both were written 2026-09-02.
 
 **Both were wrong in the same direction.** The feature had merged a week before
 either was written. This page records what actually happened, because the
-consequence — *a fork can silently lack a panel capability upstream has* — is the
+consequence — _a fork can silently lack a panel capability upstream has_ — is the
 generally useful finding, not the specific commit.
 
 ## What landed, and when
 
-| Field | Value |
-|---|---|
-| Commit | `4327a6d887b1c60b758d13e89ede263fe0da5147` — "Add PaperMono window refresh support" |
-| Author | **Henry Li** (`MagicCube`) |
-| Authored | 2026-08-26T13:19:03+08:00 |
-| Merge commit | `9a6f7d1a1fcdf93bcf4f299353dc99a65e8a6e1d` |
-| Pull request | **#58**, branch `MagicCube/codex/papermono-window-refresh` |
-| Merged by | Justin Mitchell, 2026-08-26T09:28:53-04:00 |
-| Diff | `PaperMonoDriver.cpp` **+139/−4**, `PaperMonoDriver.h` **+7** — 2 files, +142/−4 |
+| Field        | Value                                                                               |
+| ------------ | ----------------------------------------------------------------------------------- |
+| Commit       | `4327a6d887b1c60b758d13e89ede263fe0da5147` — "Add PaperMono window refresh support" |
+| Author       | **Henry Li** (`MagicCube`)                                                          |
+| Authored     | 2026-08-26T13:19:03+08:00                                                           |
+| Merge commit | `9a6f7d1a1fcdf93bcf4f299353dc99a65e8a6e1d`                                          |
+| Pull request | **#58**, branch `MagicCube/codex/papermono-window-refresh`                          |
+| Merged by    | Justin Mitchell, 2026-08-26T09:28:53-04:00                                          |
+| Diff         | `PaperMonoDriver.cpp` **+139/−4**, `PaperMonoDriver.h` **+7** — 2 files, +142/−4    |
 
 The author of the patch and the author of the third-party demo repo that still
 carries it as a local patch are **the same person**. This was not an
@@ -47,10 +47,10 @@ Four SSD1677 RAM-addressing commands, previously absent from the driver
 (`libs/display/FreeInkDisplay/src/driver/PaperMonoDriver.cpp:15-18` at SDK HEAD
 `24003795`):
 
-| Constant | Opcode | Role |
-|---|---|---|
-| `CMD_SET_RAM_X_RANGE` | `0x44` | X window bounds |
-| `CMD_SET_RAM_Y_RANGE` | `0x45` | Y window bounds |
+| Constant                | Opcode | Role              |
+| ----------------------- | ------ | ----------------- |
+| `CMD_SET_RAM_X_RANGE`   | `0x44` | X window bounds   |
+| `CMD_SET_RAM_Y_RANGE`   | `0x45` | Y window bounds   |
 | `CMD_SET_RAM_X_COUNTER` | `0x4E` | X address counter |
 | `CMD_SET_RAM_Y_COUNTER` | `0x4F` | Y address counter |
 
@@ -72,8 +72,8 @@ known baseline. The driver seeds both full planes once before the first windowed
 update and then re-seeds only each window's own rectangle
 (`PaperMonoDriver.cpp:833-865`). It invalidates the flag on `begin()`, on
 `initController()`, and at three other points where the panel's RAM can no longer
-be trusted (`:201, :210, :343, :1074, :1137`), with the comment that a *"window
-update must not trust them until they are explicitly re-seeded"* (`:342`).
+be trusted (`:201, :210, :343, :1074, :1137`), with the comment that a _"window
+update must not trust them until they are explicitly re-seeded"_ (`:342`).
 
 Anyone implementing windowed refresh on another SSD1677 board should copy that
 invalidation discipline rather than just the four opcodes. Writing a window
@@ -85,20 +85,20 @@ against a stale baseline is the classic source of e-paper ghosting that
 `git merge-base --is-ancestor 4327a6d <pin>` against each gitlink
 (`executed-success`, 2026-09-20):
 
-| Consumer | Pinned `freeink-sdk` commit | Pin date | Windowed refresh? |
-|---|---|---|---|
-| `freeink-sdk` `main` HEAD | `24003795381a6c23630a26472ae3b06550333e71` | 2026-09-01 | **yes** |
-| [`crosspoint-reader`](../../applications/crosspoint-reader/README.md) `develop` | `68425f8eec1246a0be0c0f311540f60ad733fa76` | 2026-08-31 | **yes** |
-| `MagicCube/free-ink-on-paper-mono` | `df4a1b7b7be9f8ac75078b9fe6a2ea4e15639039` | 2026-08-24 | **no** — patched locally instead |
-| `uxjulia/CrossInk` | `1ff020263cd2202ea79ce3eb811f5ac8489b8cde` | 2026-08-07 | **no** |
-| `Free-Ink/freeink-reader` | `1dc8dfc6c689d3c57e49cc4ee0ae156362f0a34b` | 2026-07-08 | **no** |
+| Consumer                                                                        | Pinned `freeink-sdk` commit                | Pin date   | Windowed refresh?                |
+| ------------------------------------------------------------------------------- | ------------------------------------------ | ---------- | -------------------------------- |
+| `freeink-sdk` `main` HEAD                                                       | `24003795381a6c23630a26472ae3b06550333e71` | 2026-09-01 | **yes**                          |
+| [`crosspoint-reader`](../../applications/crosspoint-reader/README.md) `develop` | `68425f8eec1246a0be0c0f311540f60ad733fa76` | 2026-08-31 | **yes**                          |
+| `MagicCube/free-ink-on-paper-mono`                                              | `df4a1b7b7be9f8ac75078b9fe6a2ea4e15639039` | 2026-08-24 | **no** — patched locally instead |
+| `uxjulia/CrossInk`                                                              | `1ff020263cd2202ea79ce3eb811f5ac8489b8cde` | 2026-08-07 | **no**                           |
+| `Free-Ink/freeink-reader`                                                       | `1dc8dfc6c689d3c57e49cc4ee0ae156362f0a34b` | 2026-07-08 | **no**                           |
 
 **Upstream CrossPoint has it. CrossInk does not.** Neither repository contains a
 single line of code expressing that difference — it is entirely a function of the
 submodule pin. This is the concrete instance of the general hazard recorded in
 the [fork network analysis](../../ecosystems/crosspoint-freeink/fork-network.md#finding-6--forks-of-the-sdk-not-just-the-firmware):
-*a fork's behaviour can differ from upstream's without any fork-owned code
-differing.*
+_a fork's behaviour can differ from upstream's without any fork-owned code
+differing._
 
 It also means **a PaperMono bug report is not answerable without the reporter's
 SDK pin**, not merely their firmware version.
@@ -109,10 +109,10 @@ SDK pin**, not merely their firmware version.
 `symlink://.cache/freeink-sdk-patched/…` (`platformio.ini:49`), produced by
 applying its own patch. Tested 2026-09-20 (`executed-success`):
 
-| Target | `git apply --check` |
-|---|---|
-| SDK `main` HEAD `24003795` | **fails** — *"patch does not apply"*: the code is already present |
-| SDK `df4a1b7b` (that repo's own pin) | **succeeds** |
+| Target                               | `git apply --check`                                               |
+| ------------------------------------ | ----------------------------------------------------------------- |
+| SDK `main` HEAD `24003795`           | **fails** — _"patch does not apply"_: the code is already present |
+| SDK `df4a1b7b` (that repo's own pin) | **succeeds**                                                      |
 
 So the patch is not a divergence from upstream; it is an artefact of a pin that
 is **two days older than its own author's merge**. Bumping the submodule to any
@@ -121,8 +121,8 @@ unnecessary.
 
 ## Artifact
 
-| File | Bytes | SHA-256 |
-|---|---|---|
+| File                                                                                                     | Bytes  | SHA-256                                                            |
+| -------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------ |
 | [`artifacts/freeink-paper-mono-window-refresh.patch`](artifacts/freeink-paper-mono-window-refresh.patch) | 10 747 | `0bebaef2334e938e45ccd5a7ec196157ea97ee2d04ac5e2822c29e5b1341b7ec` |
 
 Retained in the repository despite being redundant against upstream, because it

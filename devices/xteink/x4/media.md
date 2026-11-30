@@ -4,12 +4,12 @@
 
 ## What was searched
 
-| Target | Where | Result |
-|---|---|---|
-| X4 teardown | Reddit, 1,798 posts, terms `xteink teardown`, `xteink teardown chip` | **None.** The two teardowns found are both **X3** |
-| X4 PCB photos | GitHub repo census (~200 repos) | None |
-| Vendor imagery | Shopify product record | **Product delisted** — the device's own images are gone with it |
-| FCC internal photos | not searched | No FCC ID known |
+| Target              | Where                                                                | Result                                                          |
+| ------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------- |
+| X4 teardown         | Reddit, 1,798 posts, terms `xteink teardown`, `xteink teardown chip` | **None.** The two teardowns found are both **X3**               |
+| X4 PCB photos       | GitHub repo census (~200 repos)                                      | None                                                            |
+| Vendor imagery      | Shopify product record                                               | **Product delisted** — the device's own images are gone with it |
+| FCC internal photos | not searched                                                         | No FCC ID known                                                 |
 
 ## The nearest available evidence
 
@@ -30,16 +30,16 @@ imagery was not archived while the listing was live.
 
 **Lesson for this knowledge base:** capture vendor product imagery at the time of
 first observation, because delisting removes it. The X4 Pro and X3 listings are
-live *now* and their images are enumerable from
+live _now_ and their images are enumerable from
 `vendors/xteink/artifacts/store-snapshots/2026-09-04/products-p1.json` (`products[].images[].src`).
 
 ## Recovery options
 
-| Route | Status |
-|---|---|
+| Route                                           | Status                                                                                               |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | Wayback Machine snapshot of the X4 product page | **Attempted and failed** — CDX timed out. Worth retrying with a longer timeout or `matchType=prefix` |
-| Community photos in Reddit posts | Many exist as Reddit-hosted images; **not enumerated** this session |
-| A new teardown | Nobody has posted one |
+| Community photos in Reddit posts                | Many exist as Reddit-hosted images; **not enumerated** this session                                  |
+| A new teardown                                  | Nobody has posted one                                                                                |
 
 ---
 
@@ -47,18 +47,17 @@ live *now* and their images are enumerable from
 
 The line(s) below, still present above and deliberately unedited, are **refuted**:
 
-> *line 12:* | FCC internal photos | not searched | No FCC ID known |
->
+> _line 12:_ | FCC internal photos | not searched | No FCC ID known |
 
 **Xteink is an FCC grantee.** Applicant **Shenzhen Xiaohu Xingtong Technology Co., Ltd.**, grantee code **`2BTR9`**, registered 2025-12-21, holding **five granted Original Equipment authorisations**:
 
-| FCC ID | Granted | Device |
-|---|---|---|
-| `2BTR9-X4L` | 2026-08-13 | XTEINK X4 Light |
-| `2BTR9-X4C` | 2026-07-20 | XTEINK X4 Classic |
-| `2BTR9-X4PRO` | 2026-06-16 | XTEINK X4 Pro |
-| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4 |
-| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3 |
+| FCC ID           | Granted    | Device            |
+| ---------------- | ---------- | ----------------- |
+| `2BTR9-X4L`      | 2026-08-13 | XTEINK X4 Light   |
+| `2BTR9-X4C`      | 2026-07-20 | XTEINK X4 Classic |
+| `2BTR9-X4PRO`    | 2026-06-16 | XTEINK X4 Pro     |
+| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4         |
+| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3         |
 
 The original finding confused **"no mark visible in a product photograph"** with **"no grant exists"**. Those are different claims, and only the first was tested.
 

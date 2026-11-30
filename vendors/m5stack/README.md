@@ -14,7 +14,7 @@ Information Technology Co., Ltd), Bao'an District, Shenzhen. Site ICP filing
 **`docs.m5stack.com` is not a JavaScript shell.** Plain `curl` plus an HTML-to-text pass
 gets you the complete page — spec tables, pin maps, code blocks, asset URLs, everything.
 
-*Live-verified 2026-09-01:*
+_Live-verified 2026-09-01:_
 
 ```bash
 curl -fsSL -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 \
@@ -39,24 +39,24 @@ returns one link per page.
 https://docs.m5stack.com/<lang>/<category>/<Product>
 ```
 
-| Category | Example |
-|---|---|
-| `core` | `/en/core/PaperMono`, `/en/core/PaperS3`, `/en/core/PaperColor` |
+| Category            | Example                                                               |
+| ------------------- | --------------------------------------------------------------------- |
+| `core`              | `/en/core/PaperMono`, `/en/core/PaperS3`, `/en/core/PaperColor`       |
 | `arduino/<product>` | `/en/arduino/papermono/program`, `/en/arduino/papermono/m5pm1_m5ioe1` |
-| `uiflow2/<product>` | `/en/uiflow2/papermono/program` |
+| `uiflow2/<product>` | `/en/uiflow2/papermono/program`                                       |
 
 **Slugs are forgiving about case, via redirect** — verified 2026-09-01:
 
-| Request | Result |
-|---|---|
-| `/en/core/PaperMono` | **200** |
-| `/en/core/papermono` | **302 → `/en/core/PaperMono`** |
-| `/en/core/papermono-lite`, `/en/core/coreink` | **302** to the CamelCase canonical form |
+| Request                                             | Result                                                   |
+| --------------------------------------------------- | -------------------------------------------------------- |
+| `/en/core/PaperMono`                                | **200**                                                  |
+| `/en/core/papermono`                                | **302 → `/en/core/PaperMono`**                           |
+| `/en/core/papermono-lite`, `/en/core/coreink`       | **302** to the CamelCase canonical form                  |
 | `/en/core/papermono_lite`, `/en/core/PaperMonoLite` | **404** — underscore and concatenated forms do not exist |
-| `/en/core/Paper` | **404** — the original M5Paper has no page at this slug |
+| `/en/core/Paper`                                    | **404** — the original M5Paper has no page at this slug  |
 
 So **use `curl -L`**, guess in lowercase, and expect a redirect rather than a match. But
-do **not** assume the *shape* is forgiving: only the canonical hyphenation exists.
+do **not** assume the _shape_ is forgiving: only the canonical hyphenation exists.
 
 Note the inconsistency: product slugs are CamelCase (`/core/PaperMono`) while tutorial
 paths are lowercase (`/arduino/papermono/`). Both are canonical.
@@ -67,24 +67,24 @@ Three language trees: **`/en/`**, **`/zh_CN/`**, **`/ja/`**.
 
 Verified mechanically across six PaperMono/Lite pages, 2026-09-01:
 
-| Check | Result |
-|---|---|
-| Table-row count | 89 / 89 / 89 — identical |
+| Check                                            | Result                                                                   |
+| ------------------------------------------------ | ------------------------------------------------------------------------ |
+| Table-row count                                  | 89 / 89 / 89 — identical                                                 |
 | Pin and signal tokens (`G\d+`, `PYG\d+`, `0x..`) | **empty symmetric difference** in all four language pairs, both products |
-| Numeric specs | identical in all three |
-| Asset URL sets | identical **modulo the delta below** |
+| Numeric specs                                    | identical in all three                                                   |
+| Asset URL sets                                   | identical **modulo the delta below**                                     |
 
 **The three languages are complete, faithful translations of each other** — including
 faithfully translating the vendor's own factual errors, which is itself the finding.
 
 > ## ⚠ The one substantive delta: `zh_CN` links Chinese-language datasheets the EN and ja pages omit
 >
-> | EN / ja page links | `zh_CN` page links instead |
-> |---|---|
-> | `1205/ST25R3916_EN.pdf` | **`1205/ST25R3916_ZH.pdf`** |
-> | `1207/M5PM1_Datasheet_EN.pdf` | **`1207/M5PM1_Datasheet_CN.pdf`** |
+> | EN / ja page links                  | `zh_CN` page links instead              |
+> | ----------------------------------- | --------------------------------------- |
+> | `1205/ST25R3916_EN.pdf`             | **`1205/ST25R3916_ZH.pdf`**             |
+> | `1207/M5PM1_Datasheet_EN.pdf`       | **`1207/M5PM1_Datasheet_CN.pdf`**       |
 > | `1210/IO_Expander_Datasheet_EN.pdf` | **`1210/IO_Expander_Datasheet_CN.pdf`** |
-> | `472/esp32-s3_datasheet_en.pdf` | `472/esp32-s3_datasheet_cn.pdf` |
+> | `472/esp32-s3_datasheet_en.pdf`     | `472/esp32-s3_datasheet_cn.pdf`         |
 >
 > **For M5Stack's own custom chips this is not a convenience, it is the primary source.**
 > The [M5PM1](../../components/m5stack/m5pm1/README.md) and
@@ -98,8 +98,8 @@ faithfully translating the vendor's own factual errors, which is itself the find
 > **Always fetch a product page in `zh_CN` as well as `en` and diff the asset URL sets.**
 > This is the single highest-value habit in this guide.
 
-*(A related non-finding, recorded so it is not re-investigated: the `zh_CN` package-size
-cell reads `113.2 x 69.6 x21.0mm` — a missing space, a typo, not a spec difference.)*
+_(A related non-finding, recorded so it is not re-investigated: the `zh_CN` package-size
+cell reads `113.2 x 69.6 x21.0mm` — a missing space, a typo, not a spec difference.)_
 
 ### 1.3 Per-page PDF renders
 
@@ -122,7 +122,7 @@ Live examples, 2026-09-01:
 Note the doubled `static/pdf/static/` — that is genuinely the path, not a typo.
 
 These are **large** (the PaperMono one is 15.3 MB, because it embeds every product image)
-and are a *render of the page*, not additional content. Useful as an immutable snapshot of
+and are a _render of the page_, not additional content. Useful as an immutable snapshot of
 what the page said on a given date; not a substitute for fetching the HTML.
 
 ## 2. Document hosting — two Aliyun OSS buckets
@@ -134,16 +134,16 @@ are used for different things.
 
 **Product-scoped assets.** The numeric folder is the **product id** in M5Stack's own CMS.
 
-| Product | id |
-|---|---|
-| PaperMono (C153) | **`1267`** |
+| Product                    | id         |
+| -------------------------- | ---------- |
+| PaperMono (C153)           | **`1267`** |
 | PaperMono-Lite (C153-LITE) | **`1268`** |
-| ST25R3916 (as a "product") | `1205` |
-| M5PM1 | `1207` |
-| M5IOE1 / IO Expander | `1210` |
-| SX1262 | `1177` |
-| RX8130CE | `1132` |
-| ESP32-S3 | `472` |
+| ST25R3916 (as a "product") | `1205`     |
+| M5PM1                      | `1207`     |
+| M5IOE1 / IO Expander       | `1210`     |
+| SX1262                     | `1177`     |
+| RX8130CE                   | `1132`     |
+| ESP32-S3                   | `472`      |
 
 Everything under a product id, real examples from `1267`:
 
@@ -162,7 +162,7 @@ Everything under a product id, real examples from `1267`:
 1267/C153-weight.jpg
 ```
 
-> ## ⚠ Assets for a variant may live under the *parent* product's folder
+> ## ⚠ Assets for a variant may live under the _parent_ product's folder
 >
 > **The PaperMono-Lite's EasyLoader is at `1267/C153-PaperMono-UserDemo_0x00.exe` — under
 > `1267` (PaperMono), not `1268` (Lite).** Both product pages link the identical binary.
@@ -179,8 +179,8 @@ Naming conventions observed:
 - `<SKU>_<Product>_<purpose>.pdf` — `C153_PaperMono_model_size.pdf`
 - `<Product>_SCH_V<x.y.z>_<YYYYMMDD>.pdf` — **`SCH`** for a full schematic
 - `<Product>_PRJ_V<x.y.z>_<YYYYMMDD>.pdf` — **`PRJ`** for a project export. The Lite's is
-  `PRJ` with **4 sheets** where the PaperMono's is `SCH` with **6**. *Different suffix,
-  different sheet count — do not assume a variant's "schematic" is equivalent.*
+  `PRJ` with **4 sheets** where the PaperMono's is `SCH` with **6**. _Different suffix,
+  different sheet count — do not assume a variant's "schematic" is equivalent._
 - Page renders: `<basename>_page_NN.png`
 - Datasheets: `<PART>_{EN,ZH,CN}.pdf`, `<part>_datasheet_{en,cn}.pdf` — **casing is
   inconsistent**, and `ZH` and `CN` are both used for Chinese
@@ -215,12 +215,12 @@ register and address evidence — richer than the documentation.
 
 For the PaperMono, five repositories mattered:
 
-| Repo | What it gives you |
-|---|---|
-| `M5PaperMono-UserDemo` | The factory firmware. A per-peripheral HAL declaring **every pin as a named constant** — the single best pin source |
-| `M5PaperMono-OTP-Demo` | Minimal driver, vendor-recommended over M5GFX |
-| `M5PM1`, `M5IOE1` | Dual Arduino/ESP-IDF drivers whose **headers are exhaustively commented bilingual register maps** — `M5PM1.h` is 136 KB and is effectively the datasheet |
-| `M5Unified`, `M5GFX` | Board autodetect, panel/touch/LED/power classes |
+| Repo                   | What it gives you                                                                                                                                        |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `M5PaperMono-UserDemo` | The factory firmware. A per-peripheral HAL declaring **every pin as a named constant** — the single best pin source                                      |
+| `M5PaperMono-OTP-Demo` | Minimal driver, vendor-recommended over M5GFX                                                                                                            |
+| `M5PM1`, `M5IOE1`      | Dual Arduino/ESP-IDF drivers whose **headers are exhaustively commented bilingual register maps** — `M5PM1.h` is 136 KB and is effectively the datasheet |
+| `M5Unified`, `M5GFX`   | Board autodetect, panel/touch/LED/power classes                                                                                                          |
 
 > **Two habits that paid off here:**
 >
@@ -229,7 +229,7 @@ For the PaperMono, five repositories mattered:
 >    complete and more current than the PDF datasheets.
 > 2. **Check `repos.json` / `dependencies.lock` for pinned commits.** M5Stack's demos
 >    **do not vendor** their dependencies — `repos.json` + `fetch_repos.py` clone ten
->    repos at pinned commits and apply local patches. Those pins are often *older* than
+>    repos at pinned commits and apply local patches. Those pins are often _older_ than
 >    the current branch heads, which means the shipped firmware is not built from anything
 >    you can check out. Diffing the pins against `HEAD` is how the M5GFX waveform
 >    replacement was found.
@@ -262,7 +262,7 @@ git -C M5_Hardware ls-tree -r --name-only HEAD | grep -oE 'C1[0-9]{2}' | sort -u
 **The product tree stops at C152 (`C152_StopWatch`) and contains no C153 entry.** The only
 Paper-family entries are `C139_PaperS3`, `C151_PaperColor` and `K049-B_Paper_v1.1`.
 
-The repository was pushed **2026-08-17**, *after* the PaperMono's 2026-08-10 firmware
+The repository was pushed **2026-08-17**, _after_ the PaperMono's 2026-08-10 firmware
 commit, so this is not simply publishing lag.
 
 > **The lesson generalises: absence from `M5_Hardware` does not mean a schematic was not
@@ -270,7 +270,7 @@ commit, so this is not simply publishing lag.
 > page and served from the OSS bucket (§2.1). **Check the product page's own asset list
 > before concluding a design file does not exist.**
 >
-> Consequence when it *is* absent: there is **no machine-readable netlist** to validate a
+> Consequence when it _is_ absent: there is **no machine-readable netlist** to validate a
 > pin map against, and the firmware becomes the primary machine-readable evidence. Clone
 > blobless (`--filter=blob:none --no-checkout`) — the full repo is ~128 MB and you only
 > need the tree.
@@ -279,21 +279,21 @@ commit, so this is not simply publishing lag.
 
 Firmware pages at `burner.m5stack.com/firmware/<id>/` are **React SPA shells** with an
 empty `<div id="root">` — a plain fetch gets you ~3 KB and the `og:` meta tags, nothing
-else. The `og:` tags are still useful: they revealed that the link labelled *"PaperMono
-Factory Reset Firmware"* is actually **"PaperMono UserDemo"**.
+else. The `og:` tags are still useful: they revealed that the link labelled _"PaperMono
+Factory Reset Firmware"_ is actually **"PaperMono UserDemo"**.
 
 The real content is behind a **public JSON API**, recovered by reversing the SPA bundle:
 
 ```js
-var Kn = `${`/api`.replace(/\/$/,``)}/v1`      // assets/http-ChO34QIa.js
+var Kn = `${`/api`.replace(/\/$/, ``)}/v1`; // assets/http-ChO34QIa.js
 ```
 
 > ## ⚠ `/api/v1/…` is public; `/api/…` is not
 >
-> | Endpoint | Result (2026-09-01) |
-> |---|---|
-> | `burner.m5stack.com/api/firmwares/{id}` | **HTTP 401** `{"msg":"请先登录"}` — "please log in first" |
-> | **`burner.m5stack.com/api/v1/firmwares/{id}`** | **HTTP 200, full JSON, no auth** |
+> | Endpoint                                       | Result (2026-09-01)                                       |
+> | ---------------------------------------------- | --------------------------------------------------------- |
+> | `burner.m5stack.com/api/firmwares/{id}`        | **HTTP 401** `{"msg":"请先登录"}` — "please log in first" |
+> | **`burner.m5stack.com/api/v1/firmwares/{id}`** | **HTTP 200, full JSON, no auth**                          |
 >
 > The `/v1` segment is the whole difference. Getting a 401 here does **not** mean the
 > resource is private.
@@ -340,26 +340,26 @@ uncommitted tree, therefore not reproducible from any published commit.
 
 ### 5.1 ⚠ Soft gaps: `/en/certification` and `/en/product_i2c_addr` return 200 with zero matches
 
-These two site-wide reference pages are **incomplete**, and they fail *silently* — HTTP
+These two site-wide reference pages are **incomplete**, and they fail _silently_ — HTTP
 200, full valid content, other products present, your product simply absent.
 
-| Page | Bytes | PaperMono / C153 matches |
-|---|---:|---|
-| `docs.m5stack.com/en/certification` | 382,669 | **0** |
-| `docs.m5stack.com/en/product_i2c_addr` | 312,908 | **0** |
+| Page                                   |   Bytes | PaperMono / C153 matches |
+| -------------------------------------- | ------: | ------------------------ |
+| `docs.m5stack.com/en/certification`    | 382,669 | **0**                    |
+| `docs.m5stack.com/en/product_i2c_addr` | 312,908 | **0**                    |
 
 The second is remarkable: the PaperMono carries **seven** documented I²C devices and
 appears in neither the table nor its index.
 
-**These are soft *gaps*, not soft 404s.** The page is real, complete and correctly served;
+**These are soft _gaps_, not soft 404s.** The page is real, complete and correctly served;
 the product is missing from it. Distinguish the two, because the response looks identical:
 
 - **Soft 404** → the page is a generic template standing in for something that does not
   exist.
-- **Soft gap** → the page is genuine and other products *are* present; yours is not.
+- **Soft gap** → the page is genuine and other products _are_ present; yours is not.
 
 The test is a **positive control**: search the same page for a product you know is listed.
-Here, `/en/product_i2c_addr` *does* list `M5PM1 (0x6e)` for **StickS3 (K150)** — which
+Here, `/en/product_i2c_addr` _does_ list `M5PM1 (0x6e)` for **StickS3 (K150)** — which
 both proved the page was intact and independently corroborated the M5PM1's address.
 
 **Never report "no certification found" without that control.** With it, "no FCC/CE/TELEC
@@ -370,17 +370,17 @@ failed search — which is exactly what it is for the PaperMono.
 
 `shop.m5stack.com` is Shopify. Guessed product handles return a **generic 404 template**:
 
-| Probe | HTTP | Bytes | SHA-256 |
-|---|---:|---:|---|
-| `/products/papermono` | 404 | **389,759** | `b363da8d68a78dd8…` |
-| `/products/m5stack-papermono` | 404 | **389,759** | `0856732748738d0a…` |
-| `/products/papermono-lite` | 404 | **389,759** | `b5e831b296344a44…` |
+| Probe                         | HTTP |       Bytes | SHA-256             |
+| ----------------------------- | ---: | ----------: | ------------------- |
+| `/products/papermono`         |  404 | **389,759** | `b363da8d68a78dd8…` |
+| `/products/m5stack-papermono` |  404 | **389,759** | `0856732748738d0a…` |
+| `/products/papermono-lite`    |  404 | **389,759** | `b5e831b296344a44…` |
 
 **Exactly 389,759 bytes each — and three different hashes.** The template carries a
 per-request nonce. So:
 
 - **Hash-based 404 detection does not work here.** Neither does content-length alone, at
-  least not as a *positive* identifier without a known-404 baseline.
+  least not as a _positive_ identifier without a known-404 baseline.
 - The HTTP status is correct (404), so **trust the status code** — the trap is only for
   tooling that ignores status and fingerprints bodies.
 
@@ -418,11 +418,11 @@ That is how three distinct "launch" dates were disentangled for the PaperMono: S
 M5Stack's own NodeBB forum — where owner reports appear first — is **not searchable
 unauthenticated**:
 
-| Endpoint | Result (2026-09-01) |
-|---|---|
+| Endpoint                              | Result (2026-09-01)                 |
+| ------------------------------------- | ----------------------------------- |
 | `/api/search?term=<q>&in=titlesposts` | **401** `{"code":"not-authorised"}` |
-| `/search?term=<q>` | **302** to login |
-| **`/api/recent`** | **200**, open — returned 198 topics |
+| `/search?term=<q>`                    | **302** to login                    |
+| **`/api/recent`**                     | **200**, open — returned 198 topics |
 
 `/api/recent` is the only open window and only covers a recent slice. **A negative result
 from the vendor forum is therefore "no determination possible", not "nothing exists"** —
@@ -431,11 +431,11 @@ say so explicitly rather than implying an absence you did not establish.
 ### 5.4 Documentation contradicts itself; expect it and record both sides
 
 M5Stack's pages for one product routinely disagree. On the PaperMono, ten distinct
-contradictions were found *within vendor material*, including:
+contradictions were found _within vendor material_, including:
 
 - Prose says an interrupt is active-high; the code on the **same page** sets
   `BMI2_INT_ACTIVE_LOW`.
-- One tutorial page names a *"reset button on the side"* that does not exist on the
+- One tutorial page names a _"reset button on the side"_ that does not exist on the
   schematic; two other pages and the spec table say power button.
 - One page requires a library the other page's build config omits.
 - A hazard note (the charger's I²C gate) appears **only** on the product page and not on
@@ -457,8 +457,8 @@ copy:
 
 - The mirrored **BMI270** datasheet is **five years behind Bosch's** current revision.
 - The mirrored **SSD1677** PDF has 46 pages but numbers itself `n/47`, its PDF Producer is
-  **`PDFill`** rather than a Solomon Systech export, and it is marked *"Advance
-  Information", Rev 1.0, Nov 2018*. Treat as a re-processed copy of a preliminary
+  **`PDFill`** rather than a Solomon Systech export, and it is marked _"Advance
+  Information", Rev 1.0, Nov 2018_. Treat as a re-processed copy of a preliminary
   document.
 - The **RX8130CE** register datasheet is mirrored **only in Chinese**.
 - The **DKE panel manual** has **no text layer at all** — see
@@ -470,7 +470,7 @@ copy:
   `Title: DATASHEET SEARCH SITE | WWW.ALLDATASHEET.COM` and
   `Author: Provided By ALLDATASHEET.COM(FREE DATASHEET DOWNLOAD SITE)` **in their PDF metadata**.
   M5Stack re-hosted an **aggregator's** copy, so the chain is two hops from the chip maker, and
-  the `ModDate` (2013 and 2019 respectively) dates the *re-wrap*, not the document.
+  the `ModDate` (2013 and 2019 respectively) dates the _re-wrap_, not the document.
   Worse, the NS4168 file's **cover logo is a distributor's**
   (深圳市永阜康科技有限公司 / Shenzhen Yongfukang Technology) and the supposed manufacturer's
   name appears **nowhere in its 15 pages** — see
@@ -481,7 +481,7 @@ copy:
 **Always prefer the original manufacturer's copy, and hash both.** Keep the M5Stack mirror
 anyway when it is the only accessible copy, and **label it as a mirror in the filename**.
 
-### 5.5.1 Connector drawings live under a *different product's* path
+### 5.5.1 Connector drawings live under a _different product's_ path
 
 The DinMeter's two connector drawings are served from **M5Dial's** documentation path, not
 DinMeter's:
@@ -505,32 +505,32 @@ orderable part is `DB2EK-2.54-02P-1-S`.
 
 Work through this per product; each line names where it is likely to live.
 
-| Class | Where | PaperMono result |
-|---|---|---|
-| Product page (spec table, PinMap, precautions) | `docs.m5stack.com/<lang>/core/<Product>` | ✅ |
-| **The same page in `zh_CN`** — for CN-only datasheet links | `/zh_CN/core/<Product>` | ✅ **found 4 CN-only datasheets** |
-| Arduino quick-start | `/en/arduino/<product>/program` | ✅ |
-| Per-feature Arduino API sub-pages | linked from the quick-start | ⚠ **14 enumerated, none fetched** |
-| Product-specific tutorial pages | `/en/arduino/<product>/<topic>` | ✅ `m5pm1_m5ioe1` |
-| UiFlow2 page | `/en/uiflow2/<product>/program` | ✅ but **empty of substance** |
-| Schematic | product page asset list → OSS `<id>/…_SCH_…pdf` | ✅ |
-| Mechanical drawing | OSS `<id>/…_model_size.pdf` | ✅ |
-| Component datasheets | product page "Datasheets" section | ✅ 7 listed |
-| Hardware design files (EDA source) | `github.com/m5stack/M5_Hardware` | ❌ **no C153 entry** (§3.2) |
-| Factory firmware source | `github.com/m5stack/<Product>-UserDemo` | ✅ |
-| Factory firmware binary | M5Burner API (§4) | ✅ |
-| EasyLoader | OSS `<id>/…_0x00.exe` — **check the parent id** | ✅ under `1267` |
-| Release date | `docs.m5stack.com/en/history` | ✅ 2026-08-20 |
-| SKU / price / stock | `shop.m5stack.com/search/suggest.json` then `<handle>.json` | ✅ |
-| Product index (all SKUs, variants) | `/en/products` | ✅ confirmed exactly two SKUs |
-| **Certification** | `/en/certification` **+ positive control** (§5.1), and probe `/resource/certification/<SKU>/…` | ❌ **verified absent** |
-| **I²C address table** | `/en/product_i2c_addr` **+ positive control** | ❌ **verified absent** |
-| Launch announcement | `shop.m5stack.com/blogs/news/…` | ✅ |
-| Community reports | `community.m5stack.com` — **auth-walled** (§5.3) | ⚠ no determination |
+| Class                                                      | Where                                                                                          | PaperMono result                   |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Product page (spec table, PinMap, precautions)             | `docs.m5stack.com/<lang>/core/<Product>`                                                       | ✅                                 |
+| **The same page in `zh_CN`** — for CN-only datasheet links | `/zh_CN/core/<Product>`                                                                        | ✅ **found 4 CN-only datasheets**  |
+| Arduino quick-start                                        | `/en/arduino/<product>/program`                                                                | ✅                                 |
+| Per-feature Arduino API sub-pages                          | linked from the quick-start                                                                    | ⚠ **14 enumerated, none fetched** |
+| Product-specific tutorial pages                            | `/en/arduino/<product>/<topic>`                                                                | ✅ `m5pm1_m5ioe1`                  |
+| UiFlow2 page                                               | `/en/uiflow2/<product>/program`                                                                | ✅ but **empty of substance**      |
+| Schematic                                                  | product page asset list → OSS `<id>/…_SCH_…pdf`                                                | ✅                                 |
+| Mechanical drawing                                         | OSS `<id>/…_model_size.pdf`                                                                    | ✅                                 |
+| Component datasheets                                       | product page "Datasheets" section                                                              | ✅ 7 listed                        |
+| Hardware design files (EDA source)                         | `github.com/m5stack/M5_Hardware`                                                               | ❌ **no C153 entry** (§3.2)        |
+| Factory firmware source                                    | `github.com/m5stack/<Product>-UserDemo`                                                        | ✅                                 |
+| Factory firmware binary                                    | M5Burner API (§4)                                                                              | ✅                                 |
+| EasyLoader                                                 | OSS `<id>/…_0x00.exe` — **check the parent id**                                                | ✅ under `1267`                    |
+| Release date                                               | `docs.m5stack.com/en/history`                                                                  | ✅ 2026-08-20                      |
+| SKU / price / stock                                        | `shop.m5stack.com/search/suggest.json` then `<handle>.json`                                    | ✅                                 |
+| Product index (all SKUs, variants)                         | `/en/products`                                                                                 | ✅ confirmed exactly two SKUs      |
+| **Certification**                                          | `/en/certification` **+ positive control** (§5.1), and probe `/resource/certification/<SKU>/…` | ❌ **verified absent**             |
+| **I²C address table**                                      | `/en/product_i2c_addr` **+ positive control**                                                  | ❌ **verified absent**             |
+| Launch announcement                                        | `shop.m5stack.com/blogs/news/…`                                                                | ✅                                 |
+| Community reports                                          | `community.m5stack.com` — **auth-walled** (§5.3)                                               | ⚠ no determination                |
 
 ## 7. Per-product procedure
 
-1. **Fetch the product page in `en` *and* `zh_CN`** (and `ja` if you want the third
+1. **Fetch the product page in `en` _and_ `zh_CN`** (and `ja` if you want the third
    control). Use `curl -L`; lowercase slugs 302 to CamelCase.
 2. **Extract every absolute URL from all language variants and diff the sets.** The CN
    delta is where vendor-only Chinese datasheets appear (§1.2).
@@ -558,16 +558,16 @@ Work through this per product; each line names where it is likely to live.
 
 ## 8. Rights and licensing observations
 
-| Material | Terms |
-|---|---|
-| **Source repositories** | **MIT**, "Copyright (c) 2026 M5Stack Technology CO LTD" (M5PM1's says 2025). `SPDX-License-Identifier: MIT` in file headers |
-| Schematics and mechanical drawings | **No stated licence.** Published openly on the product page; redistribution status `unknown` |
-| M5Stack-authored datasheets (M5PM1, M5IOE1) | Published by *Shenzhen Mingzhan Information Technology Co., Ltd*. No licence statement |
-| **Mirrored third-party datasheets** | **Keep their original manufacturers' terms.** Rehosting by M5Stack does not relicense them |
-| Firmware binaries | No stated terms; retrievable from a public API |
-| Product imagery | **Not licensed for redistribution.** This is why no product photograph is retained in the PaperMono record |
-| Documentation prose | Marketing copy; no stated licence |
-| ⚠ Bundled third-party code | **Check upstream licences separately.** The MIT-licensed PaperMono demo pins **RadioLib**, which is **LGPL-3.0 upstream**. Flagged, not resolved |
+| Material                                    | Terms                                                                                                                                            |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Source repositories**                     | **MIT**, "Copyright (c) 2026 M5Stack Technology CO LTD" (M5PM1's says 2025). `SPDX-License-Identifier: MIT` in file headers                      |
+| Schematics and mechanical drawings          | **No stated licence.** Published openly on the product page; redistribution status `unknown`                                                     |
+| M5Stack-authored datasheets (M5PM1, M5IOE1) | Published by _Shenzhen Mingzhan Information Technology Co., Ltd_. No licence statement                                                           |
+| **Mirrored third-party datasheets**         | **Keep their original manufacturers' terms.** Rehosting by M5Stack does not relicense them                                                       |
+| Firmware binaries                           | No stated terms; retrievable from a public API                                                                                                   |
+| Product imagery                             | **Not licensed for redistribution.** This is why no product photograph is retained in the PaperMono record                                       |
+| Documentation prose                         | Marketing copy; no stated licence                                                                                                                |
+| ⚠ Bundled third-party code                 | **Check upstream licences separately.** The MIT-licensed PaperMono demo pins **RadioLib**, which is **LGPL-3.0 upstream**. Flagged, not resolved |
 
 ## 9. Products documented with this guide
 
@@ -586,29 +586,29 @@ M5Stack mirrors, which has its own retrieval trap.
 
 ## 10. Change log
 
-| Date | Change |
-|---|---|
+| Date       | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 2026-09-01 | Guide created during the PaperMono (C153) pass. Established: `docs.m5stack.com` is server-rendered HTML (not an SPA); lowercase slugs 302 to CamelCase while underscore/concatenated forms 404; the three language trees are faithful translations **except** that `zh_CN` links CN-only datasheets for M5Stack's own custom chips; the two OSS buckets and the numeric-product-id scheme (PaperMono = `1267`), including variant assets living under the parent id; the `static/pdf/static/<lang>/…` per-page renders; the M5Burner `/api/v1` public API versus the 401 on `/api`, and the numeric CDN object name that does not match `binFileName`; `M5_Hardware` stops at C152 with no C153 entry as of 2026-08-17, so absence there proves nothing; `/en/certification` and `/en/product_i2c_addr` are soft **gaps** requiring a positive control; Shopify 404s are 389,759 bytes with a **per-request hash**, defeating hash-based detection; `community.m5stack.com` search is 401 auth-walled. |
 
 ---
 
 ## 11. Findings added by the DinMeter (K134 / K134-V11) pass — 2026-09-04
 
-*Appended 2026-09-04. Nothing above was altered. Everything below was live-probed on that date,
+_Appended 2026-09-04. Nothing above was altered. Everything below was live-probed on that date,
 with negative controls, during the pass that produced
 [`devices/m5stack/dinmeter`](../../devices/m5stack/dinmeter/README.md) and
-[`devices/m5stack/dinmeter-v1.1`](../../devices/m5stack/dinmeter-v1.1/README.md).*
+[`devices/m5stack/dinmeter-v1.1`](../../devices/m5stack/dinmeter-v1.1/README.md)._
 
 ### 11.1 ⚠ The single biggest trap: M5Stack re-serves old assets under new product names
 
 **Hash every artifact at acquisition time. This trap is invisible any other way.**
 
-| Asset | v1.0 URL | v1.1 URL | SHA-256 |
-|---|---|---|---|
-| DinMeter schematic | `…/500/DIN_Meter_v1.0.pdf` | `…/1211/K134-V11_DIN_Meter_v1.0_2025_11_25_17_15_58.pdf` | **identical** `03ec3353…6e4c070` |
-| DinMeter structure STL | `Products/K134_DinMeter/…/DinMeter.stl` | `Products/K134-V11_DinMeter_v1.1/…/DinMeter_v1.1.stl` | **identical** `90f04d6a…` |
-| Stamp structure STL | `Products/S007_Stamp-S3/…/Stamp-S3.stl` | `Products/S007-V033_Stamp-S3A/…/Stamp-S3A.stl` | **identical** `f72c1af2…` |
-| DinMeter dimension drawing | `…/1211/K134-din_meter_asm_v1.pdf` | **the same URL** | — |
+| Asset                      | v1.0 URL                                | v1.1 URL                                                 | SHA-256                          |
+| -------------------------- | --------------------------------------- | -------------------------------------------------------- | -------------------------------- |
+| DinMeter schematic         | `…/500/DIN_Meter_v1.0.pdf`              | `…/1211/K134-V11_DIN_Meter_v1.0_2025_11_25_17_15_58.pdf` | **identical** `03ec3353…6e4c070` |
+| DinMeter structure STL     | `Products/K134_DinMeter/…/DinMeter.stl` | `Products/K134-V11_DinMeter_v1.1/…/DinMeter_v1.1.stl`    | **identical** `90f04d6a…`        |
+| Stamp structure STL        | `Products/S007_Stamp-S3/…/Stamp-S3.stl` | `Products/S007-V033_Stamp-S3A/…/Stamp-S3A.stl`           | **identical** `f72c1af2…`        |
+| DinMeter dimension drawing | `…/1211/K134-din_meter_asm_v1.pdf`      | **the same URL**                                         | —                                |
 
 Three different products, two different SKUs each, and in every case the same bytes. Note the
 v1.1 schematic's own filename contains `_v1.0_`.
@@ -616,7 +616,7 @@ v1.1 schematic's own filename contains `_v1.0_`.
 **What it licenses you to conclude:** the vendor has published no revision-specific
 documentation. **Not** that the hardware is unchanged.
 
-**Method:** `sha256sum` everything on download, and diff hashes across revision pairs *before*
+**Method:** `sha256sum` everything on download, and diff hashes across revision pairs _before_
 writing anything. Two `sha256sum` invocations produced three of that pass's central findings.
 
 ### 11.2 ⚠ `m5stack-doc` bucket paths are numeric product ids — and they are not the SKU
@@ -633,15 +633,15 @@ page rather than guessing.
 
 ### 11.3 Product-page id patterns — verified, with negative controls
 
-| Probe | Result |
-|---|---|
-| `/en/core/M5DinMeter` | **200** ← the v1.0 page |
-| `/en/core/DinMeter` | **404** ← the obvious guess is wrong |
-| `/en/core/DinMeter_v1.1` | **200** ← the v1.1 page uses a *different* naming convention from v1.0 |
-| `/en/core/StampS3` | **200** |
-| `/en/stamp/StampS3` | **404** |
-| `/en/stamp/{Stamp-S3A,M5StampS3,stamps3,StampS3A}` | **404** ×4 |
-| `/en/core/Stamp-S3A` | **200** |
+| Probe                                              | Result                                                                 |
+| -------------------------------------------------- | ---------------------------------------------------------------------- |
+| `/en/core/M5DinMeter`                              | **200** ← the v1.0 page                                                |
+| `/en/core/DinMeter`                                | **404** ← the obvious guess is wrong                                   |
+| `/en/core/DinMeter_v1.1`                           | **200** ← the v1.1 page uses a _different_ naming convention from v1.0 |
+| `/en/core/StampS3`                                 | **200**                                                                |
+| `/en/stamp/StampS3`                                | **404**                                                                |
+| `/en/stamp/{Stamp-S3A,M5StampS3,stamps3,StampS3A}` | **404** ×4                                                             |
+| `/en/core/Stamp-S3A`                               | **200**                                                                |
 
 **Two lessons.** (1) Core modules live under `/en/core/`, **not** `/en/stamp/` — despite
 `/en/stamp/` existing and hosting other Stamp products. (2) M5Stack does **not** use one naming
@@ -650,12 +650,12 @@ convention per product family: `M5DinMeter` for v1.0 but `DinMeter_v1.1` for v1.
 
 ### 11.4 ✅ `sitemap.xml` is the reliable enumeration route — the `/en/products` index is not
 
-| Probe | Result |
-|---|---|
-| `https://docs.m5stack.com/sitemap.xml` | **200**, 499 000 B, **5 703 `<loc>` entries** |
-| `https://docs.m5stack.com/en/sitemap.xml` | **404** |
-| `https://docs.m5stack.com/sitemap_index.xml` | **404** |
-| `https://docs.m5stack.com/en/products` | **200**, 565 615 B — but a **JavaScript shell** containing **no product links** in the served HTML |
+| Probe                                        | Result                                                                                             |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `https://docs.m5stack.com/sitemap.xml`       | **200**, 499 000 B, **5 703 `<loc>` entries**                                                      |
+| `https://docs.m5stack.com/en/sitemap.xml`    | **404**                                                                                            |
+| `https://docs.m5stack.com/sitemap_index.xml` | **404**                                                                                            |
+| `https://docs.m5stack.com/en/products`       | **200**, 565 615 B — but a **JavaScript shell** containing **no product links** in the served HTML |
 
 The `/en/products` index that appears to list every product is useless to a fetcher. The
 sitemap has everything.
@@ -664,22 +664,25 @@ sitemap has everything.
 curl -sS -A "$UA" https://docs.m5stack.com/sitemap.xml \
 | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | grep -i '<product-name>'
 ```
+
 Filtering for `Din` returned **6** URLs and immediately exposed the two page-id conventions plus
 the 9 `/en/arduino/m5dinmeter/*` tutorial pages and 1 `/en/uiflow2/m5dinmeter/program`.
 
-### 11.5 ✅ Product-page content *is* in the served HTML — but only from `id="document"`
+### 11.5 ✅ Product-page content _is_ in the served HTML — but only from `id="document"`
 
 Consistent with §1. The pages are Nuxt/Vue shells whose content is nonetheless server-rendered
 inside a `<div id="document">`. Naive tag-stripping over the whole document yields ~5 KB of
 navigation chrome and loses the specification table.
 
 **Slice from the anchor first**, then strip:
+
 ```python
 i = raw.find('id="document"'); seg = raw[i:] if i > 0 else raw
 seg = re.sub(r'(?is)<script\b.*?</script>', ' ', seg)
 seg = re.sub(r'(?i)</(p|div|tr|li|h[1-6]|table|td|th)>', '\n', seg)
 seg = html.unescape(re.sub(r'(?s)<[^>]+>', '', seg))
 ```
+
 This recovered the complete specification table, PinMap, Learn sections, datasheet list and
 product-comparison table from both DinMeter pages.
 
@@ -694,20 +697,20 @@ SKU or the product name — so §11.3's naming inconsistency propagates here.
 ⚠ **These are re-rendered per request**, so the bytes are not stable across fetches even when the
 content is. Do not use their hash as a change detector.
 
-### 11.7 ⚠ Chip datasheets are filed under *product* paths
+### 11.7 ⚠ Chip datasheets are filed under _product_ paths
 
 `https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/M5DinMeter/tp4057.pdf`
 
 The TP4057 is a chip, not a DinMeter part — yet M5Stack files its datasheet under the board's
 directory. Likewise the DinMeter's DC-terminal and battery-socket datasheets are served from
-**`…/products/core/M5Dial/…`**, a *different product's* path.
+**`…/products/core/M5Dial/…`**, a _different product's_ path.
 
 **Consequences for a fetcher:** (a) a chip datasheet may only exist under some unrelated board's
 directory, so search the rendered page's links rather than guessing a `datasheet/` path; (b) when
 filing locally, ignore the vendor's path and file by **what the document describes**.
 
 Also confirmed: the Stamp-S3A page links `…/datasheet/Stamp/**S007 StampS3**/MUN3CAD01-SC.pdf`
-— the *predecessor's* directory — and that part is not on the Stamp-S3A schematic at all (§11.9).
+— the _predecessor's_ directory — and that part is not on the Stamp-S3A schematic at all (§11.9).
 
 ### 11.8 ⚠ Shopify serves JPEG bytes under `.webp` URLs
 
@@ -739,6 +742,7 @@ Gives: `title`, `variants[].sku`, `price` (integer cents), `available`, `created
 `published_at`, `tags`, `weight`, product and variant ids.
 
 **Two high-value behaviours:**
+
 - **M5Stack prefixes discontinued titles with `[EOL]`.** `"[EOL] M5Stack Din Meter w/ M5StampS3"`,
   `"[EOL] M5Stamp ESP32S3 Module"`. This is the cleanest lifecycle signal the vendor emits
   anywhere — it appears on **no documentation page**.
@@ -750,9 +754,11 @@ Gives: `title`, `variants[].sku`, `price` (integer cents), `available`, `created
 was recovered from a third-party README (`bmorcelli/Launcher`), not from M5Stack.
 
 **Enumerate slugs instead of guessing**, with the brackets percent-encoded:
+
 ```bash
 curl -sS -A "$UA" 'https://shop.m5stack.com/search/suggest.json?q=din+meter&resources%5Btype%5D=product&resources%5Blimit%5D=10'
 ```
+
 A raw `[` makes curl fail with `curl: (3) bad range in position 70`.
 
 ### 11.11 ✅ Altium marker layer in M5Stack schematics — and its double-draw trap
@@ -762,8 +768,8 @@ M5Stack publishes Altium PDFs carrying an invisible marker layer (`CO<designator
 used for PaperMono; two additions from this pass:
 
 1. **Altium draws the marker layer twice at identical coordinates.** Without glyph deduplication
-   the two copies interleave and `PIJ10101` extracts as `PPIIJJ110011` — *human-legible and
-   wrong*, the most dangerous kind of extraction failure. **Deduplicate on rounded
+   the two copies interleave and `PIJ10101` extracts as `PPIIJJ110011` — _human-legible and
+   wrong_, the most dangerous kind of extraction failure. **Deduplicate on rounded
    `(x0, y0, x1, y1, char)` before grouping glyphs into words.**
 2. **On a host with no poppler**, `pdfminer.six` (pure Python) works and can emit
    `pdftotext -bbox`-compatible XML. `pymupdf` installs but fails to import on NixOS
@@ -778,13 +784,14 @@ Reusable parser:
 curl -sS -H "Authorization: Bearer $(gh auth token)" \
   'https://api.github.com/repos/m5stack/M5_Hardware/git/trees/master?recursive=1'
 ```
+
 931 paths, **not truncated**, one call. Directory naming is `Products/<SKU>_<ProductName>/`, e.g.
 `Products/K134_DinMeter/`, `Products/K134-V11_DinMeter_v1.1/`, `Products/S007-V033_Stamp-S3A/`.
 
 Contrary to §3's PaperMono finding that the repo stops at C152: **it does carry DinMeter and
 Stamp entries**, so its coverage is patchy by product rather than by date. Check, do not assume.
 
-Most products get **only** `Structures/*.stl`. KiCad footprints exist for a *subset*
+Most products get **only** `Structures/*.stl`. KiCad footprints exist for a _subset_
 (`Stamp-S3-SMD`, `Stamp-S3-DIP`, `Stamp-S3_PIN1.27_Socket`, `Stamp-S3_PIN2.54_DIP`) — and
 notably **no `Stamp-S3A` footprint at all**, which is itself evidence for footprint compatibility.
 The repository has **no `LICENSE` file** (checked 2026-09-04).
@@ -797,13 +804,13 @@ ESP32-S3-specific build break, and resolved an ambiguity in M5Stack's own pin ta
 M5Unified source — none of which appears in M5Stack's documentation.
 
 **Check it for every M5Stack board.** Caveat: its headers cite M5Stack's PinMap as its source, so
-where it merely restates that table it is a *reproduction*, not independent corroboration.
+where it merely restates that table it is a _reproduction_, not independent corroboration.
 
 ### 11.14 ⚠ `community.m5stack.com` remains auth-walled — confirmed again
 
-| Probe | Result |
-|---|---|
-| `…/api/search?term=<x>&in=titlesposts` | **HTTP 401** — `{"status":{"code":"not-authorised",…}}` |
+| Probe                                           | Result                                                                |
+| ----------------------------------------------- | --------------------------------------------------------------------- |
+| `…/api/search?term=<x>&in=titlesposts`          | **HTTP 401** — `{"status":{"code":"not-authorised",…}}`               |
 | `…/search?term=<x>&in=titlesposts` (browser UA) | **200**, but a NodeBB **JS shell** with no results in the served HTML |
 
 Independently confirms §5. **Rotating User-Agents must not be attempted** — this is
@@ -820,6 +827,6 @@ to bypass access controls. Treat M5Stack forum threads as a **blocked** source a
 
 ### 11.16 Change log addendum
 
-| Date | Change |
-|---|---|
-| 2026-09-04 | Appended §11 during the DinMeter (K134 / K134-V11) pass. New: the re-served-asset trap and the hash-everything rule; `m5stack-doc` numeric ids for six more products; page-id naming is inconsistent *within* a product family, with `/en/stamp/` 404 negative controls; `sitemap.xml` works while `/en/products` is a link-free JS shell; the `id="document"` slicing recipe; per-page PDF renders confirmed on a second family and shown to be non-byte-stable; chip datasheets filed under unrelated *product* paths; Shopify serving JPEG under `.webp`; specification rows carried over unedited between generations; shop `.js` as the lifecycle source with the **`[EOL]` title prefix** and unpredictable slugs; the Altium **double-draw** glyph trap and the `pdfminer.six`-on-NixOS workaround; `M5_Hardware` coverage patchy by product, not by date, and no `Stamp-S3A` footprint; `esp-board-manager` as a superior technical source; forum 401 re-confirmed. |
+| Date       | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-09-04 | Appended §11 during the DinMeter (K134 / K134-V11) pass. New: the re-served-asset trap and the hash-everything rule; `m5stack-doc` numeric ids for six more products; page-id naming is inconsistent _within_ a product family, with `/en/stamp/` 404 negative controls; `sitemap.xml` works while `/en/products` is a link-free JS shell; the `id="document"` slicing recipe; per-page PDF renders confirmed on a second family and shown to be non-byte-stable; chip datasheets filed under unrelated _product_ paths; Shopify serving JPEG under `.webp`; specification rows carried over unedited between generations; shop `.js` as the lifecycle source with the **`[EOL]` title prefix** and unpredictable slugs; the Altium **double-draw** glyph trap and the `pdfminer.six`-on-NixOS workaround; `M5_Hardware` coverage patchy by product, not by date, and no `Stamp-S3A` footprint; `esp-board-manager` as a superior technical source; forum 401 re-confirmed. |

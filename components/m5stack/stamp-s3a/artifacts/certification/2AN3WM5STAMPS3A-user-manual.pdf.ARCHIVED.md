@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `components/m5stack/stamp-s3a/artifacts/certification/2AN3WM5STAMPS3A-user-manual.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/components/m5stack/stamp-s3a/artifacts/certification/2AN3WM5STAMPS3A-user-manual.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 2,308,121 B (2.20 MiB) |
-| SHA-256 | `e9056d899bdd6cda96095105baae754c440e9a8cf32bd48499d027a58c5c9cd1` |
-| FCC ID | **`2AN3WM5STAMPS3A`** |
-| Exhibit type | **Users Manual** |
-| Exhibit title, as filed | User Manual |
-| FCC document id | 8045295 |
-| Upstream publication date | 2025-02-13 |
-| Grant date | 2025-02-13 |
-| Equipment class | M5StampS3A, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Dongguan Yaxu (AiT) Technology Limited |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `components/m5stack/stamp-s3a/artifacts/certification/2AN3WM5STAMPS3A-user-manual.pdf`                                                                                   |
+| Archived to               | `/home/user/repo-archive/hardware-doc/components/m5stack/stamp-s3a/artifacts/certification/2AN3WM5STAMPS3A-user-manual.pdf`                                              |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 2,308,121 B (2.20 MiB)                                                                                                                                                   |
+| SHA-256                   | `e9056d899bdd6cda96095105baae754c440e9a8cf32bd48499d027a58c5c9cd1`                                                                                                       |
+| FCC ID                    | **`2AN3WM5STAMPS3A`**                                                                                                                                                    |
+| Exhibit type              | **Users Manual**                                                                                                                                                         |
+| Exhibit title, as filed   | User Manual                                                                                                                                                              |
+| FCC document id           | 8045295                                                                                                                                                                  |
+| Upstream publication date | 2025-02-13                                                                                                                                                               |
+| Grant date                | 2025-02-13                                                                                                                                                               |
+| Equipment class           | M5StampS3A, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                 |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Dongguan Yaxu (AiT) Technology Limited                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

@@ -12,17 +12,17 @@ project**, not a standalone sketch.
 
 ## Queries
 
-| # | Service | Query / method | Results | Disposition |
-|---|---|---|---|---|
-| 1 | GitHub | `search/repositories?q=org:Xinyuan-LilyGO+K230` | 4 | all cataloged |
-| 2 | GitHub | Full org listing (254 repos), filtered `k230\|k256\|canmv\|kendryte` | 4 | same 4; no others |
-| 3 | GitHub tree | `T-Display-K230` @ `bb831ab…` recursive, 624 blobs | ~50 launcher modules | cataloged by function |
-| 4 | GitHub tree | `T-Display-K230-nRF52840` @ `4646a72…`, 32 blobs | 1 firmware project + tools | cataloged |
-| 5 | GitHub tree | `T-Display-K230-nRF9151` @ `ed4ecbe…`, 40 blobs | 2 firmware profiles | cataloged |
-| 6 | GitHub | `kendryte/k230_docs` tree | ~15 demo/tutorial documents | cataloged as chip-level, not board-level |
-| 7 | GitHub | `oreboot/oreboot`, `intx82/k230-debian`, `kendryte/canmv_k230`, `sipeed/MaixPy` | 4 | cataloged; **none has a board profile** |
-| 8 | Reddit | 3 searches + 4 thread fetches | 1 announced project (Meshtastic UI), 1 tool (`kendryte_boot`) | cataloged, no repository located |
-| 9 | CNX-Software | site search `K230` | 5, **none about this board** | rejected — wrong product |
+| #   | Service      | Query / method                                                                  | Results                                                       | Disposition                              |
+| --- | ------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------- |
+| 1   | GitHub       | `search/repositories?q=org:Xinyuan-LilyGO+K230`                                 | 4                                                             | all cataloged                            |
+| 2   | GitHub       | Full org listing (254 repos), filtered `k230\|k256\|canmv\|kendryte`            | 4                                                             | same 4; no others                        |
+| 3   | GitHub tree  | `T-Display-K230` @ `bb831ab…` recursive, 624 blobs                              | ~50 launcher modules                                          | cataloged by function                    |
+| 4   | GitHub tree  | `T-Display-K230-nRF52840` @ `4646a72…`, 32 blobs                                | 1 firmware project + tools                                    | cataloged                                |
+| 5   | GitHub tree  | `T-Display-K230-nRF9151` @ `ed4ecbe…`, 40 blobs                                 | 2 firmware profiles                                           | cataloged                                |
+| 6   | GitHub       | `kendryte/k230_docs` tree                                                       | ~15 demo/tutorial documents                                   | cataloged as chip-level, not board-level |
+| 7   | GitHub       | `oreboot/oreboot`, `intx82/k230-debian`, `kendryte/canmv_k230`, `sipeed/MaixPy` | 4                                                             | cataloged; **none has a board profile**  |
+| 8   | Reddit       | 3 searches + 4 thread fetches                                                   | 1 announced project (Meshtastic UI), 1 tool (`kendryte_boot`) | cataloged, no repository located         |
+| 9   | CNX-Software | site search `K230`                                                              | 5, **none about this board**                                  | rejected — wrong product                 |
 
 ## Explicitly not done
 

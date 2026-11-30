@@ -5,10 +5,10 @@
 
 ## Capability summary
 
-| Channel | GPIO | Colour | LEDC channel |
-|---|---:|---|---:|
-| `frontlight.gpio` | **8** | cool / white | 4 |
-| `frontlight.gpioWarm` | **9** | warm | 5 |
+| Channel               |  GPIO | Colour       | LEDC channel |
+| --------------------- | ----: | ------------ | -----------: |
+| `frontlight.gpio`     | **8** | cool / white |            4 |
+| `frontlight.gpioWarm` | **9** | warm         |            5 |
 
 Both **active-HIGH** — driving a pin high lights that LED; init drives it LOW
 (off) and brightness raises duty.
@@ -18,6 +18,7 @@ Config: `FrontlightConfig{8, 25000, 10, true, 9}` — **25 kHz, 10-bit**.
 ## API
 
 `FrontlightManager` mixes the two channels:
+
 - `setBrightness()` — total level
 - `setColorTemperature()` — warm/cool split
 
@@ -26,10 +27,10 @@ Stock persists the state in NVS as `lightWarmValue`, `lightColdValue`, `lightCT`
 
 ## A version conflict, resolved
 
-| Source | Frequency | Resolution |
-|---|---|---|
-| Original board bring-up dump | **10 kHz** | — |
-| Stock **7.0.8** | **25 kHz** | 10-bit |
+| Source                       | Frequency  | Resolution |
+| ---------------------------- | ---------- | ---------- |
+| Original board bring-up dump | **10 kHz** | —          |
+| Stock **7.0.8**              | **25 kHz** | 10-bit     |
 
 Same GPIO pair, same active-high polarity. The SDK follows the **directly
 recovered 7.0.8 value (25 kHz / 10-bit)**. This PWM change is independent of the
@@ -49,5 +50,5 @@ waveform, not the frontlight**. The refresh routines never touch LEDC. See
 
 ## Status
 
-`hardware-confirmed` — *"driving each pin high lights that LED"*, identities
+`hardware-confirmed` — _"driving each pin high lights that LED"_, identities
 "nailed down".

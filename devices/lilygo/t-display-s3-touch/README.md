@@ -18,15 +18,15 @@ Shared artifacts: [`../t-display-s3-shared/`](../t-display-s3-shared/README.md).
 
 ## What is different
 
-| | Base | **Touch** |
-|---|---|---|
-| Panel | 1.9″ IPS, no digitiser | 1.9″ IPS **with a bonded capacitive digitiser** |
-| Touch controller | none | **Hynitron CST816S** (early) **or CST328** (later) |
-| I²C address | — | **`0x15`** (CST816S) / **`0x1A`** (CST328) |
-| GPIO16 (`TOUCH_INT`) | fitted pull-up, otherwise unused | touch interrupt |
-| GPIO21 (`TOUCH_RES`) | free | touch reset |
-| Price | USD 9.04 | **USD 12.61** (+3.57) |
-| Build flag | irrelevant | **`-DTOUCH_MODULES_CST_MUTUAL`** (CST328) or `-DTOUCH_MODULES_CST_SELF` (CST816S) |
+|                      | Base                             | **Touch**                                                                         |
+| -------------------- | -------------------------------- | --------------------------------------------------------------------------------- |
+| Panel                | 1.9″ IPS, no digitiser           | 1.9″ IPS **with a bonded capacitive digitiser**                                   |
+| Touch controller     | none                             | **Hynitron CST816S** (early) **or CST328** (later)                                |
+| I²C address          | —                                | **`0x15`** (CST816S) / **`0x1A`** (CST328)                                        |
+| GPIO16 (`TOUCH_INT`) | fitted pull-up, otherwise unused | touch interrupt                                                                   |
+| GPIO21 (`TOUCH_RES`) | free                             | touch reset                                                                       |
+| Price                | USD 9.04                         | **USD 12.61** (+3.57)                                                             |
+| Build flag           | irrelevant                       | **`-DTOUCH_MODULES_CST_MUTUAL`** (CST328) or `-DTOUCH_MODULES_CST_SELF` (CST816S) |
 
 That is the entire delta. The touch controller is **on the panel flex**, not on the mainboard —
 which is why one schematic covers both, and why no touch-controller designator appears in the
@@ -80,13 +80,13 @@ The repo does hold Touch-specific mechanical files —
 
 ## Sources
 
-| ID | Source | Class | Retrieved | Establishes |
-|---|---|---|---|---|
-| T1 | `Xinyuan-LilyGO/T-Display-S3` README § *Supported Products* @ `ec889e7` | primary | 2026-09-07 | Touch is a variant of the same board, same schematic, same dimensions |
-| T2 | `platformio.ini` @ `ec889e7` | primary | 2026-09-07 | `-DTOUCH_MODULES_CST_MUTUAL` is the current default |
-| T3 | `datasheet/CST816S…pdf` + `datasheet/CST328…pdf` @ `ec889e7` | credible mirror | 2026-09-07 | two controller generations |
-| T4 | Store feed | primary | 2026-09-07 | SKUs and prices |
-| T5 | [Issue #125](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/125), [#168](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/168), [#156](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/156) | community | 2026-09-07 | the driver-flag failure, I²C NAK behaviour, ESP-IDF gap |
+| ID  | Source                                                                                                                                                                                                        | Class           | Retrieved  | Establishes                                                           |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | --------------------------------------------------------------------- |
+| T1  | `Xinyuan-LilyGO/T-Display-S3` README § _Supported Products_ @ `ec889e7`                                                                                                                                       | primary         | 2026-09-07 | Touch is a variant of the same board, same schematic, same dimensions |
+| T2  | `platformio.ini` @ `ec889e7`                                                                                                                                                                                  | primary         | 2026-09-07 | `-DTOUCH_MODULES_CST_MUTUAL` is the current default                   |
+| T3  | `datasheet/CST816S…pdf` + `datasheet/CST328…pdf` @ `ec889e7`                                                                                                                                                  | credible mirror | 2026-09-07 | two controller generations                                            |
+| T4  | Store feed                                                                                                                                                                                                    | primary         | 2026-09-07 | SKUs and prices                                                       |
+| T5  | [Issue #125](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/125), [#168](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/168), [#156](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/156) | community       | 2026-09-07 | the driver-flag failure, I²C NAK behaviour, ESP-IDF gap               |
 
 ## Gaps
 

@@ -22,14 +22,14 @@ appears anywhere on the sheet.
 
 ## The T-Display TF Shield
 
-| | |
-|---|---|
-| Product | **T-Display TF Shied** [sic], store handle `t-display-tf-shied` |
-| SKUs | `H609` (pin header) **USD 2.51** · `H610` (female header) **USD 2.38**, both in stock 2026-09-07 |
-| Interface | **1-bit SDMMC**: `CMD` GPIO13, `CLK` GPIO11, `D0` GPIO12 |
-| Mechanical drawing | `dimensions/SD-Shield.DXF` in the board repo @ `ec889e7` |
-| Vendor example | `examples/sd/` |
-| Component record | [`generic/micro-sd-sdmmc`](../../../../components/generic/micro-sd-sdmmc/README.md) |
+|                    |                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------ |
+| Product            | **T-Display TF Shied** [sic], store handle `t-display-tf-shied`                                  |
+| SKUs               | `H609` (pin header) **USD 2.51** · `H610` (female header) **USD 2.38**, both in stock 2026-09-07 |
+| Interface          | **1-bit SDMMC**: `CMD` GPIO13, `CLK` GPIO11, `D0` GPIO12                                         |
+| Mechanical drawing | `dimensions/SD-Shield.DXF` in the board repo @ `ec889e7`                                         |
+| Vendor example     | `examples/sd/`                                                                                   |
+| Component record   | [`generic/micro-sd-sdmmc`](../../../../components/generic/micro-sd-sdmmc/README.md)              |
 
 1-bit, not 4-bit. Expect a few MB/s, not tens.
 

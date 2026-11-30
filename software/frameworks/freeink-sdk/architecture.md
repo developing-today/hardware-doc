@@ -24,7 +24,7 @@ PaperMono demo consumes 10; `freeink-reader` consumes a handful.
 The caveat: **`libs/ui/FreeInkUI` is a framework** — it provides `FreeInkApp`, `Screen`,
 retained-ish composition and a widget set benchmarked against LVGL
 (`README.md:451-505`). It is optional and CrossPoint does not use it for rendering (see
-[CrossPoint architecture](../../applications/crosspoint-reader/architecture.md) §7). So the SDK is a library collection that *contains* an
+[CrossPoint architecture](../../applications/crosspoint-reader/architecture.md) §7). So the SDK is a library collection that _contains_ an
 optional UI framework.
 
 **Origin:** a June-2026 re-architecture derived from `open-x4-epaper/community-sdk` — see
@@ -49,7 +49,7 @@ Selecting none is a **compile error** (`BoardConfig.h:80-85`):
 #error "FreeInk: no device selected. Pass at least one -DFREEINK_DEVICE_<NAME> …"
 ```
 
-MCU family is *derived* from the device set and mixing families is also a compile error
+MCU family is _derived_ from the device set and mixing families is also a compile error
 (`BoardConfig.h:91-99`):
 
 ```cpp
@@ -82,8 +82,8 @@ compiles.
 
 `BoardConfig::ACTIVE` points at a `BoardProfile`; a consumer may call
 `BoardConfig::selectDevice(...)` after its own detection. The SDK deliberately **does not
-ship the detector** — `README.md:329-332`: *"the SDK doesn't ship a detector; X3/X4
-detection stays in the consumer"*. (In practice `libs/hardware/XteinkDetect` does supply
+ship the detector** — `README.md:329-332`: _"the SDK doesn't ship a detector; X3/X4
+detection stays in the consumer"_. (In practice `libs/hardware/XteinkDetect` does supply
 `freeink::selectXteinkDevice()` for the Xteink case, `README.md:133-142` — a documented
 convenience that slightly contradicts the "no detector" line. **Conflict recorded.**)
 
@@ -91,7 +91,7 @@ Boards enum at `BoardConfig.h:366-377+`.
 
 ### The `BoardProfile` struct — the single porting surface
 
-`BoardConfig.h:686-731+`. Everything device-specific is *data* in this struct:
+`BoardConfig.h:686-731+`. Everything device-specific is _data_ in this struct:
 
 ```cpp
 struct BoardProfile {
@@ -121,7 +121,7 @@ no change". That is an explicit backwards-compatibility discipline for profile e
 
 ### The stated invariant
 
-`README.md:104-118` — *"Nothing device-specific is hardcoded in generic code"*:
+`README.md:104-118` — _"Nothing device-specific is hardcoded in generic code"_:
 
 > files — facade, drivers, input, SD — key only off those derived flags and injected
 > config/hooks, **never a device name**. Board quirks that aren't plain config (e.g. an
@@ -132,13 +132,13 @@ no change". That is an explicit backwards-compatibility discipline for profile e
 
 ## 3. How this differs from CrossPoint's approach
 
-| | FreeInk SDK | CrossPoint `lib/hal/` |
-|---|---|---|
-| Purpose | portable multi-device hardware layer | thin adapters over the SDK for app convenience |
-| Device knowledge | `BoardProfile` data + capability macros | none — it consumes `BoardConfig::ACTIVE` |
-| Size | 130,278 code lines / 385 files | 16 files |
-| Selection | compile-time flags + runtime profile swap | inherits whatever the SDK resolved |
-| Panel drivers | 13 `PanelDriver` implementations | none |
+|                  | FreeInk SDK                               | CrossPoint `lib/hal/`                          |
+| ---------------- | ----------------------------------------- | ---------------------------------------------- |
+| Purpose          | portable multi-device hardware layer      | thin adapters over the SDK for app convenience |
+| Device knowledge | `BoardProfile` data + capability macros   | none — it consumes `BoardConfig::ACTIVE`       |
+| Size             | 130,278 code lines / 385 files            | 16 files                                       |
+| Selection        | compile-time flags + runtime profile swap | inherits whatever the SDK resolved             |
+| Panel drivers    | 13 `PanelDriver` implementations          | none                                           |
 
 CrossPoint's HAL is **not** a competing abstraction; it is a shim. The migration PR
 `crosspoint-reader@ebebc6f2` states the long-term intent is to delete even that:
@@ -174,6 +174,7 @@ firmware  ─calls─▶  EInkDisplay  (alias of freeink::FreeInkDisplay, the fa
 `M5OfficialDriver`, `PaperMonoDriver`, plus the `PanelDriver.h` interface.
 
 Key separations:
+
 - **Resolution is `BoardProfile` data**, never a driver constant (`README.md:801-806`).
 - **Waveforms/LUTs are an injected config struct**, e.g.
   `-DFREEINK_UC8253_X3_CONFIG=yourConfig` / `-DFREEINK_SSD1677_CONFIG=...`
@@ -242,6 +243,7 @@ lib_deps =
 
 Representative documented calls (all `not-tested` — I did not compile a consumer against
 them beyond CrossPoint's own build):
+
 - `freeink::selectXteinkDevice()`, `BoardConfig::selectDevice(...)`,
   `BoardConfig::ACTIVE`, `BoardConfig::holdPowerRails()`, `releaseSdRail()`
 - `applyXteinkDisplayController()`, `display.begin()`, `display.setDisplayX3()`,
@@ -256,27 +258,27 @@ them beyond CrossPoint's own build):
 
 ## 7. Language, build, runtime
 
-| Property | Value | Source |
-|---|---|---|
-| Language | **C++**, `-std=gnu++2a` (C++20) | `platformio.sample.ini:21` |
-| Exceptions | disabled (`-fno-exceptions`) | mirrors CrossPoint `platformio.ini:62` |
-| FreeInkUI subset | "freestanding C++17" | `README.md:481` |
-| Build system | PlatformIO, `framework = arduino` | `platformio.sample.ini:15-16` |
-| Platform | pioarduino `platform-espressif32` **55.03.37** (Arduino-ESP32 3.3.x / ESP-IDF 5.5.x) | `platformio.sample.ini:14-15` |
-| RTOS | FreeRTOS via Arduino-ESP32; the SDK creates no tasks of its own | `inferred` |
-| MCUs | ESP32-C3, ESP32-C61, ESP32-S3, classic ESP32 | `BoardConfig.h:91-97` |
-| CMake / ESP-IDF component | **none** — no `CMakeLists.txt`, no `idf_component.yml` | `executed-success`, `find` |
+| Property                  | Value                                                                                | Source                                 |
+| ------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------- |
+| Language                  | **C++**, `-std=gnu++2a` (C++20)                                                      | `platformio.sample.ini:21`             |
+| Exceptions                | disabled (`-fno-exceptions`)                                                         | mirrors CrossPoint `platformio.ini:62` |
+| FreeInkUI subset          | "freestanding C++17"                                                                 | `README.md:481`                        |
+| Build system              | PlatformIO, `framework = arduino`                                                    | `platformio.sample.ini:15-16`          |
+| Platform                  | pioarduino `platform-espressif32` **55.03.37** (Arduino-ESP32 3.3.x / ESP-IDF 5.5.x) | `platformio.sample.ini:14-15`          |
+| RTOS                      | FreeRTOS via Arduino-ESP32; the SDK creates no tasks of its own                      | `inferred`                             |
+| MCUs                      | ESP32-C3, ESP32-C61, ESP32-S3, classic ESP32                                         | `BoardConfig.h:91-97`                  |
+| CMake / ESP-IDF component | **none** — no `CMakeLists.txt`, no `idf_component.yml`                               | `executed-success`, `find`             |
 
 **Size** (`tokei`, excluding `.git`, `executed-success`):
 
-| Language | Files | Code |
-|---|---|---|
-| C | 27 | 36,603 |
-| C++ | 70 | 27,628 |
-| C Header | 174 | 26,711 |
-| SVG | 42 | 35,614 (vendored Lucide icons) |
-| Python | 10 | 1,525 |
-| **Total** | **385** | **130,278** |
+| Language  | Files   | Code                           |
+| --------- | ------- | ------------------------------ |
+| C         | 27      | 36,603                         |
+| C++       | 70      | 27,628                         |
+| C Header  | 174     | 26,711                         |
+| SVG       | 42      | 35,614 (vendored Lucide icons) |
+| Python    | 10      | 1,525                          |
+| **Total** | **385** | **130,278**                    |
 
 Repo size 3,447 KB (GitHub API). `BoardConfig.h` alone is **2,010 lines**.
 
@@ -289,7 +291,7 @@ exhausted — see [CrossPoint architecture](../../applications/crosspoint-reader
 `expat, hyphen-patterns, libunibreak, miniz, pngle, stb, tjpgd, unicode`;
 `libs/book/ContentProtection/{third_party,src/vendor}` likewise. The only git submodule is
 `libs/assets/Icons/lucide` → `lucide-icons/lucide` (`.gitmodules`). External libraries that
-are *fetched* (LovyanGFX/M5GFX, SdFat) are declared per-consumer-env, not by the SDK
+are _fetched_ (LovyanGFX/M5GFX, SdFat) are declared per-consumer-env, not by the SDK
 (`README.md:826-830`).
 
 ---
@@ -300,17 +302,17 @@ are *fetched* (LovyanGFX/M5GFX, SdFat) are declared per-consumer-env, not by the
 
 Last 200 commits on `main` (`executed-success`):
 
-| Author | Commits |
-|---|---|
-| **Justin Mitchell** | **148 (74 %)** |
-| winst0niuss | 9 |
-| Julia Nguyen | 9 |
-| Antoine Aflalo | 8 |
-| MarsTechHAN | 6 |
-| jpirnay | 3 |
-| Erica Jensen | 3 |
-| others (11) | ≤2 each |
-| **distinct authors** | **18** |
+| Author               | Commits        |
+| -------------------- | -------------- |
+| **Justin Mitchell**  | **148 (74 %)** |
+| winst0niuss          | 9              |
+| Julia Nguyen         | 9              |
+| Antoine Aflalo       | 8              |
+| MarsTechHAN          | 6              |
+| jpirnay              | 3              |
+| Erica Jensen         | 3              |
+| others (11)          | ≤2 each        |
+| **distinct authors** | **18**         |
 
 Span 2026-07-27 → 2026-09-01 (200 commits in ~5 weeks — high velocity).
 
@@ -340,22 +342,22 @@ library consumed by a handful of projects rather than by end users.
 flags and docs — `docs/eego-a4-support.md` — but no table row; **conflict recorded**,
 the table lags the macro list).
 
-| Device | MCU | Controller | Panel |
-|---|---|---|---|
-| Xteink X4 | ESP32-C3 | SSD1677 | 800×480 |
-| Xteink X3 | ESP32-C3 | UC8253 / UC8279d | 792×528 |
-| OnePage | ESP32-C61 | SSD1677 | 800×480 |
-| de-link | ESP32-S3 | SSD1677 | 800×480 |
-| M5Stack PaperColor | ESP32-S3 | ED2208 | 400×600 Spectra-6 colour |
-| Murphy M3 | ESP32-S3 | UC8253 | 240×416 |
-| LilyGo T5 S3 | ESP32-S3 | ED047TC1 raw parallel | 960×540 16-gray |
-| M5Paper v1.1 | ESP32 classic | IT8951E | 540×960 16-gray |
-| Sticky | ESP32-S3 | SSD1677 | 3.97" 800×480 |
-| Xteink X4 Pro | ESP32-S3 | SSD1677/UC8179/UC8279 auto | 800×480 |
-| Xteink X4 Classic | ESP32-S3 | SSD1677/UC8179/UC8279 auto | 800×480 |
-| **M5Stack Paper Mono** | ESP32-S3 | SSD1677 | 800×480 |
-| M5Stack PaperS3 | ESP32-S3 | ED047TC1 raw parallel | 960×540 16-gray |
-| (+ Murphy M4, eEGO A4) | ESP32-S3 | — | flags + docs only |
+| Device                 | MCU           | Controller                 | Panel                    |
+| ---------------------- | ------------- | -------------------------- | ------------------------ |
+| Xteink X4              | ESP32-C3      | SSD1677                    | 800×480                  |
+| Xteink X3              | ESP32-C3      | UC8253 / UC8279d           | 792×528                  |
+| OnePage                | ESP32-C61     | SSD1677                    | 800×480                  |
+| de-link                | ESP32-S3      | SSD1677                    | 800×480                  |
+| M5Stack PaperColor     | ESP32-S3      | ED2208                     | 400×600 Spectra-6 colour |
+| Murphy M3              | ESP32-S3      | UC8253                     | 240×416                  |
+| LilyGo T5 S3           | ESP32-S3      | ED047TC1 raw parallel      | 960×540 16-gray          |
+| M5Paper v1.1           | ESP32 classic | IT8951E                    | 540×960 16-gray          |
+| Sticky                 | ESP32-S3      | SSD1677                    | 3.97" 800×480            |
+| Xteink X4 Pro          | ESP32-S3      | SSD1677/UC8179/UC8279 auto | 800×480                  |
+| Xteink X4 Classic      | ESP32-S3      | SSD1677/UC8179/UC8279 auto | 800×480                  |
+| **M5Stack Paper Mono** | ESP32-S3      | SSD1677                    | 800×480                  |
+| M5Stack PaperS3        | ESP32-S3      | ED047TC1 raw parallel      | 960×540 16-gray          |
+| (+ Murphy M4, eEGO A4) | ESP32-S3      | —                          | flags + docs only        |
 
 ### M5Stack Paper Mono — the best-documented port
 
@@ -393,13 +395,14 @@ HEAD `34cc8794`, `main`, 10 commits, **single author (Henry Li)**, created 2026-
 **No LICENSE file** (GitHub API `license: null`) — default all-rights-reserved. Flag this
 before reusing any of it.
 
-What it is: **not** a reader. It is a UI/tooling demo. `README.md:1-20`: *"Its purpose is
-to prove that Loop Engineering for embedded UI is ready to use"* — an agent-driven workflow
+What it is: **not** a reader. It is a UI/tooling demo. `README.md:1-20`: _"Its purpose is
+to prove that Loop Engineering for embedded UI is ready to use"_ — an agent-driven workflow
 where a native preview CLI and the firmware "execute the same FreeInkUI screen code against
 the same 1-bit framebuffer model, orientation, fonts, and layout rules", making the result
 WYSIWYG.
 
 What it demonstrates (`README.md:22-34`, `not-tested`):
+
 - status bar with RX8130 time and M5PM1 battery / USB-power / charging telemetry
 - touch and physical-button interaction, light/dark theming
 - frontlight held off at boot, controlled only from an on-screen switch at 127/255
@@ -411,7 +414,7 @@ What it demonstrates (`README.md:22-34`, `not-tested`):
 (`src/fonts/inter-*.hpp`, `ndot57-*.hpp`) — so roughly **1,700 lines of real application
 code**. Screens are `today-screen`, `piano-screen`, `demo-app`, plus `refresh-scheduler`
 and `book-text-layout`. It consumes 10 SDK libraries (`platformio.ini:47-57`), including
-`FreeInkBook` and `FreeInkUI` — notably it *does* use FreeInkUI, unlike CrossPoint.
+`FreeInkBook` and `FreeInkUI` — notably it _does_ use FreeInkUI, unlike CrossPoint.
 
 **It patches the SDK.** `platformio.ini:49` points `EInkDisplay` at
 `symlink://.cache/freeink-sdk-patched/libs/display/FreeInkDisplay`, built by applying
@@ -426,16 +429,16 @@ window-addressing commands to `PaperMonoDriver.cpp` — `CMD_SET_RAM_X_RANGE (0x
 > was **wrong on the research date and is wrong now.** The change had already merged
 > upstream six days earlier:
 >
-> | Fact | Value |
-> |---|---|
-> | Upstream commit | `4327a6d887b1c60b758d13e89ede263fe0da5147` "Add PaperMono window refresh support" |
-> | Author | **Henry Li** — the same person who wrote `free-ink-on-paper-mono` |
-> | Authored / merged | 2026-08-26 |
-> | Merge commit | `9a6f7d1a1fcdf93bcf4f299353dc99a65e8a6e1d`, PR **#58** from `MagicCube/codex/papermono-window-refresh`, merged by Justin Mitchell |
-> | Upstream diff | same two files, **+142 / −4** |
+> | Fact              | Value                                                                                                                             |
+> | ----------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+> | Upstream commit   | `4327a6d887b1c60b758d13e89ede263fe0da5147` "Add PaperMono window refresh support"                                                 |
+> | Author            | **Henry Li** — the same person who wrote `free-ink-on-paper-mono`                                                                 |
+> | Authored / merged | 2026-08-26                                                                                                                        |
+> | Merge commit      | `9a6f7d1a1fcdf93bcf4f299353dc99a65e8a6e1d`, PR **#58** from `MagicCube/codex/papermono-window-refresh`, merged by Justin Mitchell |
+> | Upstream diff     | same two files, **+142 / −4**                                                                                                     |
 >
 > The local patch is **redundant against SDK `main`** — `git apply --check` against HEAD
-> `24003795` fails with *"patch does not apply"* because the code is already there, and
+> `24003795` fails with _"patch does not apply"_ because the code is already there, and
 > succeeds against `df4a1b7b`. The patch exists only because the repo pins an SDK commit
 > **two days older than its own author's upstream merge**.
 >
@@ -469,5 +472,5 @@ Scope is **ESP32-C3 / Xteink X4+X3 only** — a subset of FreeInk's 15 devices, 
 be a general device layer. The README carries an SEO comment on line 1.
 
 **Assessment:** a personal convenience wrapper, marketed as ecosystem infrastructure. It
-sits *above* freeink-sdk, not beside or below it, and adds no device support. Record it as
+sits _above_ freeink-sdk, not beside or below it, and adds no device support. Record it as
 peripheral.

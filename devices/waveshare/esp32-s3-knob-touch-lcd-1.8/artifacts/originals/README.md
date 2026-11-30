@@ -24,12 +24,12 @@ In every case the served `Content-Length` matched the local byte size exactly.
 
 ## The four original downloads, and where each is now
 
-| File | Bytes | SHA-256 | Upstream `Last-Modified` | Status |
-|---|---:|---|---|---|
-| `ESP32-S3-Knob-Touch-LCD-1.8-Demo.zip` | 68,704,748 | `11e382444fe93470fbe463829c1e0ebad5bdb5115fd2d72f6159cd7700015030` | Fri, 20 Jun 2025 09:19:41 GMT | **archived 2026-08-24** |
-| `ESP32-S3-Knob-Touch-LCD-1.8-14.jpg` | 66,538 | — | — | present |
-| `ESP32-S3-Knob-Touch-LCD-1.8-BIN.zip` | 2,032,893 | `7d29fc1fb356059f7291eccd74bfb5c9fa7538998bc3f5ff811cd87f04c1691c` | Thu, 19 Jun 2025 12:56:40 GMT | **archived 2026-08-24** |
-| `ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip` | 672,290 | `baa5ac1bf75fbbd86a8135b123ff498bd7db4a5c68184481db6b82cadbaca0e5` | Thu, 19 Jun 2025 12:56:40 GMT | **archived 2026-08-24** |
+| File                                        |      Bytes | SHA-256                                                            | Upstream `Last-Modified`      | Status                  |
+| ------------------------------------------- | ---------: | ------------------------------------------------------------------ | ----------------------------- | ----------------------- |
+| `ESP32-S3-Knob-Touch-LCD-1.8-Demo.zip`      | 68,704,748 | `11e382444fe93470fbe463829c1e0ebad5bdb5115fd2d72f6159cd7700015030` | Fri, 20 Jun 2025 09:19:41 GMT | **archived 2026-08-24** |
+| `ESP32-S3-Knob-Touch-LCD-1.8-14.jpg`        |     66,538 | —                                                                  | —                             | present                 |
+| `ESP32-S3-Knob-Touch-LCD-1.8-BIN.zip`       |  2,032,893 | `7d29fc1fb356059f7291eccd74bfb5c9fa7538998bc3f5ff811cd87f04c1691c` | Thu, 19 Jun 2025 12:56:40 GMT | **archived 2026-08-24** |
+| `ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip` |    672,290 | `baa5ac1bf75fbbd86a8135b123ff498bd7db4a5c68184481db6b82cadbaca0e5` | Thu, 19 Jun 2025 12:56:40 GMT | **archived 2026-08-24** |
 
 Direct URLs:
 
@@ -51,11 +51,11 @@ member-by-member:
 - Filename sets are identical except for **three documented ASCII renames**, applied because the
   originals carry Chinese filenames that are not portable
 
-| Original ZIP member | Renamed on disk to |
-|---|---|
-| `.../SensorLib/datasheet/CHSC5816触控芯片使用说明V1-20221114.pdf` | `CHSC5816-touch-controller-datasheet-v1-20221114.pdf` |
-| `.../SensorLib/datasheet/海栎创触摸芯片移植手册-v3.5-20220701(1).pdf` | `hynitron-touch-driver-guide-v3.5-20220701.pdf` |
-| `.../SensorLib/datasheet/环境光与接近传感器应用与选型.pdf` | `ambient-light-and-proximity-sensor-selection.pdf` |
+| Original ZIP member                                                   | Renamed on disk to                                    |
+| --------------------------------------------------------------------- | ----------------------------------------------------- |
+| `.../SensorLib/datasheet/CHSC5816触控芯片使用说明V1-20221114.pdf`     | `CHSC5816-touch-controller-datasheet-v1-20221114.pdf` |
+| `.../SensorLib/datasheet/海栎创触摸芯片移植手册-v3.5-20220701(1).pdf` | `hynitron-touch-driver-guide-v3.5-20220701.pdf`       |
+| `.../SensorLib/datasheet/环境光与接近传感器应用与选型.pdf`            | `ambient-light-and-proximity-sensor-selection.pdf`    |
 
 This means the ZIP and the extracted tree are **intentional duplication** — roughly 66 MiB of the
 repository is the same content stored twice.

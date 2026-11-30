@@ -29,8 +29,8 @@ cannot share one I²C bus.** Worth knowing before designing one in alongside ano
 
 ## Artifacts
 
-| File | Bytes | SHA-256 | Source | Retrieved | Version |
-|---|---|---|---|---|---|
+| File                                                                                               | Bytes   | SHA-256                                                            | Source                                                        | Retrieved  | Version   |
+| -------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------ | ------------------------------------------------------------- | ---------- | --------- |
 | [`artifacts/shtc3-datasheet-waveshare-mirror.pdf`](artifacts/shtc3-datasheet-waveshare-mirror.pdf) | 928 256 | `d315fe3d00282ece1d8901c0936f8bcbaa87b159bcd0e71f9002d1f03b57a8f1` | `https://files.waveshare.com/wiki/common/SHTC3_Datasheet.pdf` | 2026-09-01 | `unknown` |
 
 **Waveshare's mirror, not Sensirion's own copy** — labelled as such. Sensirion

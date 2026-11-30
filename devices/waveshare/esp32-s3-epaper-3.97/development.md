@@ -6,16 +6,16 @@
 
 ## Target summary
 
-| Field | Value | Evidence |
-|---|---|---|
-| MCU | ESP32-S3R8 in an **`ESP32-S3-WROOM-1-N16R8`** module | schematic part label `S05` |
-| Flash | **16 MB** external (module) | `N16R8` suffix; docs `S02` |
-| PSRAM | **8 MB octal** | `N16R8`; consumes GPIO35–37 |
-| Console / flashing | **USB Type-C → native USB** (GPIO19/20) | schematic `S05` |
-| USB-UART bridge | **none fitted** | no bridge part in the schematic text layer; `inferred` |
-| Download mode | Hold **BOOT**, power on again | docs `S02` |
-| Frameworks | **Arduino IDE** and **ESP-IDF** — vendor supports both | docs `S02` |
-| Board support package | **none published** on the Espressif component registry (unlike some Waveshare boards) | `inferred` from absence in `S03` |
+| Field                 | Value                                                                                 | Evidence                                               |
+| --------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| MCU                   | ESP32-S3R8 in an **`ESP32-S3-WROOM-1-N16R8`** module                                  | schematic part label `S05`                             |
+| Flash                 | **16 MB** external (module)                                                           | `N16R8` suffix; docs `S02`                             |
+| PSRAM                 | **8 MB octal**                                                                        | `N16R8`; consumes GPIO35–37                            |
+| Console / flashing    | **USB Type-C → native USB** (GPIO19/20)                                               | schematic `S05`                                        |
+| USB-UART bridge       | **none fitted**                                                                       | no bridge part in the schematic text layer; `inferred` |
+| Download mode         | Hold **BOOT**, power on again                                                         | docs `S02`                                             |
+| Frameworks            | **Arduino IDE** and **ESP-IDF** — vendor supports both                                | docs `S02`                                             |
+| Board support package | **none published** on the Espressif component registry (unlike some Waveshare boards) | `inferred` from absence in `S03`                       |
 
 Because there is **no USB-UART bridge**, the serial port disappears when the
 application crashes or when USB-CDC is not initialised. That is the normal
@@ -30,14 +30,14 @@ repository tree; **not cloned, not built** ([G2](gaps-and-conflicts.md#gaps)).
 
 ### Arduino — `Arduino/examples/`
 
-| Example | Exercises | Notable contents |
-|---|---|---|
-| `01_Audio_Test` | [ES8311](../../../components/everest-semiconductor/es8311/README.md) codec + mic + [NS4150B](../../../components/nsiway/ns4150b/README.md) | Ships its own `es8311.cpp`/`es8311_reg.h` rather than a library |
-| `02_E-Paper_Example` | **The display** | `EPD_3in97.cpp/.h`, `GUI_Paint`, six fonts incl. two CJK. **This is the reference for the pin map** |
-| `03_I2C_PCF85063` | [RTC](../../../components/nxp/pcf85063a/README.md) | Adds `i2c_bsp.c`, `i2c_equipment.cpp`, `user_config.h` |
-| `04_I2C_SHTC3` | [Temp/humidity](../../../components/sensirion/shtc3/README.md) | |
-| `05_SD_Test` | microSD | **Read this to settle [C-WS5](gaps-and-conflicts.md#c-ws5--sd-card-spi-names-but-4-bit-nets)** |
-| `06_QMI8658A` | [IMU](../../../components/qst/qmi8658a/README.md) | Uses the bundled `SensorLib` |
+| Example              | Exercises                                                                                                                                  | Notable contents                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `01_Audio_Test`      | [ES8311](../../../components/everest-semiconductor/es8311/README.md) codec + mic + [NS4150B](../../../components/nsiway/ns4150b/README.md) | Ships its own `es8311.cpp`/`es8311_reg.h` rather than a library                                     |
+| `02_E-Paper_Example` | **The display**                                                                                                                            | `EPD_3in97.cpp/.h`, `GUI_Paint`, six fonts incl. two CJK. **This is the reference for the pin map** |
+| `03_I2C_PCF85063`    | [RTC](../../../components/nxp/pcf85063a/README.md)                                                                                         | Adds `i2c_bsp.c`, `i2c_equipment.cpp`, `user_config.h`                                              |
+| `04_I2C_SHTC3`       | [Temp/humidity](../../../components/sensirion/shtc3/README.md)                                                                             |                                                                                                     |
+| `05_SD_Test`         | microSD                                                                                                                                    | **Read this to settle [C-WS5](gaps-and-conflicts.md#c-ws5--sd-card-spi-names-but-4-bit-nets)**      |
+| `06_QMI8658A`        | [IMU](../../../components/qst/qmi8658a/README.md)                                                                                          | Uses the bundled `SensorLib`                                                                        |
 
 Bundled library: `Arduino/libraries/SensorLib` — upstream is `lewisxhe/SensorLib`.
 **Version and modification status not determined** in this pass; per the method's
@@ -45,15 +45,15 @@ vendored-dependency rule that is an open item, not an assumption of equivalence.
 
 ### ESP-IDF — `ESP-IDF/`
 
-| Project | Exercises |
-|---|---|
-| `01_E-Paper_Example` | Display |
-| `02_Mic_test` | Microphone capture |
-| `03_Music` | Playback through the amplifier |
-| `04_SD_Test` | microSD |
-| `05_QMI8658A` | IMU |
-| `06_I2C_PCF85063` | RTC |
-| `07_I2C_SHTC3` | Temp/humidity |
+| Project                    | Exercises                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------- |
+| `01_E-Paper_Example`       | Display                                                                               |
+| `02_Mic_test`              | Microphone capture                                                                    |
+| `03_Music`                 | Playback through the amplifier                                                        |
+| `04_SD_Test`               | microSD                                                                               |
+| `05_QMI8658A`              | IMU                                                                                   |
+| `06_I2C_PCF85063`          | RTC                                                                                   |
+| `07_I2C_SHTC3`             | Temp/humidity                                                                         |
 | `08_ESP32-S3_e-Paper-3.97` | **The integrated application** — this is the one that contains `components/axpPower/` |
 
 `08_…/components/axpPower/` vendors **XPowersLib** (`lewisxhe`): `XPowersLib.h`,
@@ -106,7 +106,7 @@ hardware:
    application that does not feed the dog gets a 4-second reboot loop. **Flagged as
    a latent trap, not an active defect** — the mode configured is the IRQ one.
 2. **`setSysPowerDownVoltage(2600)`** is a hard cut-off at 2.6 V system rail. For a
-   single Li-ion that is well below the cell's safe floor, so the *battery*
+   single Li-ion that is well below the cell's safe floor, so the _battery_
    protection is expected to act first — the AXP2101 value is a backstop.
 3. **RTC coin-cell charging is enabled unconditionally** at 3.0 V (`:116`–`:117`).
    If a user fits a **non-rechargeable** cell to `H4`, this charges a primary cell.
@@ -122,9 +122,9 @@ hardware:
 Two images in `Firmware/Factory procedure/`, each **16 777 216 bytes** — a full
 16 MB flash image, so they are merged images:
 
-| File | Bytes | Role |
-|---|---|---|
-| `260304.bin` | 16 777 216 | Full-flash factory image |
+| File         | Bytes      | Role                                  |
+| ------------ | ---------- | ------------------------------------- |
+| `260304.bin` | 16 777 216 | Full-flash factory image              |
 | `260314.bin` | 16 777 216 | Full-flash factory image, later build |
 
 `Firmware/ReadMe_EN.txt`, verbatim:
@@ -158,9 +158,9 @@ so a later pass can fetch and hash them.
 
 `Firmware/xiaozhi/` ships two prebuilt images:
 
-| File | Bytes | Per `ReadMe_EN.txt` |
-|---|---|---|
-| `ESP32-S3_e-Paper-3.97_xiaozhi.bin` | 9 920 235 | "Pure voice, no display" |
+| File                                   | Bytes      | Per `ReadMe_EN.txt`                          |
+| -------------------------------------- | ---------- | -------------------------------------------- |
+| `ESP32-S3_e-Paper-3.97_xiaozhi.bin`    | 9 920 235  | "Pure voice, no display"                     |
 | `ESP32-S3_e-Paper-3.97_xiaozhi-xs.bin` | 11 179 471 | "The e-ink screen is displayed in landscape" |
 
 Upstream source is **`github.com/78/xiaozhi-esp32`**, which the repository README
@@ -175,13 +175,13 @@ version. Recorded in the acquisition manifest.
 
 ## Licensing
 
-| Artifact | Licence | Evidence | Redistribution | Disposition |
-|---|---|---|---|---|
-| `waveshareteam/ESP32-S3-ePaper-3.97` | **`unknown`** | No `LICENSE` file; GitHub API reports `license: null` | `unknown` | reference-only (not vendored) |
-| Bundled `XPowersLib` | upstream is MIT — **not verified in the vendored copy** | `inferred` | `unknown` | not vendored |
-| Bundled `SensorLib` | upstream MIT — **not verified** | `inferred` | `unknown` | not vendored |
-| Schematic PDF | `unknown` — no notice in the document | `unknown` | repository |
-| Panel manual, IC datasheets | `unknown` — vendor documents, no stated terms | `unknown` | repository |
+| Artifact                             | Licence                                                 | Evidence                                              | Redistribution | Disposition                   |
+| ------------------------------------ | ------------------------------------------------------- | ----------------------------------------------------- | -------------- | ----------------------------- |
+| `waveshareteam/ESP32-S3-ePaper-3.97` | **`unknown`**                                           | No `LICENSE` file; GitHub API reports `license: null` | `unknown`      | reference-only (not vendored) |
+| Bundled `XPowersLib`                 | upstream is MIT — **not verified in the vendored copy** | `inferred`                                            | `unknown`      | not vendored                  |
+| Bundled `SensorLib`                  | upstream MIT — **not verified**                         | `inferred`                                            | `unknown`      | not vendored                  |
+| Schematic PDF                        | `unknown` — no notice in the document                   | `unknown`                                             | repository     |
+| Panel manual, IC datasheets          | `unknown` — vendor documents, no stated terms           | `unknown`                                             | repository     |
 
 Per the method, licence is **metadata, not a gate**: everything useful was fetched,
 and `unknown` is the ordinary value here. Nothing was omitted over licensing.
@@ -202,7 +202,7 @@ vendor-wide one.
    schematic.
 3. Add the AXP2101 early rather than late. On a board where the PMIC owns the panel
    rail and the power button, ignoring it makes battery behaviour inexplicable.
-4. Treat GPIO43/44 carefully — they are the console *and* the LEDs
+4. Treat GPIO43/44 carefully — they are the console _and_ the LEDs
    ([C-WS9 neighbourhood](gaps-and-conflicts.md)).
 
 ## See also

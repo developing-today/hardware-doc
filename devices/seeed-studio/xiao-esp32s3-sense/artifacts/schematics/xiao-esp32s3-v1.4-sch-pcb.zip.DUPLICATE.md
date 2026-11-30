@@ -7,22 +7,22 @@
 > [`xiao-esp32s3-v1.4-sch.pdf.DUPLICATE.md`](xiao-esp32s3-v1.4-sch.pdf.DUPLICATE.md) —
 > **the same vendor bug affects both the schematic PDF and the SCH&PCB archive.**
 
-| Field | Value |
-|---|---|
-| Canonical copy | `xiao-esp32s3-sense-v1.5-sch-pcb.zip` (itself archived — see [`ARCHIVED-SCHEMATIC-ZIPS.md`](ARCHIVED-SCHEMATIC-ZIPS.md)) |
-| Extracted contents, in repo | [`../extracted/xiao-esp32s3-sense-v1.5-sch-pcb/`](../extracted/xiao-esp32s3-sense-v1.5-sch-pcb/) |
-| Shared SHA-256 | `a82247725c8a8bcd8cac81a7acbd126396217e5b680f6dfe28958851e02d5cdb` |
-| Size | 836,170 bytes |
-| Verified identical | 2026-08-30, by SHA-256 of the ZIPs **and** a recursive `diff` of both extracted trees (no differences) |
+| Field                       | Value                                                                                                                    |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Canonical copy              | `xiao-esp32s3-sense-v1.5-sch-pcb.zip` (itself archived — see [`ARCHIVED-SCHEMATIC-ZIPS.md`](ARCHIVED-SCHEMATIC-ZIPS.md)) |
+| Extracted contents, in repo | [`../extracted/xiao-esp32s3-sense-v1.5-sch-pcb/`](../extracted/xiao-esp32s3-sense-v1.5-sch-pcb/)                         |
+| Shared SHA-256              | `a82247725c8a8bcd8cac81a7acbd126396217e5b680f6dfe28958851e02d5cdb`                                                       |
+| Size                        | 836,170 bytes                                                                                                            |
+| Verified identical          | 2026-08-30, by SHA-256 of the ZIPs **and** a recursive `diff` of both extracted trees (no differences)                   |
 
 ## Why this copy existed
 
 **VENDOR BUG.** Seeed's wiki advertises two distinct downloads:
 
-| Advertised as | URL filename |
-|---|---|
-| XIAO ESP32S3 **v1.4** (non-Sense) SCH&PCB | `202003751_XIAO ESP32S3_v1.4_SCH&PCB_260226.zip` |
-| XIAO ESP32S3 **Sense v1.5** SCH&PCB | `202003753_XIAO ESP32S3 Sense_v1.5_SCH&PCB_260226.zip` |
+| Advertised as                             | URL filename                                           |
+| ----------------------------------------- | ------------------------------------------------------ |
+| XIAO ESP32S3 **v1.4** (non-Sense) SCH&PCB | `202003751_XIAO ESP32S3_v1.4_SCH&PCB_260226.zip`       |
+| XIAO ESP32S3 **Sense v1.5** SCH&PCB       | `202003753_XIAO ESP32S3 Sense_v1.5_SCH&PCB_260226.zip` |
 
 Both URLs serve **the same bytes**. Unzipping the "v1.4" archive yields a directory named
 `202003753_XIAO ESP32S3 Sense_v1.5_SCH&PCB_260226` — the vendor's own internal part number

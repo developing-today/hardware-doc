@@ -8,12 +8,12 @@ archive path is a convenience, not the contract.
 
 ## What is held
 
-| Archived path | Files | Bytes | Captured | Extracted text in *this* repository |
-|---|---:|---:|---|---|
-| `web-captures/badge-team-html/` | 44 | 5 063 454 | 2026-08-26 | [`badge-team-docs/`](badge-team-docs/) — 44 `.txt` |
-| `web-captures/solder-party-html/` | 7 | 368 967 | 2026-08-26 | [`solder-party-docs/`](solder-party-docs/) — 7 `.txt` |
-| `web-captures/pricing/` | 8 | 1 505 636 | 2026-08-28 | none — mined into [`pricing-and-dimensions.md`](../pricing-and-dimensions.md) |
-| `web-captures/appfs-page.html` | 1 | 54 551 | 2026-08-30 | none — mined into [`badgelink-and-appfs.md`](../badgelink-and-appfs.md) |
+| Archived path                     | Files |     Bytes | Captured   | Extracted text in _this_ repository                                           |
+| --------------------------------- | ----: | --------: | ---------- | ----------------------------------------------------------------------------- |
+| `web-captures/badge-team-html/`   |    44 | 5 063 454 | 2026-08-26 | [`badge-team-docs/`](badge-team-docs/) — 44 `.txt`                            |
+| `web-captures/solder-party-html/` |     7 |   368 967 | 2026-08-26 | [`solder-party-docs/`](solder-party-docs/) — 7 `.txt`                         |
+| `web-captures/pricing/`           |     8 | 1 505 636 | 2026-08-28 | none — mined into [`pricing-and-dimensions.md`](../pricing-and-dimensions.md) |
+| `web-captures/appfs-page.html`    |     1 |    54 551 | 2026-08-30 | none — mined into [`badgelink-and-appfs.md`](../badgelink-and-appfs.md)       |
 
 These are the **original HTML** behind the `.txt` files in this directory. The extraction is
 lossy — `tools/htmltext.py` drops tables, image references, anchors and page metadata — so when
@@ -30,14 +30,14 @@ All 60 files were validated as real HTML — `<!DOCTYPE html>` plus a non-empty 
 ## Reacquisition
 
 **`manual`, and degrading.** These are live-rendered pages, not versioned documents; re-fetching
-gives a *different* page, not the same bytes — which is why they were kept.
+gives a _different_ page, not the same bytes — which is why they were kept.
 
-| Set | Pattern |
-|---|---|
-| badge.team | `https://docs.badge.team/<path>` — filenames mirror the URL with `_` for `/` |
-| solder.party | `https://www.solder.party/docs/<name>/` |
-| ESP registry | `https://components.espressif.com/components/badgeteam/appfs/versions/2.1.0` |
-| Pricing | **URLs were not recorded per file.** Five are named by URL digest (`0be0c9`, `55d7a9`, `7ee69d`, `shop-a2f4c0`, `shop-d6b6f6`); identify them by opening them. Prices are dated **2026-08-28** and not re-checked — cite the date |
+| Set          | Pattern                                                                                                                                                                                                                           |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| badge.team   | `https://docs.badge.team/<path>` — filenames mirror the URL with `_` for `/`                                                                                                                                                      |
+| solder.party | `https://www.solder.party/docs/<name>/`                                                                                                                                                                                           |
+| ESP registry | `https://components.espressif.com/components/badgeteam/appfs/versions/2.1.0`                                                                                                                                                      |
+| Pricing      | **URLs were not recorded per file.** Five are named by URL digest (`0be0c9`, `55d7a9`, `7ee69d`, `shop-a2f4c0`, `shop-d6b6f6`); identify them by opening them. Prices are dated **2026-08-28** and not re-checked — cite the date |
 
 None was submitted to `web.archive.org/save/`. For the badge.team pinout pages that is worth
 doing: they are the only public statement of a table shown here to be incorrect.

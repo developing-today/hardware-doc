@@ -9,7 +9,7 @@ These updates are the only place where the design decisions are explained. They 
 
 ## The e-paper latency problem, and how it was solved
 
-This is the central engineering story of the product, told in *"Optimizing E-Paper Performance"*.
+This is the central engineering story of the product, told in _"Optimizing E-Paper Performance"_.
 
 > The reason Inkplate appealed to me originally was their fast e-paper promising very fast partial updates…
 >
@@ -23,11 +23,11 @@ The fix came from **[@bitbank2](https://github.com/bitbank2) (Larry Bank)**, an 
 
 > The end result? Zerowriter Ink now operates at **about 100 ms** — that is **roughly twice as fast as the original Inkplate 5v2**, and **about 50 % faster than the lower-resolution Inkplate 5**.
 
-| Configuration | Partial-refresh latency |
-|---|---|
-| Stock Inkplate 5 (960×540) | ~150 ms *(implied by "50 % faster")* |
-| **Stock Inkplate 5 Gen 2 (1280×720)** | **~200 ms** |
-| **ZeroWriter Ink (same panel, optimised)** | **~100 ms** |
+| Configuration                              | Partial-refresh latency              |
+| ------------------------------------------ | ------------------------------------ |
+| Stock Inkplate 5 (960×540)                 | ~150 ms _(implied by "50 % faster")_ |
+| **Stock Inkplate 5 Gen 2 (1280×720)**      | **~200 ms**                          |
+| **ZeroWriter Ink (same panel, optimised)** | **~100 ms**                          |
 
 ### How this squares with Soldered's own numbers
 
@@ -67,7 +67,7 @@ Which is exactly what the [6-pin connector](inter-board-wiring.md) and the byte-
 
 ## Why the main firmware is not published yet — answered
 
-Another open question. From *"More Orders Fulfilled Plus a Pre-Launch Announcement"*:
+Another open question. From _"More Orders Fulfilled Plus a Pre-Launch Announcement"_:
 
 > As promised, the **source code and design files for Zerowriter Ink will be published in GitHub when the final batch of units is fulfilled.** This is in respect to those who have been waiting very patiently for their units.
 
@@ -83,7 +83,7 @@ That plan has been followed exactly, and explains the current state: hardware �
 
 ## The factory firmware partition bug — confirms the firmware analysis
 
-From *"Progress Report, New Improvements"*:
+From _"Progress Report, New Improvements"_:
 
 > **Firmware.** Due to a mistake on my part, the flashed firmware from the factory was **not partitioned in a way that supported the Zerowriter's SD-card based update system**. So, early backers had to do a **manual update method which involved opening up their ZW Ink**. Subsequent units will be reflashed and partitioned…
 
@@ -91,17 +91,17 @@ This independently confirms what I inferred from parsing the binaries and the we
 
 So there are effectively **three unit cohorts**:
 
-| Cohort | Firmware state |
-|---|---|
-| **First batch** (early backers) | Mispartitioned — SD updates do not work until a one-time USB/web reflash |
-| **Later batches** | Reflashed and repartitioned at the factory; SD updates work out of the box |
-| **Second-pass units** | "firmware fixed and updated, the keyboards tweaked slightly, and some of the internal fixtures adjusted" |
+| Cohort                          | Firmware state                                                                                           |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **First batch** (early backers) | Mispartitioned — SD updates do not work until a one-time USB/web reflash                                 |
+| **Later batches**               | Reflashed and repartitioned at the factory; SD updates work out of the box                               |
+| **Second-pass units**           | "firmware fixed and updated, the keyboards tweaked slightly, and some of the internal fixtures adjusted" |
 
 ---
 
 ## The font system
 
-From *"Huge Performance Improvements…"*:
+From _"Huge Performance Improvements…"_:
 
 > Thanks to a new font library, and **@bitbank2's outstanding work**, Zerowriter Ink operate[s] on a new **compressed font system**. While offering some truly amazing performance increases, it also **enables users to convert and implement their own TTF fonts**.
 >
@@ -119,13 +119,13 @@ Character encoding moved **from ASCII to extended ASCII (256 chars)**, covering 
 
 ## Production and manufacturing
 
-| Fact | Source |
-|---|---|
-| First production run **~600 units** | "Huge Performance Improvements" |
-| Assembled in **Croatia by Soldered Electronics** ("product of Croatia") | "What We Don't Know About Tariffs…" |
-| Soldered assembly ≈ **6 weeks**, then flashing, boxing, ship to **Mouser** for fulfilment | idem |
-| Enclosure design refined with **Momentum Design** (Ottawa) | idem |
-| Sold out or near it by 2026-04 | "More Orders Fulfilled" |
+| Fact                                                                                      | Source                              |
+| ----------------------------------------------------------------------------------------- | ----------------------------------- |
+| First production run **~600 units**                                                       | "Huge Performance Improvements"     |
+| Assembled in **Croatia by Soldered Electronics** ("product of Croatia")                   | "What We Don't Know About Tariffs…" |
+| Soldered assembly ≈ **6 weeks**, then flashing, boxing, ship to **Mouser** for fulfilment | idem                                |
+| Enclosure design refined with **Momentum Design** (Ottawa)                                | idem                                |
+| Sold out or near it by 2026-04                                                            | "More Orders Fulfilled"             |
 
 ### The enclosure was redesigned mid-campaign
 
@@ -145,7 +145,7 @@ Consistent with the [Fold's](../zerowriter-fold/README.md) later disclosure of ~
 
 ## What owners need on hand
 
-From *"First Shipments and Resources to Get Started"* — a genuinely useful list:
+From _"First Shipments and Resources to Get Started"_ — a genuinely useful list:
 
 > **USB-C cable** for charging · **M2 / 2.5 screwdrivers** (laptop/smartphone kind) · **micro SD card reader** · **keycap remover**
 
@@ -163,25 +163,25 @@ Plus the **Korean custom firmware**. These live in the Discord rather than the r
 
 ## Timeline from the updates
 
-| Update | Date | Substance |
-|---|---|---|
-| The Campaign Is Live | 2024-09 | launch |
-| Fully Funded, Draftober Giveaway, CBC Radio Interview | 2024-10 | funded; CBC radio appearance |
-| Why Open Source | 2024-10 | open-source commitments |
-| Keycaps, Shoutouts and Backstory | 2024-11 | KiCad + keycap STL release promised |
-| All Things Keyboard | 2024-11 | switch selection |
-| The Final Stretch | 2024-11 | **enclosure redesign** 4-piece → revised |
-| A Deep Dive Into Our New Keyboard PCB… | 2024-12 | **ESP32-for-keyboard rationale**; modular keyboard |
-| Huge Performance Improvements… | 2024-12 | **font system**, cursor edits, extended ASCII, 600-unit run |
-| New Timelines, New Features | 2025 | custom fonts via SD, failsafe internal storage |
-| Optimizing E-Paper Performance | 2025 | **200 ms → 100 ms**, bitbank2 |
-| What We Don't Know About Tariffs… | 2025 | teardown video, field testing, Croatia assembly |
-| Shipping This Month, Tariffs, Pricing… | 2025 | **staged open-source release plan** |
-| All The Latest… Plus A Retro Tribute | 2025 | unboxing; "firmware is locked in" |
-| First Shipments and Resources to Get Started | 2026-01 | update procedure, tools needed |
-| Progress Report, New Improvements | 2026-02 | **factory partition bug** |
-| More Orders Fulfilled Plus a Pre-Launch Announcement | 2026-04 | source release tied to final fulfilment; Fold teased |
-| Shipping Status and the Latest Developments | 2026-05 | **hardware files published**; Korean firmware |
+| Update                                                | Date    | Substance                                                   |
+| ----------------------------------------------------- | ------- | ----------------------------------------------------------- |
+| The Campaign Is Live                                  | 2024-09 | launch                                                      |
+| Fully Funded, Draftober Giveaway, CBC Radio Interview | 2024-10 | funded; CBC radio appearance                                |
+| Why Open Source                                       | 2024-10 | open-source commitments                                     |
+| Keycaps, Shoutouts and Backstory                      | 2024-11 | KiCad + keycap STL release promised                         |
+| All Things Keyboard                                   | 2024-11 | switch selection                                            |
+| The Final Stretch                                     | 2024-11 | **enclosure redesign** 4-piece → revised                    |
+| A Deep Dive Into Our New Keyboard PCB…                | 2024-12 | **ESP32-for-keyboard rationale**; modular keyboard          |
+| Huge Performance Improvements…                        | 2024-12 | **font system**, cursor edits, extended ASCII, 600-unit run |
+| New Timelines, New Features                           | 2025    | custom fonts via SD, failsafe internal storage              |
+| Optimizing E-Paper Performance                        | 2025    | **200 ms → 100 ms**, bitbank2                               |
+| What We Don't Know About Tariffs…                     | 2025    | teardown video, field testing, Croatia assembly             |
+| Shipping This Month, Tariffs, Pricing…                | 2025    | **staged open-source release plan**                         |
+| All The Latest… Plus A Retro Tribute                  | 2025    | unboxing; "firmware is locked in"                           |
+| First Shipments and Resources to Get Started          | 2026-01 | update procedure, tools needed                              |
+| Progress Report, New Improvements                     | 2026-02 | **factory partition bug**                                   |
+| More Orders Fulfilled Plus a Pre-Launch Announcement  | 2026-04 | source release tied to final fulfilment; Fold teased        |
+| Shipping Status and the Latest Developments           | 2026-05 | **hardware files published**; Korean firmware               |
 
 ---
 

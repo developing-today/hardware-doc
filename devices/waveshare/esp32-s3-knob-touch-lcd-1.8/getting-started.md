@@ -31,10 +31,10 @@ Classic-Bluetooth firmware. Overwrite it without a backup and it is gone.
 
 This board has **two independent MCUs** sharing one USB-C connector:
 
-| | Chip | Role | Toolchain |
-|---|---|---|---|
-| `U2` | **ESP32-S3R8** | Display, touch, knob 1, SD, mic, GUI. **This is the one you develop on.** | Arduino core ≥ 3.2.0, or ESP-IDF 5.1.4 |
-| `U14` | **ESP32-U4WDH** | Classic Bluetooth / A2DP audio, DAC mute, knob 2 | **Nothing is published.** No source, no example, no header |
+|       | Chip            | Role                                                                      | Toolchain                                                  |
+| ----- | --------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `U2`  | **ESP32-S3R8**  | Display, touch, knob 1, SD, mic, GUI. **This is the one you develop on.** | Arduino core ≥ 3.2.0, or ESP-IDF 5.1.4                     |
+| `U14` | **ESP32-U4WDH** | Classic Bluetooth / A2DP audio, DAC mute, knob 2                          | **Nothing is published.** No source, no example, no header |
 
 ### The USB-C flip selects which one enumerates
 
@@ -81,10 +81,10 @@ artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/
 Two bundled third-party libraries were **removed** from it, because they are exactly
 reproducible from upstream and together weigh ~200 MiB:
 
-| Library | Version | Path the build expects |
-|---|---|---|
-| LVGL | 8.4.0 | `Arduino/libraries/lvgl/` |
-| SensorLib | 0.3.1 | `ESP-IDF/03_DRV2605_Test/components/SensorLib/` |
+| Library   | Version | Path the build expects                          |
+| --------- | ------- | ----------------------------------------------- |
+| LVGL      | 8.4.0   | `Arduino/libraries/lvgl/`                       |
+| SensorLib | 0.3.1   | `ESP-IDF/03_DRV2605_Test/components/SensorLib/` |
 
 `tools/restore-demo-deps.sh` puts them back, byte-for-byte, from GitHub.
 
@@ -111,7 +111,7 @@ Arduino/libraries/lv_conf.h        <-- committed, board-specific, NOT restored b
 Arduino/libraries/lvgl/            <-- restored by the script
 ```
 
-`lv_conf.h` is Waveshare's LVGL build configuration for *this panel*: colour depth, buffer
+`lv_conf.h` is Waveshare's LVGL build configuration for _this panel_: colour depth, buffer
 strategy, enabled widgets, font set. It is **not** an upstream LVGL file and is **not**
 reproducible from the LVGL repository. It survived the dependency removal precisely because it
 lives one directory **above** `lvgl/`, which is also where LVGL's own build system expects to
@@ -126,12 +126,12 @@ If you delete it, restore it from this repository — the script cannot regenera
 
 ### 3.1 Versions
 
-| Component | Version | Note |
-|---|---|---|
-| **Arduino IDE** | current **2.x** | Waveshare specifies no version. 1.8.x is not a sensible target for a core ≥ 3.2.0 |
-| **`esp32` by Espressif Systems** board package | **≥ 3.2.0** | Vendor requirement. A **2.x core will not build these examples** — the 2.x→3.x boundary is a large peripheral-API break |
-| **LVGL** | **8.4.0 exactly** | Install *offline*, from `Arduino/libraries/lvgl` after running the restore script |
-| **SensorLib** | **0.3.1** | Library Manager (`SensorLib@0.3.1`) or offline |
+| Component                                      | Version           | Note                                                                                                                    |
+| ---------------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Arduino IDE**                                | current **2.x**   | Waveshare specifies no version. 1.8.x is not a sensible target for a core ≥ 3.2.0                                       |
+| **`esp32` by Espressif Systems** board package | **≥ 3.2.0**       | Vendor requirement. A **2.x core will not build these examples** — the 2.x→3.x boundary is a large peripheral-API break |
+| **LVGL**                                       | **8.4.0 exactly** | Install _offline_, from `Arduino/libraries/lvgl` after running the restore script                                       |
+| **SensorLib**                                  | **0.3.1**         | Library Manager (`SensorLib@0.3.1`) or offline                                                                          |
 
 > **⚠ LVGL 9 will not work.** The Library Manager offers 9.x and the wiki links
 > `docs.lvgl.io/master` (which is 9.x) — both are traps. LVGL 9 is not API-compatible with 8.4.
@@ -154,15 +154,15 @@ is blank/garbled".
 
 Waveshare publishes these only as a screenshot. These are the values that matter:
 
-| Setting | Value | Why |
-|---|---|---|
-| **Board** | **ESP32S3 Dev Module** | *Not* "ESP32 Dev Module" — that is the **other** chip on this board |
-| **Flash Size** | **16 MB (128 Mb)** | |
-| **PSRAM** | **OPI PSRAM** | **Omitting this is the classic cause of LVGL allocation failures.** The S3R8 has octal PSRAM; the default setting is wrong |
-| **Flash Mode** | QIO 80 MHz | |
-| **Partition Scheme** | one with **≥ 4 MB app** | The stock default is too small for an LVGL sketch |
-| **USB CDC On Boot** | **Enabled** | Required if you want the serial monitor over the S3's native USB |
-| **Upload Speed** | 921600 | |
+| Setting              | Value                   | Why                                                                                                                        |
+| -------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Board**            | **ESP32S3 Dev Module**  | _Not_ "ESP32 Dev Module" — that is the **other** chip on this board                                                        |
+| **Flash Size**       | **16 MB (128 Mb)**      |                                                                                                                            |
+| **PSRAM**            | **OPI PSRAM**           | **Omitting this is the classic cause of LVGL allocation failures.** The S3R8 has octal PSRAM; the default setting is wrong |
+| **Flash Mode**       | QIO 80 MHz              |                                                                                                                            |
+| **Partition Scheme** | one with **≥ 4 MB app** | The stock default is too small for an LVGL sketch                                                                          |
+| **USB CDC On Boot**  | **Enabled**             | Required if you want the serial monitor over the S3's native USB                                                           |
+| **Upload Speed**     | 921600                  |                                                                                                                            |
 
 > **⚠ 120 MHz octal PSRAM is temperature-fragile on the S3.** If you are tempted to raise the
 > PSRAM clock, read
@@ -185,8 +185,8 @@ Subsequent builds are cached. This is normal and is
 **ESP-IDF v5.1.4**, target `esp32s3`.
 
 An important caveat on that number: **5.1.4 is never stated in prose anywhere on the vendor
-wiki.** It appears only inside a documentation URL in a note box. Treat it as *the version
-Waveshare tested*, not a hard floor — the `sdkconfig` files shipped with each example are the
+wiki.** It appears only inside a documentation URL in a note box. Treat it as _the version
+Waveshare tested_, not a hard floor — the `sdkconfig` files shipped with each example are the
 real authority for what builds. All eight examples set `CONFIG_IDF_TARGET="esp32s3"` and
 `CONFIG_ESPTOOLPY_FLASHSIZE="16MB"`.
 
@@ -235,23 +235,23 @@ exists and several projects use it successfully. See
 All eight target the **ESP32-S3 only**. There is **no Bluetooth Classic example, no Bluetooth
 audio example, and no inter-MCU UART example anywhere in the archive.**
 
-| # | Example | What it demonstrates | Interfaces |
-|---|---|---|---|
-| 01 | `01_ADC_Test` | Reading the battery divider / system voltage | ADC1 ch0, GPIO1 |
-| 02 | `02_SD_Card` | Mount, read and write a FAT card | 4-bit SDMMC, GPIO2–6, 42 |
-| 03 | `03_DRV2605_Test` | Cycling haptic waveform effects | I²C GPIO11/12, addr `0x5A`, **SensorLib** |
-| 04 | `04_Encoder_Test` | Counting knob direction and events | GPIO8/7 — **knob 1 only**; knob 2 belongs to the other MCU |
-| 05 | `05_WIFI_AP` | Running a Wi-Fi access point | S3 radio |
-| 06 | `06_WIFI_STA` | Joining a Wi-Fi network | S3 radio |
-| 07 | `07_Audio_Test` | PDM microphone → I²S DAC | PDM GPIO45/46; I²S GPIO39/40/41. **Depends on the DAC being un-muted by the *other* MCU** — see §8 |
-| 08 | `08_LVGL_Test` | Display + touch GUI, backlight | QSPI LCD, CST816 touch over I²C, LVGL 8.4.0 |
+| #   | Example           | What it demonstrates                         | Interfaces                                                                                         |
+| --- | ----------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 01  | `01_ADC_Test`     | Reading the battery divider / system voltage | ADC1 ch0, GPIO1                                                                                    |
+| 02  | `02_SD_Card`      | Mount, read and write a FAT card             | 4-bit SDMMC, GPIO2–6, 42                                                                           |
+| 03  | `03_DRV2605_Test` | Cycling haptic waveform effects              | I²C GPIO11/12, addr `0x5A`, **SensorLib**                                                          |
+| 04  | `04_Encoder_Test` | Counting knob direction and events           | GPIO8/7 — **knob 1 only**; knob 2 belongs to the other MCU                                         |
+| 05  | `05_WIFI_AP`      | Running a Wi-Fi access point                 | S3 radio                                                                                           |
+| 06  | `06_WIFI_STA`     | Joining a Wi-Fi network                      | S3 radio                                                                                           |
+| 07  | `07_Audio_Test`   | PDM microphone → I²S DAC                     | PDM GPIO45/46; I²S GPIO39/40/41. **Depends on the DAC being un-muted by the _other_ MCU** — see §8 |
+| 08  | `08_LVGL_Test`    | Display + touch GUI, backlight               | QSPI LCD, CST816 touch over I²C, LVGL 8.4.0                                                        |
 
 `08_LVGL_Test` is the one to start from for anything with a UI. `03_DRV2605_Test` is the one
 that needs SensorLib restored.
 
 > **Display driver caveat.** The example declares 360×360 RGB565 over SPI2 QSPI with a driver
 > named `esp_lcd_sh8601`, while the product identity says **ST77916**. Community practice has
-> converged on the *bus parameters* rather than the name: `esp_lcd_sh8601` at **40 MHz, 32-bit
+> converged on the _bus parameters_ rather than the name: `esp_lcd_sh8601` at **40 MHz, 32-bit
 > QSPI command frames, `quad_mode` enabled**. 8-bit commands at 20 MHz reportedly give a blank
 > or garbled screen. Keep the vendor command table and timings together.
 > [development.md § Display driver note](development.md#display-driver-note).
@@ -263,7 +263,7 @@ that needs SensorLib restored.
 **Waveshare ships no source code for it at all.** It exists in the published materials only as
 the prebuilt blob `Firmware/ESP32-KNOB_ESP32_0.bin`.
 
-You *can* develop for it — it is an ordinary ESP32 (target `esp32`, 4 MB flash) and IDF will
+You _can_ develop for it — it is an ordinary ESP32 (target `esp32`, 4 MB flash) and IDF will
 build for it happily. But doing so means **replacing** the Classic Bluetooth application, and
 you cannot get it back except from that binary. See §7.
 
@@ -284,7 +284,7 @@ Leaving the secondary MCU running idle costs roughly **50 mA**
 > **`ESP32-KNOB_ESP32_0.bin` is the only copy of the Classic Bluetooth application that exists.
 > There is no source. If you lose it, you cannot rebuild it.**
 
-Waveshare still publishes it, so it is re-downloadable *today* — but vendor links rot. More
+Waveshare still publishes it, so it is re-downloadable _today_ — but vendor links rot. More
 importantly, **a `read_flash` backup captures things the published image does not**: your `nvs`
 partition (Bluetooth pairing records under the `PEERADDR` key, Wi-Fi credentials, settings) and
 the 1408 KB `storage` SPIFFS partition, whose contents are undocumented and are **not** in the
@@ -309,19 +309,19 @@ sha256sum esp32-u4wdh-full-backup.bin esp32s3-full-backup.bin
 # record these somewhere durable, off this machine
 ```
 
-| MCU | `--chip` | Offset | Size | Flash |
-|---|---|---|---|---|
-| ESP32-U4WDH (`U14`) | `esp32` | `0x0` | `0x400000` | 4 MB |
-| ESP32-S3R8 (`U2`) | `esp32s3` | `0x0` | `0x1000000` | 16 MB |
+| MCU                 | `--chip`  | Offset | Size        | Flash |
+| ------------------- | --------- | ------ | ----------- | ----- |
+| ESP32-U4WDH (`U14`) | `esp32`   | `0x0`  | `0x400000`  | 4 MB  |
+| ESP32-S3R8 (`U2`)   | `esp32s3` | `0x0`  | `0x1000000` | 16 MB |
 
-### 7.2 Known-good hashes of the *published* images
+### 7.2 Known-good hashes of the _published_ images
 
 For verifying a fresh download (these are the vendor images, **not** your `read_flash` dumps,
 which will differ because they include your `nvs`):
 
-| File | Size | SHA-256 |
-|---|---:|---|
-| `ESP32-KNOB_ESP32_0.bin` | 1,130,672 | `0c1c21b9822d4c2d80d58534b33eb0083880de4ed7354a38b4c78ba51757349d` |
+| File                       |      Size | SHA-256                                                            |
+| -------------------------- | --------: | ------------------------------------------------------------------ |
+| `ESP32-KNOB_ESP32_0.bin`   | 1,130,672 | `0c1c21b9822d4c2d80d58534b33eb0083880de4ed7354a38b4c78ba51757349d` |
 | `WX-ESP32S3-KNOB_V1.2.bin` | 2,138,224 | `f7c1cc18b687559f3bd69e5c9ab526bc61c2b2d9c502f38367f7f2bfe4ff8e87` |
 
 Both are committed in this repository at
@@ -358,7 +358,7 @@ Notes:
 
 - **`write_flash 0x0` overwrites `nvs`** — Wi-Fi credentials and Bluetooth pairings are erased.
   You will re-pair afterwards.
-- To reset pairing *without* a full reflash, the stock UI has `Clear BT A2DP pair`:
+- To reset pairing _without_ a full reflash, the stock UI has `Clear BT A2DP pair`:
   [factory-firmware.md](factory-firmware.md#resetting-bluetooth-pairing-without-a-full-reflash).
 - If a flash fails or the port vanishes: unplug, flip, re-plug, re-run `chip_id`. Per
   Waveshare's own FAQ that is the first thing to try for essentially every symptom.
@@ -375,14 +375,14 @@ These are documented properly elsewhere in this repository. They are listed here
 one has cost somebody a debugging session, and none of them is obvious from the vendor
 materials. **Links, not duplicates** — go read the source page.
 
-| Pitfall | Why it bites | Read |
-|---|---|---|
-| **DRV2605L is configured for ERM, but the actuator is an LRA** | Both vendor demos select an ERM effect library for what is physically an LRA. Haptics feel weak or wrong, and the drive waveform is not what the actuator wants | [drv2605l §4.3](../../../components/texas-instruments/drv2605l/README.md#43--both-vendor-demos-select-an-erm-library-for-an-lra-actuator) · [lra-motor §2](../../../components/generic/lra-motor/README.md#2-lra-versus-erm--why-the-distinction-matters-here) |
-| **The "encoders" are not quadrature encoders** | They are detector/detent switches. If you write standard quadrature decoding you will get nonsense. Direction must be derived differently | [sscm110100 §2.1](../../../components/alps-alpine/sscm110100/README.md#21-it-is-not-a-quadrature-rotary-encoder) |
-| **GPIO0 has three jobs** | BOOT strap (10 kΩ pull-up), *and* the CH445P audio mux select, *and* an expansion-header pin. Drive it after boot, never during. Get it wrong and audio goes silent or the board won't boot | [esp32-s3-boot-button §3](../../../components/generic/esp32-s3-boot-button/README.md#3--gpio0-has-three-jobs-on-this-board) · [ph1.27 §3.3](../../../components/generic/ph1.27-expansion-connectors/README.md#33-gpio0--pin-8-and-why-it-is-the-dangerous-one) |
-| **The DAC mute line (`XSMT`) belongs to the *other* MCU** | The S3 physically cannot un-mute the PCM5100A. If you reflash the U4WDH, nothing un-mutes the DAC and **all** audio dies — including SD-card playback from the S3. This is the single nastiest failure mode on the board | [pcm5100a §7.1](../../../components/texas-instruments/pcm5100a/README.md#71--the-xsmt-ownership-trap--read-this-before-you-erase-anything) |
-| **FATFS is built with 8.3 short filenames only** | `CONFIG_FATFS_LFN_NONE=y` in the shipped `sdkconfig`, codepage 437. Long or non-ASCII filenames silently "do not exist" on a card that clearly contains them | [micro-sd-sdmmc §4.2](../../../components/generic/micro-sd-sdmmc/README.md#42--long-filenames-are-disabled) |
-| **The microSD socket has no card-detect** | No CD pin is wired, and no write-protect either. You cannot know a card is present without trying to mount it, and hot-swap is undetectable | [micro-sd-sdmmc §5.2](../../../components/generic/micro-sd-sdmmc/README.md#52-no-card-detect) |
+| Pitfall                                                        | Why it bites                                                                                                                                                                                                             | Read                                                                                                                                                                                                                                                           |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **DRV2605L is configured for ERM, but the actuator is an LRA** | Both vendor demos select an ERM effect library for what is physically an LRA. Haptics feel weak or wrong, and the drive waveform is not what the actuator wants                                                          | [drv2605l §4.3](../../../components/texas-instruments/drv2605l/README.md#43--both-vendor-demos-select-an-erm-library-for-an-lra-actuator) · [lra-motor §2](../../../components/generic/lra-motor/README.md#2-lra-versus-erm--why-the-distinction-matters-here) |
+| **The "encoders" are not quadrature encoders**                 | They are detector/detent switches. If you write standard quadrature decoding you will get nonsense. Direction must be derived differently                                                                                | [sscm110100 §2.1](../../../components/alps-alpine/sscm110100/README.md#21-it-is-not-a-quadrature-rotary-encoder)                                                                                                                                               |
+| **GPIO0 has three jobs**                                       | BOOT strap (10 kΩ pull-up), _and_ the CH445P audio mux select, _and_ an expansion-header pin. Drive it after boot, never during. Get it wrong and audio goes silent or the board won't boot                              | [esp32-s3-boot-button §3](../../../components/generic/esp32-s3-boot-button/README.md#3--gpio0-has-three-jobs-on-this-board) · [ph1.27 §3.3](../../../components/generic/ph1.27-expansion-connectors/README.md#33-gpio0--pin-8-and-why-it-is-the-dangerous-one) |
+| **The DAC mute line (`XSMT`) belongs to the _other_ MCU**      | The S3 physically cannot un-mute the PCM5100A. If you reflash the U4WDH, nothing un-mutes the DAC and **all** audio dies — including SD-card playback from the S3. This is the single nastiest failure mode on the board | [pcm5100a §7.1](../../../components/texas-instruments/pcm5100a/README.md#71--the-xsmt-ownership-trap--read-this-before-you-erase-anything)                                                                                                                     |
+| **FATFS is built with 8.3 short filenames only**               | `CONFIG_FATFS_LFN_NONE=y` in the shipped `sdkconfig`, codepage 437. Long or non-ASCII filenames silently "do not exist" on a card that clearly contains them                                                             | [micro-sd-sdmmc §4.2](../../../components/generic/micro-sd-sdmmc/README.md#42--long-filenames-are-disabled)                                                                                                                                                    |
+| **The microSD socket has no card-detect**                      | No CD pin is wired, and no write-protect either. You cannot know a card is present without trying to mount it, and hot-swap is undetectable                                                                              | [micro-sd-sdmmc §5.2](../../../components/generic/micro-sd-sdmmc/README.md#52-no-card-detect)                                                                                                                                                                  |
 
 More, including things the vendor FAQ does not cover:
 [gaps-and-conflicts.md](gaps-and-conflicts.md) ·
@@ -392,14 +392,14 @@ More, including things the vendor FAQ does not cover:
 
 ## 9. Where to go next
 
-| Page | What it gives you |
-|---|---|
-| [dual-mcu-architecture.md](dual-mcu-architecture.md) | The definitive who-owns-which-peripheral table, the USB-C flip, the inter-MCU UART, OTA capability |
-| [factory-firmware.md](factory-firmware.md) | Image internals, partition tables, full restore procedure, provenance of both binaries |
-| [development.md](development.md) | The vendor toolchain audit, every version Waveshare states, and where each claim comes from |
-| [faq-and-troubleshooting.md](faq-and-troubleshooting.md) | The vendor FAQ in the vendor's own words, with commentary |
-| [factory-demo-apps.md](factory-demo-apps.md) | What the preinstalled apps do, and the SD-card layout they need |
-| [pinouts-and-buses.md](pinouts-and-buses.md) | Pin assignments traced to the schematic |
-| [examples/catalog.md](examples/catalog.md) | 28 community projects, a PlatformIO board definition, a working SquareLine Studio project |
-| [tools/README.md](tools/README.md) | The dependency restore script in detail |
-| [gaps-and-conflicts.md](gaps-and-conflicts.md) | What is still unresolved — read before trusting any single number |
+| Page                                                     | What it gives you                                                                                  |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| [dual-mcu-architecture.md](dual-mcu-architecture.md)     | The definitive who-owns-which-peripheral table, the USB-C flip, the inter-MCU UART, OTA capability |
+| [factory-firmware.md](factory-firmware.md)               | Image internals, partition tables, full restore procedure, provenance of both binaries             |
+| [development.md](development.md)                         | The vendor toolchain audit, every version Waveshare states, and where each claim comes from        |
+| [faq-and-troubleshooting.md](faq-and-troubleshooting.md) | The vendor FAQ in the vendor's own words, with commentary                                          |
+| [factory-demo-apps.md](factory-demo-apps.md)             | What the preinstalled apps do, and the SD-card layout they need                                    |
+| [pinouts-and-buses.md](pinouts-and-buses.md)             | Pin assignments traced to the schematic                                                            |
+| [examples/catalog.md](examples/catalog.md)               | 28 community projects, a PlatformIO board definition, a working SquareLine Studio project          |
+| [tools/README.md](tools/README.md)                       | The dependency restore script in detail                                                            |
+| [gaps-and-conflicts.md](gaps-and-conflicts.md)           | What is still unresolved — read before trusting any single number                                  |

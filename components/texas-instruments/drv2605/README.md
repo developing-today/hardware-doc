@@ -14,10 +14,10 @@ conflict — nothing here contradicts the DRV2605L record.
 Two distinct copies of the non-L datasheet were acquired from two independent paths, and neither
 duplicates the DRV2605L datasheet. They differ in **both language and revision**:
 
-| Local file | TI literature no. | Language | Date band | Bytes | SHA-256 (prefix) | Source path |
-|---|---|---|---|---:|---|---|
-| `drv2605-datasheet-slos825-2025-06-02.pdf` | **`ZHCSCW9E`** | **Chinese** | DEC 2012 – REVISED **APRIL 2018** | 2,478,601 | `bd754913` | Waveshare wiki mirror (`files.waveshare.com/wiki/common/Drv2605.pdf`) |
-| `drv2605-datasheet-slos825c-2014-09-26.pdf` | `SLOS825C` | English | DEC 2012 – REVISED **SEPTEMBER 2014** | 2,557,610 | `c8248776` | Bundled in SensorLib 0.3.1 `datasheet/DRV2605.pdf` |
+| Local file                                  | TI literature no. | Language    | Date band                             |     Bytes | SHA-256 (prefix) | Source path                                                           |
+| ------------------------------------------- | ----------------- | ----------- | ------------------------------------- | --------: | ---------------- | --------------------------------------------------------------------- |
+| `drv2605-datasheet-slos825-2025-06-02.pdf`  | **`ZHCSCW9E`**    | **Chinese** | DEC 2012 – REVISED **APRIL 2018**     | 2,478,601 | `bd754913`       | Waveshare wiki mirror (`files.waveshare.com/wiki/common/Drv2605.pdf`) |
+| `drv2605-datasheet-slos825c-2014-09-26.pdf` | `SLOS825C`        | English     | DEC 2012 – REVISED **SEPTEMBER 2014** | 2,557,610 | `c8248776`       | Bundled in SensorLib 0.3.1 `datasheet/DRV2605.pdf`                    |
 
 For comparison, the fitted part's datasheet in [`../drv2605l/`](../drv2605l/) is **`SLOS854D`**, a
 completely different literature number for a different part.
@@ -38,7 +38,7 @@ completely different literature number for a different part.
 > Verified 2026-08-24 by `sha256sum` and
 > `nix-shell -p poppler-utils --run 'pdftotext -f 1 -l 1 <file> -'`.
 
-**Which applies to the fitted part?** *Neither, strictly.* The knob board fits a **DRV2605L**;
+**Which applies to the fitted part?** _Neither, strictly._ The knob board fits a **DRV2605L**;
 both files here document the **non-L DRV2605**. They are kept to record what the vendor links and
 to support cross-checking. For anything authoritative about the fitted part use
 [`../drv2605l/artifacts/drv2605l-datasheet.pdf`](../drv2605l/artifacts/drv2605l-datasheet.pdf)
@@ -98,9 +98,9 @@ pending review.
 
 ## Used by
 
-| Device | Role |
-|---|---|
-| *(none)* | No device in this repository is known to fit a DRV2605 (non-L). This record is reference material only. |
+| Device   | Role                                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------------------- |
+| _(none)_ | No device in this repository is known to fit a DRV2605 (non-L). This record is reference material only. |
 
 Related: [`../drv2605l/`](../drv2605l/) — the fitted variant, and the record that device
 documentation should point at.

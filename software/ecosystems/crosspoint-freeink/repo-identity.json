@@ -81,11 +81,7 @@
         "assessment": "genuinely community-distributed; top contributor 19.5%"
       },
       "governance": {
-        "docs": [
-          "GOVERNANCE.md",
-          "SCOPE.md",
-          "ROADMAP.md"
-        ],
+        "docs": ["GOVERNANCE.md", "SCOPE.md", "ROADMAP.md"],
         "model": "community do-ocracy, maintainer-guided",
         "escalation_contact": "@daveallie"
       },
@@ -97,12 +93,7 @@
           "release_candidate.yml",
           "release-fonts.yml"
         ],
-        "build_matrix": [
-          "default",
-          "sticky",
-          "x4pro",
-          "papermono"
-        ]
+        "build_matrix": ["default", "sticky", "x4pro", "papermono"]
       },
       "releases": {
         "count_sampled": 12,
@@ -344,12 +335,7 @@
         "EEGO_A4",
         "ONEPAGE"
       ],
-      "mcu_families": [
-        "ESP32-C3",
-        "ESP32-C61",
-        "ESP32-S3",
-        "ESP32 classic"
-      ],
+      "mcu_families": ["ESP32-C3", "ESP32-C61", "ESP32-S3", "ESP32 classic"],
       "panel_drivers": [
         "Ssd1677",
         "Uc8253X3",

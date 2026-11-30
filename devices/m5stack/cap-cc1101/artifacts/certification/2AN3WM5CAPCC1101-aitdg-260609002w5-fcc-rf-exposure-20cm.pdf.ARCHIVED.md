@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/cap-cc1101/artifacts/certification/2AN3WM5CAPCC1101-aitdg-260609002w5-fcc-rf-exposure-20cm.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/m5stack/cap-cc1101/artifacts/certification/2AN3WM5CAPCC1101-aitdg-260609002w5-fcc-rf-exposure-20cm.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 196,253 B (0.19 MiB) |
-| SHA-256 | `253c5be1e0ff6fa0c12c534433414093134fbcb4fc5f739a58536d8ce96d8c42` |
-| FCC ID | **`2AN3WM5CAPCC1101`** |
-| Exhibit type | **RF Exposure Info** |
-| Exhibit title, as filed | AiTDG-260609002W5_FCC RF EXPOSURE 20cm |
-| FCC document id | 9617200 |
-| Upstream publication date | 2026-09-02 |
-| Grant date | 2026-09-02 |
-| Equipment class | M5Cap CC1101, 902.3-923.4 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Dongguan Yaxu (AiT) Technology Limited |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/cap-cc1101/artifacts/certification/2AN3WM5CAPCC1101-aitdg-260609002w5-fcc-rf-exposure-20cm.pdf`                                                         |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/m5stack/cap-cc1101/artifacts/certification/2AN3WM5CAPCC1101-aitdg-260609002w5-fcc-rf-exposure-20cm.pdf`                    |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 196,253 B (0.19 MiB)                                                                                                                                                     |
+| SHA-256                   | `253c5be1e0ff6fa0c12c534433414093134fbcb4fc5f739a58536d8ce96d8c42`                                                                                                       |
+| FCC ID                    | **`2AN3WM5CAPCC1101`**                                                                                                                                                   |
+| Exhibit type              | **RF Exposure Info**                                                                                                                                                     |
+| Exhibit title, as filed   | AiTDG-260609002W5_FCC RF EXPOSURE 20cm                                                                                                                                   |
+| FCC document id           | 9617200                                                                                                                                                                  |
+| Upstream publication date | 2026-09-02                                                                                                                                                               |
+| Grant date                | 2026-09-02                                                                                                                                                               |
+| Equipment class           | M5Cap CC1101, 902.3-923.4 MHz                                                                                                                                            |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Dongguan Yaxu (AiT) Technology Limited                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

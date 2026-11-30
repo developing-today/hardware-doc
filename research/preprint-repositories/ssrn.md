@@ -6,8 +6,8 @@
   Inc. in **May 2016** (S9, S10). Every page footer reads "Copyright © 2026 Elsevier Inc.,
   its licensors, and contributors" (S2) [WEB].
 - **Discipline scope:** advertised as **69 disciplines** across six top-level areas —
-  applied, health, humanities, life, physical and social sciences (S1) [WEB]. *As actually
-  used*: overwhelmingly economics, law, finance and political science; **the Economics
+  applied, health, humanities, life, physical and social sciences (S1) [WEB]. _As actually
+  used_: overwhelmingly economics, law, finance and political science; **the Economics
   Research Network alone holds 694,156 papers** against 108,252 in the Computer Science
   Research Network (S3) [API].
 - **Launched:** **1994**, by financial economists **Michael C. Jensen** and **Wayne Marr**
@@ -17,8 +17,8 @@
 - **Evidence labels:** [API] [WEB] [DOC] [LIT] [COM] [INF] [NOT-VERIFIED] — see the
   [index](README.md#evidence-and-method).
 
-> **This record folds in two Wikipedia entries.** *Preprints with The Lancet* and *Cell
-> Sneak Peek* are listed by Wikipedia as separate repositories. They are **not**. Both are
+> **This record folds in two Wikipedia entries.** _Preprints with The Lancet_ and _Cell
+> Sneak Peek_ are listed by Wikipedia as separate repositories. They are **not**. Both are
 > SSRN **First Look** channels running on SSRN infrastructure — verified below with SSRN's
 > own participant list and live counts (§3.3). Wikipedia's ">1,000" for each is wrong by
 > more than an order of magnitude in both cases.
@@ -29,12 +29,12 @@
 
 SSRN began in 1994 as the **Social Science Research Network**, an email-distribution service
 for economics and finance working papers. That origin explains almost everything about its
-present shape. In economics and law, the *working paper* — circulated, cited and often
+present shape. In economics and law, the _working paper_ — circulated, cited and often
 career-decisive years before any journal touches it — is the primary unit of scholarly
 communication, not a stopgap. SSRN industrialised that habit.
 
 The architecture is a **network of networks**. Papers are not filed into a subject tree;
-they are *distributed* to subscriber lists. An author submits once; SSRN classifies the
+they are _distributed_ to subscriber lists. An author submits once; SSRN classifies the
 paper into one or more **Research Networks** (68 of them), and within each network into one
 or more **eJournals** (subject-area alert feeds). Subscribers get email digests. In SSRN's
 own words, this is the differentiator: "While many preprint servers operate as content
@@ -53,7 +53,7 @@ Since **May 2016** SSRN has been owned by **Elsevier** (S9, S10). It sits alongs
 and, since then, has been wired into Elsevier's journal workflow: the **First Look**
 programme lets authors post a preprint with one click during submission to a participating
 Elsevier journal (§3.3). SSRN is now, functionally, Elsevier's preprint server — its own
-support hub says so in a headline: *"Welcome to SSRN, Elsevier's Preprint Server"* (S6)
+support hub says so in a headline: _"Welcome to SSRN, Elsevier's Preprint Server"_ (S6)
 [DOC].
 
 For this knowledge base the summary is: **SSRN is a genuinely important repository that is
@@ -77,36 +77,36 @@ should search.
 
 **The computing and engineering networks, with their eJournals:**
 
-*Computer Science Research Network* (`compscirn`) — 14 subject eJournals (S4) [API]:
+_Computer Science Research Network_ (`compscirn`) — 14 subject eJournals (S4) [API]:
 
-| eJournal | Binding ID | Papers (2026-09-01) |
-|---|---|---|
-| Artificial Intelligence | 3178495 | **56,562** |
-| Applied Computing | 3191581 | 21,443 |
-| Information Systems | 3178509 | 14,160 |
-| Cybersecurity, Privacy, & Networks | 3178533 | 12,247 |
-| Computation Theory | 3176750 | 8,624 |
-| Human-Computer Interaction | 3177962 | 6,310 |
-| **Software Engineering** | 3178522 | **6,122** |
-| Robotics | 3178493 | 5,838 |
-| Computer Science Education | 3216966 | 5,726 |
-| Computing Methodology | 3191574 | 4,253 |
-| High Performance Computing | 3191612 | 2,484 |
-| Other Computer Science Research | 4578131 | 2,300 |
-| Web Technology | 3191618 | 2,105 |
-| Computer Science Negative Results | 3216949 | 541 |
-| **Sum** | | **148,715** |
+| eJournal                           | Binding ID | Papers (2026-09-01) |
+| ---------------------------------- | ---------- | ------------------- |
+| Artificial Intelligence            | 3178495    | **56,562**          |
+| Applied Computing                  | 3191581    | 21,443              |
+| Information Systems                | 3178509    | 14,160              |
+| Cybersecurity, Privacy, & Networks | 3178533    | 12,247              |
+| Computation Theory                 | 3176750    | 8,624               |
+| Human-Computer Interaction         | 3177962    | 6,310               |
+| **Software Engineering**           | 3178522    | **6,122**           |
+| Robotics                           | 3178493    | 5,838               |
+| Computer Science Education         | 3216966    | 5,726               |
+| Computing Methodology              | 3191574    | 4,253               |
+| High Performance Computing         | 3191612    | 2,484               |
+| Other Computer Science Research    | 4578131    | 2,300               |
+| Web Technology                     | 3191618    | 2,105               |
+| Computer Science Negative Results  | 3216949    | 541                 |
+| **Sum**                            |            | **148,715**         |
 
-*Engineering Research Network* (`engrn`) — 15 eJournals (S4) [WEB]: Aerospace, Automotive,
+_Engineering Research Network_ (`engrn`) — 15 eJournals (S4) [WEB]: Aerospace, Automotive,
 Bioengineering, Chemical, Civil, Computational Fluid Dynamics, **Electrical Engineering**,
 Energy, Engineering Education, Engineering Negative Results, Environmental, Industrial &
 Manufacturing, Materials, Mechanical, and a hidden "z-Other Engineering Research".
 
-*Information Systems & eBusiness Network* (`isn`) — 9 eJournals including Information
+_Information Systems & eBusiness Network_ (`isn`) — 9 eJournals including Information
 Technology & Systems, eBusiness & eCommerce, and Emerging Legal Issues in Information
 Systems (S4) [WEB].
 
-*Materials Science Research Network* (`matscirn`) — 13 eJournals including **Electronic,
+_Materials Science Research Network_ (`matscirn`) — 13 eJournals including **Electronic,
 Optical & Magnetic Materials**, Computational Materials Science, Nanomaterials, Corrosion
 (S4) [WEB].
 
@@ -116,11 +116,11 @@ Three observations a reader should take away:
    order of magnitude larger and vastly better known. SSRN is not where software
    engineering happens.
 2. **"Artificial Intelligence" (56,562) is 38% of the whole CS network** and is the only
-   SSRN computing category with real mass. Much of it is AI-and-*something* —
+   SSRN computing category with real mass. Much of it is AI-and-_something_ —
    AI-and-law, AI-and-management, AI-and-policy — which is exactly what you would expect
    from SSRN's social-science centre of gravity. The newest CompSciRN paper on 2026-09-01
-   was *"Should We Allow AI to Police Itself? Assessing the Technical Feasibility and Legal
-   Implications of LLM-Based Agent Evaluation"* by authors at Oxford Saïd Business School
+   was _"Should We Allow AI to Police Itself? Assessing the Technical Feasibility and Legal
+   Implications of LLM-Based Agent Evaluation"_ by authors at Oxford Saïd Business School
    and European University Viadrina (S4) [API]. That is the house style.
 3. **The eJournal sums exceed the network totals** (148,715 across CS eJournals vs 108,252
    in the CS network) because **papers are multiply classified**. See §3.2 — this is the
@@ -132,14 +132,14 @@ Three observations a reader should take away:
 
 From the SSRN homepage, "SSRN by the numbers", retrieved **2026-09-01** (S1) [WEB]:
 
-| Counter | Value |
-|---|---|
+| Counter          | Value                |
+| ---------------- | -------------------- |
 | Full text papers | **over 1.5 million** |
-| Authors | **over 1.9 million** |
-| Paper downloads | **over 300 million** |
-| Total references | **over 47 million** |
-| Total citations | **over 2 million** |
-| Disciplines | **69** |
+| Authors          | **over 1.9 million** |
+| Paper downloads  | **over 300 million** |
+| Total references | **over 47 million**  |
+| Total citations  | **over 2 million**   |
+| Disciplines      | **69**               |
 
 These are rounded marketing figures, not live counts. A dated growth anchor: Inside Higher
 Ed, reporting in July 2016, stated "SSRN's database contains more than 557,000 full-text
@@ -152,76 +152,76 @@ Retrieved 2026-09-01 from SSRN's own (undocumented) statistics endpoint
 `https://www.ssrn.com/rest/rn/statistics/<network-id>`, one call per network, ids scraped
 from each network's landing page (S3) [API]. All 68 networks; sorted by papers.
 
-| # | Slug | Network | Papers | Authors | Downloads |
-|---|---|---|---|---|---|
-| 1 | `ern` | Economics Research Network | **694,156** | 483,483 | 176,127,090 |
-| 2 | `lsn` | Legal Scholarship Network | **424,464** | 195,316 | 123,661,781 |
-| 3 | `psn` | Political Science Network | **346,704** | 280,140 | 80,043,922 |
-| 4 | `fen` | Financial Economics Network | **269,931** | 170,120 | 108,617,336 |
-| 5 | `engrn` | **Engineering Research Network** | **194,984** | 642,236 | 12,842,427 |
-| 6 | `srpn` | Sustainability Research & Policy | 162,463 | 336,089 | 32,930,506 |
-| 7 | `mrn` | Management Research Network | 152,716 | 188,377 | 55,268,367 |
-| 8 | `chemrn` | Chemistry Research Network | 140,072 | 505,586 | 7,620,137 |
-| 9 | `matscirn` | **Materials Science Research Network** | 123,100 | 457,254 | 6,698,460 |
-| 10 | `environscirn` | Environmental Science Research Network | 115,379 | 383,741 | 11,249,765 |
-| 11 | `irpn` | Innovation Research & Policy Network | 115,367 | 132,868 | 38,005,166 |
-| 12 | `aarn` | Anthropology & Archaeology Research Network | 114,524 | 104,273 | 26,265,644 |
-| 13 | `medrn` | Medical Research Network | 109,129 | 619,963 | 10,577,432 |
-| 14 | `compscirn` | **Computer Science Research Network** | **108,252** | 261,370 | 18,572,774 |
-| 15 | `energyrn` | Energy Research Network | 91,506 | 278,672 | 7,486,730 |
-| 16 | `psychrn` | Psychology Research Network | 77,551 | 170,962 | 16,162,640 |
-| 17 | `biorn` | Biology Research Network | 75,303 | 398,103 | 6,416,967 |
-| 18 | `physicsrn` | Physics Research Network | 70,929 | 251,986 | 3,044,477 |
-| 19 | `cgn` | Corporate Governance Network | 70,405 | 68,712 | 29,784,448 |
-| 20 | `erpn` | Entrepreneurship Research & Policy Network | 63,310 | 72,875 | 21,901,238 |
-| 21 | `edurn` | Education Research Network | 60,477 | 79,573 | 15,182,463 |
-| 22 | `isn` | **Information Systems & eBusiness Network** | **58,848** | 69,961 | 19,563,242 |
-| 23 | `arn` | Accounting Research Network | 57,948 | 49,684 | 27,002,726 |
-| 24 | `prn` | Philosophy Research Network | 57,293 | 47,084 | 15,827,142 |
-| 25 | `sociologyrn` | Sociology Research Network | 42,559 | 61,896 | 7,269,580 |
-| 26 | `wgsrn` | Women's & Gender Studies Research Network | 41,056 | 50,217 | 10,048,288 |
-| 27 | `agriscirn` | Agricultural Science Research Network | 41,000 | 165,242 | 3,498,387 |
-| 28 | `decisionscirn` | Decision Science Research Network | 40,464 | 62,214 | 10,638,834 |
-| 29 | `csn` | Cognitive Science Network | 35,870 | 59,384 | 11,624,936 |
-| 30 | `mathrn` | Mathematics Research Network | 33,655 | 80,224 | 2,400,434 |
-| 31 | `finplanrn` | Financial & Investment Planning Research Network | 31,953 | 34,531 | 10,565,445 |
-| 32 | `foodscirn` | Food Science Research Network | 31,883 | 115,185 | 3,215,190 |
-| 33 | `earthscirn` | Earth Science Research Network | 29,022 | 98,882 | 2,135,716 |
-| 34 | `ecorn` | Ecology Research Network | 28,328 | 115,881 | 2,413,121 |
-| 35 | `org` | Organizational Behavior | 26,295 | 43,255 | 9,052,943 |
-| 36 | `infoscirn` | Information & Library Science Research Network | 26,055 | 49,710 | 6,752,516 |
-| 37 | `oper` | Operations Research Network | 25,468 | 52,401 | 5,752,028 |
-| 38 | `transportrn` | Transportation Research Network | 24,620 | 50,745 | 4,076,409 |
-| 39 | `biochemrn` | Biochemistry Research Network | 24,429 | 159,987 | 1,313,072 |
-| 40 | `publichealthrn` | Public Health Research Network | 23,851 | 81,781 | 2,553,061 |
-| 41 | `geographyrn` | Geography Research Network | 23,151 | 58,278 | 3,607,023 |
-| 42 | `cjrn` | Criminal Justice Research Network | 21,978 | 21,166 | 5,664,723 |
-| 43 | `commrn` | Communication Studies Research Network | 21,038 | 37,552 | 5,768,652 |
-| 44 | `pol` | Corporate Strategy & Business Policy Research Network | 17,438 | 31,826 | 6,751,462 |
-| 45 | `sirn` | Social Insurance Research Network | 22,506 | 14,248 | 2,468,924 |
-| 46 | `mkt` | Marketing Research Network | 19,931 | 25,352 | 7,868,413 |
-| 47 | `pharmscirn` | Pharmaceutical Science Research Network | 17,969 | 105,780 | 1,528,327 |
-| 48 | `intl` | International Business & Management Research Network | 17,947 | 29,930 | 6,280,369 |
-| 49 | `neuroscirn` | Neuroscience Research Network | 16,899 | 77,829 | 1,870,735 |
-| 50 | `hen` | Health Economics Network | 16,624 | 27,678 | 4,641,154 |
-| 51 | `geologyrn` | Geology Research Network | 15,081 | 63,132 | 1,024,147 |
-| 52 | `lingrn` | Linguistics Research Network | 12,217 | 17,682 | 1,760,233 |
-| 53 | `historyrn` | History Research Network | 9,778 | 9,160 | 1,539,795 |
-| 54 | `lit` | Literature Research Network | 8,871 | 7,488 | 2,347,034 |
-| 55 | `bhnp` | Business History & Nonprofit Organizations Research Network | 7,942 | 10,511 | 1,962,619 |
-| 56 | `forensicscirn` | Forensic Science Research Network | 6,977 | 12,820 | 2,307,798 |
-| 57 | `archrn` | Architecture Research Network | 6,875 | 20,295 | 694,096 |
-| 58 | `vetscirn` | Veterinary Science Research Network | 6,526 | 35,738 | 504,962 |
-| 59 | `lrn` | Leadership Research Network | 6,423 | 9,924 | 2,244,606 |
-| 60 | `rwrn` | Rhetoric & Writing Research Network | 6,153 | 9,538 | 2,466,519 |
-| 61 | `neg` | Negotiations & Dispute Resolution Network | 4,879 | 6,090 | 2,912,105 |
-| 62 | `artsrn` | Visual, Performing & Fine Arts Research Network | 4,865 | 6,933 | 1,209,691 |
-| 63 | `planetscirn` | Space & Planetary Science Research Network | 3,947 | 7,775 | 321,222 |
-| 64 | `nursingrn` | Nursing Research Network | 3,642 | 12,092 | 646,406 |
-| 65 | `hrn` | Hebrew Research Network | 3,359 | 1,849 | 607,233 |
-| 66 | `crn` | Classics Research Network | 1,951 | 2,074 | 641,495 |
-| 67 | `dentistryrn` | Dentistry Research Network | 1,754 | 9,235 | 205,948 |
-| 68 | `mrcn` | Music Research & Composition Network | 1,062 | 1,689 | 245,784 |
+| #   | Slug             | Network                                                     | Papers      | Authors | Downloads   |
+| --- | ---------------- | ----------------------------------------------------------- | ----------- | ------- | ----------- |
+| 1   | `ern`            | Economics Research Network                                  | **694,156** | 483,483 | 176,127,090 |
+| 2   | `lsn`            | Legal Scholarship Network                                   | **424,464** | 195,316 | 123,661,781 |
+| 3   | `psn`            | Political Science Network                                   | **346,704** | 280,140 | 80,043,922  |
+| 4   | `fen`            | Financial Economics Network                                 | **269,931** | 170,120 | 108,617,336 |
+| 5   | `engrn`          | **Engineering Research Network**                            | **194,984** | 642,236 | 12,842,427  |
+| 6   | `srpn`           | Sustainability Research & Policy                            | 162,463     | 336,089 | 32,930,506  |
+| 7   | `mrn`            | Management Research Network                                 | 152,716     | 188,377 | 55,268,367  |
+| 8   | `chemrn`         | Chemistry Research Network                                  | 140,072     | 505,586 | 7,620,137   |
+| 9   | `matscirn`       | **Materials Science Research Network**                      | 123,100     | 457,254 | 6,698,460   |
+| 10  | `environscirn`   | Environmental Science Research Network                      | 115,379     | 383,741 | 11,249,765  |
+| 11  | `irpn`           | Innovation Research & Policy Network                        | 115,367     | 132,868 | 38,005,166  |
+| 12  | `aarn`           | Anthropology & Archaeology Research Network                 | 114,524     | 104,273 | 26,265,644  |
+| 13  | `medrn`          | Medical Research Network                                    | 109,129     | 619,963 | 10,577,432  |
+| 14  | `compscirn`      | **Computer Science Research Network**                       | **108,252** | 261,370 | 18,572,774  |
+| 15  | `energyrn`       | Energy Research Network                                     | 91,506      | 278,672 | 7,486,730   |
+| 16  | `psychrn`        | Psychology Research Network                                 | 77,551      | 170,962 | 16,162,640  |
+| 17  | `biorn`          | Biology Research Network                                    | 75,303      | 398,103 | 6,416,967   |
+| 18  | `physicsrn`      | Physics Research Network                                    | 70,929      | 251,986 | 3,044,477   |
+| 19  | `cgn`            | Corporate Governance Network                                | 70,405      | 68,712  | 29,784,448  |
+| 20  | `erpn`           | Entrepreneurship Research & Policy Network                  | 63,310      | 72,875  | 21,901,238  |
+| 21  | `edurn`          | Education Research Network                                  | 60,477      | 79,573  | 15,182,463  |
+| 22  | `isn`            | **Information Systems & eBusiness Network**                 | **58,848**  | 69,961  | 19,563,242  |
+| 23  | `arn`            | Accounting Research Network                                 | 57,948      | 49,684  | 27,002,726  |
+| 24  | `prn`            | Philosophy Research Network                                 | 57,293      | 47,084  | 15,827,142  |
+| 25  | `sociologyrn`    | Sociology Research Network                                  | 42,559      | 61,896  | 7,269,580   |
+| 26  | `wgsrn`          | Women's & Gender Studies Research Network                   | 41,056      | 50,217  | 10,048,288  |
+| 27  | `agriscirn`      | Agricultural Science Research Network                       | 41,000      | 165,242 | 3,498,387   |
+| 28  | `decisionscirn`  | Decision Science Research Network                           | 40,464      | 62,214  | 10,638,834  |
+| 29  | `csn`            | Cognitive Science Network                                   | 35,870      | 59,384  | 11,624,936  |
+| 30  | `mathrn`         | Mathematics Research Network                                | 33,655      | 80,224  | 2,400,434   |
+| 31  | `finplanrn`      | Financial & Investment Planning Research Network            | 31,953      | 34,531  | 10,565,445  |
+| 32  | `foodscirn`      | Food Science Research Network                               | 31,883      | 115,185 | 3,215,190   |
+| 33  | `earthscirn`     | Earth Science Research Network                              | 29,022      | 98,882  | 2,135,716   |
+| 34  | `ecorn`          | Ecology Research Network                                    | 28,328      | 115,881 | 2,413,121   |
+| 35  | `org`            | Organizational Behavior                                     | 26,295      | 43,255  | 9,052,943   |
+| 36  | `infoscirn`      | Information & Library Science Research Network              | 26,055      | 49,710  | 6,752,516   |
+| 37  | `oper`           | Operations Research Network                                 | 25,468      | 52,401  | 5,752,028   |
+| 38  | `transportrn`    | Transportation Research Network                             | 24,620      | 50,745  | 4,076,409   |
+| 39  | `biochemrn`      | Biochemistry Research Network                               | 24,429      | 159,987 | 1,313,072   |
+| 40  | `publichealthrn` | Public Health Research Network                              | 23,851      | 81,781  | 2,553,061   |
+| 41  | `geographyrn`    | Geography Research Network                                  | 23,151      | 58,278  | 3,607,023   |
+| 42  | `cjrn`           | Criminal Justice Research Network                           | 21,978      | 21,166  | 5,664,723   |
+| 43  | `commrn`         | Communication Studies Research Network                      | 21,038      | 37,552  | 5,768,652   |
+| 44  | `pol`            | Corporate Strategy & Business Policy Research Network       | 17,438      | 31,826  | 6,751,462   |
+| 45  | `sirn`           | Social Insurance Research Network                           | 22,506      | 14,248  | 2,468,924   |
+| 46  | `mkt`            | Marketing Research Network                                  | 19,931      | 25,352  | 7,868,413   |
+| 47  | `pharmscirn`     | Pharmaceutical Science Research Network                     | 17,969      | 105,780 | 1,528,327   |
+| 48  | `intl`           | International Business & Management Research Network        | 17,947      | 29,930  | 6,280,369   |
+| 49  | `neuroscirn`     | Neuroscience Research Network                               | 16,899      | 77,829  | 1,870,735   |
+| 50  | `hen`            | Health Economics Network                                    | 16,624      | 27,678  | 4,641,154   |
+| 51  | `geologyrn`      | Geology Research Network                                    | 15,081      | 63,132  | 1,024,147   |
+| 52  | `lingrn`         | Linguistics Research Network                                | 12,217      | 17,682  | 1,760,233   |
+| 53  | `historyrn`      | History Research Network                                    | 9,778       | 9,160   | 1,539,795   |
+| 54  | `lit`            | Literature Research Network                                 | 8,871       | 7,488   | 2,347,034   |
+| 55  | `bhnp`           | Business History & Nonprofit Organizations Research Network | 7,942       | 10,511  | 1,962,619   |
+| 56  | `forensicscirn`  | Forensic Science Research Network                           | 6,977       | 12,820  | 2,307,798   |
+| 57  | `archrn`         | Architecture Research Network                               | 6,875       | 20,295  | 694,096     |
+| 58  | `vetscirn`       | Veterinary Science Research Network                         | 6,526       | 35,738  | 504,962     |
+| 59  | `lrn`            | Leadership Research Network                                 | 6,423       | 9,924   | 2,244,606   |
+| 60  | `rwrn`           | Rhetoric & Writing Research Network                         | 6,153       | 9,538   | 2,466,519   |
+| 61  | `neg`            | Negotiations & Dispute Resolution Network                   | 4,879       | 6,090   | 2,912,105   |
+| 62  | `artsrn`         | Visual, Performing & Fine Arts Research Network             | 4,865       | 6,933   | 1,209,691   |
+| 63  | `planetscirn`    | Space & Planetary Science Research Network                  | 3,947       | 7,775   | 321,222     |
+| 64  | `nursingrn`      | Nursing Research Network                                    | 3,642       | 12,092  | 646,406     |
+| 65  | `hrn`            | Hebrew Research Network                                     | 3,359       | 1,849   | 607,233     |
+| 66  | `crn`            | Classics Research Network                                   | 1,951       | 2,074   | 641,495     |
+| 67  | `dentistryrn`    | Dentistry Research Network                                  | 1,754       | 9,235   | 205,948     |
+| 68  | `mrcn`           | Music Research & Composition Network                        | 1,062       | 1,689   | 245,784     |
 
 **Sum of the "papers" column: 4,569,102.** Against a stated corpus of ~1.5 million full-text
 papers, that implies **every paper sits in ~3.0 networks on average** [INF]. Any statement
@@ -238,16 +238,16 @@ same ~3.4× multiple, from the same cause [INF].
 of the world's most influential journals … With one click during the submission process to
 the journal, authors choose to post a preprint of their paper on SSRN" (S5) [DOC]. The
 participant list (S5, retrieved 2026-09-01) includes **Cell Press** and **The Lancet**
-alongside Acta Materialia, Heliyon, *Journal of Web Semantics*, *Materials Today*,
-*NeuroImage: Clinical*, *Journal of Economic Dynamics and Control*, *Scientific African*,
-*Surgery Open Science*, *Ultrasonics Sonochemistry* and others.
+alongside Acta Materialia, Heliyon, _Journal of Web Semantics_, _Materials Today_,
+_NeuroImage: Clinical_, _Journal of Economic Dynamics and Control_, _Scientific African_,
+_Surgery Open Science_, _Ultrasonics Sonochemistry_ and others.
 
 **Verified: both Wikipedia "repositories" are SSRN channels.**
 
-| Channel | SSRN URL | SSRN binding ID | Papers (2026-09-01) | Wikipedia says |
-|---|---|---|---|---|
-| **Preprints with The Lancet** | `ssrn.com/index.cfm/en/the-lancet/` | 3184962 | **25,561** (S4) [API]; page counter shows 25,550 (S5) [WEB] | ">1,000" (S11) |
-| **Cell Press Sneak Peek** | `ssrn.com/index.cfm/en/cell-press-sneak-peek/` | 3184889 | **12,414** (S4) [API]; page counter shows 12,404 (S5) [WEB] | ">1,000" (S11) |
+| Channel                       | SSRN URL                                       | SSRN binding ID | Papers (2026-09-01)                                         | Wikipedia says |
+| ----------------------------- | ---------------------------------------------- | --------------- | ----------------------------------------------------------- | -------------- |
+| **Preprints with The Lancet** | `ssrn.com/index.cfm/en/the-lancet/`            | 3184962         | **25,561** (S4) [API]; page counter shows 25,550 (S5) [WEB] | ">1,000" (S11) |
+| **Cell Press Sneak Peek**     | `ssrn.com/index.cfm/en/cell-press-sneak-peek/` | 3184889         | **12,414** (S4) [API]; page counter shows 12,404 (S5) [WEB] | ">1,000" (S11) |
 
 The Lancet channel's own description states its screening explicitly: "Preprints available
 here are not Lancet publications or necessarily under review with a Lancet journal. These
@@ -255,7 +255,7 @@ preprints are early-stage research papers that have not been peer-reviewed. **Th
 checks and a Lancet-specific check for appropriateness and transparency have been applied.**
 The findings should not be used for clinical or public health decision-making" (S5) [DOC].
 
-Cell Sneak Peek is different in kind — it is *not* an open preprint server but "an author
+Cell Sneak Peek is different in kind — it is _not_ an open preprint server but "an author
 opt-in preview of the papers under review in our primary research journals" (S5) [DOC], with
 a per-journal breakdown on its landing page (Cell 778, Cell Reports 2,545, iScience 3,283,
 Current Biology 883, Neuron 488, Joule 395 …). **A Sneak Peek posting means the paper is
@@ -263,7 +263,7 @@ under review at a specific Cell Press journal.** That is a meaningfully differen
 from a preprint deposit and Wikipedia's flat listing loses it.
 
 **Consequence for the Wikipedia list:** SSRN's own row claims it "Aggregates over 30 preprint
-servers (Preprints with *The Lancet*, Cell Sneak Peek, etc.)" (S11). That is the wrong verb.
+servers (Preprints with _The Lancet_, Cell Sneak Peek, etc.)" (S11). That is the wrong verb.
 SSRN does not aggregate anything; it **hosts** journal-branded channels on one database.
 There is no federation and no harvesting. Compare [osf-preprints.md](osf-preprints.md) §10,
 where "aggregates" was literally true and is now obsolete — two different errors that happen
@@ -274,7 +274,7 @@ to look alike in a table.
 **SSRN does screen, and it screens harder than most preprint servers.** This is documented,
 current, and worth reading in full because it is unusually specific.
 
-**Submission requirements** (S6, *"How do I submit a paper to SSRN?"*, last updated
+**Submission requirements** (S6, _"How do I submit a paper to SSRN?"_, last updated
 2026-08-03) [DOC]:
 
 - Free SSRN account with a complete author profile.
@@ -288,8 +288,8 @@ current, and worth reading in full because it is unusually specific.
   display on the PDF. NOTE: AI features used solely for accessibility via disability
   assistive technology are exempt."
 - Medical/health papers additionally require patient confidentiality, patient consent, and
-  conflict-of-interest/funding disclosures, per SSRN's *Medical or Health Care Preprint
-  Checklist*.
+  conflict-of-interest/funding disclosures, per SSRN's _Medical or Health Care Preprint
+  Checklist_.
 
 **Explicit exclusion list** — "Content types that are typically NOT accepted" (S6, verbatim)
 [DOC]:
@@ -303,7 +303,7 @@ current, and worth reading in full because it is unusually specific.
 
 Two of those matter for an engineering reader: **conference proceedings are excluded**
 (so SSRN is structurally unable to be a systems/architecture venue, where the conference
-paper *is* the publication), and **"frameworks"** are excluded — apparently an
+paper _is_ the publication), and **"frameworks"** are excluded — apparently an
 anti-content-mill measure.
 
 **And even eligible content may be refused:** "Submissions may be rejected for missing
@@ -347,7 +347,7 @@ with arXiv, and the numbers say so:
   **8,624**.
 - Conference proceedings — the dominant publication form in systems, architecture,
   networking, PL and security — are **explicitly not accepted** (§4) [DOC].
-- The corpus skews to *AI-and-policy*, *AI-and-law*, information-systems-as-business-school-
+- The corpus skews to _AI-and-policy_, _AI-and-law_, information-systems-as-business-school-
   discipline, and management-of-technology. Real systems work is essentially absent.
 
 **Practical rule: if you are looking for a computing preprint, check arXiv first, the
@@ -401,7 +401,7 @@ those angles SSRN is where the work is.**
    filed only in Legal Scholarship Network is telling you something.
 3. Check `publication_status` — SSRN records carry values such as `UNDER REVIEW` and
    `Working Paper Series` (S4) [API].
-4. Search for a journal version. In economics and law, the SSRN version is often the *only*
+4. Search for a journal version. In economics and law, the SSRN version is often the _only_
    version and that is normal; in CS it usually means the work went nowhere.
 5. Archive the PDF. See failure mode 1.
 
@@ -413,8 +413,8 @@ law and economics working papers are frequently terminal by design.
 
 Retrieved live from the CompSciRN paper feed, 2026-09-01 (S4) [API]:
 
-- *"Should We Allow AI to Police Itself? Assessing the Technical Feasibility and Legal
-  Implications of LLM-Based Agent Evaluation"* — Matthias Holweg (Oxford, Saïd Business
+- _"Should We Allow AI to Police Itself? Assessing the Technical Feasibility and Legal
+  Implications of LLM-Based Agent Evaluation"_ — Matthias Holweg (Oxford, Saïd Business
   School) and Philipp Hacker (European University Viadrina, European New School of Digital
   Studies). Abstract ID 7378338, `Working Paper Series`, `publication_status: UNDER REVIEW`,
   35 pages, approved 2026-09-02.
@@ -431,14 +431,14 @@ Structurally, what you find on SSRN is:
   Innovation Research & Policy Network, 115,367 papers.
 - **Information systems as a business-school discipline** — 58,848 papers.
 - **Applied engineering and materials** — Engineering Research Network 194,984 and
-  Materials Science 123,100, which are *larger* than CompSciRN, and are the parts of SSRN
+  Materials Science 123,100, which are _larger_ than CompSciRN, and are the parts of SSRN
   a hardware engineer is most likely to touch.
 - **Medical preprints via The Lancet channel** — 25,561.
 
 **No landmark-papers table.** SSRN hosts nothing foundational in software, distributed
 systems, databases, electronics or security; those literatures live on arXiv, in ACM/IEEE
 proceedings, and in the [Cryptology ePrint Archive](cryptology-eprint-archive.md). SSRN
-*is* foundational in law and financial economics, which is outside this collection's scope.
+_is_ foundational in law and financial economics, which is outside this collection's scope.
 Listing a table would be padding.
 
 ## 7. Access, APIs and bulk retrieval — SSRN is hostile to scripted access
@@ -447,25 +447,25 @@ Listing a table would be padding.
 
 ### 7.1 What is blocked
 
-| Target | Default UA | Browser UA | Verdict |
-|---|---|---|---|
-| `https://www.ssrn.com/index.cfm/en/` | **403** (5,421 B) | **200** (70,049 B) | UA-gated; browser UA works |
-| `https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7378338` | **403** | **403** | **hard-blocked** |
-| `https://papers.ssrn.com/sol3/DisplayAbstractSearch.cfm` | — | **403** | **hard-blocked** |
-| `https://doi.org/10.2139/ssrn.7378338` (follows redirect) | — | **403** at `papers.ssrn.com` | **the DOI resolver lands on a block page** |
-| `https://api.ssrn.com/` (root) | **403** (23 B) | — | root is closed |
+| Target                                                        | Default UA        | Browser UA                   | Verdict                                    |
+| ------------------------------------------------------------- | ----------------- | ---------------------------- | ------------------------------------------ |
+| `https://www.ssrn.com/index.cfm/en/`                          | **403** (5,421 B) | **200** (70,049 B)           | UA-gated; browser UA works                 |
+| `https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7378338` | **403**           | **403**                      | **hard-blocked**                           |
+| `https://papers.ssrn.com/sol3/DisplayAbstractSearch.cfm`      | —                 | **403**                      | **hard-blocked**                           |
+| `https://doi.org/10.2139/ssrn.7378338` (follows redirect)     | —                 | **403** at `papers.ssrn.com` | **the DOI resolver lands on a block page** |
+| `https://api.ssrn.com/` (root)                                | **403** (23 B)    | —                            | root is closed                             |
 
 **Full user-agent ladder against a `papers.ssrn.com` abstract page** (per
 [AGENTS.md](../../AGENTS.md) §Web retrieval fallback), all 2026-09-01:
 
-| User-Agent | Result |
-|---|---|
-| curl default | 403, 5,526 B |
-| Chrome 131 desktop | 403, 5,761 B |
-| `WhatsApp/2.23.20.0` | 403, 5,526 B |
-| `ChatGPT-User/1.0` | 403, **896,437 B** |
-| `ClaudeBot/1.0` | 403, **896,437 B** |
-| `Googlebot/2.1` | 403, 5,589 B |
+| User-Agent           | Result             |
+| -------------------- | ------------------ |
+| curl default         | 403, 5,526 B       |
+| Chrome 131 desktop   | 403, 5,761 B       |
+| `WhatsApp/2.23.20.0` | 403, 5,526 B       |
+| `ChatGPT-User/1.0`   | 403, **896,437 B** |
+| `ClaudeBot/1.0`      | 403, **896,437 B** |
+| `Googlebot/2.1`      | 403, 5,589 B       |
 
 **Every agent is refused.** The two AI-crawler agents get a 403 with a ~900 kB body — an
 interstitial/challenge page rather than the short block page. The ladder does not open this
@@ -493,12 +493,12 @@ crawl delay, which the 403s on `papers.ssrn.com` contradict in practice.
 number in §2 and §3.2 was obtained.** Both endpoints are the JSON backends of SSRN's own
 web widgets, discovered from `data-url` attributes in the network page HTML:
 
-| Endpoint | Returns |
-|---|---|
-| `https://www.ssrn.com/rest/rn/statistics/<network-id>` | `{"statistics":[{"number":…,"name":"authors"},{…"papers"},{…"downloads"},{…"abstractviews"}]}` |
-| `https://www.ssrn.com/rest/rn/subject-areas/<network-id>` | the network's eJournal list with `journal_id`s |
-| `https://www.ssrn.com/rest/rn/recent-papers/<network-id>?limit=N` | recent items |
-| `https://api.ssrn.com/content/v1/bindings/<binding-id>/papers` | `{"total": N, "papers":[…]}` with title, authors, affiliations, page count, `publication_status`, download counts, approval date |
+| Endpoint                                                          | Returns                                                                                                                          |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `https://www.ssrn.com/rest/rn/statistics/<network-id>`            | `{"statistics":[{"number":…,"name":"authors"},{…"papers"},{…"downloads"},{…"abstractviews"}]}`                                   |
+| `https://www.ssrn.com/rest/rn/subject-areas/<network-id>`         | the network's eJournal list with `journal_id`s                                                                                   |
+| `https://www.ssrn.com/rest/rn/recent-papers/<network-id>?limit=N` | recent items                                                                                                                     |
+| `https://api.ssrn.com/content/v1/bindings/<binding-id>/papers`    | `{"total": N, "papers":[…]}` with title, authors, affiliations, page count, `publication_status`, download counts, approval date |
 
 Caveats: undocumented, unversioned in any published contract, subject to change without
 notice, and served with HTML whitespace prepended to the JSON on the `/rest/rn/` paths (parse
@@ -507,14 +507,14 @@ sequential calls. Use `Crawl-Delay: 5` as your conscience dictates; I did not.
 
 ### 7.3 Negative controls
 
-| Probe | Result | Lesson |
-|---|---|---|
-| `https://api.ssrn.com/content/v1/bindings/999999999/papers?size=1` | **HTTP 200**, `{"total": 0, "papers": []}` | **a bogus binding ID returns a clean zero.** Identical to a genuinely empty eJournal. Only IDs harvested from a real subject-areas response can be trusted |
-| `https://www.ssrn.com/index.cfm/en/networks/` (invented path) | **404**, 19,267 B | www.ssrn.com 404s honestly — good |
-| `https://www.ssrn.com/index.cfm/en/cspn/` (invented slug) | **404**, 19,267 B | same |
-| `https://papers.ssrn.com/oai` | **HTTP 200**, 19,157 B, `<title>Page Cannot be Found</title>` | **soft-404.** A 200 here means nothing |
-| `https://papers.ssrn.com/definitely-not-a-real-path-xyzzy` | **HTTP 200**, 19,157 B, same "Page Cannot be Found" | confirms the soft-404 |
-| `https://papers.ssrn.com/sol3/oai` | **HTTP 200**, 19,157 B, same | confirms |
+| Probe                                                              | Result                                                        | Lesson                                                                                                                                                     |
+| ------------------------------------------------------------------ | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `https://api.ssrn.com/content/v1/bindings/999999999/papers?size=1` | **HTTP 200**, `{"total": 0, "papers": []}`                    | **a bogus binding ID returns a clean zero.** Identical to a genuinely empty eJournal. Only IDs harvested from a real subject-areas response can be trusted |
+| `https://www.ssrn.com/index.cfm/en/networks/` (invented path)      | **404**, 19,267 B                                             | www.ssrn.com 404s honestly — good                                                                                                                          |
+| `https://www.ssrn.com/index.cfm/en/cspn/` (invented slug)          | **404**, 19,267 B                                             | same                                                                                                                                                       |
+| `https://papers.ssrn.com/oai`                                      | **HTTP 200**, 19,157 B, `<title>Page Cannot be Found</title>` | **soft-404.** A 200 here means nothing                                                                                                                     |
+| `https://papers.ssrn.com/definitely-not-a-real-path-xyzzy`         | **HTTP 200**, 19,157 B, same "Page Cannot be Found"           | confirms the soft-404                                                                                                                                      |
+| `https://papers.ssrn.com/sol3/oai`                                 | **HTTP 200**, 19,157 B, same                                  | confirms                                                                                                                                                   |
 
 ### 7.4 OAI-PMH — verified absent
 
@@ -543,7 +543,7 @@ selection at deposit. The author's own rights position governs, and SSRN puts th
 verifying it on the author: "Each publisher has their own rights and self-archiving policies
 regarding what version of your article you can make available … you should review your
 publishing agreement, the publisher's copyright policies … prior to posting" (S6) [DOC]. SSRN
-maintains a *Copyright Reference Guide* for this.
+maintains a _Copyright Reference Guide_ for this.
 
 **Not everything is free to read.** "The vast majority of papers can be downloaded free of
 charge as well. **The only exceptions are papers whose copyright is held by third parties
@@ -581,15 +581,15 @@ even one of our principles" (S9, quoting the Authors Alliance) [COM].
 
 **What happened.** In mid-July 2016, two months after the acquisition, Stephen E. Henderson
 (Professor of Law, University of Oklahoma) found that a PDF he had uploaded to SSRN had been
-removed. The revision comment read: *"It appears that you do not retain copyright to the
+removed. The revision comment read: _"It appears that you do not retain copyright to the
 paper, and the PDF has been removed from public view. Please provide us with the copyright
 holder's written permission to post. Alternatively, you may replace this version with a
-working paper or preprint version, if you so desire."* (S9) [COM]
+working paper or preprint version, if you so desire."_ (S9) [COM]
 
 Henderson emailed a law-professor listserv — "It appears that the corporate takeover of SSRN
-is already having a real impact" — the message was picked up by *PrawfsBlawg* and spread. Other
-authors reported the same. Techdirt covered it under the headline *"Just As Open Competitor
-To Elsevier's SSRN Launches, SSRN Accused Of Copyright Crackdown"* (S12) [COM].
+is already having a real impact" — the message was picked up by _PrawfsBlawg_ and spread. Other
+authors reported the same. Techdirt covered it under the headline _"Just As Open Competitor
+To Elsevier's SSRN Launches, SSRN Accused Of Copyright Crackdown"_ (S12) [COM].
 
 **SSRN's response.** On Twitter, 15 July 2016: "To be clear, we haven't changed any policies
 about copyright. A couple of processing emails were sent incorrectly and in the wrong order.
@@ -613,7 +613,7 @@ words, as in this latest takedown craze" (S9) [COM].
 **What it actually demonstrates — read carefully.** The strong version of the story (Elsevier
 purged papers to protect journal revenue) is **not supported by the sources**; the contemporary
 reporting supports a staff error affecting ~20 papers, compounded by bad automated emails
-(S9) [COM]. The *real* lesson is structural and survives the debunking intact:
+(S9) [COM]. The _real_ lesson is structural and survives the debunking intact:
 
 - **A commercial host has both the technical ability and the legal motivation to remove your
   paper unilaterally**, and it does not need a conspiracy to do so — a compliance workflow
@@ -621,7 +621,7 @@ reporting supports a staff error affecting ~20 papers, compounded by bad automat
 - **Authors found out by accident.** There was no notice; Henderson discovered it by checking
   a revision comment.
 - **The reaction was disproportionate to the incident and proportionate to the risk.** Twenty
-  papers is a rounding error; the *possibility* was what moved people, and moving to
+  papers is a rounding error; the _possibility_ was what moved people, and moving to
   community-run infrastructure was the rational response.
 - **SSRN's rights-clearance screen (§4) is exactly the mechanism that misfired.** The same
   policy that makes SSRN's screening better than its peers' is the one that removes papers.
@@ -695,7 +695,7 @@ all three are different.
   `https://papers.ssrn.com/definitely-not-a-real-path-xyzzy`;
   `https://doi.org/10.2139/ssrn.7378338`; `https://api.ssrn.com/`. All 2026-09-01. Supports
   §7 in full, including the OAI-PMH absence and the soft-404 finding.
-- **S9** — Carl Straumsheim, *"'There Isn't Some Big Conspiracy Happening'"*, **Inside Higher
+- **S9** — Carl Straumsheim, _"'There Isn't Some Big Conspiracy Happening'"_, **Inside Higher
   Ed**, 18–19 July 2016.
   `https://www.insidehighered.com/news/2016/07/19/social-science-research-network-confusion-leads-calls-boycott`
   Retrieved 2026-09-01 (HTTP 200 with default curl UA — no fallback needed). Supports: the
@@ -703,19 +703,19 @@ all three are different.
   the "about 20 papers" figure, the **557,000 full-text papers** size anchor for July 2016,
   Jensen's and Gordon's acquisition-day statements, the Authors Alliance 11-point episode,
   and the author migration to SocArXiv.
-- **S10** — Wikipedia, *Social Science Research Network*, wikitext via
+- **S10** — Wikipedia, _Social Science Research Network_, wikitext via
   `https://en.wikipedia.org/w/index.php?title=Social_Science_Research_Network&action=raw`.
   Retrieved 2026-09-01. Supports: founding in 1994 by Michael C. Jensen and Wayne Marr, the
   May 2016 Elsevier acquisition, and the pointers to S9 and S12. [LIT — used as a citation
   index; the underlying primary sources were retrieved independently where possible.]
-- **S11** — Wikipedia, *List of preprint repositories*, wikitext via
+- **S11** — Wikipedia, _List of preprint repositories_, wikitext via
   `https://en.wikipedia.org/w/index.php?title=List_of_preprint_repositories&action=raw`.
   Retrieved 2026-09-01. Supports: the SSRN row (">1,000,000", "Aggregates over 30 preprint
   servers", "More than 55 disciplines", 1994, Elsevier) and the separate ">1,000" rows for
-  *Preprints with The Lancet* (2018, Elsevier) and *Cell Sneak Peek* (2018, Cell
+  _Preprints with The Lancet_ (2018, Elsevier) and _Cell Sneak Peek_ (2018, Cell
   Press/Elsevier).
-- **S12** — Mike Masnick, *"Just As Open Competitor To Elsevier's SSRN Launches, SSRN Accused
-  Of Copyright Crackdown"*, **Techdirt**, 18 July 2016.
+- **S12** — Mike Masnick, _"Just As Open Competitor To Elsevier's SSRN Launches, SSRN Accused
+  Of Copyright Crackdown"_, **Techdirt**, 18 July 2016.
   `https://www.techdirt.com/2016/07/18/just-as-open-competitor-to-elseviers-ssrn-launches-ssrn-accused-copyright-crackdown/`
   Retrieved 2026-09-01, HTTP 200 with default curl UA. Supports: contemporaneous community
   reaction to the takedowns. [COM]

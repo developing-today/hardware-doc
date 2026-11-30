@@ -19,22 +19,22 @@ Single request to the vendor's Shopify catalogue endpoint, `https://www.lilygo.c
 
 ### Observations
 
-| Product (store title) | Published | Variant | SKU | Price | In stock |
-|---|---|---|---|---|---|
-| T-Dongle S3 | 2022-10-20 | T-Dongle S3 / China [For Worldwide] / With LCD [K193] | `K193` | **USD 11.99** | ✅ yes |
-| T-Dongle S3 | 2022-10-20 | T-Dongle S3 / China [For Worldwide] / Without LCD [K194/ K194-B] | `K194` | **USD 10.99** | ✅ yes |
-| T-Dongle S3 | 2022-10-20 | T-Dongle S3 / China [For Worldwide] / Without LCD External Antenna [K194-01] | `K194-01` | **USD 10.99** | ✅ yes |
-| T-Dongle S3 | 2022-10-20 | T-Dongle S3 / Germany [ For Europe only] / With LCD [K193] | `K193DE` | **USD 16.49** | ✅ yes |
-| T-Dongle S3 | 2022-10-20 | T-Dongle S3 / United States [For US only] / With LCD [K193] | `USK193` | **USD 16.49** | ❌ no |
-| T-Dongle S3 | 2022-10-20 | T-Dongle S3 Dual / China [For Worldwide] / Without LCD [K194/ K194-B] | `K194-B` | **USD 14.96** | ✅ yes |
-| T-Dongle C5 | 2026-01-28 | China [For Worldwide] / With Screen [K193-A] | `K193-A` | **USD 13.98** | ✅ yes |
-| T-Dongle C5 | 2026-01-28 | China [For Worldwide] / Without Screen [K194-A] | `K194-A` | **USD 13.02** | ✅ yes |
-| T-Dongle C5 | 2026-01-28 | Germany [ For Europe only] / With Screen [K193-A] | `DEK193-A` | **USD 18.48** | ✅ yes |
-| T-Dongle C5 | 2026-01-28 | United States [For US only] / With Screen [K193-A] | `USK193-A` | **USD 18.48** | ❌ no |
+| Product (store title) | Published  | Variant                                                                      | SKU        | Price         | In stock |
+| --------------------- | ---------- | ---------------------------------------------------------------------------- | ---------- | ------------- | -------- |
+| T-Dongle S3           | 2022-10-20 | T-Dongle S3 / China [For Worldwide] / With LCD [K193]                        | `K193`     | **USD 11.99** | ✅ yes   |
+| T-Dongle S3           | 2022-10-20 | T-Dongle S3 / China [For Worldwide] / Without LCD [K194/ K194-B]             | `K194`     | **USD 10.99** | ✅ yes   |
+| T-Dongle S3           | 2022-10-20 | T-Dongle S3 / China [For Worldwide] / Without LCD External Antenna [K194-01] | `K194-01`  | **USD 10.99** | ✅ yes   |
+| T-Dongle S3           | 2022-10-20 | T-Dongle S3 / Germany [ For Europe only] / With LCD [K193]                   | `K193DE`   | **USD 16.49** | ✅ yes   |
+| T-Dongle S3           | 2022-10-20 | T-Dongle S3 / United States [For US only] / With LCD [K193]                  | `USK193`   | **USD 16.49** | ❌ no    |
+| T-Dongle S3           | 2022-10-20 | T-Dongle S3 Dual / China [For Worldwide] / Without LCD [K194/ K194-B]        | `K194-B`   | **USD 14.96** | ✅ yes   |
+| T-Dongle C5           | 2026-01-28 | China [For Worldwide] / With Screen [K193-A]                                 | `K193-A`   | **USD 13.98** | ✅ yes   |
+| T-Dongle C5           | 2026-01-28 | China [For Worldwide] / Without Screen [K194-A]                              | `K194-A`   | **USD 13.02** | ✅ yes   |
+| T-Dongle C5           | 2026-01-28 | Germany [ For Europe only] / With Screen [K193-A]                            | `DEK193-A` | **USD 18.48** | ✅ yes   |
+| T-Dongle C5           | 2026-01-28 | United States [For US only] / With Screen [K193-A]                           | `USK193-A` | **USD 18.48** | ❌ no    |
 
-Citation form required by [`guides/markets/vendor-comparison.md`](../../../guides/markets/vendor-comparison.md) § *A note on prices*, for the first row:
+Citation form required by [`guides/markets/vendor-comparison.md`](../../../guides/markets/vendor-comparison.md) § _A note on prices_, for the first row:
 
-> *USD 11.99, 1 unit, retrieved 2026-09-11, `https://www.lilygo.cc/products/t-dongle-s3`, ships from Shenzhen, CN*
+> _USD 11.99, 1 unit, retrieved 2026-09-11, `https://www.lilygo.cc/products/t-dongle-s3`, ships from Shenzhen, CN_
 
 ### Normalisation and caveats
 
@@ -44,19 +44,18 @@ Citation form required by [`guides/markets/vendor-comparison.md`](../../../guide
 
 The task asked for AliExpress, Amazon/eBay, Taobao/JD and used/refurbished sampling. **None was obtained.** Measured 2026-09-11 from this host:
 
-| Channel | Result |
-|---|---|
-| AliExpress search | HTTP 200 but **bot-wall page** |
-| `m5stack.aliexpress.com` | HTTP 200 but **bot-wall page** |
-| eBay search | **HTTP 403** |
-| Amazon search | HTTP 200, **zero prices in the HTML** (JS shell) |
-| Taobao search | HTTP 200, **34 KB SPA shell**, no listings |
-| JD search | HTTP 200, **2.7 KB shell**, no listings |
-| Used / refurbished | **not attempted** — every marketplace above was already blocked |
+| Channel                  | Result                                                          |
+| ------------------------ | --------------------------------------------------------------- |
+| AliExpress search        | HTTP 200 but **bot-wall page**                                  |
+| `m5stack.aliexpress.com` | HTTP 200 but **bot-wall page**                                  |
+| eBay search              | **HTTP 403**                                                    |
+| Amazon search            | HTTP 200, **zero prices in the HTML** (JS shell)                |
+| Taobao search            | HTTP 200, **34 KB SPA shell**, no listings                      |
+| JD search                | HTTP 200, **2.7 KB shell**, no listings                         |
+| Used / refurbished       | **not attempted** — every marketplace above was already blocked |
 
-**No marketplace, clone or used-market price is reported, because none was observed.** A 200 response containing no prices is a failure, not a datum. This leaves the sweep's gap *partially* open: official-store pricing is now dated and complete; **street, clone and used pricing remain unsampled.**
+**No marketplace, clone or used-market price is reported, because none was observed.** A 200 response containing no prices is a failure, not a datum. This leaves the sweep's gap _partially_ open: official-store pricing is now dated and complete; **street, clone and used pricing remain unsampled.**
 
 ### Sample size
 
 Inspected catalogue: **664 products** (`shop.m5stack.com`), **214** (`www.lilygo.cc`), **25** (`xteink.com`), enumerated in full on 2026-09-11. Statements of the form "no such product exists" above are against that complete enumeration, not against a search-result page.
-

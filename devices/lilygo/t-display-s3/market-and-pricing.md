@@ -6,26 +6,26 @@
 
 ## Launch
 
-| | |
-|---|---|
-| Store `published_at` | **2022-07-15** |
-| Repo created | 2022-06-13 |
-| Launch price | **not established.** The feed carries current prices only; no archived listing was retrieved |
+|                      |                                                                                              |
+| -------------------- | -------------------------------------------------------------------------------------------- |
+| Store `published_at` | **2022-07-15**                                                                               |
+| Repo created         | 2022-06-13                                                                                   |
+| Launch price         | **not established.** The feed carries current prices only; no archived listing was retrieved |
 
 ## Current — LilyGO official store, 2026-09-07
 
-| SKU | Configuration | USD | Stock |
-|---|---|---|---|
-| `H569` | bare, **non-soldered** header pins | **9.04** | in stock |
-| `H577` | bare, soldered pins | 9.54 | in stock |
-| `H587` | **Touch**, non-soldered | 12.61 | in stock |
-| `H589` | **Touch**, soldered | 13.02 | in stock |
-| `K204` / `K206` | with black / grey shell | 13.22 | in stock |
-| `K204-01` / `K206-01` | shell **+ 700 mAh battery** | 20.60 | **out of stock** |
-| `H656` | MIDI shield **only** (no board) | 15.47 | in stock |
-| `USH577` | soldered, **US warehouse** | 14.04 | out of stock |
-| `DEH577` | soldered, **DE warehouse** | 14.04 | out of stock |
-| `K204US` / `K204-DE` | black shell, US / DE warehouse | 17.72 | out of stock |
+| SKU                   | Configuration                      | USD      | Stock            |
+| --------------------- | ---------------------------------- | -------- | ---------------- |
+| `H569`                | bare, **non-soldered** header pins | **9.04** | in stock         |
+| `H577`                | bare, soldered pins                | 9.54     | in stock         |
+| `H587`                | **Touch**, non-soldered            | 12.61    | in stock         |
+| `H589`                | **Touch**, soldered                | 13.02    | in stock         |
+| `K204` / `K206`       | with black / grey shell            | 13.22    | in stock         |
+| `K204-01` / `K206-01` | shell **+ 700 mAh battery**        | 20.60    | **out of stock** |
+| `H656`                | MIDI shield **only** (no board)    | 15.47    | in stock         |
+| `USH577`              | soldered, **US warehouse**         | 14.04    | out of stock     |
+| `DEH577`              | soldered, **DE warehouse**         | 14.04    | out of stock     |
+| `K204US` / `K204-DE`  | black shell, US / DE warehouse     | 17.72    | out of stock     |
 
 A **second listing** exists under handle `t-display-s3-copy`, published 2026-07-27, offering
 `H569` at **USD 9.03** — one cent lower, same SKU. Almost certainly a duplicated product page
@@ -40,27 +40,27 @@ Local warehouses are not a reliable purchase path for this board.
 
 ### Accessories
 
-| Item | USD | Note |
-|---|---|---|
-| T-Display TF Shield `H609` / `H610` | 2.51 / 2.38 | microSD; the only way to get a card slot |
-| T-Display-S3 Shell `L929` / `L930` | 5.02 | shell alone |
-| T-Display keyboard | 6.88 – 30.98 | separate product |
+| Item                                | USD          | Note                                     |
+| ----------------------------------- | ------------ | ---------------------------------------- |
+| T-Display TF Shield `H609` / `H610` | 2.51 / 2.38  | microSD; the only way to get a card slot |
+| T-Display-S3 Shell `L929` / `L930`  | 5.02         | shell alone                              |
+| T-Display keyboard                  | 6.88 – 30.98 | separate product                         |
 
 ## Family price context, same date
 
-| Board | From (USD) |
-|---|---|
-| **T-Display-S3** | **9.04** |
-| T-Display (ESP32 predecessor) | 8.04 |
-| T-Dongle S3 | 10.99 |
-| T-QT Pro | 9.05 |
-| T-Display S3 AMOLED (DS) 1.64″ | 22.99 |
-| T-Display S3 AMOLED 1.91″ | 26.44 |
-| T-Display S3 Long | 29.35 |
-| T-Display S3 AMOLED Plus | 32.68 |
-| T-Display AMOLED Lite 1.47″ | 35.66 |
-| T-Display S3 Pro | 37.99 (no camera) – 56.99 (OV5640) |
-| T4-S3 2.41″ AMOLED | 56.89 |
+| Board                          | From (USD)                         |
+| ------------------------------ | ---------------------------------- |
+| **T-Display-S3**               | **9.04**                           |
+| T-Display (ESP32 predecessor)  | 8.04                               |
+| T-Dongle S3                    | 10.99                              |
+| T-QT Pro                       | 9.05                               |
+| T-Display S3 AMOLED (DS) 1.64″ | 22.99                              |
+| T-Display S3 AMOLED 1.91″      | 26.44                              |
+| T-Display S3 Long              | 29.35                              |
+| T-Display S3 AMOLED Plus       | 32.68                              |
+| T-Display AMOLED Lite 1.47″    | 35.66                              |
+| T-Display S3 Pro               | 37.99 (no camera) – 56.99 (OV5640) |
+| T4-S3 2.41″ AMOLED             | 56.89                              |
 
 **Adding an AMOLED panel roughly triples the price**, and adding touch to the base board costs
 **+USD 3.57** (`H569` → `H587`) — which is the cheapest capacitive touch on any ESP32-S3 board
@@ -75,7 +75,7 @@ sellers and shipping is worse than none. Recorded as gap
 
 One dated third-party data point survives in the searched set, and is offered only as such:
 a coupon post on r/couponsjet, **2024-11-30**, advertising the **AMOLED** board at
-**USD 32.99** on Banggood. Evidence class: *promotional post, unverified, different board.*
+**USD 32.99** on Banggood. Evidence class: _promotional post, unverified, different board._
 
 The genuine-vs-clone question, with a worked example, is in
 [`comparisons-and-recommendations.md`](comparisons-and-recommendations.md#the-clone-question).
@@ -116,26 +116,26 @@ Single request to the vendor's Shopify catalogue endpoint, `https://www.lilygo.c
 
 ### Observations
 
-| Product (store title) | Published | Variant | SKU | Price | In stock |
-|---|---|---|---|---|---|
-| T-Display S3 | 2022-07-15 | China [For Worldwide] / Non-Soldered Pin [H569] | `H569` | **USD 9.04** | ✅ yes |
-| T-Display S3 | 2022-07-15 | China [For Worldwide] / Touch Non-Soldered Pin [H587] | `H587` | **USD 12.61** | ✅ yes |
-| T-Display S3 | 2022-07-15 | China [For Worldwide] / Touch Soldered [H589] | `H589` | **USD 13.02** | ✅ yes |
-| T-Display S3 | 2022-07-15 | China [For Worldwide] / Soldered Pin [H577] | `H577` | **USD 9.54** | ✅ yes |
-| T-Display S3 | 2022-07-15 | China [For Worldwide] / With Grey Shell [K206] | `K206` | **USD 13.22** | ✅ yes |
-| T-Display S3 | 2022-07-15 | China [For Worldwide] / With Black Shell [K204] | `K204` | **USD 13.22** | ✅ yes |
-| T-Display S3 | 2022-07-15 | China [For Worldwide] / With Black Shell and built-in 700 mAh battery [K204-01] | `K204-01` | **USD 20.60** | ❌ no |
-| T-Display S3 | 2022-07-15 | China [For Worldwide] / With Grey Shell and built-in 700 mAh battery [K206-01] | `K206-01` | **USD 20.60** | ❌ no |
-| T-Display S3 | 2022-07-15 | China [For Worldwide] / Only MIDI Board [H656] | `H656` | **USD 15.47** | ✅ yes |
-| T-Display S3 | 2022-07-15 | Germany [ For Europe only] / With Black Shell [K204] | `K204-DE` | **USD 17.72** | ❌ no |
-| T-Display S3 | 2022-07-15 | United States [For US only] / Soldered Pin [H577] | `USH577` | **USD 14.04** | ❌ no |
-| T-Display S3 | 2022-07-15 | United States [For US only] / With Black Shell [K204] | `K204US` | **USD 17.72** | ❌ no |
-| T-Display S3 | 2022-07-15 | Germany [ For Europe only] / Soldered Pin [H577] | `DEH577` | **USD 14.04** | ❌ no |
-| T-Display S3 | 2026-07-27 | China [For Worldwide] / Non-Soldered Pin [H569] | `H569` | **USD 9.03** | ✅ yes |
+| Product (store title) | Published  | Variant                                                                         | SKU       | Price         | In stock |
+| --------------------- | ---------- | ------------------------------------------------------------------------------- | --------- | ------------- | -------- |
+| T-Display S3          | 2022-07-15 | China [For Worldwide] / Non-Soldered Pin [H569]                                 | `H569`    | **USD 9.04**  | ✅ yes   |
+| T-Display S3          | 2022-07-15 | China [For Worldwide] / Touch Non-Soldered Pin [H587]                           | `H587`    | **USD 12.61** | ✅ yes   |
+| T-Display S3          | 2022-07-15 | China [For Worldwide] / Touch Soldered [H589]                                   | `H589`    | **USD 13.02** | ✅ yes   |
+| T-Display S3          | 2022-07-15 | China [For Worldwide] / Soldered Pin [H577]                                     | `H577`    | **USD 9.54**  | ✅ yes   |
+| T-Display S3          | 2022-07-15 | China [For Worldwide] / With Grey Shell [K206]                                  | `K206`    | **USD 13.22** | ✅ yes   |
+| T-Display S3          | 2022-07-15 | China [For Worldwide] / With Black Shell [K204]                                 | `K204`    | **USD 13.22** | ✅ yes   |
+| T-Display S3          | 2022-07-15 | China [For Worldwide] / With Black Shell and built-in 700 mAh battery [K204-01] | `K204-01` | **USD 20.60** | ❌ no    |
+| T-Display S3          | 2022-07-15 | China [For Worldwide] / With Grey Shell and built-in 700 mAh battery [K206-01]  | `K206-01` | **USD 20.60** | ❌ no    |
+| T-Display S3          | 2022-07-15 | China [For Worldwide] / Only MIDI Board [H656]                                  | `H656`    | **USD 15.47** | ✅ yes   |
+| T-Display S3          | 2022-07-15 | Germany [ For Europe only] / With Black Shell [K204]                            | `K204-DE` | **USD 17.72** | ❌ no    |
+| T-Display S3          | 2022-07-15 | United States [For US only] / Soldered Pin [H577]                               | `USH577`  | **USD 14.04** | ❌ no    |
+| T-Display S3          | 2022-07-15 | United States [For US only] / With Black Shell [K204]                           | `K204US`  | **USD 17.72** | ❌ no    |
+| T-Display S3          | 2022-07-15 | Germany [ For Europe only] / Soldered Pin [H577]                                | `DEH577`  | **USD 14.04** | ❌ no    |
+| T-Display S3          | 2026-07-27 | China [For Worldwide] / Non-Soldered Pin [H569]                                 | `H569`    | **USD 9.03**  | ✅ yes   |
 
-Citation form required by [`guides/markets/vendor-comparison.md`](../../../guides/markets/vendor-comparison.md) § *A note on prices*, for the first row:
+Citation form required by [`guides/markets/vendor-comparison.md`](../../../guides/markets/vendor-comparison.md) § _A note on prices_, for the first row:
 
-> *USD 9.04, 1 unit, retrieved 2026-09-11, `https://www.lilygo.cc/products/t-display-s3`, ships from Shenzhen, CN*
+> _USD 9.04, 1 unit, retrieved 2026-09-11, `https://www.lilygo.cc/products/t-display-s3`, ships from Shenzhen, CN_
 
 ### Normalisation and caveats
 
@@ -145,19 +145,18 @@ Citation form required by [`guides/markets/vendor-comparison.md`](../../../guide
 
 The task asked for AliExpress, Amazon/eBay, Taobao/JD and used/refurbished sampling. **None was obtained.** Measured 2026-09-11 from this host:
 
-| Channel | Result |
-|---|---|
-| AliExpress search | HTTP 200 but **bot-wall page** |
-| `m5stack.aliexpress.com` | HTTP 200 but **bot-wall page** |
-| eBay search | **HTTP 403** |
-| Amazon search | HTTP 200, **zero prices in the HTML** (JS shell) |
-| Taobao search | HTTP 200, **34 KB SPA shell**, no listings |
-| JD search | HTTP 200, **2.7 KB shell**, no listings |
-| Used / refurbished | **not attempted** — every marketplace above was already blocked |
+| Channel                  | Result                                                          |
+| ------------------------ | --------------------------------------------------------------- |
+| AliExpress search        | HTTP 200 but **bot-wall page**                                  |
+| `m5stack.aliexpress.com` | HTTP 200 but **bot-wall page**                                  |
+| eBay search              | **HTTP 403**                                                    |
+| Amazon search            | HTTP 200, **zero prices in the HTML** (JS shell)                |
+| Taobao search            | HTTP 200, **34 KB SPA shell**, no listings                      |
+| JD search                | HTTP 200, **2.7 KB shell**, no listings                         |
+| Used / refurbished       | **not attempted** — every marketplace above was already blocked |
 
-**No marketplace, clone or used-market price is reported, because none was observed.** A 200 response containing no prices is a failure, not a datum. This leaves the sweep's gap *partially* open: official-store pricing is now dated and complete; **street, clone and used pricing remain unsampled.**
+**No marketplace, clone or used-market price is reported, because none was observed.** A 200 response containing no prices is a failure, not a datum. This leaves the sweep's gap _partially_ open: official-store pricing is now dated and complete; **street, clone and used pricing remain unsampled.**
 
 ### Sample size
 
 Inspected catalogue: **664 products** (`shop.m5stack.com`), **214** (`www.lilygo.cc`), **25** (`xteink.com`), enumerated in full on 2026-09-11. Statements of the form "no such product exists" above are against that complete enumeration, not against a search-result page.
-

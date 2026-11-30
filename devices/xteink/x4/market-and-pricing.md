@@ -9,12 +9,12 @@ Observed **2026-09-04** from `xteink.com` Shopify APIs:
 - The `x4-series` collection contains **only accessories**.
 - **Every X4-specific accessory is sold out**, across every variant:
 
-| Accessory | Variants | Status |
-|---|---|---|
-| X4 Magnetic Case | 7 colours | **all sold out** |
-| X4 Protective Case | Mist White, Mist Gray | **both sold out** |
-| X4 Tempered Glass Screen Protector | 1/2/3-pack | **all sold out** |
-| X4 Matte Screen Protector | 2/4/6-pack | **all sold out** |
+| Accessory                          | Variants              | Status            |
+| ---------------------------------- | --------------------- | ----------------- |
+| X4 Magnetic Case                   | 7 colours             | **all sold out**  |
+| X4 Protective Case                 | Mist White, Mist Gray | **both sold out** |
+| X4 Tempered Glass Screen Protector | 1/2/3-pack            | **all sold out**  |
+| X4 Matte Screen Protector          | 2/4/6-pack            | **all sold out**  |
 
 Only cross-model accessories (reading light, metal ring) remain available in the
 X4 collection.
@@ -24,11 +24,11 @@ device-specific accessory, no restock.
 
 ## Historical pricing
 
-| Date | Price | Source | Confidence |
-|---|---|---|---|
-| 2026-07-24 | **$69** | [r/XTEINK `1v5gh6x`](https://old.reddit.com/r/XTEINK/comments/1v5gh6x/) | Community list; the same list gives the X3 at $79, which the vendor API contradicts. **Treat as approximate** |
-| 2026-06-20 | **20 % off sale** on X3/X4, via the CrossPoint affiliate link | [r/xteinkereader `1uan67g`](https://old.reddit.com/r/xteinkereader/comments/1uan67g/) | Firsthand announcement |
-| 2025-12-26 | *"X4 Restocking"* community digest | [r/xteinkereader `1pw0r4y`](https://old.reddit.com/r/xteinkereader/comments/1pw0r4y/) | Stock was constrained even at peak |
+| Date       | Price                                                         | Source                                                                                | Confidence                                                                                                    |
+| ---------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| 2026-07-24 | **$69**                                                       | [r/XTEINK `1v5gh6x`](https://old.reddit.com/r/XTEINK/comments/1v5gh6x/)               | Community list; the same list gives the X3 at $79, which the vendor API contradicts. **Treat as approximate** |
+| 2026-06-20 | **20 % off sale** on X3/X4, via the CrossPoint affiliate link | [r/xteinkereader `1uan67g`](https://old.reddit.com/r/xteinkereader/comments/1uan67g/) | Firsthand announcement                                                                                        |
+| 2025-12-26 | _"X4 Restocking"_ community digest                            | [r/xteinkereader `1pw0r4y`](https://old.reddit.com/r/xteinkereader/comments/1pw0r4y/) | Stock was constrained even at peak                                                                            |
 
 **The delisted product page could not be recovered.** The Wayback CDX query for
 `xteink.com*` timed out at 60 s and was not retried — the single cheapest
@@ -46,7 +46,7 @@ No used X4 price was observed.
 ## Channel
 
 Vendor-direct only; no distributor, no Amazon storefront located. One community
-claim that the X4 *"Cracked Amazon's e-reader top 10"* is **unverified** — no
+claim that the X4 _"Cracked Amazon's e-reader top 10"_ is **unverified** — no
 listing was found.
 
 ## What this means for a buyer today
@@ -72,15 +72,15 @@ catalogue enumerated: **25 products**.
 - **All four X4-specific accessories have also been withdrawn** from the catalogue, not merely
   sold out as they were on 2026-09-04.
 - A successor appeared on **2026-09-06**: **"XTEINK X4 Classic (X4 V2)"** at **USD 79.00**
-  (USD 95.00 with base). **The vendor's own product title states that the Classic *is* the second
+  (USD 95.00 with base). **The vendor's own product title states that the Classic _is_ the second
   version of the X4.**
 
-| Fact | Evidence |
-|---|---|
-| X4 withdrawn | absent from `/products.json`, 25/25 products enumerated, 2026-09-11 |
-| X4 accessories withdrawn | absent from the catalogue on 2026-09-11 (they were present-but-sold-out on 2026-09-04) |
-| Successor is the X4 Classic | vendor store title **"XTEINK X4 Classic (X4 V2)"**, published **2026-09-06**, **USD 79.00** |
-| The FCC record agrees | `2BTR9-XTEINKX4` granted 2026-01-05, then `2BTR9-X4C` granted 2026-07-20 — see [`certification-and-compliance.md`](certification-and-compliance.md) |
+| Fact                        | Evidence                                                                                                                                            |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| X4 withdrawn                | absent from `/products.json`, 25/25 products enumerated, 2026-09-11                                                                                 |
+| X4 accessories withdrawn    | absent from the catalogue on 2026-09-11 (they were present-but-sold-out on 2026-09-04)                                                              |
+| Successor is the X4 Classic | vendor store title **"XTEINK X4 Classic (X4 V2)"**, published **2026-09-06**, **USD 79.00**                                                         |
+| The FCC record agrees       | `2BTR9-XTEINKX4` granted 2026-01-05, then `2BTR9-X4C` granted 2026-07-20 — see [`certification-and-compliance.md`](certification-and-compliance.md) |
 
 **This record therefore documents a withdrawn product**, and
 [`x4-classic`](../x4-classic/README.md) documents its successor. Nothing above this line has been

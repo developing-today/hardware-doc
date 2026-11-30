@@ -6,13 +6,13 @@
   inline: the Wayback throttle ceiling and failure mode (§2.2), the CDX-vs-availability host split
   (§2.3, strengthened), and archive.today's `/timemap/` endpoint (§7.4, previously recorded as
   CAPTCHA-walled — it is not).
-- **The question:** *the datasheet / manual / tech report / forum thread I need is gone. Where is
-  the copy, and how do I get at it without being blocked?*
-- **Why this file is here.** The rest of this directory is about *preprint servers* — places that
+- **The question:** _the datasheet / manual / tech report / forum thread I need is gone. Where is
+  the copy, and how do I get at it without being blocked?_
+- **Why this file is here.** The rest of this directory is about _preprint servers_ — places that
   are alive and want to be read. This file is about the opposite case, which is the more common one
   in hardware work: `hpl.hp.com` is TCP-dead, `datasheetcatalog.com` is NXDOMAIN, Espressif has
   silently withdrawn a datasheet, `parc.com/publications/` now redirects to a corporate division
-  page. Those are all *measured* facts from this repository, not hypotheticals — see
+  page. Those are all _measured_ facts from this repository, not hypotheticals — see
   [`government-and-institutional-technical-reports.md` §4](government-and-institutional-technical-reports.md)
   and the repository's [crawler access table](../../ai-crawler-site-access-table.md)
   (§ Vendor documentation portals, § Electronics distributors).
@@ -29,7 +29,7 @@
 > of 2026-09-02** and the service was shut down at the end of 2025 (§7.2). And
 > [`retrieval-notes.md`](retrieval-notes.md#6-rate-limits-and-terms) records "`web.archive.org/web/`
 > 429-blocks while the CDX API stays open"; that is **wrong in the way that costs you data**. The CDX
-> API is on the *same host* as replay and degrades with it — confirmed on two independent runs, in
+> API is on the _same host_ as replay and degrades with it — confirmed on two independent runs, in
 > both failure modes (§2.3). What stays open is `archive.org` (availability, metadata,
 > `advancedsearch.php`), which is a **different host**.
 
@@ -39,19 +39,19 @@
 
 Run top to bottom. Stop when you have bytes with the right magic number.
 
-| # | Step | Cost | Catches |
-|---|---|---|---|
-| **0** | **Confirm it is actually gone.** Probe a deliberately bogus sibling path. A 200 with an SPA shell, a soft-404, or a UA-inverted block all look like "deleted" | one request | Most false alarms. See the three failure classes in the [crawler table](../../ai-crawler-site-access-table.md#vendor-documentation-portals) |
-| **1** | **`archive.org/wayback/available?url=<url>`** | one request, ~0.7–2.5 s | Is there *any* IA snapshot? Fast, on a **different host** to the replay service, and it survived every rate-limit window measured here (§2.2) |
-| **2** | **Wayback CDX** — `web.archive.org/cdx/search/cdx?url=…&output=json` | one request | The full capture list with status codes; `matchType=prefix` enumerates a whole dead directory (§2.3) |
-| **3** | **Replay with `id_`** — `web.archive.org/web/<ts>id_/<url>` | one request, **paced ≥1.5 s** | The original unmodified bytes. Mandatory for PDFs and binaries (§2.4) |
-| **4** | **Is it a *vendor manual or historical computing document*? → bitsavers** (§4) | grep one text file | DEC, IBM, HP, CDC, Data General, Xerox, plus 8,297 component datasheets. Wayback will not have these; bitsavers will |
-| **5** | **Is it an *archive.org item* rather than a web page?** `advancedsearch.php` + `metadata/<id>` (§3) | two requests | Scanned manuals, ROM dumps, CD-ROMs, magazines — 3.04 M items in `collection:"manuals"` alone |
-| **6** | **Is it *source code*? → Software Heritage** (§6) | one request | Whole repositories, including deleted GitHub/GitLab/Gitorious origins. 439 M origins |
-| **7** | **A different web archive** — Arquivo.pt first, then archive.today (§7) | one request | Arquivo.pt has captures IA lacks and a working CDX API. It replayed the dead HP Labs Compaq/DEC index for us |
-| **8** | **Common Crawl** — index + WARC byte-range (§7.5) | two requests | Machine-friendly, no rate limit hit here, and it holds **PDFs** — we pulled a 722 KB TI datasheet out of a WARC |
-| **9** | **Exact-string search** — a unique phrase, error message or part number, quoted | manual | Forks, mirrors, course pages, GitHub copies. Still the highest-yield manual step |
-| **10** | **A mirror of the *whole site*** — vendors' downstream partners, university mirrors, `mirrorservice.org`, `ftpmirror.your.org` | manual | Frequently the only route once the origin starts blocking bots (§4.4) |
+| #      | Step                                                                                                                                                          | Cost                          | Catches                                                                                                                                       |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **0**  | **Confirm it is actually gone.** Probe a deliberately bogus sibling path. A 200 with an SPA shell, a soft-404, or a UA-inverted block all look like "deleted" | one request                   | Most false alarms. See the three failure classes in the [crawler table](../../ai-crawler-site-access-table.md#vendor-documentation-portals)   |
+| **1**  | **`archive.org/wayback/available?url=<url>`**                                                                                                                 | one request, ~0.7–2.5 s       | Is there _any_ IA snapshot? Fast, on a **different host** to the replay service, and it survived every rate-limit window measured here (§2.2) |
+| **2**  | **Wayback CDX** — `web.archive.org/cdx/search/cdx?url=…&output=json`                                                                                          | one request                   | The full capture list with status codes; `matchType=prefix` enumerates a whole dead directory (§2.3)                                          |
+| **3**  | **Replay with `id_`** — `web.archive.org/web/<ts>id_/<url>`                                                                                                   | one request, **paced ≥1.5 s** | The original unmodified bytes. Mandatory for PDFs and binaries (§2.4)                                                                         |
+| **4**  | **Is it a _vendor manual or historical computing document_? → bitsavers** (§4)                                                                                | grep one text file            | DEC, IBM, HP, CDC, Data General, Xerox, plus 8,297 component datasheets. Wayback will not have these; bitsavers will                          |
+| **5**  | **Is it an _archive.org item_ rather than a web page?** `advancedsearch.php` + `metadata/<id>` (§3)                                                           | two requests                  | Scanned manuals, ROM dumps, CD-ROMs, magazines — 3.04 M items in `collection:"manuals"` alone                                                 |
+| **6**  | **Is it _source code_? → Software Heritage** (§6)                                                                                                             | one request                   | Whole repositories, including deleted GitHub/GitLab/Gitorious origins. 439 M origins                                                          |
+| **7**  | **A different web archive** — Arquivo.pt first, then archive.today (§7)                                                                                       | one request                   | Arquivo.pt has captures IA lacks and a working CDX API. It replayed the dead HP Labs Compaq/DEC index for us                                  |
+| **8**  | **Common Crawl** — index + WARC byte-range (§7.5)                                                                                                             | two requests                  | Machine-friendly, no rate limit hit here, and it holds **PDFs** — we pulled a 722 KB TI datasheet out of a WARC                               |
+| **9**  | **Exact-string search** — a unique phrase, error message or part number, quoted                                                                               | manual                        | Forks, mirrors, course pages, GitHub copies. Still the highest-yield manual step                                                              |
+| **10** | **A mirror of the _whole site_** — vendors' downstream partners, university mirrors, `mirrorservice.org`, `ftpmirror.your.org`                                | manual                        | Frequently the only route once the origin starts blocking bots (§4.4)                                                                         |
 
 **Not on this list, deliberately:** Google cache and Bing cache. Both are dead as recovery routes
 in 2026 and §8 shows the measurements.
@@ -65,13 +65,13 @@ in 2026 and §8 shows the measurements.
 This distinction is the single most operationally useful thing in this file, because the two hosts
 fail independently.
 
-| Endpoint | Host | Purpose |
-|---|---|---|
-| `archive.org/wayback/available?url=<url>` | **`archive.org`** | "Is there a snapshot, and which is closest?" JSON, tiny |
-| `web.archive.org/cdx/search/cdx?url=…` | `web.archive.org` | Enumerate **every** capture, with status codes |
-| `web.archive.org/web/<timestamp>/<url>` | `web.archive.org` | Replay, **rewritten** for browser display |
-| `web.archive.org/web/<timestamp>id_/<url>` | `web.archive.org` | Replay, **original bytes**, no rewriting |
-| `web.archive.org/save/<url>` | `web.archive.org` | Submit a capture (unauthenticated, heavily throttled) |
+| Endpoint                                   | Host              | Purpose                                                 |
+| ------------------------------------------ | ----------------- | ------------------------------------------------------- |
+| `archive.org/wayback/available?url=<url>`  | **`archive.org`** | "Is there a snapshot, and which is closest?" JSON, tiny |
+| `web.archive.org/cdx/search/cdx?url=…`     | `web.archive.org` | Enumerate **every** capture, with status codes          |
+| `web.archive.org/web/<timestamp>/<url>`    | `web.archive.org` | Replay, **rewritten** for browser display               |
+| `web.archive.org/web/<timestamp>id_/<url>` | `web.archive.org` | Replay, **original bytes**, no rewriting                |
+| `web.archive.org/save/<url>`               | `web.archive.org` | Submit a capture (unauthenticated, heavily throttled)   |
 
 Measured 2026-09-02 [API]:
 
@@ -95,23 +95,23 @@ This was probed deliberately because a sibling record left it half-documented, a
 independently on 2026-09-04**, which changed the conclusion in three ways. All figures Chrome-131 UA,
 sequential `curl`, single IP [WEB]:
 
-| Pattern | 2026-09-02 run | 2026-09-04 re-probe |
-|---|---|---|
-| Rapid `/web/` replay GETs before the first failure | #1–3 → 200, then blocked | **#1–16 → 200**, blocked from #17 |
-| Mode of the block | **HTTP 429**, 620-byte body, `server: nginx`, `x-rl: 0`, `x-na: 0` — *"Your request is being blocked because our system has flagged it as suspected abusive bot traffic that is degrading the performance of the Wayback Machine."* | **TCP connection refused** (`curl` exit 7, `http_code` 000) in ~80–480 ms. **No 429 was seen once in ~60 requests** |
-| Recovery | still 000 at **+20 s**; 200 at **+60 s** | requests **flap** 200/000 within seconds (below) |
-| **6 GETs paced 1.5 s apart** | **6/6 → 200** | not re-run |
-| UA rotation during a block | Useless | Useless — and demonstrably so (below) |
+| Pattern                                            | 2026-09-02 run                                                                                                                                                                                                                      | 2026-09-04 re-probe                                                                                                 |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Rapid `/web/` replay GETs before the first failure | #1–3 → 200, then blocked                                                                                                                                                                                                            | **#1–16 → 200**, blocked from #17                                                                                   |
+| Mode of the block                                  | **HTTP 429**, 620-byte body, `server: nginx`, `x-rl: 0`, `x-na: 0` — _"Your request is being blocked because our system has flagged it as suspected abusive bot traffic that is degrading the performance of the Wayback Machine."_ | **TCP connection refused** (`curl` exit 7, `http_code` 000) in ~80–480 ms. **No 429 was seen once in ~60 requests** |
+| Recovery                                           | still 000 at **+20 s**; 200 at **+60 s**                                                                                                                                                                                            | requests **flap** 200/000 within seconds (below)                                                                    |
+| **6 GETs paced 1.5 s apart**                       | **6/6 → 200**                                                                                                                                                                                                                       | not re-run                                                                                                          |
+| UA rotation during a block                         | Useless                                                                                                                                                                                                                             | Useless — and demonstrably so (below)                                                                               |
 
 **Three corrections, and the third is the one that will corrupt a harvest:**
 
-1. **There is no fixed low quota.** "About three requests" was measured *inside an
-   already-throttled window* and is too pessimistic; the re-probe got **16 consecutive 200s** before
+1. **There is no fixed low quota.** "About three requests" was measured _inside an
+   already-throttled window_ and is too pessimistic; the re-probe got **16 consecutive 200s** before
    the block engaged. **Do not calibrate a scraper against either number** — the ceiling is a moving
    server-side judgement, not a published quota.
 2. **429 and TCP-refusal are alternative modes, not an ordered escalation.** The first run saw only
    429s then refusal; the second saw only refusal, never a 429. Handle both, and treat
-   `http_code == 000` on `web.archive.org` as *throttling*, not as *the Internet Archive is down*.
+   `http_code == 000` on `web.archive.org` as _throttling_, not as _the Internet Archive is down_.
 3. **⚠ The throttled state flaps, so a partial success does not mean you are clear.** Identical
    Chrome-131 requests, 1 s apart, on 2026-09-04:
 
@@ -125,7 +125,7 @@ sequential `curl`, single IP [WEB]:
    answer about a URL.
 
 **On UA rotation — the 2026-09-04 data settles it.** While blocked, `curl/8.5.0` and `ClaudeBot`
-returned 200 in the same second that `Googlebot/2.1`, `WhatsApp/2.23.20.0` and *no UA header at all*
+returned 200 in the same second that `Googlebot/2.1`, `WhatsApp/2.23.20.0` and _no UA header at all_
 returned 000. That is not a UA policy, it is the flapping above sampled by different requests.
 **The Wayback throttle is not UA-gated — do not waste the `AGENTS.md` UA ladder on it.** (A UA table
 built from a single pass through a flapping service is exactly how a spurious "working user agent"
@@ -133,11 +133,11 @@ gets recorded; this one nearly was.)
 
 > **Byte sizes on IA drift between days and are not stable fingerprints.** The same replay capture
 > measured **16,004 B** on 2026-09-02 and **16,006 B** on 2026-09-04; `metadata/tektronix_465` went
-> 4,438 → 4,437 B. Sizes quoted in this file are good for recognising a *class* of response (the
+> 4,438 → 4,437 B. Sizes quoted in this file are good for recognising a _class_ of response (the
 > 620-byte 429, the 11,832-byte 503, the 283-byte bitsavers 403), not for equality tests.
 
 **Where `retrieval-notes.md` goes wrong:** it records that "`/web/` 429-blocks while the CDX API
-stays open." The CDX API lives on `web.archive.org` — the *same host as replay* — so when the replay
+stays open." The CDX API lives on `web.archive.org` — the _same host as replay_ — so when the replay
 service is throttled the CDX API degrades **with it**. This is why it is worth knowing which endpoint
 sits on which host, and it was confirmed on two independent runs, in both failure modes [WEB]:
 
@@ -194,15 +194,15 @@ Three things that CDX gives you and nothing else does:
    change — pick any one of them, and you can prove a capture is byte-identical to another without
    downloading both. Five consecutive 2005 captures of the DEC index share digest
    `YHLG3MDTKGZWUXHEZJZZUY3JOOTGORHI`.
-2. **`statuscode` lets you skip the redirect era.** The DEC index above was *already only a
-   redirect* by 2022. Without `filter=statuscode:200` you will happily replay a 301 and report the
+2. **`statuscode` lets you skip the redirect era.** The DEC index above was _already only a
+   redirect_ by 2022. Without `filter=statuscode:200` you will happily replay a 301 and report the
    collection as recovered.
 3. **`matchType=prefix` enumerates a directory you can no longer list.** This is how you rebuild a
    dead vendor's `/docs/` tree: query the prefix, collapse on urlkey, and you get every path IA ever
    saw — including ones you did not know existed.
 
 **Negative control:** `url=this-domain-does-not-exist-zzq9.example/` → **HTTP 200 with body `[]`
-(3 bytes)**. Clean. Status code is *not* the signal here; body length is.
+(3 bytes)**. Clean. Status code is _not_ the signal here; body length is.
 
 ### 2.4 `id_` — the suffix you need for anything that is not HTML
 
@@ -210,11 +210,11 @@ Wayback rewrites replayed HTML: it injects its own JavaScript, a toolbar, and re
 point back into the archive. For reading, that is fine. For **recovering a file**, it corrupts the
 bytes.
 
-| Suffix | Meaning | Measured on the same capture |
-|---|---|---|
-| *(none)* | Rewritten for display | 200, **16,004 B** |
-| `id_` | **`id`entity — original bytes, no rewriting** | 200, **13,237 B** |
-| `if_` | Framed replay (toolbar in an iframe) | — |
+| Suffix   | Meaning                                       | Measured on the same capture |
+| -------- | --------------------------------------------- | ---------------------------- |
+| _(none)_ | Rewritten for display                         | 200, **16,004 B**            |
+| `id_`    | **`id`entity — original bytes, no rewriting** | 200, **13,237 B**            |
+| `if_`    | Framed replay (toolbar in an iframe)          | —                            |
 
 The 2,767-byte difference is the injected `web-static.archive.org/_static/js/bundle-playback.js`
 machinery [WEB]. **For a PDF, a firmware image, a `.zip`, a CSV or a datasheet, always use `id_`,
@@ -226,7 +226,7 @@ The existing note in the crawler table uses `if_` and it worked (a 470,491-byte 
 datasheet). `id_` is the stricter choice; prefer it.
 
 **Caveat measured here:** `id_` and `if_` are rate-limited exactly like plain replay. Our first two
-`id_` attempts returned the 620-byte 429 page *while a plain replay of the same capture succeeded*,
+`id_` attempts returned the 620-byte 429 page _while a plain replay of the same capture succeeded_,
 purely because the plain one was requested first. From a cold start, `id_` returned 200 immediately.
 **Do not conclude that `id_` is blocked; conclude that you are throttled.**
 
@@ -238,14 +238,14 @@ forward from this repository's existing measurement rather than re-probed here [
 - It has **timed out at 120 s and then returned HTTP 503** on retry — which reads as failure but may
   not be. (Recorded in the crawler table, 2026-08-24.)
 - Anonymous submissions are throttled to roughly a few per minute.
-- **Query `archive.org/wayback/available` first.** In this pass, *every* archival candidate that was
+- **Query `archive.org/wayback/available` first.** In this pass, _every_ archival candidate that was
   still live turned out to be captured already (§10) — four checks, zero saves needed.
 
 ---
 
 ## 3. archive.org at item level — a different archive that shares a domain
 
-The Wayback Machine and the archive.org *item* store are separate systems. Wayback holds web
+The Wayback Machine and the archive.org _item_ store are separate systems. Wayback holds web
 captures; the item store holds uploaded, catalogued objects: scanned manuals, magazines, ROM images,
 CD-ROMs, software. For hardware documentation the item store is frequently the better hit.
 
@@ -253,22 +253,22 @@ CD-ROMs, software. For hardware documentation the item store is frequently the b
 
 `https://archive.org/advancedsearch.php?q=<query>&rows=0&output=json` → `response.numFound`:
 
-| Query | numFound |
-|---|---|
-| `mediatype:texts` | **52,096,704** |
-| `collection:"manuals"` | **3,040,530** |
-| `collection:"vintagesoftware"` | 335,219 |
-| `collection:"softwarelibrary"` | 273,718 |
-| `collection:"bitsavers"` | **91,398** |
-| `collection:"cd-roms"` | 86,584 |
-| `collection:"texts"` | **39,535** |
-| `collection:"folkscanomy_computer"` | 23,940 |
-| `collection:"computermanuals"` | 18,255 |
-| `title:(datasheet)` | 12,636 |
-| `collection:"bitsavers" AND subject:"DEC"` | 487 |
+| Query                                      | numFound       |
+| ------------------------------------------ | -------------- |
+| `mediatype:texts`                          | **52,096,704** |
+| `collection:"manuals"`                     | **3,040,530**  |
+| `collection:"vintagesoftware"`             | 335,219        |
+| `collection:"softwarelibrary"`             | 273,718        |
+| `collection:"bitsavers"`                   | **91,398**     |
+| `collection:"cd-roms"`                     | 86,584         |
+| `collection:"texts"`                       | **39,535**     |
+| `collection:"folkscanomy_computer"`        | 23,940         |
+| `collection:"computermanuals"`             | 18,255         |
+| `title:(datasheet)`                        | 12,636         |
+| `collection:"bitsavers" AND subject:"DEC"` | 487            |
 
 > **Probing trap — `collection:"texts"` is not `mediatype:texts`.** They differ by a factor of
-> **~1,317** (39,535 vs 52,096,704). `texts` is a *mediatype*; there also happens to be a small
+> **~1,317** (39,535 vs 52,096,704). `texts` is a _mediatype_; there also happens to be a small
 > collection with the same name. Getting this wrong understates the archive by three orders of
 > magnitude.
 >
@@ -337,10 +337,10 @@ Headings survive; body text collapses into noise wherever the scan hit a schemat
 - **Operator:** **Al Kossow**, personally. Not an institution, not a foundation, not a company.
 - **Status:** active, continuously updated — most recent file in the PDF tree on the probe date was
   **2026-08-27** [WEB]
-- **Self-declared size (home page, dated 2026-05-10):** *"There are over 188000 files including over
-  8.86 million text pages in the 1.86tb archive."* [DOC]
+- **Self-declared size (home page, dated 2026-05-10):** _"There are over 188000 files including over
+  8.86 million text pages in the 1.86tb archive."_ [DOC]
 
-If you work on hardware older than about fifteen years, bitsavers is not *an* archive, it is *the*
+If you work on hardware older than about fifteen years, bitsavers is not _an_ archive, it is _the_
 archive. DEC, IBM, HP, CDC, Data General, Burroughs, Univac, Honeywell, Xerox, Apple, Tektronix,
 Intel, National Semiconductor, Motorola — manuals, schematics, field-service documentation, ISA
 references, component data books, program listings. This repository has already had one case where
@@ -350,15 +350,15 @@ bitsavers was **the only surviving copy** of a corporate research collection (§
 
 Six top-level trees, each independently indexed:
 
-| Tree | `IndexByDate.txt` | Files listed | What it is |
-|---|---|---|---|
-| `/pdf/` | 8,578,234 B | **93,668** | Manuals, tech reports, schematics — the main archive |
-| `/bits/` | 4,978,120 B | **70,762** | Software: tape images, disk images, source listings, OS distributions |
-| `/components/` | 620,925 B | **8,297** | **Semiconductor data books and datasheets** |
-| `/test_equipment/` | 243,303 B | 3,210 | Instrument service manuals |
-| `/magazines/` | 195,210 B | 2,996 | Trade press |
-| `/communications/` | 141,265 B | 1,808 | Telecom / networking |
-| | | **180,741** | total lines across the six indexes [API] |
+| Tree               | `IndexByDate.txt` | Files listed | What it is                                                            |
+| ------------------ | ----------------- | ------------ | --------------------------------------------------------------------- |
+| `/pdf/`            | 8,578,234 B       | **93,668**   | Manuals, tech reports, schematics — the main archive                  |
+| `/bits/`           | 4,978,120 B       | **70,762**   | Software: tape images, disk images, source listings, OS distributions |
+| `/components/`     | 620,925 B         | **8,297**    | **Semiconductor data books and datasheets**                           |
+| `/test_equipment/` | 243,303 B         | 3,210        | Instrument service manuals                                            |
+| `/magazines/`      | 195,210 B         | 2,996        | Trade press                                                           |
+| `/communications/` | 141,265 B         | 1,808        | Telecom / networking                                                  |
+|                    |                   | **180,741**  | total lines across the six indexes [API]                              |
 
 `/pdf/` alone contains **1,132 vendor directories** (`3M/` … `zilog/`), served as plain Apache
 directory indexes. File-type mix in the PDF tree: 68,941 `.pdf`, 13,532 `.jpg`, 3,041 `.tif`,
@@ -367,23 +367,23 @@ directory indexes. File-type mix in the PDF tree: 68,941 `.pdf`, 13,532 `.jpg`, 
 
 Largest vendor directories in `/pdf/`, by file count [API]:
 
-| dec | ibm | mit | hp | cdc | xerox | stanford | apple | burroughs | datapro | univac | honeywell |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 22,089 | 15,860 | 3,622 | 2,473 | 2,291 | 1,998 | 1,822 | 1,802 | 1,658 | 1,476 | 1,362 | 965 |
+| dec    | ibm    | mit   | hp    | cdc   | xerox | stanford | apple | burroughs | datapro | univac | honeywell |
+| ------ | ------ | ----- | ----- | ----- | ----- | -------- | ----- | --------- | ------- | ------ | --------- |
+| 22,089 | 15,860 | 3,622 | 2,473 | 2,291 | 1,998 | 1,822    | 1,802 | 1,658     | 1,476   | 1,362  | 965       |
 
 And in `/components/` — this is the part people miss:
 
-| national | motorola | ti | intel | amd | xilinx | westernDigital | nec | fairchild | signetics |
-|---|---|---|---|---|---|---|---|---|---|
-| 909 | 751 | 658 | 460 | 236 | 179 | 172 | 147 | 141 | 127 |
+| national | motorola | ti  | intel | amd | xilinx | westernDigital | nec | fairchild | signetics |
+| -------- | -------- | --- | ----- | --- | ------ | -------------- | --- | --------- | --------- |
+| 909      | 751      | 658 | 460   | 236 | 179    | 172            | 147 | 141       | 127       |
 
 **If you need a 1980s National Semiconductor or Signetics part, look here before you look anywhere
 else.** The commercial datasheet aggregators (§5) have largely dropped pre-1995 parts.
 
 ### 4.2 How to search it — there is no search box
 
-Kossow says so himself on the home page: *"I have been disappointed in how poorly bitsavers is
-indexed in the modern web. So it goes."* [DOC] There is no search form, no database, no JavaScript.
+Kossow says so himself on the home page: _"I have been disappointed in how poorly bitsavers is
+indexed in the modern web. So it goes."_ [DOC] There is no search form, no database, no JavaScript.
 The site is deliberately a static tree so that it can be mirrored byte-for-byte.
 
 **The technique is to download the index and grep it locally.** This is the single most useful
@@ -404,7 +404,7 @@ grep -i 'dec/tech_reports/SRC-RR' idx-pdf.txt | wc -l      # 170
 
 `IndexByDate.txt` is regenerated on every addition and is what drives the RSS feeds
 (`bitsavers.org/rss/{pdf,bits,comp,mags,comms,te}.xml`; the PDF feed was 185,936 B, `pubDate`
-2026-08-27) [WEB]. Sorting by date also means the *top* of the file is the newest material, which is
+2026-08-27) [WEB]. Sorting by date also means the _top_ of the file is the newest material, which is
 how you monitor the archive without polling directory listings.
 
 Two supplementary techniques:
@@ -420,11 +420,11 @@ Two supplementary techniques:
 
 Measured 2026-09-02, and it is an inverted ladder [WEB]:
 
-| User-Agent | `/pdf/dec/tech_reports/` |
-|---|---|
-| `Wget/1.21.4` | **403**, 283-byte Apache "Forbidden" |
-| `curl/8.21.0` (default) | **403**, 283 B |
-| Chrome 131 | **200** |
+| User-Agent              | `/pdf/dec/tech_reports/`             |
+| ----------------------- | ------------------------------------ |
+| `Wget/1.21.4`           | **403**, 283-byte Apache "Forbidden" |
+| `curl/8.21.0` (default) | **403**, 283 B                       |
+| Chrome 131              | **200**                              |
 
 `robots.txt` is **HTTP 200 with a zero-byte body** — it expresses no restriction at all, so a naive
 crawler sees an open invitation and then gets a 403 on the first fetch.
@@ -432,9 +432,9 @@ crawler sees an open invitation and then gets a 403 on the first fetch.
 **This is not a bot-wall to be routed around; it is a stated policy.** The home page, dated
 2026-05-10 [DOC]:
 
-> *"As of April, 2026 due to the level of web traffic, Wget is no longer permitted here. […] People
+> _"As of April, 2026 due to the level of web traffic, Wget is no longer permitted here. […] People
 > are downloading the ENTIRE site through the web interface. The situation has gotten much worse
-> since the LLM web scrapers have appeared. USE ANONYMOUS RSYNC.. That's what it's there for!"*
+> since the LLM web scrapers have appeared. USE ANONYMOUS RSYNC.. That's what it's there for!"_
 
 `AGENTS.md` rule 7 forbids UA substitution to bypass access controls, and rule 5 warns against
 masking genuine behaviour. **The correct reading here: a browser UA is fine for fetching the handful
@@ -453,21 +453,21 @@ vtda-pubs    The vtda.org publications archive
 ```
 
 Full clone, as documented by the operator: `rsync -av --delete rsync://bitsavers.org:/bitsavers/ bitsavers/`.
-`--delete` is required because, in Kossow's words, *"file names, dates and their location in the
-hierarchy change (these aren't permalinks)"* [DOC]. **Treat every bitsavers URL you cite as
+`--delete` is required because, in Kossow's words, _"file names, dates and their location in the
+hierarchy change (these aren't permalinks)"_ [DOC]. **Treat every bitsavers URL you cite as
 potentially unstable** and record the file name and size, not just the path.
 
 All seven advertised web mirrors were reachable on the probe date [WEB]:
 
-| Mirror | Root page |
-|---|---|
-| `bitsavers.computerhistory.org` (Computer History Museum) | 200, 9,377 B |
-| `bitsavers.informatik.uni-stuttgart.de` | 200, 9,377 B |
-| `bitsavers.trailing-edge.com` | 200, 9,377 B |
-| `www.mirrorservice.org/sites/www.bitsavers.org/` (University of Kent) | 200, 9,377 B |
-| `www.bighole.nl/pub/mirror/www.bitsavers.org/` | 200, 9,377 B |
-| `archive.decromancer.ca/bitsavers.org/` | 200, 9,377 B |
-| `ftpmirror.your.org/pub/misc/bitsavers/` | 200, **7,584 B** (different index page, not the origin's) |
+| Mirror                                                                | Root page                                                 |
+| --------------------------------------------------------------------- | --------------------------------------------------------- |
+| `bitsavers.computerhistory.org` (Computer History Museum)             | 200, 9,377 B                                              |
+| `bitsavers.informatik.uni-stuttgart.de`                               | 200, 9,377 B                                              |
+| `bitsavers.trailing-edge.com`                                         | 200, 9,377 B                                              |
+| `www.mirrorservice.org/sites/www.bitsavers.org/` (University of Kent) | 200, 9,377 B                                              |
+| `www.bighole.nl/pub/mirror/www.bitsavers.org/`                        | 200, 9,377 B                                              |
+| `archive.decromancer.ca/bitsavers.org/`                               | 200, 9,377 B                                              |
+| `ftpmirror.your.org/pub/misc/bitsavers/`                              | 200, **7,584 B** (different index page, not the origin's) |
 
 Plus rsync mirrors at `eldanna.ocaml.nl`, `ftpmirror.your.org` and `ftpmirror.infania.net`, and FTP
 at Stuttgart, Kent and your.org.
@@ -492,16 +492,16 @@ includes 301s, and the last three captures are 302/301/301.
 `pdf/IndexByDate.txt` rather than parsing the Apache directory listing — and got the same numbers
 [API]:
 
-| Prefix | This pass (index) | Sibling record (dir listing) | Series |
-|---|---|---|---|
-| `SRC-RR-` | **170** | 170 | SRC Research Reports |
-| `SRC-TN-` | **67** | 67 | SRC Technical Notes |
-| `WRL-` (excl. TN) | **108** | 108 | Western Research Lab |
-| `WRL-TN-` | **42** | 42 | WRL Technical Notes |
-| `CRL-` | **91** | 91 | Cambridge Research Lab |
-| `PRL-RR-` | **35** | 35 | Paris Research Lab |
-| `NSL-*` | **7** | 7 (4+2+1) | Network Systems Lab |
-| | 521 lines total in `dec/tech_reports/` | | |
+| Prefix            | This pass (index)                      | Sibling record (dir listing) | Series                 |
+| ----------------- | -------------------------------------- | ---------------------------- | ---------------------- |
+| `SRC-RR-`         | **170**                                | 170                          | SRC Research Reports   |
+| `SRC-TN-`         | **67**                                 | 67                           | SRC Technical Notes    |
+| `WRL-` (excl. TN) | **108**                                | 108                          | Western Research Lab   |
+| `WRL-TN-`         | **42**                                 | 42                           | WRL Technical Notes    |
+| `CRL-`            | **91**                                 | 91                           | Cambridge Research Lab |
+| `PRL-RR-`         | **35**                                 | 35                           | Paris Research Lab     |
+| `NSL-*`           | **7**                                  | 7 (4+2+1)                    | Network Systems Lab    |
+|                   | 521 lines total in `dec/tech_reports/` |                              |                        |
 
 Two independent methods agreeing is worth more than either alone; **treat these counts as
 confirmed.**
@@ -535,12 +535,12 @@ bitsavers or a mirror.
 
 Two limitations to state plainly:
 
-- **Scans, not text.** Kossow's format is *"a minimal subset of PDF […] just using it as a container
-  for lossless Group 4 fax compression (ITU-T T.6) images"*, scanned at 400 dpi (600 dpi since the
-  2010s), with OCR *"slowly being applied to older pdf files […] it will take many years to
-  complete"* [DOC]. **Many bitsavers PDFs have no text layer at all.** Grep will not find them.
-- **The originals are destroyed.** *"The scanning process I use is destructive. Bindings are removed
-  and paper is recycled."* Documents in good condition may go to the Computer History Museum (lot
+- **Scans, not text.** Kossow's format is _"a minimal subset of PDF […] just using it as a container
+  for lossless Group 4 fax compression (ITU-T T.6) images"_, scanned at 400 dpi (600 dpi since the
+  2010s), with OCR _"slowly being applied to older pdf files […] it will take many years to
+  complete"_ [DOC]. **Many bitsavers PDFs have no text layer at all.** Grep will not find them.
+- **The originals are destroyed.** _"The scanning process I use is destructive. Bindings are removed
+  and paper is recycled."_ Documents in good condition may go to the Computer History Museum (lot
   `X6512.2012`) [DOC]. This is a one-shot archive: what was scanned is what survives.
 
 ---
@@ -549,16 +549,16 @@ Two limitations to state plainly:
 
 Measured 2026-09-02, Chrome-131 UA [WEB]:
 
-| Site | Result | Verdict |
-|---|---|---|
-| **`bitsavers.org/components/`** | 200 (browser UA), **8,297 files** | **First choice for pre-1995 parts.** Provenance is a named archivist and a scan; the vendor is the directory name |
-| **`datasheetarchive.com`** | 200, 41,998 B; `/?q=lm317` → 200, 239,746 B of real results | Open to scripts. Results carry manufacturer + description + ECAD model. **Zero direct `.pdf` hrefs in the HTML** — downloads are JS-driven, so you cannot enumerate PDFs by scraping |
-| **`alldatasheet.com`** | **403**, 5,603 B (search page 5,714 B) | Cloudflare. The **~5.6 kB 403 fingerprint** documented in [`retrieval-notes.md §1`](retrieval-notes.md) — alive, refusing robots. UA rotation did not defeat it there and there is no reason to expect it to here |
-| **`datasheets.com`** | **403**, 5,601 B | Same fingerprint |
-| **`datasheets360.com`** | **403**, 5,625 B | Same fingerprint |
-| **`octopart.com`** | **403**, 51,989 B | Already recorded in the crawler table: *"a 52 KB 403 body that superficially looks like content"* |
-| **`datasheetcatalog.com`** | **NXDOMAIN** (apex and `www`) | **Dead.** A widely-cited datasheet host that no longer resolves at all |
-| **`chipdb.org`** | 200, 71,622 B | **Not a datasheet site.** A die/package *photograph* database — *"6392 images in 1222 categories"* — attached to the cpu-world.com forum. Excellent for identifying an unmarked or remarked chip; useless for electrical specifications |
+| Site                            | Result                                                      | Verdict                                                                                                                                                                                                                                 |
+| ------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`bitsavers.org/components/`** | 200 (browser UA), **8,297 files**                           | **First choice for pre-1995 parts.** Provenance is a named archivist and a scan; the vendor is the directory name                                                                                                                       |
+| **`datasheetarchive.com`**      | 200, 41,998 B; `/?q=lm317` → 200, 239,746 B of real results | Open to scripts. Results carry manufacturer + description + ECAD model. **Zero direct `.pdf` hrefs in the HTML** — downloads are JS-driven, so you cannot enumerate PDFs by scraping                                                    |
+| **`alldatasheet.com`**          | **403**, 5,603 B (search page 5,714 B)                      | Cloudflare. The **~5.6 kB 403 fingerprint** documented in [`retrieval-notes.md §1`](retrieval-notes.md) — alive, refusing robots. UA rotation did not defeat it there and there is no reason to expect it to here                       |
+| **`datasheets.com`**            | **403**, 5,601 B                                            | Same fingerprint                                                                                                                                                                                                                        |
+| **`datasheets360.com`**         | **403**, 5,625 B                                            | Same fingerprint                                                                                                                                                                                                                        |
+| **`octopart.com`**              | **403**, 51,989 B                                           | Already recorded in the crawler table: _"a 52 KB 403 body that superficially looks like content"_                                                                                                                                       |
+| **`datasheetcatalog.com`**      | **NXDOMAIN** (apex and `www`)                               | **Dead.** A widely-cited datasheet host that no longer resolves at all                                                                                                                                                                  |
+| **`chipdb.org`**                | 200, 71,622 B                                               | **Not a datasheet site.** A die/package _photograph_ database — _"6392 images in 1222 categories"_ — attached to the cpu-world.com forum. Excellent for identifying an unmarked or remarked chip; useless for electrical specifications |
 
 ### 5.1 Why an aggregator datasheet is weaker evidence than it looks
 
@@ -566,20 +566,20 @@ Four failure modes, all of which this repository has hit:
 
 1. **Mis-OCR.** §3.3 shows what an OCR layer does to a scanned instrument manual. A single-character
    error in a scanned datasheet turns 3.3 V into 8.3 V and nothing flags it.
-2. **Mislabelling.** archive.org's own catalogue calls a Tektronix oscilloscope manual a *"Fish
-   Finder"* user guide (§3.3). Aggregators that bulk-import from other aggregators inherit and
+2. **Mislabelling.** archive.org's own catalogue calls a Tektronix oscilloscope manual a _"Fish
+   Finder"_ user guide (§3.3). Aggregators that bulk-import from other aggregators inherit and
    compound this.
 3. **Wrong revision, silently.** A part is documented across revisions A/B/C with different absolute
    maximum ratings; the aggregator keeps whichever it scraped and rarely says which.
 4. **AI-generated prose presented as specification.** Already recorded in the crawler table:
-   `digi-electronics.com` *"misstated a chip's operating temperature by 20 °C against the
-   manufacturer datasheet."* Use the tables, discard the paragraphs.
+   `digi-electronics.com` _"misstated a chip's operating temperature by 20 °C against the
+   manufacturer datasheet."_ Use the tables, discard the paragraphs.
 
-**Rule for this knowledge base:** an aggregator datasheet is a *lead*, not a source. Resolve it to
+**Rule for this knowledge base:** an aggregator datasheet is a _lead_, not a source. Resolve it to
 (a) the manufacturer's own file, (b) a distributor mirror with a traceable part code — the crawler
 table's LCSC finding, `datasheet.lcsc.com/lcsc/<id>_<Manufacturer>-<Part>_C<NNNNN>.pdf`, is
 unusually good on this because the filename carries the provenance — or (c) bitsavers, where the
-directory *is* the vendor attribution. Record the byte size and the revision string from the cover
+directory _is_ the vendor attribution. Record the byte size and the revision string from the cover
 page.
 
 ---
@@ -588,23 +588,23 @@ page.
 
 - **URL:** `https://archive.softwareheritage.org/` · API base `/api/1/`
 - **Operator:** Inria, with UNESCO under a formal agreement; a public-interest, non-profit archive
-- **What it archives:** *source code with its full development history* — not web pages, not
+- **What it archives:** _source code with its full development history_ — not web pages, not
   binaries, not releases-as-tarballs. Git, Mercurial, SVN, Debian source packages, and more.
 
 ### 6.1 Scale, measured [API]
 
 `GET /api/1/stat/counters/`, 2026-09-02:
 
-| Counter | Value |
-|---|---|
-| `origin` (distinct repository URLs ever ingested) | **439,088,634** |
-| `origin_visit` | 2,002,159,594 |
-| `content` (unique file blobs) | **29,475,358,773** |
-| `directory` | 22,958,659,572 |
-| `revision` (commits) | **6,103,072,139** |
-| `release` | 183,390,908 |
-| `snapshot` | 402,766,238 |
-| `skipped_content` | 637,206 |
+| Counter                                           | Value              |
+| ------------------------------------------------- | ------------------ |
+| `origin` (distinct repository URLs ever ingested) | **439,088,634**    |
+| `origin_visit`                                    | 2,002,159,594      |
+| `content` (unique file blobs)                     | **29,475,358,773** |
+| `directory`                                       | 22,958,659,572     |
+| `revision` (commits)                              | **6,103,072,139**  |
+| `release`                                         | 183,390,908        |
+| `snapshot`                                        | 402,766,238        |
+| `skipped_content`                                 | 637,206            |
 
 It is actively crawling: `https://github.com/torvalds/linux` was on **visit #478, 2026-09-02
 03:44:11 UTC, status `full`** — a few hours before this probe [API].
@@ -613,7 +613,7 @@ It is actively crawling: `https://github.com/torvalds/linux` was on **visit #478
 
 A **SWHID** (SoftWare Heritage persistent IDentifier) is an intrinsic, content-addressed
 identifier: `swh:1:<type>:<hex>` where type is `cnt` (file), `dir`, `rev`, `rel`, `snp` or `ori`.
-Because the hash is computed *from the content*, a SWHID does not depend on the archive continuing
+Because the hash is computed _from the content_, a SWHID does not depend on the archive continuing
 to exist — anyone with the bytes can recompute it. That is a categorically stronger citation than a
 DOI, which is a promise by a registry. `swhid.org` records the identifier as **standardised as
 ISO/IEC 18670**, on top of two earlier Publicly Available Specifications [DOC] (S24).
@@ -641,27 +641,27 @@ obstacle recorded for EconStor and hprints in
 [`retrieval-notes.md §3`](retrieval-notes.md#3-proof-of-work-walls-defeat-the-ua-ladder-entirely)).
 Measured against `/api/1/origin/search/torvalds%2Flinux/?limit=3` [WEB]:
 
-| User-Agent | Result |
-|---|---|
-| Chrome 131 | **200, 4,667 B — Anubis challenge page** (`<title>Making sure you're not a bot!</title>`) |
-| Firefox 128 | 200, 4,626 B — Anubis challenge |
-| ClaudeBot | **403**, 508 B |
-| `curl/8.21.0` (default) | **200, 1,643 B — real JSON** |
-| `WhatsApp/2.23.20.0` | **200 — real JSON** |
-| `Googlebot/2.1` | **200 — real JSON** |
-| *(no `User-Agent` header at all)* | **200 — real JSON** |
+| User-Agent                        | Result                                                                                    |
+| --------------------------------- | ----------------------------------------------------------------------------------------- |
+| Chrome 131                        | **200, 4,667 B — Anubis challenge page** (`<title>Making sure you're not a bot!</title>`) |
+| Firefox 128                       | 200, 4,626 B — Anubis challenge                                                           |
+| ClaudeBot                         | **403**, 508 B                                                                            |
+| `curl/8.21.0` (default)           | **200, 1,643 B — real JSON**                                                              |
+| `WhatsApp/2.23.20.0`              | **200 — real JSON**                                                                       |
+| `Googlebot/2.1`                   | **200 — real JSON**                                                                       |
+| _(no `User-Agent` header at all)_ | **200 — real JSON**                                                                       |
 
 **Escalating to a browser UA breaks the SWH API.** This is the second confirmed inversion in this
-repository after `nxp.com`, and it is worth a line in the crawler table: *when a site serves a
-proof-of-work interstitial, the browser UA is what triggers it.* Send nothing, or send `curl`.
+repository after `nxp.com`, and it is worth a line in the crawler table: _when a site serves a
+proof-of-work interstitial, the browser UA is what triggers it._ Send nothing, or send `curl`.
 
 Note also that the challenge arrives with **HTTP 200**, so a status-code check reports success. Test
 for the string `not a bot` or parse the JSON and fail loudly.
 
-*(`www.softwareheritage.org` — the organisation's marketing site, distinct from the archive — failed
+_(`www.softwareheritage.org` — the organisation's marketing site, distinct from the archive — failed
 TLS verification in this environment: "unable to get local issuer certificate". The same happened on
 `webarchive.org.uk`, whose certificate is a valid DigiCert chain expiring 2027-02-24. **That is a
-gap in this machine's CA store, not a site fault.** Recorded so nobody repeats the misdiagnosis.)*
+gap in this machine's CA store, not a site fault.** Recorded so nobody repeats the misdiagnosis.)_
 
 ### 6.4 Relationship to Zenodo
 
@@ -669,12 +669,12 @@ Zenodo pushes eligible software deposits into Software Heritage — see
 [`zenodo.md` § Software Heritage](zenodo.md). The division of labour is worth stating because people
 routinely pick the wrong one:
 
-| You want | Use |
-|---|---|
-| A **citable DOI** for a release of your firmware, with a version and authors | **Zenodo** |
-| The **complete history** of a repository, including the commits nobody released | **Software Heritage** |
-| Proof that a specific *file* existed with specific *content* | **SWHID** — intrinsic, verifiable offline |
-| A repository that has been **deleted from GitHub** | **Software Heritage** (Zenodo only has what was deposited) |
+| You want                                                                        | Use                                                        |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| A **citable DOI** for a release of your firmware, with a version and authors    | **Zenodo**                                                 |
+| The **complete history** of a repository, including the commits nobody released | **Software Heritage**                                      |
+| Proof that a specific _file_ existed with specific _content_                    | **SWHID** — intrinsic, verifiable offline                  |
+| A repository that has been **deleted from GitHub**                              | **Software Heritage** (Zenodo only has what was deposited) |
 
 For hardware work the last row is the important one: firmware, board-support packages and vendor SDKs
 disappear from GitHub constantly, and SWH is usually the only place the history survives.
@@ -685,16 +685,16 @@ disappear from GitHub constantly, and SWH is usually the only place the history 
 
 ### 7.1 Summary, measured 2026-09-02
 
-| Archive | Reachable? | API | Accepts save requests? |
-|---|---|---|---|
-| **Internet Archive** | ✅ (throttled, §2.2) | CDX + availability + item APIs | **Yes** — `web.archive.org/save/<url>`, unauthenticated |
-| **Arquivo.pt** (Portuguese Web Archive) | ✅ **best-behaved of the lot** | Memento TimeMap, CDX (`/wayback/cdx`), `/textsearch` | **Yes** — `arquivo.pt/services/savepagenow` **302s to `/services/archivepagenow`**, a working "ArchivePage Now" form (200, 18,183 B). Verified as *present*; not exercised |
-| **archive.today** (`.ph` / `.is`) | ⚠️ partial | **`/timemap/` works** (Memento, 5/5); `/newest/` is CAPTCHA-walled (§7.4) | Yes, but interactively only |
-| **Common Crawl** | ✅ | CDX index + WARC byte-range on S3 | **No.** Crawl-only, no submission |
-| **UK Web Archive** (British Library) | ❌ **service down** | — | No |
-| **Library of Congress web archives** | ❌ 403 Cloudflare | — | **[NOT-VERIFIED]** |
-| **Bibliotheca Alexandrina IA mirror** | ❌ TCP timeout | — | No |
-| **Memento Aggregator** (`timetravel.mementoweb.org`) | ❌ **NXDOMAIN — service shut down 2025** | — | — |
+| Archive                                              | Reachable?                               | API                                                                       | Accepts save requests?                                                                                                                                                     |
+| ---------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Internet Archive**                                 | ✅ (throttled, §2.2)                     | CDX + availability + item APIs                                            | **Yes** — `web.archive.org/save/<url>`, unauthenticated                                                                                                                    |
+| **Arquivo.pt** (Portuguese Web Archive)              | ✅ **best-behaved of the lot**           | Memento TimeMap, CDX (`/wayback/cdx`), `/textsearch`                      | **Yes** — `arquivo.pt/services/savepagenow` **302s to `/services/archivepagenow`**, a working "ArchivePage Now" form (200, 18,183 B). Verified as _present_; not exercised |
+| **archive.today** (`.ph` / `.is`)                    | ⚠️ partial                               | **`/timemap/` works** (Memento, 5/5); `/newest/` is CAPTCHA-walled (§7.4) | Yes, but interactively only                                                                                                                                                |
+| **Common Crawl**                                     | ✅                                       | CDX index + WARC byte-range on S3                                         | **No.** Crawl-only, no submission                                                                                                                                          |
+| **UK Web Archive** (British Library)                 | ❌ **service down**                      | —                                                                         | No                                                                                                                                                                         |
+| **Library of Congress web archives**                 | ❌ 403 Cloudflare                        | —                                                                         | **[NOT-VERIFIED]**                                                                                                                                                         |
+| **Bibliotheca Alexandrina IA mirror**                | ❌ TCP timeout                           | —                                                                         | No                                                                                                                                                                         |
+| **Memento Aggregator** (`timetravel.mementoweb.org`) | ❌ **NXDOMAIN — service shut down 2025** | —                                                                         | —                                                                                                                                                                          |
 
 ### 7.2 The Memento Aggregator is gone — correct your notes
 
@@ -702,14 +702,14 @@ disappear from GitHub constantly, and SWH is usually the only place the history 
 [WEB]. The apex `mementoweb.org` resolves and serves a 2,826-byte static stub. Its `/about/` page
 (8,269 B) says why [DOC]:
 
-> *"This website launched in 2009 and was operated and funded by the Research Library of the Los
+> _"This website launched in 2009 and was operated and funded by the Research Library of the Los
 > Alamos National Laboratory. As a result of a managerial decision, the site was taken down towards
 > the end of 2025. The current static site, brought online in 2026, contains resources resurrected
 > from the original site […] It is operated on a volunteer basis and is hosted as Github Pages. The
 > site used to provide two services that were necessarily discontinued as a result of the forced
 > migration: The **Time Travel** service was a Memento aggregator that allowed searching across a
 > wide range of public web archives, providing both a user interface and an API. It operated between
-> 2015 and 2025 […] The **Robust Links** service […]"*
+> 2015 and 2025 […] The **Robust Links** service […]"_
 
 **Consequences:**
 
@@ -717,7 +717,7 @@ disappear from GitHub constantly, and SWH is usually the only place the history 
   [`ai-crawler-site-access-table.md` § General retrieval tips](../../ai-crawler-site-access-table.md#general-retrieval-tips)
   to use `http://timetravel.mementoweb.org/api/json/<timestamp>/<url>` **no longer works and should
   be removed or annotated.** It is staged for that in §10.
-- **The Memento *protocol* is unaffected.** RFC 7089 datetime negotiation is implemented by the
+- **The Memento _protocol_ is unaffected.** RFC 7089 datetime negotiation is implemented by the
   individual archives, and per-archive TimeMaps still work — Arquivo.pt's did, below. What is gone
   is the one service that queried them all at once. Until something replaces it, **cross-archive
   search is a manual loop over a list of archives.**
@@ -753,7 +753,7 @@ content with an `estimated_nr_results` field.
 
 **Also note:** Arquivo.pt holds captures of `hpl.hp.com` from **2008 and 2009**, when the collection
 was live and complete. IA's captures of the same path degrade to redirects from 2004 onward. For a
-resource that died slowly, *a second archive is not redundancy — it is a different point in time.*
+resource that died slowly, _a second archive is not redundancy — it is a different point in time._
 
 ### 7.4 archive.today
 
@@ -761,7 +761,7 @@ Reachable at `archive.today`, `archive.ph` and `archive.is` — all three return
 16,590-byte root page [WEB]. It is genuinely valuable for JavaScript-heavy pages, which the Wayback
 Machine captures poorly, because it stores a rendered snapshot.
 
-**Correction (re-probed 2026-09-04): it *does* have a machine-usable discovery endpoint.** The
+**Correction (re-probed 2026-09-04): it _does_ have a machine-usable discovery endpoint.** The
 2026-09-02 pass recorded "every lookup path CAPTCHA-walled / no API". That is wrong for
 `/timemap/`, which is a standard RFC 7089 Memento TimeMap and answered cleanly **5 times out of 5**,
 no CAPTCHA, plain Chrome UA [API]:
@@ -777,13 +777,13 @@ GET https://archive.ph/timemap/https://www.bitsavers.org/     -> 200, 1,497 B, 5
 
 **So the split is discovery vs retrieval:**
 
-| Path | Result 2026-09-04 | Usable from a script? |
-|---|---|---|
-| `/timemap/<url>` | **200, 1,497 B, real Memento TimeMap** | **Yes** |
-| `/newest/<url>` | **429 + 63,290-byte CAPTCHA** (*"One more step — Please complete the security check"*; 55,512 B on 2026-09-02) | No |
+| Path             | Result 2026-09-04                                                                                              | Usable from a script? |
+| ---------------- | -------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `/timemap/<url>` | **200, 1,497 B, real Memento TimeMap**                                                                         | **Yes**               |
+| `/newest/<url>`  | **429 + 63,290-byte CAPTCHA** (_"One more step — Please complete the security check"_; 55,512 B on 2026-09-02) | No                    |
 
 **This matters more than it looks.** With the Memento Aggregator dead (§7.2), `/timemap/` is the one
-remaining way to ask archive.today *"do you have this, and from when?"* without a browser — which is
+remaining way to ask archive.today _"do you have this, and from when?"_ without a browser — which is
 exactly the question you need answered before deciding whether it is worth opening one. Enumerate
 with `/timemap/`, then fetch the specific memento by hand. Operator identity and funding remain
 undisclosed, there is still no documented API, and the endpoint is undocumented and could go at any
@@ -830,8 +830,8 @@ non-browser agents. **Absence from Common Crawl is evidence about the crawler, n
 - **UK Web Archive** (`webarchive.org.uk`): the certificate is valid (British Library / DigiCert,
   expires 2027-02-24); the failure in this environment was a local CA-store gap. Fetched with
   verification relaxed, it returns a 5,611-byte page titled **"UK Web Archive currently
-  unavailable"**: *"The British Library is continuing to experience disruption following a
-  cyber-attack and are working hard to restore services."* [WEB] **They are still crawling under UK
+  unavailable"**: _"The British Library is continuing to experience disruption following a
+  cyber-attack and are working hard to restore services."_ [WEB] **They are still crawling under UK
   legal deposit; access is what is down.** Do not record it as defunct.
 - **`webarchive.loc.gov`**: **HTTP 403** with a 5,740-byte Cloudflare "Just a moment…" interstitial
   to a Chrome 131 UA [WEB]. Alive, closed to scripts. Its collections (e.g. legislative and
@@ -849,10 +849,10 @@ non-browser agents. **Absence from Common Crawl is evidence about the crawler, n
 
 Both were probed because people still reach for them first [WEB]:
 
-| Route | Result 2026-09-02 |
-|---|---|
-| `webcache.googleusercontent.com/search?q=cache:<url>` | **HTTP 200, ~92 KB** — but the body is a generic *"Google Search — If you're having trouble accessing Google Search, please click here"* page. **No cached content, for any URL tried.** The host still resolves; the service does not exist |
-| `cc.bingj.com/cache.aspx?…` | **HTTP 400**, 194-byte Edge error: *"Our services aren't available right now"* |
+| Route                                                 | Result 2026-09-02                                                                                                                                                                                                                            |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `webcache.googleusercontent.com/search?q=cache:<url>` | **HTTP 200, ~92 KB** — but the body is a generic _"Google Search — If you're having trouble accessing Google Search, please click here"_ page. **No cached content, for any URL tried.** The host still resolves; the service does not exist |
+| `cc.bingj.com/cache.aspx?…`                           | **HTTP 400**, 194-byte Edge error: _"Our services aren't available right now"_                                                                                                                                                               |
 
 Google removed the `cache:` operator and the cache link from search results during 2024, publicly
 framing it as no longer needed now that the Wayback Machine is linked from the "About this result"
@@ -861,7 +861,7 @@ panel [COM]. The endpoint's continued 200 response is the dangerous part: **a na
 document.**
 
 Combine this with the existing finding in the crawler table that DuckDuckGo's HTML endpoints return
-**HTTP 202 + a CAPTCHA** and that Bing returned *wrong* results (German CRM software) for a quoted
+**HTTP 202 + a CAPTCHA** and that Bing returned _wrong_ results (German CRM software) for a quoted
 part number, and the conclusion for this knowledge base is blunt: **search engines are not a
 recovery mechanism in 2026. Enumerate archives directly.**
 
@@ -876,23 +876,23 @@ because `save/` is slow and rate-limited while the availability API is neither.
 
 ### 9.1 Candidates checked this pass
 
-| Candidate | Source of the nomination | Availability check | Action |
-|---|---|---|---|
-| `https://mementoweb.org/about/` | this pass — sole record of the Time Travel shutdown | captured **2026-08-19** | none needed |
-| `https://www.bitsavers.org/` | this pass — the operator's policy + mirror list, hand-maintained | captured **2026-08-31** | none needed |
-| `https://www.bitsavers.org/pdf/dec/tech_reports/` | [`government-…-reports.md` §7](government-and-institutional-technical-reports.md) | captured **2025-09-19** | none needed |
-| `https://www.bitsavers.org/pdf/IndexByDate.txt` | this pass — the archive's own manifest | captured **2025-07-11** | none needed |
-| `https://web.ma.utexas.edu/mp_arc/` | [`retrieval-notes.md §6`](retrieval-notes.md#9-archival-candidates) | captured **2026-04-12** | none needed |
-| `https://roa.rutgers.edu/` | [`retrieval-notes.md §6`](retrieval-notes.md#9-archival-candidates) | captured **2026-07-11** | none needed |
-| `https://roa.rutgers.edu/info.html` | [`retrieval-notes.md §6`](retrieval-notes.md#9-archival-candidates) | **no snapshot** (`{}` and CDX `[]`) | **too late — the live URL now returns HTTP 404, 196 B** |
+| Candidate                                         | Source of the nomination                                                          | Availability check                  | Action                                                  |
+| ------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------- |
+| `https://mementoweb.org/about/`                   | this pass — sole record of the Time Travel shutdown                               | captured **2026-08-19**             | none needed                                             |
+| `https://www.bitsavers.org/`                      | this pass — the operator's policy + mirror list, hand-maintained                  | captured **2026-08-31**             | none needed                                             |
+| `https://www.bitsavers.org/pdf/dec/tech_reports/` | [`government-…-reports.md` §7](government-and-institutional-technical-reports.md) | captured **2025-09-19**             | none needed                                             |
+| `https://www.bitsavers.org/pdf/IndexByDate.txt`   | this pass — the archive's own manifest                                            | captured **2025-07-11**             | none needed                                             |
+| `https://web.ma.utexas.edu/mp_arc/`               | [`retrieval-notes.md §6`](retrieval-notes.md#9-archival-candidates)               | captured **2026-04-12**             | none needed                                             |
+| `https://roa.rutgers.edu/`                        | [`retrieval-notes.md §6`](retrieval-notes.md#9-archival-candidates)               | captured **2026-07-11**             | none needed                                             |
+| `https://roa.rutgers.edu/info.html`               | [`retrieval-notes.md §6`](retrieval-notes.md#9-archival-candidates)               | **no snapshot** (`{}` and CDX `[]`) | **too late — the live URL now returns HTTP 404, 196 B** |
 
 **No `web.archive.org/save/` submissions were made in this pass**, because every still-live candidate
 was already held. That is the correct outcome of rule 9 applied properly rather than reflexively.
 
 ### 9.2 The ROA lesson
 
-The Rutgers Optimality Archive `info.html` — described in `retrieval-notes.md` as *"a hand-written
-30-year systems history that exists nowhere else"* and nominated for archival on 2026-09-01/02 — is
+The Rutgers Optimality Archive `info.html` — described in `retrieval-notes.md` as _"a hand-written
+30-year systems history that exists nowhere else"_ and nominated for archival on 2026-09-01/02 — is
 **already gone**, one day later, with **zero Wayback captures ever** [WEB]. The site has been
 restructured to `article/browse.html` plus a downloadable `article/ROA.xlsx` index of ~1,400 papers.
 
@@ -916,7 +916,7 @@ Carried forward from [`retrieval-notes.md §6`](retrieval-notes.md#9-archival-ca
   but the operator has already migrated once and old `DB_FILE/*.pdf` links have degraded to abstract
   pages. Enumerate via the month-archive widget, then CDX-check before saving.
 - **Xerox PARC technical reports** (`CSL-`, `SSL-`, `ISL-` prefixes). The companion record calls this
-  *"the most serious unresolved gap"*: `parc.com/publications/` now redirects to an SRI division
+  _"the most serious unresolved gap"_: `parc.com/publications/` now redirects to an SRI division
   page, and the surviving scans are scattered across bitsavers' `xerox` tree (1,998 files), the
   Computer History Museum, and individual authors' pages. **No authoritative index exists.** Building
   one from bitsavers' `IndexByDate.txt` plus CDX prefix queries over `parc.com/publications/` is the
@@ -940,12 +940,12 @@ modified by concurrent work when this pass ran, so **nothing was written into it
   Common Crawl.
 - ➕ **Wayback throttling is volume-based, not UA-based, and has two failure modes.** The ceiling is a
   moving server-side judgement, **not a fixed quota** — measured at ~3 back-to-back `/web/` requests
-  on 2026-09-02 and at **16** on 2026-09-04. It fails *either* with **HTTP 429** (620-byte body,
-  `x-rl: 0`) *or* with outright **TCP refusal** (`curl` exit 7, `http_code` 000) — the two are
+  on 2026-09-02 and at **16** on 2026-09-04. It fails _either_ with **HTTP 429** (620-byte body,
+  `x-rl: 0`) _or_ with outright **TCP refusal** (`curl` exit 7, `http_code` 000) — the two are
   alternatives, not an escalation; the 2026-09-04 run never once saw a 429. Pace at ≥1.5 s.
   ⚠ **While throttled, responses flap** — identical requests 1 s apart gave `200 200 000 000 000 200
-  200 000 000 000`, so a bulk fetch yields a *silent mixture* of retrieved and missing files.
-  **Everything on `web.archive.org` (replay *and* CDX) fails together; everything on `archive.org`
+200 000 000 000`, so a bulk fetch yields a _silent mixture_ of retrieved and missing files.
+  **Everything on `web.archive.org` (replay _and_ CDX) fails together; everything on `archive.org`
   (`wayback/available`, `metadata/<id>`, `advancedsearch.php`) keeps working.** Rotating user agents
   is a waste of time — during a block `curl` and ClaudeBot got 200 in the same second that Googlebot
   and no-UA got 000, which is the flapping, not a policy.
@@ -961,21 +961,21 @@ modified by concurrent work when this pass ran, so **nothing was written into it
 
 **§ Sites — new entries:**
 
-| Site | Finding |
-|---|---|
-| `www.bitsavers.org` | **403 (283 B Apache) to `curl` and `Wget`; 200 to a browser UA.** `robots.txt` is a **zero-byte 200**. This is deliberate policy, not an accident — the operator asks for **anonymous rsync** (`rsync://bitsavers.org/bitsavers/`) or a mirror. **The mirrors do not apply the block** (`mirrorservice.org`, `bitsavers.trailing-edge.com`, `bitsavers.informatik.uni-stuttgart.de` all 200 to default `curl`), and `ftpmirror.your.org`'s index was byte-identical to the origin's. **Use a mirror, not a UA.** Honest 404s (280 B) — status codes are trustworthy |
-| `archive.softwareheritage.org` | **Inverted ladder — Anubis proof-of-work.** Chrome 131 and Firefox 128 get a **200 with a 4,667-byte "Making sure you're not a bot!" page**; ClaudeBot gets 403; **default `curl`, WhatsApp, Googlebot and no-UA-at-all get real JSON.** Second confirmed inversion after `nxp.com`. The challenge arrives with HTTP **200** — test for the string, not the status |
-| `archive.ph` / `archive.today` / `archive.is` | Root 200 (16,590 B). **`/timemap/<url>` returns a real Memento TimeMap — 200, ~1.5 kB, 5/5 attempts, plain Chrome UA, no CAPTCHA** (re-probed 2026-09-04, correcting an earlier "no API" note). **`/newest/<url>` returns HTTP 429 + a 55–63 kB CAPTCHA.** Discovery is scriptable; retrieval is browser-only |
-| `arquivo.pt` | **Open, fast, no UA games.** `/wayback/cdx?url=…&output=json`, `/wayback/timemap/link/<url>`, `/wayback/<ts>mp_/<url>` replay, `/textsearch?q=`. Clean 404/0-byte negative control. Holds captures IA lacks. **Also accepts save requests** at `/services/archivepagenow` — a second place to preserve a scarce URL when `web.archive.org/save/` is throttled |
-| `index.commoncrawl.org` / `data.commoncrawl.org` | Open. 127 crawls back to 2008. Range-GET into WARCs works unauthenticated (HTTP 206) |
-| `webarchive.loc.gov` | 403 Cloudflare "Just a moment…" (5,740 B) |
-| `webarchive.org.uk` | Service **down** (British Library cyber-attack); still crawling. Valid cert — a TLS verify failure here is a **local CA-store gap** |
-| `web.archive.bibalex.org` | Resolves (196.204.180.101), **TCP timeout** on :80 and :443 |
-| `timetravel.mementoweb.org` | **NXDOMAIN.** Shut down end of 2025 |
-| `alldatasheet.com`, `datasheets.com`, `datasheets360.com` | Cloudflare **403, ~5.6 kB** — the fingerprint from [`retrieval-notes.md §1`](retrieval-notes.md) |
-| `datasheetcatalog.com` | **NXDOMAIN** — dead |
-| `datasheetarchive.com` | Open (200, real results) but **no `.pdf` hrefs in the HTML** — downloads are JS-driven |
-| `chipdb.org` | Open. **Chip *photograph* database, not datasheets** — 6,392 images / 1,222 categories |
+| Site                                                      | Finding                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `www.bitsavers.org`                                       | **403 (283 B Apache) to `curl` and `Wget`; 200 to a browser UA.** `robots.txt` is a **zero-byte 200**. This is deliberate policy, not an accident — the operator asks for **anonymous rsync** (`rsync://bitsavers.org/bitsavers/`) or a mirror. **The mirrors do not apply the block** (`mirrorservice.org`, `bitsavers.trailing-edge.com`, `bitsavers.informatik.uni-stuttgart.de` all 200 to default `curl`), and `ftpmirror.your.org`'s index was byte-identical to the origin's. **Use a mirror, not a UA.** Honest 404s (280 B) — status codes are trustworthy |
+| `archive.softwareheritage.org`                            | **Inverted ladder — Anubis proof-of-work.** Chrome 131 and Firefox 128 get a **200 with a 4,667-byte "Making sure you're not a bot!" page**; ClaudeBot gets 403; **default `curl`, WhatsApp, Googlebot and no-UA-at-all get real JSON.** Second confirmed inversion after `nxp.com`. The challenge arrives with HTTP **200** — test for the string, not the status                                                                                                                                                                                                  |
+| `archive.ph` / `archive.today` / `archive.is`             | Root 200 (16,590 B). **`/timemap/<url>` returns a real Memento TimeMap — 200, ~1.5 kB, 5/5 attempts, plain Chrome UA, no CAPTCHA** (re-probed 2026-09-04, correcting an earlier "no API" note). **`/newest/<url>` returns HTTP 429 + a 55–63 kB CAPTCHA.** Discovery is scriptable; retrieval is browser-only                                                                                                                                                                                                                                                       |
+| `arquivo.pt`                                              | **Open, fast, no UA games.** `/wayback/cdx?url=…&output=json`, `/wayback/timemap/link/<url>`, `/wayback/<ts>mp_/<url>` replay, `/textsearch?q=`. Clean 404/0-byte negative control. Holds captures IA lacks. **Also accepts save requests** at `/services/archivepagenow` — a second place to preserve a scarce URL when `web.archive.org/save/` is throttled                                                                                                                                                                                                       |
+| `index.commoncrawl.org` / `data.commoncrawl.org`          | Open. 127 crawls back to 2008. Range-GET into WARCs works unauthenticated (HTTP 206)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `webarchive.loc.gov`                                      | 403 Cloudflare "Just a moment…" (5,740 B)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `webarchive.org.uk`                                       | Service **down** (British Library cyber-attack); still crawling. Valid cert — a TLS verify failure here is a **local CA-store gap**                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `web.archive.bibalex.org`                                 | Resolves (196.204.180.101), **TCP timeout** on :80 and :443                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `timetravel.mementoweb.org`                               | **NXDOMAIN.** Shut down end of 2025                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `alldatasheet.com`, `datasheets.com`, `datasheets360.com` | Cloudflare **403, ~5.6 kB** — the fingerprint from [`retrieval-notes.md §1`](retrieval-notes.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `datasheetcatalog.com`                                    | **NXDOMAIN** — dead                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `datasheetarchive.com`                                    | Open (200, real results) but **no `.pdf` hrefs in the HTML** — downloads are JS-driven                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `chipdb.org`                                              | Open. **Chip _photograph_ database, not datasheets** — 6,392 images / 1,222 categories                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ---
 
@@ -998,12 +998,12 @@ modified by concurrent work when this pass ran, so **nothing was written into it
   figure. **[NOT-VERIFIED]**, and treated here as unknowable from outside: pace at ≥1.5 s, retry, and
   validate every file rather than trusting a request budget.
 - **Whether the flapping seen on 2026-09-04 is a load balancer with per-node state, a decaying token
-  bucket, or something else.** Only the *symptom* is measured. **[NOT-VERIFIED]**.
+  bucket, or something else.** Only the _symptom_ is measured. **[NOT-VERIFIED]**.
 - **Whether `archive.ph/timemap/` is reliable or was merely open on the day.** It answered 5/5 on
   2026-09-04 against a 0/2 reading on 2026-09-02 for the sibling `/newest/` path. It is undocumented,
   so its stability is **[NOT-VERIFIED]** — use it, but do not depend on it unattended.
 - **Google's cache-removal date.** Widely reported as 2024 [COM]; no primary Google announcement was
-  retrieved here — **[NOT-VERIFIED]** as to the exact date. The *current* state is measured.
+  retrieved here — **[NOT-VERIFIED]** as to the exact date. The _current_ state is measured.
 
 ---
 
@@ -1104,4 +1104,4 @@ Retrieval date **2026-09-02** for all of the following unless stated.
   `chipdb.org` 71,622→71,623 B. [API] [WEB]
 - **S24** `https://arquivo.pt/services/savepagenow` → 302 → `/services/archivepagenow` → 200,
   18,183 B ("ArchivePage Now" form). `https://www.swhid.org/` → 200, 50,398 B; news index carries
-  *"SWHID standardized as ISO/IEC 18670"*. [DOC] [WEB]
+  _"SWHID standardized as ISO/IEC 18670"_. [DOC] [WEB]

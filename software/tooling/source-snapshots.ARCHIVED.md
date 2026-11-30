@@ -8,10 +8,10 @@ path is a convenience, not the contract.
 
 ## What is held
 
-| Snapshot | Remote | HEAD | Commits | Licence | Bytes |
-|---|---|---|---:|---|---:|
-| `crosspoint-reader_crosspoint-simulator` | `github.com/crosspoint-reader/crosspoint-simulator` | `c55f168bc0e677fdb32312c8be4b5874469465e6` (`main`) | **1** | MIT | 850 820 |
-| `crosspoint-reader_crosspoint-simulator__second-copy` | same | same | **1** | MIT | 849 846 |
+| Snapshot                                              | Remote                                              | HEAD                                                | Commits | Licence |   Bytes |
+| ----------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- | ------: | ------- | ------: |
+| `crosspoint-reader_crosspoint-simulator`              | `github.com/crosspoint-reader/crosspoint-simulator` | `c55f168bc0e677fdb32312c8be4b5874469465e6` (`main`) |   **1** | MIT     | 850 820 |
+| `crosspoint-reader_crosspoint-simulator__second-copy` | same                                                | same                                                |   **1** | MIT     | 849 846 |
 
 Cloned 2026-09-02 and 2026-09-04 by two different sessions; upstream live 2026-09-20 (39 refs).
 
@@ -26,7 +26,7 @@ record is not preserved locally; re-clone from upstream if you need it.
 
 ## Two copies, and exactly how they differ
 
-Both were kept. Nothing is deleted from this archive, and redundancy is *proven* rather than
+Both were kept. Nothing is deleted from this archive, and redundancy is _proven_ rather than
 assumed — measured 2026-09-20:
 
 - **The working trees are byte-identical.** Excluding `.git/`, both content listings hash to

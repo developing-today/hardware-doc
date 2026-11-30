@@ -8,7 +8,7 @@ The current version of AppFS supports ESP-IDF 5.3 and later and has bootloader m
 
 ## Using the AppFS component in your projects
 
-Apps do *not* require any changes to be started using AppFS, you only need the AppFS component to build a launcher menu.
+Apps do _not_ require any changes to be started using AppFS, you only need the AppFS component to build a launcher menu.
 
 To include the AppFS component in your launcher menu project first add the component as a requirement using idf.py:
 
@@ -84,4 +84,3 @@ python appfs_add_file.py example.bin myapp.bin "myapp" "My app" 1
 The name and title fields are strings. The filename (`name` field) of the file can be a maximum of 48 bytes long and the `title` of the file can be 64 bytes long. The `version` field is an 16 bits unsigned integer with a range of 0 - 65535.
 
 The filename (`name` field) of the file is used in the AppFS API to identify files in the filesystem, filenames have to be unique. The `title` field is optional and may be used to include a human readable alternative to the filename. If unused the `title` field can be set to a blank string `""`. The `version` field is also optional and may be used to identify the installed version of an application, allowing for easier implementation of update mechanisms. If unused the `version` field can be set to `0`.
-

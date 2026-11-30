@@ -6,7 +6,7 @@
 
 **Corrected 2026-08-24.** My first pass recorded the project's website as dead. That was wrong.
 
-`zerowriter.com` *is* a domain-for-sale parking page — but it is **not the project's domain**. The live site is **<https://zerowriter.ink>**, and it is fully operational, with firmware downloads, a web flasher, a news blog and a second product (**Zerowriter Fold**, Kickstarter-funded).
+`zerowriter.com` _is_ a domain-for-sale parking page — but it is **not the project's domain**. The live site is **<https://zerowriter.ink>**, and it is fully operational, with firmware downloads, a web flasher, a news blog and a second product (**Zerowriter Fold**, Kickstarter-funded).
 
 The confusion is real and not mine alone: the **Crowd Supply campaign and essentially all press coverage link to `.com`**. The correct domain was found only inside `firmware_releases/updates-readme.txt` in the GitHub repository.
 
@@ -20,15 +20,15 @@ The confusion is real and not mine alone: the **Crowd Supply campaign and essent
 
 Answers to what was open:
 
-| Question | Answer |
-|---|---|
-| Protocol between the two ESP32s | **One raw byte per key event, 921600 baud, `SERIAL_8N1`, TX on GPIO 1, RX disabled (`-1`) — unidirectional** |
-| Byte encoding | Key indices 0–60; modifiers 240–247 as separate down/up events; 255 = matrix sentinel |
-| Where the keymap lives | **Main board**, via user-editable `keymap.json`. The keyboard has no notion of key meaning |
-| Is the keyboard reflashable? | Yes — 6-pin `NOVA_programmer_header` + boot/reset buttons, external USB-UART adapter required |
-| Why an ESP32 for a keyboard? | **The developer agrees it is over-specified**: *"we should move away from esp32 to a STM chip, or a cheaper/lower power alternative"* |
-| Matrix | 5 rows × 14 columns, 61 keys. Rows GPIO 13/12/27/26/14, columns 19/21/23/22/2/15/4/16/17/5/18/25/33/32 |
-| Radio | **Torn down at boot** — `esp_wifi_deinit()`, BT controller disabled and **memory released**. CPU at 80 MHz, light sleep after 200 ms idle |
+| Question                        | Answer                                                                                                                                    |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Protocol between the two ESP32s | **One raw byte per key event, 921600 baud, `SERIAL_8N1`, TX on GPIO 1, RX disabled (`-1`) — unidirectional**                              |
+| Byte encoding                   | Key indices 0–60; modifiers 240–247 as separate down/up events; 255 = matrix sentinel                                                     |
+| Where the keymap lives          | **Main board**, via user-editable `keymap.json`. The keyboard has no notion of key meaning                                                |
+| Is the keyboard reflashable?    | Yes — 6-pin `NOVA_programmer_header` + boot/reset buttons, external USB-UART adapter required                                             |
+| Why an ESP32 for a keyboard?    | **The developer agrees it is over-specified**: _"we should move away from esp32 to a STM chip, or a cheaper/lower power alternative"_     |
+| Matrix                          | 5 rows × 14 columns, 61 keys. Rows GPIO 13/12/27/26/14, columns 19/21/23/22/2/15/4/16/17/5/18/25/33/32                                    |
+| Radio                           | **Torn down at boot** — `esp_wifi_deinit()`, BT controller disabled and **memory released**. CPU at 80 MHz, light sleep after 200 ms idle |
 
 **Still open:** whether an antenna is fitted to the `U` (external-antenna) module variant; which pins of the 6-pin connector carry TX/power/ground; whether shipped keyboard firmware matches this file.
 
@@ -39,6 +39,7 @@ The README states the current public firmware is **1.30** and that factory units
 **Resolved:** the main board is a plain **ESP32** (chip ID 0), **4 MB flash, DIO, 80 MHz**; images are Arduino-core builds against **ESP-IDF v5.4.1**.
 
 **Still open:**
+
 - The **factory-shipped version** is still not stated anywhere. ("1.30" in the README vs "1.3" as a directory name are probably the same release — unconfirmed.)
 - Changelogs for 1.24–1.27 were not shipped.
 - ⚠ **A trap for anyone dating these images:** the `esp_app_desc_t` build timestamp is **identical (`Mar 28 2025 06:14:09`) across 1.24 and 1.3** despite different content and different ELF hashes. That timestamp belongs to the Arduino core, not the application. **Do not use it to identify a release.**
@@ -71,7 +72,7 @@ The shipping ZeroWriter Ink uses the **Inkplate 5 Gen 2** panel (`ED052TC4`, 128
 
 **The development prototype used the gen-1 panel** (`ED052TC2`, 960 × 540). The switch happened after funding, in Nov 2024, and directly caused the [latency work](development-history.md#the-e-paper-latency-problem-and-how-it-was-solved) — Gen 2 was slower at ~200 ms.
 
-Pre-funding material describing a 960 × 540 ZeroWriter Ink is therefore accurate *for the prototype* and wrong for the shipped product. Detail: [`README.md`](README.md#which-inkplate-generation--gen-2-confirmed-five-ways).
+Pre-funding material describing a 960 × 540 ZeroWriter Ink is therefore accurate _for the prototype_ and wrong for the shipped product. Detail: [`README.md`](README.md#which-inkplate-generation--gen-2-confirmed-five-ways).
 
 ## 4. Whether the shipped main board matches the published design
 
@@ -102,13 +103,13 @@ Moot for ZeroWriter regardless — the Ink runs its own firmware and does not us
 
 ## 7. Claims not verified
 
-| Claim | Source | Status |
-|---|---|---|
-| ~100 h battery life | campaign | **Unverified.** Plausible given the `BQ25306` switch-mode charger and e-paper, but no measurement, no cell capacity published |
-| 3,000 lines / ~24,000 words per document | campaign | Unverified — presumably a firmware buffer limit |
-| "Weeks of daily use on a single charge" | campaign | Unverified; not obviously consistent with "100 hours" unless daily use is ~1 h |
-| Variable refresh rate produces "almost no perceptible lag" | campaign | Unverified. E-paper partial refresh on a 1280×720 panel is the hardest part of this product and the claim most worth testing |
-| Battery is "user-replaceable" | campaign | Plausible — enclosure STLs are published — but the cell type and connector are not documented |
+| Claim                                                      | Source   | Status                                                                                                                        |
+| ---------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| ~100 h battery life                                        | campaign | **Unverified.** Plausible given the `BQ25306` switch-mode charger and e-paper, but no measurement, no cell capacity published |
+| 3,000 lines / ~24,000 words per document                   | campaign | Unverified — presumably a firmware buffer limit                                                                               |
+| "Weeks of daily use on a single charge"                    | campaign | Unverified; not obviously consistent with "100 hours" unless daily use is ~1 h                                                |
+| Variable refresh rate produces "almost no perceptible lag" | campaign | Unverified. E-paper partial refresh on a 1280×720 panel is the hardest part of this product and the claim most worth testing  |
+| Battery is "user-replaceable"                              | campaign | Plausible — enclosure STLs are published — but the cell type and connector are not documented                                 |
 
 ## 9. The repository firmware is two major versions stale
 

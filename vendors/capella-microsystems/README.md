@@ -30,11 +30,11 @@ probed. Treat §1 as a strong hypothesis to check first.
 
 ## 2. Product lines
 
-| Prefix | What it is |
-|---|---|
+| Prefix                  | What it is                       |
+| ----------------------- | -------------------------------- |
 | **`CM32xx` / `CM36xx`** | Ambient light sensors (ALS), I²C |
-| **`CM36xxx`** | Combined ALS + proximity sensors |
-| **`CM3512` / UV parts** | UV index sensors |
+| **`CM36xxx`**           | Combined ALS + proximity sensors |
+| **`CM3512` / UV parts** | UV index sensors                 |
 
 These are small, single-function I²C parts: read a lux value, optionally an IR or proximity channel.
 They compete directly with [Lite-On's `LTR-3xx`](../lite-on/README.md), Vishay's own `VEML` series,
@@ -72,13 +72,13 @@ from the vendor.
 
 Because the vendor site is degraded, the ordering here is unusually important.
 
-| Rank | Source | Notes |
-|---|---|---|
-| 1 | **Vishay** | The acquirer. Search Vishay's optoelectronics catalogue for the part or its successor. Vishay documents well |
-| 2 | **Linux kernel** | `drivers/iio/light/cm32181.c` and siblings, plus `Documentation/devicetree/bindings/iio/light/`. In-tree, maintained, and describes the register set by construction |
-| 3 | **LCSC / distributor mirrors** | The [MEMSensing pattern](../memsensing/README.md#5-documentation-where-it-actually-comes-from) |
-| 4 | **Datasheet aggregators** | Unreliable provenance; verify the title block |
-| 5 | `https://www.capellamicro.com/` | ✅ responds, but is a legacy static site (S1). A guessed `/PDF/CM32181_ver8_pub.pdf` **404s** (S3) |
+| Rank | Source                          | Notes                                                                                                                                                                |
+| ---- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | **Vishay**                      | The acquirer. Search Vishay's optoelectronics catalogue for the part or its successor. Vishay documents well                                                         |
+| 2    | **Linux kernel**                | `drivers/iio/light/cm32181.c` and siblings, plus `Documentation/devicetree/bindings/iio/light/`. In-tree, maintained, and describes the register set by construction |
+| 3    | **LCSC / distributor mirrors**  | The [MEMSensing pattern](../memsensing/README.md#5-documentation-where-it-actually-comes-from)                                                                       |
+| 4    | **Datasheet aggregators**       | Unreliable provenance; verify the title block                                                                                                                        |
+| 5    | `https://www.capellamicro.com/` | ✅ responds, but is a legacy static site (S1). A guessed `/PDF/CM32181_ver8_pub.pdf` **404s** (S3)                                                                   |
 
 **Do not spend long on rank 5.** The evidence says it will not repay the effort.
 
@@ -86,11 +86,11 @@ Because the vendor site is degraded, the ordering here is unusually important.
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
+| Channel           | Availability                                |
+| ----------------- | ------------------------------------------- |
 | Mouser / Digi-Key | ⚠️ Under **Vishay** part numbers, if at all |
-| LCSC | ⚠️ Some `CM32xx` stock |
-| AliExpress | ⚠️ As breakout modules, often mislabelled |
+| LCSC              | ⚠️ Some `CM32xx` stock                      |
+| AliExpress        | ⚠️ As breakout modules, often mislabelled   |
 
 **[unverified]** — availability was not probed.
 
@@ -116,9 +116,9 @@ Because the vendor site is degraded, the ordering here is unusually important.
 **No README record yet — but we hold two CM32181 documents**, which is more than the vendor's own
 site would have given us (§5).
 
-| Part | Artifact | Bytes | Record |
-|---|---|---|---|
-| **CM32181** (ambient light sensor) | [`.../cm32181a3op-datasheet.pdf`](../../components/capella-microsystems/cm32181/artifacts/cm32181a3op-datasheet.pdf) | 977,240 | ❌ **missing** |
+| Part                                      | Artifact                                                                                                                                     | Bytes   | Record         |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------- |
+| **CM32181** (ambient light sensor)        | [`.../cm32181a3op-datasheet.pdf`](../../components/capella-microsystems/cm32181/artifacts/cm32181a3op-datasheet.pdf)                         | 977,240 | ❌ **missing** |
 | CM32181 application note ("for Archtech") | [`.../cm32181-application-note-archtech.pdf`](../../components/capella-microsystems/cm32181/artifacts/cm32181-application-note-archtech.pdf) | 716,648 | ❌ **missing** |
 
 Note the datasheet is for the **`CM32181A3OP`** ordering variant — a reminder that §4's numbering
@@ -136,18 +136,17 @@ There is also a related generic record directory,
 [`components/generic/ambient-light-and-proximity-sensor-selection/`](../../components/generic/ambient-light-and-proximity-sensor-selection/artifacts/ambient-light-and-proximity-sensor-selection-zh.pdf)
 — a Chinese-language ALS/proximity **selection guide** (1,075,546 bytes) from the same bundle.
 
-Writing these records is **outstanding work**.
----
+## Writing these records is **outstanding work**.
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | Capella Microsystems site | primary | https://www.capellamicro.com/ | 2026-08-24 | HTTP 200; `<TITLE>New Products</TITLE>`; references `old.css` — a legacy, apparently unmaintained static site |
-| S2 | **Negative probe** — Taiwanese domain | probe | https://www.capellamicro.com.tw/ | 2026-08-24 | **Does not resolve** (connection failure, no HTTP status). A probe of `http://www.capellamicro.com.tw/en/` returned **404** |
-| S3 | **Negative probe** — guessed datasheet path | probe | https://www.capellamicro.com/PDF/CM32181_ver8_pub.pdf | 2026-08-24 | **HTTP 404** |
+| ID  | Title                                       | Class   | URL                                                   | Retrieved  | Establishes                                                                                                                 |
+| --- | ------------------------------------------- | ------- | ----------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------- |
+| S1  | Capella Microsystems site                   | primary | https://www.capellamicro.com/                         | 2026-08-24 | HTTP 200; `<TITLE>New Products</TITLE>`; references `old.css` — a legacy, apparently unmaintained static site               |
+| S2  | **Negative probe** — Taiwanese domain       | probe   | https://www.capellamicro.com.tw/                      | 2026-08-24 | **Does not resolve** (connection failure, no HTTP status). A probe of `http://www.capellamicro.com.tw/en/` returned **404** |
+| S3  | **Negative probe** — guessed datasheet path | probe   | https://www.capellamicro.com/PDF/CM32181_ver8_pub.pdf | 2026-08-24 | **HTTP 404**                                                                                                                |
 
-> **Evidence boundary.** S1–S3 are **HTTP probes performed 2026-08-24** and are the *only* verified
+> **Evidence boundary.** S1–S3 are **HTTP probes performed 2026-08-24** and are the _only_ verified
 > content in this guide. **No Capella document has been retrieved or read.** The Vishay acquisition
 > (§1), the product-line table (§2), the market position (§3), the numbering decode (§4) and every
 > gotcha in §7 are **recalled general knowledge, explicitly unverified.** This guide is a

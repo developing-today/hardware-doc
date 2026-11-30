@@ -12,14 +12,14 @@
 
 ## Pinout as wired
 
-| Ball | Signal | Connection on the XIAO |
-|---|---|---|
-| A1 | `BAT` | `VBAT` — battery pads, C26 1 µF |
-| A2 | `VIN` | `VBUS` — USB 5 V, C25 1 µF |
-| B1 | `IREF` | **R10 = 220 kΩ to GND** — programs charge current |
-| B2 | `NCHG` | open-drain status → red charge LED via R11 10 kΩ |
-| C1 | (with R10 network) | current-set node |
-| C2 | `GND` | ground |
+| Ball | Signal             | Connection on the XIAO                            |
+| ---- | ------------------ | ------------------------------------------------- |
+| A1   | `BAT`              | `VBAT` — battery pads, C26 1 µF                   |
+| A2   | `VIN`              | `VBUS` — USB 5 V, C25 1 µF                        |
+| B1   | `IREF`             | **R10 = 220 kΩ to GND** — programs charge current |
+| B2   | `NCHG`             | open-drain status → red charge LED via R11 10 kΩ  |
+| C1   | (with R10 network) | current-set node                                  |
+| C2   | `GND`              | ground                                            |
 
 ## Charge current is set by R10
 
@@ -52,5 +52,6 @@ Reference designator **U4**. Charges a single Li-ion cell soldered to the bottom
 Power tree: [../../devices/seeed-studio/xiao-esp32s3-sense/pinouts-and-buses.md](../../../devices/seeed-studio/xiao-esp32s3-sense/pinouts-and-buses.md#8-power-tree)
 
 ## Related
+
 - [SGM6029](../sgm6029/README.md) — the 3V3 buck-boost downstream
 - [ESP32-S3R8](../../espressif/esp32-s3r8/README.md)

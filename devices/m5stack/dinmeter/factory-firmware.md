@@ -6,22 +6,22 @@ Applies to K134 and K134-V11. **Nothing here was flashed or executed.**
 
 ## 1. Summary
 
-| Field | Value |
-|---|---|
-| What ships on it | The **M5DinMeter UserDemo** hardware-evaluation firmware |
-| Source | <https://github.com/m5stack/M5DinMeter-UserDemo> — **open, MIT** |
-| Source commit analysed | `d2fdfe44e9baf810f82335faa6f5962e9fc59a44` (repo HEAD, last push 2024-03-04) |
-| Release | `V0.1`, published 2024-03-04 |
-| Target MCU | ESP32-S3 (`esp32s3`), 8 MB flash, **no PSRAM** |
-| Framework | Arduino via PlatformIO, `platform = espressif32@6.3.1` |
-| CPU | `board_build.f_cpu = 240000000L` |
-| Board profile used by the vendor | **`esp32-s3-devkitc-1`** — a generic S3 board, not a DinMeter profile |
-| Distribution of the **binary** | **M5Burner only** — "DinMeter User Demo Easyloader" on both product pages |
-| ⚠ Prebuilt binary URL | **None located.** M5Burner resolves images at run time from an undocumented endpoint |
-| Local snapshot | [`artifacts/source-snapshots/M5DinMeter-UserDemo-d2fdfe44e9baf810f82335faa6f5962e9fc59a44.tar.gz`](artifacts/source-snapshots/M5DinMeter-UserDemo-d2fdfe44e9baf810f82335faa6f5962e9fc59a44.tar.gz) — 74 231 B, SHA-256 `af58e2cdaf565bb3f97daeadd02843a4cd3dc72f504446aa842d865eb9c4ec72` |
+| Field                            | Value                                                                                                                                                                                                                                                                                     |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| What ships on it                 | The **M5DinMeter UserDemo** hardware-evaluation firmware                                                                                                                                                                                                                                  |
+| Source                           | <https://github.com/m5stack/M5DinMeter-UserDemo> — **open, MIT**                                                                                                                                                                                                                          |
+| Source commit analysed           | `d2fdfe44e9baf810f82335faa6f5962e9fc59a44` (repo HEAD, last push 2024-03-04)                                                                                                                                                                                                              |
+| Release                          | `V0.1`, published 2024-03-04                                                                                                                                                                                                                                                              |
+| Target MCU                       | ESP32-S3 (`esp32s3`), 8 MB flash, **no PSRAM**                                                                                                                                                                                                                                            |
+| Framework                        | Arduino via PlatformIO, `platform = espressif32@6.3.1`                                                                                                                                                                                                                                    |
+| CPU                              | `board_build.f_cpu = 240000000L`                                                                                                                                                                                                                                                          |
+| Board profile used by the vendor | **`esp32-s3-devkitc-1`** — a generic S3 board, not a DinMeter profile                                                                                                                                                                                                                     |
+| Distribution of the **binary**   | **M5Burner only** — "DinMeter User Demo Easyloader" on both product pages                                                                                                                                                                                                                 |
+| ⚠ Prebuilt binary URL           | **None located.** M5Burner resolves images at run time from an undocumented endpoint                                                                                                                                                                                                      |
+| Local snapshot                   | [`artifacts/source-snapshots/M5DinMeter-UserDemo-d2fdfe44e9baf810f82335faa6f5962e9fc59a44.tar.gz`](artifacts/source-snapshots/M5DinMeter-UserDemo-d2fdfe44e9baf810f82335faa6f5962e9fc59a44.tar.gz) — 74 231 B, SHA-256 `af58e2cdaf565bb3f97daeadd02843a4cd3dc72f504446aa842d865eb9c4ec72` |
 
 > **⚠ Back up before you overwrite.** There is no vendor-published factory image with a stable
-> URL. If you flash your own firmware without reading the flash out first, the *binary* is gone —
+> URL. If you flash your own firmware without reading the flash out first, the _binary_ is gone —
 > though the **source is public and MIT-licensed**, so you can rebuild an equivalent. That is a
 > materially better position than most vendor firmware. See §5.
 
@@ -30,16 +30,16 @@ Applies to K134 and K134-V11. **Nothing here was flashed or executed.**
 `src/main.cpp` is 24 lines: construct a `FactoryTest`, call `init()`, then a view loop. The
 substance is in `src/factory_test/components/`:
 
-| Component | Tests |
-|---|---|
-| `ft_disp_test.cpp` | display |
-| `ft_key_test.cpp` | encoder button / keys |
-| `ft_io_test.cpp` | GPIO / Grove ports |
-| `ft_rtc_test.cpp` | BM8563 RTC |
-| `ft_wifi_test.cpp` | Wi-Fi scan/connect |
-| `ft_ble_test.cpp` | BLE |
-| `ft_arkanoid.cpp` | a playable Arkanoid — the demo that shows off the knob |
-| `ft_disp_lgfx_cfg.hpp` | the LovyanGFX panel configuration |
+| Component              | Tests                                                  |
+| ---------------------- | ------------------------------------------------------ |
+| `ft_disp_test.cpp`     | display                                                |
+| `ft_key_test.cpp`      | encoder button / keys                                  |
+| `ft_io_test.cpp`       | GPIO / Grove ports                                     |
+| `ft_rtc_test.cpp`      | BM8563 RTC                                             |
+| `ft_wifi_test.cpp`     | Wi-Fi scan/connect                                     |
+| `ft_ble_test.cpp`      | BLE                                                    |
+| `ft_arkanoid.cpp`      | a playable Arkanoid — the demo that shows off the knob |
+| `ft_disp_lgfx_cfg.hpp` | the LovyanGFX panel configuration                      |
 
 Plus a `src/view/` UI layer with PNG assets converted to headers (`bat_panel`,
 `icon_brightness`, `icon_display`, …).
@@ -73,15 +73,15 @@ Note also `freq = 200` for the backlight PWM, where Espressif's board definition
 
 ## 4. Licensing
 
-| Item | Licence | Evidence |
-|---|---|---|
-| `M5DinMeter-UserDemo` itself | **MIT**, © 2024 M5Stack | `LICENSE` in the repository |
-| `lib/Button/` | has its own `LICENSE` | bundled |
-| `lib/ESP32Encoder/` | `licence.txt` | bundled |
-| `lib/I2C_BM8563/` | has its own `LICENSE` | bundled |
-| `lib/` vendored trees generally | **mixed-licence** | the archive's own MIT does not cover its bundled dependencies |
-| PNG/asset headers | not separately licensed | assumed to follow the project MIT |
-| **The compiled binary** distributed via M5Burner | terms not stated | — |
+| Item                                             | Licence                  | Evidence                                                      |
+| ------------------------------------------------ | ------------------------ | ------------------------------------------------------------- |
+| `M5DinMeter-UserDemo` itself                     | **MIT**, © 2024 M5Stack | `LICENSE` in the repository                                   |
+| `lib/Button/`                                    | has its own `LICENSE`    | bundled                                                       |
+| `lib/ESP32Encoder/`                              | `licence.txt`            | bundled                                                       |
+| `lib/I2C_BM8563/`                                | has its own `LICENSE`    | bundled                                                       |
+| `lib/` vendored trees generally                  | **mixed-licence**        | the archive's own MIT does not cover its bundled dependencies |
+| PNG/asset headers                                | not separately licensed  | assumed to follow the project MIT                             |
+| **The compiled binary** distributed via M5Burner | terms not stated         | —                                                             |
 
 Redistribution status of the **source snapshot**: `allowed` (MIT), with the standard obligation
 to preserve the notice — the retained tarball contains `LICENSE` unmodified. Disposition:
@@ -114,24 +114,25 @@ cd M5DinMeter-UserDemo
 git checkout d2fdfe44e9baf810f82335faa6f5962e9fc59a44
 pio run -e esp32-s3-devkitc-1 -t upload                      # not-tested
 ```
+
 `platform`, `LovyanGFX 1.1.12` and `SmoothUIToolKit 1.0.1` are all pinned in the project file, so
 this should be reproducible. **Not verified.**
 
-**Or reflash the vendor image** with M5Burner → search "DinMeter" → *DinMeter User Demo
-Easyloader*. `reported-working` — this is the vendor's documented route, not tested here.
+**Or reflash the vendor image** with M5Burner → search "DinMeter" → _DinMeter User Demo
+Easyloader_. `reported-working` — this is the vendor's documented route, not tested here.
 
 ## 6. Image metadata — mostly unknown
 
-| Field | Value |
-|---|---|
-| Version/build identifier | **unknown** — the binary was not obtained; the *source* release is `V0.1` |
-| Build date | unknown |
-| SHA-256 of the shipped image | **unknown** |
-| Byte size | unknown |
-| Flash offsets | not published; PlatformIO's `esp32-s3-devkitc-1` defaults apply to this project |
-| Partition table | **not published**. The project file sets no `board_build.partitions` |
-| Bootloader | stock ESP-IDF second-stage, framework-supplied |
-| Companion images | unknown |
+| Field                        | Value                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------- |
+| Version/build identifier     | **unknown** — the binary was not obtained; the _source_ release is `V0.1`       |
+| Build date                   | unknown                                                                         |
+| SHA-256 of the shipped image | **unknown**                                                                     |
+| Byte size                    | unknown                                                                         |
+| Flash offsets                | not published; PlatformIO's `esp32-s3-devkitc-1` defaults apply to this project |
+| Partition table              | **not published**. The project file sets no `board_build.partitions`            |
+| Bootloader                   | stock ESP-IDF second-stage, framework-supplied                                  |
+| Companion images             | unknown                                                                         |
 
 **This is a genuine gap**, recorded rather than glossed: without the binary there is no hash to
 compare a dumped flash against.

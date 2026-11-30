@@ -26,15 +26,15 @@ Artifacts are filed under the component they **describe**, not under this
 device. The manifest's `owned_by` field names that owner. This manifest lives
 here because the PaperMono research is what caused the fetch.
 
-| Count | Disposition |
-|---|---|
-| 14 | `repository` — present in the tree, hashed, verified |
-| 10 | `reference-only` — 7 GitHub repositories, 3 unobtainable datasheets |
+| Count | Disposition                                                         |
+| ----- | ------------------------------------------------------------------- |
+| 14    | `repository` — present in the tree, hashed, verified                |
+| 10    | `reference-only` — 7 GitHub repositories, 3 unobtainable datasheets |
 
 | Count | Reacquisition |
-|---|---|
-| 21 | `automatic` |
-| 3 | `lost` |
+| ----- | ------------- |
+| 21    | `automatic`   |
+| 3     | `lost`        |
 
 ## Execution order for a clean clone
 
@@ -64,14 +64,14 @@ verified at that commit, dated 2026-08-17.
 
 ## Retrieval traps that will bite a re-runner
 
-| Host | Trap | Workaround |
-|---|---|---|
-| `st.com` | Chrome 131 and ClaudeBot UAs get a TLS stream reset | use UA `WhatsApp/2.23.20.0` |
-| `datasheet.lcsc.com` | returns **HTTP 200 with `text/html`** for PDF URLs | check `%PDF` magic bytes, never the status code |
-| `burner.m5stack.com` | `/api/firmwares/{id}` returns `401 请先登录` | `/api/v1/firmwares/{id}` is public; `/versions/{vid}/download` 302s to a CDN object named by a **numeric id**, not the `binFileName` the API reports |
-| `semtech.com` | canonical datasheet is behind a Salesforce JS/POST shell | **`blocked`** — three strategies failed; the M5Stack mirror is what is held |
-| `support.epson.biz` | serves the **English** manual under a `_cn` filename | `_cn` = Epson's China site, not Chinese language |
-| `api.github.com` | 60 requests/hour unauthenticated; 403s look like bot-blocking | authenticate (`gh auth token`); check `X-RateLimit-Remaining` before rotating UAs |
+| Host                 | Trap                                                          | Workaround                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `st.com`             | Chrome 131 and ClaudeBot UAs get a TLS stream reset           | use UA `WhatsApp/2.23.20.0`                                                                                                                          |
+| `datasheet.lcsc.com` | returns **HTTP 200 with `text/html`** for PDF URLs            | check `%PDF` magic bytes, never the status code                                                                                                      |
+| `burner.m5stack.com` | `/api/firmwares/{id}` returns `401 请先登录`                  | `/api/v1/firmwares/{id}` is public; `/versions/{vid}/download` 302s to a CDN object named by a **numeric id**, not the `binFileName` the API reports |
+| `semtech.com`        | canonical datasheet is behind a Salesforce JS/POST shell      | **`blocked`** — three strategies failed; the M5Stack mirror is what is held                                                                          |
+| `support.epson.biz`  | serves the **English** manual under a `_cn` filename          | `_cn` = Epson's China site, not Chinese language                                                                                                     |
+| `api.github.com`     | 60 requests/hour unauthenticated; 403s look like bot-blocking | authenticate (`gh auth token`); check `X-RateLimit-Remaining` before rotating UAs                                                                    |
 
 `fetch.py` refuses to write a non-matching body under a `.pdf` or `.bin`
 extension, so an error page cannot be silently saved as a datasheet.
@@ -90,7 +90,7 @@ ledgers are in the component records and in
 Both Epson RX8130CE manuals carry an **explicit no-redistribution notice** and
 are marked `redistribution: restricted` while being **held in the repository**.
 They were retained because the diff between revisions is itself a finding
-(`ETM50E-10` *deletes* items (1)–(7) of §14.4.2, so the older mirror carries more
+(`ETM50E-10` _deletes_ items (1)–(7) of §14.4.2, so the older mirror carries more
 text; all registers, thresholds and timings are identical). This is flagged for a
 decision rather than silently resolved either way.
 

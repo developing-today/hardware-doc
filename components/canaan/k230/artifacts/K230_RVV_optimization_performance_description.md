@@ -42,8 +42,8 @@ This document (this guide) is mainly intended for the following personnel:
 
 ### Revision History
 
-| Document Version | Modification Description | Modifier | Date       |
-| ---------------- | ------------------------ | -------- | ---------- |
+| Document Version | Modification Description | Modifier   | Date       |
+| ---------------- | ------------------------ | ---------- | ---------- |
 | V1.0             | Initial Version          | Yang Haoqi | 2023/08/04 |
 
 ## Overview

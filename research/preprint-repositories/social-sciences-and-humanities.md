@@ -11,6 +11,7 @@
 >
 > **Four entries are flagged for slightly deeper treatment**, because there is a real
 > computing connection:
+>
 > - **[Rutgers Optimality Archive](#16-rutgers-optimality-archive-roa)** and
 >   **[LingBuzz](#15-lingbuzz)** — computational linguistics, formal grammar, phonology and
 >   Optimality Theory: part of NLP's intellectual prehistory. They are also the two most
@@ -53,33 +54,33 @@ WhatsApp/2.23.20.0 → ChatGPT-User/1.0 → ClaudeBot/1.0.
 
 ## 1. Status and size table
 
-| Server | URL probed 2026-09-02 | Operator | Launched | Status 2026-09-02 | Records | Source of count |
-|---|---|---|---|---|---|---|
-| **SocArXiv** | `osf.io/preprints/socarxiv` · `socopen.org` | Center for Open Science | 2016 (S3) | **ALIVE**, submissions open, pre-moderation | **24,670** | OSF API [API] |
-| **PsyArXiv** | `psyarxiv.com` → `osf.io/preprints/psyarxiv` | Society for the Improvement of Psychological Science (SIPS) + COS | 2016 (S3) | **ALIVE**, submissions open, pre-moderation — **still on OSF** | **63,368** | OSF API [API] |
-| **EdArXiv** | `edarxiv.org` → `osf.io/preprints/edarxiv` | COS | 2019 (S3) | **ALIVE**, submissions open | **3,506** | OSF API [API] |
-| **APSA Preprints** | `preprints.apsanet.org` | American Political Science Association + Cambridge University Press | 2019 (S3) | **ALIVE** | **1,326** | Cambridge Engage public API [API] |
-| **LawArXiv** | `osf.io/preprints/lawarxiv` | COS | 2017–2020 | **CLOSED**, content retained | **165** | OSF API [API] |
-| ↳ successor **Law Archive** | `osf.io/preprints/lawarchive` | COS | — | **ALIVE**, submissions open | **1,664** | OSF API [API] |
-| ↳ old domain | `lawarxiv.org` | — | — | **DOMAIN LOST** — 114-byte parking redirect to `/lander` | — | probe [WEB] |
-| **CrimRxiv** | `crimrxiv.com` | University of Manchester, on **PubPub** | 2020 (S3) | **ALIVE** — but Cloudflare-blocked to most agents | **not verified** | see §8 |
-| **MediArXiv** | `mediarxiv.com` · `osf.io/preprints/mediarxiv` | COS | 2019 (S3) | **ALIVE**, submissions open | **443** | OSF API [API] |
-| ↳ old domain | `mediarxiv.org` | — | — | **DOMAIN LOST** — redirects to unrelated `afterdispatch.com` | — | probe [WEB] |
-| **BodoArXiv** | `osf.io/preprints/bodoarxiv` | ScholarlyHub + COS (S3) | 2019 (S3) | **ALIVE**, submissions open | **165** | OSF API [API] |
-| ↳ vanity domain | `bodoarxiv.org` | — | — | **DOMAIN HIJACKED** — now an online-casino page | — | probe [WEB] |
-| **hprints** | `hprints.hal.science` · HAL API | CCSD (CNRS) / Nordbib | 2008 (S3) | **ALIVE** — HAL infrastructure | **397** | HAL API [API] |
-| **MetaArXiv** | `osf.io/preprints/metaarxiv` | BITSS, UC Berkeley + COS | 2018 (S3) | **ALIVE**, submissions open | **1,014** | OSF API [API] |
-| **MindRxiv** | `mindrxiv.org` → `osf.io/preprints/mindrxiv` | COS + Mind & Life Institute | 2018 (S3) | **FROZEN** — submissions closed, content retained | **288** | OSF API [API] |
-| **PhilArchive** | `philarchive.org` | PhilPapers Foundation; developed and operated by the **Centre for Digital Philosophy, Western University** | 2009 (S3) | **ALIVE** | **143,707 works** across **6,155 topics** | operator's own front page [WEB] |
-| **PhilSci-Archive** | `philsci-archive.pitt.edu` | University of Pittsburgh (D-Scribe Digital Publishing) | 2001 (S3) | **ALIVE** — **EPrints 3.3.15** | **12,586** | sum of operator's browse-by-year [WEB] |
-| **LingBuzz** | `lingbuzz.net` (= `ling.auf.net/lingbuzz`) | Michal Starke (Univ. of Tromsø) | ~2004 (S3) | **ALIVE** | **≥9,200** (highest live ID between 009200 and 009300) | ID probing [API] |
-| **RoA** | `roa.rutgers.edu` | Rutgers School of Arts and Sciences | **1993** (S3, S9) | **ALIVE but not accepting new deposits since 2022** | operator says **"ca. 1400 … 1993–2022"**; operator's XLSX export has **1,463 rows** | operator front page + export [WEB] [API] |
+| Server                      | URL probed 2026-09-02                          | Operator                                                                                                   | Launched          | Status 2026-09-02                                              | Records                                                                             | Source of count                          |
+| --------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------- |
+| **SocArXiv**                | `osf.io/preprints/socarxiv` · `socopen.org`    | Center for Open Science                                                                                    | 2016 (S3)         | **ALIVE**, submissions open, pre-moderation                    | **24,670**                                                                          | OSF API [API]                            |
+| **PsyArXiv**                | `psyarxiv.com` → `osf.io/preprints/psyarxiv`   | Society for the Improvement of Psychological Science (SIPS) + COS                                          | 2016 (S3)         | **ALIVE**, submissions open, pre-moderation — **still on OSF** | **63,368**                                                                          | OSF API [API]                            |
+| **EdArXiv**                 | `edarxiv.org` → `osf.io/preprints/edarxiv`     | COS                                                                                                        | 2019 (S3)         | **ALIVE**, submissions open                                    | **3,506**                                                                           | OSF API [API]                            |
+| **APSA Preprints**          | `preprints.apsanet.org`                        | American Political Science Association + Cambridge University Press                                        | 2019 (S3)         | **ALIVE**                                                      | **1,326**                                                                           | Cambridge Engage public API [API]        |
+| **LawArXiv**                | `osf.io/preprints/lawarxiv`                    | COS                                                                                                        | 2017–2020         | **CLOSED**, content retained                                   | **165**                                                                             | OSF API [API]                            |
+| ↳ successor **Law Archive** | `osf.io/preprints/lawarchive`                  | COS                                                                                                        | —                 | **ALIVE**, submissions open                                    | **1,664**                                                                           | OSF API [API]                            |
+| ↳ old domain                | `lawarxiv.org`                                 | —                                                                                                          | —                 | **DOMAIN LOST** — 114-byte parking redirect to `/lander`       | —                                                                                   | probe [WEB]                              |
+| **CrimRxiv**                | `crimrxiv.com`                                 | University of Manchester, on **PubPub**                                                                    | 2020 (S3)         | **ALIVE** — but Cloudflare-blocked to most agents              | **not verified**                                                                    | see §8                                   |
+| **MediArXiv**               | `mediarxiv.com` · `osf.io/preprints/mediarxiv` | COS                                                                                                        | 2019 (S3)         | **ALIVE**, submissions open                                    | **443**                                                                             | OSF API [API]                            |
+| ↳ old domain                | `mediarxiv.org`                                | —                                                                                                          | —                 | **DOMAIN LOST** — redirects to unrelated `afterdispatch.com`   | —                                                                                   | probe [WEB]                              |
+| **BodoArXiv**               | `osf.io/preprints/bodoarxiv`                   | ScholarlyHub + COS (S3)                                                                                    | 2019 (S3)         | **ALIVE**, submissions open                                    | **165**                                                                             | OSF API [API]                            |
+| ↳ vanity domain             | `bodoarxiv.org`                                | —                                                                                                          | —                 | **DOMAIN HIJACKED** — now an online-casino page                | —                                                                                   | probe [WEB]                              |
+| **hprints**                 | `hprints.hal.science` · HAL API                | CCSD (CNRS) / Nordbib                                                                                      | 2008 (S3)         | **ALIVE** — HAL infrastructure                                 | **397**                                                                             | HAL API [API]                            |
+| **MetaArXiv**               | `osf.io/preprints/metaarxiv`                   | BITSS, UC Berkeley + COS                                                                                   | 2018 (S3)         | **ALIVE**, submissions open                                    | **1,014**                                                                           | OSF API [API]                            |
+| **MindRxiv**                | `mindrxiv.org` → `osf.io/preprints/mindrxiv`   | COS + Mind & Life Institute                                                                                | 2018 (S3)         | **FROZEN** — submissions closed, content retained              | **288**                                                                             | OSF API [API]                            |
+| **PhilArchive**             | `philarchive.org`                              | PhilPapers Foundation; developed and operated by the **Centre for Digital Philosophy, Western University** | 2009 (S3)         | **ALIVE**                                                      | **143,707 works** across **6,155 topics**                                           | operator's own front page [WEB]          |
+| **PhilSci-Archive**         | `philsci-archive.pitt.edu`                     | University of Pittsburgh (D-Scribe Digital Publishing)                                                     | 2001 (S3)         | **ALIVE** — **EPrints 3.3.15**                                 | **12,586**                                                                          | sum of operator's browse-by-year [WEB]   |
+| **LingBuzz**                | `lingbuzz.net` (= `ling.auf.net/lingbuzz`)     | Michal Starke (Univ. of Tromsø)                                                                            | ~2004 (S3)        | **ALIVE**                                                      | **≥9,200** (highest live ID between 009200 and 009300)                              | ID probing [API]                         |
+| **RoA**                     | `roa.rutgers.edu`                              | Rutgers School of Arts and Sciences                                                                        | **1993** (S3, S9) | **ALIVE but not accepting new deposits since 2022**            | operator says **"ca. 1400 … 1993–2022"**; operator's XLSX export has **1,463 rows** | operator front page + export [WEB] [API] |
 
 **Conflicts recorded, not resolved.** Wikipedia's size buckets (S3) put SocArXiv and
 PsyArXiv at `>10,000`, PhilArchive and PhilSci-Archive at `>10,000`, LingBuzz at `>10,000`,
 and RoA at `>1,000`. The measured OSF/operator numbers above are all consistent with those
 buckets except **LingBuzz**, where my ID-space probe supports ~9.2k rather than >10k — but
-ID probing measures the *identifier space*, not live records, so treat both as approximate.
+ID probing measures the _identifier space_, not live records, so treat both as approximate.
 
 ## 2. What the probe evidence shows
 
@@ -89,27 +90,27 @@ Three findings are worth more than the individual entries.
 server in this file still serves its full content from OSF, with DOIs, years after
 shutdown. What breaks is the branded domain the community was told to use:
 
-| Vanity domain | State on 2026-09-02 | Content still readable? |
-|---|---|---|
-| `lawarxiv.org` | 114-byte domain-parking stub redirecting to `/lander` | Yes — OSF, 165 records |
-| `mediarxiv.org` | redirects to `afterdispatch.com`, an unrelated site | Yes — OSF, 443 records, and `mediarxiv.com` still works |
-| `bodoarxiv.org` | **"Mostbet Bangladesh — Online Casino & Sports Betting"** | Yes — OSF, 165 records |
+| Vanity domain   | State on 2026-09-02                                       | Content still readable?                                 |
+| --------------- | --------------------------------------------------------- | ------------------------------------------------------- |
+| `lawarxiv.org`  | 114-byte domain-parking stub redirecting to `/lander`     | Yes — OSF, 165 records                                  |
+| `mediarxiv.org` | redirects to `afterdispatch.com`, an unrelated site       | Yes — OSF, 443 records, and `mediarxiv.com` still works |
+| `bodoarxiv.org` | **"Mostbet Bangladesh — Online Casino & Sports Betting"** | Yes — OSF, 165 records                                  |
 
 **(b) An operator's own signposting can point at a hijacked domain.** BodoArXiv's OSF
 provider description — served live by the Center for Open Science on 2026-09-02 — reads
-*"Open Repository for Medieval Studies **Visit BodoArXiv.org** to learn more"* (S2) [DOC].
+_"Open Repository for Medieval Studies **Visit BodoArXiv.org** to learn more"_ (S2) [DOC].
 That domain is now a gambling site. The medieval-studies community's own project blog
 survives separately at `bodoarxiv.wordpress.com` (HTTP 200, 65,449 bytes) [WEB]. **Do not
 trust a repository's own "visit our website" link as evidence the website is still theirs.**
 
-**(c) PsyArXiv did *not* leave OSF — correcting a common belief.** The OSF API on
+**(c) PsyArXiv did _not_ leave OSF — correcting a common belief.** The OSF API on
 2026-09-02 lists `psyarxiv` with `allow_submissions = true`, `reviews_workflow =
 pre-moderation`, `domain = https://psyarxiv.com/`, and a description naming SIPS as
 maintainer (S2) [API] [DOC]. `psyarxiv.com` returns HTTP 200 and redirects to
 `https://osf.io/preprints/psyarxiv/`. What happened is a **platform-side URL
 consolidation**: OSF retired branded per-provider front doors in favour of
-`osf.io/preprints/<slug>` paths, and the custom domains became redirects. The *service* did
-not migrate; the *URL* did. At 63,368 records it is by a wide margin the largest server in
+`osf.io/preprints/<slug>` paths, and the custom domains became redirects. The _service_ did
+not migrate; the _URL_ did. At 63,368 records it is by a wide margin the largest server in
 this file. **Exact date of the URL consolidation: [NOT-VERIFIED]** — I could not find a
 dated COS announcement.
 
@@ -121,8 +122,8 @@ dated COS announcement.
   **ALIVE** · **24,670 records** [API]
 
 Founded as an explicitly political alternative to SSRN after Elsevier acquired it. Runs
-pre-moderation: the OSF description says *"SocArXiv papers are moderated before appearing.
-Please read the moderation policy before submitting"* (S2) [DOC]. Moderation is a
+pre-moderation: the OSF description says _"SocArXiv papers are moderated before appearing.
+Please read the moderation policy before submitting"_ (S2) [DOC]. Moderation is a
 scope-and-plausibility screen, not peer review — a deposit here guarantees a timestamp, a
 DOI and that a human glanced at it, nothing more. **Computing content: negligible.**
 
@@ -159,7 +160,7 @@ on 2026-09-02 (S4) [API]. DOIs are minted under Cambridge's prefix **10.33774** 
 2026-09-02) (S5) [API]. **Computing content: negligible.**
 
 Durability read: publisher-operated is a mixed signal. It is well-run and well-funded
-*while the publisher wants it* — and PeerJ Preprints and Nature Precedings show what
+_while the publisher wants it_ — and PeerJ Preprints and Nature Precedings show what
 happens when a publisher stops wanting it (see
 [closed-and-defunct-servers.md](closed-and-defunct-servers.md)).
 
@@ -171,9 +172,9 @@ happens when a publisher stops wanting it (see
   **1,664 records** [API]
 
 **What happened to the content: nothing bad.** The OSF provider record for `lawarxiv` says,
-verbatim, *"LawArXiv is no longer able to accept new submissions. Thank you to everyone who
+verbatim, _"LawArXiv is no longer able to accept new submissions. Thank you to everyone who
 contributed their work to this repository. Existing content in LawArXiv will remain
-accessible…"* (S2) [DOC], and the API confirms 165 preprints are still served. A successor,
+accessible…"_ (S2) [DOC], and the API confirms 165 preprints are still served. A successor,
 **Law Archive**, runs on the same platform and is nearly ten times larger.
 
 **What did break: `lawarxiv.org`.** On 2026-09-02 it returned a **114-byte** page whose
@@ -191,7 +192,7 @@ Criminology's open archive, and the only server in this file on **PubPub** — t
 MIT-Press-originated, open-source community publishing platform. That is a genuine
 technical distinction: PubPub is a full CMS with versioning and inline annotation rather
 than a deposit-and-serve repository, and it gives each community a **shared DOI prefix**
-(`10.21428`, registered to *PubPub*), so DOI-prefix counting cannot isolate CrimRxiv. The
+(`10.21428`, registered to _PubPub_), so DOI-prefix counting cannot isolate CrimRxiv. The
 whole prefix held **13,852 works** on 2026-09-02, spanning unrelated publishers including
 Vanderbilt University conference proceedings (S5) [API].
 
@@ -212,9 +213,9 @@ critique.
   submissions open · **443 records** [API]
 
 Media, film and communication studies. Small but genuinely live. Its interest here is
-entirely the **domain split**: the OSF description says *"Visit mediarxiv.com for more
-information"* (S2) [DOC] and `mediarxiv.com` does work (HTTP 200, 153,238 B, title
-*"MediArXiv | The Open Archive for Media, Film, and Communication Studies"*), while
+entirely the **domain split**: the OSF description says _"Visit mediarxiv.com for more
+information"_ (S2) [DOC] and `mediarxiv.com` does work (HTTP 200, 153,238 B, title
+_"MediArXiv | The Open Archive for Media, Film, and Communication Studies"_), while
 `mediarxiv.org` now redirects to `afterdispatch.com`, an unrelated site with an empty
 `<title>` [WEB]. One character of TLD separates the live archive from a stranger's domain.
 
@@ -237,10 +238,10 @@ OSF DOI. **Computing content: none.**
 - `osf.io/preprints/metaarxiv` · **BITSS — Berkeley Initiative for Transparency in the
   Social Sciences** + COS · 2018 · **ALIVE**, pre-moderation · **1,014 records** [API]
 
-**Flagged as more relevant than it looks.** The OSF description is explicit: *"An
+**Flagged as more relevant than it looks.** The OSF description is explicit: _"An
 interdisciplinary archive of articles focused on improving research transparency and
 reproducibility. Maintained by The Berkeley Initiative for Transparency in the Social
-Sciences (BITSS)"* (S2) [DOC].
+Sciences (BITSS)"_ (S2) [DOC].
 
 Why a hardware/software knowledge base should care: **reproducibility is a software
 problem** and much of the literature that defines it lands here rather than in CS venues —
@@ -260,9 +261,9 @@ frequently cited in policy argument long before review. Check for a journal vers
   **FROZEN** · **288 records** [API]
 
 Mind and contemplative-practice research. Closed to new submissions; the OSF description
-states *"MindRxiv is no longer able to accept new submissions. Existing content will remain
+states _"MindRxiv is no longer able to accept new submissions. Existing content will remain
 accessible as part of the Center for Open Science and Mind & Life's ongoing
-commitment…"* (S2) [DOC]. The vanity domain still redirects correctly to OSF — a rare
+commitment…"_ (S2) [DOC]. The vanity domain still redirects correctly to OSF — a rare
 well-behaved shutdown. **Computing content: none.**
 
 ## 13. PhilArchive
@@ -286,8 +287,8 @@ entry combined. Retrieval is straightforward: it exposes **OAI-PMH 2.0 at
 HTML front page **403s under a bare `curl` UA and succeeds under Chrome 131**; the OAI
 endpoint behaves the same way.
 
-**Editorial gate:** none in the peer-review sense. The site states *"PhilArchive consists
-entirely of articles submitted by users"* [WEB], with per-item peer-review-status tags
+**Editorial gate:** none in the peer-review sense. The site states _"PhilArchive consists
+entirely of articles submitted by users"_ [WEB], with per-item peer-review-status tags
 declared by the depositor. Treat a PhilArchive item as self-archived unless the tag says
 otherwise.
 
@@ -310,7 +311,7 @@ not.
 **Size, and a metadata caveat worth noting.** Summing the operator's own browse-by-year
 index across **51 year buckets spanning 1926–2027** gives **12,586 records** (S8) [WEB].
 The distribution is informative: ~638 for 2026 and 789 for 2025 against 175 for 2003 — the
-archive is growing, not coasting. The buckets are *work* dates, not deposit dates: 1926,
+archive is growing, not coasting. The buckets are _work_ dates, not deposit dates: 1926,
 1956, 1958 and 1962 each hold one item. Independently, OAI-PMH `Identify` reports
 `earliestDatestamp 2010-10-07`, `deletedRecord: persistent`, `adminEmail
 philsciarchive@groups.pitt.edu` (S8) [API] — i.e. the OAI datestamps begin at a 2010
@@ -330,7 +331,7 @@ open-access journals and books.
 
 **Flagged: computational linguistics and formal grammar.** LingBuzz is the de-facto
 preprint venue for theoretical syntax, semantics, phonology and morphology. Its front page
-on 2026-09-02 states plainly: *"LingBuzz is run and hosted by Michal Starke"* [WEB]. That
+on 2026-09-02 states plainly: _"LingBuzz is run and hosted by Michal Starke"_ [WEB]. That
 sentence is the entire governance model.
 
 **Why a systems reader should care — the minimalism is the point.** LingBuzz is a
@@ -338,16 +339,16 @@ hand-written application behind `nginx/1.14.2` with essentially no modern reposi
 furniture, and it has outlived roughly half the professionally-run servers in this
 directory. Measured characteristics, all 2026-09-02:
 
-- **Flat sequential identifiers.** `lingbuzz/000100` is Noam Chomsky, *"Three factors in
-  Language Design"*, June 2004 — which both dates the archive and shows the numbering has
+- **Flat sequential identifiers.** `lingbuzz/000100` is Noam Chomsky, _"Three factors in
+  Language Design"_, June 2004 — which both dates the archive and shows the numbering has
   never been rebased. Live IDs confirmed at 000100, 004000, 008000, 008500, 008800, 009000,
   009100, 009110, 009120, 009150, 009200 [API].
 - **No 404 handling.** IDs above the live range (009300, 009400, 009450, 009470, 009480,
   009490, 009999) all return **HTTP 502 Bad Gateway from nginx/1.14.2**, i.e. the backend
-  process dies rather than returning "not found" [API]. This is a *useful* negative control
+  process dies rather than returning "not found" [API]. This is a _useful_ negative control
   — 502 means "past the end", 200 means "exists" — but it is not what a maintained
   repository stack does.
-- **No HEAD support.** `curl -I https://lingbuzz.net/` returns *"Empty reply from server"*
+- **No HEAD support.** `curl -I https://lingbuzz.net/` returns _"Empty reply from server"_
   [API].
 - **No DOIs, no OAI-PMH, no versioned identifiers**, no formal preservation arrangement
   that I could find. **[NOT-VERIFIED]:** whether any dark archive holds LingBuzz content.
@@ -358,7 +359,7 @@ maintainer with a flat file store can outlast institutions — and simultaneousl
 model has **exactly one point of failure**, with no succession plan and no dark archive.
 Compare `bodoarxiv.org` (§10): the difference between LingBuzz and a casino page is one
 person continuing to renew a domain. Content here is AI-adjacent in places — ID 008000 is
-*"Speaking_Brains: Recent Papers on AI Neuro"* — but **do not cite LingBuzz as a durable
+_"Speaking_Brains: Recent Papers on AI Neuro"_ — but **do not cite LingBuzz as a durable
 locus**; find the DOI'd version or archive the PDF yourself.
 
 ## 16. Rutgers Optimality Archive (RoA)
@@ -369,7 +370,7 @@ locus**; find the DOI'd version or archive the PDF yourself.
 
 **Flagged, and the most historically important entry in this file.** RoA is the
 distribution point for Optimality Theory — Prince & Smolensky's constraint-ranking framework,
-which is *the* bridge between generative phonology and constraint-satisfaction computation,
+which is _the_ bridge between generative phonology and constraint-satisfaction computation,
 and a direct ancestor of the optimisation framing that pervades computational linguistics.
 It began the same year as the first web browsers and **two years after arXiv**.
 
@@ -377,24 +378,24 @@ It began the same year as the first web browsers and **two years after arXiv**.
 retrieved 2026-09-02, records the full 30-year operational lineage in one paragraph (S9)
 [DOC] — reproduced here because nothing else in this directory is comparable:
 
-- **1993** — begins as *"a command-line anonymous ftp server constructed by Alan Prince"*.
-- **1996** — a web interface added *"with the help of Mike Strickland (then a high-energy
+- **1993** — begins as _"a command-line anonymous ftp server constructed by Alan Prince"_.
+- **1996** — a web interface added _"with the help of Mike Strickland (then a high-energy
   graduate student, now a high-energy physicist), who wrote the original search, delivery,
-  and upload scripts."*
-- **2000–2014** — day-to-day management by Eric Bakovic. Files held *"in the server-cluster
-  of the Rutgers University Cognitive Science Center (RuCCS)"*, scripts hosted by
+  and upload scripts."_
+- **2000–2014** — day-to-day management by Eric Bakovic. Files held _"in the server-cluster
+  of the Rutgers University Cognitive Science Center (RuCCS)"_, scripts hosted by
   **webslingerZ**, a commercial provider.
-- **2001** — first major overhaul, *"spurred on by difficulties in the RuCCS system"*.
+- **2001** — first major overhaul, _"spurred on by difficulties in the RuCCS system"_.
 - **2002** — hardware replaced. **2003** — software rewritten by Paul de Lacy.
-- **2011** — *"A mild hacking incursion … forced the temporary shutdown of the Archive. It
+- **2011** — _"A mild hacking incursion … forced the temporary shutdown of the Archive. It
   was replaced for a year with an html-only site that kept all files available and allowed
-  upload via email request."*
+  upload via email request."_
 - **2012** — rewritten again and moved onto Rutgers SAS's secure servers, where it still is.
 - **Today** — Administrator Natalie DelBusso, consultant Eric Bakovic, and Alan Prince
-  credited as *"Capo di tutti i capi"*.
+  credited as _"Capo di tutti i capi"_.
 
-**Read that 2011 line again.** Compromised, and the recovery was *to fall back to static
-HTML that kept every file downloadable and accept submissions by email for a year*. That is
+**Read that 2011 line again.** Compromised, and the recovery was _to fall back to static
+HTML that kept every file downloadable and accept submissions by email for a year_. That is
 the correct failure mode for an archive, and it is the opposite of what happened to
 `lawarxiv.org` or `bodoarxiv.org`. RoA survived three rewrites, a hardware replacement, a
 hosting-provider change, an intrusion and four administrators, because at every step the
@@ -407,9 +408,9 @@ hosting-provider change, an intrusion and four administrators, because at every 
 - Full text verified live: `content/article/files/1922_hideo_kobayashi_1.pdf` downloads as a
   **837,797-byte, 20-page PDF 1.7** [API].
 - **The "API" is a spreadsheet.** `article/ROA.xlsx` is a 320,860-byte XLSX offered on the
-  front page as *"a fully linked Excel table suitable for search and annotation"*; it parses
+  front page as _"a fully linked Excel table suitable for search and annotation"_; it parses
   to **1,463 rows** [API]. There is no OAI-PMH, no REST API and no DOI minting.
-- Front-page self-description: *"ROA contains ca. 1400 papers uploaded from 1993-2022"* [WEB].
+- Front-page self-description: _"ROA contains ca. 1400 papers uploaded from 1993-2022"_ [WEB].
   Wikipedia's bucket is `>1,000` (S3). Conflict recorded; all three figures are consistent
   in magnitude.
 
@@ -426,7 +427,7 @@ operating it now that deposits have stopped, and there is **no named dark archiv
   **397 records** [API]
 
 The Nordic arts, humanities and social sciences open archive. Its only structural interest
-is that it is **not an independent server at all**: it is a *portal view* onto **HAL**, the
+is that it is **not an independent server at all**: it is a _portal view_ onto **HAL**, the
 French national repository. See [hal.md](hal.md) for the platform, the OAI-PMH and Solr
 APIs, deposit moderation and preservation arrangements — all of which hprints inherits, and
 which is why an archive with fewer than 400 records has better durability guarantees than
@@ -438,21 +439,21 @@ the original front door is gone [WEB]. `hprints.hal.science` returns HTTP 200 bu
 website is running Anubis version devel") to non-JavaScript clients [WEB]. The **API is
 unaffected**: `https://api.archives-ouvertes.fr/search/hprints/?q=*:*&rows=0&wt=json`
 returned `numFound: 397` immediately with a plain `curl` (S10) [API]. This is a clean
-example of a pattern worth internalising — *when the HTML is defended, the machine interface
-usually is not*.
+example of a pattern worth internalising — _when the HTML is defended, the machine interface
+usually is not_.
 
 ## 18. Access, APIs and bulk retrieval — summary
 
-| Server(s) | Machine interface | Works from scripts? |
-|---|---|---|
-| All OSF-hosted (SocArXiv, PsyArXiv, EdArXiv, LawArXiv/Law Archive, MediArXiv, BodoArXiv, MetaArXiv, MindRxiv) | JSON:API at `api.osf.io/v2/` | **Yes** — plain `curl`, no key. Use `filter[provider]=` + `links.meta.total`. URL-encode the brackets (`%5B`/`%5D`) or the shell will eat them. |
-| APSA Preprints | `preprints.apsanet.org/engage/apsa/public-api/v1/items` | **Yes** — plain `curl`, returns `totalCount` + full records |
-| PhilArchive | OAI-PMH at `philarchive.org/oai.pl` | **Yes**, but needs a browser UA |
-| PhilSci-Archive | OAI-PMH at `philsci-archive.pitt.edu/cgi/oai2` | **Yes** with default `curl`; **blocked (BIG-IP ASM captcha) under a Chrome UA** — the ladder runs *backwards* here. No `completeListSize`. |
-| hprints | HAL Solr API `api.archives-ouvertes.fr/search/hprints/` | **Yes** — HTML front end is behind Anubis PoW |
-| RoA | none — but a complete **XLSX manifest** at `article/ROA.xlsx` | **Yes**, effectively |
-| LingBuzz | none; sequential IDs, 502 past the end, no HEAD | Scrape-only |
-| CrimRxiv | PubPub; no isolable DOI prefix | **No** — Cloudflare 403, intermittent |
+| Server(s)                                                                                                     | Machine interface                                             | Works from scripts?                                                                                                                             |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| All OSF-hosted (SocArXiv, PsyArXiv, EdArXiv, LawArXiv/Law Archive, MediArXiv, BodoArXiv, MetaArXiv, MindRxiv) | JSON:API at `api.osf.io/v2/`                                  | **Yes** — plain `curl`, no key. Use `filter[provider]=` + `links.meta.total`. URL-encode the brackets (`%5B`/`%5D`) or the shell will eat them. |
+| APSA Preprints                                                                                                | `preprints.apsanet.org/engage/apsa/public-api/v1/items`       | **Yes** — plain `curl`, returns `totalCount` + full records                                                                                     |
+| PhilArchive                                                                                                   | OAI-PMH at `philarchive.org/oai.pl`                           | **Yes**, but needs a browser UA                                                                                                                 |
+| PhilSci-Archive                                                                                               | OAI-PMH at `philsci-archive.pitt.edu/cgi/oai2`                | **Yes** with default `curl`; **blocked (BIG-IP ASM captcha) under a Chrome UA** — the ladder runs _backwards_ here. No `completeListSize`.      |
+| hprints                                                                                                       | HAL Solr API `api.archives-ouvertes.fr/search/hprints/`       | **Yes** — HTML front end is behind Anubis PoW                                                                                                   |
+| RoA                                                                                                           | none — but a complete **XLSX manifest** at `article/ROA.xlsx` | **Yes**, effectively                                                                                                                            |
+| LingBuzz                                                                                                      | none; sequential IDs, 502 past the end, no HEAD               | Scrape-only                                                                                                                                     |
+| CrimRxiv                                                                                                      | PubPub; no isolable DOI prefix                                | **No** — Cloudflare 403, intermittent                                                                                                           |
 
 **Negative controls used:** `filter[provider]=bogusprovider12345` → `total: 0`;
 `osf.io/preprints/eyexiv/` → HTTP 200 / 4,207 B for a provider absent from the API list;
@@ -468,7 +469,7 @@ usually is not*.
   and `https://api.osf.io/v2/preprint_providers/<slug>/` (`attributes.description`,
   `allow_submissions`, `reviews_workflow`) · retrieved 2026-09-02 · every OSF count and every
   operator closure notice quoted above. [API] [DOC]
-- **S3** — Wikipedia, *List of preprint repositories*.
+- **S3** — Wikipedia, _List of preprint repositories_.
   `https://en.wikipedia.org/wiki/List_of_preprint_repositories` · retrieved 2026-09-02 ·
   launch years, operators and order-of-magnitude size buckets. Used only where no
   first-party source was obtainable, and always flagged. [COM]
@@ -481,8 +482,8 @@ usually is not*.
 - **S6** — PhilArchive front page. `https://philarchive.org/` (Chrome 131 UA) · retrieved
   2026-09-02 · "There are currently 143,707 works in the archive. These works fall under
   6,155 topics"; operator statement naming the Centre for Digital Philosophy, Western
-  University; full top-level category list including *Philosophy of Computing and
-  Information*. [WEB]
+  University; full top-level category list including _Philosophy of Computing and
+  Information_. [WEB]
 - **S7** — PhilArchive OAI-PMH. `https://philarchive.org/oai.pl?verb=Identify` · retrieved
   2026-09-02 · `earliestDatestamp 2008-01-01`, `deletedRecord: transient`. [API]
 - **S8** — PhilSci-Archive. `https://philsci-archive.pitt.edu/` (generator meta tag:

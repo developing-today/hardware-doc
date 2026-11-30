@@ -17,18 +17,18 @@ QST Corporation — 上海矽睿科技股份有限公司, Shanghai — is a Chin
 describing itself as focused on high-quality sensor products (S1). They make magnetometers,
 accelerometers, gyroscopes, IMUs and pressure sensors.
 
-QST is a *component* vendor.
+QST is a _component_ vendor.
 
 ---
 
 ## 2. Product lines
 
-| Prefix | What it is | Notable parts |
-|---|---|---|
+| Prefix    | What it is                | Notable parts         |
+| --------- | ------------------------- | --------------------- |
 | **`QMC`** | Magnetometers / compasses | `QMC5883L`, `QMC6310` |
-| **`QMA`** | Accelerometers | `QMA6100`, `QMA7981` |
-| **`QMI`** | IMUs (accel + gyro) | `QMI8658`, `QMI8610` |
-| **`QMP`** | Pressure sensors | |
+| **`QMA`** | Accelerometers            | `QMA6100`, `QMA7981`  |
+| **`QMI`** | IMUs (accel + gyro)       | `QMI8658`, `QMI8610`  |
+| **`QMP`** | Pressure sensors          |                       |
 
 The prefix convention mirrors [Bosch's](../bosch-sensortec/README.md#4-part-numbering) third-letter
 scheme closely enough that it is clearly deliberate: `QM` + a type letter. That similarity is not an
@@ -51,7 +51,7 @@ silently fails. The fix is to probe both addresses and branch.
 
 This is worth internalising as a general pattern, not just a fact about one part: **a Chinese
 part number that differs from a discontinued Western one by a single letter is a compatibility
-claim about the *pinout*, not about the *registers*.**
+claim about the _pinout_, not about the _registers_.**
 
 ---
 
@@ -71,13 +71,13 @@ QM C 5883 L
 
 ## 5. Documentation
 
-| Source | Pattern | Status |
-|---|---|---|
-| Corporate site (CN) | `https://www.qstcorp.com/` | ✅ HTTP 200, Chinese-first (S1) |
-| English tree | `https://www.qstcorp.com/en/` | ✅ HTTP 200 (S2) |
-| Product page | *unknown* | ❌ A guessed `/en_product_info/<PART>` **404s** (S3) |
+| Source                    | Pattern                                                       | Status                                                                                                                                                                               |
+| ------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Corporate site (CN)       | `https://www.qstcorp.com/`                                    | ✅ HTTP 200, Chinese-first (S1)                                                                                                                                                      |
+| English tree              | `https://www.qstcorp.com/en/`                                 | ✅ HTTP 200 (S2)                                                                                                                                                                     |
+| Product page              | _unknown_                                                     | ❌ A guessed `/en_product_info/<PART>` **404s** (S3)                                                                                                                                 |
 | **LCSC datasheet mirror** | `https://datasheet.lcsc.com/lcsc/..._QST-<PART>_C<NNNNN>.pdf` | **[unverified]** but this is the pattern that worked for [MEMSensing](../memsensing/README.md#5-documentation-where-it-actually-comes-from) and is the **recommended first attempt** |
-| Community drivers | Linux `qmc5883l` in-tree; many Arduino/ESP-IDF libraries | Often the most usable description of the registers |
+| Community drivers         | Linux `qmc5883l` in-tree; many Arduino/ESP-IDF libraries      | Often the most usable description of the registers                                                                                                                                   |
 
 **Recommended procedure:** treat this exactly like [MEMSensing](../memsensing/README.md) — **go to
 LCSC first**, search by part number, take the mirrored datasheet and record the `C`-code. The
@@ -87,11 +87,11 @@ manufacturer site is a fallback, not a starting point.
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
-| **LCSC** | ✅ The primary channel |
+| Channel             | Availability                                |
+| ------------------- | ------------------------------------------- |
+| **LCSC**            | ✅ The primary channel                      |
 | Taobao / AliExpress | ✅ Very common, usually as breakout modules |
-| Mouser / Digi-Key | ❌ Essentially absent |
+| Mouser / Digi-Key   | ❌ Essentially absent                       |
 
 ---
 
@@ -113,15 +113,15 @@ manufacturer site is a fallback, not a starting point.
 
 **No README records yet — but we hold two QST datasheets, both revision-stamped.**
 
-| Part | Artifact | Bytes | Record |
-|---|---|---|---|
-| **QMC6310** (3-axis magnetometer), Rev. C | [`components/qst/qmc6310/artifacts/qmc6310-datasheet-rev-c.pdf`](../../components/qst/qmc6310/artifacts/qmc6310-datasheet-rev-c.pdf) | 884,797 | ❌ **missing** |
-| **QMI8658A** (6-axis IMU), Rev. A | [`components/qst/qmi8658a/artifacts/qmi8658a-datasheet-rev-a.pdf`](../../components/qst/qmi8658a/artifacts/qmi8658a-datasheet-rev-a.pdf) | 3,085,534 | ❌ **missing** |
+| Part                                      | Artifact                                                                                                                                 | Bytes     | Record         |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------- |
+| **QMC6310** (3-axis magnetometer), Rev. C | [`components/qst/qmc6310/artifacts/qmc6310-datasheet-rev-c.pdf`](../../components/qst/qmc6310/artifacts/qmc6310-datasheet-rev-c.pdf)     | 884,797   | ❌ **missing** |
+| **QMI8658A** (6-axis IMU), Rev. A         | [`components/qst/qmi8658a/artifacts/qmi8658a-datasheet-rev-a.pdf`](../../components/qst/qmi8658a/artifacts/qmi8658a-datasheet-rev-a.pdf) | 3,085,534 | ❌ **missing** |
 
 These **confirm §2's prefix convention** (`QMC` = magnetometer, `QMI` = IMU) with real documents, and
 they mean the LCSC-first advice in §5 was not needed here — the documents arrived bundled downstream.
 
-⚠️ **Note what we do *not* have: the `QMC5883L`.** The entire `HMC5883L` narrative in §3 — the most
+⚠️ **Note what we do _not_ have: the `QMC5883L`.** The entire `HMC5883L` narrative in §3 — the most
 load-bearing claim in this guide — **remains unverified**, and these two datasheets do not bear on it.
 
 **Provenance:** both shipped inside `SensorLib/datasheet/` in the vendored
@@ -129,16 +129,15 @@ load-bearing claim in this guide — **remains unverified**, and these two datas
 **Neither part is fitted on the knob board.** See
 [vendored-deps § Datasheet disposition](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/vendored-deps/README.md#datasheet-disposition).
 
-Writing these records is **outstanding work**.
----
+## Writing these records is **outstanding work**.
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | QST corporate site | primary | https://www.qstcorp.com/ | 2026-08-24 | HTTP 200; title 上海矽睿科技股份有限公司; founded 2012; sensor positioning (from the page's `meta description`) |
-| S2 | QST English tree | primary | https://www.qstcorp.com/en/ | 2026-08-24 | HTTP 200 |
-| S3 | **Negative probe** — guessed product path | probe | https://www.qstcorp.com/en_product_info/QMC5883L | 2026-08-24 | **HTTP 404** — the guessed scheme is wrong |
+| ID  | Title                                     | Class   | URL                                              | Retrieved  | Establishes                                                                                                     |
+| --- | ----------------------------------------- | ------- | ------------------------------------------------ | ---------- | --------------------------------------------------------------------------------------------------------------- |
+| S1  | QST corporate site                        | primary | https://www.qstcorp.com/                         | 2026-08-24 | HTTP 200; title 上海矽睿科技股份有限公司; founded 2012; sensor positioning (from the page's `meta description`) |
+| S2  | QST English tree                          | primary | https://www.qstcorp.com/en/                      | 2026-08-24 | HTTP 200                                                                                                        |
+| S3  | **Negative probe** — guessed product path | probe   | https://www.qstcorp.com/en_product_info/QMC5883L | 2026-08-24 | **HTTP 404** — the guessed scheme is wrong                                                                      |
 
 > **Evidence boundary.** S1–S3 are **HTTP probes performed 2026-08-24**; only the site's existence,
 > language and one negative path result are established. **No QST document has been retrieved or

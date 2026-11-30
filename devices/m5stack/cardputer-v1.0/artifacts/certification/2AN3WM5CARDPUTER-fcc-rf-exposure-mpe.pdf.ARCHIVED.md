@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/cardputer-v1.0/artifacts/certification/2AN3WM5CARDPUTER-fcc-rf-exposure-mpe.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/m5stack/cardputer-v1.0/artifacts/certification/2AN3WM5CARDPUTER-fcc-rf-exposure-mpe.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 126,467 B (0.12 MiB) |
-| SHA-256 | `6c89ae08c922ccdefbf5b763f9ea4e82603d9b712e80eded1eb1cba2a54d6d02` |
-| FCC ID | **`2AN3WM5CARDPUTER`** |
-| Exhibit type | **RF Exposure Info** |
-| Exhibit title, as filed | FCC RF Exposure-MPE |
-| FCC document id | 7493141 |
-| Upstream publication date | 2024-07-22 |
-| Grant date | 2024-07-22 |
-| Equipment class | M5Cardputer, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Dongguan Yaxu (AiT) Technology Limited |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/cardputer-v1.0/artifacts/certification/2AN3WM5CARDPUTER-fcc-rf-exposure-mpe.pdf`                                                                        |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/m5stack/cardputer-v1.0/artifacts/certification/2AN3WM5CARDPUTER-fcc-rf-exposure-mpe.pdf`                                   |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 126,467 B (0.12 MiB)                                                                                                                                                     |
+| SHA-256                   | `6c89ae08c922ccdefbf5b763f9ea4e82603d9b712e80eded1eb1cba2a54d6d02`                                                                                                       |
+| FCC ID                    | **`2AN3WM5CARDPUTER`**                                                                                                                                                   |
+| Exhibit type              | **RF Exposure Info**                                                                                                                                                     |
+| Exhibit title, as filed   | FCC RF Exposure-MPE                                                                                                                                                      |
+| FCC document id           | 7493141                                                                                                                                                                  |
+| Upstream publication date | 2024-07-22                                                                                                                                                               |
+| Grant date                | 2024-07-22                                                                                                                                                               |
+| Equipment class           | M5Cardputer, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Dongguan Yaxu (AiT) Technology Limited                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

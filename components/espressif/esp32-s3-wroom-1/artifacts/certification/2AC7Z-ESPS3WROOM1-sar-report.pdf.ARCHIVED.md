@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `components/espressif/esp32-s3-wroom-1/artifacts/certification/2AC7Z-ESPS3WROOM1-sar-report.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/components/espressif/esp32-s3-wroom-1/artifacts/certification/2AC7Z-ESPS3WROOM1-sar-report.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 1,936,491 B (1.85 MiB) |
-| SHA-256 | `60f7208dd54ccff8d2af1d93c2e7d706c2259d0f2b9de6563b606057d49ba7a4` |
-| FCC ID | **`2AC7Z-ESPS3WROOM1`** |
-| Exhibit type | **RF Exposure Info** |
-| Exhibit title, as filed | SAR Report |
-| FCC document id | 9104679 |
-| Upstream publication date | 2026-02-27 |
-| Grant date | 2026-02-27 |
-| Equipment class | BrushBot, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | ESPRESSIF SYSTEMS (SHANGHAI) CO., LTD 🇨🇳 |
-| Test firm | SGS-CSTC Standards Technical Services Co., Ltd. |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `components/espressif/esp32-s3-wroom-1/artifacts/certification/2AC7Z-ESPS3WROOM1-sar-report.pdf`                                                                         |
+| Archived to               | `/home/user/repo-archive/hardware-doc/components/espressif/esp32-s3-wroom-1/artifacts/certification/2AC7Z-ESPS3WROOM1-sar-report.pdf`                                    |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 1,936,491 B (1.85 MiB)                                                                                                                                                   |
+| SHA-256                   | `60f7208dd54ccff8d2af1d93c2e7d706c2259d0f2b9de6563b606057d49ba7a4`                                                                                                       |
+| FCC ID                    | **`2AC7Z-ESPS3WROOM1`**                                                                                                                                                  |
+| Exhibit type              | **RF Exposure Info**                                                                                                                                                     |
+| Exhibit title, as filed   | SAR Report                                                                                                                                                               |
+| FCC document id           | 9104679                                                                                                                                                                  |
+| Upstream publication date | 2026-02-27                                                                                                                                                               |
+| Grant date                | 2026-02-27                                                                                                                                                               |
+| Equipment class           | BrushBot, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                   |
+| Applicant                 | ESPRESSIF SYSTEMS (SHANGHAI) CO., LTD 🇨🇳                                                                                                                                 |
+| Test firm                 | SGS-CSTC Standards Technical Services Co., Ltd.                                                                                                                          |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

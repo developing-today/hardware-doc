@@ -8,10 +8,10 @@ device family rather than as reading material.
 > copy of evidence cited from `devices/xteink/x4-classic/sources.md` (rows XC16 and XC17). They
 > are 114 KB and commit-pinned, so they are kept in the repository.
 
-| File | Upstream path | Commit | Retrieved | Bytes |
-|---|---|---|---|---:|
+| File                                             | Upstream path                                     | Commit                                                                                                                                                                                           | Retrieved  |   Bytes |
+| ------------------------------------------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ------: |
 | [`BoardConfig-9f4d3f9.h`](BoardConfig-9f4d3f9.h) | `libs/hardware/BoardConfig/include/BoardConfig.h` | [`9f4d3f9ca675e64cc9d616081f39a33cdefce57e`](https://github.com/Free-Ink/freeink-sdk/blob/9f4d3f9ca675e64cc9d616081f39a33cdefce57e/libs/hardware/BoardConfig/include/BoardConfig.h) (2026-09-10) | 2026-09-11 | 109,812 |
-| [`xteink-x4c-support.md`](xteink-x4c-support.md) | `docs/xteink-x4c-support.md` | [`9f4d3f9…`](https://github.com/Free-Ink/freeink-sdk/blob/9f4d3f9ca675e64cc9d616081f39a33cdefce57e/docs/xteink-x4c-support.md) (2026-09-10) | 2026-09-11 | 4,557 |
+| [`xteink-x4c-support.md`](xteink-x4c-support.md) | `docs/xteink-x4c-support.md`                      | [`9f4d3f9…`](https://github.com/Free-Ink/freeink-sdk/blob/9f4d3f9ca675e64cc9d616081f39a33cdefce57e/docs/xteink-x4c-support.md) (2026-09-10)                                                      | 2026-09-11 |   4,557 |
 
 ## Why these two files
 
@@ -25,7 +25,7 @@ These copies exist to support a specific comparison. An earlier pass used a full
 later, fetched **to diff the two**. What the diff established:
 
 - **No new Xteink board** appeared in `enum class Board` between the two commits — evidence that
-  the then-rumoured "X4 v2" was not a separate SKU. It was right; the X4 Classic *is* the "X4 V2".
+  the then-rumoured "X4 v2" was not a separate SKU. It was right; the X4 Classic _is_ the "X4 V2".
 - `displaySpiHz` became a **shared 10 MHz** (down from 20 MHz on some profiles).
 
 **"Diff `enum class Board` between two SDK commits" is the cheapest available test for "is there
@@ -36,7 +36,7 @@ technique, recorded here rather than buried in one device's log.
 
 ⚠ **Single lineage.** Everything downstream — the Draftling board headers, the community wikis —
 derives from this same reverse-engineering effort. Two documents agreeing does **not** mean two
-independent confirmations. Treat FreeInk-derived profiles as *one* source.
+independent confirmations. Treat FreeInk-derived profiles as _one_ source.
 
 ⚠ **Not a vendor document.** `community` class. It is the best available, not authoritative.
 
@@ -58,11 +58,11 @@ a different session's working directory; **do not edit it**, cite it.
 
 ## Licence and disposition
 
-| Field | Value |
-|---|---|
-| Licence | see the upstream repository's `LICENSE`; not restated here |
-| Redistribution status | `unknown` |
-| Disposition | **`repository`** — 114 KB, commit-pinned, cited as primary hardware evidence |
+| Field                 | Value                                                                        |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Licence               | see the upstream repository's `LICENSE`; not restated here                   |
+| Redistribution status | `unknown`                                                                    |
+| Disposition           | **`repository`** — 114 KB, commit-pinned, cited as primary hardware evidence |
 
 ## Cited by
 

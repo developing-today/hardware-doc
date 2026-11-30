@@ -10,23 +10,23 @@ The battery gauge of the **Xteink X4 Pro** and **X4 Classic**.
 
 ## 1. What is established
 
-| Property | Value | Evidence |
-|---|---|---|
-| I²C address | **0x63** (the part's default) | live bus scan + board profile |
-| Bus speed used | 400 kHz | board profile |
-| **State of charge** | register **`0x04`** | `BatteryMonitor`, from OEM RE |
-| **Cell voltage** | registers **`0x02`/`0x03`**, 14-bit, **`mV = (raw·5 + 8) >> 4`** | same |
-| **Battery profile (BATINFO)** | **80 bytes**, registers **`0x10`–`0x5F`** | same |
-| **Reports 0 % until the profile is loaded** | yes | same |
-| **Current register** | **NONE** | same |
-| Charge-state observability | **not observable from the gauge** | same |
-| SDK type | `GaugeType::Cw2017` | `BoardConfig.h` |
+| Property                                    | Value                                                            | Evidence                      |
+| ------------------------------------------- | ---------------------------------------------------------------- | ----------------------------- |
+| I²C address                                 | **0x63** (the part's default)                                    | live bus scan + board profile |
+| Bus speed used                              | 400 kHz                                                          | board profile                 |
+| **State of charge**                         | register **`0x04`**                                              | `BatteryMonitor`, from OEM RE |
+| **Cell voltage**                            | registers **`0x02`/`0x03`**, 14-bit, **`mV = (raw·5 + 8) >> 4`** | same                          |
+| **Battery profile (BATINFO)**               | **80 bytes**, registers **`0x10`–`0x5F`**                        | same                          |
+| **Reports 0 % until the profile is loaded** | yes                                                              | same                          |
+| **Current register**                        | **NONE**                                                         | same                          |
+| Charge-state observability                  | **not observable from the gauge**                                | same                          |
+| SDK type                                    | `GaugeType::Cw2017`                                              | `BoardConfig.h`               |
 
 ## 2. How it was identified — a nice piece of evidence
 
 The address alone was ambiguous. The identification came from an **I²C register
-dump of the live bus**: registers `0x10`–`0x3F` showed *"the classic BATINFO
-battery-model curve"*, and 0x63 is the CW2017's default address.
+dump of the live bus**: registers `0x10`–`0x3F` showed _"the classic BATINFO
+battery-model curve"_, and 0x63 is the CW2017's default address.
 
 That mattered because an earlier hypothesis held that **0x63 was a display
 power-management IC** and that the X4 Pro's panel had dead rails needing an
@@ -34,7 +34,7 @@ external supply. That narrative sent the bring-up down a long false path. Readin
 the register contents rather than guessing from the address killed it.
 
 **Reusable lesson:** an I²C address is a weak identifier. A register dump that
-shows a recognisable data *shape* is a strong one.
+shows a recognisable data _shape_ is a strong one.
 
 ## 3. The BATINFO profile — the active defect risk
 
@@ -42,6 +42,7 @@ shows a recognisable data *shape* is a strong one.
 just reads flat.
 
 `BatteryMonitor` therefore:
+
 1. verifies the resident profile at `0x10`–`0x5F`;
 2. **re-uploads the OEM 80-byte table** (recovered from the stock firmware's
    `Cw2017PowerHal` class via Ghidra) if it is missing;
@@ -72,7 +73,7 @@ vendor document**. Treat the voltage formula in particular as
 ## 6. Caveats and unsafe assumptions
 
 - **Do not assume a fresh or replaced cell keeps the profile valid.** The BATINFO
-  table models a *specific* cell chemistry and capacity. Neither Xteink board's
+  table models a _specific_ cell chemistry and capacity. Neither Xteink board's
   battery capacity is documented, so the table cannot be audited.
 - Do not assume the CW2015 register map applies unchanged.
 - **Do not read charge state from this part.** Use the STAT GPIO.
@@ -113,19 +114,19 @@ The other two Xteink battery approaches, for contrast:
 
 ## Datasheet — **not obtained**, 2026-09-11
 
-The record above states *"No datasheet retrieved."* That is still true, and this
+The record above states _"No datasheet retrieved."_ That is still true, and this
 section records what was tried so it is not repeated.
 
-| Source tried | Result |
-|---|---|
-| `http://www.cellwise-semi.com/` (CN) | **200** — site is live and reachable |
-| `http://en.cellwise-semi.com/` | **200** |
-| `…/products/index?ptype=voltameter&voltage=电压型` (voltage-type gauges) | 200, **no `CW2017` on the page** |
-| `…/Home/Index/products` (full product index) | 200 — parts listed are **CW1011, CW2015, CW2215, CW3301, CW6004, CW6301, CW6305, CW6307, CW6308, CW6602, CW6603**. **No CW2017** |
-| `https://www.cellwise-semi.com/uploads/CW2017.pdf`, `/upload/CW2017.pdf` | connection failure / not found |
-| **LCSC** `wmsc.lcsc.com/ftps/wm/search/global?keyword=CW2017` | **403 on every UA tried** (Chrome, WhatsApp, ClaudeBot) |
-| GitHub code search `filename:CW2017 extension:pdf` | **`total_count: 0`** |
-| DuckDuckGo HTML endpoint | **HTTP 202 bot-check**, no results |
+| Source tried                                                             | Result                                                                                                                           |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `http://www.cellwise-semi.com/` (CN)                                     | **200** — site is live and reachable                                                                                             |
+| `http://en.cellwise-semi.com/`                                           | **200**                                                                                                                          |
+| `…/products/index?ptype=voltameter&voltage=电压型` (voltage-type gauges) | 200, **no `CW2017` on the page**                                                                                                 |
+| `…/Home/Index/products` (full product index)                             | 200 — parts listed are **CW1011, CW2015, CW2215, CW3301, CW6004, CW6301, CW6305, CW6307, CW6308, CW6602, CW6603**. **No CW2017** |
+| `https://www.cellwise-semi.com/uploads/CW2017.pdf`, `/upload/CW2017.pdf` | connection failure / not found                                                                                                   |
+| **LCSC** `wmsc.lcsc.com/ftps/wm/search/global?keyword=CW2017`            | **403 on every UA tried** (Chrome, WhatsApp, ClaudeBot)                                                                          |
+| GitHub code search `filename:CW2017 extension:pdf`                       | **`total_count: 0`**                                                                                                             |
+| DuckDuckGo HTML endpoint                                                 | **HTTP 202 bot-check**, no results                                                                                               |
 
 ### The finding, not just the failure
 
@@ -148,11 +149,11 @@ but its datasheet is not public.
 From FreeInk's driver plus the live-bus observation, and now independently
 restated by a second firmware project:
 
-| Register | Meaning |
-|---|---|
-| `0x04` | State of charge (%) |
-| `0x02` / `0x03` | VCELL, 14-bit; **mV = (raw × 5 + 8) >> 4** |
-| `0x10`–`0x5F` | **80-byte BATINFO profile.** Until it is written, SoC reads 0 % |
+| Register        | Meaning                                                         |
+| --------------- | --------------------------------------------------------------- |
+| `0x04`          | State of charge (%)                                             |
+| `0x02` / `0x03` | VCELL, 14-bit; **mV = (raw × 5 + 8) >> 4**                      |
+| `0x10`–`0x5F`   | **80-byte BATINFO profile.** Until it is written, SoC reads 0 % |
 
 That mV conversion and the 80-byte profile window are the two facts a datasheet
 would normally supply, and both are now corroborated by two independent code
@@ -167,7 +168,7 @@ actual cell** — and none of those can be answered from code.
 2. **LCSC HTML storefront** `https://www.lcsc.com/search?q=CW2017` with UA
    `WhatsApp/2.23.20.0` — the JSON API 403s but the HTML page returned 200 and
    was not mined.
-3. **A CW2015 datasheet as a proxy.** CW2015 *is* catalogued. Its register map is
+3. **A CW2015 datasheet as a proxy.** CW2015 _is_ catalogued. Its register map is
    likely close, and the differences would themselves be informative — but
    **a proxy must never be recorded as this part's datasheet.**
 4. Ask the FreeInk authors, who wrote a working driver and presumably had

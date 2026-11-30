@@ -11,18 +11,18 @@ arithmetic and the full "not measured" list are in
 Module-level only, and **all vendor claims with no published method** — no instrument, no sample
 count, no clock or radio state, no ambient temperature.
 
-| Workload | Stamp-S3 (v1.0) | Stamp-S3A (v1.1) | Δ |
-|---|---|---|---|
-| Sleep, `VIN_5V` | 310.89 µA | **6.84 µA** | **−97.8 %** |
-| Sleep, USB-C | 400.67 µA | **88.82 µA** | −77.8 % |
-| Standby, `VIN_5V` | 33.56 mA | **25.53 mA** | −23.9 % |
-| Standby, USB-C | 33.04 mA | **25.54 mA** | −22.7 % |
-| **Board standby (latched off, battery)** | **38.4 µA** | **38.4 µA** | **unchanged** |
+| Workload                                 | Stamp-S3 (v1.0) | Stamp-S3A (v1.1) | Δ             |
+| ---------------------------------------- | --------------- | ---------------- | ------------- |
+| Sleep, `VIN_5V`                          | 310.89 µA       | **6.84 µA**      | **−97.8 %**   |
+| Sleep, USB-C                             | 400.67 µA       | **88.82 µA**     | −77.8 %       |
+| Standby, `VIN_5V`                        | 33.56 mA        | **25.53 mA**     | −23.9 %       |
+| Standby, USB-C                           | 33.04 mA        | **25.54 mA**     | −22.7 %       |
+| **Board standby (latched off, battery)** | **38.4 µA**     | **38.4 µA**      | **unchanged** |
 
 ## 2. The important row is the last one
 
-**The board's own standby figure did not change.** M5Stack quotes `DC 4.2 V @ 38.4 µA` on *both*
-product pages, unchanged, while the module figures on the same pages *did* change.
+**The board's own standby figure did not change.** M5Stack quotes `DC 4.2 V @ 38.4 µA` on _both_
+product pages, unchanged, while the module figures on the same pages _did_ change.
 
 That is internally consistent and worth understanding: the DinMeter **cuts the battery with a
 latch** (GPIO46 → `Q4` → the `Q3`/`Q6` power path) rather than putting the SoC to sleep. In the
@@ -42,11 +42,11 @@ headline "−98 % sleep current" suggests.
 
 Bundled cell: 250 mA·h.
 
-| Mode | v1.0 | v1.1 |
-|---|---|---|
-| Continuously awake, radio up | 33.56 mA → **≈ 7.4 h** | 25.53 mA → **≈ 9.8 h** |
-| Latched off between RTC wakes | 38.4 µA → ≈ 271 days | 38.4 µA → **≈ 271 days (same)** |
-| 10 s awake per minute | ≈ 5.6 mA → ≈ 1.9 days | ≈ 4.3 mA → ≈ 2.4 days |
+| Mode                          | v1.0                   | v1.1                            |
+| ----------------------------- | ---------------------- | ------------------------------- |
+| Continuously awake, radio up  | 33.56 mA → **≈ 7.4 h** | 25.53 mA → **≈ 9.8 h**          |
+| Latched off between RTC wakes | 38.4 µA → ≈ 271 days   | 38.4 µA → **≈ 271 days (same)** |
+| 10 s awake per minute         | ≈ 5.6 mA → ≈ 1.9 days  | ≈ 4.3 mA → ≈ 2.4 days           |
 
 `inferred` from vendor figures ÷ nominal capacity. Ignores ageing, the 3.0 V cut-off, converter
 efficiency at low load and wake inrush. **Do not design to these.**
@@ -56,10 +56,10 @@ change at all to standby**.
 
 ## 4. What is claimed but unmeasured
 
-| Claim | Source | Status |
-|---|---|---|
-| *"Optimized antenna design with better signal reception"* | Stamp-S3A page | **No dBi, no RSSI, no method.** The schematics do show a real topology change (3 → 6 matching positions plus a `CHIP_PU` filter, and `PROANT440` no longer named), so *something* was done — but whether it helps, and by how much, is unknown |
-| ST7789P3 performs like ST7789V2 | inferred | **Unverified** — no datasheet exists |
+| Claim                                                     | Source         | Status                                                                                                                                                                                                                                         |
+| --------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| _"Optimized antenna design with better signal reception"_ | Stamp-S3A page | **No dBi, no RSSI, no method.** The schematics do show a real topology change (3 → 6 matching positions plus a `CHIP_PU` filter, and `PROANT440` no longer named), so _something_ was done — but whether it helps, and by how much, is unknown |
+| ST7789P3 performs like ST7789V2                           | inferred       | **Unverified** — no datasheet exists                                                                                                                                                                                                           |
 
 The antenna claim matters more here than it would elsewhere: the DinMeter is designed to be
 installed **behind a panel**, often in a metal cabinet, which is the worst RF case. A real link-

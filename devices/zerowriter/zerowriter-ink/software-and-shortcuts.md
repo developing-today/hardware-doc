@@ -7,7 +7,7 @@ The main application is **not published as source** ([`gaps-and-conflicts.md` §
 
 ## "Zerowriter Core" is the Ink's software, not just the Fold's
 
-The [Zerowriter Fold](../zerowriter-fold/README.md) page describes Core as the platform "releasing as open source in the coming months", which left open whether it also covered the Ink. **It does.** The blog post *"Zerowriter Core 1.1 Update"* (2025-12-23) is explicitly an Ink update:
+The [Zerowriter Fold](../zerowriter-fold/README.md) page describes Core as the platform "releasing as open source in the coming months", which left open whether it also covered the Ink. **It does.** The blog post _"Zerowriter Core 1.1 Update"_ (2025-12-23) is explicitly an Ink update:
 
 > Now that Zerowriter Ink is finally out in the wild, I am happy to announce the first major update to **Zerowriter Core**. This is a significant update and addresses a lot of shortcomings with the software that shipped on **every first batch Zerowriter Ink**. I recommend updating yours.
 
@@ -15,27 +15,27 @@ So Core is the shared application across both products. The open-source release 
 
 ⚠ **Two independent version numbering schemes are in play** and they do not obviously reconcile:
 
-| Scheme | Values seen | Where |
-|---|---|---|
-| **Core** | 1.1 (2025-12-23) | Blog |
+| Scheme          | Values seen                 | Where                                                                  |
+| --------------- | --------------------------- | ---------------------------------------------------------------------- |
+| **Core**        | 1.1 (2025-12-23)            | Blog                                                                   |
 | **SD firmware** | 1.24, 1.25, 1.27, 1.28, 1.3 | `firmware_releases/` + repo README ("current public firmware is 1.30") |
 
 Whether "Core 1.1" corresponds to one of the SD releases, or numbers the platform separately, is **not stated**. Do not assume Core 1.1 < SD 1.24.
 
 ## Release timeline
 
-| Date | Event |
-|---|---|
-| 2024-10-17 | Crowd Supply campaign funded (491 %, 585 backers) |
-| 2025-09-02 | User Guide published |
-| 2025-09-04 | Shortcut Keys Reference published |
-| **2025-10-10** | **"Zerowriter Ink Is Shipping!"** — direct orders |
-| 2025-12-23 | **Zerowriter Core 1.1** — first major update |
-| **2026-01-17** | Crowd Supply: "First Shipments and Resources to Get Started" |
-| 2026-02-09 | Crowd Supply: "Progress Report, New Improvements" |
-| 2026-04-15 | Crowd Supply: "More Orders Fulfilled Plus a Pre-Launch Announcement" |
-| 2026-05-21 | Crowd Supply: "Shipping Status and the Latest Developments" |
-| 2026-05-30 | "In The News" — Fold press roundup |
+| Date           | Event                                                                |
+| -------------- | -------------------------------------------------------------------- |
+| 2024-10-17     | Crowd Supply campaign funded (491 %, 585 backers)                    |
+| 2025-09-02     | User Guide published                                                 |
+| 2025-09-04     | Shortcut Keys Reference published                                    |
+| **2025-10-10** | **"Zerowriter Ink Is Shipping!"** — direct orders                    |
+| 2025-12-23     | **Zerowriter Core 1.1** — first major update                         |
+| **2026-01-17** | Crowd Supply: "First Shipments and Resources to Get Started"         |
+| 2026-02-09     | Crowd Supply: "Progress Report, New Improvements"                    |
+| 2026-04-15     | Crowd Supply: "More Orders Fulfilled Plus a Pre-Launch Announcement" |
+| 2026-05-21     | Crowd Supply: "Shipping Status and the Latest Developments"          |
+| 2026-05-30     | "In The News" — Fold press roundup                                   |
 
 Direct orders shipped in **October 2025**, roughly three months ahead of Crowd Supply backers (**January 2026**). Anyone reconciling the two channels' dates should expect that offset.
 
@@ -43,52 +43,52 @@ Direct orders shipped in **October 2025**, roughly three months ahead of Crowd S
 
 ## Keyboard shortcuts
 
-From *"Shortcut Keys Reference"* (2025-09-04).
+From _"Shortcut Keys Reference"_ (2025-09-04).
 
 ### Navigation
 
-| Shortcut | Action |
-|---|---|
+| Shortcut            | Action                      |
+| ------------------- | --------------------------- |
 | `CTRL + LEFT/RIGHT` | Jump to start / end of line |
-| `ALT + LEFT/RIGHT` | Jump between words |
-| `CTRL+ALT+UP` | Go to start of document |
-| `CTRL+ALT+DOWN` | Go to end of document |
+| `ALT + LEFT/RIGHT`  | Jump between words          |
+| `CTRL+ALT+UP`       | Go to start of document     |
+| `CTRL+ALT+DOWN`     | Go to end of document       |
 
 ### Editing
 
-| Shortcut | Action |
-|---|---|
-| `CTRL+BACKSPACE` | Delete word |
-| `ALT+BACKSPACE` | Delete forward (the "Delete" key a 60 % layout lacks) |
-| `CTRL+ALT+BACKSPACE` | Delete word forward |
-| `CTRL+C` / `CTRL+X` / `CTRL+V` | Copy / Cut / Paste |
+| Shortcut                       | Action                                                |
+| ------------------------------ | ----------------------------------------------------- |
+| `CTRL+BACKSPACE`               | Delete word                                           |
+| `ALT+BACKSPACE`                | Delete forward (the "Delete" key a 60 % layout lacks) |
+| `CTRL+ALT+BACKSPACE`           | Delete word forward                                   |
+| `CTRL+C` / `CTRL+X` / `CTRL+V` | Copy / Cut / Paste                                    |
 
 ### Files
 
-| Shortcut | Action |
-|---|---|
+| Shortcut | Action                                                                                            |
+| -------- | ------------------------------------------------------------------------------------------------- |
 | `CTRL+S` | Save current file — **also "Save As"**: highlight a word and press `CTRL+S` to name the file that |
-| `CTRL+N` | Save current file, open a new one |
-| `CTRL+D` | Duplicate current file |
-| `CTRL+F` | Force save to **failsafe** |
-| `CTRL+B` | Bookmark menu (Editor Mode) |
-| `CTRL+Q` | **Generate QR code** — the phone transfer path |
+| `CTRL+N` | Save current file, open a new one                                                                 |
+| `CTRL+D` | Duplicate current file                                                                            |
+| `CTRL+F` | Force save to **failsafe**                                                                        |
+| `CTRL+B` | Bookmark menu (Editor Mode)                                                                       |
+| `CTRL+Q` | **Generate QR code** — the phone transfer path                                                    |
 
 ### Display and modes
 
-| Shortcut | Action |
-|---|---|
-| `CTRL+R` | **Refresh e-paper screen** — clears accumulated ghosting |
-| `CTRL+M` | Switch mode: Standard ↔ Draft |
+| Shortcut | Action                                                            |
+| -------- | ----------------------------------------------------------------- |
+| `CTRL+R` | **Refresh e-paper screen** — clears accumulated ghosting          |
+| `CTRL+M` | Switch mode: Standard ↔ Draft                                    |
 | `CTRL+G` | Start a writing-goal session (type a number, highlight it, press) |
-| `CTRL+L` | Sleep |
+| `CTRL+L` | Sleep                                                             |
 
 ### Hotswap slots (Core 1.1)
 
-| Shortcut | Action |
-|---|---|
+| Shortcut         | Action                                |
+| ---------------- | ------------------------------------- |
 | `CTRL+ALT+(1–9)` | Assign current file to a hotswap slot |
-| `CTRL+(1–9)` | Jump to that slot |
+| `CTRL+(1–9)`     | Jump to that slot                     |
 
 `ALT+BACKSPACE` for forward-delete is the notable one: a 60 % layout has no dedicated Delete key, and this is how it is recovered.
 
@@ -114,12 +114,12 @@ Bug fixes in 1.1, quoted because they indicate what was broken on first-batch un
 
 `utils/USB_Send.html` in the repository is a **WebSerial** page that receives files from the device.
 
-| | |
-|---|---|
-| Baud | **115200** |
+|           |                                                                                                     |
+| --------- | --------------------------------------------------------------------------------------------------- |
+| Baud      | **115200**                                                                                          |
 | Direction | **Device → host only.** You press "Send" on the Zerowriter; the current file arrives in the browser |
-| Transport | USB via the CH340; **Bluetooth not supported** |
-| Output | Plain text, with a "Copy to Clipboard" button |
+| Transport | USB via the CH340; **Bluetooth not supported**                                                      |
+| Output    | Plain text, with a "Copy to Clipboard" button                                                       |
 
 An in-page note explains the baud choice:
 

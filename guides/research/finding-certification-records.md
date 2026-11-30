@@ -2,7 +2,7 @@
 
 **Created 2026-09-11.** Method guide for source class **3** in
 [`.agents/skills/hardware-device-research/SKILL.md`](../../.agents/skills/hardware-device-research/SKILL.md)
-§3 — *standards bodies and certification/regulatory databases*.
+§3 — _standards bodies and certification/regulatory databases_.
 
 Everything below was **live-probed on 2026-09-11** from this host. Every URL template carries a
 measured status code. Two controls — one positive, one negative — are run and recorded, because
@@ -13,17 +13,17 @@ measured status code. Two controls — one positive, one negative — are run an
 ## 0. Why this guide exists
 
 A seven-session sweep searched for Xteink certification records, found none, and wrote that
-"no external CE/FCC marking exists on the devices at all". It then honestly added: *"No positive
-control was run, so the absence is weaker evidence than it looks."*
+"no external CE/FCC marking exists on the devices at all". It then honestly added: _"No positive
+control was run, so the absence is weaker evidence than it looks."_
 
 It was right to worry. **Xteink holds FCC grantee code `2BTR9` with five granted FCC IDs.**
 The search method, not the world, was at fault.
 
 Two distinct failures produced that result, and both are common:
 
-1. **No control.** If your search returns nothing for a device that *is* certified, you cannot
+1. **No control.** If your search returns nothing for a device that _is_ certified, you cannot
    tell "not certified" from "search broken". You must prove the method finds a known-good
-   record *in the same run*.
+   record _in the same run_.
 2. **Conflating two claims.** "No mark visible in a product photo" and "no certification grant
    exists" are different propositions with different evidence. A device may legally carry an
    **e-label** in software instead of a printed mark (47 CFR §2.935). Never let one stand in for
@@ -52,17 +52,17 @@ probe 2ZZZZNOSUCHGRANTEE     # invented grantee
 
 Measured 2026-09-11 (`logs/fcc-controls.txt` in the scratch dir; status: `executed-success`):
 
-| ID probed | HTTP | Bytes | Verdict | Role |
-|---|---|---|---|---|
-| `2AC7Z-ESPS3WROOM1` | **200** | 75 066 | granted | **positive** — ESP32-S3-WROOM-1 |
-| `2AC7Z-ESPS3WROOM1U` | **200** | 31 810 | granted | **positive** — U.FL variant |
-| `2AN3WM5CARDPUTER` | **200** | 30 445 | granted | **positive** |
-| `2BTR9-XTEINKX4` | **200** | 22 648 | granted | **positive** |
-| `2AN3WM5CARDPUTERZERO` | **404** | 8 981 | absent | **negative** — invented |
-| `2ASYE-T-DISPLAY-K230` | **404** | 9 005 | absent | **negative** — invented |
-| `2AN3WM5CAPLORA868` | **404** | 8 930 | absent | **negative** — invented sibling of a real ID |
-| `2AC7Z-ESPZZ9NOTREAL` | **404** | 8 965 | absent | **negative** — invented under a real grantee |
-| `2ZZZZNOSUCHGRANTEE` | **404** | 8 599 | absent | **negative** — invented grantee |
+| ID probed              | HTTP    | Bytes  | Verdict | Role                                         |
+| ---------------------- | ------- | ------ | ------- | -------------------------------------------- |
+| `2AC7Z-ESPS3WROOM1`    | **200** | 75 066 | granted | **positive** — ESP32-S3-WROOM-1              |
+| `2AC7Z-ESPS3WROOM1U`   | **200** | 31 810 | granted | **positive** — U.FL variant                  |
+| `2AN3WM5CARDPUTER`     | **200** | 30 445 | granted | **positive**                                 |
+| `2BTR9-XTEINKX4`       | **200** | 22 648 | granted | **positive**                                 |
+| `2AN3WM5CARDPUTERZERO` | **404** | 8 981  | absent  | **negative** — invented                      |
+| `2ASYE-T-DISPLAY-K230` | **404** | 9 005  | absent  | **negative** — invented                      |
+| `2AN3WM5CAPLORA868`    | **404** | 8 930  | absent  | **negative** — invented sibling of a real ID |
+| `2AC7Z-ESPZZ9NOTREAL`  | **404** | 8 965  | absent  | **negative** — invented under a real grantee |
+| `2ZZZZNOSUCHGRANTEE`   | **404** | 8 599  | absent  | **negative** — invented grantee              |
 
 4/4 positive → 200. 5/5 negative → 404. **The discriminator is the HTTP status code, cleanly
 separated.** Now — and only now — a 404 means something.
@@ -93,19 +93,19 @@ curl -s -A 'curl/8.5.0' 'https://fccid.io/search?q=LilyGO'
 curl -sL -A 'curl/8.5.0' 'https://fccid.io/2ASYE' -o grantee.html
 ```
 
-Search the **legal entity name**, not the brand. LilyGO's filings are all under *Shenzhen Xin
-Yuan Electronic Technology Co., Ltd.*; Xteink's are under *Shenzhen Xiaohu Xingtong Technology
-Co., Ltd.* A brand-name search happened to work for both here, but only because fccid.io indexes
+Search the **legal entity name**, not the brand. LilyGO's filings are all under _Shenzhen Xin
+Yuan Electronic Technology Co., Ltd._; Xteink's are under _Shenzhen Xiaohu Xingtong Technology
+Co., Ltd._ A brand-name search happened to work for both here, but only because fccid.io indexes
 product names as well.
 
 Grantee codes established 2026-09-11:
 
-| Brand | Legal applicant | Grantee | Registered | IDs |
-|---|---|---|---|---|
-| **M5Stack** | M5Stack Technology Co.,Ltd | **`2AN3W`** | 2017-10-23 | 59 |
-| **LilyGO** | Shenzhen Xin Yuan Electronic Technology Co., Ltd. | **`2ASYE`** | 2019-04-05 | 33 |
-| **Espressif** | ESPRESSIF SYSTEMS (SHANGHAI) CO., LTD | **`2AC7Z`** | 2014-09-15 | 78–80 |
-| **Xteink** | Shenzhen Xiaohu Xingtong Technology Co., Ltd. | **`2BTR9`** | 2025-12-21 | 5 |
+| Brand         | Legal applicant                                   | Grantee     | Registered | IDs   |
+| ------------- | ------------------------------------------------- | ----------- | ---------- | ----- |
+| **M5Stack**   | M5Stack Technology Co.,Ltd                        | **`2AN3W`** | 2017-10-23 | 59    |
+| **LilyGO**    | Shenzhen Xin Yuan Electronic Technology Co., Ltd. | **`2ASYE`** | 2019-04-05 | 33    |
+| **Espressif** | ESPRESSIF SYSTEMS (SHANGHAI) CO., LTD             | **`2AC7Z`** | 2014-09-15 | 78–80 |
+| **Xteink**    | Shenzhen Xiaohu Xingtong Technology Co., Ltd.     | **`2BTR9`** | 2025-12-21 | 5     |
 
 Parse the grantee page with:
 
@@ -115,7 +115,7 @@ pat = re.compile(
   r'<td data-label="Product / Type">(.*?)<br>(.*?)</td></tr>', re.S)
 ```
 
-**Trap:** the grantee page header for `2BTR9` says *"6 FCC IDs"* but the table lists **5**, and
+**Trap:** the grantee page header for `2BTR9` says _"6 FCC IDs"_ but the table lists **5**, and
 only 5 `href`s exist. The headline count and the table disagree. Trust the table; report the
 discrepancy.
 
@@ -129,29 +129,29 @@ grantees above fit on one page.
 
 Measured 2026-09-11, browser UA unless noted.
 
-| Database | URL | HTTP | Login? | Verdict |
-|---|---|---|---|---|
-| **fccid.io** (FCC mirror) | `https://fccid.io/<ID>` | **200** *(with `curl` UA — see §4)* | no | ✅ **the workhorse** |
-| FCC official EA search | `https://apps.fcc.gov/oetcf/eas/reports/GenericSearch.cfm` | **403** | n/a | ❌ blocked to all 5 UAs |
-| FCC official EA landing | `https://www.fcc.gov/oet/ea/fccid` | **403** | n/a | ❌ blocked to all 5 UAs |
-| FCC attachment endpoint | `https://apps.fcc.gov/eas/GetApplicationAttachment.html?id=N` | **403** | n/a | ❌ blocked |
-| FCC open data | `https://opendata.fcc.gov/resource/kfc9-pnvf.json` | **404** | no | ❌ EAS is not published there under that ID |
-| fcc.report (mirror) | `https://fcc.report/FCC-ID/<ID>` | **403** | n/a | ❌ blocked to all 5 UAs |
-| **Japan MIC 技適** | `https://www.tele.soumu.go.jp/giteki/SearchServlet?pageID=js01` | **200** | no | ✅ reachable; form-driven, not probed further |
-| Japan MIC (English) | `https://www.tele.soumu.go.jp/e/index.htm` | **200** | no | ✅ reachable |
-| China CCC (CNCA) | `https://www.cnca.gov.cn/` | **200** | no | ⚠ portal reachable; the searchable CCC register was not reached |
-| China MIIT | `https://www.miit.gov.cn/` | **200** | no | ⚠ portal only |
-| **China SRRC** | `https://wireless.miit.gov.cn/`, `https://www.srrccn.org/` | **000** | n/a | ❌ **connection failed** — no SRRC lookup achieved |
-| ISED Canada REL | `https://sms-sgs.ic.gc.ca/equipmentSearch/searchRadioEquipments?lang=en` | **503** | no | ❌ service unavailable at probe time; retry |
-| ISED CEB | `https://ised-isde.canada.ca/site/certification-engineering-bureau/en` | **200** | no | ✅ landing only |
-| UKCA | `https://www.gov.uk/guidance/using-the-ukca-marking` | **200** | no | ℹ️ **guidance only. There is no UKCA database.** |
+| Database                  | URL                                                                      | HTTP                                | Login? | Verdict                                                          |
+| ------------------------- | ------------------------------------------------------------------------ | ----------------------------------- | ------ | ---------------------------------------------------------------- |
+| **fccid.io** (FCC mirror) | `https://fccid.io/<ID>`                                                  | **200** _(with `curl` UA — see §4)_ | no     | ✅ **the workhorse**                                             |
+| FCC official EA search    | `https://apps.fcc.gov/oetcf/eas/reports/GenericSearch.cfm`               | **403**                             | n/a    | ❌ blocked to all 5 UAs                                          |
+| FCC official EA landing   | `https://www.fcc.gov/oet/ea/fccid`                                       | **403**                             | n/a    | ❌ blocked to all 5 UAs                                          |
+| FCC attachment endpoint   | `https://apps.fcc.gov/eas/GetApplicationAttachment.html?id=N`            | **403**                             | n/a    | ❌ blocked                                                       |
+| FCC open data             | `https://opendata.fcc.gov/resource/kfc9-pnvf.json`                       | **404**                             | no     | ❌ EAS is not published there under that ID                      |
+| fcc.report (mirror)       | `https://fcc.report/FCC-ID/<ID>`                                         | **403**                             | n/a    | ❌ blocked to all 5 UAs                                          |
+| **Japan MIC 技適**        | `https://www.tele.soumu.go.jp/giteki/SearchServlet?pageID=js01`          | **200**                             | no     | ✅ reachable; form-driven, not probed further                    |
+| Japan MIC (English)       | `https://www.tele.soumu.go.jp/e/index.htm`                               | **200**                             | no     | ✅ reachable                                                     |
+| China CCC (CNCA)          | `https://www.cnca.gov.cn/`                                               | **200**                             | no     | ⚠ portal reachable; the searchable CCC register was not reached |
+| China MIIT                | `https://www.miit.gov.cn/`                                               | **200**                             | no     | ⚠ portal only                                                   |
+| **China SRRC**            | `https://wireless.miit.gov.cn/`, `https://www.srrccn.org/`               | **000**                             | n/a    | ❌ **connection failed** — no SRRC lookup achieved               |
+| ISED Canada REL           | `https://sms-sgs.ic.gc.ca/equipmentSearch/searchRadioEquipments?lang=en` | **503**                             | no     | ❌ service unavailable at probe time; retry                      |
+| ISED CEB                  | `https://ised-isde.canada.ca/site/certification-engineering-bureau/en`   | **200**                             | no     | ✅ landing only                                                  |
+| UKCA                      | `https://www.gov.uk/guidance/using-the-ukca-marking`                     | **200**                             | no     | ℹ️ **guidance only. There is no UKCA database.**                 |
 
 ### On UKCA and CE: there is no database to search
 
 This trips people up. **CE/UKCA are self-declaration regimes.** No public register of conformity
 exists for either. The only primary artifact is the manufacturer's own **Declaration of
 Conformity (DoC)**, published at the vendor's discretion. If the vendor does not publish one,
-there is nothing to find and *that is the finding*.
+there is nothing to find and _that is the finding_.
 
 Checked 2026-09-11, all **404**:
 
@@ -170,13 +170,13 @@ means a DoC legally exists; it simply is not published.
 `AGENTS.md` teaches: plain request first, then a browser UA, then bot UAs. **On fccid.io that
 ladder is backwards.**
 
-| UA | `fccid.io/` | `fccid.io/2AN3W` | `fccid.io/search?q=…` |
-|---|---|---|---|
-| `Chrome/131.0.0.0` (browser) | 200 | **403** | **403** |
-| `WhatsApp/2.23.20.0` | 200 | **200** | **200** |
-| `ChatGPT-User/1.0` | 200 | **200** | **200** |
-| `ClaudeBot/1.0` | 200 | **200** | **200** |
-| `curl/8.5.0` | 200 | **200** | **200** |
+| UA                           | `fccid.io/` | `fccid.io/2AN3W` | `fccid.io/search?q=…` |
+| ---------------------------- | ----------- | ---------------- | --------------------- |
+| `Chrome/131.0.0.0` (browser) | 200         | **403**          | **403**               |
+| `WhatsApp/2.23.20.0`         | 200         | **200**          | **200**               |
+| `ChatGPT-User/1.0`           | 200         | **200**          | **200**               |
+| `ClaudeBot/1.0`              | 200         | **200**          | **200**               |
+| `curl/8.5.0`                 | 200         | **200**          | **200**               |
 
 The 403 is a **Cloudflare managed challenge** (`Security check`, `cType: 'managed'`,
 `cZone: 'fccid.io'`) requiring JS and cookies. Cookie jars and `Accept`/`Accept-Language` headers
@@ -185,7 +185,7 @@ do not help. The honest `curl/8.5.0` UA passes.
 Note also that the **root** page returns 200 to everything, so a reachability probe against
 `https://fccid.io/` alone reports "site is up" and tells you nothing. **Probe a deep path.**
 
-Per `AGENTS.md` rule 6: a 200 obtained this way is a *retrieval* result only. It is not evidence
+Per `AGENTS.md` rule 6: a 200 obtained this way is a _retrieval_ result only. It is not evidence
 that the resource behaves this way for ordinary clients, and it must not be used to bypass
 authentication or access control. These are public records with no access control; the block is
 anti-scraping, not authorisation.
@@ -228,17 +228,17 @@ Run 2026-09-11 over 26 filings: **~170 PDFs, 198 MB, 0 failures, 0 type mismatch
 
 ### Which exhibit types are worth the bytes
 
-| Type | Value | Note |
-|---|---|---|
-| **Internal Photos** | ⭐⭐⭐ | The teardown. Board top/bottom, shields off, connectors, battery labels |
-| **ID Label/Location Info** | ⭐⭐⭐ | **Shows other jurisdictions' marks** — CE, UKCA, WEEE, IC, 技適 |
-| External Photos | ⭐⭐ | Enclosure, ports, dimensions against a ruler |
-| Test Report | ⭐⭐ | Antenna gain, conducted power, exact frequency edges |
-| RF Exposure Info | ⭐ | Separation distance, SAR/MPE |
-| Users Manual | ⭐ | Sometimes a pre-release manual not on the vendor site |
-| **Schematics** | — | **Essentially always withheld.** See below |
-| **Block Diagram** | — | Essentially always withheld |
-| **Operational Description** | — | Essentially always withheld |
+| Type                        | Value  | Note                                                                    |
+| --------------------------- | ------ | ----------------------------------------------------------------------- |
+| **Internal Photos**         | ⭐⭐⭐ | The teardown. Board top/bottom, shields off, connectors, battery labels |
+| **ID Label/Location Info**  | ⭐⭐⭐ | **Shows other jurisdictions' marks** — CE, UKCA, WEEE, IC, 技適         |
+| External Photos             | ⭐⭐   | Enclosure, ports, dimensions against a ruler                            |
+| Test Report                 | ⭐⭐   | Antenna gain, conducted power, exact frequency edges                    |
+| RF Exposure Info            | ⭐     | Separation distance, SAR/MPE                                            |
+| Users Manual                | ⭐     | Sometimes a pre-release manual not on the vendor site                   |
+| **Schematics**              | —      | **Essentially always withheld.** See below                              |
+| **Block Diagram**           | —      | Essentially always withheld                                             |
+| **Operational Description** | —      | Essentially always withheld                                             |
 
 ### Confidentiality: what you will and will not get
 
@@ -249,11 +249,11 @@ Description.** Do not plan on getting a schematic out of the FCC. Plan on gettin
 **Short-term confidentiality is different and it expires.** Three Xteink filings withhold
 photographs until a stated date:
 
-| Filing | Withheld | Released on |
-|---|---|---|
-| `2BTR9-X4PRO` | Internal Photos, Test Setup Photos, Users Manual | **2026-12-12** |
-| `2BTR9-X4C` | Internal + **External** Photos, Test Setup Photos, Users Manual | **2027-01-16** |
-| `2BTR9-X4L` | Internal Photos, Test Setup Photos, Users Manual | **2027-02-09** |
+| Filing        | Withheld                                                        | Released on    |
+| ------------- | --------------------------------------------------------------- | -------------- |
+| `2BTR9-X4PRO` | Internal Photos, Test Setup Photos, Users Manual                | **2026-12-12** |
+| `2BTR9-X4C`   | Internal + **External** Photos, Test Setup Photos, Users Manual | **2027-01-16** |
+| `2BTR9-X4L`   | Internal Photos, Test Setup Photos, Users Manual                | **2027-02-09** |
 
 **These dates are diary entries.** The Xteink X4 Pro currently has no public teardown anywhere;
 on 2026-12-12 it will have one. Record the date in the device record rather than concluding "no
@@ -297,7 +297,7 @@ was legible at 944×708) but a 2 × 2 mm DFN regulator marking was **not** legib
 ## 6. Per-product checklist
 
 1. **Controls.** One positive, one negative, same session, record both status codes.
-2. **Grantee code** via company search on the *legal entity* name.
+2. **Grantee code** via company search on the _legal entity_ name.
 3. **Enumerate the whole grantee** — dump every ID, date and product name to a file.
 4. **Match products to IDs by name and date**, not by guessing product codes.
    A missing product is now a real absence, because step 1 proved the method works.

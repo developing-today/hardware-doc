@@ -67,13 +67,13 @@ and this repository also validates ESP-IDF 5.5; see the Component Manager's
 
 ## Product-local or example-local components
 
-| Component | Current reason to keep it local |
-| --- | --- |
-| `examples/esp-idf/05_sdmmc/components/sd_card` | Example-specific SD test helper and GPIO test routines |
-| `examples/esp-idf/08_lvgl_demo_v9/components/bsp_extra` | Board/demo glue around audio and display integration |
-| `examples/esp-idf/10_mp4_player/components/esp_extractor` | Espressif extractor integration with target-specific prebuilt libraries used by this example |
-| `examples/esp-idf/11_esp_brookesia_phone/components/brookesia_app_squareline_demo` | Example application composition |
-| `examples/esp-idf/12_usb_extend_screen/components/bsp_extra` | USB/display example-specific board glue |
+| Component                                                                          | Current reason to keep it local                                                              |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `examples/esp-idf/05_sdmmc/components/sd_card`                                     | Example-specific SD test helper and GPIO test routines                                       |
+| `examples/esp-idf/08_lvgl_demo_v9/components/bsp_extra`                            | Board/demo glue around audio and display integration                                         |
+| `examples/esp-idf/10_mp4_player/components/esp_extractor`                          | Espressif extractor integration with target-specific prebuilt libraries used by this example |
+| `examples/esp-idf/11_esp_brookesia_phone/components/brookesia_app_squareline_demo` | Example application composition                                                              |
+| `examples/esp-idf/12_usb_extend_screen/components/bsp_extra`                       | USB/display example-specific board glue                                                      |
 
 The `firmware/brookesia/components/` tree is a separate maintained firmware
 surface. Its BSP consumer is also pinned to `3.0.1`; its `3_4c` and `4c`

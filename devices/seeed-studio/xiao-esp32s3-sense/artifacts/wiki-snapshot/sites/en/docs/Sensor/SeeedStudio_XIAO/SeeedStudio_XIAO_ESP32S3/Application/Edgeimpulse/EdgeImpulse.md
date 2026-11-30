@@ -8,8 +8,8 @@ slug: /edgeimpulse
 last_update:
   date: 08/09/2023
   author: Salman
-createdAt: '2023-07-25'
-updatedAt: '2025-10-11'
+createdAt: "2023-07-25"
+updatedAt: "2025-10-11"
 url: https://wiki.seeedstudio.com/edgeimpulse/
 ---
 
@@ -22,6 +22,7 @@ Edge Impulse is the leading development platform for machine learning on edge de
 <div style={{textAlign:'center'}}><img src="https://raw.githubusercontent.com/MakerGram/workshops/main/docs/tiny-ml-workshop/img/edgeimpulse/EI_homepage.png" style={{width:1000, height:'auto'}}/></div>
 
 With EdgeImpulse we can
+
 - Collect dataset from the device direclty
 - Collect dataset from other source like .zip file, via api or other third party cloud ingestion
 - Create test and train data and put them in different lables
@@ -70,7 +71,7 @@ Makesure to select the right board and correct port before uploading.
 
 We're also moving forward in parallel with making some Edge Impulse exported Arduino libraries that have been verified and edited to work directly with XIAO ESP32S3 Sense. When we are using the Libraries, we have more control in our program and we can make decisions.
 
-- [Speech keyword recognition (Yes & No) Arduino Library](https://github.com/salmanfarisvp/TinyML/raw/main/XIAO-esp32-S3-Sense/KeyWordSpotting(KWS)/src/lib/XIAO_Esp32_KWS_inferencing.zip)
+- [Speech keyword recognition (Yes & No) Arduino Library](<https://github.com/salmanfarisvp/TinyML/raw/main/XIAO-esp32-S3-Sense/KeyWordSpotting(KWS)/src/lib/XIAO_Esp32_KWS_inferencing.zip>)
 - [Fruit identification (apples, bananas, grapes) Arduino Library](https://files.seeedstudio.com/wiki/tinyml-topic/res/xiao-esp32s3-fruits-classify_inferencing.zip)
 
 ### How to use the Edge Impulse Arduino Libraries
@@ -91,7 +92,7 @@ It's like a generic arduino library, we need to install it on Arduino IDE first 
 
 #### Step 1. Downaload KWS Demo libray
 
-Download [Speech keyword recognition (Yes & No) Arduino Library](https://github.com/salmanfarisvp/TinyML/raw/main/XIAO-esp32-S3-Sense/KeyWordSpotting(KWS)/src/lib/XIAO_esp32S3_YesNo_inferencing.zip)  library as .Zip.
+Download [Speech keyword recognition (Yes & No) Arduino Library](<https://github.com/salmanfarisvp/TinyML/raw/main/XIAO-esp32-S3-Sense/KeyWordSpotting(KWS)/src/lib/XIAO_esp32S3_YesNo_inferencing.zip>) library as .Zip.
 
 #### Step 2. Add ZIP Library to Arduino IDE
 
@@ -383,7 +384,7 @@ void loop() {
 
 ```
 
-Copy the above code or download from [here](https://github.com/salmanfarisvp/TinyML/blob/main/XIAO-esp32-S3-Sense/KeyWordSpotting(KWS)/src/XIAO_esp32_s3_sense_kWS_Yes_No.ino) and then upload the code to the XIAO.
+Copy the above code or download from [here](<https://github.com/salmanfarisvp/TinyML/blob/main/XIAO-esp32-S3-Sense/KeyWordSpotting(KWS)/src/XIAO_esp32_s3_sense_kWS_Yes_No.ino>) and then upload the code to the XIAO.
 
 ```cpp
  // print the predictions
@@ -413,13 +414,14 @@ Copy the above code or download from [here](https://github.com/salmanfarisvp/Tin
 ```
 
 In the above code, we can see where did make the decisions to **TURN ON** the **LED**, and **OFF** it. We can also put other logic here and make KWS to control our projects.
+
 <hr></hr>
 
 ### Fruit identification (apples, bananas, grapes) Arduino Library
 
 #### Step 1. Downaload Fruit identification libray
 
-Download [Fruit identification (apples, bananas, grapes) Arduino Library](https://files.seeedstudio.com/wiki/tinyml-topic/res/xiao-esp32s3-fruits-classify_inferencing.zip)  library as .Zip.
+Download [Fruit identification (apples, bananas, grapes) Arduino Library](https://files.seeedstudio.com/wiki/tinyml-topic/res/xiao-esp32s3-fruits-classify_inferencing.zip) library as .Zip.
 
 #### Step 2. Add ZIP Library to Arduino IDE
 

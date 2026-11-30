@@ -2,12 +2,11 @@
 
 important update: raspberry pi OS has changed GPIO support, so it is important you use archived versions of the OS: https://github.com/zerowriter/zerowriter1/issues/26#issuecomment-2466903737
 
-----------
+---
 
 Zerowriter Ink (all-in-one device) is now available: https://www.crowdsupply.com/zerowriter/zerowriter-ink
 
-Interest form / survey for potential future products: https://forms.gle/8dZwQsYdUa9X49WCA
-----------
+## Interest form / survey for potential future products: https://forms.gle/8dZwQsYdUa9X49WCA
 
 Yo! Check the back of your 4.2" waveshare e-Paper. If it says Rev2.2 or has a V2 sticker, you'll want to use this branch:
 
@@ -22,7 +21,7 @@ The main_full branch has a bunch of updates and includes a lot of new features.
 This main branch will be discontinued and not further developed.
 I am leaving it as-is because some people may want the simple typewriter with no extra software features. And it is a small codebase.
 
-----------
+---
 
 An easy, DIY eink typewriter running on a raspberry pi zero. Perfect for beginners.
 
@@ -34,7 +33,7 @@ Components list: https://github.com/zerowriter/zerowriter1/blob/main/componentsl
 
 pi zero setup steps: https://github.com/zerowriter/zerowriter1/blob/main/how-to-setup-your-pi
 
-----------
+---
 
 The e-Paper directory is modified waveshare drivers. All waveshare code belongs to them. Great company, buy their gadgets!
 
@@ -42,7 +41,7 @@ Use this modified code at your own risk. The modified driver may cause damage to
 
 I have included .STL files for the enclosure I have been using. Feel free to use them however you want.
 
-----------
+---
 
 How it works:
 
@@ -56,7 +55,7 @@ epd.init_Partial() runs a faster update using modified LUT. (Ben Krasnow: https:
 
 Use a Pi Zero 2W. Don't use an original Zero. The extra power is very useful.
 
-----------
+---
 
 Setup / Getting Started:
 
@@ -68,6 +67,7 @@ https://github.com/zerowriter/zerowriter1/blob/main/how-to-setup-your-pi
 - Set up crontab (from command line: crontab -e) to boot to main.py
 
 Hardware Features:
+
 - 40% keyboard and an eink display
 - tons of storage
 - bring-your-own-battery-pack: 10,000mah battery will yield around 25-30 hours of usage, a lot more if you cut networking
@@ -75,6 +75,7 @@ Hardware Features:
 - portable! stylish! cool! modified from the https://penkesu.computer/ penkesu computer
 
 Program Features:
+
 - light weight python typewriter
 - works with any USB keyboard
 - KEYMAPS file to edit key maps if you don't want to program your keyboard's firmware
@@ -105,4 +106,3 @@ Steps to use a Bluetooth Keyboard
 9. You may need to reboot your raspberry pi before python is able to register your bluetooth keyboard.
 
 https://www.youtube.com/watch?v=UEmSsscijKE has a video walkthrough of the above steps as well.
-

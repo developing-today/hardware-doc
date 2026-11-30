@@ -6,11 +6,11 @@
 
 ## Board identity strings
 
-| String | Meaning |
-|---|---|
-| **`ESP32S3_X4_CLA`** | Board tag |
-| **`ESP32S3_X4R2_CLA`** | Board **revision** string — note the `R2` |
-| **`ESP32S3_X4_CLA_SSD1677`** | Default panel string |
+| String                       | Meaning                                   |
+| ---------------------------- | ----------------------------------------- |
+| **`ESP32S3_X4_CLA`**         | Board tag                                 |
+| **`ESP32S3_X4R2_CLA`**       | Board **revision** string — note the `R2` |
+| **`ESP32S3_X4_CLA_SSD1677`** | Default panel string                      |
 
 `ESP32S3_X4R2_CLA` is the only revision identifier of any kind found for any
 Xteink device. **Whether an R1 shipped is unknown** — it may be an internal
@@ -34,10 +34,10 @@ SPIFFS.
 
 ## NVS `hw_calib/screenType` — the most important byte on this device
 
-| Value | Controller |
-|---:|---|
-| 1 or `0x0B` | [UC8179](../../../components/ultrachip/uc8179/README.md) |
-| 2 or `0x0C` | [UC8279](../../../components/ultrachip/uc8279/README.md) |
+|                Value | Controller                                                       |
+| -------------------: | ---------------------------------------------------------------- |
+|          1 or `0x0B` | [UC8179](../../../components/ultrachip/uc8179/README.md)         |
+|          2 or `0x0C` | [UC8279](../../../components/ultrachip/uc8279/README.md)         |
 | 3, default, or unset | [SSD1677](../../../components/solomon-systech/ssd1677/README.md) |
 
 Written **once by the factory**. Because the display bus has no MISO, this value
@@ -59,8 +59,8 @@ controller. Preferred order:
 
 - **USB-MSC** — the SDK lists the X4C as USB-MSC capable, so unlike the X4 Pro this
   is not a gap.
-- Frontlight code paths exist but report *"Frontlight hardware is disabled on this
-  board"* — i.e. the vendor ships one firmware across variants and gates on the
+- Frontlight code paths exist but report _"Frontlight hardware is disabled on this
+  board"_ — i.e. the vendor ships one firmware across variants and gates on the
   board tag. That also explains why the X4 Pro's dump contains a **vestigial ADC
   button-ladder matcher** for hardware it does not have.
 
@@ -84,14 +84,14 @@ esptool.py --chip esp32s3 --port /dev/ttyACM0 --baud 921600 \
 
 **None.**
 
-| Wanted | Status | Reacquisition |
-|---|---|---|
-| `flashx4c.bin` | **Not located publicly.** Referenced only inside the FreeInk SDK's documentation; the maintainers hold it privately | `blocked` — no URL exists. Ask upstream, or dump a unit |
-| Any X4C OTA package | Not located | `blocked` |
-| Vendor OTA feed for this model | Not queried | `manual` — `gotaserver.xteink.com/api/check-update` |
+| Wanted                         | Status                                                                                                              | Reacquisition                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `flashx4c.bin`                 | **Not located publicly.** Referenced only inside the FreeInk SDK's documentation; the maintainers hold it privately | `blocked` — no URL exists. Ask upstream, or dump a unit |
+| Any X4C OTA package            | Not located                                                                                                         | `blocked`                                               |
+| Vendor OTA feed for this model | Not queried                                                                                                         | `manual` — `gotaserver.xteink.com/api/check-update`     |
 
 For comparison, an **[X4 factory dump](../x4/artifacts/firmware/xteink-x4-oem-full-flash-16mb.bin.ARCHIVED.md)**
-*was* obtained and is archived in this repository. It is a **different device**
+_was_ obtained and is archived in this repository. It is a **different device**
 (ESP32-C3) and cannot be flashed here, but it documents the vendor's firmware
 conventions — partition style, OTA endpoints, the Arduino-vs-IDF split.
 
@@ -124,12 +124,12 @@ the unit it came from is an "R2" of anything. See [`README.md`](README.md) §`R2
 
 ### Stock-firmware versions across the S3 family
 
-| Version | Board | Built | Toolchain | Source |
-|---|---|---|---|---|
-| `xteink_app` **7.0.11** | **X4 Classic** | unknown | unknown | FreeInk's private `flashx4c.bin` — **the only X4C version ever named** |
-| `xteink_app` **7.2.4** | X4 Pro (desk unit) | **2026-08-14 19:25:05** | **ESP-IDF v6.0.1** | third-party dump, 2026-09-06 |
-| **7.4.4** / package `V7.4.5` | X4 Pro | — | — | conflict already recorded in `VERIFICATION-xteink.md` item 4 |
-| **7.5.4** | X4 Pro | — | — | third-party analysis doc `docs/stock-7.5.4.md` |
+| Version                      | Board              | Built                   | Toolchain          | Source                                                                 |
+| ---------------------------- | ------------------ | ----------------------- | ------------------ | ---------------------------------------------------------------------- |
+| `xteink_app` **7.0.11**      | **X4 Classic**     | unknown                 | unknown            | FreeInk's private `flashx4c.bin` — **the only X4C version ever named** |
+| `xteink_app` **7.2.4**       | X4 Pro (desk unit) | **2026-08-14 19:25:05** | **ESP-IDF v6.0.1** | third-party dump, 2026-09-06                                           |
+| **7.4.4** / package `V7.4.5` | X4 Pro             | —                       | —                  | conflict already recorded in `VERIFICATION-xteink.md` item 4           |
+| **7.5.4**                    | X4 Pro             | —                       | —                  | third-party analysis doc `docs/stock-7.5.4.md`                         |
 
 **Four different version numbers now exist for the X4 Pro's stock firmware and
 one for the X4 Classic.** They are not reconcilable from public evidence — the
@@ -141,13 +141,13 @@ vendor ships regional and OTA-staged builds, and no changelog is published.
 The 16 MB dual-OTA layout recorded above matches, exactly, the table read off a
 **physical X4 Pro**:
 
-| Name | Type | Offset | Size |
-|---|---|---|---|
-| `nvs` | data/nvs | `0x009000` | `0x005000` |
-| `otadata` | data/ota | `0x00E000` | `0x002000` |
-| `app0` | app/ota_0 | `0x010000` | `0x7E0000` |
-| `app1` | app/ota_1 | `0x7F0000` | `0x7E0000` |
-| `spiffs` | data/spiffs | `0xFD0000` | `0x014000` |
+| Name       | Type          | Offset     | Size       |
+| ---------- | ------------- | ---------- | ---------- |
+| `nvs`      | data/nvs      | `0x009000` | `0x005000` |
+| `otadata`  | data/ota      | `0x00E000` | `0x002000` |
+| `app0`     | app/ota_0     | `0x010000` | `0x7E0000` |
+| `app1`     | app/ota_1     | `0x7F0000` | `0x7E0000` |
+| `spiffs`   | data/spiffs   | `0xFD0000` | `0x014000` |
 | `coredump` | data/coredump | `0xFE4000` | `0x01C000` |
 
 On that unit `otadata` held `seq=1 state=2 (VALID)`, selecting **`app0`**, and

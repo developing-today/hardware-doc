@@ -19,16 +19,16 @@ Single request to the vendor's Shopify catalogue endpoint, `https://www.lilygo.c
 
 ### Observations
 
-| Product (store title) | Published | Variant | SKU | Price | In stock |
-|---|---|---|---|---|---|
-| T-Display S3 AMOLED (DS) | 2024-07-18 | 1.75 inch Half Circle Convex Mirror [H741-02] | `H741-02` | **USD 30.25** | ✅ yes |
-| T-Display S3 AMOLED (DS) | 2024-07-18 | 1.75 inch [H741-01] | `H741-01` | **USD 27.86** | ✅ yes |
-| T-Display S3 AMOLED (DS) | 2024-07-18 | 1.43 inch [H741] | `H741` | **USD 23.99** | ✅ yes |
-| T-Display S3 AMOLED (DS) | 2024-07-18 | 1.64 inch [H708] | `H708` | **USD 22.99** | ✅ yes |
+| Product (store title)    | Published  | Variant                                       | SKU       | Price         | In stock |
+| ------------------------ | ---------- | --------------------------------------------- | --------- | ------------- | -------- |
+| T-Display S3 AMOLED (DS) | 2024-07-18 | 1.75 inch Half Circle Convex Mirror [H741-02] | `H741-02` | **USD 30.25** | ✅ yes   |
+| T-Display S3 AMOLED (DS) | 2024-07-18 | 1.75 inch [H741-01]                           | `H741-01` | **USD 27.86** | ✅ yes   |
+| T-Display S3 AMOLED (DS) | 2024-07-18 | 1.43 inch [H741]                              | `H741`    | **USD 23.99** | ✅ yes   |
+| T-Display S3 AMOLED (DS) | 2024-07-18 | 1.64 inch [H708]                              | `H708`    | **USD 22.99** | ✅ yes   |
 
-Citation form required by [`guides/markets/vendor-comparison.md`](../../../guides/markets/vendor-comparison.md) § *A note on prices*, for the first row:
+Citation form required by [`guides/markets/vendor-comparison.md`](../../../guides/markets/vendor-comparison.md) § _A note on prices_, for the first row:
 
-> *USD 30.25, 1 unit, retrieved 2026-09-11, `https://www.lilygo.cc/products/t-display-s3-amoled-1-64`, ships from Shenzhen, CN*
+> _USD 30.25, 1 unit, retrieved 2026-09-11, `https://www.lilygo.cc/products/t-display-s3-amoled-1-64`, ships from Shenzhen, CN_
 
 ### Normalisation and caveats
 
@@ -38,19 +38,18 @@ Citation form required by [`guides/markets/vendor-comparison.md`](../../../guide
 
 The task asked for AliExpress, Amazon/eBay, Taobao/JD and used/refurbished sampling. **None was obtained.** Measured 2026-09-11 from this host:
 
-| Channel | Result |
-|---|---|
-| AliExpress search | HTTP 200 but **bot-wall page** |
-| `m5stack.aliexpress.com` | HTTP 200 but **bot-wall page** |
-| eBay search | **HTTP 403** |
-| Amazon search | HTTP 200, **zero prices in the HTML** (JS shell) |
-| Taobao search | HTTP 200, **34 KB SPA shell**, no listings |
-| JD search | HTTP 200, **2.7 KB shell**, no listings |
-| Used / refurbished | **not attempted** — every marketplace above was already blocked |
+| Channel                  | Result                                                          |
+| ------------------------ | --------------------------------------------------------------- |
+| AliExpress search        | HTTP 200 but **bot-wall page**                                  |
+| `m5stack.aliexpress.com` | HTTP 200 but **bot-wall page**                                  |
+| eBay search              | **HTTP 403**                                                    |
+| Amazon search            | HTTP 200, **zero prices in the HTML** (JS shell)                |
+| Taobao search            | HTTP 200, **34 KB SPA shell**, no listings                      |
+| JD search                | HTTP 200, **2.7 KB shell**, no listings                         |
+| Used / refurbished       | **not attempted** — every marketplace above was already blocked |
 
-**No marketplace, clone or used-market price is reported, because none was observed.** A 200 response containing no prices is a failure, not a datum. This leaves the sweep's gap *partially* open: official-store pricing is now dated and complete; **street, clone and used pricing remain unsampled.**
+**No marketplace, clone or used-market price is reported, because none was observed.** A 200 response containing no prices is a failure, not a datum. This leaves the sweep's gap _partially_ open: official-store pricing is now dated and complete; **street, clone and used pricing remain unsampled.**
 
 ### Sample size
 
 Inspected catalogue: **664 products** (`shop.m5stack.com`), **214** (`www.lilygo.cc`), **25** (`xteink.com`), enumerated in full on 2026-09-11. Statements of the form "no such product exists" above are against that complete enumeration, not against a search-result page.
-

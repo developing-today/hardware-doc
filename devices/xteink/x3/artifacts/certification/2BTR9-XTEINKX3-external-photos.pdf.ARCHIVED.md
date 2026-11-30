@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/xteink/x3/artifacts/certification/2BTR9-XTEINKX3-external-photos.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/xteink/x3/artifacts/certification/2BTR9-XTEINKX3-external-photos.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 512,425 B (0.49 MiB) |
-| SHA-256 | `eee16223c0806e6a529a9abe53421612103c4a4cc491f8ee442dfbf4a5aae3ce` |
-| FCC ID | **`2BTR9-XTEINKX3`** |
-| Exhibit type | **External Photos** |
-| Exhibit title, as filed | External Photos |
-| FCC document id | 8932225 |
-| Upstream publication date | 2025-12-26 |
-| Grant date | 2025-12-26 |
-| Equipment class | XTEINK X3, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | Shenzhen Xiaohu Xingtong Technology Co., Ltd. 🇨🇳 |
-| Test firm | Shenzhen CTB Testing Technology Co., Ltd. |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/xteink/x3/artifacts/certification/2BTR9-XTEINKX3-external-photos.pdf`                                                                                           |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/xteink/x3/artifacts/certification/2BTR9-XTEINKX3-external-photos.pdf`                                                      |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 512,425 B (0.49 MiB)                                                                                                                                                     |
+| SHA-256                   | `eee16223c0806e6a529a9abe53421612103c4a4cc491f8ee442dfbf4a5aae3ce`                                                                                                       |
+| FCC ID                    | **`2BTR9-XTEINKX3`**                                                                                                                                                     |
+| Exhibit type              | **External Photos**                                                                                                                                                      |
+| Exhibit title, as filed   | External Photos                                                                                                                                                          |
+| FCC document id           | 8932225                                                                                                                                                                  |
+| Upstream publication date | 2025-12-26                                                                                                                                                               |
+| Grant date                | 2025-12-26                                                                                                                                                               |
+| Equipment class           | XTEINK X3, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                  |
+| Applicant                 | Shenzhen Xiaohu Xingtong Technology Co., Ltd. 🇨🇳                                                                                                                         |
+| Test firm                 | Shenzhen CTB Testing Technology Co., Ltd.                                                                                                                                |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

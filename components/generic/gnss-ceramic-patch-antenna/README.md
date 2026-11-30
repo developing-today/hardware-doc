@@ -10,13 +10,13 @@
 
 ## 1. What is established
 
-| Property | Value | Evidence |
-|---|---|---|
-| Schematic comment | **`ANT181804`** as extracted — almost certainly rendered **`ANT1818-04`** | Cap LoRa-1262 schematic V1.1, `J1` |
-| Reading of the name | `18 × 18` mm footprint, `04` = **4 mm** ceramic height — the standard naming convention for this part class | `inferred` |
-| Type | passive ceramic patch, single feed | topology on the sheet |
-| Band | GNSS **L1 neighbourhood** — GPS/QZSS/SBAS L1, GALILEO E1, GLONASS R1, BDS B1I/B1C | follows from the receiver it feeds |
-| Manufacturer | **unidentified** | — |
+| Property            | Value                                                                                                       | Evidence                           |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Schematic comment   | **`ANT181804`** as extracted — almost certainly rendered **`ANT1818-04`**                                   | Cap LoRa-1262 schematic V1.1, `J1` |
+| Reading of the name | `18 × 18` mm footprint, `04` = **4 mm** ceramic height — the standard naming convention for this part class | `inferred`                         |
+| Type                | passive ceramic patch, single feed                                                                          | topology on the sheet              |
+| Band                | GNSS **L1 neighbourhood** — GPS/QZSS/SBAS L1, GALILEO E1, GLONASS R1, BDS B1I/B1C                           | follows from the receiver it feeds |
+| Manufacturer        | **unidentified**                                                                                            | —                                  |
 
 ⚠ The literal extracted string is `ANT181804` with no hyphen. The repository's PaperMono
 work already documents that M5Stack Altium PDFs mangle punctuation in some text layers, so
@@ -43,31 +43,31 @@ constrains what the rest of the receive chain must do:
 
 ### [M5Stack Cap LoRa-1262 (U214)](../../../devices/m5stack/cap-lora-1262/README.md) — designator `J1`
 
-| Item | Value |
-|---|---|
-| Feed | → `L1` **6.8 nH ±5 %** series match → `U1` **MAX2659** LNA `RFIN` (pin 3) |
-| Onward | LNA `RFOUT` (6) → `C5` 470 pF → `M2` **ATGM336H-6N** pin 11 `ANT` |
-| Bias path | LNA supply from `+3.3V`; GNSS `VCC_RF` (pin 14) through `FB2` 120 Ω/MB |
-| Vendor description | *"built-in ceramic antenna"* |
+| Item               | Value                                                                     |
+| ------------------ | ------------------------------------------------------------------------- |
+| Feed               | → `L1` **6.8 nH ±5 %** series match → `U1` **MAX2659** LNA `RFIN` (pin 3) |
+| Onward             | LNA `RFOUT` (6) → `C5` 470 pF → `M2` **ATGM336H-6N** pin 11 `ANT`         |
+| Bias path          | LNA supply from `+3.3V`; GNSS `VCC_RF` (pin 14) through `FB2` 120 Ω/MB    |
+| Vendor description | _"built-in ceramic antenna"_                                              |
 
 Board-level claims this chain supports: tracking **−162 dBm**, acquisition −160 dBm, cold
 start −148 dBm, cold TTFF 23 s / hot 1 s, accuracy < 1.5 m CEP50.
 
 ### [M5Stack Cap LoRa868 (U201)](../../../devices/m5stack/cap-lora868/README.md)
 
-Vendor description is identical (*"built-in ceramic antenna"*) and the GNSS specification
+Vendor description is identical (_"built-in ceramic antenna"_) and the GNSS specification
 table matches exactly, so the same antenna class is almost certainly fitted. **Not
 confirmed** — the U201 schematic was not fetched.
 
 ## 4. Gaps
 
-| # | Gap |
-|---|---|
-| 1 | **Manufacturer and datasheet unknown.** Gain, efficiency, axial ratio, required ground-plane size: all unknown |
-| 2 | The hyphenless `ANT181804` reading is `inferred` |
-| 3 | Ground-plane dimensions and keepout on the Cap PCB are unknown (no layout files) |
-| 4 | No measurement of GNSS performance on either Cap by anyone |
-| 5 | Whether LoRa TX at +22 dBm desensitises this front end has never been tested |
+| #   | Gap                                                                                                            |
+| --- | -------------------------------------------------------------------------------------------------------------- |
+| 1   | **Manufacturer and datasheet unknown.** Gain, efficiency, axial ratio, required ground-plane size: all unknown |
+| 2   | The hyphenless `ANT181804` reading is `inferred`                                                               |
+| 3   | Ground-plane dimensions and keepout on the Cap PCB are unknown (no layout files)                               |
+| 4   | No measurement of GNSS performance on either Cap by anyone                                                     |
+| 5   | Whether LoRa TX at +22 dBm desensitises this front end has never been tested                                   |
 
 ## 5. Related components
 
@@ -77,7 +77,7 @@ confirmed** — the U201 schematic was not fetched.
 
 ## 6. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| GA-1 | Cap LoRa-1262 schematic V1.1 | primary | [`devices/m5stack/cap-lora-1262/artifacts/schematic/`](../../../devices/m5stack/cap-lora-1262/artifacts/schematic/) | 2026-09-04 | `J1` comment, `L1` 6.8 nH, the LNA chain |
-| GA-2 | Cap LoRa-1262 documentation | primary | `https://docs.m5stack.com/en/cap/Cap_LoRa-1262` | 2026-09-04 | *"built-in ceramic antenna"*; the sensitivity claims the chain supports |
+| ID   | Title                        | Class   | URL                                                                                                                 | Retrieved  | Establishes                                                             |
+| ---- | ---------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------- |
+| GA-1 | Cap LoRa-1262 schematic V1.1 | primary | [`devices/m5stack/cap-lora-1262/artifacts/schematic/`](../../../devices/m5stack/cap-lora-1262/artifacts/schematic/) | 2026-09-04 | `J1` comment, `L1` 6.8 nH, the LNA chain                                |
+| GA-2 | Cap LoRa-1262 documentation  | primary | `https://docs.m5stack.com/en/cap/Cap_LoRa-1262`                                                                     | 2026-09-04 | _"built-in ceramic antenna"_; the sensitivity claims the chain supports |

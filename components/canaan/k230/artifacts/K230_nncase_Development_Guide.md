@@ -40,20 +40,20 @@ This document (this guide) is mainly intended for the following personnel:
 
 ### Abbreviation Definitions
 
-| Abbreviation | Description                               |
-| ------------ | ----------------------------------------- |
-| PTQ          | Post-training quantization                |
-| MSE          | Mean-square error                         |
+| Abbreviation | Description                |
+| ------------ | -------------------------- |
+| PTQ          | Post-training quantization |
+| MSE          | Mean-square error          |
 
 ### Revision History
 
-| Document Version | Modification Description                            | Modifier          | Date       |
-| ---------------- | --------------------------------------------------- | ----------------- | ---------- |
-| V1.0             | Initial version                                     | Zhang Yang/Huo Chenghai | 2023/4/7  |
-| V1.1             | Unified to Word format, improved ai2d               | Zhang Yang/Huo Chenghai | 2023/5/5  |
-| V1.2             | New architecture for nncase v2                      | Zhang Yang/Zheng Qihang/Huo Chenghai | 2023/6/2  |
-| V1.3             | nncase_k230_v2.1.0, ai2d/runtime_tensor supports physical address | Zhang Yang | 2023/7/3  |
-| V1.4             | Document description updated                        | Yang Haoqi        | 2024/5/15  |
+| Document Version | Modification Description                                          | Modifier                             | Date      |
+| ---------------- | ----------------------------------------------------------------- | ------------------------------------ | --------- |
+| V1.0             | Initial version                                                   | Zhang Yang/Huo Chenghai              | 2023/4/7  |
+| V1.1             | Unified to Word format, improved ai2d                             | Zhang Yang/Huo Chenghai              | 2023/5/5  |
+| V1.2             | New architecture for nncase v2                                    | Zhang Yang/Zheng Qihang/Huo Chenghai | 2023/6/2  |
+| V1.3             | nncase_k230_v2.1.0, ai2d/runtime_tensor supports physical address | Zhang Yang                           | 2023/7/3  |
+| V1.4             | Document description updated                                      | Yang Haoqi                           | 2024/5/15 |
 
 ## Overview
 
@@ -103,16 +103,16 @@ Supported operating systems include Ubuntu 18.04/Ubuntu 20.04
 
 #### Software Environment
 
-| No. | Software         | Version              |
-| --- | ---------------- | -------------------- |
-| 1   | python           | 3.6/3.7/3.8/3.9/3.10 |
-| 2   | pip              | \>=20.3              |
-| 3   | numpy            | 1.19.5               |
-| 4   | onnx             | 1.9.0                |
-| 5   | onnx-simplifier  | 0.3.6                |
-| 6   | Onnxoptimizer    | 0.2.6                |
-| 7   | Onnxruntime      | 1.8.0                |
-| 8   | dotnet-runtime   | 7.0                  |
+| No. | Software        | Version              |
+| --- | --------------- | -------------------- |
+| 1   | python          | 3.6/3.7/3.8/3.9/3.10 |
+| 2   | pip             | \>=20.3              |
+| 3   | numpy           | 1.19.5               |
+| 4   | onnx            | 1.9.0                |
+| 5   | onnx-simplifier | 0.3.6                |
+| 6   | Onnxoptimizer   | 0.2.6                |
+| 7   | Onnxruntime     | 1.8.0                |
+| 8   | dotnet-runtime  | 7.0                  |
 
 #### Hardware Environment
 
@@ -339,29 +339,29 @@ Currently, the model compilation APIs support deep learning models in TFLite/ONN
 
 The `CompileOptions` class is used to configure nncase compilation options. The descriptions of each attribute are as follows:
 
-| Attribute Name              |        Type         | Required | Description                                                                                                           |
-| --------------------------- | :-----------------: | :------: | --------------------------------------------------------------------------------------------------------------------- |
-| target                      |       string        |    Yes   | Specifies the compilation target, such as 'cpu' or 'k230'                                                             |
-| dump_ir                     |        bool         |    No    | Specifies whether to dump IR, defaults to False                                                                       |
-| dump_asm                    |        bool         |    No    | Specifies whether to dump asm assembly files, defaults to False                                                       |
-| dump_dir                    |       string        |    No    | Specifies the directory to dump files when dump_ir or other dump options are enabled, defaults to ""                  |
-| input_file                  |       string        |    No    | Specifies the parameter file path when the ONNX model exceeds 2GB, defaults to ""                                     |
-|                             |                     |          |                                                                                                                       |
-| preprocess                  |        bool         |    No    | Specifies whether to enable preprocessing, defaults to False. The following parameters are effective only when `preprocess=True` |
-| input_type                  |       string        |    No    | Specifies the input data type when preprocessing is enabled, defaults to "float". When `preprocess` is `True`, must be "uint8" or "float32" |
-| input_shape                 |      list[int]      |    No    | Specifies the shape of the input data when preprocessing is enabled, defaults to []. When `preprocess` is `True`, must be specified |
-| input_range                 |     list[float]     |    No    | Specifies the floating-point range of the input data after dequantization when preprocessing is enabled, defaults to []. When `preprocess` is `True` and `input_type` is `uint8`, must be specified |
-| input_layout                |       string        |    No    | Specifies the layout of the input data, defaults to ""                                                                |
-| swapRB                      |        bool         |    No    | Specifies whether to reverse the data in the `channel` dimension, defaults to False                                   |
-| mean                        |     list[float]     |    No    | Mean value for preprocessing normalization, defaults to [0,0,0]                                                       |
-| std                         |     list[float]     |    No    | Standard deviation for preprocessing normalization, defaults to [1,1,1]                                               |
-| letterbox_value             |       float         |    No    | Specifies the fill value for letterbox preprocessing, defaults to 0                                                   |
-| output_layout               |       string        |    No    | Specifies the layout of the output data, defaults to ""                                                               |
-|                             |                     |          |                                                                                                                       |
-| shape_bucket_enable         |        bool         |    Yes   | Specifies whether to enable ShapeBucket functionality, defaults to False. Effective when `dump_ir=True`               |
-| shape_bucket_range_info     | Dict[str, [int, int]] |    Yes   | Specifies the range of variables in each dimension of the input shape, minimum value must be greater than or equal to 1 |
-| shape_bucket_segments_count |         int         |    Yes   | Specifies the number of segments to divide the input variable's range                                                 |
-| shape_bucket_fix_var_map    |   Dict[str, int]    |    No    | Specifies fixed values for variables in the shape dimension information                                               |
+| Attribute Name              |         Type          | Required | Description                                                                                                                                                                                         |
+| --------------------------- | :-------------------: | :------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| target                      |        string         |   Yes    | Specifies the compilation target, such as 'cpu' or 'k230'                                                                                                                                           |
+| dump_ir                     |         bool          |    No    | Specifies whether to dump IR, defaults to False                                                                                                                                                     |
+| dump_asm                    |         bool          |    No    | Specifies whether to dump asm assembly files, defaults to False                                                                                                                                     |
+| dump_dir                    |        string         |    No    | Specifies the directory to dump files when dump_ir or other dump options are enabled, defaults to ""                                                                                                |
+| input_file                  |        string         |    No    | Specifies the parameter file path when the ONNX model exceeds 2GB, defaults to ""                                                                                                                   |
+|                             |                       |          |                                                                                                                                                                                                     |
+| preprocess                  |         bool          |    No    | Specifies whether to enable preprocessing, defaults to False. The following parameters are effective only when `preprocess=True`                                                                    |
+| input_type                  |        string         |    No    | Specifies the input data type when preprocessing is enabled, defaults to "float". When `preprocess` is `True`, must be "uint8" or "float32"                                                         |
+| input_shape                 |       list[int]       |    No    | Specifies the shape of the input data when preprocessing is enabled, defaults to []. When `preprocess` is `True`, must be specified                                                                 |
+| input_range                 |      list[float]      |    No    | Specifies the floating-point range of the input data after dequantization when preprocessing is enabled, defaults to []. When `preprocess` is `True` and `input_type` is `uint8`, must be specified |
+| input_layout                |        string         |    No    | Specifies the layout of the input data, defaults to ""                                                                                                                                              |
+| swapRB                      |         bool          |    No    | Specifies whether to reverse the data in the `channel` dimension, defaults to False                                                                                                                 |
+| mean                        |      list[float]      |    No    | Mean value for preprocessing normalization, defaults to [0,0,0]                                                                                                                                     |
+| std                         |      list[float]      |    No    | Standard deviation for preprocessing normalization, defaults to [1,1,1]                                                                                                                             |
+| letterbox_value             |         float         |    No    | Specifies the fill value for letterbox preprocessing, defaults to 0                                                                                                                                 |
+| output_layout               |        string         |    No    | Specifies the layout of the output data, defaults to ""                                                                                                                                             |
+|                             |                       |          |                                                                                                                                                                                                     |
+| shape_bucket_enable         |         bool          |   Yes    | Specifies whether to enable ShapeBucket functionality, defaults to False. Effective when `dump_ir=True`                                                                                             |
+| shape_bucket_range_info     | Dict[str, [int, int]] |   Yes    | Specifies the range of variables in each dimension of the input shape, minimum value must be greater than or equal to 1                                                                             |
+| shape_bucket_segments_count |          int          |   Yes    | Specifies the number of segments to divide the input variable's range                                                                                                                               |
+| shape_bucket_fix_var_map    |    Dict[str, int]     |    No    | Specifies fixed values for variables in the shape dimension information                                                                                                                             |
 
 ##### Preprocessing Workflow
 
@@ -516,18 +516,18 @@ import_options = nncase.ImportOptions()
 
 The `PTQTensorOptions` class is used to configure nncase PTQ options.
 
-| Name                            | Type   | Required | Description |
-| ------------------------------- | ------ | -------- | ----------- |
-| samples_count                   | int    |    No    | Specifies the number of samples used for the quantization calibration set |
-| calibrate_method                | string |    No    | Specifies the quantization method, options are 'NoClip' and 'Kld', default is 'Kld' |
-| finetune_weights_method         | string |    No    | Specifies whether to fine-tune weights, options are 'NoFineTuneWeights' and 'UseSquant', default is 'NoFineTuneWeights' |
-| quant_type                      | string |    No    | Specifies the data quantization type, options are 'uint8', 'int8', 'int16' |
-| w_quant_type                    | string |    No    | Specifies the weight quantization type, options are 'uint8', 'int8', 'int16' |
-|                                 |        |    No    | The above two types cannot both be 'int16' |
-| quant_scheme                    | string |    No    | Path to the quantization parameter configuration file |
-| quant_scheme_strict_mode        | bool   |    No    | Whether to strictly follow quant_scheme for quantization |
-| export_quant_scheme             | bool   |    No    | Whether to export the quantization parameter configuration file |
-| export_weight_range_by_channel  | bool   |    No    | Whether to export weights quantization parameters in `bychannel` form, it is recommended to set this parameter to `True` |
+| Name                           | Type   | Required | Description                                                                                                              |
+| ------------------------------ | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| samples_count                  | int    | No       | Specifies the number of samples used for the quantization calibration set                                                |
+| calibrate_method               | string | No       | Specifies the quantization method, options are 'NoClip' and 'Kld', default is 'Kld'                                      |
+| finetune_weights_method        | string | No       | Specifies whether to fine-tune weights, options are 'NoFineTuneWeights' and 'UseSquant', default is 'NoFineTuneWeights'  |
+| quant_type                     | string | No       | Specifies the data quantization type, options are 'uint8', 'int8', 'int16'                                               |
+| w_quant_type                   | string | No       | Specifies the weight quantization type, options are 'uint8', 'int8', 'int16'                                             |
+|                                |        | No       | The above two types cannot both be 'int16'                                                                               |
+| quant_scheme                   | string | No       | Path to the quantization parameter configuration file                                                                    |
+| quant_scheme_strict_mode       | bool   | No       | Whether to strictly follow quant_scheme for quantization                                                                 |
+| export_quant_scheme            | bool   | No       | Whether to export the quantization parameter configuration file                                                          |
+| export_weight_range_by_channel | bool   | No       | Whether to export weights quantization parameters in `bychannel` form, it is recommended to set this parameter to `True` |
 
 For detailed usage of mixed quantization, see [MixQuant Guide](https://github.com/kendryte/nncase/blob/release/2.0/docs/MixQuant.md)
 
@@ -567,8 +567,8 @@ def set_tensor_data(self, data: List[List[np.ndarray]]) -> None:
 
 **[Parameters]**
 
-| Name | Type                  | Description      |
-| ---- | --------------------- | ---------------- |
+| Name | Type                   | Description      |
+| ---- | ---------------------- | ---------------- |
 | data | List[List[np.ndarray]] | Calibration data |
 
 **[Return Value]**
@@ -619,10 +619,10 @@ def import_tflite(self, model_content: bytes, options: ImportOptions) -> None:
 
 **[Parameters]**
 
-| Name           | Type          | Description                |
-| -------------- | ------------- | -------------------------- |
-| model_content  | byte[]        | The content of the model   |
-| import_options | ImportOptions | Import options             |
+| Name           | Type          | Description              |
+| -------------- | ------------- | ------------------------ |
+| model_content  | byte[]        | The content of the model |
+| import_options | ImportOptions | Import options           |
 
 **[Return Value]**
 
@@ -651,10 +651,10 @@ def import_onnx(self, model_content: bytes, options: ImportOptions) -> None:
 
 **[Parameters]**
 
-| Name           | Type          | Description                |
-| -------------- | ------------- | -------------------------- |
-| model_content  | byte[]        | The content of the model   |
-| import_options | ImportOptions | Import options             |
+| Name           | Type          | Description              |
+| -------------- | ------------- | ------------------------ |
+| model_content  | byte[]        | The content of the model |
+| import_options | ImportOptions | Import options           |
 
 **[Return Value]**
 
@@ -681,8 +681,8 @@ Sets PTQ configuration options.
 
 **[Parameters]**
 
-| Name        | Type             | Description          |
-| ----------- | ---------------- | -------------------- |
+| Name        | Type             | Description               |
+| ----------- | ---------------- | ------------------------- |
 | ptq_options | PTQTensorOptions | PTQ configuration options |
 
 **[Return Value]**
@@ -1002,12 +1002,12 @@ py::class_<memory_range>(m, "MemoryRange")
 
 **[Attributes]**
 
-| Name     | Type           | Description                                                                |
-| -------- | -------------- | -------------------------------------------------------------------------- |
-| location | int            | Memory location: 0 for input, 1 for output, 2 for rdata, 3 for data, 4 for shared_data |
-| dtype    | Python data type | Data type                                                                 |
-| start    | int            | Memory start address                                                       |
-| size     | int            | Memory size                                                                 |
+| Name     | Type             | Description                                                                            |
+| -------- | ---------------- | -------------------------------------------------------------------------------------- |
+| location | int              | Memory location: 0 for input, 1 for output, 2 for rdata, 3 for data, 4 for shared_data |
+| dtype    | Python data type | Data type                                                                              |
+| start    | int              | Memory start address                                                                   |
+| size     | int              | Memory size                                                                            |
 
 **Example**:
 
@@ -1059,10 +1059,10 @@ py::class_<runtime_tensor>(m, "RuntimeTensor")
 
 **[Attributes]**
 
-| Name  | Type             | Description          |
-| ----- | ---------------- | -------------------- |
+| Name  | Type             | Description             |
+| ----- | ---------------- | ----------------------- |
 | dtype | Python data type | Data type of the tensor |
-| shape | list             | Shape of the tensor  |
+| shape | list             | Shape of the tensor     |
 
 #### from_numpy
 
@@ -1159,9 +1159,9 @@ py::class_<interpreter>(m, "Simulator")
 
 **[Attributes]**
 
-| Name         | Type | Description     |
-| ------------ | ---- | --------------- |
-| inputs_size  | int  | Number of inputs |
+| Name         | Type | Description       |
+| ------------ | ---- | ----------------- |
+| inputs_size  | int  | Number of inputs  |
 | outputs_size | int  | Number of outputs |
 
 **Example**:
@@ -1180,9 +1180,9 @@ Loads a kmodel.
 
 **[Parameters]**
 
-| Name          | Type     | Description         |
-| ------------- | -------- | ------------------- |
-| model_content | byte\[\] | kmodel byte stream  |
+| Name          | Type     | Description        |
+| ------------- | -------- | ------------------ |
+| model_content | byte\[\] | kmodel byte stream |
 
 **[Return Value]**
 
@@ -1204,8 +1204,8 @@ Gets the description of the input at the specified index.
 
 **[Parameters]**
 
-| Name  | Type | Description       |
-| ----- | ---- | ----------------- |
+| Name  | Type | Description        |
+| ----- | ---- | ------------------ |
 | index | int  | Index of the input |
 
 **[Return Value]**
@@ -1228,8 +1228,8 @@ Gets the description of the output at the specified index.
 
 **[Parameters]**
 
-| Name  | Type | Description       |
-| ----- | ---- | ----------------- |
+| Name  | Type | Description         |
+| ----- | ---- | ------------------- |
 | index | int  | Index of the output |
 
 **[Return Value]**
@@ -1252,8 +1252,8 @@ Gets the `RuntimeTensor` of the input at the specified index.
 
 **[Parameters]**
 
-| Name  | Type | Description            |
-| ----- | ---- | ---------------------- |
+| Name  | Type | Description               |
+| ----- | ---- | ------------------------- |
 | index | int  | Index of the input tensor |
 
 **[Return Value]**
@@ -1276,10 +1276,10 @@ Sets the `RuntimeTensor` of the input at the specified index.
 
 **[Parameters]**
 
-| Name   | Type          | Description            |
-| ------ | ------------- | ---------------------- |
+| Name   | Type          | Description               |
+| ------ | ------------- | ------------------------- |
 | index  | int           | Index of the input tensor |
-| tensor | RuntimeTensor | Input tensor           |
+| tensor | RuntimeTensor | Input tensor              |
 
 **[Return Value]**
 
@@ -1301,8 +1301,8 @@ Gets the `RuntimeTensor` of the output at the specified index.
 
 **[Parameters]**
 
-| Name  | Type | Description            |
-| ----- | ---- | ---------------------- |
+| Name  | Type | Description                |
+| ----- | ---- | -------------------------- |
 | index | int  | Index of the output tensor |
 
 **[Return Value]**
@@ -1325,10 +1325,10 @@ Sets the `RuntimeTensor` of the output at the specified index.
 
 **[Parameters]**
 
-| Name   | Type          | Description            |
-| ------ | ------------- | ---------------------- |
+| Name   | Type          | Description                |
+| ------ | ------------- | -------------------------- |
 | index  | int           | Index of the output tensor |
-| tensor | RuntimeTensor | Output tensor           |
+| tensor | RuntimeTensor | Output tensor              |
 
 **[Return Value]**
 
@@ -1504,14 +1504,14 @@ Creates a `runtime_tensor`.
 
 **[Parameters]**
 
-| Name             | Type                   | Description                            |
-| ---------------- | ---------------------- | -------------------------------------- |
-| datatype         | typecode_t             | Data type, e.g., dt_float32, dt_uint8  |
-| shape            | dims_t                 | Shape of the tensor                    |
-| data             | gsl::span\<gsl::byte\> | User data buffer                       |
-| copy             | bool                   | Whether to copy                        |
+| Name             | Type                   | Description                                    |
+| ---------------- | ---------------------- | ---------------------------------------------- |
+| datatype         | typecode_t             | Data type, e.g., dt_float32, dt_uint8          |
+| shape            | dims_t                 | Shape of the tensor                            |
+| data             | gsl::span\<gsl::byte\> | User data buffer                               |
+| copy             | bool                   | Whether to copy                                |
 | pool             | memory_pool_t          | Memory pool type, default is pool_shared_first |
-| physical_address | uintptr_t              | Physical address specified by the user |
+| physical_address | uintptr_t              | Physical address specified by the user         |
 
 **[Return Value]**
 
@@ -1541,11 +1541,11 @@ Synchronizes the cache of the tensor.
 
 **Parameters**:
 
-| Name   | Type           | Description                                                                                 |
-| ------ | -------------- | ------------------------------------------------------------------------------------------- |
-| tensor | runtime_tensor | The tensor to operate on                                                                    |
+| Name   | Type           | Description                                                                                          |
+| ------ | -------------- | ---------------------------------------------------------------------------------------------------- |
+| tensor | runtime_tensor | The tensor to operate on                                                                             |
 | op     | sync_op_t      | `sync_invalidate` (invalidate the tensor cache) or `sync_write_back` (write the tensor cache to DDR) |
-| force  | bool           | Whether to force execution                                                                  |
+| force  | bool           | Whether to force execution                                                                           |
 
 **Return Value**:
 
@@ -1569,9 +1569,9 @@ Loads a kmodel.
 
 **Parameters**:
 
-| Name   | Type                          | Description        |
-| ------ | ----------------------------- | ------------------ |
-| buffer | gsl::span \<const gsl::byte\>    | kmodel buffer      |
+| Name   | Type                          | Description   |
+| ------ | ----------------------------- | ------------- |
+| buffer | gsl::span \<const gsl::byte\> | kmodel buffer |
 
 **Return Value**:
 
@@ -1641,8 +1641,8 @@ Gets the shape of the specified input.
 
 **Parameters**：
 
-| Name  | Type   | Description     |
-| ----- | ------ | --------------- |
+| Name  | Type   | Description        |
+| ----- | ------ | ------------------ |
 | index | size_t | Index of the input |
 
 **Return Value**:
@@ -1665,8 +1665,8 @@ Gets the shape of the specified output.
 
 **Parameters**:
 
-| Name  | Type   | Description     |
-| ----- | ------ | --------------- |
+| Name  | Type   | Description         |
+| ----- | ------ | ------------------- |
 | index | size_t | Index of the output |
 
 **Return Value**：
@@ -1692,10 +1692,10 @@ Gets/Sets the input tensor at the specified index.
 
 **Parameters**：
 
-| Name   | Type           | Description                   |
-| ------ | -------------- | ----------------------------- |
-| index  | size_t         | Index of the input            |
-| tensor | runtime_tensor | The runtime tensor for input  |
+| Name   | Type           | Description                  |
+| ------ | -------------- | ---------------------------- |
+| index  | size_t         | Index of the input           |
+| tensor | runtime_tensor | The runtime tensor for input |
 
 **Return Value**:
 
@@ -1873,14 +1873,14 @@ static int inference(const char *kmodel_file, const char *image_file, const char
 {
     // load kmodel
     interpreter interp;
-    
+
     // Load kmodel from memory
     auto kmodel = read_binary_file<unsigned char>(kmodel_file);
     interp.load_model({ (const gsl::byte *)kmodel.data(), kmodel.size() }).expect("cannot load kmodel.");
     // Load kmodel from file stream
     std::ifstream ifs(kmodel_file, std::ios::binary);
     interp.load_model(ifs).expect("cannot load kmodel");
-    
+
 
     // create input tensor
     auto input_desc = interp.input_desc(0);
@@ -1966,24 +1966,24 @@ AI2D Runtime APIs are used to configure AI2D parameters on AI devices, generate 
 
 #### Supported Format Conversions
 
-| Input Format       | Output Format           | Remarks               |
-| ------------------ | ----------------------- | --------------------- |
-| YUV420_NV12        | RGB_planar/YUV420_NV12  |                       |
-| YUV420_NV21        | RGB_planar/YUV420_NV21  |                       |
-| YUV420_I420        | RGB_planar/YUV420_I420  |                       |
-| YUV400             | YUV400                  |                       |
-| NCHW(RGB_planar)   | NCHW(RGB_planar)        |                       |
-| RGB_packed         | RGB_planar/RGB_packed   |                       |
-| RAW16              | RAW16/8                 | Depth map, performs shift operation |
+| Input Format     | Output Format          | Remarks                             |
+| ---------------- | ---------------------- | ----------------------------------- |
+| YUV420_NV12      | RGB_planar/YUV420_NV12 |                                     |
+| YUV420_NV21      | RGB_planar/YUV420_NV21 |                                     |
+| YUV420_I420      | RGB_planar/YUV420_I420 |                                     |
+| YUV400           | YUV400                 |                                     |
+| NCHW(RGB_planar) | NCHW(RGB_planar)       |                                     |
+| RGB_packed       | RGB_planar/RGB_packed  |                                     |
+| RAW16            | RAW16/8                | Depth map, performs shift operation |
 
 #### Function Descriptions
 
-| Function              | Description                                                                                     | Remarks           |
-| --------------------- | ----------------------------------------------------------------------------------------------- | ----------------- |
-| Affine Transformation | Supports input formats YUV420, YUV400, RGB (planar/packed); supports depth map RAW16 format; supports output formats YUV400, RGB, depth map |                   |
+| Function              | Description                                                                                                                                                            | Remarks                        |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Affine Transformation | Supports input formats YUV420, YUV400, RGB (planar/packed); supports depth map RAW16 format; supports output formats YUV400, RGB, depth map                            |                                |
 | Crop/Resize/Padding   | Supports input YUV420, YUV400, RGB; supports depth map RAW16 format; Resize supports intermediate NCHW arrangement format; supports output formats YUV420, YUV400, RGB | Only supports constant padding |
-| Shift                 | Supports input format Raw16; supports output format Raw8                                        |                   |
-| Sign Bit              | Supports signed and unsigned input                                                              |                   |
+| Shift                 | Supports input format Raw16; supports output format Raw8                                                                                                               |                                |
+| Sign Bit              | Supports signed and unsigned input                                                                                                                                     |                                |
 
 ### APIs
 
@@ -2081,13 +2081,13 @@ struct ai2d_datatype_t
 
 **Parameters**:
 
-| Name       | Type          | Description              |
-| ---------- | ------------- | ------------------------ |
-| src_format | ai2d_format   | Input data format        |
-| dst_format | ai2d_format   | Output data format       |
-| src_type   | datatype_t    | Input data type          |
-| dst_type   | datatype_t    | Output data type         |
-| src_loc    | ai2d_data_loc | Input data location, default is DDR |
+| Name       | Type          | Description                          |
+| ---------- | ------------- | ------------------------------------ |
+| src_format | ai2d_format   | Input data format                    |
+| dst_format | ai2d_format   | Output data format                   |
+| src_type   | datatype_t    | Input data type                      |
+| dst_type   | datatype_t    | Output data type                     |
+| src_loc    | ai2d_data_loc | Input data location, default is DDR  |
 | dst_loc    | ai2d_data_loc | Output data location, default is DDR |
 
 **Example**:
@@ -2117,13 +2117,13 @@ struct ai2d_crop_param_t
 
 **Parameters**:
 
-| Name      | Type | Description           |
-| --------- | ---- | --------------------- |
-| crop_flag | bool | Whether to enable cropping |
-| start_x   | int  | Starting pixel in the width direction |
+| Name      | Type | Description                            |
+| --------- | ---- | -------------------------------------- |
+| crop_flag | bool | Whether to enable cropping             |
+| start_x   | int  | Starting pixel in the width direction  |
 | start_y   | int  | Starting pixel in the height direction |
-| width     | int  | Crop length in the width direction |
-| height    | int  | Crop length in the height direction |
+| width     | int  | Crop length in the width direction     |
+| height    | int  | Crop length in the height direction    |
 
 **Example**:
 
@@ -2149,9 +2149,9 @@ struct ai2d_shift_param_t
 
 **Parameters**:
 
-| Name       | Type | Description             |
-| ---------- | ---- | ----------------------- |
-| shift_flag | bool | Whether to enable shifting |
+| Name       | Type | Description                   |
+| ---------- | ---- | ----------------------------- |
+| shift_flag | bool | Whether to enable shifting    |
 | shift_val  | int  | Number of bits to shift right |
 
 **Example**:
@@ -2178,12 +2178,12 @@ struct ai2d_pad_param_t
 
 **Parameters**:
 
-| Name     | Type                   | Description                                                                                                  |
-| -------- | ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| pad_flag | bool                   | Whether to enable padding                                                                                    |
+| Name     | Type                   | Description                                                                                                                                       |
+| -------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| pad_flag | bool                   | Whether to enable padding                                                                                                                         |
 | paddings | runtime_paddings_t     | Padding for each dimension, shape=`[4, 2]`, representing the padding count for the front and back of dim0 to dim4, with dim0/dim1 fixed at {0, 0} |
-| pad_mode | ai2d_pad_mode          | Padding mode, only constant padding is supported                                                             |
-| pad_val  | std::vector\<int32_t\> | Padding value for each channel                                                                               |
+| pad_mode | ai2d_pad_mode          | Padding mode, only constant padding is supported                                                                                                  |
+| pad_val  | std::vector\<int32_t\> | Padding value for each channel                                                                                                                    |
 
 **Example**:
 
@@ -2210,11 +2210,11 @@ struct ai2d_resize_param_t
 
 **Parameters**:
 
-| Name          | Type               | Description           |
-| ------------- | ------------------ | --------------------- |
-| resize_flag   | bool               | Whether to enable resizing |
+| Name          | Type               | Description                       |
+| ------------- | ------------------ | --------------------------------- |
+| resize_flag   | bool               | Whether to enable resizing        |
 | interp_method | ai2d_interp_method | Interpolation method for resizing |
-| interp_mode   | ai2d_interp_mode   | Resize mode            |
+| interp_mode   | ai2d_interp_mode   | Resize mode                       |
 
 **Example**:
 
@@ -2245,14 +2245,14 @@ struct ai2d_affine_param_t
 
 **Parameters**:
 
-| Name          | Type                 | Description                                                                                                                         |
-| ------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| affine_flag   | bool                 | Whether to enable affine transformations                                                                                           |
-| interp_method | ai2d_interp_method   | Interpolation method used for affine transformations                                                                                |
-| cord_round    | uint32_t             | Integer boundary, 0 or 1                                                                                                            |
-| bound_ind     | uint32_t             | Boundary pixel mode, 0 or 1                                                                                                         |
-| bound_val     | uint32_t             | Boundary fill value                                                                                                                 |
-| bound_smooth  | uint32_t             | Boundary smoothing, 0 or 1                                                                                                          |
+| Name          | Type                 | Description                                                                                                                                                            |
+| ------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| affine_flag   | bool                 | Whether to enable affine transformations                                                                                                                               |
+| interp_method | ai2d_interp_method   | Interpolation method used for affine transformations                                                                                                                   |
+| cord_round    | uint32_t             | Integer boundary, 0 or 1                                                                                                                                               |
+| bound_ind     | uint32_t             | Boundary pixel mode, 0 or 1                                                                                                                                            |
+| bound_val     | uint32_t             | Boundary fill value                                                                                                                                                    |
+| bound_smooth  | uint32_t             | Boundary smoothing, 0 or 1                                                                                                                                             |
 | M             | std::vector\<float\> | Vector corresponding to the affine transformation matrix. For affine transformation $Y=\[a_0, a_1; a_2, a_3\] \cdot X + \[b_0, b_1\]$, $M=\{a_0,a_1,b_0,a_2,a_3,b_1\}$ |
 
 **Example**:
@@ -2293,15 +2293,15 @@ None
 **Example**：
 
 ```cpp
-dims_t in_shape { 1, ai2d_input_c_, ai2d_input_h_, ai2d_input_w_ };          
-auto out_span = ai2d_out_tensor_.shape();                                    
-dims_t out_shape { out_span.begin(), out_span.end() };                       
+dims_t in_shape { 1, ai2d_input_c_, ai2d_input_h_, ai2d_input_w_ };
+auto out_span = ai2d_out_tensor_.shape();
+dims_t out_shape { out_span.begin(), out_span.end() };
 ai2d_datatype_t ai2d_dtype { ai2d_format::NCHW_FMT, ai2d_format::NCHW_FMT, typecode_t::dt_uint8, typecode_t::dt_uint8 };
-ai2d_crop_param_t crop_param { false, 0, 0, 0, 0 };                          
-ai2d_shift_param_t shift_param { false, 0 };                                 
+ai2d_crop_param_t crop_param { false, 0, 0, 0, 0 };
+ai2d_shift_param_t shift_param { false, 0 };
 ai2d_pad_param_t pad_param { true, { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 70, 70 } }, ai2d_pad_mode::constant, { 0, 0, 0 } };
 ai2d_resize_param_t resize_param { true, ai2d_interp_method::tf_bilinear, ai2d_interp_mode::half_pixel };
-ai2d_affine_param_t affine_param { false };                                  
+ai2d_affine_param_t affine_param { false };
 ai2d_builder_.reset(new ai2d_builder(in_shape, out_shape, ai2d_dtype, crop_param, shift_param, pad_param, resize_param, affine_param));
 ```
 
@@ -2345,10 +2345,10 @@ result<void> invoke(runtime_tensor &input, runtime_tensor &output);
 
 **Parameters**：
 
-| Name   | Type           | Description       |
-| ------ | -------------- | ----------------- |
-| input  | runtime_tensor | Input tensor      |
-| output | runtime_tensor | Output tensor     |
+| Name   | Type           | Description   |
+| ------ | -------------- | ------------- |
+| input  | runtime_tensor | Input tensor  |
+| output | runtime_tensor | Output tensor |
 
 **Return Value**：
 
@@ -2357,7 +2357,7 @@ result<void> invoke(runtime_tensor &input, runtime_tensor &output);
 **Example**：
 
 ```c++
-// run ai2d                                                                  
+// run ai2d
 ai2d_builder_->invoke(ai2d_in_tensor, ai2d_out_tensor_).expect("error occurred in ai2d running");
 ```
 

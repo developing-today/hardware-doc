@@ -16,12 +16,14 @@ Original effort to enable MicroPython support for Inkplate was done by [tve](htt
 ### Setting up Inkplate with MicroPython
 
 In order to get started with running your code on Inkplate, connect the device to your computer via USB and follow these steps:
+
 1. Download the inkplate-firmware.bin (or inkplate13spectra-firmware.bin) file onto your computer
 
 2. Flash the aformentioned firmware onto the Inkplate device, this can be done via our [MicroPython VSCode Extention](https://marketplace.visualstudio.com/items?itemName=SolderedElectronics.soldered-micropython-helper) or the [Thonny IDE](https://thonny.org/)
 
 #### Flashing with the VSCode extension
-After [setting up the VSCode extension](https://soldered.com/documentation/micropython/getting-started-with-vscode/), go to  `Install MicroPython on your board` and pick `Upload Binary file from PC`, pick the inkplate-firmware.bin (or inkplate13spectra-firmware.bin) file and wait for it to flash on the device
+
+After [setting up the VSCode extension](https://soldered.com/documentation/micropython/getting-started-with-vscode/), go to `Install MicroPython on your board` and pick `Upload Binary file from PC`, pick the inkplate-firmware.bin (or inkplate13spectra-firmware.bin) file and wait for it to flash on the device
 
 #### Flashing via Thonny IDE
 
@@ -30,15 +32,19 @@ In the Thonny IDE, go to `Run -> Configure interpreter` and on the bottom of the
 3. [Install the mpremote package](https://docs.micropython.org/en/latest/reference/mpremote.html)
 
 4. With the mpremote package, we can flash the Inkplate modules onto the device with the following command:
+
    ```
       mpremote mip install github:SolderedElectronics/Inkplate-micropython/boards/YOUR_DEVICE
    ```
+
    or if you're running a Windows OS:
+
    ```
       python -m mpremote mip install github:SolderedElectronics/Inkplate-micropython/boards/YOUR_DEVICE
    ```
 
    For example, if you want to install drivers for the Inkplate6, it will be the following command:
+
    ```
       mpremote mip install github:SolderedElectronics/Inkplate-micropython/boards/inkplate6
    ```
@@ -48,6 +54,7 @@ In the Thonny IDE, go to `Run -> Configure interpreter` and on the bottom of the
    Inkplate6 and Inkplate10 ship in two hardware revisions (classic v1 and V2). The driver
    auto-detects which one is on the I2C bus at `begin()` time; pass `variant=` explicitly
    only to override:
+
    ```python
    from inkplate6 import Inkplate
    display = Inkplate(Inkplate.INKPLATE_1BIT)  # revision auto-detected
@@ -57,32 +64,32 @@ In the Thonny IDE, go to `Run -> Configure interpreter` and on the bottom of the
    Inkplate5 also ships in two hardware revisions (classic and V2), but unlike Inkplate6/10
    there's no electrical signal to tell them apart (both use the same expander chip), so
    `variant=` is required, not optional:
+
    ```python
    from inkplate5 import Inkplate
    display = Inkplate(Inkplate.INKPLATE_1BIT, variant="inkplate5v1")  # classic, 960x540
    display = Inkplate(Inkplate.INKPLATE_1BIT, variant="inkplate5v2")  # V2, 1280x720
    ```
 
-
 **You only have to do steps 1-4 once when writing MicroPython firmware on your Inkplate!** If you have already done this, proceed from step 5 onwards.
 
 5. Now you can flash examples and write code with the IDE of your choosing!
 
-
 ### Code examples
 
 There are several examples which will indicate all the functions you can use in your own script, under `examples/<your_device>/`:
-* `basic_bw.py` / `basic_grayscale.py` / `basic_color.py` / `basic_bwr.py` show you drawing shapes, lines and text on the screen (mono, 8-level grayscale, or color/BWR panels, depending on the board)
-* `example_network.py` shows you how to use the network features like doing a GET request and downloading a file
-* `battery_and_temperature.py` / `battery_read.py` shows you how to read the internal battery status and the temperature from the internal sensor
-* `displayimagesd/display_image_sd.py` shows you how to draw a JPG/BMP/PNG image with or without dithering from an SD card
-* `display_image_web.py` shows you how to draw a JPG/BMP/PNG image with or without dithering from a URL
-* `gpio_expander.py` shows how to use the GPIO expander on new Inkplate models
-* `rtc.py` shows how to use the onboard real-time clock
-* `custom_font.py` shows how to load and draw with a custom font
-* `touchscreen.py` / `frontlight.py` (Inkplate6FLICK, Inkplate6PLUS, Inkplate4TEMPERA) show touch input and frontlight control
-* `sensors/` (Inkplate4TEMPERA) shows the onboard accelerometer, temperature/humidity/gas, buzzer and fuel gauge sensors
-* `partial_update.py` (Inkplate13SPECTRA) shows partial-refresh usage on a color panel
+
+- `basic_bw.py` / `basic_grayscale.py` / `basic_color.py` / `basic_bwr.py` show you drawing shapes, lines and text on the screen (mono, 8-level grayscale, or color/BWR panels, depending on the board)
+- `example_network.py` shows you how to use the network features like doing a GET request and downloading a file
+- `battery_and_temperature.py` / `battery_read.py` shows you how to read the internal battery status and the temperature from the internal sensor
+- `displayimagesd/display_image_sd.py` shows you how to draw a JPG/BMP/PNG image with or without dithering from an SD card
+- `display_image_web.py` shows you how to draw a JPG/BMP/PNG image with or without dithering from a URL
+- `gpio_expander.py` shows how to use the GPIO expander on new Inkplate models
+- `rtc.py` shows how to use the onboard real-time clock
+- `custom_font.py` shows how to load and draw with a custom font
+- `touchscreen.py` / `frontlight.py` (Inkplate6FLICK, Inkplate6PLUS, Inkplate4TEMPERA) show touch input and frontlight control
+- `sensors/` (Inkplate4TEMPERA) shows the onboard accelerometer, temperature/humidity/gas, buzzer and fuel gauge sensors
+- `partial_update.py` (Inkplate13SPECTRA) shows partial-refresh usage on a color panel
 
 More information is provided in the examples themselves in the shape of comments.
 
@@ -99,6 +106,7 @@ Most users should just flash the prebuilt `firmware/inkplate-firmware.bin` (clas
    ```
 2. Install and activate ESP-IDF v5.5.x per [Espressif's setup guide](https://docs.espressif.com/projects/esp-idf/en/v5.5.2/esp32/get-started/index.html), then `source <esp-idf-path>/export.sh` (or your platform equivalent) in the shell you'll build from.
 3. Build, pointing `USER_C_MODULES` at this repo's `firmware/usermods/inkplate/`:
+
    ```
    cd micropython/ports/esp32
 
@@ -111,7 +119,9 @@ Most users should just flash the prebuilt `firmware/inkplate-firmware.bin` (clas
    make BOARD=ESP32_GENERIC_S3 BOARD_VARIANT=SPIRAM_OCT \
         USER_C_MODULES=/path/to/Inkplate-micropython/firmware/usermods/inkplate
    ```
+
    Run `make ... clean` first if you're rebuilding after changing which C files are registered (a stale build directory can leave dangling symbol references).
+
 4. The flashable merged image is generated at `build-<BOARD>-<BOARD_VARIANT>/firmware.bin` (e.g. `build-ESP32_GENERIC-SPIRAM/firmware.bin`) - this is the same file this repo ships as `firmware/inkplate-firmware.bin`/`firmware/inkplate13spectra-firmware.bin`. Flash it with the VSCode extension/Thonny steps above, or directly:
    ```
    make BOARD=ESP32_GENERIC BOARD_VARIANT=SPIRAM \
@@ -140,4 +150,3 @@ At Soldered, we design and manufacture a wide selection of electronic products t
 ## Have fun!
 
 And thank you from your fellow makers at Soldered Electronics.
-

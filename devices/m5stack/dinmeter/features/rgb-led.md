@@ -25,13 +25,13 @@ Stamp module:  ESP32-S3 GPIO21 ──"SK_DIN"──► U3  WS2812B-2020  ──"
 
 ## The difference between the two revisions
 
-| | DinMeter (K134) — Stamp-S3 v0.2 | DinMeter v1.1 (K134-V11) — Stamp-S3A v0.3.3 |
-|---|---|---|
-| WS2812B `VDD` | **`VDD_3V3`** — always powered | **`BL_3V3`** — switched |
-| Switch | — | `U2` **AW35122FDR** load switch |
-| Switch enable | — | `DISP_BL` = **GPIO38** |
-| Default state at reset | LED powered | **LED unpowered** (AW35122 `EN` has a ~7.1 MΩ internal pull-down) |
-| Works with stock M5Unified? | **yes** | **predicted no** |
+|                             | DinMeter (K134) — Stamp-S3 v0.2 | DinMeter v1.1 (K134-V11) — Stamp-S3A v0.3.3                       |
+| --------------------------- | ------------------------------- | ----------------------------------------------------------------- |
+| WS2812B `VDD`               | **`VDD_3V3`** — always powered  | **`BL_3V3`** — switched                                           |
+| Switch                      | —                               | `U2` **AW35122FDR** load switch                                   |
+| Switch enable               | —                               | `DISP_BL` = **GPIO38**                                            |
+| Default state at reset      | LED powered                     | **LED unpowered** (AW35122 `EN` has a ~7.1 MΩ internal pull-down) |
+| Works with stock M5Unified? | **yes**                         | **predicted no**                                                  |
 
 M5Stack states it plainly on the v1.1 page:
 
@@ -57,6 +57,7 @@ void setup() {
     // ... then drive GPIO21 with your WS2812 library of choice
 }
 ```
+
 `not-tested`. The 1 ms settle is prudence, not a documented requirement.
 
 Any WS2812 driver works: `FastLED`, `Adafruit_NeoPixel`, `Freenove_WS2812_Lib`, or ESP-IDF's
@@ -83,21 +84,21 @@ valuable addition to this record.
 
 ## Resource cost and conflicts
 
-| Resource | Used |
-|---|---|
-| GPIO | 21 (data, internal) + **38 on v1.1** (enable, internal) |
-| RMT / SPI channel | 1, if you use a hardware-timed driver |
+| Resource          | Used                                                    |
+| ----------------- | ------------------------------------------------------- |
+| GPIO              | 21 (data, internal) + **38 on v1.1** (enable, internal) |
+| RMT / SPI channel | 1, if you use a hardware-timed driver                   |
 
 **No conflicts.** Neither pin is available to the carrier or to the Grove ports, so nothing else
 can want them. On the DinMeter, GPIO38 has exactly one job.
 
 ## Pitfalls
 
-| Symptom | Cause |
-|---|---|
-| LED dark on a new (v1.1) unit, code unchanged | GPIO38 not raised. **This is the one** |
-| LED dark on v1.0 | genuinely a fault, or the wrong pin |
-| First frame wrong colour after enabling | rail had not settled — add the delay |
+| Symptom                                         | Cause                                                           |
+| ----------------------------------------------- | --------------------------------------------------------------- |
+| LED dark on a new (v1.1) unit, code unchanged   | GPIO38 not raised. **This is the one**                          |
+| LED dark on v1.0                                | genuinely a fault, or the wrong pin                             |
+| First frame wrong colour after enabling         | rail had not settled — add the delay                            |
 | LED stays lit in sleep, wasting current on v1.0 | it is on the always-on rail; that is the design M5Stack changed |
 
 ## Related

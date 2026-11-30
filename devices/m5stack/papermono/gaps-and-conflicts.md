@@ -12,7 +12,7 @@ marked **resolved** with the artifact that did it.
 
 ## Resolved by primary evidence
 
-### R1 — `PYG3` is an M5PM1 net *and* an M5IOE1 pin — **resolved**
+### R1 — `PYG3` is an M5PM1 net _and_ an M5IOE1 pin — **resolved**
 
 An earlier pass in this session concluded the vendor's PaperMono page was
 defective for saying the frontlight is driven by `PYG3_BL_PWM` "of the M5PM1",
@@ -21,7 +21,7 @@ that the PaperMono-Lite page (which says `G3_WAKEin` of M5PM1) was the correct
 one.
 
 **Refuted.** Schematic sheets 2 and 4 show the two chips use the `PYG` prefix at
-*opposite layers*: on the M5IOE1 it is the symbol pin name (nets are `PYB_*`);
+_opposite layers_: on the M5IOE1 it is the symbol pin name (nets are `PYB_*`);
 on the M5PM1 it is the net name (pin names are `G<n>_…`). Both vendor pages are
 accurate; they quote different layers. The defect is ambiguity, not error.
 Full write-up and the hazard it creates:
@@ -80,7 +80,7 @@ diagram is wrong; the RTC therefore keeps time in L0 shipping mode. Recorded in
 no-connect markers** on the RTC's `nRSTO` and `FOUT` — positive assertions, not
 omissions.
 
-### R8 — the NFC front end *is* published — **resolved**
+### R8 — the NFC front end _is_ published — **resolved**
 
 An earlier reading of this record assumed the NFC matching network was
 undocumented because NFC schematic sheet 1 of 2 is missing. **Refuted.** Sheet 1
@@ -104,7 +104,6 @@ misleading.
 targeting the IC identity register at `3Fh`. `0x05` is the returned `ic_type`.
 Confirmed independently from the ST datasheet's command table and from
 `M5Unit-NFC`'s own `OP_READ_REGISTER` / `REG_IC_IDENTITY` constants.
-
 
 ### R11 — IP2315 charge-programming resistor — **resolved**
 
@@ -150,7 +149,6 @@ missing sheet would remove a contiguous block across several prefixes, which is
 not what is observed. Corrected component count: **290 placed components, 230
 distinct designators.**
 
-
 ### R16 — an independent third party confirms this record's pin map — **corroboration, 2026-09-07**
 
 [`ciniml/paper_name_plate`](https://github.com/ciniml/paper_name_plate) (HEAD
@@ -158,8 +156,8 @@ distinct designators.**
 derived independently. It agrees with this record on **every previously contested
 point**:
 
-- **`PYGn` is 1-based** — *"docs' `PYGn` = 1-based"*, and it states the 0-based
-  index alongside each pin (*"IO5 (0-based index 4)"*). Confirms R1/R15.
+- **`PYGn` is 1-based** — _"docs' `PYGn` = 1-based"_, and it states the 0-based
+  index alongside each pin (_"IO5 (0-based index 4)"_). Confirms R1/R15.
 - **Frontlight is M5PM1 GPIO3 → PWM0** — confirms R1 and the vendor page, and
   independently refutes the earlier claim that the page was defective.
 - **`IO4 = NFC_EN`, `IO10 = LoRa RST`, `IO2 = LoRa ANT SW`** — the three expander
@@ -177,25 +175,25 @@ with Type 2 Tag emulation. NFC is no longer resting on the vendor demo alone.
 ### C25 — SSD1677 booster parameter — **RESOLVED 2026-09-11: both are correct**
 
 **Not a defect in either implementation.** The SSD1677 datasheet (Rev 1.0,
-command table p. 24/47) defines command `0x0C` *Booster Soft-start Control* as
+command table p. 24/47) defines command `0x0C` _Booster Soft-start Control_ as
 taking **five** data bytes `A[7:0] B[7:0] C[7:0] D[7:0] E[7:0]`, and documents
 **exactly two** permitted settings:
 
-| Setting | A | B | C | D | **E** |
-|---|---|---|---|---|---|
-| **Level 1** | AE | C7 | C3 | C0 | **40** |
-| **Level 2** | AE | C7 | C3 | C0 | **80** |
+| Setting     | A   | B   | C   | D   | **E**  |
+| ----------- | --- | --- | --- | --- | ------ |
+| **Level 1** | AE  | C7  | C3  | C0  | **40** |
+| **Level 2** | AE  | C7  | C3  | C0  | **80** |
 
-The command *"is used to control the inrush current for the booster… **Two level
-of strengths can be selected**"*. The disputed fifth byte is the strength
+The command _"is used to control the inrush current for the booster… **Two level
+of strengths can be selected**"_. The disputed fifth byte is the strength
 selector, and both observed values are tabulated.
 
 **What each implementation sends** (both verified in source, `executed-success`):
 
-| Implementation | Value | Level | Evidence |
-|---|---|---|---|
+| Implementation                             | Value      | Level       | Evidence                                                                                        |
+| ------------------------------------------ | ---------- | ----------- | ----------------------------------------------------------------------------------------------- |
 | `m5stack/M5PaperMono-OTP-Demo` @ `c7c0255` | **`0x80`** | **Level 2** | `components/EDP_OTP_LUT_demo/src/EDP_OTP_LUT_demo.cpp:221` **and** `:336` — twice, consistently |
-| `ciniml/paper_name_plate` @ `7eac75d` | **`0x40`** | **Level 1** | `src/ssd1677/mod.rs:187`, and `DESIGN.md` line 60 agrees |
+| `ciniml/paper_name_plate` @ `7eac75d`      | **`0x40`** | **Level 1** | `src/ssd1677/mod.rs:187`, and `DESIGN.md` line 60 agrees                                        |
 
 Both are internally consistent. This record's earlier `0x80` came from the vendor
 demo and was correct; `ciniml`'s `0x40` is equally valid and simply selects the
@@ -205,11 +203,11 @@ weaker booster soft-start.
 SSD1680 (Rev 0.14, p.22), SSD1681 (Rev 0.13, p.22) and SSD1683 (Rev 1.0, pp.23-24)
 all document `0x0C` with a complete bit-field table — but in a **4-byte** form:
 
-| Field | Meaning |
-|---|---|
-| `A/B/C bit[6:4]` | **Driving strength**, `000` = 1 (weakest) … `111` = 8 (strongest) |
-| `A/B/C bit[3:0]` | **Min off-time of GDR**, `0100` = 2.6 … `1111` = 16.5 [time units] |
-| `D[5:4] / [3:2] / [1:0]` | **Duration** of phases 3 / 2 / 1: `00` = 10 ms … `11` = 40 ms |
+| Field                    | Meaning                                                            |
+| ------------------------ | ------------------------------------------------------------------ |
+| `A/B/C bit[6:4]`         | **Driving strength**, `000` = 1 (weakest) … `111` = 8 (strongest)  |
+| `A/B/C bit[3:0]`         | **Min off-time of GDR**, `0100` = 2.6 … `1111` = 16.5 [time units] |
+| `D[5:4] / [3:2] / [1:0]` | **Duration** of phases 3 / 2 / 1: `00` = 10 ms … `11` = 40 ms      |
 
 So the command is a **three-phase soft ramp of the external boost converter**:
 each phase sets how hard `GDR` drives the switching MOSFET and the minimum
@@ -219,36 +217,36 @@ slam inrush through the 2.2 Ω sense resistor into empty rail capacitors.
 
 **Applying that decode to the SSD1677's bytes gives a partial fit:**
 
-| Byte | Value | Strength | Min off-time | Fit |
-|---|---|---|---|---|
-| A | `0xAE` | 3 | 13.8 | consistent |
-| B | `0xC7` | 5 | 4.6 | consistent |
-| C | `0xC3` | 5 | *(`0011` = NA)* | ⚠ low nibble illegal in the 4-byte table |
-| D | `0xC0` | — | — | ✗ **incompatible** — the family's duration byte requires bits 7:6 = `00`; `0xC0` sets both |
+| Byte | Value  | Strength | Min off-time    | Fit                                                                                        |
+| ---- | ------ | -------- | --------------- | ------------------------------------------------------------------------------------------ |
+| A    | `0xAE` | 3        | 13.8            | consistent                                                                                 |
+| B    | `0xC7` | 5        | 4.6             | consistent                                                                                 |
+| C    | `0xC3` | 5        | _(`0011` = NA)_ | ⚠ low nibble illegal in the 4-byte table                                                  |
+| D    | `0xC0` | —        | —               | ✗ **incompatible** — the family's duration byte requires bits 7:6 = `00`; `0xC0` sets both |
 
-A, B and C have the *form* of per-phase soft-start bytes with a sensible
+A, B and C have the _form_ of per-phase soft-start bytes with a sensible
 weak→strong progression (3, 5, 5). D does not fit the family's duration encoding,
 and E has no counterpart at all. **The SSD1677 uses a different, undocumented
 5-byte encoding** — there is no bit table anywhere in its 47 pages.
 
 **The most likely reading of E is a one-hot strength selector** (`E[6]` = Level 1,
 `E[7]` = Level 2), and there is evidence for it in the wild: **Waveshare's own
-SSD1677 driver for the 3.7" panel ships `AE C7 C3 C0 C0`** — *both* bits set, a
+SSD1677 driver for the 3.7" panel ships `AE C7 C3 C0 C0`** — _both_ bits set, a
 value that appears nowhere in the datasheet (`EPD_3in7.c:204-209`, verified
 directly). Under a two-value enum, `0xC0` is meaningless; under one-hot it is
 coherent. **This is inferred and unverified.**
 
 **What everyone else actually sends** — and `ciniml` is the lone outlier:
 
-| Project | Panel | E byte |
-|---|---|---|
-| Waveshare `EPD_10in2b.c` | 10.2" 960×640 | `0x80` |
-| Waveshare `EPD_3in7.c` | 3.7" 280×480 | **`0xC0`** (undocumented) |
-| GxEPD2 `GxEPD2_426_GDEQ0426T82` | 4.26" | `0x80` |
-| `osptek` vendor demo | 4.26" | `0x80` |
-| `bootdsc/fastwave` (measurement-driven) | 4.26" | `0x80` |
-| **`m5stack/M5PaperMono-OTP-Demo`** | PaperMono | **`0x80`** |
-| **`ciniml/paper_name_plate`** | PaperMono | **`0x40`** |
+| Project                                 | Panel         | E byte                    |
+| --------------------------------------- | ------------- | ------------------------- |
+| Waveshare `EPD_10in2b.c`                | 10.2" 960×640 | `0x80`                    |
+| Waveshare `EPD_3in7.c`                  | 3.7" 280×480  | **`0xC0`** (undocumented) |
+| GxEPD2 `GxEPD2_426_GDEQ0426T82`         | 4.26"         | `0x80`                    |
+| `osptek` vendor demo                    | 4.26"         | `0x80`                    |
+| `bootdsc/fastwave` (measurement-driven) | 4.26"         | `0x80`                    |
+| **`m5stack/M5PaperMono-OTP-Demo`**      | PaperMono     | **`0x80`**                |
+| **`ciniml/paper_name_plate`**           | PaperMono     | **`0x40`**                |
 
 `0x80` is the de-facto standard across Good Display's, Waveshare's and Seeed's own
 reference code, on three different panel sizes. There is **no size correlation** —
@@ -256,7 +254,7 @@ the smallest panel gets the odd `0xC0`.
 
 ### What the booster command physically drives — added 2026-09-11
 
-The SSD16xx application circuit explains why a *soft-start* command exists at all,
+The SSD16xx application circuit explains why a _soft-start_ command exists at all,
 and it is more elegant than "there is a boost converter". From a Chinese
 walkthrough of an SSD16xx-family panel
 ([CSDN `sandwich_iot`, 2021-11-04](https://blog.csdn.net/sandwich_iot/article/details/121136582)),
@@ -264,10 +262,10 @@ cross-checked against the SSD1677 datasheet's own application circuit:
 
 **One MOSFET, driven by `GDR`, generates both supply polarities.**
 
-| Phase | Positive rail (→ `VGH`) | Negative rail (→ `VGL`) |
-|---|---|---|
-| Q1 **on** | L1 current ramps linearly through sense resistor R2 to GND; C1 supplies the load | C2 discharges through D2; D2's cathode sits at **−(3.3 V + Vs)** |
-| Q1 **off** | L1's back-EMF `Vs` adds to 3.3 V; D3 conducts, feeding the load and recharging C1 | C2 charges through D1 to ≈ 3.3 V + Vs |
+| Phase      | Positive rail (→ `VGH`)                                                           | Negative rail (→ `VGL`)                                          |
+| ---------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Q1 **on**  | L1 current ramps linearly through sense resistor R2 to GND; C1 supplies the load  | C2 discharges through D2; D2's cathode sits at **−(3.3 V + Vs)** |
+| Q1 **off** | L1's back-EMF `Vs` adds to 3.3 V; D3 conducts, feeding the load and recharging C1 | C2 charges through D1 to ≈ 3.3 V + Vs                            |
 
 So the positive rail is a **textbook boost** and the negative rail is a
 **charge-pump inversion of the same switch node**. `RESE` closes the current-sense
@@ -275,11 +273,10 @@ loop.
 
 The pin descriptions make the dependency chain explicit:
 
-> `VGH` — *"positive gate drive voltage **and the supply pin for `VSH1`**"*
-> `VGL` — *"negative gate drive voltage, **and supply pin for `VCOM` and `VSL`**"*
+> `VGH` — _"positive gate drive voltage **and the supply pin for `VSH1`**"_ > `VGL` — _"negative gate drive voltage, **and supply pin for `VCOM` and `VSL`**"_
 
 **That is the point.** You generate only two rails, and the source drivers and
-`VCOM` are *derived* from them. Every pixel voltage on the panel traces back to
+`VCOM` are _derived_ from them. Every pixel voltage on the panel traces back to
 that single MOSFET. An inrush surge at start-up therefore disturbs **everything at
 once** — which is exactly what a three-phase soft-start with per-phase drive
 strength and minimum off-time exists to prevent.
@@ -294,11 +291,11 @@ The sibling SSD1683 documents the rails that the booster feeds
 ([CSDN `weixin_43550576`, 2024-04-04](https://blog.csdn.net/weixin_43550576/article/details/137375815)
 — the free original; see the caution below):
 
-| Cmd | Register | Default |
-|---|---|---|
-| `0x03` | `VGH` gate drive | `00h`, range 10–20 V |
+| Cmd    | Register                             | Default                                       |
+| ------ | ------------------------------------ | --------------------------------------------- |
+| `0x03` | `VGH` gate drive                     | `00h`, range 10–20 V                          |
 | `0x04` | `VSH1` / `VSH2` / `VSL` source drive | `41h` (≈15 V) / `A8h` (≈5 V) / `32h` (≈−15 V) |
-| `0x2C` | `VCOM` | `00h` |
+| `0x2C` | `VCOM`                               | `00h`                                         |
 
 In an **external waveform** (LUT) blob, these are not written separately — they
 are the **trailing bytes of the LUT array**: a 227-byte waveform payload followed
@@ -306,8 +303,8 @@ by six parameter bytes (`0x3F`, VGH, VSH1, VSH2, VSL, VCOM). That is the SSD1683
 analogue of the familiar 153-byte SSD1681 LUT layout, and it means **changing a
 waveform silently changes the rail voltages** unless you preserve those six bytes.
 
-> ⚠ **Source caution.** Three CSDN articles titled *"SSD1683 driver voltage
-> parameter optimisation"* are AI-generated rewrites of the single free 2024
+> ⚠ **Source caution.** Three CSDN articles titled _"SSD1683 driver voltage
+> parameter optimisation"_ are AI-generated rewrites of the single free 2024
 > original cited above, two of them behind a VIP paywall. The rewrites add
 > plausible-sounding claims the original does not make — e.g. that `00h`
 > "corresponds to the middle value" — which could not be corroborated.
@@ -395,7 +392,7 @@ Manual cover and mechanical drawing say `DEPG0397BBS770F3`. The
 ### C3 — SPI clock exceeds the panel's rated maximum
 
 M5GFX drives the panel at **40 MHz**. The SSD1677 datasheet (§12.1) and the DKE
-manual (p. 16) *independently* state a 20 MHz maximum write clock, and the
+manual (p. 16) _independently_ state a 20 MHz maximum write clock, and the
 vendor's own OTP demo uses 20 MHz. This may or may not be a factor in the
 refresh instability M5Stack itself warns about. **Unresolved, untested, and the
 most likely single cause worth investigating first.**
@@ -464,10 +461,10 @@ is an independent primary source for the pin map. **It agrees with the
 schematic-derived table in [`pinouts-and-buses.md`](pinouts-and-buses.md) on 30
 of 31 GPIO assignments.** The exception:
 
-| Source | Enable for the microSD rail `TF_3V3_L3B` |
-|---|---|
-| FCC label exhibit | **`IOE_G13`** |
-| Schematic | **`PYG14`** = `PYB_TF_EN` (and `PYG13` = `PYB_TP_EN`, **touch** power) |
+| Source            | Enable for the microSD rail `TF_3V3_L3B`                               |
+| ----------------- | ---------------------------------------------------------------------- |
+| FCC label exhibit | **`IOE_G13`**                                                          |
+| Schematic         | **`PYG14`** = `PYB_TF_EN` (and `PYG13` = `PYB_TP_EN`, **touch** power) |
 
 This is **not** the off-by-one hazard of
 [`pin-naming-and-the-pyg-ambiguity.md`](pin-naming-and-the-pyg-ambiguity.md): all
@@ -498,8 +495,7 @@ not absent**.
 
 ### G2 — no certification identifiers exist on the vendor site
 
-> ✅ **CLOSED 2026-09-20 — and the original conclusion was wrong.**
-> *The heading is left unchanged so that inbound anchors keep resolving.*
+> ✅ **CLOSED 2026-09-20 — and the original conclusion was wrong.** > _The heading is left unchanged so that inbound anchors keep resolving._
 
 **Original entry, preserved verbatim:**
 
@@ -509,26 +505,26 @@ not absent**.
 **The negative was real. The inference drawn from it across this whole record —
 that the board is uncertified — was false.**
 
-| Field | Value |
-|---|---|
-| FCC ID | **`2AN3WM5PAPERMONO`** |
-| Granted | **2026-08-12**, two grants (DTS + DXX), TCB Bay Area Compliance Laboratories |
-| Japan MIC | **`Ⓡ 211-260514`**, printed on the label artwork — **not verified against the MIC registry** |
-| CE | mark present on the label artwork — **no DoC located** |
-| Evidence | eleven public exhibits, now at [`artifacts/certification/`](artifacts/certification/README.md) |
-| Extraction | [`certification.md`](certification.md) |
+| Field      | Value                                                                                          |
+| ---------- | ---------------------------------------------------------------------------------------------- |
+| FCC ID     | **`2AN3WM5PAPERMONO`**                                                                         |
+| Granted    | **2026-08-12**, two grants (DTS + DXX), TCB Bay Area Compliance Laboratories                   |
+| Japan MIC  | **`Ⓡ 211-260514`**, printed on the label artwork — **not verified against the MIC registry**   |
+| CE         | mark present on the label artwork — **no DoC located**                                         |
+| Evidence   | eleven public exhibits, now at [`artifacts/certification/`](artifacts/certification/README.md) |
+| Extraction | [`certification.md`](certification.md)                                                         |
 
 **Why the search failed.** M5Stack's `/en/certification` page genuinely does not
 list this board, and the vendor SKU `C153` **appears nowhere in the FCC filing**
 — the only string bridging the vendor identity and the regulatory identity is
 `PaperMono`. The FCC grantee database (`2AN3W`) was never searched; the original
-pass recorded that omission honestly (`sources.md` S11: *"an FCC grantee-database
-search was not attempted"*) and then reasoned as though it had been.
+pass recorded that omission honestly (`sources.md` S11: _"an FCC grantee-database
+search was not attempted"_) and then reasoned as though it had been.
 
 **The generalisable lesson**, already recorded in
 [`guides/research/finding-certification-records.md`](../../../guides/research/finding-certification-records.md)
-after the same error was made about Xteink: *the absence of a vendor page, or of
-a printed mark in a photograph, is not the absence of a grant.* This is the
+after the same error was made about Xteink: _the absence of a vendor page, or of
+a printed mark in a photograph, is not the absence of a grant._ This is the
 second time this repository has made that conflation. Search the grantee
 database.
 
@@ -569,9 +565,9 @@ Consequently TCXO-versus-XTAL and the semantics of `SX_ANT_SW` are unknown.
 > packages of this size. `SX_ANT_SW` is likewise unresolved, though the label
 > exhibit independently confirms it is driven from **`IOE_G2`**.
 > [`certification.md` §6](certification.md#6--what-the-internal-photographs-show).
-Module pins 11–13 carry pad markers but **no printed name, no net label, and no
-drawn no-connect glyph** — recorded as *unlabelled*, which is not the same as
-*proven no-connect*.
+> Module pins 11–13 carry pad markers but **no printed name, no net label, and no
+> drawn no-connect glyph** — recorded as _unlabelled_, which is not the same as
+> _proven no-connect_.
 
 ### G6 — three parts have no obtainable datasheet
 
@@ -581,7 +577,7 @@ are M5Stack's own pages. Full search ledgers are in the component records.
 
 ### G7 — no power or battery-life figure exists
 
-The power-state table says what is *powered*, never what it *costs*. No vendor
+The power-state table says what is _powered_, never what it _costs_. No vendor
 figure, no independent measurement, none derived here.
 
 ### G8 — DKE's OTP waveform contents are unpublished
@@ -607,13 +603,13 @@ not a permanent property.
 
 ## Claims examined and rejected
 
-| Claim | Source | Why rejected |
-|---|---|---|
-| Restock delayed by an e-ink driver IC shortage | widely repeated | The cited post and its full reply chain were retrieved; the reason **does not appear in them**. Hearsay. |
-| "$55 with NFC and LoRa" | Liliputing | $55 is the Lite, which has neither. |
+| Claim                                                   | Source                  | Why rejected                                                                                                                                           |
+| ------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Restock delayed by an e-ink driver IC shortage          | widely repeated         | The cited post and its full reply chain were retrieved; the reason **does not appear in them**. Hearsay.                                               |
+| "$55 with NFC and LoRa"                                 | Liliputing              | $55 is the Lite, which has neither.                                                                                                                    |
 | PaperMono is the successor to / an upgrade over PaperS3 | several launch articles | Contradicted by the vendor's own specs: ~35 % fewer pixels, 4 vs 16 grey levels, 1150 vs 1800 mAh, no expansion port. A repositioning, not an upgrade. |
-| "Bluetooth 5.0 LE + Mesh" | CNX-Software | Publication's inference from the SoC; not in M5Stack's specification table. |
-| "Half the price of the XTEINK X4 Pro" | launch coverage | No X4 Pro price was captured, and a sealed reader versus a development board is not a like-for-like comparison. |
+| "Bluetooth 5.0 LE + Mesh"                               | CNX-Software            | Publication's inference from the SoC; not in M5Stack's specification table.                                                                            |
+| "Half the price of the XTEINK X4 Pro"                   | launch coverage         | No X4 Pro price was captured, and a sealed reader versus a development board is not a like-for-like comparison.                                        |
 
 ## Method limitations worth knowing
 
@@ -721,7 +717,7 @@ This was worse than a simple offset and worth recording: the two schemes
 **crossed over**. Manifest `S20` was the M5PM1 manual while `sources.md` `S20` is
 the SSD1677; manifest `S22`/`S24` were the reciprocal swap of `sources.md`
 `S24`/`S22`. Following an ID from one file into the other therefore landed on a
-*plausible but wrong* artifact — the most dangerous kind of error, because it
+_plausible but wrong_ artifact — the most dangerous kind of error, because it
 does not look like one.
 
 Renumbering the manifest to match was rejected as the fix: three other documents
@@ -765,11 +761,11 @@ what C24 should be read as saying:
 
 1. **C24 is genuinely closed.** The recommendation now rests on a real internal
    record backed by primary design data, not on a store listing. Price **USD
-   34.99–47.99** (2026-09-01), panel controller **SSD1677** — *the same controller as
-   the PaperMono's own panel*, which strengthens the same-panel inference to a
+   34.99–47.99** (2026-09-01), panel controller **SSD1677** — _the same controller as
+   the PaperMono's own panel_, which strengthens the same-panel inference to a
    four-way match (active area, resolution, DPI, controller).
 
-2. **But the *reason* the README gave for the recommendation is wrong for that
+2. **But the _reason_ the README gave for the recommendation is wrong for that
    board.** `README.md` recommends a Waveshare board for e-paper development **"with
    expansion"**. The Waveshare board that actually competes with a PaperMono has
    **no expansion header at all** — its complete connector census is one USB-C, three
@@ -781,8 +777,8 @@ what C24 should be read as saying:
    [ESP32-S3-ePaper-1.54](../../waveshare/esp32-s3-epaper-1.54/README.md) and
    [ESP32-C6-ePaper-1.54](../../waveshare/esp32-c6-epaper-1.54/README.md) both carry a
    **2 × 6, 2.54 mm header** — at **200 × 200**, i.e. 40 000 pixels against the
-   PaperMono's 384 000. The honest recommendation is therefore *"a Waveshare **1.54-inch**
-   e-paper board, if you will trade 90 % of the display for a header"*, which is a
+   PaperMono's 384 000. The honest recommendation is therefore _"a Waveshare **1.54-inch**
+   e-paper board, if you will trade 90 % of the display for a header"_, which is a
    materially different piece of advice from the one the README currently gives.
 
 **Status: resolved for the record-exists question, and the residual advice defect is
@@ -796,8 +792,8 @@ the schematic and Waveshare's own firmware both say **X-Powers AXP2101**
 
 ### C25 — the expansion recommendation is still imprecise
 
-`README.md`'s *when not to use* says: *"For a general e-paper development board with
-expansion, prefer Inkplate or a Waveshare ESP32 e-paper board."*
+`README.md`'s _when not to use_ says: _"For a general e-paper development board with
+expansion, prefer Inkplate or a Waveshare ESP32 e-paper board."_
 
 C24 established that a Waveshare ESP32 e-paper board now **exists** in this knowledge
 base. C25 records what remains wrong with the sentence:
@@ -806,8 +802,8 @@ base. C25 records what remains wrong with the sentence:
   catalogue, only the two 1.54-inch models have expansion headers, and they are
   200 × 200 devices. Pointed at the like-for-like board, a reader gets **no
   expansion** — the exact thing the sentence promised.
-- **The Inkplate half remains sound.** Inkplate 5 / Gen 2 have easyC/Qwiic *and*
-  broken-out GPIO *and* published KiCad sources, so for W4 they are still the better
+- **The Inkplate half remains sound.** Inkplate 5 / Gen 2 have easyC/Qwiic _and_
+  broken-out GPIO _and_ published KiCad sources, so for W4 they are still the better
   recommendation, and by a wider margin than before.
 
 **Not resolved by rewriting the README sentence in this pass** — that is a
@@ -819,7 +815,7 @@ The original defect, for the history:
 
 ### C24-original — this record recommended a Waveshare alternative it could not support
 
-`README.md`'s *when not to use* suggests "prefer Inkplate or a Waveshare ESP32
+`README.md`'s _when not to use_ suggests "prefer Inkplate or a Waveshare ESP32
 e-paper board". The Inkplate half is backed by internal records; **the Waveshare
 half is not** — all four Waveshare records in this knowledge base are LCD boards,
 not e-paper. Recorded as an unbacked inference rather than silently deleted.

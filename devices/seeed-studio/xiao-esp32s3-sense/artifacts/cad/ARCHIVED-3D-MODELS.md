@@ -5,14 +5,14 @@
 
 ## What was archived
 
-| File | Bytes (ZIP) | Bytes (uncompressed) | SHA-256 (of the ZIP) | Contains |
-|---|---:|---:|---|---|
-| `xiao-esp32s3-sense-3d-model.zip` | 8 832 441 | 8 830 621 | `773c16cb7518a3a18df926979f24c7e224f19309aad69962ec8a54454e288c59` | `Seeed Studio XIAO-ESP32-S3-Sense.step` (5.7 MB), `.png` render (3.0 MB), `S3 Sense.jpg` |
-| `xiao-esp32s3-3d-model.zip` | 4 382 912 | 4 381 720 | `0d552ed2cc7359ea132601f4f7fe2c9d816e2dfe4f58f6463e83f84a901d3650` | `XIAO-ESP32S3 v2.step` (1.3 MB), `XIAO-ESP32S3.png` (2.8 MB), `Top view.jpg`, `Bottom View.jpg` |
+| File                              | Bytes (ZIP) | Bytes (uncompressed) | SHA-256 (of the ZIP)                                               | Contains                                                                                        |
+| --------------------------------- | ----------: | -------------------: | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `xiao-esp32s3-sense-3d-model.zip` |   8 832 441 |            8 830 621 | `773c16cb7518a3a18df926979f24c7e224f19309aad69962ec8a54454e288c59` | `Seeed Studio XIAO-ESP32-S3-Sense.step` (5.7 MB), `.png` render (3.0 MB), `S3 Sense.jpg`        |
+| `xiao-esp32s3-3d-model.zip`       |   4 382 912 |            4 381 720 | `0d552ed2cc7359ea132601f4f7fe2c9d816e2dfe4f58f6463e83f84a901d3650` | `XIAO-ESP32S3 v2.step` (1.3 MB), `XIAO-ESP32S3.png` (2.8 MB), `Top view.jpg`, `Bottom View.jpg` |
 
 > **Verify against the ZIP column.** These files are barely compressible (STEP and PNG payloads),
 > so the two byte counts differ by only ~1.8 KB — close enough to mistake one for the other.
-> An earlier revision of this record listed the *uncompressed* totals under a plain "Bytes"
+> An earlier revision of this record listed the _uncompressed_ totals under a plain "Bytes"
 > heading, which would have failed a `sha256sum`/size check on a re-fetched ZIP.
 
 Archive path: `archive/devices/seeed-studio/xiao-esp32s3-sense/artifacts/cad/`
@@ -25,7 +25,7 @@ curl -fsSL "$B/seeed-studio-xiao-esp32s3-sense-3d_model.zip" -o xiao-esp32s3-sen
 curl -fsSL "$B/seeed-studio-xiao-esp32s3-3d_model.zip"       -o xiao-esp32s3-3d-model.zip
 ```
 
-Retrieved 2026-08-24, from the wiki's *Resources → Mechanical Design* section.
+Retrieved 2026-08-24, from the wiki's _Resources → Mechanical Design_ section.
 
 ## Independent sources
 
@@ -33,7 +33,7 @@ Retrieved 2026-08-24, from the wiki's *Resources → Mechanical Design* section.
 host, so the commands are one hostname's lifetime from useless. Two independent ways to
 rediscover the links:
 
-- **Seeed wiki page** (separate host, human-readable *Resources* section):  
+- **Seeed wiki page** (separate host, human-readable _Resources_ section):  
   <https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/>
 - **Wiki source on GitHub** — different infrastructure entirely, and the markdown carries the
   download URLs verbatim, so the links survive even if the rendered wiki changes:  
@@ -44,20 +44,19 @@ rediscover the links:
 > `..._SCH%26PCB_260226.zip`, while the wiki snapshot in
 > [`../wiki-snapshot/`](../wiki-snapshot/) references `..._SCH&PCB_230327.zip` and
 > `XIAO_ESP32S3_ExpBoard_v1.0_SCH&PCB_230324.zip` for the same designs. If a URL 404s, list the
-> *Resources* section rather than assuming the artifact is gone — the suffix has most likely
+> _Resources_ section rather than assuming the artifact is gone — the suffix has most likely
 > moved on. Match by SHA-256, not by filename.
-
 
 ## What was extracted before archiving
 
 These ZIPs were **initially archived unmined** — checking them first turned up a genuinely
 useful finding, which is why the mine-before-archive step exists.
 
-| Extracted to | What |
-|---|---|
-| [`media/board-bottom-view.jpg`](../../media/board-bottom-view.jpg) | **The most legible view of the bottom-side pads that exists.** Clean vendor render showing `MTDO`, `MTDI`, `GND`, `EN`, `MTCK`, `MTMS`, `D+`, `D−` and `BAT +/−` silkscreen |
-| [`media/board-top-view.jpg`](../../media/board-top-view.jpg) | Top face — shield can with `Model:XIAO-ESP32-S3` / `FCC ID:Z4T-XIAOESP32S3`, `R`/`B` button markings, U.FL connector, B2B footprint |
-| [`media/sense-assembled-render.jpg`](../../media/sense-assembled-render.jpg) | Sense stack assembled, camera fitted |
+| Extracted to                                                                 | What                                                                                                                                                                        |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`media/board-bottom-view.jpg`](../../media/board-bottom-view.jpg)           | **The most legible view of the bottom-side pads that exists.** Clean vendor render showing `MTDO`, `MTDI`, `GND`, `EN`, `MTCK`, `MTMS`, `D+`, `D−` and `BAT +/−` silkscreen |
+| [`media/board-top-view.jpg`](../../media/board-top-view.jpg)                 | Top face — shield can with `Model:XIAO-ESP32-S3` / `FCC ID:Z4T-XIAOESP32S3`, `R`/`B` button markings, U.FL connector, B2B footprint                                         |
+| [`media/sense-assembled-render.jpg`](../../media/sense-assembled-render.jpg) | Sense stack assembled, camera fitted                                                                                                                                        |
 
 **The finding:** the bottom-view render confirms **all four JTAG signals are broken out as
 labelled user pads** on the mainboard. That materially qualifies the "no JTAG on the Sense"

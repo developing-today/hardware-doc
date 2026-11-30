@@ -14,13 +14,13 @@ CC1/CC2 ── 5.1 kΩ (R1/R2) to GND      [correct UFP pull-downs]
 
 The BOM contains **no CH340, CP2102 or FTDI part**. Consequences:
 
-| | |
-|---|---|
-| Serial device | **`/dev/ttyACM*`** (Linux), `/dev/cu.usbmodem*` (macOS) — *not* `ttyUSB*` |
-| VID:PID (application) | **`2886:0056`** — from `pins_arduino.h` |
-| VID:PID (ROM bootloader) | **`303a:1001`** — Espressif USB-Serial-JTAG |
-| Charging | Works from a plain C-to-C cable (correct 5.1 kΩ CC resistors) |
-| Test points | **TP7 = `USB_D−`, TP8 = `USB_D+`**, TP6 = `EN` |
+|                          |                                                                           |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Serial device            | **`/dev/ttyACM*`** (Linux), `/dev/cu.usbmodem*` (macOS) — _not_ `ttyUSB*` |
+| VID:PID (application)    | **`2886:0056`** — from `pins_arduino.h`                                   |
+| VID:PID (ROM bootloader) | **`303a:1001`** — Espressif USB-Serial-JTAG                               |
+| Charging                 | Works from a plain C-to-C cable (correct 5.1 kΩ CC resistors)             |
+| Test points              | **TP7 = `USB_D−`, TP8 = `USB_D+`**, TP6 = `EN`                            |
 
 TP6/TP7/TP8 are worth remembering and are undocumented by Seeed: a board with a torn-off USB-C receptacle can still be flashed by tacking wires to those pads.
 
@@ -39,16 +39,17 @@ A udev rule matching only the application VID/PID will **not** match a board in 
 SUBSYSTEM=="tty", ATTRS{idVendor}=="2886", ATTRS{idProduct}=="0056", MODE="0666", SYMLINK+="xiao-esp32s3"
 SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", MODE="0666", SYMLINK+="xiao-esp32s3-boot"
 ```
+
 Status: **`inferred`** — correct IDs, standard syntax, untested here.
 
 ## 3. USB CDC on boot
 
 The Arduino option **USB CDC On Boot** decides where `Serial` goes:
 
-| Setting | `Serial` goes to |
-|---|---|
-| **Enabled** | Native USB (the USB-C port) |
-| Disabled | **UART0 on `D6`/`D7`** (GPIO43/44) |
+| Setting     | `Serial` goes to                   |
+| ----------- | ---------------------------------- |
+| **Enabled** | Native USB (the USB-C port)        |
+| Disabled    | **UART0 on `D6`/`D7`** (GPIO43/44) |
 
 Sketches that print nothing over USB are usually built with it disabled.
 
@@ -93,4 +94,5 @@ void loop()  { Keyboard.println("hello"); delay(5000); }
 - **USB host (OTG master)** is theoretically possible on the S3, but this board has no `VBUS` supply or ID-pin arrangement for it. Not practical here.
 
 ## 6. Related
+
 - [`../pinouts-and-buses.md` §6](../pinouts-and-buses.md#6-usb-boot-and-reset) · [`../development.md` §5](../development.md#5-usb-serial-and-recovery) · [`../factory-firmware.md`](../factory-firmware.md) · [`camera.md`](camera.md)

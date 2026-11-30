@@ -75,7 +75,7 @@ curl -fSL -H "Authorization: Bearer $GH" \
 > **⚠ GitHub tarballs are not byte-stable across time.** `api.github.com/.../tarball/<sha>`
 > re-generates the archive, and gzip/mtime differences mean the SHA-256 above may not reproduce
 > even from the same commit. **The commit hash is the identity; the archive hash is a
-> convenience.** If they disagree, verify the *contents* against the commit.
+> convenience.** If they disagree, verify the _contents_ against the commit.
 
 ### Board-support files (small, high value)
 
@@ -134,27 +134,27 @@ extracts as `PPIIJJ110011` — legible-looking and wrong. See [`../commands.md`]
 
 ## 6. Component artifacts — fetched here but filed elsewhere
 
-Filed by what they *describe*, not by what was being researched:
+Filed by what they _describe_, not by what was being researched:
 
-| Artifact | Lives at |
-|---|---|
-| ST7789V2 datasheet (3 216 854 B) | `components/sitronix/st7789v2/artifacts/` |
-| BM8563 datasheet (590 599 B) | `components/generic/bm8563/artifacts/` |
-| TP4057 datasheet (628 588 B) | `components/generic/tp4057/artifacts/` |
-| MUN3CAD01-SC datasheet (2 045 960 B) | `components/murata/mun3cad01-sc/artifacts/` |
-| Stamp-S3 schematic, footprints, STL, STEP, pin map | `components/m5stack/stamp-s3/artifacts/` |
-| Stamp-S3A schematic, dimensions, STL, pin map | `components/m5stack/stamp-s3a/artifacts/` |
+| Artifact                                           | Lives at                                    |
+| -------------------------------------------------- | ------------------------------------------- |
+| ST7789V2 datasheet (3 216 854 B)                   | `components/sitronix/st7789v2/artifacts/`   |
+| BM8563 datasheet (590 599 B)                       | `components/generic/bm8563/artifacts/`      |
+| TP4057 datasheet (628 588 B)                       | `components/generic/tp4057/artifacts/`      |
+| MUN3CAD01-SC datasheet (2 045 960 B)               | `components/murata/mun3cad01-sc/artifacts/` |
+| Stamp-S3 schematic, footprints, STL, STEP, pin map | `components/m5stack/stamp-s3/artifacts/`    |
+| Stamp-S3A schematic, dimensions, STL, pin map      | `components/m5stack/stamp-s3a/artifacts/`   |
 
 ## 7. Not acquired
 
-| Artifact | Why | Reacquisition |
-|---|---|---|
-| **Factory firmware binary** | Distributed only through M5Burner, which resolves images at run time from an undocumented endpoint | **manual** — run M5Burner, search "DinMeter", *DinMeter User Demo Easyloader*. Or rebuild from the MIT source (A-14) |
-| **UiFlow2 firmware binary** | Same channel, same problem | **manual** |
-| **ST7789P3 datasheet** | Does not exist publicly; M5Stack removed the display datasheet link on the v1.1 page rather than replacing it | **lost** |
-| **ME3116AM6G / SY7088 / BL8075 / SGM2578 datasheets** | Not published by any locatable source | **lost** |
-| **Gerbers / PCB / BOM** | M5Stack publishes schematics and STLs only | **blocked** |
-| **M5Unified / M5GFX source** | Large and canonical; reproducible from the commits in [`../sources.md`](../sources.md) | **automatic** |
+| Artifact                                              | Why                                                                                                           | Reacquisition                                                                                                        |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Factory firmware binary**                           | Distributed only through M5Burner, which resolves images at run time from an undocumented endpoint            | **manual** — run M5Burner, search "DinMeter", _DinMeter User Demo Easyloader_. Or rebuild from the MIT source (A-14) |
+| **UiFlow2 firmware binary**                           | Same channel, same problem                                                                                    | **manual**                                                                                                           |
+| **ST7789P3 datasheet**                                | Does not exist publicly; M5Stack removed the display datasheet link on the v1.1 page rather than replacing it | **lost**                                                                                                             |
+| **ME3116AM6G / SY7088 / BL8075 / SGM2578 datasheets** | Not published by any locatable source                                                                         | **lost**                                                                                                             |
+| **Gerbers / PCB / BOM**                               | M5Stack publishes schematics and STLs only                                                                    | **blocked**                                                                                                          |
+| **M5Unified / M5GFX source**                          | Large and canonical; reproducible from the commits in [`../sources.md`](../sources.md)                        | **automatic**                                                                                                        |
 
 ## 8. Verify
 
@@ -174,4 +174,5 @@ for a in m['artifacts']:
 print('failures:', bad)
 EOF
 ```
+
 `not-tested` from a clean clone; it is the same logic used to build the manifest, run in reverse.

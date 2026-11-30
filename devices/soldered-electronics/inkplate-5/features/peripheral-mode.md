@@ -21,15 +21,15 @@ Soldered publishes reference integrations for both use cases:
 
 **The published documentation describes the OLD protocol. The current library ships the NEW one.** This is the most important thing on this page, and it is not flagged anywhere by the vendor.
 
-| | **Old (documented)** | **New (shipped in the library)** |
-|---|---|---|
-| Framing | `#<op>(<args>)*` | `TS;<cmd>;<rpt>;<size>;<payload>;<stop>` |
-| Start flag | `#` | **`TS`** (literal two characters) |
-| Separator | `,` inside parentheses | **`;`** (`TEMR_CHAR` in `settings.h`) |
-| Opcode | single ASCII char (`0`, `A`, `C`…) | **16-bit hex** (`0x000A` = drawPixel) |
-| Coordinates | **fixed-width, zero-padded** (`001`) | **variable width**, parsed with `atol()` |
-| Batching | one command per message | **repeatable flag** — many pixels in one packet |
-| Commands | ~40 | **60** |
+|             | **Old (documented)**                 | **New (shipped in the library)**                |
+| ----------- | ------------------------------------ | ----------------------------------------------- |
+| Framing     | `#<op>(<args>)*`                     | `TS;<cmd>;<rpt>;<size>;<payload>;<stop>`        |
+| Start flag  | `#`                                  | **`TS`** (literal two characters)               |
+| Separator   | `,` inside parentheses               | **`;`** (`TEMR_CHAR` in `settings.h`)           |
+| Opcode      | single ASCII char (`0`, `A`, `C`…)   | **16-bit hex** (`0x000A` = drawPixel)           |
+| Coordinates | **fixed-width, zero-padded** (`001`) | **variable width**, parsed with `atol()`        |
+| Batching    | one command per message              | **repeatable flag** — many pixels in one packet |
+| Commands    | ~40                                  | **60**                                          |
 
 Both the `Inkplate5` and `Inkplate5V2` examples in the current library (`examples/<board>/Diagnostics/Peripheral_Mode/`) implement the **new** protocol. Source: `InkplatePeripheralMode.cpp`, `commandList.h`, `settings.h`.
 
@@ -45,14 +45,14 @@ If you are running genuinely old firmware that implements the `#0(001,005,04)*` 
 TS;<command>;<repeatable>;<payloadSize>;<arg>;<arg>;…;<stop>
 ```
 
-| Field | Encoding |
-|---|---|
-| `TS` | literal start flag, found with `strstr(_buffer, "TS")` |
-| `<command>` | **hex**, e.g. `A` for `CMD_DRAW_PIXEL` (0x000A). Zero is rejected as invalid |
-| `<repeatable>` | **hex**, `0` or `1` only — anything else is discarded |
-| `<payloadSize>` | **hex**, byte count of the payload |
-| args | separated by `;`, variable width |
-| stop | the parser locates the final `;` at `payload + payloadSize` |
+| Field           | Encoding                                                                     |
+| --------------- | ---------------------------------------------------------------------------- |
+| `TS`            | literal start flag, found with `strstr(_buffer, "TS")`                       |
+| `<command>`     | **hex**, e.g. `A` for `CMD_DRAW_PIXEL` (0x000A). Zero is rejected as invalid |
+| `<repeatable>`  | **hex**, `0` or `1` only — anything else is discarded                        |
+| `<payloadSize>` | **hex**, byte count of the payload                                           |
+| args            | separated by `;`, variable width                                             |
+| stop            | the parser locates the final `;` at `payload + payloadSize`                  |
 
 The **repeatable flag** is the interesting part. With it set, one packet can carry many argument groups and the handler loops over them:
 
@@ -65,28 +65,28 @@ So `drawPixel` can plot hundreds of pixels per packet instead of one command per
 
 ### Runtime settings (`settings.h`)
 
-| Constant | Value |
-|---|---|
-| `SERIAL_BUFFER_SIZE` | **65535** bytes, in PSRAM |
-| `SERIAL_TIMEOUT_MS` | 100 ms after the last character |
+| Constant                      | Value                                                        |
+| ----------------------------- | ------------------------------------------------------------ |
+| `SERIAL_BUFFER_SIZE`          | **65535** bytes, in PSRAM                                    |
+| `SERIAL_TIMEOUT_MS`           | 100 ms after the last character                              |
 | `SERIAL_BUFFER_CLEAN_TIME_MS` | 60000 ms — stale/invalid commands are flushed after a minute |
-| `TEMR_CHAR` | `;` |
-| `SERIAL_UART_RX_PIN` / `TX` | **3** / **1** |
-| Default baud | **115200** (`begin(..., 115200ULL, ...)`) |
+| `TEMR_CHAR`                   | `;`                                                          |
+| `SERIAL_UART_RX_PIN` / `TX`   | **3** / **1**                                                |
+| Default baud                  | **115200** (`begin(..., 115200ULL, ...)`)                    |
 
 ### New capabilities absent from the old protocol
 
 The 60-command list includes things the documentation never mentions:
 
-| Command | Code | Note |
-|---|---|---|
-| `CMD_CONNECT_WIFI` / `CMD_DISCONNECT_WIFI` | 0x41 / 0x42 | **Wi-Fi control over UART** |
-| `CMD_GET_REQUEST` / `CMD_POST_REQUEST` | 0x43 / 0x44 | **HTTP from the host, via the Inkplate** |
-| `CMD_ESP32_DEEPSLEEP` / `LIGHTSLEEP` | 0x3B / 0x3C | Host-commanded sleep |
-| `CMD_TOUCH_INIT` / `AVAILABLE` / `GET_DATA` | 0x3D–0x3F | Touch (on touch-capable boards) |
-| `CMD_SD_CARD_INIT` / `SD_CARD_SLEEP` | 0x1F / 0x20 | Explicit SD power control — see [`../pinouts-and-buses.md` §6](../pinouts-and-buses.md#6-microsd-k11--spi-and-power-switched) |
-| `CMD_DRAW_IMAGE_BUFFER` | 0x40 | Push a raw framebuffer |
-| `CMD_RTC_IS_SET` / `RTC_RESET` | 0x39 / 0x3A | |
+| Command                                     | Code        | Note                                                                                                                          |
+| ------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `CMD_CONNECT_WIFI` / `CMD_DISCONNECT_WIFI`  | 0x41 / 0x42 | **Wi-Fi control over UART**                                                                                                   |
+| `CMD_GET_REQUEST` / `CMD_POST_REQUEST`      | 0x43 / 0x44 | **HTTP from the host, via the Inkplate**                                                                                      |
+| `CMD_ESP32_DEEPSLEEP` / `LIGHTSLEEP`        | 0x3B / 0x3C | Host-commanded sleep                                                                                                          |
+| `CMD_TOUCH_INIT` / `AVAILABLE` / `GET_DATA` | 0x3D–0x3F   | Touch (on touch-capable boards)                                                                                               |
+| `CMD_SD_CARD_INIT` / `SD_CARD_SLEEP`        | 0x1F / 0x20 | Explicit SD power control — see [`../pinouts-and-buses.md` §6](../pinouts-and-buses.md#6-microsd-k11--spi-and-power-switched) |
+| `CMD_DRAW_IMAGE_BUFFER`                     | 0x40        | Push a raw framebuffer                                                                                                        |
+| `CMD_RTC_IS_SET` / `RTC_RESET`              | 0x39 / 0x3A |                                                                                                                               |
 
 `CMD_GET_REQUEST` and `CMD_CONNECT_WIFI` are notable: a host with no network stack can use the Inkplate as a **Wi-Fi modem plus display**, which makes it far more useful to a small MCU than the old protocol suggested.
 
@@ -102,73 +102,73 @@ Everything below describes the **old** `#<op>(<args>)*` format from Soldered's `
 
 ### Diagnostics
 
-| Command | Syntax | Notes |
-|---|---|---|
-| echo | `#?*` | Returns `OK`. **Use this first.** |
-| getPanelState | `#R(?)*` | |
-| readTemperature | `#N(?)*` | From the on-board NTC — e-paper waveforms are temperature-dependent |
-| readBattery | `#P(?)*` | |
-| readTouchpad | `#O(P)*` | Older ("e-Radionica", blue) boards only — see [§ board generations](#board-generations) |
+| Command         | Syntax   | Notes                                                                                   |
+| --------------- | -------- | --------------------------------------------------------------------------------------- |
+| echo            | `#?*`    | Returns `OK`. **Use this first.**                                                       |
+| getPanelState   | `#R(?)*` |                                                                                         |
+| readTemperature | `#N(?)*` | From the on-board NTC — e-paper waveforms are temperature-dependent                     |
+| readBattery     | `#P(?)*` |                                                                                         |
+| readTouchpad    | `#O(P)*` | Older ("e-Radionica", blue) boards only — see [§ board generations](#board-generations) |
 
 ### Drawing primitives
 
-| Command | Syntax |
-|---|---|
-| drawPixel | `#0(XXX,YYY,CC)*` |
-| drawLine | `#1(XXX,YYY,III,JJJ,CC)*` |
-| drawFastVLine | `#2(XXX,YYY,LLL,CC)*` |
-| drawFastHLine | `#3(XXX,YYY,LLL,CC)*` |
-| drawRect | `#4(XXX,YYY,WWW,HHH,CC)*` |
-| drawCircle | `#5(XXX,YYY,RRR,CC)*` |
-| drawTriangle | `#6(XX1,YY1,XX2,YY2,XX3,YY3,CC)*` |
-| drawRoundRect | `#7(XXX,YYY,WWW,HHH,RRR,CC)*` |
-| fillRect | `#8(XXX,YYY,WWW,HHH,CC)*` |
-| fillCircle | `#9(XXX,YYY,RRR,CC)*` |
-| fillTriangle | `#A(XX1,YY1,XX2,YY2,XX3,YY3,CC)*` |
-| fillRoundRect | `#B(XXX,YYY,WWW,HHH,RRR,CC)*` |
-| drawThickLine | `#T(XXX,YYY,III,JJJ,TT,CC)*` |
-| drawEllipse | `#U(XXX,YYY,RRX,RRY,CC)*` |
-| fillEllipse | `#V(XXX,YYY,RRX,RRY,CC)*` |
+| Command       | Syntax                            |
+| ------------- | --------------------------------- |
+| drawPixel     | `#0(XXX,YYY,CC)*`                 |
+| drawLine      | `#1(XXX,YYY,III,JJJ,CC)*`         |
+| drawFastVLine | `#2(XXX,YYY,LLL,CC)*`             |
+| drawFastHLine | `#3(XXX,YYY,LLL,CC)*`             |
+| drawRect      | `#4(XXX,YYY,WWW,HHH,CC)*`         |
+| drawCircle    | `#5(XXX,YYY,RRR,CC)*`             |
+| drawTriangle  | `#6(XX1,YY1,XX2,YY2,XX3,YY3,CC)*` |
+| drawRoundRect | `#7(XXX,YYY,WWW,HHH,RRR,CC)*`     |
+| fillRect      | `#8(XXX,YYY,WWW,HHH,CC)*`         |
+| fillCircle    | `#9(XXX,YYY,RRR,CC)*`             |
+| fillTriangle  | `#A(XX1,YY1,XX2,YY2,XX3,YY3,CC)*` |
+| fillRoundRect | `#B(XXX,YYY,WWW,HHH,RRR,CC)*`     |
+| drawThickLine | `#T(XXX,YYY,III,JJJ,TT,CC)*`      |
+| drawEllipse   | `#U(XXX,YYY,RRX,RRY,CC)*`         |
+| fillEllipse   | `#V(XXX,YYY,RRX,RRY,CC)*`         |
 
 ### Text
 
-| Command | Syntax |
-|---|---|
-| print | `#C("STRING")*` |
-| setTextSize | `#D(NN)*` |
-| setCursor | `#E(XXX,YYY)*` |
-| setTextWrap | `#F(T/F)*` |
-| setRotation | `#G(RRR)*` |
+| Command     | Syntax          |
+| ----------- | --------------- |
+| print       | `#C("STRING")*` |
+| setTextSize | `#D(NN)*`       |
+| setCursor   | `#E(XXX,YYY)*`  |
+| setTextWrap | `#F(T/F)*`      |
+| setRotation | `#G(RRR)*`      |
 
 ### Images
 
-| Command | Syntax | Notes |
-|---|---|---|
+| Command    | Syntax                | Notes                    |
+| ---------- | --------------------- | ------------------------ |
 | drawBitmap | `#H(XXX,YYY,"PATH")*` | Path on the microSD card |
-| drawImage | `#S(XXX,YYY,"PATH")*` | |
+| drawImage  | `#S(XXX,YYY,"PATH")*` |                          |
 
 ### Display control
 
-| Command | Syntax | Notes |
-|---|---|---|
-| setDisplayMode | `#I(D)*` | 1-bit mono vs 3-bit greyscale |
-| getDisplayMode | `#J(?)*` | |
-| clearDisplay | `#K(1)*` | Clears the **buffer**, not the panel — still needs `#L(1)*` |
-| **display** | **`#L(1)*`** | **Pushes the buffer to the panel** |
-| partialUpdate | `#M(YY1,XX2,YY2)*` | Much faster; avoids full-screen flashing |
+| Command        | Syntax             | Notes                                                       |
+| -------------- | ------------------ | ----------------------------------------------------------- |
+| setDisplayMode | `#I(D)*`           | 1-bit mono vs 3-bit greyscale                               |
+| getDisplayMode | `#J(?)*`           |                                                             |
+| clearDisplay   | `#K(1)*`           | Clears the **buffer**, not the panel — still needs `#L(1)*` |
+| **display**    | **`#L(1)*`**       | **Pushes the buffer to the panel**                          |
+| partialUpdate  | `#M(YY1,XX2,YY2)*` | Much faster; avoids full-screen flashing                    |
 
 ### Real-time clock (PCF85063A)
 
-| Command | Syntax |
-|---|---|
-| rtcSetTime | `#W(H,M,S)*` |
-| rtcSetDate | `#X(WD,D,M,Y)*` |
-| rtcSetEpoch | `#Y(E)*` |
-| rtcGetRtcData | `#a(D)*` |
-| rtcSetAlarm | `#b(AS,AM,AH,AD,AW)*` |
-| rtcSetAlarmEpoch | `#c(AE,AMC)*` |
-| rtcCheckAlarmFlag | `#d(?)*` |
-| rtcClearAlarmFlag | `#e(1)*` |
+| Command           | Syntax                |
+| ----------------- | --------------------- |
+| rtcSetTime        | `#W(H,M,S)*`          |
+| rtcSetDate        | `#X(WD,D,M,Y)*`       |
+| rtcSetEpoch       | `#Y(E)*`              |
+| rtcGetRtcData     | `#a(D)*`              |
+| rtcSetAlarm       | `#b(AS,AM,AH,AD,AW)*` |
+| rtcSetAlarmEpoch  | `#c(AE,AMC)*`         |
+| rtcCheckAlarmFlag | `#d(?)*`              |
+| rtcClearAlarmFlag | `#e(1)*`              |
 
 The RTC commands make the alarm usable as a **wake source for a host system**, not just for the ESP32 — a nicely-designed detail.
 
@@ -206,12 +206,12 @@ For the Inkplate 5 family that is in the retained library snapshot at [`artifact
 
 `readTouchpad` (`#O(P)*`) only works on **older, e-Radionica-branded** boards. Soldered's own comparison:
 
-| Feature | Older (e-Radionica) | Newer (Soldered) |
-|---|---|---|
-| Board definition | `e-Radionica Inkplate` | `Soldered Inkplate` |
-| Board colour | **Blue** (usually) | **Purple** |
-| Capacitive touchpads | **Yes** | **No** |
-| GPIO expander | **MCP23017** | **PCAL6416A** |
+| Feature              | Older (e-Radionica)    | Newer (Soldered)    |
+| -------------------- | ---------------------- | ------------------- |
+| Board definition     | `e-Radionica Inkplate` | `Soldered Inkplate` |
+| Board colour         | **Blue** (usually)     | **Purple**          |
+| Capacitive touchpads | **Yes**                | **No**              |
+| GPIO expander        | **MCP23017**           | **PCAL6416A**       |
 
 So: **if your Inkplate is blue, it is a pre-rebrand board with touchpads and an MCP23017.** If it is purple, it is a Soldered-era board with no touchpads and a PCAL6416A. Soldered states there is no functional difference between the expanders for end users, and that all boards remain supported by the current library.
 

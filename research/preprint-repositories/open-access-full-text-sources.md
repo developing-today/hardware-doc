@@ -1,8 +1,8 @@
 # Open-access full text after the preprint — where the published paper is legally free
 
 - **Compiled:** 2026-09-02. Every figure below was measured on that date unless stated otherwise.
-- **The question:** *I have a citation. I want the published paper as a PDF, legally, without
-  paying.* The rest of this directory is about **preprints** — the author's copy, before or
+- **The question:** _I have a citation. I want the published paper as a PDF, legally, without
+  paying._ The rest of this directory is about **preprints** — the author's copy, before or
   alongside peer review. This record is about the other half of the problem: **where the version
   of record, or a legitimate copy of it, is openly available**, and the exact order in which to
   look.
@@ -27,21 +27,20 @@ Run these in order. Each rung is cheap; the expensive rungs are at the bottom. I
 **rungs 1–3 resolve the large majority of computing and electronics citations**, and rung 4 —
 "is this a USENIX paper?" — resolves a large part of what rungs 1–3 miss.
 
-| # | Rung | Cost | What it catches |
-|---|---|---|---|
-| **1** | **Unpaywall** on the DOI (§2.1) | one HTTP call | Anything with a DOI-linked OA copy anywhere |
-| **2** | **Semantic Scholar** `externalIds.ArXiv` (§2.3) | one HTTP call | **The arXiv copy Unpaywall misses.** See the trap in §2.1 |
-| **3** | **OpenAlex** `locations[]` (§2.2) | one HTTP call | Repository copies, and the venue's own OA status |
-| **4** | **Is the venue free by policy?** (§3) | zero, if you know | USENIX (all of it), IACR, PMC, DOAJ journals |
-| **5** | **CORE / BASE / OpenAIRE** full-text search (§2.4–2.6) | one call each | Institutional-repository copies with no DOI link |
-| **6** | **dblp** → conference/journal page → publisher (§2.8) | two calls | Half-remembered CS citations; canonical bibliographic form |
-| **7** | **Author's page / institutional repository** (§4) | manual | Everything above missed, especially pre-2000 work |
-| **8** | **Grey literature** — is it a tech report, not a paper? | manual | RISC-V, Xerox PARC, DEC SRC — see the [companion record](government-and-institutional-technical-reports.md) |
-| **9** | **Email the author** | slow | Genuinely the last legal rung, and it works |
+| #     | Rung                                                    | Cost              | What it catches                                                                                             |
+| ----- | ------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| **1** | **Unpaywall** on the DOI (§2.1)                         | one HTTP call     | Anything with a DOI-linked OA copy anywhere                                                                 |
+| **2** | **Semantic Scholar** `externalIds.ArXiv` (§2.3)         | one HTTP call     | **The arXiv copy Unpaywall misses.** See the trap in §2.1                                                   |
+| **3** | **OpenAlex** `locations[]` (§2.2)                       | one HTTP call     | Repository copies, and the venue's own OA status                                                            |
+| **4** | **Is the venue free by policy?** (§3)                   | zero, if you know | USENIX (all of it), IACR, PMC, DOAJ journals                                                                |
+| **5** | **CORE / BASE / OpenAIRE** full-text search (§2.4–2.6)  | one call each     | Institutional-repository copies with no DOI link                                                            |
+| **6** | **dblp** → conference/journal page → publisher (§2.8)   | two calls         | Half-remembered CS citations; canonical bibliographic form                                                  |
+| **7** | **Author's page / institutional repository** (§4)       | manual            | Everything above missed, especially pre-2000 work                                                           |
+| **8** | **Grey literature** — is it a tech report, not a paper? | manual            | RISC-V, Xerox PARC, DEC SRC — see the [companion record](government-and-institutional-technical-reports.md) |
+| **9** | **Email the author**                                    | slow              | Genuinely the last legal rung, and it works                                                                 |
 
 **The single most common mistake** is stopping at rung 1. §2.1 documents a measured case where
-Unpaywall *and* OpenAlex both return `closed` for a paper whose full text has been on arXiv since
-2017.
+Unpaywall _and_ OpenAlex both return `closed` for a paper whose full text has been on arXiv since 2017.
 
 ---
 
@@ -52,7 +51,7 @@ Unpaywall *and* OpenAlex both return `closed` for a paper whose full text has be
 - **URL:** https://unpaywall.org/ · **API:** `https://api.unpaywall.org/v2/<doi>?email=<you>`
 - **Operator:** OurResearch (formerly Impactstory), a US 501(c)(3).
 
-Unpaywall answers exactly one question — *for this DOI, is there a legal free copy, and where?* —
+Unpaywall answers exactly one question — _for this DOI, is there a legal free copy, and where?_ —
 and it answers it in one unauthenticated HTTP call. It is the backbone under a large amount of
 other infrastructure: OpenAlex's OA fields are Unpaywall's (§2.2), and browser extensions and
 library link resolvers consume the same endpoint.
@@ -60,20 +59,20 @@ library link resolvers consume the same endpoint.
 **Corpus size: [NOT-VERIFIED].** `unpaywall.org` serves a **1,421-byte SPA shell for every path
 tried** — `/`, `/products/api`, `/products/data-feed`, `/faq` all returned HTTP 200 with exactly
 1,421 bytes (S1). This is the same failure mode as the `osf.io` trap recorded in
-[README §4](README.md#6-probing-traps): status code *and* byte size are both uninformative. No
-claimed corpus figure could be read from the operator's own site. What *can* be measured is the
+[README §4](README.md#6-probing-traps): status code _and_ byte size are both uninformative. No
+claimed corpus figure could be read from the operator's own site. What _can_ be measured is the
 data snapshot (below) and the OA totals in OpenAlex (§2.2), which are derived from Unpaywall.
 
 **The `oa_status` colour taxonomy.** This is the vocabulary the whole field uses, and the
 distinctions are load-bearing:
 
-| Value | Means | Durability |
-|---|---|---|
-| `gold` | Published in a fully-OA journal. The version of record is free at the publisher | High — the journal's business model depends on it |
-| `hybrid` | A subscription journal, but this article was made OA (usually by an APC) | High |
-| `bronze` | **Free to read at the publisher, but with no open licence.** A promotional or discretionary decision | **Low — this can be revoked at any time** |
-| `green` | Free copy in a repository (arXiv, PMC, an institutional repo), not at the publisher | Medium–high; depends on the repository |
-| `closed` | No free copy known to Unpaywall | — |
+| Value    | Means                                                                                                | Durability                                        |
+| -------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `gold`   | Published in a fully-OA journal. The version of record is free at the publisher                      | High — the journal's business model depends on it |
+| `hybrid` | A subscription journal, but this article was made OA (usually by an APC)                             | High                                              |
+| `bronze` | **Free to read at the publisher, but with no open licence.** A promotional or discretionary decision | **Low — this can be revoked at any time**         |
+| `green`  | Free copy in a repository (arXiv, PMC, an institutional repo), not at the publisher                  | Medium–high; depends on the repository            |
+| `closed` | No free copy known to Unpaywall                                                                      | —                                                 |
 
 **`bronze` is the one to be suspicious of.** It means the publisher is currently choosing to let
 you read it and has granted no licence to redistribute or mine it. If a `bronze` link matters to
@@ -94,14 +93,14 @@ curl -s "https://api.unpaywall.org/v2/10.1109/SP.2019.00002?email=you@your.org" 
   n: (.oa_locations | length) }'
 ```
 
-| DOI | Paper | `oa_status` | `best_oa_location` | n locations |
-|---|---|---|---|---|
-| `10.1038/nature12373` | (control, a Nature article) | *see note* | publisher, `publishedVersion`, `nature.com/articles/nature12373.pdf` | — |
-| `10.1109/SP.2019.00002` | **Spectre Attacks** | **gold** | `publishedVersion`, `ieeexplore.ieee.org/ielx7/8826229/8835208/08835233.pdf` | 4 |
-| `10.1145/2517349.2522738` | **Naiad** | **gold** | `publishedVersion`, `dl.acm.org/ft_gateway.cfm?id=2522738&type=pdf` | 1 |
-| `10.1109/ISCA.2014.6853210` | **RowHammer** (Kim et al. 2014) | **closed** | `null` | 0 |
-| `10.1109/JPROC.2017.2761740` | Sze et al., *Efficient Processing of DNNs* | **closed** | `null` | 0 |
-| `10.1145/3079856.3080246` | **In-Datacenter Performance Analysis of a TPU** | **closed** | `null` | 0 |
+| DOI                          | Paper                                           | `oa_status` | `best_oa_location`                                                           | n locations |
+| ---------------------------- | ----------------------------------------------- | ----------- | ---------------------------------------------------------------------------- | ----------- |
+| `10.1038/nature12373`        | (control, a Nature article)                     | _see note_  | publisher, `publishedVersion`, `nature.com/articles/nature12373.pdf`         | —           |
+| `10.1109/SP.2019.00002`      | **Spectre Attacks**                             | **gold**    | `publishedVersion`, `ieeexplore.ieee.org/ielx7/8826229/8835208/08835233.pdf` | 4           |
+| `10.1145/2517349.2522738`    | **Naiad**                                       | **gold**    | `publishedVersion`, `dl.acm.org/ft_gateway.cfm?id=2522738&type=pdf`          | 1           |
+| `10.1109/ISCA.2014.6853210`  | **RowHammer** (Kim et al. 2014)                 | **closed**  | `null`                                                                       | 0           |
+| `10.1109/JPROC.2017.2761740` | Sze et al., _Efficient Processing of DNNs_      | **closed**  | `null`                                                                       | 0           |
+| `10.1145/3079856.3080246`    | **In-Datacenter Performance Analysis of a TPU** | **closed**  | `null`                                                                       | 0           |
 
 #### The trap that matters most in this whole file
 
@@ -119,13 +118,13 @@ metadata after acceptance.
 arXiv.** Rung 2 exists entirely because of this. Measured cross-check on the TPU paper, same day
 (S3, S4):
 
-| Service | Verdict |
-|---|---|
-| Unpaywall | `oa_status: closed`, 0 locations |
-| OpenAlex | `open_access.is_oa: false`, `oa_status: closed`, `best_oa_location: null`, `any_repository_has_fulltext: false` |
-| **Semantic Scholar** | `externalIds.ArXiv: "1704.04760"` — **the answer, sitting in a metadata field** |
+| Service              | Verdict                                                                                                         |
+| -------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Unpaywall            | `oa_status: closed`, 0 locations                                                                                |
+| OpenAlex             | `open_access.is_oa: false`, `oa_status: closed`, `best_oa_location: null`, `any_repository_has_fulltext: false` |
+| **Semantic Scholar** | `externalIds.ArXiv: "1704.04760"` — **the answer, sitting in a metadata field**                                 |
 
-Note also that Semantic Scholar contradicts *itself* on this record: `isOpenAccess: true` while
+Note also that Semantic Scholar contradicts _itself_ on this record: `isOpenAccess: true` while
 `openAccessPdf.status: "CLOSED"` and `openAccessPdf.url` points at an ACM gateway. Do not trust
 `isOpenAccess`; read `externalIds`.
 
@@ -134,7 +133,7 @@ Note also that Semantic Scholar contradicts *itself* on this record: `isOpenAcce
 - **The `email` parameter is mandatory and is filtered.** No email → HTTP **422**, 142-byte JSON,
   `"Email address required in API call"`. Using the obvious shared placeholder
   `research@example.com` → HTTP **422**, 154 bytes, `"Please use your own email address in API
-  calls."` A distinct address on the same domain worked. **Use a real address you control.**
+calls."` A distinct address on the same domain worked. **Use a real address you control.**
 - **Negative control:** `10.1109/ZZZZ.9999.9999999` → HTTP **404** with a 207-byte Flask HTML
   body. Unpaywall's status codes are trustworthy, unlike several hosts in
   [`retrieval-notes.md`](retrieval-notes.md).
@@ -149,10 +148,10 @@ The full snapshot bucket is **listable anonymously** [API] (S5):
 curl -s "https://unpaywall-data-snapshots.s3.us-west-2.amazonaws.com/?list-type=2" | less
 ```
 
-| Snapshot | Size (gzipped JSONL) |
-|---|---|
-| `unpaywall_snapshot_2018-03-29T113154.jsonl.gz` (oldest) | 16,291,678,484 B (≈16.3 GB) |
-| `unpaywall_snapshot_2022-03-09T083001.jsonl.gz` | 29,470,830,470 B (≈29.5 GB) |
+| Snapshot                                                                   | Size (gzipped JSONL)            |
+| -------------------------------------------------------------------------- | ------------------------------- |
+| `unpaywall_snapshot_2018-03-29T113154.jsonl.gz` (oldest)                   | 16,291,678,484 B (≈16.3 GB)     |
+| `unpaywall_snapshot_2022-03-09T083001.jsonl.gz`                            | 29,470,830,470 B (≈29.5 GB)     |
 | **`unpaywall_snapshot_2024-11-27T031702.jsonl.gz` (newest in the bucket)** | **39,234,162,157 B (≈39.2 GB)** |
 
 **Flag:** the newest public snapshot in that bucket is dated **2024-11-27**, i.e. ~21 months stale
@@ -170,25 +169,25 @@ up-to-date OA status in bulk, use **OpenAlex's snapshot** (§2.2), which is free
 
 **Measured size, 2026-09-02** [API] (S6):
 
-| Entity | Count |
-|---|---|
-| `works` | **321,988,823** |
-| `authors` | 126,403,013 |
-| `sources` (journals, conference series, repositories) | 256,025 |
-| `institutions` | 136,136 |
-| `publishers` | 10,708 |
+| Entity                                                | Count           |
+| ----------------------------------------------------- | --------------- |
+| `works`                                               | **321,988,823** |
+| `authors`                                             | 126,403,013     |
+| `sources` (journals, conference series, repositories) | 256,025         |
+| `institutions`                                        | 136,136         |
+| `publishers`                                          | 10,708          |
 
 **OA breakdown of all 321,988,823 works** — `GET /works?group_by=open_access.oa_status` (S7).
 The buckets sum **exactly** to the total, so nothing is double-counted:
 
-| `oa_status` | Works | Share |
-|---|---|---|
-| closed | 199,957,917 | 62.1% |
-| **green** | **66,803,663** | **20.7%** |
-| diamond | 17,714,822 | 5.5% |
-| gold | 15,248,052 | 4.7% |
-| bronze | 13,156,096 | 4.1% |
-| hybrid | 9,108,273 | 2.8% |
+| `oa_status`  | Works           | Share                   |
+| ------------ | --------------- | ----------------------- |
+| closed       | 199,957,917     | 62.1%                   |
+| **green**    | **66,803,663**  | **20.7%**               |
+| diamond      | 17,714,822      | 5.5%                    |
+| gold         | 15,248,052      | 4.7%                    |
+| bronze       | 13,156,096      | 4.1%                    |
+| hybrid       | 9,108,273       | 2.8%                    |
 | **Total OA** | **122,030,906** | **37.9%** [INF, summed] |
 
 Two things worth noticing. First, **OpenAlex has added a `diamond` bucket that Unpaywall's classic
@@ -203,7 +202,7 @@ generosity, is what makes most of the literature readable.
   useful one for rung 3 — it tells you a repository copy exists even when `best_oa_location` is a
   publisher.
 - `best_oa_location` → same shape as Unpaywall's, plus a nested `source` object naming the host.
-- **`locations[]`** → *every* known copy, each with `version`, `pdf_url`, `license`, `source`.
+- **`locations[]`** → _every_ known copy, each with `version`, `pdf_url`, `license`, `source`.
   This is the field to iterate when you are hunting; `best_oa_location` is the field to read when
   you just want one link.
 
@@ -244,20 +243,32 @@ tutorials use — returned `KeyCount 0`.
 
 Semantic Scholar earns its place at **rung 2** for one reason: `externalIds`. A single call gives
 you the DOI, the arXiv ID, the DBLP key, the legacy MAG ID, the PubMed IDs and the S2 CorpusId —
-which means one call converts *any* identifier you happen to have into all the others. Measured
+which means one call converts _any_ identifier you happen to have into all the others. Measured
 example (S4):
 
 ```bash
 curl -s "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3079856.3080246\
 ?fields=title,isOpenAccess,openAccessPdf,externalIds"
 ```
+
 ```json
-{"paperId":"2dfeb5a90abc49ab2a80a492a01a4e2c8e92ec22",
- "externalIds":{"DBLP":"conf/isca/JouppiYPPABBBBB17","MAG":"2953212265",
-                "ArXiv":"1704.04760","DOI":"10.1145/3079856.3080246","CorpusId":4202768},
- "title":"In-datacenter performance analysis of a tensor processing unit",
- "isOpenAccess":true,
- "openAccessPdf":{"url":"http://dl.acm.org/ft_gateway.cfm?id=3080246&type=pdf","status":"CLOSED","license":null}}
+{
+  "paperId": "2dfeb5a90abc49ab2a80a492a01a4e2c8e92ec22",
+  "externalIds": {
+    "DBLP": "conf/isca/JouppiYPPABBBBB17",
+    "MAG": "2953212265",
+    "ArXiv": "1704.04760",
+    "DOI": "10.1145/3079856.3080246",
+    "CorpusId": 4202768
+  },
+  "title": "In-datacenter performance analysis of a tensor processing unit",
+  "isOpenAccess": true,
+  "openAccessPdf": {
+    "url": "http://dl.acm.org/ft_gateway.cfm?id=3080246&type=pdf",
+    "status": "CLOSED",
+    "license": null
+  }
+}
 ```
 
 `openAccessPdf` gives `{url, status, license}` where `status` reuses the Unpaywall colour
@@ -282,15 +293,15 @@ Datasets in release `2026-08-25`: `abstracts`, `authors`, `citations`,
 `embeddings-specter_v1`, `embeddings-specter_v2`, `paper-ids`, `papers`, `publication-venues`,
 `s2orc`, `s2orc_v2`, `tldrs`. Sizes from the operator's own descriptors [API]:
 
-| Dataset | Contents |
-|---|---|
-| `papers` | "The core attributes of a paper… **200M records in 30 1.5 GB files**" |
-| `s2orc` | "Full-body paper text parsed from open-access PDFs… **10M records in 30 4 GB files**" |
+| Dataset        | Contents                                                                                                                |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `papers`       | "The core attributes of a paper… **200M records in 30 1.5 GB files**"                                                   |
+| `s2orc`        | "Full-body paper text parsed from open-access PDFs… **10M records in 30 4 GB files**"                                   |
 | **`s2orc_v2`** | "…structural elements such as sentences and paragraphs, and bibliographic references. **16M records in 30 6 GB files**" |
 
 **How to get bulk access:** request a free API key from AI2 (the `/datasets/` endpoints return
 `401 {"error":"A valid API key is required"}` until you attach one as `x-api-key`). The
-*listing* is open; the *payload* is not.
+_listing_ is open; the _payload_ is not.
 
 ### 2.4 CORE — the largest aggregator of open-access full text
 
@@ -301,7 +312,7 @@ CORE is the one to reach for at rung 5, because it is the only service in this s
 **harvests and stores the full text** at scale rather than linking to it. Its own home page, as
 served on 2026-09-02, states **"Search 452M papers from around the world"** and describes itself
 as "The world's largest collection of open access research papers" [WEB] (S11). That 452 M is a
-*paper* count across ~thousands of harvested repositories; it is not 452 M distinct full texts,
+_paper_ count across ~thousands of harvested repositories; it is not 452 M distinct full texts,
 and CORE does not, on that page, separate the two. Recorded as stated, with the caveat.
 
 **API.** `https://api.core.ac.uk/v3/search/works` — **requires a key**. An unauthenticated call
@@ -310,11 +321,11 @@ Keys are free on registration.
 
 **Bulk dataset** [DOC] (S13) — CORE's differentiator, and genuinely large:
 
-| Release | Compressed | Extracted |
-|---|---|---|
-| **2024-07-12** (latest listed) | **749 GB** | ~2.7 TB |
-| 2023-03-18 | 393 GB | 3.5 TB |
-| 2022 | 393 GB | 3.5 TB |
+| Release                        | Compressed | Extracted |
+| ------------------------------ | ---------- | --------- |
+| **2024-07-12** (latest listed) | **749 GB** | ~2.7 TB   |
+| 2023-03-18                     | 393 GB     | 3.5 TB    |
+| 2022                           | 393 GB     | 3.5 TB    |
 
 The 2024 release is split into per-batch archives indexed by a credentialed
 `dataset_index.xml`; access is by registration, and CORE's documentation explicitly recommends
@@ -331,15 +342,15 @@ BASE is the other classic repository aggregator and is a major upstream source f
 
 **Probe result, 2026-09-02: blocked.** `https://www.base-search.net/` returned HTTP 200 with a
 **7,846-byte Anubis proof-of-work challenge page**, `Anubis version v1.27.0+dirty`, footer "This
-website is hosted by Bielefeld University Library" [WEB] (S14). This is the *third* scholarly host
+website is hosted by Bielefeld University Library" [WEB] (S14). This is the _third_ scholarly host
 in this survey behind Anubis — see [`retrieval-notes.md` §3](retrieval-notes.md), which records
 the same wall on `econstor.eu` and `hprints`. **The user-agent ladder in
 [`AGENTS.md`](../../AGENTS.md) does not defeat a JS proof-of-work.**
 
 **Size: [NOT-VERIFIED] on this date** — the counter is behind the wall. BASE's documented
 machine interface is an IP-whitelisted OAI-style API granted on written application, consistent
-with the general rule from `retrieval-notes.md`: *when the web front end is walled, look for the
-machine interface.*
+with the general rule from `retrieval-notes.md`: _when the web front end is walled, look for the
+machine interface._
 
 ### 2.6 OpenAIRE Explore
 
@@ -367,8 +378,8 @@ so it answers "what came out of this project" in a way that Unpaywall and CORE c
 - **URL:** https://doaj.org/ · **API:** `https://doaj.org/api/search/{journals,articles}/<q>`
 
 DOAJ operates one level up: it curates **journals**, not articles, against a published set of
-criteria. It is the answer to *"is this journal actually open access, or is it a predatory
-lookalike?"* — inclusion is a positive quality signal, and DOAJ removes titles that stop meeting
+criteria. It is the answer to _"is this journal actually open access, or is it a predatory
+lookalike?"_ — inclusion is a positive quality signal, and DOAJ removes titles that stop meeting
 its criteria.
 
 **Measured, 2026-09-02** [API] (S16):
@@ -378,9 +389,9 @@ curl -s "https://doaj.org/api/search/journals/*?pageSize=1" | jq .total   # 2338
 curl -s "https://doaj.org/api/search/articles/*?pageSize=1" | jq .total   # 13535801
 ```
 
-| | Count |
-|---|---|
-| Journals indexed | **23,384** |
+|                         | Count          |
+| ----------------------- | -------------- |
+| Journals indexed        | **23,384**     |
 | Article records indexed | **13,535,801** |
 
 The API answered unauthenticated with no fallback UA needed. Practical use: before citing a
@@ -394,11 +405,11 @@ test than it looks when one publisher operates both the preprint server and the 
 
 - **URL:** https://dblp.org/ · **Operator:** Schloss Dagstuhl – Leibniz-Zentrum für Informatik.
 
-**dblp hosts no full text at all.** It is in this file anyway, because it solves the *other* half
+**dblp hosts no full text at all.** It is in this file anyway, because it solves the _other_ half
 of the problem: **it is where you resolve a half-remembered CS citation into a canonical one.**
 "That Jouppi TPU paper, ISCA, around 2017" is not a query Unpaywall can answer — it needs a DOI.
 dblp will take the fragment and give you the exact title, the full author list, the venue, the
-year, the DOI and the arXiv ID, and *then* rungs 1–3 become possible.
+year, the DOI and the arXiv ID, and _then_ rungs 1–3 become possible.
 
 dblp's discipline is its real product: author-name disambiguation, one record per publication with
 its journal/conference versions linked, and stable `conf/isca/JouppiYPPABBBBB17`-style keys —
@@ -415,7 +426,7 @@ curl -s "https://dblp.org/search/venue/api?q=<venue>&format=json"             # 
 ```
 
 `RISC-V` returns **2,313** publication hits — worth comparing with the 250 `ti:"RISC-V" AND
-cat:cs.AR` arXiv hits recorded in [`arxiv.md` §7.5](arxiv.md). dblp indexes the *published*
+cat:cs.AR` arXiv hits recorded in [`arxiv.md` §7.5](arxiv.md). dblp indexes the _published_
 literature; arXiv indexes what authors posted.
 
 **Bulk XML dump** [API] (S18):
@@ -460,17 +471,17 @@ those papers on a preprint server, you have been looking in the wrong place for 
 > conferences, making them freely available on [our website]."
 
 USENIX also states it relies on **sponsor support** to fund this, and notes that "recorded
-presentations of our events are publicly available after each event" — so the *talks* are free
+presentations of our events are publicly available after each event" — so the _talks_ are free
 too, which is unusual and frequently more useful than the paper for a systems result.
 
 **Verified retrieval** [WEB] (S21), 2026-09-02, plain Chrome-131 UA, no auth:
 
-| URL | Result |
-|---|---|
-| `https://www.usenix.org/conference/osdi24/technical-sessions` | HTTP 200, 259,550 B |
-| `https://www.usenix.org/system/files/osdi24_full_proceedings.pdf` | **HTTP 200, 83,779,378 B, magic `%PDF-`** |
-| `https://www.usenix.org/system/files/osdi24_proceedings_interior.pdf` | HTTP 200, 82,578,353 B, `%PDF-` |
-| *negative control* `.../osdi24-nonexistent-author-xyz.pdf` | HTTP **404**, 16,889-byte themed body |
+| URL                                                                   | Result                                    |
+| --------------------------------------------------------------------- | ----------------------------------------- |
+| `https://www.usenix.org/conference/osdi24/technical-sessions`         | HTTP 200, 259,550 B                       |
+| `https://www.usenix.org/system/files/osdi24_full_proceedings.pdf`     | **HTTP 200, 83,779,378 B, magic `%PDF-`** |
+| `https://www.usenix.org/system/files/osdi24_proceedings_interior.pdf` | HTTP 200, 82,578,353 B, `%PDF-`           |
+| _negative control_ `.../osdi24-nonexistent-author-xyz.pdf`            | HTTP **404**, 16,889-byte themed body     |
 
 The negative control matters: USENIX returns a **correct 404 status** but with a large themed HTML
 body, so a harvester must check the status code or the magic bytes, not the content length.
@@ -494,13 +505,13 @@ work, keep a local copy.
 More complicated than USENIX, and the honest summary is **"partly, and it depends".**
 
 - **ACM OPEN** is ACM's transformative read-and-publish agreement. From ACM's own library-facing
-  page, retrieved 2026-09-02 [DOC] (S22): *"ACM OPEN is our transformative read and publish model,
+  page, retrieved 2026-09-02 [DOC] (S22): _"ACM OPEN is our transformative read and publish model,
   offering participating institutions unlimited open access publishing in the Digital Library and
-  unlimited read access to its full text contents."* The mechanism is **institutional**: if the
+  unlimited read access to its full text contents."_ The mechanism is **institutional**: if the
   corresponding author's institution is an ACM OPEN participant, that paper is published OA in the
   DL at no cost to the author. If not, it is not. ACM maintains a public **Participant List** and a
   **FAQ** off `libraries.acm.org/acmopen`.
-- **Consequence you can act on:** whether an ACM paper is free depends on *who wrote it*, not on
+- **Consequence you can act on:** whether an ACM paper is free depends on _who wrote it_, not on
   which conference it appeared at. Two papers in the same SIGCOMM proceedings can differ. This is
   why Naiad (SOSP '13) resolves `gold` with a working `dl.acm.org/ft_gateway.cfm` PDF (§2.1) while
   the TPU paper (ISCA '17, ACM-published) resolves `closed`.
@@ -530,17 +541,17 @@ legitimate routes:
 1. **TechRxiv, via the Crossref `is-preprint-of` relation.** This is the highest-yield route for
    IEEE-bound work and it is documented in detail in the sibling record
    **[`techrxiv.md`](techrxiv.md)** — including the fact that `www.techrxiv.org` is behind a
-   Cloudflare challenge (403, 5,620 B) so the *Crossref* API, not the site, is how you query it.
+   Cloudflare challenge (403, 5,620 B) so the _Crossref_ API, not the site, is how you query it.
    IEEE sanctions posting to TechRxiv, so the copy is legitimate.
-2. **IEEE's own OA journals** — *IEEE Access* is the large one (fully gold OA, APC-funded), plus a
+2. **IEEE's own OA journals** — _IEEE Access_ is the large one (fully gold OA, APC-funded), plus a
    growing set of topical OA titles and hybrid OA articles in the classic transactions. When an
-   IEEE article *is* OA, Unpaywall picks it up cleanly: Spectre (`10.1109/SP.2019.00002`) resolved
+   IEEE article _is_ OA, Unpaywall picks it up cleanly: Spectre (`10.1109/SP.2019.00002`) resolved
    `gold` with a direct `ieeexplore.ieee.org/ielx7/.../08835233.pdf` PDF (§2.1).
 3. **Author self-archiving.** IEEE permits authors to post the accepted version to their own
    site, their institutional repository and arXiv/TechRxiv. This is why so much IEEE-published
    work is reachable as `green` OA — recall that `green` is 66.8 M works, 20.7% of OpenAlex (§2.2).
 
-**IEEE *standards* are a separate and worse problem** — see the
+**IEEE _standards_ are a separate and worse problem** — see the
 [companion record §5](government-and-institutional-technical-reports.md).
 
 ### 3.4 IACR — diamond open access done properly
@@ -553,11 +564,11 @@ the cleanest publishing pipeline in computing:
   which also records the practical access details: no UA fallback needed, but a hard Cloudflare
   **"20 requests per 1 minute" per-path limit with no `Retry-After`**, and an OAI-PMH endpoint
   that returns all identifiers in a single 3.34 MB response.
-- **TCHES** (*Transactions on Cryptographic Hardware and Embedded Systems*), **ToSC**
-  (*Symmetric Cryptology*) and the **Journal of Cryptology** — the journal layer, published by
-  IACR as **diamond OA**: free to read *and* free to publish.
+- **TCHES** (_Transactions on Cryptographic Hardware and Embedded Systems_), **ToSC**
+  (_Symmetric Cryptology_) and the **Journal of Cryptology** — the journal layer, published by
+  IACR as **diamond OA**: free to read _and_ free to publish.
 
-**Why an electronics engineer should care:** TCHES *is* the venue for side-channel analysis, fault
+**Why an electronics engineer should care:** TCHES _is_ the venue for side-channel analysis, fault
 injection, hardware masking, PUFs and post-quantum hardware implementations, and every issue of it
 is free. See [`cryptology-eprint-archive.md` §7.6](cryptology-eprint-archive.md).
 
@@ -574,14 +585,14 @@ paper had any NIH money behind it, PMC probably has it.
 
 **Measured sizes, 2026-09-02:**
 
-| Measure | Count | Source |
-|---|---|---|
-| PMC records (`db=pmc`, `all[sb]`) | **12,570,099** | E-utilities [API] (S25) |
-| PMC `"open access"[filter]` | **8,192,003** | E-utilities [API] (S25) |
-| Europe PMC, all (`*:*`) | **48,813,426** | REST [API] (S26) |
-| Europe PMC `SRC:MED` (MEDLINE-sourced) | 41,029,618 | REST [API] (S26) |
-| Europe PMC `HAS_FT:Y` (has full text) | **12,106,121** | REST [API] (S26) |
-| Europe PMC `OPEN_ACCESS:Y` | **8,056,165** | REST [API] (S26) |
+| Measure                                | Count          | Source                  |
+| -------------------------------------- | -------------- | ----------------------- |
+| PMC records (`db=pmc`, `all[sb]`)      | **12,570,099** | E-utilities [API] (S25) |
+| PMC `"open access"[filter]`            | **8,192,003**  | E-utilities [API] (S25) |
+| Europe PMC, all (`*:*`)                | **48,813,426** | REST [API] (S26)        |
+| Europe PMC `SRC:MED` (MEDLINE-sourced) | 41,029,618     | REST [API] (S26)        |
+| Europe PMC `HAS_FT:Y` (has full text)  | **12,106,121** | REST [API] (S26)        |
+| Europe PMC `OPEN_ACCESS:Y`             | **8,056,165**  | REST [API] (S26)        |
 
 The two OA figures — 8,192,003 (PMC) and 8,056,165 (Europe PMC) — agree to within 1.7%, which is
 reassuring given they are computed by different organisations from partly different pipelines
@@ -615,9 +626,9 @@ above both work and are the safer dependency.
 One paragraph, because the rule is simple: **at a fully-OA publisher every article is free at the
 publisher, permanently, under a named Creative Commons licence.** Unpaywall reports them as `gold`
 (or `diamond`, in OpenAlex's finer taxonomy). The ones a technical reader meets most:
-**PLOS** (non-profit, CC-BY, *PLOS ONE* is a large multidisciplinary venue that carries a lot of
+**PLOS** (non-profit, CC-BY, _PLOS ONE_ is a large multidisciplinary venue that carries a lot of
 instrumentation and methods work); **Frontiers** (large, fast, CC-BY, uneven — judge the specialty
-section, not the brand); **eLife** (non-profit; since 2023 it publishes *reviewed preprints* with
+section, not the brand); **eLife** (non-profit; since 2023 it publishes _reviewed preprints_ with
 public review reports and no accept/reject decision, which makes it structurally closer to a
 preprint server than to a journal — read the reviews, they are the point); and **MDPI**.
 
@@ -625,13 +636,13 @@ preprint server than to a journal — read the reviews, they are the point); and
 its articles are genuinely free — but see [`preprints-org.md`](preprints-org.md), which records
 that MDPI operates **Preprints.org** and that **230 of its 232 "friendly journals" are MDPI
 titles**. That is a closed loop between a preprint server and a publisher, and it should inform how
-much independent signal you read into an MDPI acceptance. The *access* is real; the *filtering* is
+much independent signal you read into an MDPI acceptance. The _access_ is real; the _filtering_ is
 what is in question.
 
 ### 3.7 HathiTrust and JSTOR Open Content — older material
 
 Both matter for pre-1990 engineering literature, and both need precision about what is actually
-*downloadable* versus merely *readable*.
+_downloadable_ versus merely _readable_.
 
 **HathiTrust** (https://www.hathitrust.org/) — a not-for-profit collaborative of academic and
 research libraries, **founded 2008**, "now preserving **19+ million digitized items**" [WEB],
@@ -658,8 +669,8 @@ retrieved 2026-09-02 (S28).
   file service.
 - Everything else on JSTOR is subscription.
 
-**Blunt summary:** HathiTrust and JSTOR are where you *find* old material and often where you
-*read* it. Neither is reliably where you *download* it without an institutional affiliation.
+**Blunt summary:** HathiTrust and JSTOR are where you _find_ old material and often where you
+_read_ it. Neither is reliably where you _download_ it without an institutional affiliation.
 
 ### 3.8 CiteSeerX — probed, and the news is bad
 
@@ -675,13 +686,13 @@ single Internet Archive capture** [WEB] (S30).
 Every path tested returned **HTTP 301** to
 `https://web.archive.org/web/20251230112235/https://citeseerx.ist.psu.edu//<path>`:
 
-| Path requested | Response |
-|---|---|
-| `https://citeseerx.ist.psu.edu/` | 301 → Wayback `20251230112235` |
-| `https://citeseerx.ist.psu.edu/search?q=raft` | 301 → Wayback, same timestamp |
-| `https://citeseerx.ist.psu.edu/robots.txt` | 301 → Wayback, same timestamp |
-| `https://citeseerx.ist.psu.edu/bogus-nonexistent-path-xyz` *(negative control)* | 301 → Wayback, same timestamp |
-| `http://citeseerx.ist.psu.edu/` (plain HTTP) | 301 → Wayback, same timestamp |
+| Path requested                                                                  | Response                       |
+| ------------------------------------------------------------------------------- | ------------------------------ |
+| `https://citeseerx.ist.psu.edu/`                                                | 301 → Wayback `20251230112235` |
+| `https://citeseerx.ist.psu.edu/search?q=raft`                                   | 301 → Wayback, same timestamp  |
+| `https://citeseerx.ist.psu.edu/robots.txt`                                      | 301 → Wayback, same timestamp  |
+| `https://citeseerx.ist.psu.edu/bogus-nonexistent-path-xyz` _(negative control)_ | 301 → Wayback, same timestamp  |
+| `http://citeseerx.ist.psu.edu/` (plain HTTP)                                    | 301 → Wayback, same timestamp  |
 
 **The negative control is the finding.** A bogus path redirects identically to a real one, and
 even `robots.txt` is redirected — meaning nothing is being served from Penn State any more. The
@@ -694,7 +705,7 @@ rate-limit already recorded in [`retrieval-notes.md`](retrieval-notes.md).
 - CiteSeerX is **defunct as a service**. Treat any `citeseerx.ist.psu.edu/viewdoc/...` link in an
   old bibliography as dead, and expect the Wayback replay of it to be slow and rate-limited.
 - Its **unique value — cached PDFs of 1990s/2000s CS papers whose original hosts are gone** — is
-  not obviously preserved anywhere queryable. The Wayback capture is a *page*, not the index.
+  not obviously preserved anywhere queryable. The Wayback capture is a _page_, not the index.
 - **Substitute:** Semantic Scholar absorbed much of CiteSeerX's role and considerably more of its
   corpus; **CORE** (§2.4) is the right place to search for old repository-held full text.
 - This belongs in [`closed-and-defunct-servers.md`](closed-and-defunct-servers.md)'s frame of
@@ -720,18 +731,18 @@ where a mandate put it and where no DOI-level link points at it.
    ([`hal.md`](hal.md): 1,788,688 notices **with files** [API]), **NARCIS**-successor services for
    the Netherlands, **CONICET Digital** for Argentina, etc.
 
-**Registries of repositories** — use these to find *which* repository to search:
+**Registries of repositories** — use these to find _which_ repository to search:
 
-| Registry | URL | Probe, 2026-09-02 |
-|---|---|---|
+| Registry     | URL                               | Probe, 2026-09-02                         |
+| ------------ | --------------------------------- | ----------------------------------------- |
 | **OpenDOAR** | https://v2.sherpa.ac.uk/opendoar/ | **HTTP 403**, **651,922-byte** body (S31) |
-| **ROAR** | https://roar.eprints.org/ | **HTTP 200**, 8,593 B (S32) |
+| **ROAR**     | https://roar.eprints.org/         | **HTTP 200**, 8,593 B (S32)               |
 
-**Counts for both are [NOT-VERIFIED].** OpenDOAR's 403 is *not* the ~5.6 kB Cloudflare fingerprint
+**Counts for both are [NOT-VERIFIED].** OpenDOAR's 403 is _not_ the ~5.6 kB Cloudflare fingerprint
 from [`retrieval-notes.md` §1](retrieval-notes.md) — a 651,922-byte 403 body is a different and
 undocumented mechanism, and the same 403 was returned for both `/opendoar/` and
 `/view/repository_by_country/`. Jisc's SHERPA v2 API requires a registered `api-key`; the
-key-less call returned the same 403 page. ROAR (University of Southampton, EPrints-based) *is*
+key-less call returned the same 403 page. ROAR (University of Southampton, EPrints-based) _is_
 reachable and is the usable registry of the two today.
 
 Related SHERPA services worth naming even though they were unreachable on the probe date:
@@ -744,14 +755,14 @@ Related SHERPA services worth naming even though they were unreachable on the pr
 
 **Green OA is the largest source of free full text there is** — 66,803,663 works, 20.7% of
 OpenAlex, versus 15,248,052 gold and 17,714,822 diamond (§2.2). Most publishers, including IEEE,
-ACM, Elsevier and Springer, permit authors to post *some* version somewhere. Which version and
+ACM, Elsevier and Springer, permit authors to post _some_ version somewhere. Which version and
 where is the whole game:
 
-| Version | Typical name | Usually allowed |
-|---|---|---|
-| `submittedVersion` | preprint, as submitted | Almost always |
-| `acceptedVersion` | AAM / post-print — peer-reviewed content, publisher's typesetting absent | Usually, often after an embargo |
-| `publishedVersion` | version of record, publisher PDF | Only if the article is OA |
+| Version            | Typical name                                                             | Usually allowed                 |
+| ------------------ | ------------------------------------------------------------------------ | ------------------------------- |
+| `submittedVersion` | preprint, as submitted                                                   | Almost always                   |
+| `acceptedVersion`  | AAM / post-print — peer-reviewed content, publisher's typesetting absent | Usually, often after an embargo |
+| `publishedVersion` | version of record, publisher PDF                                         | Only if the article is OA       |
 
 An `acceptedVersion` is scientifically equivalent to the version of record. **Its page and line
 numbers are not.** If you are quoting or citing a page number, say which version you read.
@@ -888,37 +899,37 @@ curl -s https://api.semanticscholar.org/datasets/v1/release/latest | jq '.releas
 All probes 2026-09-02 unless noted. UA = default `curl` unless "Chrome 131" is stated
 (Chrome 131 = the `AGENTS.md` rung-2 agent).
 
-| Service | Endpoint probed | Status | Notes |
-|---|---|---|---|
-| Unpaywall API | `api.unpaywall.org/v2/<doi>` | **200** | 422 without email; 422 for shared placeholder address; **404** for bogus DOI (207 B) |
-| Unpaywall site | `unpaywall.org/*` | 200 | **1,421 B SPA shell for every path** — size carries no information |
-| Unpaywall S3 | `unpaywall-data-snapshots.s3...` | 200 | Anonymous listing OK; newest snapshot **2024-11-27** |
-| OpenAlex | `api.openalex.org/works` | **200** | Credit+USD rate-limit headers; `meta.cost_usd` |
-| OpenAlex S3 | `openalex.s3.amazonaws.com` | 200 | `data/jsonl/`, `data/parquet/`, `legacy-data/`. `data/works/` → KeyCount 0 |
-| Semantic Scholar | `api.semanticscholar.org/graph/v1` | **200** | No key needed; 404 for bogus DOI |
-| S2 datasets | `.../datasets/v1/release/latest` | 200 | Listing public; `/dataset/s2orc` → **401**, 40 B |
-| CORE | `api.core.ac.uk/v3/...` | **301** (776 B) | Key required; misleading status |
-| CORE site | `core.ac.uk` | 200, 91,189 B | "452M papers" on home page |
-| **BASE** | `base-search.net` | 200 | **Anubis PoW wall v1.27.0+dirty** — size unmeasurable |
-| OpenAIRE | `api.openaire.eu/search/publications` | **200** | 238,449,827. `v3.openaire.eu` → **timeout (000)** |
-| DOAJ | `doaj.org/api/search/...` | **200** | 23,384 journals · 13,535,801 articles |
-| dblp API | `dblp.org/search/publ/api` | **200** | No key, no UA fallback |
-| dblp dump | `dblp.org/xml/dblp.xml.gz` | 200 | 1,099,942,370 B, last-modified 2026-09-01 |
-| **USENIX** | `usenix.org/system/files/osdi24_full_proceedings.pdf` | **200** | 83,779,378 B, `%PDF-`. Chrome 131. Bogus → 404 (16,889 B themed) |
-| USENIX policy | `usenix.org/about`, `/conferences/open-access` | 200 | "banished paywalls in 2008" |
-| ACM | `acm.org/publications/openaccess` | 200 | |
-| ACM OPEN | `libraries.acm.org/acmopen` | 200 | `/acmopen/faq` → 404 |
-| **ACM OpenTOC** | `dl.acm.org/opentoc` | **403, 5,635 B** | Cloudflare fingerprint — blocked, not broken |
-| PMC | `eutils.ncbi.nlm.nih.gov/.../esearch.fcgi?db=pmc` | 200 | 12,570,099 / 8,192,003 OA |
-| PMC OA service | `.../pmc/utils/oa/oa.fcgi` | **404** | Legacy path dead on both hosts |
-| Europe PMC | `ebi.ac.uk/europepmc/webservices/rest/search` | **200** | 48,813,426 total |
-| HathiTrust | `hathitrust.org`, `/about/` | 200 | "19+ million digitized items" |
-| JSTOR open | `about.jstor.org/oa-and-free/` | 200 | 80,000+ reports, 187 think tanks |
-| **CiteSeerX** | every path incl. `robots.txt` and a bogus path | **301 → Wayback** | **Retired.** Fixed target `20251230112235`; following it → 429 |
-| **OpenDOAR** | `v2.sherpa.ac.uk/opendoar/` | **403, 651,922 B** | Not the Cloudflare fingerprint. Count NOT-VERIFIED |
-| ROAR | `roar.eprints.org` | 200, 8,593 B | Reachable; count not extracted |
-| ResearchGate | `researchgate.net` | **403**, 1,714 B | Chrome 131 |
-| Academia.edu | `academia.edu` | **403**, 5,599 B | Chrome 131 |
+| Service          | Endpoint probed                                       | Status             | Notes                                                                                |
+| ---------------- | ----------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------ |
+| Unpaywall API    | `api.unpaywall.org/v2/<doi>`                          | **200**            | 422 without email; 422 for shared placeholder address; **404** for bogus DOI (207 B) |
+| Unpaywall site   | `unpaywall.org/*`                                     | 200                | **1,421 B SPA shell for every path** — size carries no information                   |
+| Unpaywall S3     | `unpaywall-data-snapshots.s3...`                      | 200                | Anonymous listing OK; newest snapshot **2024-11-27**                                 |
+| OpenAlex         | `api.openalex.org/works`                              | **200**            | Credit+USD rate-limit headers; `meta.cost_usd`                                       |
+| OpenAlex S3      | `openalex.s3.amazonaws.com`                           | 200                | `data/jsonl/`, `data/parquet/`, `legacy-data/`. `data/works/` → KeyCount 0           |
+| Semantic Scholar | `api.semanticscholar.org/graph/v1`                    | **200**            | No key needed; 404 for bogus DOI                                                     |
+| S2 datasets      | `.../datasets/v1/release/latest`                      | 200                | Listing public; `/dataset/s2orc` → **401**, 40 B                                     |
+| CORE             | `api.core.ac.uk/v3/...`                               | **301** (776 B)    | Key required; misleading status                                                      |
+| CORE site        | `core.ac.uk`                                          | 200, 91,189 B      | "452M papers" on home page                                                           |
+| **BASE**         | `base-search.net`                                     | 200                | **Anubis PoW wall v1.27.0+dirty** — size unmeasurable                                |
+| OpenAIRE         | `api.openaire.eu/search/publications`                 | **200**            | 238,449,827. `v3.openaire.eu` → **timeout (000)**                                    |
+| DOAJ             | `doaj.org/api/search/...`                             | **200**            | 23,384 journals · 13,535,801 articles                                                |
+| dblp API         | `dblp.org/search/publ/api`                            | **200**            | No key, no UA fallback                                                               |
+| dblp dump        | `dblp.org/xml/dblp.xml.gz`                            | 200                | 1,099,942,370 B, last-modified 2026-09-01                                            |
+| **USENIX**       | `usenix.org/system/files/osdi24_full_proceedings.pdf` | **200**            | 83,779,378 B, `%PDF-`. Chrome 131. Bogus → 404 (16,889 B themed)                     |
+| USENIX policy    | `usenix.org/about`, `/conferences/open-access`        | 200                | "banished paywalls in 2008"                                                          |
+| ACM              | `acm.org/publications/openaccess`                     | 200                |                                                                                      |
+| ACM OPEN         | `libraries.acm.org/acmopen`                           | 200                | `/acmopen/faq` → 404                                                                 |
+| **ACM OpenTOC**  | `dl.acm.org/opentoc`                                  | **403, 5,635 B**   | Cloudflare fingerprint — blocked, not broken                                         |
+| PMC              | `eutils.ncbi.nlm.nih.gov/.../esearch.fcgi?db=pmc`     | 200                | 12,570,099 / 8,192,003 OA                                                            |
+| PMC OA service   | `.../pmc/utils/oa/oa.fcgi`                            | **404**            | Legacy path dead on both hosts                                                       |
+| Europe PMC       | `ebi.ac.uk/europepmc/webservices/rest/search`         | **200**            | 48,813,426 total                                                                     |
+| HathiTrust       | `hathitrust.org`, `/about/`                           | 200                | "19+ million digitized items"                                                        |
+| JSTOR open       | `about.jstor.org/oa-and-free/`                        | 200                | 80,000+ reports, 187 think tanks                                                     |
+| **CiteSeerX**    | every path incl. `robots.txt` and a bogus path        | **301 → Wayback**  | **Retired.** Fixed target `20251230112235`; following it → 429                       |
+| **OpenDOAR**     | `v2.sherpa.ac.uk/opendoar/`                           | **403, 651,922 B** | Not the Cloudflare fingerprint. Count NOT-VERIFIED                                   |
+| ROAR             | `roar.eprints.org`                                    | 200, 8,593 B       | Reachable; count not extracted                                                       |
+| ResearchGate     | `researchgate.net`                                    | **403**, 1,714 B   | Chrome 131                                                                           |
+| Academia.edu     | `academia.edu`                                        | **403**, 5,599 B   | Chrome 131                                                                           |
 
 **User-agent findings for [`retrieval-notes.md`](retrieval-notes.md) / the
 [crawler access table](../../ai-crawler-site-access-table.md):**

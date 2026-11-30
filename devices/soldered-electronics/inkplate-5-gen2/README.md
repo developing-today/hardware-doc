@@ -11,13 +11,13 @@
 
 Exactly one component. Both BOMs were parsed and compared designator-by-designator:
 
-| | Inkplate 5 | **Inkplate 5 Gen 2** |
-|---|---|---|
-| Panel | `ED052TC2` *(no component record)* | **[`ED052TC4`](../../../components/e-ink/ed052tc4/README.md)** |
-| Resolution | 960 × 540 (518,400 px) | **1280 × 720 (921,600 px)** |
-| Pixel count | — | **+78 %** at the same 5.2" diagonal |
-| Design rev | V1.2.0 | V1.1.0 |
-| Arduino define | `ARDUINO_INKPLATE5` | `ARDUINO_INKPLATE5V2` |
+|                | Inkplate 5                         | **Inkplate 5 Gen 2**                                           |
+| -------------- | ---------------------------------- | -------------------------------------------------------------- |
+| Panel          | `ED052TC2` _(no component record)_ | **[`ED052TC4`](../../../components/e-ink/ed052tc4/README.md)** |
+| Resolution     | 960 × 540 (518,400 px)             | **1280 × 720 (921,600 px)**                                    |
+| Pixel count    | —                                  | **+78 %** at the same 5.2" diagonal                            |
+| Design rev     | V1.2.0                             | V1.1.0                                                         |
+| Arduino define | `ARDUINO_INKPLATE5`                | `ARDUINO_INKPLATE5V2`                                          |
 
 Identical: **[ESP32-WROVER](../../../components/espressif/esp32-wrover/README.md)**,
 [`TPS65186RGZ`](../../../components/texas-instruments/tps65186/README.md) EPD PMIC,
@@ -62,19 +62,19 @@ That is comfortably beyond the ESP32's internal RAM and is why every Inkplate us
 
 [ZeroWriter Ink](../../zerowriter/zerowriter-ink/README.md) ships a **respun** version of this board. Diffing the ESP32-WROVER net map between Soldered's stock Gen 2 and ZeroWriter's variant:
 
-**Every connected pad is identical.** The only differences are cosmetic labels on the six *unconnected* module pads:
+**Every connected pad is identical.** The only differences are cosmetic labels on the six _unconnected_ module pads:
 
-| Pad | Soldered | ZeroWriter |
-|---|---|---|
+| Pad   | Soldered                     | ZeroWriter                                       |
+| ----- | ---------------------------- | ------------------------------------------------ |
 | 17–22 | `unconnected-(U11-Pad17…22)` | `unconnected-(U11-SD2/SD3/CMD/CLK/SD0/SD1-Pad…)` |
 
 ZeroWriter's naming is more informative and confirms what those pads are: the WROVER's **SDIO/flash interface** (`SD0`–`SD3`, `CMD`, `CLK`), brought out on the module footprint but unusable.
 
-**Practical conclusion: firmware targeting a stock Inkplate 5 Gen 2 will find the same pins on a ZeroWriter Ink main board.** The Inkplate Arduino library applies. What differs is *off*-processor — charging (switch-mode [`BQ25306`](../../../components/texas-instruments/bq25306/README.md) vs linear `MCP73831T`), [USB-C](../../../components/generic/usb-c-interface/README.md) and [microSD](../../../components/generic/micro-sd-sdmmc/README.md) relocated to a breakout PCB, and an added 16-pin inter-board connector.
+**Practical conclusion: firmware targeting a stock Inkplate 5 Gen 2 will find the same pins on a ZeroWriter Ink main board.** The Inkplate Arduino library applies. What differs is _off_-processor — charging (switch-mode [`BQ25306`](../../../components/texas-instruments/bq25306/README.md) vs linear `MCP73831T`), [USB-C](../../../components/generic/usb-c-interface/README.md) and [microSD](../../../components/generic/micro-sd-sdmmc/README.md) relocated to a breakout PCB, and an added 16-pin inter-board connector.
 
 ## Known uses
 
-- **[ZeroWriter Ink](../../zerowriter/zerowriter-ink/README.md)** — ships a *respun* variant of this board with a switch-mode [`BQ25306`](../../../components/texas-instruments/bq25306/README.md) charger replacing the linear `MCP73831T`, [USB-C](../../../components/generic/usb-c-interface/README.md) and [microSD](../../../components/generic/micro-sd-sdmmc/README.md) relocated to a separate breakout PCB, and a 16-pin inter-board connector added. The panel, processor, PMIC, expander and RTC are unchanged, so the Inkplate Arduino library applies. Note the Ink also carries a **second processor** — an [ESP32-WROOM-32U](../../../components/espressif/esp32-wroom-32u/README.md) on its keyboard PCB — which has no counterpart on this board.
+- **[ZeroWriter Ink](../../zerowriter/zerowriter-ink/README.md)** — ships a _respun_ variant of this board with a switch-mode [`BQ25306`](../../../components/texas-instruments/bq25306/README.md) charger replacing the linear `MCP73831T`, [USB-C](../../../components/generic/usb-c-interface/README.md) and [microSD](../../../components/generic/micro-sd-sdmmc/README.md) relocated to a separate breakout PCB, and a 16-pin inter-board connector added. The panel, processor, PMIC, expander and RTC are unchanged, so the Inkplate Arduino library applies. Note the Ink also carries a **second processor** — an [ESP32-WROOM-32U](../../../components/espressif/esp32-wroom-32u/README.md) on its keyboard PCB — which has no counterpart on this board.
 
 ## Artifacts
 

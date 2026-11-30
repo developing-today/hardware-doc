@@ -7,7 +7,7 @@
 >
 > Companion to [`display-interfaces.md`](display-interfaces.md), which covers the interface
 > landscape generally (SPI, QSPI, RGB/parallel, MIPI-DSI, e-paper). **This page is narrower:**
-> it is about the *software* consequences of picking a bus, and specifically about the
+> it is about the _software_ consequences of picking a bus, and specifically about the
 > `TFT_eSPI` / `Arduino_GFX` / `LovyanGFX` decision that trips people up.
 
 ## 1. The three buses, and what each costs you in software
@@ -15,11 +15,11 @@
 "Parallel" is ambiguous in this space and the ambiguity causes real errors. Three distinct
 things get called it:
 
-| Bus | Also called | Wires (typical) | What the controller receives | ESP32 peripheral used |
-|---|---|---|---|---|
-| **Intel 8080 (i80), 8-bit** | MCU parallel, DBI Type B, "8080-8" | `D0..D7`, `WR`, `RD`, `DC`, `CS`, `RST` = 13 | commands **and** pixels, byte at a time, strobed by `WR` | ESP32-S3 **LCD_CAM** peripheral, or bit-banged GPIO |
-| **RGB parallel** | DPI, "RGB666/565" | `R0..5,G0..5,B0..5`, `PCLK`, `HSYNC`, `VSYNC`, `DE` ≈ 22 | a **continuous video signal**; there is no GRAM in the controller | ESP32-S3 LCD_CAM in RGB mode + PSRAM framebuffer |
-| **QSPI (DSPI/QSPI DBI)** | "4-line SPI", quad-SPI display | `CS`, `CLK`, `D0..D3` = 6 | commands and pixels in a `0x02`/`0x32`-framed protocol | generic SPI peripheral in quad mode |
+| Bus                         | Also called                        | Wires (typical)                                          | What the controller receives                                      | ESP32 peripheral used                               |
+| --------------------------- | ---------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------- |
+| **Intel 8080 (i80), 8-bit** | MCU parallel, DBI Type B, "8080-8" | `D0..D7`, `WR`, `RD`, `DC`, `CS`, `RST` = 13             | commands **and** pixels, byte at a time, strobed by `WR`          | ESP32-S3 **LCD_CAM** peripheral, or bit-banged GPIO |
+| **RGB parallel**            | DPI, "RGB666/565"                  | `R0..5,G0..5,B0..5`, `PCLK`, `HSYNC`, `VSYNC`, `DE` ≈ 22 | a **continuous video signal**; there is no GRAM in the controller | ESP32-S3 LCD_CAM in RGB mode + PSRAM framebuffer    |
+| **QSPI (DSPI/QSPI DBI)**    | "4-line SPI", quad-SPI display     | `CS`, `CLK`, `D0..D3` = 6                                | commands and pixels in a `0x02`/`0x32`-framed protocol            | generic SPI peripheral in quad mode                 |
 
 The T-Display-S3 family uses the **first and third**, plus plain 4-wire SPI on the Pro. It uses
 no RGB-parallel panel at all. If you take away one thing: **8080 and RGB are not the same
@@ -43,7 +43,7 @@ What it costs:
   ESP32 (no LCD_CAM) an 8080 bus must be bit-banged, which is why 8-bit parallel boards are an
   S3-era phenomenon.
 - **Pixel-clock sensitivity.** LilyGO's own header carries the comment
-  *"Too low or too high pixel clock may cause screen mosaic"* beside
+  _"Too low or too high pixel clock may cause screen mosaic"_ beside
   `#define EXAMPLE_LCD_PIXEL_CLOCK_HZ (16 * 1000 * 1000)`. ESPHome independently chose
   **10 MHz** for the same board. Neither is wrong; the panel FPC and the bonded flex set the
   real limit, and it varies between production runs of nominally identical boards.
@@ -52,13 +52,13 @@ What it costs:
 
 This is the part that costs people evenings.
 
-| Library | 8080 8-bit | QSPI | 4-wire SPI | RGB | Configured by |
-|---|---|---|---|---|---|
-| **`TFT_eSPI`** (Bodmer) | **yes**, via `TFT_PARALLEL_8_BIT` | **no** | yes | no | editing a header **inside the installed library** |
-| **`Arduino_GFX`** (moononournation) | **yes**, `Arduino_ESP32LCD8` | **yes**, `Arduino_ESP32QSPI` | yes | yes | constructor arguments in your sketch |
-| **`LovyanGFX`** (lovyan03) | **yes** | yes | yes | yes | a C++ config class in your sketch |
-| **ESP-IDF `esp_lcd`** | **yes**, `esp_lcd_new_panel_io_i80()` | yes | yes | yes | struct initialisers |
-| **ESPHome `mipi_spi`** | **yes** (`bus_mode: octal`) | yes (`quad`) | yes | — | YAML, with a named board model |
+| Library                             | 8080 8-bit                            | QSPI                         | 4-wire SPI | RGB | Configured by                                     |
+| ----------------------------------- | ------------------------------------- | ---------------------------- | ---------- | --- | ------------------------------------------------- |
+| **`TFT_eSPI`** (Bodmer)             | **yes**, via `TFT_PARALLEL_8_BIT`     | **no**                       | yes        | no  | editing a header **inside the installed library** |
+| **`Arduino_GFX`** (moononournation) | **yes**, `Arduino_ESP32LCD8`          | **yes**, `Arduino_ESP32QSPI` | yes        | yes | constructor arguments in your sketch              |
+| **`LovyanGFX`** (lovyan03)          | **yes**                               | yes                          | yes        | yes | a C++ config class in your sketch                 |
+| **ESP-IDF `esp_lcd`**               | **yes**, `esp_lcd_new_panel_io_i80()` | yes                          | yes        | yes | struct initialisers                               |
+| **ESPHome `mipi_spi`**              | **yes** (`bus_mode: octal`)           | yes (`quad`)                 | yes        | —   | YAML, with a named board model                    |
 
 ### `TFT_eSPI`: fast, ubiquitous, and configured in the worst possible place
 
@@ -92,8 +92,8 @@ Two further `TFT_eSPI` facts worth knowing before you choose it:
   really `TFT_eSPI` **Sprites** (off-screen buffers) that a vendor QSPI routine pushes to the
   panel. You get TFT_eSPI's drawing API and none of its display driver. Do not expect
   `tft.init()` to talk to an RM67162.
-- **It is version-coupled to the Arduino core.** LilyGO's README, dated 2024-08-02: *"As of
-  2024/08/02, TFT_eSPI does not work on versions higher than 2.0.14"*, citing
+- **It is version-coupled to the Arduino core.** LilyGO's README, dated 2024-08-02: _"As of
+  2024/08/02, TFT_eSPI does not work on versions higher than 2.0.14"_, citing
   [TFT_eSPI#3329](https://github.com/Bodmer/TFT_eSPI/issues/3329).
 
 **The diagnostic that separates hardware faults from configuration faults**, and LilyGO's own
@@ -155,21 +155,21 @@ ESPHome "just works" on this board where a hand-written `st7789v:` block usually
 
 ## 4. Recommendation by bus
 
-| You have | Use | Second choice | Avoid |
-|---|---|---|---|
-| 8-bit 8080 (T-Display-S3, T-Display-S3 Touch) | **`TFT_eSPI` + `Setup206`** if you want the richest 2D API and are on core ≤ 2.0.14 | **`Arduino_GFX`** if you are on core 3.x, or want config in your sketch | hand-rolled `esp_lcd` unless you need DMA control |
-| QSPI AMOLED (all T-Display-S3 AMOLED, T4-S3, Lite) | **LilyGO's `LilyGo-AMOLED-Series`** — it wraps the panel init tables you would otherwise have to transcribe from the RM67162/RM690B0 datasheets | `Arduino_GFX` `Arduino_ESP32QSPI` | `TFT_eSPI` as a *driver* — it cannot do it |
-| QSPI with integrated touch (T-Display-S3 Long, AXS15231B) | `Arduino_GFX` + the vendor's AXS15231B init | LovyanGFX | anything that assumes a separate touch chip |
-| 4-wire SPI (T-Display-S3 Pro, ST7796S) | `Arduino_GFX` (LilyGO's choice) | `TFT_eSPI` | — |
-| Any of the above, in Home Assistant | **ESPHome `mipi_spi` with the named model** | — | writing pins by hand |
-| One codebase across several of them | **LovyanGFX** | ESP-IDF `esp_lcd` | `TFT_eSPI` |
+| You have                                                  | Use                                                                                                                                             | Second choice                                                           | Avoid                                             |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------- |
+| 8-bit 8080 (T-Display-S3, T-Display-S3 Touch)             | **`TFT_eSPI` + `Setup206`** if you want the richest 2D API and are on core ≤ 2.0.14                                                             | **`Arduino_GFX`** if you are on core 3.x, or want config in your sketch | hand-rolled `esp_lcd` unless you need DMA control |
+| QSPI AMOLED (all T-Display-S3 AMOLED, T4-S3, Lite)        | **LilyGO's `LilyGo-AMOLED-Series`** — it wraps the panel init tables you would otherwise have to transcribe from the RM67162/RM690B0 datasheets | `Arduino_GFX` `Arduino_ESP32QSPI`                                       | `TFT_eSPI` as a _driver_ — it cannot do it        |
+| QSPI with integrated touch (T-Display-S3 Long, AXS15231B) | `Arduino_GFX` + the vendor's AXS15231B init                                                                                                     | LovyanGFX                                                               | anything that assumes a separate touch chip       |
+| 4-wire SPI (T-Display-S3 Pro, ST7796S)                    | `Arduino_GFX` (LilyGO's choice)                                                                                                                 | `TFT_eSPI`                                                              | —                                                 |
+| Any of the above, in Home Assistant                       | **ESPHome `mipi_spi` with the named model**                                                                                                     | —                                                                       | writing pins by hand                              |
+| One codebase across several of them                       | **LovyanGFX**                                                                                                                                   | ESP-IDF `esp_lcd`                                                       | `TFT_eSPI`                                        |
 
 ## 5. Debugging checklist for a black screen on an 8080 board
 
 In the order that resolves the most cases first:
 
 1. **Is the panel powered?** Many boards gate the panel rail behind a GPIO — GPIO15 on the
-   T-Display-S3. A backlight that is on proves the *backlight* rail, not the panel rail.
+   T-Display-S3. A backlight that is on proves the _backlight_ rail, not the panel rail.
 2. **Is the backlight on?** Separate pin (GPIO38 here), separate driver chip.
 3. **Run an `Arduino_GFX` example.** If it works, your problem is `User_Setup_Select.h`.
 4. **Check the column/row offset** if you get an image but it is shifted or has a garbage band.
@@ -181,12 +181,12 @@ In the order that resolves the most cases first:
 
 ## 6. Boards in this repository using each bus
 
-| Bus | Boards documented here |
-|---|---|
-| 8-bit 8080 | [LilyGO T-Display-S3](../../devices/lilygo/t-display-s3/README.md), [T-Display-S3 Touch](../../devices/lilygo/t-display-s3-touch/README.md) |
-| QSPI | [T-Display-S3 AMOLED](../../devices/lilygo/t-display-s3-amoled/README.md), [AMOLED Plus](../../devices/lilygo/t-display-s3-amoled-plus/README.md), [1.64″](../../devices/lilygo/t-display-s3-amoled-1-64/README.md), [1.43/1.75″](../../devices/lilygo/t-display-s3-amoled-1-43-1-75/README.md), [T4-S3](../../devices/lilygo/t4-s3/README.md), [AMOLED Lite](../../devices/lilygo/t-display-amoled-lite/README.md), [T-Display-S3 Long](../../devices/lilygo/t-display-s3-long/README.md) |
-| 4-wire SPI | [T-Display-S3 Pro](../../devices/lilygo/t-display-s3-pro/README.md) |
-| MIPI-DSI | [Waveshare ESP32-P4-WIFI6-Touch-LCD-XC](../../devices/waveshare/esp32-p4-wifi6-touch-lcd-xc-shared/README.md) |
+| Bus        | Boards documented here                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 8-bit 8080 | [LilyGO T-Display-S3](../../devices/lilygo/t-display-s3/README.md), [T-Display-S3 Touch](../../devices/lilygo/t-display-s3-touch/README.md)                                                                                                                                                                                                                                                                                                                                                |
+| QSPI       | [T-Display-S3 AMOLED](../../devices/lilygo/t-display-s3-amoled/README.md), [AMOLED Plus](../../devices/lilygo/t-display-s3-amoled-plus/README.md), [1.64″](../../devices/lilygo/t-display-s3-amoled-1-64/README.md), [1.43/1.75″](../../devices/lilygo/t-display-s3-amoled-1-43-1-75/README.md), [T4-S3](../../devices/lilygo/t4-s3/README.md), [AMOLED Lite](../../devices/lilygo/t-display-amoled-lite/README.md), [T-Display-S3 Long](../../devices/lilygo/t-display-s3-long/README.md) |
+| 4-wire SPI | [T-Display-S3 Pro](../../devices/lilygo/t-display-s3-pro/README.md)                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| MIPI-DSI   | [Waveshare ESP32-P4-WIFI6-Touch-LCD-XC](../../devices/waveshare/esp32-p4-wifi6-touch-lcd-xc-shared/README.md)                                                                                                                                                                                                                                                                                                                                                                              |
 
 ## See also
 

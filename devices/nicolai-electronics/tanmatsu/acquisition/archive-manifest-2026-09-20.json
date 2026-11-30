@@ -19,8 +19,14 @@
       "difficulty": "easy - public GitHub repository, permissively licensed",
       "documented_in": "devices/nicolai-electronics/tanmatsu/artifacts/mechanical/README.md",
       "urls": [
-        {"url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical", "desc": "upstream repository home"},
-        {"url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical/releases", "desc": "releases - STEP files are attached to release assets"}
+        {
+          "url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical",
+          "desc": "upstream repository home"
+        },
+        {
+          "url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical/releases",
+          "desc": "releases - STEP files are attached to release assets"
+        }
       ]
     }
   },
@@ -42,8 +48,14 @@
       "difficulty": "easy - public GitHub repository",
       "documented_in": "devices/nicolai-electronics/tanmatsu/artifacts/mechanical/README.md",
       "urls": [
-        {"url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical", "desc": "upstream repository home"},
-        {"url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical/releases", "desc": "releases"}
+        {
+          "url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical",
+          "desc": "upstream repository home"
+        },
+        {
+          "url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical/releases",
+          "desc": "releases"
+        }
       ]
     }
   },
@@ -67,8 +79,14 @@
       "difficulty": "easy - public GitHub repository",
       "documented_in": "devices/nicolai-electronics/tanmatsu/artifacts/mechanical/README.md",
       "urls": [
-        {"url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical", "desc": "upstream repository home"},
-        {"url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical/blob/main/tools/freecad_export.py", "desc": "the export script that regenerates the STEP files from this source"}
+        {
+          "url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical",
+          "desc": "upstream repository home"
+        },
+        {
+          "url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical/blob/main/tools/freecad_export.py",
+          "desc": "the export script that regenerates the STEP files from this source"
+        }
       ]
     }
   },
@@ -90,8 +108,14 @@
       "difficulty": "easy - public GitHub repository",
       "documented_in": "devices/nicolai-electronics/tanmatsu/artifacts/mechanical/README.md",
       "urls": [
-        {"url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical", "desc": "upstream repository home"},
-        {"url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical/releases", "desc": "releases"}
+        {
+          "url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical",
+          "desc": "upstream repository home"
+        },
+        {
+          "url": "https://github.com/Nicolai-Electronics/tanmatsu-mechanical/releases",
+          "desc": "releases"
+        }
       ]
     }
   },
@@ -114,8 +138,14 @@
       "difficulty": "easy - public GitHub repository",
       "documented_in": "devices/nicolai-electronics/tanmatsu/artifacts/keebdeck-basic/README.md",
       "urls": [
-        {"url": "https://github.com/solderparty/keebdeck_basic_hw", "desc": "upstream repository home"},
-        {"url": "https://github.com/solderparty/keebdeck_basic_hw/releases/tag/rev1.1", "desc": "rev1.1 release the commit is tagged as"}
+        {
+          "url": "https://github.com/solderparty/keebdeck_basic_hw",
+          "desc": "upstream repository home"
+        },
+        {
+          "url": "https://github.com/solderparty/keebdeck_basic_hw/releases/tag/rev1.1",
+          "desc": "rev1.1 release the commit is tagged as"
+        }
       ]
     }
   },
@@ -137,8 +167,14 @@
       "difficulty": "easy - public GitHub repository",
       "documented_in": "devices/nicolai-electronics/tanmatsu/artifacts/keebdeck-basic/README.md",
       "urls": [
-        {"url": "https://github.com/solderparty/keebdeck_basic_hw", "desc": "upstream repository home"},
-        {"url": "https://github.com/solderparty/keebdeck_basic_hw/releases/tag/rev1.1", "desc": "rev1.1 release"}
+        {
+          "url": "https://github.com/solderparty/keebdeck_basic_hw",
+          "desc": "upstream repository home"
+        },
+        {
+          "url": "https://github.com/solderparty/keebdeck_basic_hw/releases/tag/rev1.1",
+          "desc": "rev1.1 release"
+        }
       ]
     }
   },
@@ -162,8 +198,14 @@
       "access_notes": "konsool-zero has exactly one commit and no default-branch named `main` (a `main` URL 404s); use the pinned commit.",
       "documented_in": "devices/flipper-devices/flipper-zero/README.md",
       "urls": [
-        {"url": "https://github.com/badgeteam/konsool-zero/tree/0f0b964107c15dd398ee3e44a064fb853b17aaa8/docs/flipper-zero-photos", "desc": "directory at the pinned commit"},
-        {"url": "https://www.cnblogs.com/shangdawei/p/3729375.html", "desc": "the explanation link konsool-zero ships beside these photos (docs/link-to-explanation.txt)"}
+        {
+          "url": "https://github.com/badgeteam/konsool-zero/tree/0f0b964107c15dd398ee3e44a064fb853b17aaa8/docs/flipper-zero-photos",
+          "desc": "directory at the pinned commit"
+        },
+        {
+          "url": "https://www.cnblogs.com/shangdawei/p/3729375.html",
+          "desc": "the explanation link konsool-zero ships beside these photos (docs/link-to-explanation.txt)"
+        }
       ]
     }
   }

@@ -8,9 +8,9 @@ _Note: information on this page is actively being worked on and might contain ac
 
 Size of the device including the 3D printed case:
 
- - Width: 12 cm (4.72 in)
- - Length: 13.5 cm (5.31 in)
- - Height: 1.8 cm (0.71 in)
+- Width: 12 cm (4.72 in)
+- Length: 13.5 cm (5.31 in)
+- Height: 1.8 cm (0.71 in)
 
 Weight: 215 g (0.47 pounds) including case and battery
 
@@ -18,13 +18,13 @@ Weight: 215 g (0.47 pounds) including case and battery
 
 ### Display
 
- - Model: [SWI](http://www.swicn.com/) LH397K-IC01
- - Size: 3.97 in diagonally, 51.84 x 86.40 mm
- - Resolution: 480x800
- - Colors: 65536 colors (16-bit / RGB565)
- - Controller: ST7701S
- - Interface: MIPI DSI (2 lanes)
- - Brightness: 330cd/m2
+- Model: [SWI](http://www.swicn.com/) LH397K-IC01
+- Size: 3.97 in diagonally, 51.84 x 86.40 mm
+- Resolution: 480x800
+- Colors: 65536 colors (16-bit / RGB565)
+- Controller: ST7701S
+- Interface: MIPI DSI (2 lanes)
+- Brightness: 330cd/m2
 
 Note: display supports 16M colors (24-bit / RGB888) but current software can not make use of this mode.
 
@@ -35,9 +35,9 @@ The display will be available as a spare part from our webshop once Tanmatsu is 
 
 ### Keyboard
 
- - Full 69-key alphanumeric keyboard with colored 6 function keys
- - Metal dome sheet for tactile feeling
- - LED backlight (white)
+- Full 69-key alphanumeric keyboard with colored 6 function keys
+- Metal dome sheet for tactile feeling
+- LED backlight (white)
 
 The keyboard has been developed by our awesome friends at [Solder Party](https://www.solder.party/).
 
@@ -49,11 +49,11 @@ Single cell protected Lithium Polymer battery with PH-2.0 style connector.
 The connector and pinout are compatible with the battery connector on Adafruit boards.
 
 | Parameter                | Value                                  |
-|--------------------------|----------------------------------------|
+| ------------------------ | -------------------------------------- |
 | Capacity                 | 2500 mAh                               |
 | Nominal voltage          | 3.7 V                                  |
 | Chemistry                | Lithium Polymer                        |
-| Dimensions               | "104050" (w: 10mm, h: 40mm, l: *52mm*) |
+| Dimensions               | "104050" (w: 10mm, h: 40mm, l: _52mm_) |
 | Connector                | JST compatible PH 2.0                  |
 | Manufacturer             | Tewaycell                              |
 | Minimum cell voltage [V] | 2.5v (3.0v recommended)                |
@@ -65,32 +65,34 @@ The battery will be available as a spare part in our webshop once Tanmatsu start
 ## Connectors and interfaces
 
 On the outside of the case:
- - USB-C device port connected to an USB hub. Allows access to:
-   * The ESP32-P4 USB interface (PHY 1, defaults to USB-serial/JTAG debug interface but can be remapped to custom USB functions by software)
-   * ESP32-C6 USB-serial/JTAG debug interface
-   * Personality module expansion port (provides access to an optionally connected USB device on a personality module)
- - USB-A host port (480 Mbit superspeed USB 2.0), provides 1A of current with automatic current limiting
- - Qwiic and Stemma-QT compatible 4-pin SH connector for connecting I2C and I3C accessories
- - 3.5 mm headphone jack
- - CATT (Connect All The Things) connector: combined PMOD and SAO compatible 2.54 mm pinsocket optionally also usable as JTAG interface for debugging the ESP32-P4 application processor
- - Three push buttons (Power, up and down). Holding down the down button when applying power puts the ESP32-P4 into USB download mode for easy firmware recovery
- - Micro SD card slot compatible with SDIO 2 and SDIO 3 cards at 3.3v and 1.8v voltage levels
- - (optional) SMA antenna connector for LoRa antenna
+
+- USB-C device port connected to an USB hub. Allows access to:
+  - The ESP32-P4 USB interface (PHY 1, defaults to USB-serial/JTAG debug interface but can be remapped to custom USB functions by software)
+  - ESP32-C6 USB-serial/JTAG debug interface
+  - Personality module expansion port (provides access to an optionally connected USB device on a personality module)
+- USB-A host port (480 Mbit superspeed USB 2.0), provides 1A of current with automatic current limiting
+- Qwiic and Stemma-QT compatible 4-pin SH connector for connecting I2C and I3C accessories
+- 3.5 mm headphone jack
+- CATT (Connect All The Things) connector: combined PMOD and SAO compatible 2.54 mm pinsocket optionally also usable as JTAG interface for debugging the ESP32-P4 application processor
+- Three push buttons (Power, up and down). Holding down the down button when applying power puts the ESP32-P4 into USB download mode for easy firmware recovery
+- Micro SD card slot compatible with SDIO 2 and SDIO 3 cards at 3.3v and 1.8v voltage levels
+- (optional) SMA antenna connector for LoRa antenna
 
 On the inside of the case:
- - PH-2.0 2-pin battery connector
- - PicoBlade 2-pin speaker connector for 8 Ohm speaker
- - Raspberry Pi camera compatible 22-pin MIPI CSI camera interface
- - IPEX-1 antenna connector for LoRa antenna
- - Personality module connector: 36-pin 2.54 mm pinsocket with:
-   * Access to power rails (5V, Vbatt, Vsys and 3.3v)
-   * USB hub downstream port connected to the USB-C port via an USB hub
-   * Internal I2C bus (can be used for sensors and for an identification EEPROM)
-   * 14 GPIO pins
-   * ESP32-P4 USB interface (PHY 2) or 2 extra GPIO pins
-   * UART interface or 2 extra GPIO pins
-   * I2S interface or 4 extra GPIO pins (shared with audio codec, when used as GPIO audio functionality is unavailable)
-   * I3C bus (shared with 4-pin SH connector) or 2 extra GPIO pins
+
+- PH-2.0 2-pin battery connector
+- PicoBlade 2-pin speaker connector for 8 Ohm speaker
+- Raspberry Pi camera compatible 22-pin MIPI CSI camera interface
+- IPEX-1 antenna connector for LoRa antenna
+- Personality module connector: 36-pin 2.54 mm pinsocket with:
+  - Access to power rails (5V, Vbatt, Vsys and 3.3v)
+  - USB hub downstream port connected to the USB-C port via an USB hub
+  - Internal I2C bus (can be used for sensors and for an identification EEPROM)
+  - 14 GPIO pins
+  - ESP32-P4 USB interface (PHY 2) or 2 extra GPIO pins
+  - UART interface or 2 extra GPIO pins
+  - I2S interface or 4 extra GPIO pins (shared with audio codec, when used as GPIO audio functionality is unavailable)
+  - I3C bus (shared with 4-pin SH connector) or 2 extra GPIO pins
 
 ## Chips and modules
 
@@ -98,12 +100,12 @@ On the inside of the case:
 
 Module: Espressif Systems ESP32-C6-WROOM-1-N8
 
- - CPU: 32-bit RISC-V single core microprocessor, up to 160 MHz
- - RAM: 512 KB
- - WiFi: WiFi 6 on 2.4GHz
- - BLE: 5.3
- - Mesh networking: IEEE 802.15.4-2015 protocol, supports Thread 1.3 and Zigbee 3.0
- - Flash: 8 MB
+- CPU: 32-bit RISC-V single core microprocessor, up to 160 MHz
+- RAM: 512 KB
+- WiFi: WiFi 6 on 2.4GHz
+- BLE: 5.3
+- Mesh networking: IEEE 802.15.4-2015 protocol, supports Thread 1.3 and Zigbee 3.0
+- Flash: 8 MB
 
 More information can be found in the [Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf).
 
@@ -111,9 +113,9 @@ More information can be found in the [Datasheet](https://www.espressif.com/sites
 
 Chip: Espressif Systems ESP32-P4NRW32
 
- - CPU: 32-bit RISC-V dual core microprocessor, up to 400 MHz
- - RAM: 32 MB
- - Flash: 16 MB
+- CPU: 32-bit RISC-V dual core microprocessor, up to 400 MHz
+- RAM: 32 MB
+- Flash: 16 MB
 
 The datasheet for this chip is not yet publicly available
 
@@ -121,25 +123,25 @@ The datasheet for this chip is not yet publicly available
 
 Chip: WCH CH32V203C8T6
 
- - CPU: 32-bit RISC-V single core microprocessor, up to 144 MHz
- - RAM: 20KB
- - Flash: 64 KB
+- CPU: 32-bit RISC-V single core microprocessor, up to 144 MHz
+- RAM: 20KB
+- Flash: 64 KB
 
 More information can be found in the [Datasheet](https://www.wch-ic.com/downloads/CH32V203DS0_PDF.html).
 
 The management coprocessor is responsible for reading the keyboard matrix and power management. It presents itself as an I2C peripheral on the internal I2C bus of the Tanmatsu and provides the following services:
 
- - Keyboard events
- - PWM control for the display backlight
- - PWM control for the keyboard backlight
- - Real Time Clock (RTC) backed by watch crystal
- - Alarm wakeup
- - PMIC control
- - Power switching for USB-A port
- - Power and boot-mode control for the ESP32-C6 radio module
- - Power switching for audio amplifier
- - Headphone detection
- - Addressable LED control for the 6 built-in addressable LEDs
+- Keyboard events
+- PWM control for the display backlight
+- PWM control for the keyboard backlight
+- Real Time Clock (RTC) backed by watch crystal
+- Alarm wakeup
+- PMIC control
+- Power switching for USB-A port
+- Power and boot-mode control for the ESP32-C6 radio module
+- Power switching for audio amplifier
+- Headphone detection
+- Addressable LED control for the 6 built-in addressable LEDs
 
 The firmware for this chip will be made available under terms of the MIT license after the product starts shipping to customers. Modifying the firmware is of course possible but is not recommended.
 
@@ -154,12 +156,14 @@ Currently only the E22-900M22S (868/915MHz band) with external antenna variant i
 ### Audio
 
 Everest Semiconductor ES8156 audio codec:
- - Hardware volume control via I2C interface
- - Stereo audio DAC
+
+- Hardware volume control via I2C interface
+- Stereo audio DAC
 
 FM8002A mono speaker amplifier:
- - Can be switched on and off using the coprocessor
- - Connected to built-in 8 Ohm speaker
+
+- Can be switched on and off using the coprocessor
+- Connected to built-in 8 Ohm speaker
 
 ### Power management
 
@@ -188,10 +192,9 @@ Six SK6805-EC20 addressable LEDs controlled by the coprocessor.
 
 ### Sensors
 
- - Bosch BMI270 IMU combined accelerometer and gyroscope
- - Header for optional SCD40 or SCD41 CO2, temperature and humidity sensor (not populated, modules are available on AliExpress) or other I2C controlled sensor
+- Bosch BMI270 IMU combined accelerometer and gyroscope
+- Header for optional SCD40 or SCD41 CO2, temperature and humidity sensor (not populated, modules are available on AliExpress) or other I2C controlled sensor
 
 ## Questions?
 
 If you have questions please contact us by joining one of our community chatgroups ([Telegram](https://t.me/+SueEz5IWYR05NzU8) and [Discord](https://discord.gg/KkY6JqNCqT)) or by [emailing](mailto:contact@nicolaielectronics.nl) us.
-

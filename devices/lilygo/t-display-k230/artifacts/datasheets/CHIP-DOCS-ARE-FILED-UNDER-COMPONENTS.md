@@ -1,24 +1,24 @@
 # Chip documents are not here — and that is deliberate
 
 A document is filed by **what it describes**, not by what was being researched when it was
-fetched. The Kendryte K230 datasheet describes a **chip**, so it is a *component* artifact even
+fetched. The Kendryte K230 datasheet describes a **chip**, so it is a _component_ artifact even
 though a board task fetched it.
 
 All K230 documentation retrieved during this device's research lives at:
 
 **[`components/canaan/k230/artifacts/`](../../../../../components/canaan/k230/artifacts/)**
 
-| File | Bytes | Establishes |
-|---|---:|---|
-| `K230_datasheet-v1.0-2023-07-06.md` | 83 002 | Full feature list, KPU operators, packages, electrical sections, PMU, security |
-| `K230_brief_datasheet.md` | 7 781 | **CPU0/CPU1 roles and frequencies**, package dimensions, SiP memory, peripheral counts |
-| `K230_Hardware_Design_Guide.md` | 49 061 | Board-design rules |
-| `K230_PMU_User_Guide.md` | 10 039 | PMU registers, power key, shutdown |
-| `K230_nncase_Development_Guide.md` | 81 128 | KPU model compilation |
-| `K230_RVV_In_Action.md` | 12 528 | Practical RVV on CPU1 |
-| `K230_RVV_optimization_performance_description.md` | 12 004 | Vector speed-up figures |
-| `SHA256SUMS` | 677 | Verification |
-| `CANAAN-EDA-SET.md` | — | 22 Canaan reference-board EDA files, enumerated with exact sizes and two reacquisition URLs each |
+| File                                               |  Bytes | Establishes                                                                                      |
+| -------------------------------------------------- | -----: | ------------------------------------------------------------------------------------------------ |
+| `K230_datasheet-v1.0-2023-07-06.md`                | 83 002 | Full feature list, KPU operators, packages, electrical sections, PMU, security                   |
+| `K230_brief_datasheet.md`                          |  7 781 | **CPU0/CPU1 roles and frequencies**, package dimensions, SiP memory, peripheral counts           |
+| `K230_Hardware_Design_Guide.md`                    | 49 061 | Board-design rules                                                                               |
+| `K230_PMU_User_Guide.md`                           | 10 039 | PMU registers, power key, shutdown                                                               |
+| `K230_nncase_Development_Guide.md`                 | 81 128 | KPU model compilation                                                                            |
+| `K230_RVV_In_Action.md`                            | 12 528 | Practical RVV on CPU1                                                                            |
+| `K230_RVV_optimization_performance_description.md` | 12 004 | Vector speed-up figures                                                                          |
+| `SHA256SUMS`                                       |    677 | Verification                                                                                     |
+| `CANAAN-EDA-SET.md`                                |      — | 22 Canaan reference-board EDA files, enumerated with exact sizes and two reacquisition URLs each |
 
 All seven documents were retrieved 2026-09-04 from `kendryte/k230_docs` at commit
 **`f8e30213963e0ed5cf995c3cd4701218a45e4793`**.

@@ -7,22 +7,22 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/xteink/x3/artifacts/firmware/x3_cn_v5.2.13_ota.bin` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/xteink/x3/artifacts/firmware/x3_cn_v5.2.13_ota.bin` |
-| Type | file |
-| Size | 6,254,064 B (5.96 MiB) |
-| SHA-256 | `0b2cbc4a6414aef4ad6e676b59fdefa3b529189758953765b26df02bac77bcb6` |
-| Last modified (mtime) | 2026-09-11 23:42:36Z |
-| Upstream repository | zocs/eink-quick-flasher |
-| Commit | `79d2f5b8f1df08d2c8fb33146ac5f887790ddb9e` |
-| Document version | `XTOS V5.2.13 (CN default UI)` |
-| Retrieved | 2026-09-11 (via the GitHub LFS batch API); archived 2026-09-20 |
-| License | none declared. Proprietary Xteink vendor firmware, mirrored by a third party. Redistribution status: unknown. |
-| Path within upstream repo | `firmware/x3_cn_v5.2.13_ota.bin` |
-| Difficulty to re-obtain | easy, BUT NOT BY PLAIN DOWNLOAD — this is a Git-LFS blob. See the warning below: every auto-generated URL in the next section returns a ~130-byte pointer file, not firmware. |
-| Access notes | Git-LFS blob. Use the unauthenticated LFS batch API (recipe in zocs-x3-stock-images.NOT-FETCHED.md, status executed-success 2026-09-11). The signed S3 href expires in 3600 s. |
+| Field                     | Value                                                                                                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/xteink/x3/artifacts/firmware/x3_cn_v5.2.13_ota.bin`                                                                                                                   |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/xteink/x3/artifacts/firmware/x3_cn_v5.2.13_ota.bin`                                                                              |
+| Type                      | file                                                                                                                                                                           |
+| Size                      | 6,254,064 B (5.96 MiB)                                                                                                                                                         |
+| SHA-256                   | `0b2cbc4a6414aef4ad6e676b59fdefa3b529189758953765b26df02bac77bcb6`                                                                                                             |
+| Last modified (mtime)     | 2026-09-11 23:42:36Z                                                                                                                                                           |
+| Upstream repository       | zocs/eink-quick-flasher                                                                                                                                                        |
+| Commit                    | `79d2f5b8f1df08d2c8fb33146ac5f887790ddb9e`                                                                                                                                     |
+| Document version          | `XTOS V5.2.13 (CN default UI)`                                                                                                                                                 |
+| Retrieved                 | 2026-09-11 (via the GitHub LFS batch API); archived 2026-09-20                                                                                                                 |
+| License                   | none declared. Proprietary Xteink vendor firmware, mirrored by a third party. Redistribution status: unknown.                                                                  |
+| Path within upstream repo | `firmware/x3_cn_v5.2.13_ota.bin`                                                                                                                                               |
+| Difficulty to re-obtain   | easy, BUT NOT BY PLAIN DOWNLOAD — this is a Git-LFS blob. See the warning below: every auto-generated URL in the next section returns a ~130-byte pointer file, not firmware.  |
+| Access notes              | Git-LFS blob. Use the unauthenticated LFS batch API (recipe in zocs-x3-stock-images.NOT-FETCHED.md, status executed-success 2026-09-11). The signed S3 href expires in 3600 s. |
 
 ## How to get it back
 
@@ -65,7 +65,6 @@ If every URL above is dead, try the Wayback Machine:
 
     https://web.archive.org/web/2/https://raw.githubusercontent.com/zocs/eink-quick-flasher/79d2f5b8f1df08d2c8fb33146ac5f887790ddb9e/firmware/x3_cn_v5.2.13_ota.bin
 
-
 ---
 
 ## ⚠ Read this before using any URL above
@@ -103,7 +102,7 @@ curl -sL "$URL" -o x3_cn_v5.2.13_ota.bin
 sha256sum x3_cn_v5.2.13_ota.bin     # must equal $OID
 ```
 
-**The Git-LFS `oid` *is* the SHA-256 of the content**, so the pointer alone is a complete
+**The Git-LFS `oid` _is_ the SHA-256 of the content**, so the pointer alone is a complete
 integrity record — which is why this artifact can be archived without loss. The signed S3 `href`
 expires in **3600 s**; re-run the batch call rather than caching the URL. A captured batch
 response from the 2026-09-11 fetch is preserved at
@@ -116,21 +115,21 @@ Full write-up: [`x3-stock-firmware-teardown.md`](x3-stock-firmware-teardown.md).
 
 Headline facts, all `executed-success` from parsing these bytes on 2026-09-20:
 
-| | |
-|---|---|
-| Vendor OS name | **`XTOS V5.2.13`** |
-| Chip | `chip_id = 5` → **ESP32-C3**; backend device string **`ESP32C3_X3`** |
-| Build toolchain | **PlatformIO on Windows**, `framework-arduinoespressif32`, ESP-IDF **v4.4.7** |
-| BLE stack | **NimBLE-Arduino 2.3.6** |
-| Filesystem | **LittleFS**, mounted at `/littlefs` — *not* SPIFFS |
-| Backends | `api-prod.xteink.cn`, `bofi.xteink.cn`, hardcoded `8.130.157.48:5000` |
-| On-device HTTP API | ~30 endpoints, full list in the teardown |
+|                    |                                                                               |
+| ------------------ | ----------------------------------------------------------------------------- |
+| Vendor OS name     | **`XTOS V5.2.13`**                                                            |
+| Chip               | `chip_id = 5` → **ESP32-C3**; backend device string **`ESP32C3_X3`**          |
+| Build toolchain    | **PlatformIO on Windows**, `framework-arduinoespressif32`, ESP-IDF **v4.4.7** |
+| BLE stack          | **NimBLE-Arduino 2.3.6**                                                      |
+| Filesystem         | **LittleFS**, mounted at `/littlefs` — _not_ SPIFFS                           |
+| Backends           | `api-prod.xteink.cn`, `bofi.xteink.cn`, hardcoded `8.130.157.48:5000`         |
+| On-device HTTP API | ~30 endpoints, full list in the teardown                                      |
 
 ## Provenance correction
 
 The sibling acquisition record
 [`zocs-x3-stock-images.NOT-FETCHED.md`](zocs-x3-stock-images.NOT-FETCHED.md) previously stated
-this image was *"fetched and parsed but **not retained**"* and recorded its disposition as
+this image was _"fetched and parsed but **not retained**"_ and recorded its disposition as
 `reference-only` / `not-downloaded`. **That was wrong from 2026-09-11 onward** — the bytes had
 been retained, in `archive/devices/xteink/shared-artifacts/research-scratch/x3-lfs/`. This pass moved them to the archive and corrected
 that record. The other three images in that table genuinely were never fetched and remain

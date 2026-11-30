@@ -6,11 +6,11 @@
 
 ## Evidence and how it was decoded
 
-| Tag | Source |
-|---|---|
+| Tag       | Source                                                                                              |
+| --------- | --------------------------------------------------------------------------------------------------- |
 | **[SDK]** | `Free-Ink/freeink-sdk` @ `24003795381a6c23630a26472ae3b06550333e71`, `BoardConfig.h` **L1615–1706** |
-| **[DOC]** | same commit, `docs/xteink-x4c-support.md` |
-| **[RE]** | Ghidra analysis of `flashx4c.bin`; IROM offsets quoted below |
+| **[DOC]** | same commit, `docs/xteink-x4c-support.md`                                                           |
+| **[RE]**  | Ghidra analysis of `flashx4c.bin`; IROM offsets quoted below                                        |
 
 Permalink:
 `https://github.com/Free-Ink/freeink-sdk/blob/24003795381a6c23630a26472ae3b06550333e71/libs/hardware/BoardConfig/include/BoardConfig.h#L1615-L1706`
@@ -21,39 +21,39 @@ registers every GPIO through one config call whose **mode argument is an opaque
 integer**. The maintainers recovered its meaning by **cross-referencing pins whose
 role was already unambiguous**:
 
-| Mode value | Meaning | Deduced from |
-|---:|---|---|
-| **0** | plain `INPUT` | the charge-STAT line, which cannot be an output |
-| **1** | `OUTPUT` | the SPI drive lines and the GPIO1 rail, which must be outputs |
-| **2** | input + ISR | the buttons, which are interrupt-attached |
+| Mode value | Meaning       | Deduced from                                                  |
+| ---------: | ------------- | ------------------------------------------------------------- |
+|      **0** | plain `INPUT` | the charge-STAT line, which cannot be an output               |
+|      **1** | `OUTPUT`      | the SPI drive lines and the GPIO1 rail, which must be outputs |
+|      **2** | input + ISR   | the buttons, which are interrupt-attached                     |
 
 That is a clean example of proving an encoding from the constrained cases rather
 than assuming it.
 
 ## Complete GPIO map
 
-| GPIO | Signal | Dir | Role | Confidence |
-|---:|---|---|---|---|
-| **0** | Button **Left** (side) → up / previous page | in | digital, active-LOW, ISR | HIGH |
-| **1** | **Master peripheral / panel rail** | out | driven HIGH at boot | HIGH |
-| **2** | Button **Right** (bottom key 2) | in | active-LOW, ISR | HIGH |
-| **3** | Button **Power** | in | active-LOW, ISR | HIGH |
-| **4** | **plain input, NOT interrupt-attached** | in | **role PENDING — not a button, not used by the SDK** | — |
-| **5** | Button **Left** (bottom key 1) | in | active-LOW, ISR | HIGH |
-| **6** | **SD power enable** | out | **ACTIVE-LOW**; pulse HIGH 80 ms → LOW 120 ms, hold LOW | HIGH |
-| **7** | Button **Right** (side) → down / next page | in | active-LOW, ISR | HIGH |
-| **8** | Button **Confirm** (bottom key 3) | in | active-LOW, ISR | HIGH |
-| **9** | Button **Back** (bottom key 4) | in | active-LOW, ISR | HIGH |
-| **10** | EPD **RST** | out | active-low reset pulse | HIGH |
-| **11** | EPD **MOSI** | out | write-only, **no MISO** | HIGH |
-| **12** | EPD **SCLK** | out | | HIGH |
-| **13** | EPD **CS** | out | | HIGH |
-| **14** | EPD **DC** | out | command = LOW, data = HIGH | HIGH |
-| **18** | EPD **BUSY** | in | active-high | HIGH |
-| **19 / 20** | USB **D− / D+** | i/o | native S3 USB-OTG, USB-MSC capable | HIGH |
-| **21** | Charge **STAT** | in | active-HIGH — **polarity PENDING** | med |
-| **38 / 39** | I²C **SCL / SDA** | — | 400 kHz | HIGH |
-| **40 / 41 / 42** | SDMMC **DAT0 / CLK / CMD** | i/o | slot 1, 1-bit | HIGH |
+|             GPIO | Signal                                      | Dir | Role                                                    | Confidence |
+| ---------------: | ------------------------------------------- | --- | ------------------------------------------------------- | ---------- |
+|            **0** | Button **Left** (side) → up / previous page | in  | digital, active-LOW, ISR                                | HIGH       |
+|            **1** | **Master peripheral / panel rail**          | out | driven HIGH at boot                                     | HIGH       |
+|            **2** | Button **Right** (bottom key 2)             | in  | active-LOW, ISR                                         | HIGH       |
+|            **3** | Button **Power**                            | in  | active-LOW, ISR                                         | HIGH       |
+|            **4** | **plain input, NOT interrupt-attached**     | in  | **role PENDING — not a button, not used by the SDK**    | —          |
+|            **5** | Button **Left** (bottom key 1)              | in  | active-LOW, ISR                                         | HIGH       |
+|            **6** | **SD power enable**                         | out | **ACTIVE-LOW**; pulse HIGH 80 ms → LOW 120 ms, hold LOW | HIGH       |
+|            **7** | Button **Right** (side) → down / next page  | in  | active-LOW, ISR                                         | HIGH       |
+|            **8** | Button **Confirm** (bottom key 3)           | in  | active-LOW, ISR                                         | HIGH       |
+|            **9** | Button **Back** (bottom key 4)              | in  | active-LOW, ISR                                         | HIGH       |
+|           **10** | EPD **RST**                                 | out | active-low reset pulse                                  | HIGH       |
+|           **11** | EPD **MOSI**                                | out | write-only, **no MISO**                                 | HIGH       |
+|           **12** | EPD **SCLK**                                | out |                                                         | HIGH       |
+|           **13** | EPD **CS**                                  | out |                                                         | HIGH       |
+|           **14** | EPD **DC**                                  | out | command = LOW, data = HIGH                              | HIGH       |
+|           **18** | EPD **BUSY**                                | in  | active-high                                             | HIGH       |
+|      **19 / 20** | USB **D− / D+**                             | i/o | native S3 USB-OTG, USB-MSC capable                      | HIGH       |
+|           **21** | Charge **STAT**                             | in  | active-HIGH — **polarity PENDING**                      | med        |
+|      **38 / 39** | I²C **SCL / SDA**                           | —   | 400 kHz                                                 | HIGH       |
+| **40 / 41 / 42** | SDMMC **DAT0 / CLK / CMD**                  | i/o | slot 1, 1-bit                                           | HIGH       |
 
 `batteryAdc`, `usbDetect`, `display.powerEnable`: unassigned.
 
@@ -71,14 +71,14 @@ than assuming it.
 
 ## Display bus — and the trap versus the X4 Pro
 
-| Signal | **X4 Classic** | X4 Pro | Same? |
-|---|---:|---:|---|
-| SCLK | 12 | 12 | ✅ |
-| MOSI | 11 | 11 | ✅ |
-| CS | 13 | 13 | ✅ |
-| **DC** | **14** | **18** | ❌ |
-| **RST** | **10** | **14** | ❌ |
-| **BUSY** | **18** | **6** | ❌ |
+| Signal   | **X4 Classic** | X4 Pro | Same? |
+| -------- | -------------: | -----: | ----- |
+| SCLK     |             12 |     12 | ✅    |
+| MOSI     |             11 |     11 | ✅    |
+| CS       |             13 |     13 | ✅    |
+| **DC**   |         **14** | **18** | ❌    |
+| **RST**  |         **10** | **14** | ❌    |
+| **BUSY** |         **18** |  **6** | ❌    |
 
 **Three of six display pins are permuted between two boards that share a chassis,
 a panel and an SoC.** Porting display code across without changing them produces
@@ -112,8 +112,8 @@ NVS namespace hw_calib, key screenType (u8):
 > — **[SDK]** `XteinkDetect.cpp`
 
 **This is a live hazard.** The same SDK warns that `screenType` is unreliable in
-the field *"a full-flash from another unit overwrites it, so it can name the wrong
-panel"* — and on every other board a live bus probe overrides it. **On the X4C
+the field _"a full-flash from another unit overwrites it, so it can name the wrong
+panel"_ — and on every other board a live bus probe overrides it. **On the X4C
 there is no override.** Restoring an X4C from another unit's full-flash image can
 silently leave it driving the wrong controller.
 
@@ -121,19 +121,19 @@ silently leave it driving the wrong controller.
 
 Physical layout = the X4 Pro's **two side keys** + the C3 X4's **four bottom keys**.
 
-| Action | GPIO | Physical position |
-|---|---:|---|
-| Up / previous page | **0** | side, Left |
-| Down / next page | **7** | side, Right |
-| Left | **5** | bottom key 1 |
-| Right | **2** | bottom key 2 |
-| Confirm | **8** | bottom key 3 |
-| Back | **9** | bottom key 4 |
-| Power | **3** | — |
+| Action             |  GPIO | Physical position |
+| ------------------ | ----: | ----------------- |
+| Up / previous page | **0** | side, Left        |
+| Down / next page   | **7** | side, Right       |
+| Left               | **5** | bottom key 1      |
+| Right              | **2** | bottom key 2      |
+| Confirm            | **8** | bottom key 3      |
+| Back               | **9** | bottom key 4      |
+| Power              | **3** | —                 |
 
 Stock array order is **2, 5, 8, 9** ("Bottom Key 1–4"). The SDK records that the
-mapping was **corrected by hardware testing**: *"the old GPIO8/9 left/right
-assignment made the physical Confirm/Back keys act as Up/Down."*
+mapping was **corrected by hardware testing**: _"the old GPIO8/9 left/right
+assignment made the physical Confirm/Back keys act as Up/Down."_
 
 **Not an ADC ladder.** Every key is its own GPIO with its own interrupt — strictly
 better than the C3 devices' two-pin resistor ladder: chords work, no polling, no
@@ -147,11 +147,11 @@ gate on `FREEINK_CAP_TOUCH` / `FREEINK_CAP_FRONTLIGHT`.
 
 ## I²C bus — SDA 39 / SCL 38 @ 400 kHz
 
-| Address | Device | Component |
-|---|---|---|
-| **0x51** | BM8563 RTC (PCF8563-register-compatible) | [`generic/bm8563`](../../../components/generic/bm8563/README.md) |
-| **0x63** | CW2017 fuel gauge — **needs an 80-byte BATINFO profile** | [`cellwise/cw2017`](../../../components/cellwise/cw2017/README.md) |
-| **0x6B** | QMI8658 6-axis IMU, `WHO_AM_I` = `0x05`, **no interrupt line** | [`qst/qmi8658a`](../../../components/qst/qmi8658a/README.md) |
+| Address  | Device                                                         | Component                                                          |
+| -------- | -------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **0x51** | BM8563 RTC (PCF8563-register-compatible)                       | [`generic/bm8563`](../../../components/generic/bm8563/README.md)   |
+| **0x63** | CW2017 fuel gauge — **needs an 80-byte BATINFO profile**       | [`cellwise/cw2017`](../../../components/cellwise/cw2017/README.md) |
+| **0x6B** | QMI8658 6-axis IMU, `WHO_AM_I` = `0x05`, **no interrupt line** | [`qst/qmi8658a`](../../../components/qst/qmi8658a/README.md)       |
 
 The IMU init (`CTRL1/2/3/7` at 0x6B) was RE-confirmed from the dump.
 
@@ -164,13 +164,13 @@ failure** — same pattern as the X4 Pro, different pin.
 
 ## Resource conflicts
 
-| Resource | Contenders | Note |
-|---|---|---|
-| I²C 39/38 | BM8563, CW2017, QMI8658 | One `Wire` controller; a stalled bus blocks all three |
-| GPIO0 | Side-Left button **and** the S3 boot strap | Holding it at reset enters download mode |
-| GPIO19/20 | native USB only | **Never probe.** The C3 fingerprint pokes SDA20/SCL0 — D+ and a strap here |
-| GPIO2/5/8/9 | Buttons here; **rails and PWM on the X4 Pro** | The most likely cross-model porting bug |
-| GPIO4 | **unknown** | Configured as an input, never read. Do not repurpose until its role is known |
+| Resource    | Contenders                                    | Note                                                                         |
+| ----------- | --------------------------------------------- | ---------------------------------------------------------------------------- |
+| I²C 39/38   | BM8563, CW2017, QMI8658                       | One `Wire` controller; a stalled bus blocks all three                        |
+| GPIO0       | Side-Left button **and** the S3 boot strap    | Holding it at reset enters download mode                                     |
+| GPIO19/20   | native USB only                               | **Never probe.** The C3 fingerprint pokes SDA20/SCL0 — D+ and a strap here   |
+| GPIO2/5/8/9 | Buttons here; **rails and PWM on the X4 Pro** | The most likely cross-model porting bug                                      |
+| GPIO4       | **unknown**                                   | Configured as an input, never read. Do not repurpose until its role is known |
 
 ## Bezel insets
 

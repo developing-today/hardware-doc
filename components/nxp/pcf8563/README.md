@@ -15,12 +15,12 @@
 
 ## 1. Identity
 
-| Property | Value |
-|---|---|
-| Part | **PCF8563** |
+| Property  | Value                                                                                                                                                   |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Part      | **PCF8563**                                                                                                                                             |
 | Datasheet | Rev. 11, retained locally as `artifacts/pcf8563-datasheet-rev-11.pdf` — acquired 2026-08-23 by an earlier pass; provenance URL not recorded at the time |
-| Interface | I²C |
-| Address | **not verified here.** The PCF8563 is conventionally at `0x51`; that is stated as an expectation, not a finding |
+| Interface | I²C                                                                                                                                                     |
+| Address   | **not verified here.** The PCF8563 is conventionally at `0x51`; that is stated as an expectation, not a finding                                         |
 
 **Provenance gap:** the artifact has no acquisition record. NXP publishes PCF8563 openly
 (`nxp.com`, document `PCF8563`), so re-acquisition is `automatic`; the exact URL used
@@ -29,6 +29,7 @@ originally is unknown.
 ## 2. Used By
 
 ### LilyGO T-Display-S3 AMOLED 1.43″ / 1.75″
+
 → [`devices/lilygo/t-display-s3-amoled-1-43-1-75`](../../../devices/lilygo/t-display-s3-amoled-1-43-1-75/README.md)
 
 The RTC on LilyGO's round AMOLED boards, and the reason those are the only boards in the

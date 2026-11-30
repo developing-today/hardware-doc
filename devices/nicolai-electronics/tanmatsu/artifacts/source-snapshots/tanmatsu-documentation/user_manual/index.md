@@ -47,7 +47,7 @@ The top side of the device features the USB-C port and the LoRa antenna SMA conn
 
 You can charge your Tanmatsu by plugging in a power source (phone charger or computer) into the USB-C port. Tanmatsu will automatically power on when a power source is detected and battery charging will start automatically.
 
-Tanmatsu will only charge when on or in sleep mode. *If Tanmatsu is powered off the battery will not be charged even with a power source connected to the USB-C port.* The launcher firmware for Tanmatsu includes a mode which turns off the radio, display and keyboard backlight before putting the ESP32-P4 application processor into deep sleep mode. You can enter this mode by pressing the power button for less than half a second. You can check if your Tanmatsu is charging by looking at the color of the power LED.
+Tanmatsu will only charge when on or in sleep mode. _If Tanmatsu is powered off the battery will not be charged even with a power source connected to the USB-C port._ The launcher firmware for Tanmatsu includes a mode which turns off the radio, display and keyboard backlight before putting the ESP32-P4 application processor into deep sleep mode. You can enter this mode by pressing the power button for less than half a second. You can check if your Tanmatsu is charging by looking at the color of the power LED.
 
 ## The power LED
 
@@ -59,9 +59,9 @@ The power LED is `GREEN` when the device is running on battery, `YELLOW` when ch
 
 There is a small red LED on the back of the main board. This LED provides additional status information about the state of the power management system of Tanmatsu.
 
- - Off: the battery is not being charged
- - Slow blinking: a PMIC fault has occurred
- - Rapid blinking: Tanmatsu is trying to charge the battery but no battery is connected
+- Off: the battery is not being charged
+- Slow blinking: a PMIC fault has occurred
+- Rapid blinking: Tanmatsu is trying to charge the battery but no battery is connected
 
 PMIC stands for "Power Management Integrated Circuit". Tanmatsu uses a BQ25895 PMIC from Texas Instruments to manage battery charging.
 

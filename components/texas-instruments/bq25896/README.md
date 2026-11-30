@@ -7,29 +7,29 @@
 
 ## 1. Core facts
 
-| Property | Value |
-|---|---|
-| Topology | Synchronous buck, **up to 3 A** charge current |
-| Input | 3.9 – 14 V (abs max higher); **D+/D− input-source detection** |
-| Battery | single cell Li-ion / LiPo |
-| Boost / OTG | yes — 4.55 – 5.51 V programmable |
-| Control | **I²C**, 7-bit address **`0x6B`** |
-| Notable | integrated ADC for VBUS/VBAT/VSYS/ICHG/TS readback; input-current-limit detection; NTC (TS) monitoring |
-| Datasheet | `https://www.ti.com/lit/ds/symlink/bq25896.pdf` |
+| Property    | Value                                                                                                  |
+| ----------- | ------------------------------------------------------------------------------------------------------ |
+| Topology    | Synchronous buck, **up to 3 A** charge current                                                         |
+| Input       | 3.9 – 14 V (abs max higher); **D+/D− input-source detection**                                          |
+| Battery     | single cell Li-ion / LiPo                                                                              |
+| Boost / OTG | yes — 4.55 – 5.51 V programmable                                                                       |
+| Control     | **I²C**, 7-bit address **`0x6B`**                                                                      |
+| Notable     | integrated ADC for VBUS/VBAT/VSYS/ICHG/TS readback; input-current-limit detection; NTC (TS) monitoring |
+| Datasheet   | `https://www.ti.com/lit/ds/symlink/bq25896.pdf`                                                        |
 
 ## 2. Relationship to BQ25895 (already in this repository)
 
 [`components/texas-instruments/bq25895`](../bq25895/README.md) exists here. **BQ25895 and
 BQ25896 are siblings, not the same part.** They share the register map layout and the `0x6B`
 address, and differ mainly in input voltage/current handling and in the default settings burned
-at the factory. Firmware written for one will *mostly* drive the other, which is exactly the
+at the factory. Firmware written for one will _mostly_ drive the other, which is exactly the
 condition that produces subtle field failures — verify `REG14` (part revision / device ID)
 rather than assuming. The BQ25890 also appears once in the LilyGO tree, presumably as a
 fallback probe.
 
 ## 3. Used By
 
-### [LilyGO T-Display-S3 AMOLED Plus](../../../devices/lilygo/t-display-s3-amoled-plus/README.md) — *added 2026-09-07*
+### [LilyGO T-Display-S3 AMOLED Plus](../../../devices/lilygo/t-display-s3-amoled-plus/README.md) — _added 2026-09-07_
 
 Designator **`U6`** on `schematic/T-Display-S3-AMOLED-Plus.pdf` (`Xinyuan-LilyGO/LilyGo-AMOLED-Series` @ `6d1dc008b94578cc34ba4a0f3b223dd808ca963f`, retained at [`devices/lilygo/t-display-s3-amoled-plus/artifacts/schematic/`](../../../devices/lilygo/t-display-s3-amoled-plus/artifacts/schematic/T-Display-S3-AMOLED-Plus.pdf)). Read from the sheet's designator/part text; **net connectivity was not traced**.
 
@@ -37,8 +37,7 @@ This is the **only** board in the [LilyGO T-Display-S3 family](../../../devices/
 
 Driven with `lewisxhe/XPowersLib`; vendor example `examples/PPM_Example_for_191Plus` in `LilyGo-AMOLED-Series`. LilyGO's own current table gives this board **≈230–700 µA “dynamic”** deep-sleep current against a flat ≈230 µA for the plain AMOLED — the range being the PMIC and RTC remaining active.
 
-
-### [LilyGO T-Display K230 Kit](../../../devices/lilygo/t-display-k230/README.md) — *added 2026-09-04*
+### [LilyGO T-Display K230 Kit](../../../devices/lilygo/t-display-k230/README.md) — _added 2026-09-04_
 
 Charger on the **nRF9151 keyboard base board**. I²C4, shared bus: **`GPIO46` SCL / `GPIO47`
 SDA**, 7-bit address **`0x6B`**. Used by the launcher for charger state and USB/power-source
@@ -57,8 +56,8 @@ tuned after release.
 
 ## 4. Sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|---|---|
-| S1 | `k230_bsp/docs/HARDWARE_PINMAP.md` | LILYGO | primary | repository doc | `https://github.com/Xinyuan-LilyGO/T-Display-K230/blob/bb831ab358b66f5bd9a87ecd7c580fee4537492e/k230_bsp/docs/HARDWARE_PINMAP.md` | 2026-09-04 | `0x6B`, I²C4 on GPIO46/47 |
-| S2 | `k230_launcher/k230_phone_ui/src/ui_hardware.c` | LILYGO | primary | source | same repo | 2026-09-04 | Charger/gauge integration, low-battery shutdown policy |
-| S3 | BQ25896 datasheet | Texas Instruments | primary | datasheet | `https://www.ti.com/lit/ds/symlink/bq25896.pdf` | not retrieved | Electrical specification |
+| ID  | Title                                           | Publisher         | Class   | Medium         | URL                                                                                                                               | Retrieved     | Establishes                                            |
+| --- | ----------------------------------------------- | ----------------- | ------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------ |
+| S1  | `k230_bsp/docs/HARDWARE_PINMAP.md`              | LILYGO            | primary | repository doc | `https://github.com/Xinyuan-LilyGO/T-Display-K230/blob/bb831ab358b66f5bd9a87ecd7c580fee4537492e/k230_bsp/docs/HARDWARE_PINMAP.md` | 2026-09-04    | `0x6B`, I²C4 on GPIO46/47                              |
+| S2  | `k230_launcher/k230_phone_ui/src/ui_hardware.c` | LILYGO            | primary | source         | same repo                                                                                                                         | 2026-09-04    | Charger/gauge integration, low-battery shutdown policy |
+| S3  | BQ25896 datasheet                               | Texas Instruments | primary | datasheet      | `https://www.ti.com/lit/ds/symlink/bq25896.pdf`                                                                                   | not retrieved | Electrical specification                               |

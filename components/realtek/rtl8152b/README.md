@@ -5,7 +5,7 @@
 - **Research status:** identified from LilyGO's wiki specification. **Not corroborated by the BSP kernel fragment** — see §3, which is the whole reason this record exists.
 - **Retrieved:** 2026-09-04
 
-## 1. Why an *USB* Ethernet part is on a board with a "gigabit-capable" SoC
+## 1. Why an _USB_ Ethernet part is on a board with a "gigabit-capable" SoC
 
 It is not. **The Kendryte K230 has no Ethernet MAC at all.** A full-text search of both the K230
 full datasheet and the K230 brief datasheet for `ethernet`, `gmac` and `rmii` on 2026-09-04
@@ -19,13 +19,13 @@ controllers' bandwidth.
 
 ## 2. Known properties
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part | **RTL8152B** | S1 |
-| Rate | **100 Mbps**, IEEE 802.3u | S1 |
-| Host attach | USB 2.0 | inferred from part family; RTL8152B is a USB device-side controller |
-| Linux driver | `r8152` (`CONFIG_USB_RTL8152`) | see §3 |
-| Interface name on the board | `eth0` | S2 |
+| Property                    | Value                          | Evidence                                                            |
+| --------------------------- | ------------------------------ | ------------------------------------------------------------------- |
+| Part                        | **RTL8152B**                   | S1                                                                  |
+| Rate                        | **100 Mbps**, IEEE 802.3u      | S1                                                                  |
+| Host attach                 | USB 2.0                        | inferred from part family; RTL8152B is a USB device-side controller |
+| Linux driver                | `r8152` (`CONFIG_USB_RTL8152`) | see §3                                                              |
+| Interface name on the board | `eth0`                         | S2                                                                  |
 
 ## 3. The unresolved part — driver evidence does not match
 
@@ -49,7 +49,7 @@ Three readings, none yet eliminated:
 
 ## 4. Used By
 
-### [LilyGO T-Display K230 / Kit](../../../devices/lilygo/t-display-k230/README.md) — *added 2026-09-04*
+### [LilyGO T-Display K230 / Kit](../../../devices/lilygo/t-display-k230/README.md) — _added 2026-09-04_
 
 Claimed by LilyGO's wiki as the RJ45 Ethernet path on both the bare board and the Cased
 Version. The kit's shop listing instead names the Ethernet part **"RC01812"** with an RJ45
@@ -57,15 +57,15 @@ connector — a third, unexplained designation that matches no Realtek part numb
 likely the **RJ45 jack/magnetics** part rather than the controller. Both are recorded; neither
 is confirmed.
 
-The RJ45's physical presence *is* confirmed by community observation: "the ethernet port is an
+The RJ45's physical presence _is_ confirmed by community observation: "the ethernet port is an
 odd choice. It just seems too big for this type of device" (S4, 2025-07-07).
 
 ## 5. Sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|---|---|
-| S1 | T-Display K230 wiki page and Cased Version page | LILYGO | primary | official wiki | `https://wiki.lilygo.cc/products/t-display-series/t-display-k230/` · `.../cased-version.html` | 2026-09-04 | "RTL8152B 100 Mbps Ethernet (IEEE 802.3u)" |
-| S2 | `k230_launcher/k230_phone_ui/src/ui_common.h` | LILYGO | primary | source | `https://github.com/Xinyuan-LilyGO/T-Display-K230` | 2026-09-04 | `NET_ETH_IFACE "eth0"` |
-| S3 | `k230_bsp/overlay/buildroot-overlay/linux/linux.fragment` | LILYGO | primary | source | same repo | 2026-09-04 | USB net classes enabled; **no** `USB_RTL8152` |
-| S4 | r/meshtastic comment by u/Nobodytoyou_ | Reddit | community | forum (firsthand observation of product photos) | `https://old.reddit.com/r/meshtastic/comments/1ltxxxo/` | 2026-09-04 | RJ45 physically present |
-| S5 | K230 full + brief datasheet, searched for `ethernet\|gmac\|rmii` | Canaan | primary | datasheet | `https://github.com/kendryte/k230_docs` @ `f8e3021` | 2026-09-04 | **Negative result:** no Ethernet MAC on the SoC |
+| ID  | Title                                                            | Publisher | Class     | Medium                                          | URL                                                                                           | Retrieved  | Establishes                                     |
+| --- | ---------------------------------------------------------------- | --------- | --------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------- |
+| S1  | T-Display K230 wiki page and Cased Version page                  | LILYGO    | primary   | official wiki                                   | `https://wiki.lilygo.cc/products/t-display-series/t-display-k230/` · `.../cased-version.html` | 2026-09-04 | "RTL8152B 100 Mbps Ethernet (IEEE 802.3u)"      |
+| S2  | `k230_launcher/k230_phone_ui/src/ui_common.h`                    | LILYGO    | primary   | source                                          | `https://github.com/Xinyuan-LilyGO/T-Display-K230`                                            | 2026-09-04 | `NET_ETH_IFACE "eth0"`                          |
+| S3  | `k230_bsp/overlay/buildroot-overlay/linux/linux.fragment`        | LILYGO    | primary   | source                                          | same repo                                                                                     | 2026-09-04 | USB net classes enabled; **no** `USB_RTL8152`   |
+| S4  | r/meshtastic comment by u/Nobodytoyou\_                          | Reddit    | community | forum (firsthand observation of product photos) | `https://old.reddit.com/r/meshtastic/comments/1ltxxxo/`                                       | 2026-09-04 | RJ45 physically present                         |
+| S5  | K230 full + brief datasheet, searched for `ethernet\|gmac\|rmii` | Canaan    | primary   | datasheet                                       | `https://github.com/kendryte/k230_docs` @ `f8e3021`                                           | 2026-09-04 | **Negative result:** no Ethernet MAC on the SoC |

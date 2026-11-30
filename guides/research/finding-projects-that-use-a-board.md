@@ -32,14 +32,14 @@ gh api -X GET search/repositories -f q='esp32_p4_wifi6_touch_lcd_xc' --jq '.tota
 
 Good dependency strings by ecosystem:
 
-| Ecosystem | Search for |
-|---|---|
-| ESP-IDF | BSP or driver component name, e.g. `esp32_p4_wifi6_touch_lcd_xc`, `esp_lcd_jd9365` |
-| Arduino | Library name from `library.properties` |
-| Rust | Crate name |
-| Python | Distribution name on PyPI |
-| Zephyr | Board identifier or devicetree compatible string |
-| Linux | Devicetree `compatible` string, or the driver's `MODULE_ALIAS` |
+| Ecosystem | Search for                                                                         |
+| --------- | ---------------------------------------------------------------------------------- |
+| ESP-IDF   | BSP or driver component name, e.g. `esp32_p4_wifi6_touch_lcd_xc`, `esp_lcd_jd9365` |
+| Arduino   | Library name from `library.properties`                                             |
+| Rust      | Crate name                                                                         |
+| Python    | Distribution name on PyPI                                                          |
+| Zephyr    | Board identifier or devicetree compatible string                                   |
+| Linux     | Devicetree `compatible` string, or the driver's `MODULE_ALIAS`                     |
 
 ## Technique 2 — code search, which needs a token
 
@@ -84,12 +84,12 @@ it die with the shell.
 
 Pick strings that only appear in a real user's build:
 
-| String type | Example | Appears in |
-|---|---|---|
-| Board-selection macro | `BSP_LCD_TYPE_800_800_3_4_INCH` | `sdkconfig`, `sdkconfig.defaults` |
-| Component name | `waveshare__esp32_p4_wifi6_touch_lcd_xc` | `managed_components/`, `dependencies.lock` |
-| Driver symbol | `esp_lcd_new_panel_jd9365` | application source |
-| Distinctive constant | an unusual I²C address or magic number | driver or config |
+| String type           | Example                                  | Appears in                                 |
+| --------------------- | ---------------------------------------- | ------------------------------------------ |
+| Board-selection macro | `BSP_LCD_TYPE_800_800_3_4_INCH`          | `sdkconfig`, `sdkconfig.defaults`          |
+| Component name        | `waveshare__esp32_p4_wifi6_touch_lcd_xc` | `managed_components/`, `dependencies.lock` |
+| Driver symbol         | `esp_lcd_new_panel_jd9365`               | application source                         |
+| Distinctive constant  | an unusual I²C address or magic number   | driver or config                           |
 
 The `managed_components/` and `dependencies.lock` hits are especially good signal: they only exist
 because someone actually **built** the project against that dependency.
@@ -98,15 +98,15 @@ because someone actually **built** the project against that dependency.
 
 Both techniques applied to one board on 2026-08-26:
 
-| Query | Type | Outcome |
-|---|---|---|
-| `ESP32-P4-WIFI6-Touch-LCD-3.4C` | repo | 3 hits — vendor + 2 community |
-| `esp32_p4_wifi6_touch_lcd_xc` | repo | Found a **native Linux port** that documents the ESP32-C6 SDIO link |
-| `BSP_LCD_TYPE_800_800_3_4_INCH` | **code** | **187 hits**, 8+ distinct real projects |
-| `esp32_p4_wifi6_touch_lcd_xc` | **code** | **178 hits**, including the vendor's **BSP source repository** |
+| Query                           | Type     | Outcome                                                             |
+| ------------------------------- | -------- | ------------------------------------------------------------------- |
+| `ESP32-P4-WIFI6-Touch-LCD-3.4C` | repo     | 3 hits — vendor + 2 community                                       |
+| `esp32_p4_wifi6_touch_lcd_xc`   | repo     | Found a **native Linux port** that documents the ESP32-C6 SDIO link |
+| `BSP_LCD_TYPE_800_800_3_4_INCH` | **code** | **187 hits**, 8+ distinct real projects                             |
+| `esp32_p4_wifi6_touch_lcd_xc`   | **code** | **178 hits**, including the vendor's **BSP source repository**      |
 
 The BSP repository (`waveshareteam/Waveshare-ESP32-components`, 74★) mattered most. An earlier pass
-had recorded the BSP as *"resolved by the Component Manager, not vendored"* and stopped there.
+had recorded the BSP as _"resolved by the Component Manager, not vendored"_ and stopped there.
 Code search found the source, which then **independently confirmed sixteen GPIO assignments** that
 had been derived by reading a schematic PDF visually — and confirmed two deliberate omissions in
 vendor software that had been flagged as risks.
@@ -122,20 +122,20 @@ Sequence to prefer:
 1. Product name → find the vendor.
 2. **Dependency name** → find users and the dependency's own source.
 3. **Code search on a build-artifact string** → find projects that never name the product.
-4. *Then* analyse artifacts, using the above to cross-check.
+4. _Then_ analyse artifacts, using the above to cross-check.
 
 ## Results across five devices in this library
 
 Run 2026-08-26 with an authenticated token. The pattern is consistent: **repository search finds the
 vendor, code search finds the users.**
 
-| Device | Best query | Distinct projects | Notable |
-|---|---|---:|---|
-| Waveshare ESP32-P4-WIFI6-Touch-LCD-XC | `BSP_LCD_TYPE_800_800_3_4_INCH` | **8+** | Found the **BSP source repo**; a 256★ and an 89★ project |
-| Waveshare ESP32-S3-Knob-Touch-LCD-1.8 | `ESP32-S3-Knob-Touch-LCD-1.8` | 3 | **ESPHome device page** for the Guition clone — 8 matching pins |
-| Nicolai Tanmatsu | `tanmatsu esp32p4` | **9** | `Nicolai-Electronics/tanmatsu-template` (official), plus a cluster of "konsool" projects |
-| Soldered Inkplate 5 | `Inkplate5` | 5 | `SolderedElectronics/Soldered-Inkplate-ESPHome` (vendor ESPHome), `lanrat/homeplate`, `bitbank2/FastEPD` |
-| ZeroWriter Ink | *(none effective)* | 0 | See the false-positive note below |
+| Device                                | Best query                      | Distinct projects | Notable                                                                                                  |
+| ------------------------------------- | ------------------------------- | ----------------: | -------------------------------------------------------------------------------------------------------- |
+| Waveshare ESP32-P4-WIFI6-Touch-LCD-XC | `BSP_LCD_TYPE_800_800_3_4_INCH` |            **8+** | Found the **BSP source repo**; a 256★ and an 89★ project                                                 |
+| Waveshare ESP32-S3-Knob-Touch-LCD-1.8 | `ESP32-S3-Knob-Touch-LCD-1.8`   |                 3 | **ESPHome device page** for the Guition clone — 8 matching pins                                          |
+| Nicolai Tanmatsu                      | `tanmatsu esp32p4`              |             **9** | `Nicolai-Electronics/tanmatsu-template` (official), plus a cluster of "konsool" projects                 |
+| Soldered Inkplate 5                   | `Inkplate5`                     |                 5 | `SolderedElectronics/Soldered-Inkplate-ESPHome` (vendor ESPHome), `lanrat/homeplate`, `bitbank2/FastEPD` |
+| ZeroWriter Ink                        | _(none effective)_              |                 0 | See the false-positive note below                                                                        |
 
 ### When the product name is a common word
 

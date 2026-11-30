@@ -7,23 +7,23 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/nicolai-electronics/tanmatsu/artifacts/mechanical/Tanmatsu_3D-printed.FCStd` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/nicolai-electronics/tanmatsu/artifacts/mechanical/Tanmatsu_3D-printed.FCStd` |
-| Type | file |
-| Size | 16,282,079 B (15.53 MiB) |
-| SHA-256 | `e46d36d0981b45d39657927dd9d6fc404b05e1457aa6406d9bf05d548d7c6a02` |
-| Last modified (mtime) | 2026-08-26 15:01:51Z |
-| Upstream repository | Nicolai-Electronics/tanmatsu-mechanical |
-| Commit | `c623cd548c9cafb95773624fe775001984449a89` |
-| Tag / release | `release-5-3-gc623cd5` |
-| Author / committer | Renze Nicolai <renze@rnplus.nl> |
-| Commit date | 2026-07-03T21:42:07+02:00 |
-| Retrieved | 2026-08-26 |
-| License | CERN-OHL-P |
-| Path within upstream repo | `Tanmatsu_3D-printed.FCStd` |
-| Difficulty to re-obtain | easy - public GitHub repository |
+| Field                     | Value                                                                                                                      |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Original repo path        | `devices/nicolai-electronics/tanmatsu/artifacts/mechanical/Tanmatsu_3D-printed.FCStd`                                      |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/nicolai-electronics/tanmatsu/artifacts/mechanical/Tanmatsu_3D-printed.FCStd` |
+| Type                      | file                                                                                                                       |
+| Size                      | 16,282,079 B (15.53 MiB)                                                                                                   |
+| SHA-256                   | `e46d36d0981b45d39657927dd9d6fc404b05e1457aa6406d9bf05d548d7c6a02`                                                         |
+| Last modified (mtime)     | 2026-08-26 15:01:51Z                                                                                                       |
+| Upstream repository       | Nicolai-Electronics/tanmatsu-mechanical                                                                                    |
+| Commit                    | `c623cd548c9cafb95773624fe775001984449a89`                                                                                 |
+| Tag / release             | `release-5-3-gc623cd5`                                                                                                     |
+| Author / committer        | Renze Nicolai <renze@rnplus.nl>                                                                                            |
+| Commit date               | 2026-07-03T21:42:07+02:00                                                                                                  |
+| Retrieved                 | 2026-08-26                                                                                                                 |
+| License                   | CERN-OHL-P                                                                                                                 |
+| Path within upstream repo | `Tanmatsu_3D-printed.FCStd`                                                                                                |
+| Difficulty to re-obtain   | easy - public GitHub repository                                                                                            |
 
 ## How to get it back
 
@@ -63,4 +63,3 @@ echo "e46d36d0981b45d39657927dd9d6fc404b05e1457aa6406d9bf05d548d7c6a02  Tanmatsu
 If every URL above is dead, try the Wayback Machine:
 
     https://web.archive.org/web/2/https://raw.githubusercontent.com/Nicolai-Electronics/tanmatsu-mechanical/c623cd548c9cafb95773624fe775001984449a89/Tanmatsu_3D-printed.FCStd
-

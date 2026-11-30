@@ -6,9 +6,9 @@ sensors — so they now live once under `components/omnivision/`, and this devic
 
 Moved **2026-08-30**. Nothing was lost; the bytes are unchanged and still in the repository.
 
-| Sensor | Canonical file | Bytes | SHA-256 |
-|---|---|---:|---|
-| **OV2640** | [`components/omnivision/ov2640/artifacts/ov2640-datasheet-v2.2.pdf`](../../../../../components/omnivision/ov2640/artifacts/ov2640-datasheet-v2.2.pdf) | 676,989 | `4460f2f13b761eae4d1778a28f6d86db50a54e77b96cf8af9ddb2fa3168feab7` |
+| Sensor     | Canonical file                                                                                                                                          |     Bytes | SHA-256                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------: | ------------------------------------------------------------------ |
+| **OV2640** | [`components/omnivision/ov2640/artifacts/ov2640-datasheet-v2.2.pdf`](../../../../../components/omnivision/ov2640/artifacts/ov2640-datasheet-v2.2.pdf)   |   676,989 | `4460f2f13b761eae4d1778a28f6d86db50a54e77b96cf8af9ddb2fa3168feab7` |
 | **OV5640** | [`components/omnivision/ov5640/artifacts/ov5640-datasheet-v2.03.pdf`](../../../../../components/omnivision/ov5640/artifacts/ov5640-datasheet-v2.03.pdf) | 1,749,719 | `0e0b34b90706043782568c39d982922f1727dbed41b288cfb7d404dde22fb742` |
 
 Component records, which carry the register-level detail and the cross-device usage:
@@ -36,10 +36,10 @@ openly. See each component record's own source table for the retrieval path used
 
 The same rule was applied to the remaining camera documents in this directory, completing the move:
 
-| Document | Bytes | SHA-256 | Now at |
-|---|---:|---|---|
-| **OV3660** datasheet | 1,917,798 | `5afc0efd12b27a58f87a4cfc4fab1edcdaf86e5e12ea25722df6bf1ab72c81bc` | [`components/omnivision/ov3660/artifacts/ov3660-datasheet.pdf`](../../../../../components/omnivision/ov3660/artifacts/ov3660-datasheet.pdf) |
-| **OV3660** camera-module spec | 387,241 | `c38741e9cf0083322f73a09c53a7a3fb9a89c420700eee8849763e27019e87fa` | [`components/omnivision/ov3660/artifacts/ov3660-camera-module-spec.pdf`](../../../../../components/omnivision/ov3660/artifacts/ov3660-camera-module-spec.pdf) |
+| Document                      |                Bytes | SHA-256                                                            | Now at                                                                                                                                                        |
+| ----------------------------- | -------------------: | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **OV3660** datasheet          |            1,917,798 | `5afc0efd12b27a58f87a4cfc4fab1edcdaf86e5e12ea25722df6bf1ab72c81bc` | [`components/omnivision/ov3660/artifacts/ov3660-datasheet.pdf`](../../../../../components/omnivision/ov3660/artifacts/ov3660-datasheet.pdf)                   |
+| **OV3660** camera-module spec |              387,241 | `c38741e9cf0083322f73a09c53a7a3fb9a89c420700eee8849763e27019e87fa` | [`components/omnivision/ov3660/artifacts/ov3660-camera-module-spec.pdf`](../../../../../components/omnivision/ov3660/artifacts/ov3660-camera-module-spec.pdf) |
 | **OV5640** camera-module spec | 1,749,719 → see file | `0a6e6120a71eb0d1bb323f76679a50e7f2c3c584db522e4c97ece9cafca84b43` | [`components/omnivision/ov5640/artifacts/ov5640-camera-module-spec.pdf`](../../../../../components/omnivision/ov5640/artifacts/ov5640-camera-module-spec.pdf) |
 
 All hashes re-verified unchanged after the move; all validate as `application/pdf`.

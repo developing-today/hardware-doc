@@ -8,37 +8,37 @@
 
 Three closely-related variants appear in this knowledge base:
 
-| Variant | Where | `LUT_VER` | NVS `screenType` |
-|---|---|---|---|
-| **UC8279** (800×480) | Xteink X4 / X4 Pro / X4 Classic, newer batches | `0x02`, `0x68` | 2 or 0x0C |
-| **UC8279** reserved | — | `0x69` | — |
-| **UC8279d** ("d_B" silicon) | **Xteink X3**, production from ~July 2026 | — | — |
-| **UC8279C** | EEGO A4 768×552 (`Uc8279cA4Driver`) | — | — |
+| Variant                     | Where                                          | `LUT_VER`      | NVS `screenType` |
+| --------------------------- | ---------------------------------------------- | -------------- | ---------------- |
+| **UC8279** (800×480)        | Xteink X4 / X4 Pro / X4 Classic, newer batches | `0x02`, `0x68` | 2 or 0x0C        |
+| **UC8279** reserved         | —                                              | `0x69`         | —                |
+| **UC8279d** ("d_B" silicon) | **Xteink X3**, production from ~July 2026      | —              | —                |
+| **UC8279C**                 | EEGO A4 768×552 (`Uc8279cA4Driver`)            | —              | —                |
 
 ## 1. What is established
 
-| Property | Value | Evidence |
-|---|---|---|
-| Mode used | `PSR KW/R = 1` — 1 bpp, `DTM1` = OLD, `DTM2` = NEW, differential refresh | `Uc8279Driver` |
-| Command set | Near-identical to the UC8253: `PSR`/`PON`/`POF`, `DTM1 0x10`, `DSP 0x11`, `DRF 0x12`, `DTM2 0x13`, `CDI 0x50`, `TRES 0x61`, `DSLP 0x07`+`0xA5` | driver source |
-| **LUT format** | **Group-based: 7-byte groups, 7 groups per LUT in KW mode** — **NOT** the UC8253's 43-byte format | `docs/xteink-x3-uc8279-support.md` |
-| Serial write clock | **20 MHz** — *"Clock rate up to 20 MHz"* | datasheet, cited |
-| Readable IDs | `VER 0x70` (reserved `0x00`, `CHIP_VER` default `0x03`, 24-bit `LUT_VER`), `FLG 0x71`, `RMTP 0xA2` | `XteinkDetect.cpp` |
-| **OTP waveforms** | **4K MTP carrying 12 temperature-range LUT sets**, each with its own frame rate and rail voltages | `docs/xteink-x3-uc8279-support.md` |
-| **`TS_AUTO`** | **Re-senses temperature before every booster enable** — PWR/PLL/VDCS stay at silicon defaults and every refresh is temperature-compensated *by the controller* | same |
-| `CDI` default | SDK drives the border white each refresh (`0x97`); the **datasheet default is `0xD7`**, which floats it | same |
-| Datasheet held by SDK authors | **UC8279d_B rev 0.1, dated December 2025** | same |
+| Property                      | Value                                                                                                                                                          | Evidence                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Mode used                     | `PSR KW/R = 1` — 1 bpp, `DTM1` = OLD, `DTM2` = NEW, differential refresh                                                                                       | `Uc8279Driver`                     |
+| Command set                   | Near-identical to the UC8253: `PSR`/`PON`/`POF`, `DTM1 0x10`, `DSP 0x11`, `DRF 0x12`, `DTM2 0x13`, `CDI 0x50`, `TRES 0x61`, `DSLP 0x07`+`0xA5`                 | driver source                      |
+| **LUT format**                | **Group-based: 7-byte groups, 7 groups per LUT in KW mode** — **NOT** the UC8253's 43-byte format                                                              | `docs/xteink-x3-uc8279-support.md` |
+| Serial write clock            | **20 MHz** — _"Clock rate up to 20 MHz"_                                                                                                                       | datasheet, cited                   |
+| Readable IDs                  | `VER 0x70` (reserved `0x00`, `CHIP_VER` default `0x03`, 24-bit `LUT_VER`), `FLG 0x71`, `RMTP 0xA2`                                                             | `XteinkDetect.cpp`                 |
+| **OTP waveforms**             | **4K MTP carrying 12 temperature-range LUT sets**, each with its own frame rate and rail voltages                                                              | `docs/xteink-x3-uc8279-support.md` |
+| **`TS_AUTO`**                 | **Re-senses temperature before every booster enable** — PWR/PLL/VDCS stay at silicon defaults and every refresh is temperature-compensated _by the controller_ | same                               |
+| `CDI` default                 | SDK drives the border white each refresh (`0x97`); the **datasheet default is `0xD7`**, which floats it                                                        | same                               |
+| Datasheet held by SDK authors | **UC8279d_B rev 0.1, dated December 2025**                                                                                                                     | same                               |
 
 ## 2. Features present in silicon but not wired up
 
 Documented by the FreeInk authors as available and unused:
 
-| Command | Capability | Why it might matter |
-|---|---|---|
+| Command           | Capability                                         | Why it might matter                                                                                        |
+| ----------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | **`AUTO (0x17)`** | `PON → DRF → POF (→ DSLP)` as a **single command** | Removes host round-trips on sleepy, ESL-style periodic updates — a real power win for always-on dashboards |
-| **`PBC (0x44)`** | Panel-break check via the CHKGI/CHKGO wire loop | Only if the module bonds the loop out |
-| **`CRC (0x72)`** | MTP integrity check over `0x000–0xFFF` | Field diagnosis of a corrupted waveform store |
-| **`TSC (0x40)`** | On-chip temperature readback | Free ambient temperature for a consumer that wants it |
+| **`PBC (0x44)`**  | Panel-break check via the CHKGI/CHKGO wire loop    | Only if the module bonds the loop out                                                                      |
+| **`CRC (0x72)`**  | MTP integrity check over `0x000–0xFFF`             | Field diagnosis of a corrupted waveform store                                                              |
+| **`TSC (0x40)`**  | On-chip temperature readback                       | Free ambient temperature for a consumer that wants it                                                      |
 
 ## 3. What does **not** work yet, and why
 
@@ -62,7 +62,7 @@ Consequences, all still open:
 
 The only project observed working this problem is
 [`anki630/crossmosa-freeink-sdk`](https://github.com/anki630/crossmosa-freeink-sdk)
-— *"UC8279 waveform tuning"*.
+— _"UC8279 waveform tuning"_.
 
 ## 4. Datasheet
 
@@ -85,9 +85,9 @@ byte-for-byte**.
 
 The vendor gave the community advance notice of this switch — the only
 pre-announced silent hardware change found in the family. Owners report a
-**user-visible difference**: one X3 has *"slightly whiter background and clearer
-text… page turns and menus seem slower"*, the other *"slightly darker background
-and not as clear text… page turns and menus seem faster"*
+**user-visible difference**: one X3 has _"slightly whiter background and clearer
+text… page turns and menus seem slower"_, the other _"slightly darker background
+and not as clear text… page turns and menus seem faster"_
 ([r/XTEINK `1vkuhbi`](https://old.reddit.com/r/XTEINK/comments/1vkuhbi/), 2026-08-10,
 firsthand side-by-side comparison — **which unit is which controller is not
 established**).
@@ -125,18 +125,18 @@ publicly by this pass, and neither was any other UC8279 datasheet.**
 
 ### Attempts, all failed
 
-| Source tried | Result |
-|---|---|
-| `crystalfontz.com/controllers/UltraChip/` | **Carries only UC8151 and UC8179.** The full controller index contains no other `UC82xx` |
-| Crystalfontz document-id probe, ids 512–523 via the working trailing-number path | Returned FocalTech, D-FT3267, SSD1780, ST7567S/A, CH13620 and Hynitron CST816D — **no UC8279** |
-| `buydisplay.com/download/ic/UC8279.pdf` | **403** |
-| `good-display.com` product path, `v4.cecdn.yun300.cn` CDN | **403** / HTML |
-| `e-paper-display.com`, `e-paper-display.cn` | **404** |
-| `waveshare.com` / `waveshare.net` / `files.waveshare.com` wiki upload paths | 403 / 404 / HTML |
-| GitHub code search `filename:UC8279 extension:pdf` | **`total_count: 0`** |
-| **LCSC** `wmsc.lcsc.com/ftps/wm/search/global` | **403 on every UA tried** (Chrome, WhatsApp, ClaudeBot). `www.lcsc.com/search` HTML returns 200 but was not mined further |
-| DuckDuckGo HTML endpoint | **HTTP 202 bot-check page**, no results, on four queries |
-| `alldatasheet.com` | **403** |
+| Source tried                                                                     | Result                                                                                                                    |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `crystalfontz.com/controllers/UltraChip/`                                        | **Carries only UC8151 and UC8179.** The full controller index contains no other `UC82xx`                                  |
+| Crystalfontz document-id probe, ids 512–523 via the working trailing-number path | Returned FocalTech, D-FT3267, SSD1780, ST7567S/A, CH13620 and Hynitron CST816D — **no UC8279**                            |
+| `buydisplay.com/download/ic/UC8279.pdf`                                          | **403**                                                                                                                   |
+| `good-display.com` product path, `v4.cecdn.yun300.cn` CDN                        | **403** / HTML                                                                                                            |
+| `e-paper-display.com`, `e-paper-display.cn`                                      | **404**                                                                                                                   |
+| `waveshare.com` / `waveshare.net` / `files.waveshare.com` wiki upload paths      | 403 / 404 / HTML                                                                                                          |
+| GitHub code search `filename:UC8279 extension:pdf`                               | **`total_count: 0`**                                                                                                      |
+| **LCSC** `wmsc.lcsc.com/ftps/wm/search/global`                                   | **403 on every UA tried** (Chrome, WhatsApp, ClaudeBot). `www.lcsc.com/search` HTML returns 200 but was not mined further |
+| DuckDuckGo HTML endpoint                                                         | **HTTP 202 bot-check page**, no results, on four queries                                                                  |
+| `alldatasheet.com`                                                               | **403**                                                                                                                   |
 
 ### Honest status
 
@@ -144,7 +144,7 @@ publicly by this pass, and neither was any other UC8279 datasheet.**
 no public datasheet index. Every UltraChip document in circulation — including
 the two now held in this repository for the [UC8253](../uc8253/README.md) and
 [UC8179](../uc8179/README.md) — is a **PDF exported by a named UltraChip employee
-with a consumer tool, stamped *"for TFT module use only"*, that leaked through a
+with a consumer tool, stamped _"for TFT module use only"_, that leaked through a
 module vendor or a distributor.** UC8279 is a 2025-era part; it has not leaked
 yet, or not to a host reachable from here.
 

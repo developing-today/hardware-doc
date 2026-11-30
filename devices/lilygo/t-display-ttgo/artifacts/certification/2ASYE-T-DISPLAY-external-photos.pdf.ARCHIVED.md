@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t-display-ttgo/artifacts/certification/2ASYE-T-DISPLAY-external-photos.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-ttgo/artifacts/certification/2ASYE-T-DISPLAY-external-photos.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 269,648 B (0.26 MiB) |
-| SHA-256 | `1f1fce9575b54ebbbd9db1f421de4c34b903fed963fbc074048ae1e9bfde985e` |
-| FCC ID | **`2ASYE-T-DISPLAY`** |
-| Exhibit type | **External Photos** |
-| Exhibit title, as filed | External Photos |
-| FCC document id | 5793896 |
-| Upstream publication date | 2022-04-01 |
-| Grant date | 2022-04-01 |
-| Equipment class | T-Display, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | Shenzhen Accurate Technology Co., Ltd. |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t-display-ttgo/artifacts/certification/2ASYE-T-DISPLAY-external-photos.pdf`                                                                              |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-ttgo/artifacts/certification/2ASYE-T-DISPLAY-external-photos.pdf`                                         |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 269,648 B (0.26 MiB)                                                                                                                                                     |
+| SHA-256                   | `1f1fce9575b54ebbbd9db1f421de4c34b903fed963fbc074048ae1e9bfde985e`                                                                                                       |
+| FCC ID                    | **`2ASYE-T-DISPLAY`**                                                                                                                                                    |
+| Exhibit type              | **External Photos**                                                                                                                                                      |
+| Exhibit title, as filed   | External Photos                                                                                                                                                          |
+| FCC document id           | 5793896                                                                                                                                                                  |
+| Upstream publication date | 2022-04-01                                                                                                                                                               |
+| Grant date                | 2022-04-01                                                                                                                                                               |
+| Equipment class           | T-Display, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                  |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | Shenzhen Accurate Technology Co., Ltd.                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

@@ -16,21 +16,21 @@ Their strategy is transparent and worth understanding because it tells you exact
 catalogue: **SGMicro builds pin-and-function-compatible alternatives to Western analog parts**,
 principally [TI](../texas-instruments/README.md), Analog Devices, and Maxim, at lower cost.
 
-They are a *component* vendor; they appear only in
+They are a _component_ vendor; they appear only in
 [`components/`](../../components/README.md).
 
 ---
 
 ## 2. Product lines
 
-| Line | What it is | Relevance |
-|---|---|---|
-| **`SGM20xx` / `SGM21xx` — LDO regulators** | Low-dropout linear regulators, many low-noise | [SGM2036-3.3](../../components/sgmicro/sgm2036-3.3/README.md) |
-| **`SGM61xx` / `SGM63xx` — switching regulators** | Buck, boost, buck-boost | Competes with [TI's `TLV62xxx`](../../components/texas-instruments/tlv62569dbvt/README.md) |
-| **`SGM8xxx` — op-amps and comparators** | General-purpose through precision | The core of the catalogue by part count |
-| **`SGM4xxx` — interface / switches** | Analog switches, level shifters, muxes | Competes with [WCH `CH44x`](../../components/wch/ch445p/README.md) and TI `TS3A` |
-| **`SGM3xxx` — display / LED drivers, charge pumps** | Backlight, charge pumps | |
-| **`SGM7xxx` — audio** | Headphone amps, class-D | |
+| Line                                                | What it is                                    | Relevance                                                                                  |
+| --------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| **`SGM20xx` / `SGM21xx` — LDO regulators**          | Low-dropout linear regulators, many low-noise | [SGM2036-3.3](../../components/sgmicro/sgm2036-3.3/README.md)                              |
+| **`SGM61xx` / `SGM63xx` — switching regulators**    | Buck, boost, buck-boost                       | Competes with [TI's `TLV62xxx`](../../components/texas-instruments/tlv62569dbvt/README.md) |
+| **`SGM8xxx` — op-amps and comparators**             | General-purpose through precision             | The core of the catalogue by part count                                                    |
+| **`SGM4xxx` — interface / switches**                | Analog switches, level shifters, muxes        | Competes with [WCH `CH44x`](../../components/wch/ch445p/README.md) and TI `TS3A`           |
+| **`SGM3xxx` — display / LED drivers, charge pumps** | Backlight, charge pumps                       |                                                                                            |
+| **`SGM7xxx` — audio**                               | Headphone amps, class-D                       |                                                                                            |
 
 **How they fit together:** the numbering blocks map to function almost exactly as TI's do — because
 they are largely tracking TI's catalogue. If you know the TI part you want, there is a reasonable
@@ -41,7 +41,7 @@ chance an SGMicro equivalent exists and that its datasheet is structured similar
 ## 3. Market position
 
 **The deliberate second source.** SGMicro parts are chosen when the design needs a specific analog
-function and the TI or ADI original is too expensive for the BOM. They are *not* counterfeits or
+function and the TI or ADI original is too expensive for the BOM. They are _not_ counterfeits or
 grey-market re-marks — they are legitimate competing designs, often with their own improvements.
 
 The BOM-reading signal is the mirror image of the [TI](../texas-instruments/README.md) one: **an
@@ -70,7 +70,7 @@ Rules:
   of the number. `SGM2036-3.3` is the 3.3 V fixed variant; an adjustable variant typically carries
   `-ADJ`.
 - **The base number's leading digits track function** — see the §2 table.
-- **The datasheet is per *base* part, not per voltage option.** Look up `SGM2036`; the document covers
+- **The datasheet is per _base_ part, not per voltage option.** Look up `SGM2036`; the document covers
   every voltage option in one table. This mirrors the
   [TI suffix-stripping rule](../texas-instruments/README.md#7-gotchas).
 - **[inference]** for the package/grade letters specifically — the general shape is confirmed by the
@@ -80,12 +80,12 @@ Rules:
 
 ## 5. Documentation: URL patterns
 
-| Document class | Pattern | Verified |
-|---|---|---|
-| Corporate site | `https://www.sg-micro.com/` | ✅ 2026-08-24 (S1) |
-| **Product page** | `https://www.sg-micro.com/product/<PART>` | ✅ 2026-08-24 (S2) — uppercase base part, **no voltage suffix** |
-| Datasheet PDF | Linked from the product page; asset path is **not** guessable | Scrape it |
-| Selection guides | Published as catalogue PDFs | |
+| Document class   | Pattern                                                       | Verified                                                        |
+| ---------------- | ------------------------------------------------------------- | --------------------------------------------------------------- |
+| Corporate site   | `https://www.sg-micro.com/`                                   | ✅ 2026-08-24 (S1)                                              |
+| **Product page** | `https://www.sg-micro.com/product/<PART>`                     | ✅ 2026-08-24 (S2) — uppercase base part, **no voltage suffix** |
+| Datasheet PDF    | Linked from the product page; asset path is **not** guessable | Scrape it                                                       |
+| Selection guides | Published as catalogue PDFs                                   |                                                                 |
 
 ### The reliable procedure
 
@@ -99,12 +99,12 @@ Rules:
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
-| **LCSC** | ✅ Excellent — the primary channel; JLCPCB stocks the common parts |
-| Taobao / AliExpress | ✅ |
-| Mouser / Digi-Key | ⚠️ Limited but **non-zero and growing** — SGMicro has been pushing into Western distribution |
-| SGMicro direct | Samples via contact form |
+| Channel             | Availability                                                                                 |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| **LCSC**            | ✅ Excellent — the primary channel; JLCPCB stocks the common parts                           |
+| Taobao / AliExpress | ✅                                                                                           |
+| Mouser / Digi-Key   | ⚠️ Limited but **non-zero and growing** — SGMicro has been pushing into Western distribution |
+| SGMicro direct      | Samples via contact form                                                                     |
 
 ---
 
@@ -137,8 +137,8 @@ Rules:
 
 ## 8. Parts and devices we document
 
-| Record | Type | Used by |
-|---|---|---|
+| Record                                                        | Type                                                 | Used by                                                                                                |
+| ------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | [SGM2036-3.3](../../components/sgmicro/sgm2036-3.3/README.md) | Low-noise 3.3 V LDO, `U20`, feeds the `3V3_DAC` rail | [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) |
 
 Related power-tree records:
@@ -153,12 +153,12 @@ No device in this repository is manufactured by SGMicro.
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | SGMicro corporate site | primary | https://www.sg-micro.com/ | 2026-08-24 | HTTP 200 |
-| S2 | SGM2036 product page | primary | https://www.sg-micro.com/product/SGM2036 | 2026-08-24 | HTTP 200, 590,614 bytes — the `product/<PART>` pattern resolves with the **base** part |
-| S3 | **Negative control** — nonexistent part | probe | https://www.sg-micro.com/product/BOGUS999 | 2026-08-24 | **HTTP 200, 69,130 bytes.** SGMicro **soft-404s**: a nonexistent part still returns 200. Distinguish by body size / content, never by status code |
-| S4 | SGM2036 datasheet, rev. B.2, November 2021 | primary | Asset linked from S2; see the [component record §8](../../components/sgmicro/sgm2036-3.3/README.md) | 2026-08-23 | The part's specifications and the revision-lettering convention |
+| ID  | Title                                      | Class   | URL                                                                                                 | Retrieved  | Establishes                                                                                                                                       |
+| --- | ------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S1  | SGMicro corporate site                     | primary | https://www.sg-micro.com/                                                                           | 2026-08-24 | HTTP 200                                                                                                                                          |
+| S2  | SGM2036 product page                       | primary | https://www.sg-micro.com/product/SGM2036                                                            | 2026-08-24 | HTTP 200, 590,614 bytes — the `product/<PART>` pattern resolves with the **base** part                                                            |
+| S3  | **Negative control** — nonexistent part    | probe   | https://www.sg-micro.com/product/BOGUS999                                                           | 2026-08-24 | **HTTP 200, 69,130 bytes.** SGMicro **soft-404s**: a nonexistent part still returns 200. Distinguish by body size / content, never by status code |
+| S4  | SGM2036 datasheet, rev. B.2, November 2021 | primary | Asset linked from S2; see the [component record §8](../../components/sgmicro/sgm2036-3.3/README.md) | 2026-08-23 | The part's specifications and the revision-lettering convention                                                                                   |
 
 > **Evidence boundary.** S1–S3 are **probes performed 2026-08-24**; S3 is a deliberate negative
 > control establishing the soft-404 behaviour. S4 was retrieved 2026-08-23 during the component pass

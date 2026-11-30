@@ -18,20 +18,20 @@ because they change what a reader should believe.
 that "`develop` contains zero plugin files" and the work was a Phase 2 item on
 unmerged branches. The first half is still true. The second is misleading:
 
-| Branch | vs `develop` | Tip | State |
-|---|---|---|---|
+| Branch                | vs `develop`           | Tip            | State                                                  |
+| --------------------- | ---------------------- | -------------- | ------------------------------------------------------ |
 | **`feat-sd-plugins`** | **66 ahead, 0 behind** | **2026-09-10** | Strictly ahead — **a clean merge**, actively developed |
-| `feat-sd-web-plugins` | 64 ahead, 58 behind | — | Genuinely divergent |
+| `feat-sd-web-plugins` | 64 ahead, 58 behind    | —              | Genuinely divergent                                    |
 
 `feat-sd-plugins` contains everything in `develop` plus 66 commits. It is not
 drifting; it was touched the day before this snapshot. **And it carries
 `[env:papermono]`.**
 
-**2. CrossPoint *can* read Adobe-DRM'd EPUBs.** The Calibre record in this
+**2. CrossPoint _can_ read Adobe-DRM'd EPUBs.** The Calibre record in this
 knowledge base states that "no CrossPoint-family firmware has a DRM client" and
 that protected loans "do not open". **That is wrong.**
 `lib/Epub/ContentProtection.cpp` exists on `feat-sd-plugins` and reads a
-`<book>.epub.rights` sidecar — deliberately keeping the EPUB *"byte-identical"*
+`<book>.epub.rights` sidecar — deliberately keeping the EPUB _"byte-identical"_
 on disk — against a device credential at `/.crosspoint/content.key`.
 
 ## Architecture
@@ -58,13 +58,13 @@ boundary.
 From `src/network/html/shared/PluginHost.js.inc` on `feat-sd-plugins`. A plugin
 calls `CrossPoint.registerPlugin(async (container, api) => { … })` and receives:
 
-| Call | Backing endpoint | Purpose |
-|---|---|---|
-| `api.relay(method, url, headers, body)` | `POST /api/relay` | Outbound HTTP(S) — browsers can't, due to CORS |
-| `api.crypto(op, fields)` | `POST /api/crypto` | wolfSSL primitives |
-| `api.writeFile(path, dataB64)` | `POST /api/plugin-fs` | Write a small file to SD |
-| `api.fetchToSd(url, dest, headers)` | `POST /api/fetch` | Stream a URL straight to SD — **bytes never touch the page** |
-| `api.registerAction(action, fn)` | — | Expose an action to the host page |
+| Call                                    | Backing endpoint      | Purpose                                                      |
+| --------------------------------------- | --------------------- | ------------------------------------------------------------ |
+| `api.relay(method, url, headers, body)` | `POST /api/relay`     | Outbound HTTP(S) — browsers can't, due to CORS               |
+| `api.crypto(op, fields)`                | `POST /api/crypto`    | wolfSSL primitives                                           |
+| `api.writeFile(path, dataB64)`          | `POST /api/plugin-fs` | Write a small file to SD                                     |
+| `api.fetchToSd(url, dest, headers)`     | `POST /api/fetch`     | Stream a URL straight to SD — **bytes never touch the page** |
+| `api.registerAction(action, fn)`        | —                     | Expose an action to the host page                            |
 
 Discovery is `GET /api/plugins` → `[{name, title, mount}]`; files are served from
 `GET /plugin?name=<p>&file=<f>`, reading `/.crosspoint/plugins/<p>/<f>`.
@@ -80,14 +80,14 @@ AES for content-key unwrap, SHA-1 because ADEPT still uses it.
 
 ### Hard limits — design around these
 
-| Limit | Value | Source |
-|---|---|---|
-| `/api/relay` response cap | **32 KB** (`RELAY_BODY_LIMIT`) | HTTP **413**, *"response too large, use /api/fetch"* |
-| `/api/fetch` segment cap | **4 MB** (`FETCH_MAX_SEGMENT_SIZE`) | supports `offset`/`maxBytes` for chunking |
-| Stalled-fetch retries | 3 (`FETCH_MAX_STALLED_ATTEMPTS`) | |
-| Manifest cap | **8 KB** | per the repo's plugin-authoring skill |
-| Redirects on `/api/fetch` | **not followed** | resolve them yourself via `relay` |
-| Archive extraction | **none on-device** | ship unpacked files |
+| Limit                     | Value                               | Source                                               |
+| ------------------------- | ----------------------------------- | ---------------------------------------------------- |
+| `/api/relay` response cap | **32 KB** (`RELAY_BODY_LIMIT`)      | HTTP **413**, _"response too large, use /api/fetch"_ |
+| `/api/fetch` segment cap  | **4 MB** (`FETCH_MAX_SEGMENT_SIZE`) | supports `offset`/`maxBytes` for chunking            |
+| Stalled-fetch retries     | 3 (`FETCH_MAX_STALLED_ATTEMPTS`)    |                                                      |
+| Manifest cap              | **8 KB**                            | per the repo's plugin-authoring skill                |
+| Redirects on `/api/fetch` | **not followed**                    | resolve them yourself via `relay`                    |
+| Archive extraction        | **none on-device**                  | ship unpacked files                                  |
 
 The 32 KB relay cap is the one that shapes plugin design: **metadata and API
 calls go through `relay`, book bytes go through `fetchToSd`.**
@@ -114,16 +114,16 @@ at the SD root, then install everything else from the store itself.
 
 ★36 · 10 forks · JavaScript · **no licence file** · HEAD `dfc0a888` · pushed **2026-09-10**
 
-| Plugin | v | What it does |
-|---|---|---|
-| `plugin-store` | 1.1.2 | Installs plugins from one or more hosted catalogs |
-| `bookfusion` | 1.2.0 | BookFusion library; device-code + QR sign-in; writes `<book>.meta.json` that rides KOSync progress uploads |
-| `webdav` | 1.0.0 | Nextcloud/ownCloud/Seafile/Koofr; creds in `/.crosspoint/webdav.json` |
-| `wallabag` | 1.2.0 | Read-it-later articles as EPUB (OAuth2 password grant) |
-| `dictionaries` | 1.0.0 | ~20 offline StarDict dictionaries from Wiktionary + Webster's 1913 |
-| `organize-by-author` | 1.0.0 | Files EPUBs into per-author folders; moves progress, cache and `.epub.rights` sidecars with the book |
-| `hello` | 1.0.0 | Minimal loader example |
-| **`protected-content`** | **1.0.4** | **See below** |
+| Plugin                  | v         | What it does                                                                                               |
+| ----------------------- | --------- | ---------------------------------------------------------------------------------------------------------- |
+| `plugin-store`          | 1.1.2     | Installs plugins from one or more hosted catalogs                                                          |
+| `bookfusion`            | 1.2.0     | BookFusion library; device-code + QR sign-in; writes `<book>.meta.json` that rides KOSync progress uploads |
+| `webdav`                | 1.0.0     | Nextcloud/ownCloud/Seafile/Koofr; creds in `/.crosspoint/webdav.json`                                      |
+| `wallabag`              | 1.2.0     | Read-it-later articles as EPUB (OAuth2 password grant)                                                     |
+| `dictionaries`          | 1.0.0     | ~20 offline StarDict dictionaries from Wiktionary + Webster's 1913                                         |
+| `organize-by-author`    | 1.0.0     | Files EPUBs into per-author folders; moves progress, cache and `.epub.rights` sidecars with the book       |
+| `hello`                 | 1.0.0     | Minimal loader example                                                                                     |
+| **`protected-content`** | **1.0.4** | **See below**                                                                                              |
 
 Catalog format is documented in `CATALOG.md`: a JSON doc with `plugins[]`, each
 carrying `name`, `base` URL and a `files[]` list. **Anyone can host a catalog**
@@ -142,7 +142,7 @@ it is **not in the repository**.
   "author": "Diirge",
   "version": "1.0.4",
   "base": "https://protected-content-host-production.up.railway.app/",
-  "files": ["manifest.json", "plugin.js"]
+  "files": ["manifest.json", "plugin.js"],
 }
 ```
 
@@ -158,21 +158,17 @@ fulfilment code is deliberately kept outside the repository.
 
 `plugin.js` is **53,887 bytes** and its own header comment is explicit:
 
-> *Browser-side account activation and fulfillment using generic device APIs:*
-> `/api/relay` *outbound HTTP(S) (browsers can't, due to CORS)*
-> `/api/crypto` *wolfSSL primitives (keygen, sign, AES, PKCS#12, hash, random)*
-> `/api/fetch` *download a URL straight to SD (book bytes never touch the page)*
-> `/api/plugin-fs` *write a small file to SD (the credential + rights sidecar)*
+> _Browser-side account activation and fulfillment using generic device APIs:_ > `/api/relay` _outbound HTTP(S) (browsers can't, due to CORS)_ > `/api/crypto` _wolfSSL primitives (keygen, sign, AES, PKCS#12, hash, random)_ > `/api/fetch` _download a URL straight to SD (book bytes never touch the page)_ > `/api/plugin-fs` _write a small file to SD (the credential + rights sidecar)_
 
 Constants confirm it is a full **Adobe ADEPT** client:
 
 ```js
-const ADEPT_NS = 'http://ns.adobe.com/adept';
-const ACS      = 'https://adeactivate.adobe.com/adept';   // Adobe's activation server
-const ADEPT_CT = 'application/vnd.adobe.adept+xml';
-const CREDENTIAL_PATH = '/.crosspoint/content.key';
-const ACTIVATION_PATH = '/.crosspoint/content-activation.json';
-const HOBBES = '10.0.4';                                   // the ADE version it presents as
+const ADEPT_NS = "http://ns.adobe.com/adept";
+const ACS = "https://adeactivate.adobe.com/adept"; // Adobe's activation server
+const ADEPT_CT = "application/vnd.adobe.adept+xml";
+const CREDENTIAL_PATH = "/.crosspoint/content.key";
+const ACTIVATION_PATH = "/.crosspoint/content-activation.json";
+const HOBBES = "10.0.4"; // the ADE version it presents as
 ```
 
 `mount: "files"` — it appears in the File Manager.
@@ -189,7 +185,7 @@ const HOBBES = '10.0.4';                                   // the ADE version it
    EPUB **straight to SD**, then writes a `<book>.epub.rights` sidecar.
 3. **Read** — `lib/Epub/ContentProtection.cpp` in the firmware reads that sidecar
    against the device credential. The source notes the design keeps the EPUB
-   *"byte-identical"* on disk — so the file is **not** decrypted in place; it is
+   _"byte-identical"_ on disk — so the file is **not** decrypted in place; it is
    decrypted at read time.
 
 **So the device is an ADEPT-activated reader.** It is not removing DRM — it is
@@ -198,12 +194,12 @@ plays.
 
 ### What you need
 
-| Requirement | Detail |
-|---|---|
-| Firmware | A build from **`feat-sd-plugins`** (or `feat-sd-web-plugins`). **Not `develop`** — it has no plugin API |
-| Adobe ID | Activation consumes one of the account's device slots |
-| The plugin | Installed via the store, or by hand from the Railway URL |
-| Source | Libby/OverDrive — export the loan as an **ACSM** (the "Adobe" / EPUB download option, not "read in browser") |
+| Requirement | Detail                                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------------------------ |
+| Firmware    | A build from **`feat-sd-plugins`** (or `feat-sd-web-plugins`). **Not `develop`** — it has no plugin API      |
+| Adobe ID    | Activation consumes one of the account's device slots                                                        |
+| The plugin  | Installed via the store, or by hand from the Railway URL                                                     |
+| Source      | Libby/OverDrive — export the loan as an **ACSM** (the "Adobe" / EPUB download option, not "read in browser") |
 
 **Constraints worth knowing up front:** Adobe IDs have a limited number of
 activations, and deactivating requires ADE or Adobe's site. The 32 KB relay cap
@@ -215,7 +211,7 @@ is unreadable on an unactivated device.
 
 This documents what exists and how it works. **Using a licensed ADEPT client to
 read a legitimately borrowed loan is the intended use of that content** — it is
-what ADE does. That is different in kind from DRM *removal* (DeDRM and friends,
+what ADE does. That is different in kind from DRM _removal_ (DeDRM and friends,
 covered in the [Calibre record](../../../tooling/calibre/README.md)), which is
 restricted in many jurisdictions.
 
@@ -226,13 +222,13 @@ is a fact a reader should weigh for themselves.
 
 The sd-plugins README does not oversell it:
 
-> *"Plugins are JavaScript loaded into the File Manager or Settings page, **not an
+> _"Plugins are JavaScript loaded into the File Manager or Settings page, **not an
 > isolated iframe**. They can call the same-origin web API and any generic device
-> capability."*
+> capability."_
 
 So a plugin has the **full authority of the web UI**, including other plugins'
 credentials on SD. Combined with the web server having **no authentication**, the
-real boundary is *network-vs-device*, not *plugin-vs-firmware*. Install plugins
+real boundary is _network-vs-device_, not _plugin-vs-firmware_. Install plugins
 you trust, and treat the reader's Wi-Fi exposure accordingly.
 
 This is a different and weaker boundary than the

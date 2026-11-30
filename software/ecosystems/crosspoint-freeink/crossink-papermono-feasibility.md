@@ -10,13 +10,13 @@
 
 ## Short answers
 
-| Question | Answer |
-|---|---|
-| Does CrossInk support the PaperMono? | **No — and it structurally cannot today.** Its pinned SDK predates PaperMono support entirely |
-| Can it take the plugin store? | **No.** CrossInk has no on-device plugin system, and neither does upstream on `develop` |
-| Can it take Libby? | **Yes, already — and no firmware change is needed.** Libby is host-side Calibre tooling |
-| What does updating the fork cost? | **High.** 294 commits behind, with divergence concentrated in `lib/` (224 files) — the opposite of a clean additive fork |
-| What would LoRa/NFC take? | **A new capability class in the SDK.** Neither radio has *any* abstraction today |
+| Question                             | Answer                                                                                                                   |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Does CrossInk support the PaperMono? | **No — and it structurally cannot today.** Its pinned SDK predates PaperMono support entirely                            |
+| Can it take the plugin store?        | **No.** CrossInk has no on-device plugin system, and neither does upstream on `develop`                                  |
+| Can it take Libby?                   | **Yes, already — and no firmware change is needed.** Libby is host-side Calibre tooling                                  |
+| What does updating the fork cost?    | **High.** 294 commits behind, with divergence concentrated in `lib/` (224 files) — the opposite of a clean additive fork |
+| What would LoRa/NFC take?            | **A new capability class in the SDK.** Neither radio has _any_ abstraction today                                         |
 
 ## 1. PaperMono on CrossInk
 
@@ -38,10 +38,10 @@ variants. No PaperMono, and notably no non-simulator X4 Pro env either.
 
 This is the part that makes it more than a missing `[env:]` block.
 
-| | freeink-sdk commit | PaperMono refs in `BoardConfig.h` |
-|---|---|---|
-| **CrossInk** | `1ff020263cd2202ea79ce3eb811f5ac8489b8cde` | **0** |
-| **CrossPoint** | `68425f8eec1246a0be0c0f311540f60ad733fa76` | **37** |
+|                | freeink-sdk commit                         | PaperMono refs in `BoardConfig.h` |
+| -------------- | ------------------------------------------ | --------------------------------- |
+| **CrossInk**   | `1ff020263cd2202ea79ce3eb811f5ac8489b8cde` | **0**                             |
+| **CrossPoint** | `68425f8eec1246a0be0c0f311540f60ad733fa76` | **37**                            |
 
 `GET /compare/1ff02026...68425f8e` → **ahead 136, behind 0, 103 files changed.**
 
@@ -77,7 +77,7 @@ never on `develop`. The store (`ruqqq/crosspoint-plugins`, ★0, no licence)
 catalogues plugins for a system that has not shipped in either firmware.
 
 The **native** plugin host — `mekhontsev`'s ELF-module system with a versioned
-ABI — is a *different fork's* invention and is **X4 Pro only**. It is not in
+ABI — is a _different fork's_ invention and is **X4 Pro only**. It is not in
 CrossInk and not in upstream.
 
 So "incorporating the plugin store into CrossInk" means first importing a plugin
@@ -127,7 +127,7 @@ fewer commits, far more entanglement with code upstream is actively changing.
 
 - Merging 294 upstream commits into 224 modified shared files is a genuinely hard
   merge, not a routine sync.
-- The SDK bump in §1 (136 commits, 103 files) lands *on top of* that.
+- The SDK bump in §1 (136 commits, 103 files) lands _on top of_ that.
 - Prior research recorded that in this ecosystem **"commits behind" is a
   brick-risk signal**, because vendors revise hardware silently and upstream
   carries the fixes. 294 behind is a lot of unabsorbed hardware fixes.
@@ -138,7 +138,7 @@ divergence rather than abandonment — but it is divergence that compounds.
 ## 5. LoRa and NFC — the decisive finding
 
 **The FreeInk SDK has no radio abstraction whatsoever.** This is the answer that
-governs the whole question, for CrossInk *and* CrossPoint *and* CrossPlay.
+governs the whole question, for CrossInk _and_ CrossPoint _and_ CrossPlay.
 
 The SDK's complete capability set:
 
@@ -151,11 +151,11 @@ IMU · LED · MIC · NET_TLS · RTC · TEMP_HUMIDITY · TOUCH · USB_MSC · WARM
 
 What the greps actually found, and why neither counts:
 
-| Match | Reality |
-|---|---|
-| `T5S3_LORA_CS/IRQ/RST/BUSY` in `BoardT5S3Pins.h` | Pin *numbers* for the LilyGo T5S3 |
+| Match                                              | Reality                                                                                                      |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `T5S3_LORA_CS/IRQ/RST/BUSY` in `BoardT5S3Pins.h`   | Pin _numbers_ for the LilyGo T5S3                                                                            |
 | `pinMode(T5S3_LORA_CS, OUTPUT)` in `BoardT5S3.cpp` | **Deasserting chip-select** so the LoRa chip does not corrupt the shared SPI bus. Housekeeping, not a driver |
-| `0x50 (NFC on Pro)` in `InputManager.cpp` | A **comment** in an I²C-address list, so the bus scanner knows what it may see |
+| `0x50 (NFC on Pro)` in `InputManager.cpp`          | A **comment** in an I²C-address list, so the bus scanner knows what it may see                               |
 
 That is the entirety of radio awareness in the SDK: know the pins exist, keep
 them quiet, and don't be surprised by an I²C address.
@@ -209,7 +209,7 @@ CrossInk would deepen exactly the divergence that already makes §4 expensive.
   CrossInk ships its own simulator envs, so this is doable and was simply not done.
 - **Which SDK APIs CrossInk's 224 modified `lib/` files touch** — the number that
   would turn §1 step 3 from "unbounded" into an estimate.
-- Whether upstream or the SDK have any *stated intent* to add radio support; no
+- Whether upstream or the SDK have any _stated intent_ to add radio support; no
   roadmap or issue search was done.
 - CrossInk's own release/versioning practice.
 - No commit SHA was pinned for CrossInk's `main` beyond `cab4f249` at fetch time.
@@ -218,11 +218,11 @@ CrossInk would deepen exactly the divergence that already makes §4 expensive.
 
 All 2026-09-04, `executed-success`:
 
-| What | Detail |
-|---|---|
-| `uxjulia/CrossInk` @ `cab4f2492` | cloned; `platformio.ini`, `.gitmodules`, `docs/`, `src/network/` read |
-| `crosspoint-reader/crosspoint-reader` @ `e6139861` | cloned with submodule |
-| `Free-Ink/freeink-sdk` @ `68425f8e` and `1ff02026` | `BoardConfig.h` compared; capability flags enumerated from source |
-| SDK compare | `GET /compare/1ff02026...68425f8e` → ahead 136, 103 files |
-| CrossInk compare | `GET /compare/develop...uxjulia:CrossInk:main` → ahead 616, behind 294 |
-| `PluginHostSymbols.inc` | 81 symbols, no bus access — read directly |
+| What                                               | Detail                                                                 |
+| -------------------------------------------------- | ---------------------------------------------------------------------- |
+| `uxjulia/CrossInk` @ `cab4f2492`                   | cloned; `platformio.ini`, `.gitmodules`, `docs/`, `src/network/` read  |
+| `crosspoint-reader/crosspoint-reader` @ `e6139861` | cloned with submodule                                                  |
+| `Free-Ink/freeink-sdk` @ `68425f8e` and `1ff02026` | `BoardConfig.h` compared; capability flags enumerated from source      |
+| SDK compare                                        | `GET /compare/1ff02026...68425f8e` → ahead 136, 103 files              |
+| CrossInk compare                                   | `GET /compare/develop...uxjulia:CrossInk:main` → ahead 616, behind 294 |
+| `PluginHostSymbols.inc`                            | 81 symbols, no bus access — read directly                              |

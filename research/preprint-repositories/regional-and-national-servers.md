@@ -1,6 +1,6 @@
 # Regional and national preprint servers — grouped record
 
-- **Scope:** the smaller national/regional *multidisciplinary* preprint servers — Jxiv,
+- **Scope:** the smaller national/regional _multidisciplinary_ preprint servers — Jxiv,
   SciELO Preprints, AfricArXiv, Arabixiv, IndiaRxiv, INArxiv, LatArXiv, Preprints.ru,
   AIJR Preprints
 - **Compiled:** 2026-09-01 · **All reachability probes run:** 2026-09-01
@@ -17,25 +17,25 @@ partly corrects it**, and the correction is the more useful finding.
 
 Of the nine servers below, four are in good health (Jxiv, SciELO Preprints, Preprints.ru, AIJR)
 and five are in some state of failure. But in every failing case where the content sat on a **large
-shared host** — OSF or Zenodo — *the content survived*, including for a server that formally shut
+shared host** — OSF or Zenodo — _the content survived_, including for a server that formally shut
 down six years ago:
 
-| Server | Formal status | Content still readable? | Where |
-|---|---|---|---|
-| INArxiv | Closed 2020-10-07 | **Yes — 15,987 preprints** | OSF |
-| AfricArXiv | Submissions closed | **Yes — 479** | OSF |
-| Arabixiv | Submissions closed | **Yes — 298** | OSF |
-| IndiaRxiv | Submissions closed | **Yes — 121** | OSF |
+| Server     | Formal status      | Content still readable?    | Where |
+| ---------- | ------------------ | -------------------------- | ----- |
+| INArxiv    | Closed 2020-10-07  | **Yes — 15,987 preprints** | OSF   |
+| AfricArXiv | Submissions closed | **Yes — 479**              | OSF   |
+| Arabixiv   | Submissions closed | **Yes — 298**              | OSF   |
+| IndiaRxiv  | Submissions closed | **Yes — 121**              | OSF   |
 
 What broke, without exception, was the **independently hosted successor or vanity domain**:
 
-| Independent host | State on 2026-09-01 | Failure |
-|---|---|---|
-| `africarxiv.ubuntunet.net` (AfricArXiv's own designated successor) | unreachable | **TLS certificate expired** |
-| `rinarxiv.lipi.go.id` (INArxiv's designated successor) | unreachable | **TLS hostname mismatch** |
-| `latarxiv.org` (live server, 2024 vintage) | reachable only with `curl -k` | **TLS certificate expired 2026-08-20** |
-| `www.inarxiv.id` | unreachable | **DNS NXDOMAIN** |
-| `indiarxiv.org` (relaunch on OJS) | reachable | **OAI reports zero records** |
+| Independent host                                                   | State on 2026-09-01           | Failure                                |
+| ------------------------------------------------------------------ | ----------------------------- | -------------------------------------- |
+| `africarxiv.ubuntunet.net` (AfricArXiv's own designated successor) | unreachable                   | **TLS certificate expired**            |
+| `rinarxiv.lipi.go.id` (INArxiv's designated successor)             | unreachable                   | **TLS hostname mismatch**              |
+| `latarxiv.org` (live server, 2024 vintage)                         | reachable only with `curl -k` | **TLS certificate expired 2026-08-20** |
+| `www.inarxiv.id`                                                   | unreachable                   | **DNS NXDOMAIN**                       |
+| `indiarxiv.org` (relaunch on OJS)                                  | reachable                     | **OAI reports zero records**           |
 
 **An expired TLS certificate is the reliable early warning sign of an abandoned scholarly
 service.** Three of the nine servers here failed on certificate management alone — a task that is
@@ -59,27 +59,27 @@ them; a reader would conclude the site was gone.
 ## 1. Status table
 
 All probed **2026-09-01** using the `AGENTS.md` UA ladder: default `curl` → Chrome 131 →
-WhatsApp/2.23.20.0 → ChatGPT-User/1.0 → ClaudeBot/1.0. "UA that worked" names the *first*
+WhatsApp/2.23.20.0 → ChatGPT-User/1.0 → ClaudeBot/1.0. "UA that worked" names the _first_
 successful agent.
 
-| Server | URL probed | Operator | Launch | Status 2026-09-01 | Size | UA that worked |
-|---|---|---|---|---|---|---|
-| **Jxiv** | `jxiv.jst.go.jp` | Japan Science & Technology Agency (JST) | 2022 | **ALIVE** | **1,221** [API] | default curl |
-| **SciELO Preprints** | `preprints.scielo.org` | SciELO / FAPESP network | 2020 | **ALIVE** | **5,689** [API] | default curl |
-| **AfricArXiv (OSF)** | `osf.io/preprints/africarxiv` | Center for Open Science | 2018 | **FROZEN** — submissions off | **479** [API] | default curl |
-| ↳ successor | `africarxiv.ubuntunet.net` | UbuntuNet Alliance | 2023 | **BROKEN** | n/v | **none — TLS expired** |
-| ↳ org site | `africarxiv.org` | AfricArXiv | — | ALIVE (167,413 B) | n/a | default curl |
-| **Arabixiv (OSF)** | `osf.io/preprints/arabixiv` | Center for Open Science | 2018 | **FROZEN** — submissions off | **298** [API] | default curl |
-| ↳ successor | Zenodo community `arabixiv` | Zenodo/CERN | created **2025-09-17** | ALIVE | **78** [API] | default curl |
-| **IndiaRxiv (OSF)** | `osf.io/preprints/indiarxiv` | Center for Open Science | 2019 | **FROZEN** — submissions off | **121** [API] | default curl |
-| ↳ relaunch | `indiarxiv.org` | Society for Promotion of Horticulture | — | **ALIVE BUT EMPTY** | **0 via OAI** [API] | default curl |
-| ↳ old domain | `indiarxiv.in` | — | — | redirects → `indiarxiv.wordpress.com` (blog) | n/a | default curl |
-| **INArxiv (OSF)** | `osf.io/preprints/inarxiv` | Center for Open Science | 2017 | **CLOSED 2020-10-07**, content retained | **15,987** [API] | default curl |
-| ↳ own domain | `www.inarxiv.id` | — | — | **DEAD** | — | **none — DNS NXDOMAIN** |
-| ↳ successor | `rinarxiv.lipi.go.id` | LIPI (Indonesia) | — | **BROKEN** | n/v | **none — TLS hostname mismatch** |
-| **LatArXiv** | `latarxiv.org` → `preprints.latarxiv.org` | Paideia Publishing Services | 2024 [INF] | **ALIVE, TLS BROKEN** | not verified | **`curl -k` only — cert expired 2026-08-20** |
-| **Preprints.ru** | `preprints.ru` | NEICON (НЭИКОН) | autumn **2019** | **ALIVE** | **3,063** [WEB] | default curl |
-| **AIJR Preprints** | `preprints.aijr.org` | AIJR Publisher (India) | 2020 | **ALIVE** | **188** [API] | default curl |
+| Server               | URL probed                                | Operator                                | Launch                 | Status 2026-09-01                            | Size                | UA that worked                               |
+| -------------------- | ----------------------------------------- | --------------------------------------- | ---------------------- | -------------------------------------------- | ------------------- | -------------------------------------------- |
+| **Jxiv**             | `jxiv.jst.go.jp`                          | Japan Science & Technology Agency (JST) | 2022                   | **ALIVE**                                    | **1,221** [API]     | default curl                                 |
+| **SciELO Preprints** | `preprints.scielo.org`                    | SciELO / FAPESP network                 | 2020                   | **ALIVE**                                    | **5,689** [API]     | default curl                                 |
+| **AfricArXiv (OSF)** | `osf.io/preprints/africarxiv`             | Center for Open Science                 | 2018                   | **FROZEN** — submissions off                 | **479** [API]       | default curl                                 |
+| ↳ successor          | `africarxiv.ubuntunet.net`                | UbuntuNet Alliance                      | 2023                   | **BROKEN**                                   | n/v                 | **none — TLS expired**                       |
+| ↳ org site           | `africarxiv.org`                          | AfricArXiv                              | —                      | ALIVE (167,413 B)                            | n/a                 | default curl                                 |
+| **Arabixiv (OSF)**   | `osf.io/preprints/arabixiv`               | Center for Open Science                 | 2018                   | **FROZEN** — submissions off                 | **298** [API]       | default curl                                 |
+| ↳ successor          | Zenodo community `arabixiv`               | Zenodo/CERN                             | created **2025-09-17** | ALIVE                                        | **78** [API]        | default curl                                 |
+| **IndiaRxiv (OSF)**  | `osf.io/preprints/indiarxiv`              | Center for Open Science                 | 2019                   | **FROZEN** — submissions off                 | **121** [API]       | default curl                                 |
+| ↳ relaunch           | `indiarxiv.org`                           | Society for Promotion of Horticulture   | —                      | **ALIVE BUT EMPTY**                          | **0 via OAI** [API] | default curl                                 |
+| ↳ old domain         | `indiarxiv.in`                            | —                                       | —                      | redirects → `indiarxiv.wordpress.com` (blog) | n/a                 | default curl                                 |
+| **INArxiv (OSF)**    | `osf.io/preprints/inarxiv`                | Center for Open Science                 | 2017                   | **CLOSED 2020-10-07**, content retained      | **15,987** [API]    | default curl                                 |
+| ↳ own domain         | `www.inarxiv.id`                          | —                                       | —                      | **DEAD**                                     | —                   | **none — DNS NXDOMAIN**                      |
+| ↳ successor          | `rinarxiv.lipi.go.id`                     | LIPI (Indonesia)                        | —                      | **BROKEN**                                   | n/v                 | **none — TLS hostname mismatch**             |
+| **LatArXiv**         | `latarxiv.org` → `preprints.latarxiv.org` | Paideia Publishing Services             | 2024 [INF]             | **ALIVE, TLS BROKEN**                        | not verified        | **`curl -k` only — cert expired 2026-08-20** |
+| **Preprints.ru**     | `preprints.ru`                            | NEICON (НЭИКОН)                         | autumn **2019**        | **ALIVE**                                    | **3,063** [WEB]     | default curl                                 |
+| **AIJR Preprints**   | `preprints.aijr.org`                      | AIJR Publisher (India)                  | 2020                   | **ALIVE**                                    | **188** [API]       | default curl                                 |
 
 **Negative control for the whole sweep:** `www.inarxiv.id` failed with DNS NXDOMAIN on all five
 user-agents, and `africarxiv.pubpub.org` returned HTTP **403 on all five** — confirming the ladder
@@ -108,7 +108,7 @@ retrieved. Language sample from the first OAI page: **eng 56 / jpn 44** — majo
 [API].
 
 **Moderation: real, and JST holds the power.** The submission checklist requires authors to accept
-that *"JSTが、投稿するプレプリントの公開の可否を決定する権限をもつこと"* — **JST has the authority
+that _"JSTが、投稿するプレプリントの公開の可否を決定する権限をもつこと"_ — **JST has the authority
 to decide whether a submitted preprint is published**; that published preprints **cannot be
 withdrawn or deleted** by the author; and that **JST may retract** a published preprint. Authors
 must register country of residence, affiliation and email, used for **本人確認** (identity
@@ -131,7 +131,7 @@ network. Runs on **OPS (Open Preprint Systems)** from PKP. OAI `earliestDatestam
 **2020-04-06T23:01:54Z**, `adminEmail` `scielo.submission@scielo.org` (S3) [API], confirming the
 2020 launch. Its own about page is versioned **21 May 2025** (S4) [DOC].
 
-**Size: 5,689 records** (OAI `completeListSize`, S3) [API] — the largest *active* server in this
+**Size: 5,689 records** (OAI `completeListSize`, S3) [API] — the largest _active_ server in this
 group.
 
 **Genuinely multilingual, and measurably so.** Language tags in the first 100 OAI records:
@@ -196,9 +196,9 @@ University and Paris-Sud (S5) [API]. Review workflow `pre-moderation`.
 
 **Three mutually inconsistent signposts**, all retrieved 2026-09-01:
 
-1. The OSF description says: *"ArabiXiv has moved to a new address and accepts submissions through
+1. The OSF description says: _"ArabiXiv has moved to a new address and accepts submissions through
    its new platform at: https://zenodo.org/communities/arabixiv/about. All previously published
-   articles remain accessible and their links are preserved."* (S5) [API/DOC]
+   articles remain accessible and their links are preserved."_ (S5) [API/DOC]
 2. The OSF `domain` field still points to `https://arabixiv.org/` (S5) [API] — and
    `arabixiv.org` **redirects back to `osf.io/preprints/arabixiv`** (S6) [WEB], i.e. back to the
    frozen instance it supposedly left.
@@ -215,19 +215,19 @@ complete mirror — on the numbers, it is not.
 - **OSF:** https://osf.io/preprints/indiarxiv · **Launched:** 2019 ·
   **Status: FROZEN** · **Size: 121 preprints** (S5) [API]
 
-The OSF record states: *"IndiaRxiv is no longer able to accept new submissions. Existing content in
+The OSF record states: _"IndiaRxiv is no longer able to accept new submissions. Existing content in
 this repository will remain accessible as part of COS's ongoing commitment to Open Science. If it
 is important to you that free author submissions to this site continue, please consider contacting
-**Sridhar Gutam**…"* (S5) [API/DOC]. The advisory board lists academics from Panjabi University,
+**Sridhar Gutam**…"_ (S5) [API/DOC]. The advisory board lists academics from Panjabi University,
 LV Prasad Eye Institute, DOAJ, ICAR-IVRI and IIT Indore (S5) [API].
 
 **Three addresses, three different things** (all 2026-09-01):
 
-- `indiarxiv.in` → **redirects to `indiarxiv.wordpress.com`**, a WordPress *blog* (HTTP 200,
+- `indiarxiv.in` → **redirects to `indiarxiv.wordpress.com`**, a WordPress _blog_ (HTTP 200,
   97,976 B) (S6) [WEB]. The blog explains the history: the repository was launched by
-  **Open Access India** with COS support, but *"due to some reasons, IndiaRxiv could not be with
+  **Open Access India** with COS support, but _"due to some reasons, IndiaRxiv could not be with
   COS but had got a new host, **Society for Promotion of Horticulture (SPH), Bengaluru** which is
-  hosting IndiaRxiv.org"* (S8) [WEB].
+  hosting IndiaRxiv.org"_ (S8) [WEB].
 - `indiarxiv.org` → **live OJS/OPS instance**, titled "IndiaRxiv - Preprints Repository of India",
   **eISSN 2583-0007**, CC BY 4.0, stating preprints are moderated (S9) [WEB]. Admin contact
   `gutam2000@gmail.com` — the same Sridhar Gutam named on OSF.
@@ -235,7 +235,7 @@ LV Prasad Eye Institute, DOAJ, ICAR-IVRI and IIT Indore (S5) [API].
 
 **But the relaunch has no content.** OAI-PMH on the new instance returns
 `ListIdentifiers` with **zero `<identifier>` elements**, and `Identify` reports an
-`earliestDatestamp` of **2026-09-02** — i.e. essentially *now* (S9) [API]. The archives page
+`earliestDatestamp` of **2026-09-02** — i.e. essentially _now_ (S9) [API]. The archives page
 returned 7,188 bytes with no listed items.
 
 **Assessment.** IndiaRxiv is the clearest single illustration of §0: a real community, a real
@@ -269,7 +269,7 @@ Institute of Sciences, was reorganised into BRIN in 2021, which is a plausible e
 stale `lipi.go.id` host — **[INF]**, not verified.)
 
 **Assessment.** The strongest evidence for the §0 thesis in both directions: a server that
-*formally shut down* has better-preserved, more-citable content than three servers that never
+_formally shut down_ has better-preserved, more-citable content than three servers that never
 announced a closure. The lesson is entirely about hosting, not about governance or funding.
 
 ## 7. LatArXiv — new, real, and already failing at TLS
@@ -301,8 +301,8 @@ per-journal sections where **member journals' editors** submit on behalf of thei
 **membership** scheme (S10) [WEB]. Default licence **CC BY 4.0**, with authors and editors free to
 choose others (S10) [DOC].
 
-**Moderation** (S10) [DOC]: *"Todas las preimpresiones serán **moderadas** para determinar si se
-ajustan a los objetivos y alcance de este servidor"* — a scope check, not peer review. Authors are
+**Moderation** (S10) [DOC]: _"Todas las preimpresiones serán **moderadas** para determinar si se
+ajustan a los objetivos y alcance de este servidor"_ — a scope check, not peer review. Authors are
 responsible for permissions, all authors must consent, and ethics-committee approval is required
 where applicable.
 
@@ -340,8 +340,8 @@ geoblock encountered from this vantage point (S6) [WEB].
 (S12) [WEB]. No OAI-PMH endpoint was found at the conventional paths (`/oai`, `/index.php/oai`
 both HTTP 404) (S6) [API].
 
-**Moderation: pre-moderation by literal volunteers.** The about page states *"Контент на
-PREPRINTS.RU проходит **предварительную модерацию, но не рецензируется**"* (content undergoes
+**Moderation: pre-moderation by literal volunteers.** The about page states _"Контент на
+PREPRINTS.RU проходит **предварительную модерацию, но не рецензируется**"_ (content undergoes
 preliminary moderation but is not peer reviewed), and — the detail that matters for §0 —
 openly recruits them (S11) [DOC]:
 
@@ -357,10 +357,10 @@ counts **not verified** — I could not establish the category-filter URL scheme
 **[NOT-VERIFIED]**.
 
 **An honest observation about content quality.** The three most recent preprints on the front page
-on 2026-09-01 were: *"A Rheological Approach to the Viscous Fermionic Vacuum Condensate. VII.
-Universal Rheological Limit of Macro-Solitons…"* framed within a self-named "PROJECT OCEAN
-paradigm" and "Fermionic Universe Hypothesis"; *"Recalibration of the UAT/UCP Acoustic Horizon…"*;
-and *"Новая трактовка гравитации"* (a new interpretation of gravity) (S6) [WEB]. That is three out
+on 2026-09-01 were: _"A Rheological Approach to the Viscous Fermionic Vacuum Condensate. VII.
+Universal Rheological Limit of Macro-Solitons…"_ framed within a self-named "PROJECT OCEAN
+paradigm" and "Fermionic Universe Hypothesis"; _"Recalibration of the UAT/UCP Acoustic Horizon…"_;
+and _"Новая трактовка гравитации"_ (a new interpretation of gravity) (S6) [WEB]. That is three out
 of three front-page items in fringe cosmology. A single snapshot is not a survey, and I present it
 as exactly that — but it is what the front page showed, and volunteer pre-moderation for scope is
 a weak filter against determined fringe submitters.
@@ -385,21 +385,21 @@ OAI-PMH `Identify` returns `repositoryName` **"AIJR Preprints"**, `adminEmail`
 across `ListIdentifiers` with resumption-token paging; it completed in a single page of **188**
 with no resumption token (S13) [API]. This is a very small server.
 
-**Self-description** (S14) [DOC]: *"AIJR preprint server is dedicated to publishing early research
-work (**without Peer Reviewing**)…"*. The **Working Paper** section is for work not yet submitted
+**Self-description** (S14) [DOC]: _"AIJR preprint server is dedicated to publishing early research
+work (**without Peer Reviewing**)…"_. The **Working Paper** section is for work not yet submitted
 anywhere, updatable with a DOI once published; there is also an **Under Review** section.
 
 ### Is AIJR on a predatory-publisher watchlist? — checked, and the answer is no
 
-This needs care because a near-identical acronym *is* listed, and conflating them would be a
+This needs care because a near-identical acronym _is_ listed, and conflating them would be a
 serious and unfair error.
 
-- **AIJR Publisher does *not* appear on the Beall's List successor's publishers list.** Searching
+- **AIJR Publisher does _not_ appear on the Beall's List successor's publishers list.** Searching
   `https://beallslist.net/` for "aijr" and for "american international" returned **no matches**
   (S15) [WEB].
 - **The standalone-journals list contains one "AIJR"-like hit, and it is a different
-  organisation.** The entry is *"**Ahead International Journal of Recent Research Review**
-  (AIJRRR)"*, linked to `http://www.aijrrr.com/` (S15) [WEB]. That is a journal title beginning
+  organisation.** The entry is _"**Ahead International Journal of Recent Research Review**
+  (AIJRRR)"_, linked to `http://www.aijrrr.com/` (S15) [WEB]. That is a journal title beginning
   "Ahead International…", not AIJR Publisher of `aijr.org`. For completeness, `www.aijrrr.com`
   **does not resolve** (DNS NXDOMAIN, 2026-09-01) (S6).
 - `https://aijr.org/` is live (HTTP 200, 158,968 B), titled "AIJR Publisher: Scholarly Journals &
@@ -408,7 +408,7 @@ serious and unfair error.
 **So: no watchlist finding against AIJR Publisher, and the superficially similar AIJRRR entry is a
 different, now-defunct entity.** State it that way; do not let the acronym collision propagate.
 
-**What I did *not* check, and will not imply:** membership of DOAJ, COPE or OASPA; APC structure;
+**What I did _not_ check, and will not imply:** membership of DOAJ, COPE or OASPA; APC structure;
 editorial-board verification; any of the other independent quality signals one would want for a
 small commercial publisher. **[NOT-VERIFIED]**
 
@@ -417,7 +417,7 @@ OAI-PMH, clear sections, honest "no peer review" statement, and no adverse watch
 reservations are structural rather than reputational: 188 records in six years is barely a
 repository, there is no institutional or national backing, and the durability of a preprint archive
 attached to a single small commercial publisher depends entirely on that firm's continued
-existence. There is no obvious reason to *avoid* it and little reason to *use* it.
+existence. There is no obvious reason to _avoid_ it and little reason to _use_ it.
 
 ## 10. Sources
 
@@ -435,7 +435,7 @@ existence. There is no obvious reason to *avoid* it and little reason to *use* i
   rule, triagem básica, ORCID requirement, prior-publication exclusion, OPS/PKP basis, page version
   dated 21 May 2025.
 - **S5** — OSF API v2, `https://api.osf.io/v2/providers/preprints/{africarxiv,arabixiv,indiarxiv,
-  inarxiv}/` and `…/preprints/?page[size]=1` · retrieved 2026-09-01. Provider descriptions,
+inarxiv}/` and `…/preprints/?page[size]=1` · retrieved 2026-09-01. Provider descriptions,
   `allow_submissions`, `reviews_workflow`, advisory boards, and `links.meta.total` counts
   (479 / 298 / 121 / 15,987).
 - **S6** — Live reachability probes with the `AGENTS.md` UA ladder, plus `openssl s_client` ·

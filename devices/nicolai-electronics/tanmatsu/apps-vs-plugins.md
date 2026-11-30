@@ -1,7 +1,7 @@
 # Apps vs plugins — how each is built
 
 > Two different build systems, two different runtime models. Which you want depends on whether you are
-> *replacing* the launcher or *extending* it.
+> _replacing_ the launcher or _extending_ it.
 > Snapshot **2026-08-24**. Read from the plugin SDK, the app template, and two working community plugins.
 > **Nothing was compiled** — no ESP-IDF toolchain in this environment.
 
@@ -9,19 +9,19 @@
 
 ## The short version
 
-| | **App** | **Plugin (AppFS extension)** |
-|---|---|---|
-| What it is | A **complete ESP-IDF firmware** | A **dynamically-loaded ELF shared object** |
-| Build system | Standard `idf.py build` | **Custom CMake + toolchain file**, not `idf.py` |
-| Output | `.bin` firmware image | **`.plugin`** (ELF, `-shared`) |
-| Runs | **Instead of** the launcher — the launcher exits | **Inside** the launcher process |
-| Loader | AppFS bootloader modification | **kbelf** ELF loader, into PSRAM |
-| Entry | `app_main()` | `TANMATSU_PLUGIN_REGISTER(entry)` |
-| Manifest | `metadata.json` | `metadata.json` **+ `plugin.json`** |
-| Installed to | `/int/apps` or `/sd/apps` | `/int/plugins` or `/sd/plugins` |
-| Concurrency | One at a time | **Up to 32 loaded** (`PLUGIN_MAX_LOADED`) |
-| Access to hardware | Full ESP-IDF | Only the **~40 `asp_*` APIs** |
-| Availability | Stable, all targets | **`default n`**, ESP32-P4 only |
+|                    | **App**                                          | **Plugin (AppFS extension)**                    |
+| ------------------ | ------------------------------------------------ | ----------------------------------------------- |
+| What it is         | A **complete ESP-IDF firmware**                  | A **dynamically-loaded ELF shared object**      |
+| Build system       | Standard `idf.py build`                          | **Custom CMake + toolchain file**, not `idf.py` |
+| Output             | `.bin` firmware image                            | **`.plugin`** (ELF, `-shared`)                  |
+| Runs               | **Instead of** the launcher — the launcher exits | **Inside** the launcher process                 |
+| Loader             | AppFS bootloader modification                    | **kbelf** ELF loader, into PSRAM                |
+| Entry              | `app_main()`                                     | `TANMATSU_PLUGIN_REGISTER(entry)`               |
+| Manifest           | `metadata.json`                                  | `metadata.json` **+ `plugin.json`**             |
+| Installed to       | `/int/apps` or `/sd/apps`                        | `/int/plugins` or `/sd/plugins`                 |
+| Concurrency        | One at a time                                    | **Up to 32 loaded** (`PLUGIN_MAX_LOADED`)       |
+| Access to hardware | Full ESP-IDF                                     | Only the **~40 `asp_*` APIs**                   |
+| Availability       | Stable, all targets                              | **`default n`**, ESP32-P4 only                  |
 
 ---
 
@@ -114,7 +114,7 @@ make
 # -> build/my-plugin.plugin
 ```
 
-`IDF_PATH` must still be set, but only so the toolchain file can *locate the RISC-V compiler*. ESP-IDF itself is not used as a build system.
+`IDF_PATH` must still be set, but only so the toolchain file can _locate the RISC-V compiler_. ESP-IDF itself is not used as a build system.
 
 > Status: **`reported-working`** — taken from the SDK README and two working community plugins. Not executed here.
 
@@ -132,14 +132,14 @@ set(PLUGIN_LINK_FLAGS "-shared -nostdlib -Wl,--gc-sections -Wl,--no-undefined")
 
 The consequential flags:
 
-| Flag | Why it matters |
-|---|---|
-| **`-fPIC`** | Position-independent — the plugin is relocated into PSRAM at load time |
-| **`-shared`** | Produces a shared object, not an executable |
-| **`-nostdlib`** | **No C standard library.** You get the `asp_*` host APIs and nothing else |
-| **`--no-undefined`** | Link fails if you reference a symbol the host does not export — a useful early error |
-| `-Os` | Optimise for size |
-| `rv32imafc` / `ilp32f` | ESP32-P4 with hardware float; must match the host ABI |
+| Flag                   | Why it matters                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| **`-fPIC`**            | Position-independent — the plugin is relocated into PSRAM at load time               |
+| **`-shared`**          | Produces a shared object, not an executable                                          |
+| **`-nostdlib`**        | **No C standard library.** You get the `asp_*` host APIs and nothing else            |
+| **`--no-undefined`**   | Link fails if you reference a symbol the host does not export — a useful early error |
+| `-Os`                  | Optimise for size                                                                    |
+| `rv32imafc` / `ilp32f` | ESP32-P4 with hardware float; must match the host ABI                                |
 
 **`-nostdlib` is the big constraint.** No `malloc`, no `printf`, no `memcpy` unless the host exports it. That is what `lib/libplugin_stubs.c` and the `asp_*` API surface exist to replace — see [`software-architecture.md` §4](software-architecture.md).
 
@@ -163,7 +163,7 @@ SECTIONS
 }
 ```
 
-Its own comment states plugins *"are loaded into PSRAM at runtime by the kbelf loader"*. The `.plugin_info` section must be first because that is where the host reads the `plugin_registration_t` (magic `0x544D5350`, `"TMSP"`) to identify and version-check the plugin before running any of its code.
+Its own comment states plugins _"are loaded into PSRAM at runtime by the kbelf loader"_. The `.plugin_info` section must be first because that is where the host reads the `plugin_registration_t` (magic `0x544D5350`, `"TMSP"`) to identify and version-check the plugin before running any of its code.
 
 ---
 
@@ -194,21 +194,21 @@ at.cavac.startup/
 
 ```json
 {
-    "type": "service",
-    "api_version": 2,
-    "permissions": ["audio", "storage"],
-    "autostart": false
+  "type": "service",
+  "api_version": 2,
+  "permissions": ["audio", "storage"],
+  "autostart": false
 }
 ```
 
 Four fields, none documented on the vendor site:
 
-| Field | Meaning |
-|---|---|
-| `type` | `menu` \| `service` \| `hook` — matches `PLUGIN_TYPE_*` |
-| **`api_version`** | Plugin API major version. The host **rejects mismatches** |
+| Field             | Meaning                                                        |
+| ----------------- | -------------------------------------------------------------- |
+| `type`            | `menu` \| `service` \| `hook` — matches `PLUGIN_TYPE_*`        |
+| **`api_version`** | Plugin API major version. The host **rejects mismatches**      |
 | **`permissions`** | ⚠ **A permission model exists** — here `["audio", "storage"]` |
-| `autostart` | Load at boot without user action |
+| `autostart`       | Load at boot without user action                               |
 
 The **`permissions` array is notable**: nothing in `PLUGINAPIS.md` describes it, and it is the only capability-gating mechanism seen anywhere in the Tanmatsu software stack. Whether it is enforced or merely declarative was **not determined** — the plugin manager source was not traced that far.
 
@@ -245,7 +245,7 @@ There is also an `apprepo` target that assembles the exact folder layout for a p
 
 **Write an app** if you need the whole machine — an emulator, a game, anything doing sustained graphics or wanting full ESP-IDF. You get everything and you owe nothing to the launcher.
 
-**Write a plugin** if you want to *extend* the launcher: add a menu entry, run a background service, react to Wi-Fi/USB/SD/power events, or add a status-bar widget. The launcher keeps running, your code coexists with up to 31 others, and users do not leave the UI.
+**Write a plugin** if you want to _extend_ the launcher: add a menu entry, run a background service, react to Wi-Fi/USB/SD/power events, or add a status-bar widget. The launcher keeps running, your code coexists with up to 31 others, and users do not leave the UI.
 
 **Practical caveats for plugins:**
 
@@ -261,10 +261,10 @@ There is also an `apprepo` target that assembles the exact folder layout for a p
 
 Two community plugins, both retained in the archive:
 
-| Plugin | Type | Notes |
-|---|---|---|
+| Plugin                                                                                                            | Type      | Notes                                                                     |
+| ----------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------- |
 | [`nullislandspace/tanmatsu-plugin-startup`](https://github.com/nullislandspace/tanmatsu-plugin-startup) `3857321` | `service` | Boot logo + sound. Vendors `minimp3.h`; permissions `["audio","storage"]` |
-| [`nullislandspace/tanmatsu-plugin-turret`](https://github.com/nullislandspace/tanmatsu-plugin-turret) `a1d223c` | — | Companion example |
+| [`nullislandspace/tanmatsu-plugin-turret`](https://github.com/nullislandspace/tanmatsu-plugin-turret) `a1d223c`   | —         | Companion example                                                         |
 
 Both use the SDK by **relative path** (`../tanmatsu-launcher/tools/plugin-sdk`), i.e. they expect the launcher checked out beside them. There is no released standalone SDK package.
 
@@ -286,8 +286,8 @@ prepare_device_for_app_launch();
 esp_restart();
 ```
 
-**Launching an app reboots the ESP32-P4.** `appfsBootSelect()` records which AppFS entry the *modified
-bootloader* should jump to on the next boot, then the launcher shuts down cleanly and calls
+**Launching an app reboots the ESP32-P4.** `appfsBootSelect()` records which AppFS entry the _modified
+bootloader_ should jump to on the next boot, then the launcher shuts down cleanly and calls
 `esp_restart()`. The bootloader then starts your binary instead of the launcher.
 
 Three details worth noting:
@@ -310,7 +310,7 @@ esp_restart();
 ```
 
 This resolves the open question about the `interpreter` / `script` metadata keys. A script app names
-an **interpreter by slug**; the launcher ensures *that interpreter* is resident in AppFS, then boots it
+an **interpreter by slug**; the launcher ensures _that interpreter_ is resident in AppFS, then boots it
 with **the script's path as the argument**. So MicroPython scripts run by booting the MicroPython
 binary and pointing it at your `.py`.
 
@@ -324,11 +324,11 @@ Gated on `CONFIG_ENABLE_LAUNCHERPLUGINS`. **No reboot** — loaded in-process vi
 
 ### Summary
 
-| Type | Reboots? | Needs compiler? | Runtime |
-|---|---|---|---|
-| `appfs` | **Yes** | Yes (ESP-IDF) | Owns the machine |
-| `interpreter`/`script` | **Yes** (boots the interpreter) | **No** | Inside the interpreter |
-| `elf` (plugin) | **No** | Yes (plugin SDK) | Inside the launcher |
+| Type                   | Reboots?                        | Needs compiler?  | Runtime                |
+| ---------------------- | ------------------------------- | ---------------- | ---------------------- |
+| `appfs`                | **Yes**                         | Yes (ESP-IDF)    | Owns the machine       |
+| `interpreter`/`script` | **Yes** (boots the interpreter) | **No**           | Inside the interpreter |
+| `elf` (plugin)         | **No**                          | Yes (plugin SDK) | Inside the launcher    |
 
 ---
 
@@ -336,17 +336,17 @@ Gated on `CONFIG_ENABLE_LAUNCHERPLUGINS`. **No reboot** — loaded in-process vi
 
 A frequent question: if I already have a firmware binary, what is different about "installing an app"?
 
-**Nothing, structurally.** An AppFS app *is* an ordinary ESP32-P4 firmware image. The difference is
+**Nothing, structurally.** An AppFS app _is_ an ordinary ESP32-P4 firmware image. The difference is
 only **where it is stored and who starts it**:
 
-| | Flashed firmware | AppFS app |
-|---|---|---|
-| Location | `ota_0` at `0x20000` | AppFS partition at `0x420000` |
-| Written by | `esptool` over USB, device in bootloader | Launcher, BadgeLink, or file copy |
-| Started by | ROM → 2nd-stage bootloader | ROM → **AppFS-patched bootloader** → selected entry |
-| Replaces | **The launcher itself** | Nothing — launcher remains at `ota_0` |
-| Requires | Physical bootloader entry | Nothing; done from the UI |
-| Reversible | Reflash the launcher | Pick a different app, or reboot |
+|            | Flashed firmware                         | AppFS app                                           |
+| ---------- | ---------------------------------------- | --------------------------------------------------- |
+| Location   | `ota_0` at `0x20000`                     | AppFS partition at `0x420000`                       |
+| Written by | `esptool` over USB, device in bootloader | Launcher, BadgeLink, or file copy                   |
+| Started by | ROM → 2nd-stage bootloader               | ROM → **AppFS-patched bootloader** → selected entry |
+| Replaces   | **The launcher itself**                  | Nothing — launcher remains at `ota_0`               |
+| Requires   | Physical bootloader entry                | Nothing; done from the UI                           |
+| Reversible | Reflash the launcher                     | Pick a different app, or reboot                     |
 
 So to run a custom binary you have **two routes**:
 
@@ -368,22 +368,21 @@ menu and BadgeLink until you reflash it ([`development.md` §3](development.md))
 
 ## 10. Gaps
 
-| Question | Status |
-|---|---|
-| Is `plugin.json` `permissions` enforced? | **RESOLVED: no.** `parse_plugin_metadata()` reads only `type`. `permissions`, `api_version` and `autostart` are **not parsed from `plugin.json` at all** — see §11 |
-| Is `badgefs` documented anywhere? | **No** — found only in a community Makefile |
-| Does the SDK work standalone? | **No** — examples reference it by relative path into a launcher checkout |
-| SDK README says **ESP-IDF v5.x**; launcher needs **6.0.2** | ⚠ **Inconsistent** — the SDK only needs the toolchain, so v5.x may genuinely suffice, but this is untested |
-| Are `elf`/`script`/`interpreter` app types functional? | **RESOLVED** — all three are implemented. `elf` = plugins; `interpreter`/`script` boot an interpreter with the script path as argument. See §8 |
-| Neither plugin was compiled | No toolchain here; **all build claims are `reported-working` or `inferred`** |
+| Question                                                   | Status                                                                                                                                                             |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Is `plugin.json` `permissions` enforced?                   | **RESOLVED: no.** `parse_plugin_metadata()` reads only `type`. `permissions`, `api_version` and `autostart` are **not parsed from `plugin.json` at all** — see §11 |
+| Is `badgefs` documented anywhere?                          | **No** — found only in a community Makefile                                                                                                                        |
+| Does the SDK work standalone?                              | **No** — examples reference it by relative path into a launcher checkout                                                                                           |
+| SDK README says **ESP-IDF v5.x**; launcher needs **6.0.2** | ⚠ **Inconsistent** — the SDK only needs the toolchain, so v5.x may genuinely suffice, but this is untested                                                        |
+| Are `elf`/`script`/`interpreter` app types functional?     | **RESOLVED** — all three are implemented. `elf` = plugins; `interpreter`/`script` boot an interpreter with the script path as argument. See §8                     |
+| Neither plugin was compiled                                | No toolchain here; **all build claims are `reported-working` or `inferred`**                                                                                       |
 
 ## Related
 
 - [`software-architecture.md`](software-architecture.md) — plugin API surface, app tiering, launcher internals
 - [`badgelink-and-appfs.md`](badgelink-and-appfs.md) — the protocol behind `badgefs`
 - [`software-and-apps.md`](software-and-apps.md) — the app repository and `metadata.json` schema
-- [`development.md`](development.md) — toolchain setup ⚠ *(documents ESP-IDF 5.x; launcher needs 6.0.2)*
-
+- [`development.md`](development.md) — toolchain setup ⚠ _(documents ESP-IDF 5.x; launcher needs 6.0.2)_
 
 ---
 
@@ -407,15 +406,15 @@ Traced through [`main/plugin_manager.c`](https://github.com/Nicolai-Electronics/
 anywhere in the launcher.** A plugin has whatever access the `asp_*` API surface gives it, regardless
 of what it declares. Treat the field as aspirational.
 
-### What *is* validated — all from the ELF, not the JSON
+### What _is_ validated — all from the ELF, not the JSON
 
 At load time (`plugin_manager_load`):
 
 1. **kbelf loads the ELF** — `kbelf_dyn_create` → `kbelf_dyn_set_exec` → `kbelf_dyn_load`.
 2. **Magic check:** `reg->magic != TANMATSU_PLUGIN_MAGIC` (`0x544D5350`, `"TMSP"`) → reject.
 3. **Struct-size check:** `reg->struct_size > sizeof(plugin_registration_t)` → reject, with the
-   comment that a larger struct means *"the plugin embeds entry-point fields past"* what this launcher
-   knows, so calling them would jump *"into garbage"*. A **smaller** struct is accepted.
+   comment that a larger struct means _"the plugin embeds entry-point fields past"_ what this launcher
+   knows, so calling them would jump _"into garbage"_. A **smaller** struct is accepted.
 4. **API major version:** taken from `get_info()` **inside the ELF**, not the JSON:
    ```c
    uint32_t plugin_major = (info->api_version >> 16) & 0xFF;
@@ -435,7 +434,7 @@ order at shutdown.
 ### Security summary
 
 The loader defends against **the wrong file** and **the wrong API version**. It does **not** defend
-against a *malicious* plugin: no signing, no sandbox, no permissions, and plugins run in-process with
+against a _malicious_ plugin: no signing, no sandbox, no permissions, and plugins run in-process with
 `asp_plugin_input_inject` able to synthesise input. Consistent with the rest of the platform
 ([`badgelink-and-appfs.md` §9](badgelink-and-appfs.md)) — reasonable for a hacker badge, not a
 trust boundary.

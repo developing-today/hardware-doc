@@ -10,11 +10,11 @@ Companion to the [Jadard JD9365 component record](README.md). Everything here is
 
 ## Evidence labelling
 
-| Marker | Meaning |
-|---|---|
-| **[DOC]** | Jadard datasheet, with section/page reference. Authoritative |
+| Marker    | Meaning                                                                                                                 |
+| --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **[DOC]** | Jadard datasheet, with section/page reference. Authoritative                                                            |
 | **[SRC]** | Driver source: Waveshare vendor demo, Espressif `esp_lcd_jd9365` v2.0.1, or mainline Linux `panel-jadard-jd9365da-h3.c` |
-| **[INF]** | Inference from structure or correlation. **Not** stated by any source |
+| **[INF]** | Inference from structure or correlation. **Not** stated by any source                                                   |
 
 ---
 
@@ -43,17 +43,17 @@ P1_R54h=0x01
   REGW R54h=0x01; )
 ```
 
-i.e. `Pn_Rxxh` = page *n*, register *xx*, implemented as a write of *n* to `E0h` then a page-local write. This is the only place the public document uses the notation, and the only paged register it names.
+i.e. `Pn_Rxxh` = page _n_, register _xx_, implemented as a write of _n_ to `E0h` then a page-local write. This is the only place the public document uses the notation, and the only paged register it names.
 
 ### 2.2 Pages seen in public code
 
-| Page | Contents | Evidence |
-|---:|---|---|
-| `0x00` | **Standard DCS command set.** `SLPOUT`, `DISPON`, `MADCTL`, `COLMOD`, `TEON`, plus the `E1/E2/E3/80` unlock | **[DOC]** §10 for the DCS set; **[SRC]** for the unlock |
-| `0x01` | **Power, VCOM, gate/source levels, gamma tables, resolution select.** The largest block | **[SRC]**; **[DOC]** names only `R54h` (deep standby) |
-| `0x02` | **GIP / gate-in-panel scan timing.** Two sub-blocks: `0x00`–`0x57` (per-stage waveform mapping) and `0x58`–`0x78` (GIP control) | **[SRC]** |
-| `0x04` | Additional chip control. Espressif's default table writes `0x00, 0x02, 0x09, 0x0E, 0x36` here | **[SRC]** |
-| `0x03` | Not used by any public table inspected | **[SRC]** (absence) |
+|   Page | Contents                                                                                                                        | Evidence                                                |
+| -----: | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `0x00` | **Standard DCS command set.** `SLPOUT`, `DISPON`, `MADCTL`, `COLMOD`, `TEON`, plus the `E1/E2/E3/80` unlock                     | **[DOC]** §10 for the DCS set; **[SRC]** for the unlock |
+| `0x01` | **Power, VCOM, gate/source levels, gamma tables, resolution select.** The largest block                                         | **[SRC]**; **[DOC]** names only `R54h` (deep standby)   |
+| `0x02` | **GIP / gate-in-panel scan timing.** Two sub-blocks: `0x00`–`0x57` (per-stage waveform mapping) and `0x58`–`0x78` (GIP control) | **[SRC]**                                               |
+| `0x04` | Additional chip control. Espressif's default table writes `0x00, 0x02, 0x09, 0x0E, 0x36` here                                   | **[SRC]**                                               |
+| `0x03` | Not used by any public table inspected                                                                                          | **[SRC]** (absence)                                     |
 
 Espressif's driver names page 0 explicitly: `#define JD9365_CMD_PAGE (0xE0)`, `#define JD9365_PAGE_USER (0x00)` **[SRC]**.
 
@@ -71,7 +71,7 @@ if ((init_cmds[i].cmd == JD9365_CMD_PAGE) && (init_cmds[i].data_bytes > 0)) {
 // ...and the MADCTL/COLMOD "already used" check only fires when is_user_set
 ```
 
-The proof that this matters is in Espressif's own default init table, which writes **`{0x36, 0x59}` on page 4** **[SRC]**. Without the guard, a naive walker would parse that as `MADCTL = 0x59`, cache it as the panel's rotation state, and emit a spurious *"The 36h command has been used and will be overwritten"* warning. **If you write your own init walker, replicate the guard.**
+The proof that this matters is in Espressif's own default init table, which writes **`{0x36, 0x59}` on page 4** **[SRC]**. Without the guard, a naive walker would parse that as `MADCTL = 0x59`, cache it as the panel's rotation state, and emit a spurious _"The 36h command has been used and will be overwritten"_ warning. **If you write your own init walker, replicate the guard.**
 
 ---
 
@@ -97,31 +97,31 @@ Every public init table — Waveshare's, Espressif's default, and all 13 in main
 
 Structure of Waveshare's ~250-entry table **[SRC]** (`06_displaypanel_3.4inch/main/test_esp_lcd_jd9365.c`). The 4C table is byte-identical except for one register — see [README §5](README.md#5--register-0x40--what-it-actually-is).
 
-| Order | Page | Registers | What it configures | Evidence |
-|---:|---:|---|---|---|
-| 1 | `0x00` | `E1 E2 E3 80` | Unlock. §3 | **[SRC]** |
-| 2 | `0x01` | `00 01 03 04` | VCOM / initial power | **[INF]** by position |
-| 3 | `0x01` | `17–1C` | VGH/VGL and gate-level setup (`18=D0`, `1B=D0`) | **[INF]** |
-| 4 | `0x01` | `24 35 37` | Panel control; `37` plausibly SS/GS/BGR-type flags (`0x09` on both Waveshare panels, `0x19` on many 800×1280 panels) | **[INF]** |
-| 5 | `0x01` | `38–3F` | Frame/timing tunables (`3C=78`, `3D/3E/3F=FF`) | **[INF]** |
-| 6 | `0x01` | **`40`** | **Horizontal resolution select.** `0x00` on 3.4C, `0x04` on 4C — [README §5](README.md#5--register-0x40--what-it-actually-is) | **[INF]**, strongly evidenced |
-| 7 | `0x01` | `41–45` | Resolution-adjacent block (`41=0x64` on both Waveshare panels; `0xA0` on the 800×1280 family, `0xC8` on a 600×1600 panel) | **[INF]** |
-| 8 | `0x01` | `55 57 59 5A 5B` | Power/charge-pump control | **[INF]** |
-| 9 | `0x01` | **`5D–6F`** | **Positive gamma, 19 entries** (`5D=7F` … `6F=0F`) | **[INF]** |
-| 10 | `0x01` | **`70–82`** | **Negative gamma, 19 entries** — mirrors the positive table exactly | **[INF]** |
-| 11 | `0x02` | `00–57` | **GIP stage mapping.** Values are gate-stage selectors (`0x5F` = unused/dummy, then ascending pairs). Two symmetric halves (`00–2B`, `2C–57`) = the two gate-driver sides | **[INF]** |
-| 12 | `0x02` | `58–78` | **GIP control**: clock counts, start pulses, overlap (`5B=30`, `60=30`, `64=A6`, `67=73`, `6F=88`) | **[INF]** |
-| 13 | `0x02` | `75–78` | Trailing GIP config (`75=D9`, `77=33`, `78=43`) | **[SRC]** |
-| 14 | `0x00` | `11` +120 ms | **`SLPOUT`** | **[DOC]** §10.2.16 |
-| 15 | `0x00` | `29` +20 ms | **`DISPON`** | **[DOC]** §10.2.24 |
-| 16 | `0x00` | `35` | **`TEON`** | **[DOC]** §10.2.26 |
+| Order |   Page | Registers        | What it configures                                                                                                                                                        | Evidence                      |
+| ----: | -----: | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+|     1 | `0x00` | `E1 E2 E3 80`    | Unlock. §3                                                                                                                                                                | **[SRC]**                     |
+|     2 | `0x01` | `00 01 03 04`    | VCOM / initial power                                                                                                                                                      | **[INF]** by position         |
+|     3 | `0x01` | `17–1C`          | VGH/VGL and gate-level setup (`18=D0`, `1B=D0`)                                                                                                                           | **[INF]**                     |
+|     4 | `0x01` | `24 35 37`       | Panel control; `37` plausibly SS/GS/BGR-type flags (`0x09` on both Waveshare panels, `0x19` on many 800×1280 panels)                                                      | **[INF]**                     |
+|     5 | `0x01` | `38–3F`          | Frame/timing tunables (`3C=78`, `3D/3E/3F=FF`)                                                                                                                            | **[INF]**                     |
+|     6 | `0x01` | **`40`**         | **Horizontal resolution select.** `0x00` on 3.4C, `0x04` on 4C — [README §5](README.md#5--register-0x40--what-it-actually-is)                                             | **[INF]**, strongly evidenced |
+|     7 | `0x01` | `41–45`          | Resolution-adjacent block (`41=0x64` on both Waveshare panels; `0xA0` on the 800×1280 family, `0xC8` on a 600×1600 panel)                                                 | **[INF]**                     |
+|     8 | `0x01` | `55 57 59 5A 5B` | Power/charge-pump control                                                                                                                                                 | **[INF]**                     |
+|     9 | `0x01` | **`5D–6F`**      | **Positive gamma, 19 entries** (`5D=7F` … `6F=0F`)                                                                                                                        | **[INF]**                     |
+|    10 | `0x01` | **`70–82`**      | **Negative gamma, 19 entries** — mirrors the positive table exactly                                                                                                       | **[INF]**                     |
+|    11 | `0x02` | `00–57`          | **GIP stage mapping.** Values are gate-stage selectors (`0x5F` = unused/dummy, then ascending pairs). Two symmetric halves (`00–2B`, `2C–57`) = the two gate-driver sides | **[INF]**                     |
+|    12 | `0x02` | `58–78`          | **GIP control**: clock counts, start pulses, overlap (`5B=30`, `60=30`, `64=A6`, `67=73`, `6F=88`)                                                                        | **[INF]**                     |
+|    13 | `0x02` | `75–78`          | Trailing GIP config (`75=D9`, `77=33`, `78=43`)                                                                                                                           | **[SRC]**                     |
+|    14 | `0x00` | `11` +120 ms     | **`SLPOUT`**                                                                                                                                                              | **[DOC]** §10.2.16            |
+|    15 | `0x00` | `29` +20 ms      | **`DISPON`**                                                                                                                                                              | **[DOC]** §10.2.24            |
+|    16 | `0x00` | `35`             | **`TEON`**                                                                                                                                                                | **[DOC]** §10.2.26            |
 
 ### 4.1 Notes on the structure
 
 - **Gamma tables are 19 bytes**, not the 14 that Sitronix parts use. If you are pattern-matching init tables to guess a vendor, that is a useful discriminator.
 - **The positive and negative gamma blocks are identical in length and shape**, at `5D–6F` and `70–82`.
 - **Page 2 is almost half the table.** GIP mapping is the most panel-specific part and the least portable.
-- **Note step 16:** Waveshare sends `TEON` *after* `DISPON`. Harmless; see §8.
+- **Note step 16:** Waveshare sends `TEON` _after_ `DISPON`. Harmless; see §8.
 - Espressif's default table additionally uses **page 4** (`00=0E, 02=B3, 09=60, 0E=2A, 36=59`) which Waveshare's does not **[SRC]**.
 - **[INF] warning:** every "what it configures" above for pages 1, 2 and 4 is inferred from position, value patterns and cross-panel comparison. None of it is documented. Treat it as a map for exploration, **not** as a register reference, and do not derive new register values from it.
 
@@ -131,15 +131,15 @@ Structure of Waveshare's ~250-entry table **[SRC]** (`06_displaypanel_3.4inch/ma
 
 ### 5.1 Silicon capability **[DOC]**
 
-| Property | Value | Source |
-|---|---|---|
-| DSI version | **1.1** | §3.2 |
-| D-PHY version | **1.00** | §3.2 |
-| Data lanes | up to **4** (`HS_D0P/N` … `HS_D3P/N`) plus `HS_CP/CN` clock | §4.1 block diagram, §6 |
-| Lane count select | pin `LANSEL1X` / register — "Select number for MIPI DSI data lane" | §6 |
-| Video modes | non-burst sync pulse, non-burst sync event, **burst** | §7.1.27–7.1.29 |
-| Pixel formats | packed 16-bit, packed 18-bit, loosely-packed 18-bit, **packed 24-bit** | §7.1.17–7.1.20 |
-| Virtual channels | supported; VC in `DI[7:6]` | §7.1.12 |
+| Property          | Value                                                                  | Source                 |
+| ----------------- | ---------------------------------------------------------------------- | ---------------------- |
+| DSI version       | **1.1**                                                                | §3.2                   |
+| D-PHY version     | **1.00**                                                               | §3.2                   |
+| Data lanes        | up to **4** (`HS_D0P/N` … `HS_D3P/N`) plus `HS_CP/CN` clock            | §4.1 block diagram, §6 |
+| Lane count select | pin `LANSEL1X` / register — "Select number for MIPI DSI data lane"     | §6                     |
+| Video modes       | non-burst sync pulse, non-burst sync event, **burst**                  | §7.1.27–7.1.29         |
+| Pixel formats     | packed 16-bit, packed 18-bit, loosely-packed 18-bit, **packed 24-bit** | §7.1.17–7.1.20         |
+| Virtual channels  | supported; VC in `DI[7:6]`                                             | §7.1.12                |
 
 ### 5.2 As configured on the Waveshare boards **[SRC]**
 
@@ -151,13 +151,13 @@ esp_lcd_dbi_io_config_t dbi_config = JD9365_PANEL_IO_DBI_CONFIG();
 //  .virtual_channel = 0, .lcd_cmd_bits = 8, .lcd_param_bits = 8
 ```
 
-| Parameter | 3.4C | 4C |
-|---|---|---|
-| Active | 800 × 800 | 720 × 720 |
-| H front / sync / back porch | 40 / 20 / 20 | **identical** |
-| V front / sync / back porch | 24 / 4 / 12 | **identical** |
-| Lanes / lane rate | 2 / 1500 Mbps | **identical** |
-| Pixel format | RGB888 (24 bpp) | **identical** |
+| Parameter                   | 3.4C            | 4C            |
+| --------------------------- | --------------- | ------------- |
+| Active                      | 800 × 800       | 720 × 720     |
+| H front / sync / back porch | 40 / 20 / 20    | **identical** |
+| V front / sync / back porch | 24 / 4 / 12     | **identical** |
+| Lanes / lane rate           | 2 / 1500 Mbps   | **identical** |
+| Pixel format                | RGB888 (24 bpp) | **identical** |
 
 The DPI pixel clock follows Espressif's documented relation **[SRC]**:
 
@@ -207,15 +207,15 @@ With no reset GPIO it falls back to DCS `SWRESET` (`01h`) plus 120 ms. On the Wa
 
 `jadard_prepare()` uses a longer sequence: VCCIO/VDD enable → optional LP11 hold → reset low 5 ms → high 10 ms → low 130 ms, with per-panel tunables (`lp11_before_reset`, `vcioo_to_lp11_delay_ms`, `lp11_to_reset_delay_ms`, …).
 
-**The two differ**, and the difference is real: the kernel driver carries per-panel delay overrides because some panels need LP11 on the bus *before* reset is released. Espressif's fixed sequence works on the Waveshare panels but is not universal. **[SRC]**
+**The two differ**, and the difference is real: the kernel driver carries per-panel delay overrides because some panels need LP11 on the bus _before_ reset is released. Espressif's fixed sequence works on the Waveshare panels but is not universal. **[SRC]**
 
 ### 6.3 Datasheet timings **[DOC]** §9.5.4
 
-| Symbol | Parameter | Min |
-|---|---|---:|
-| `t_discharge` | Sleep-in → deep standby | **100 ms** |
-| `t_rstlow` | Reset low pulse | **5 ms** |
-| `t_initial` | Reset high → initial setting | **10 ms** |
+| Symbol        | Parameter                    |        Min |
+| ------------- | ---------------------------- | ---------: |
+| `t_discharge` | Sleep-in → deep standby      | **100 ms** |
+| `t_rstlow`    | Reset low pulse              |   **5 ms** |
+| `t_initial`   | Reset high → initial setting |  **10 ms** |
 
 Notes in the document add "t_discharge suggested delay time over 100 ms" and "t_initial suggested delay time over 10 ms".
 
@@ -225,28 +225,28 @@ Notes in the document add "t_discharge suggested delay time over 100 ms" and "t_
 
 **[DOC]** §10.2 — the complete list the datasheet documents, all on page 0.
 
-| Cmd | Name | Cmd | Name |
-|---|---|---|---|
-| `00h` | NOP | `35h` | **TEON** — tearing effect line on |
-| `01h` | SWRESET | `36h` | **MADCTL** — memory access control |
-| `04h` | RDDIDIF — read display ID | `38h` / `39h` | IDMOFF / IDMON — idle mode |
-| `05h` | RDNUMPE — parity error count | `3Ah` | **COLMOD** — interface pixel format |
-| `06h`/`07h`/`08h` | Read red / green / blue | `3Ch` | Write memory continue |
-| `09h` | RDDST — display status | `3Eh` | RAMRDCON — read memory continue |
-| `0Ah` | RDDPM — power mode | `44h` | **TESL** — set tear scanline |
-| `0Bh` | RDDMATCDL — read MADCTL | `45h` | GETSCAN — current scanline |
-| `0Ch` | RDDCOLMOD — read COLMOD | `51h` / `52h` | WRDISBV / RDDISBV — brightness |
-| `0Dh` | Read display image mode | `53h` / `54h` | WRCTRLD / RDCTRLD — CTRL display |
-| `0Eh` | RDDSM — signal mode | `55h` / `56h` | WRCABC / RDCABC |
-| `0Fh` | RDDSDR — self-diagnostic result | `5Eh` / `5Fh` | WRCABCMB / RDCABCMB — CABC min brightness |
-| `10h` | **SLPIN** | `A1h` / `A8h` | RDDDB — read DDB start / continue |
-| `11h` | **SLPOUT** | `AAh` / `AFh` | RDFCS / RDCCS — checksums |
-| `13h` | NORON — normal mode | `DAh`/`DBh`/`DCh` | **RDID1 / RDID2 / RDID3** |
-| `20h` / `21h` | INVOFF / INVON | | |
-| `22h` / `23h` | ALLPOFF / ALLPON — all pixels off/on | | |
-| `26h` | GAMSET — gamma set | | |
-| `28h` / `29h` | **DISPOFF / DISPON** | | |
-| `34h` | TEOFF | | |
+| Cmd               | Name                                 | Cmd               | Name                                      |
+| ----------------- | ------------------------------------ | ----------------- | ----------------------------------------- |
+| `00h`             | NOP                                  | `35h`             | **TEON** — tearing effect line on         |
+| `01h`             | SWRESET                              | `36h`             | **MADCTL** — memory access control        |
+| `04h`             | RDDIDIF — read display ID            | `38h` / `39h`     | IDMOFF / IDMON — idle mode                |
+| `05h`             | RDNUMPE — parity error count         | `3Ah`             | **COLMOD** — interface pixel format       |
+| `06h`/`07h`/`08h` | Read red / green / blue              | `3Ch`             | Write memory continue                     |
+| `09h`             | RDDST — display status               | `3Eh`             | RAMRDCON — read memory continue           |
+| `0Ah`             | RDDPM — power mode                   | `44h`             | **TESL** — set tear scanline              |
+| `0Bh`             | RDDMATCDL — read MADCTL              | `45h`             | GETSCAN — current scanline                |
+| `0Ch`             | RDDCOLMOD — read COLMOD              | `51h` / `52h`     | WRDISBV / RDDISBV — brightness            |
+| `0Dh`             | Read display image mode              | `53h` / `54h`     | WRCTRLD / RDCTRLD — CTRL display          |
+| `0Eh`             | RDDSM — signal mode                  | `55h` / `56h`     | WRCABC / RDCABC                           |
+| `0Fh`             | RDDSDR — self-diagnostic result      | `5Eh` / `5Fh`     | WRCABCMB / RDCABCMB — CABC min brightness |
+| `10h`             | **SLPIN**                            | `A1h` / `A8h`     | RDDDB — read DDB start / continue         |
+| `11h`             | **SLPOUT**                           | `AAh` / `AFh`     | RDFCS / RDCCS — checksums                 |
+| `13h`             | NORON — normal mode                  | `DAh`/`DBh`/`DCh` | **RDID1 / RDID2 / RDID3**                 |
+| `20h` / `21h`     | INVOFF / INVON                       |                   |                                           |
+| `22h` / `23h`     | ALLPOFF / ALLPON — all pixels off/on |                   |                                           |
+| `26h`             | GAMSET — gamma set                   |                   |                                           |
+| `28h` / `29h`     | **DISPOFF / DISPON**                 |                   |                                           |
+| `34h`             | TEOFF                                |                   |                                           |
 
 `22h ALLPOFF` / `23h ALLPON` are handy bring-up diagnostics: if `ALLPON` whitens the panel, the DSI link, power rails and gate/source drive are all working and any fault is in your raster.
 
@@ -260,10 +260,10 @@ Notes in the document add "t_discharge suggested delay time over 100 ms" and "t_
 
 **[DOC]** §9.1 documents TE line modes and timing; §6 documents two output pins:
 
-| Pin | Function |
-|---|---|
-| `TE` | Tearing effect output, MPU interface |
-| `TE1` | TE "of each scan line" |
+| Pin   | Function                             |
+| ----- | ------------------------------------ |
+| `TE`  | Tearing effect output, MPU interface |
+| `TE1` | TE "of each scan line"               |
 
 Commands: `TEON` (`35h`), `TEOFF` (`34h`), `TESL` (`44h`, set scanline), `GETSCAN` (`45h`).
 
@@ -278,13 +278,13 @@ The most expensive mistake available on this part.
 Sending the ~250-entry table with the DSI host in **high-speed** mode costs roughly **17 ms per command**, because each write incurs an HS→LP→command→HS transition. In **low-power** mode each write costs about **25 µs**.
 
 | Mode | Per command | ~250 commands |
-|---|---:|---:|
-| HS | ~17 ms | **~3.5 s** |
-| LP | ~25 µs | **~5 ms** |
+| ---- | ----------: | ------------: |
+| HS   |      ~17 ms |    **~3.5 s** |
+| LP   |      ~25 µs |     **~5 ms** |
 
 Documented in the upstream LKML series for this panel driver (v2–v7, Jun–Jul 2024), and why mainline sets `MIPI_DSI_MODE_LPM` **[SRC]**.
 
-**Symptom if you hit it:** a multi-second stall between panel reset and first frame — *not* corruption, which makes it easy to misdiagnose as a slow boot. Espressif's DBI path sends commands before enabling HS video, so ESP32-P4 users are not normally affected; this bites ports to hosts that come up in HS.
+**Symptom if you hit it:** a multi-second stall between panel reset and first frame — _not_ corruption, which makes it easy to misdiagnose as a slow boot. Espressif's DBI path sends commands before enabling HS video, so ESP32-P4 users are not normally affected; this bites ports to hosts that come up in HS.
 
 ---
 
@@ -292,12 +292,12 @@ Documented in the upstream LKML series for this panel driver (v2–v7, Jun–Jul
 
 **[DOC]** §3.1 and §7.1.17–7.1.20.
 
-| Format | Bits | DSI packing | `COLMOD` value in `esp_lcd_jd9365` |
-|---|---:|---|---|
-| RGB565 | 16 | Packed pixel stream, 16-bit | `0x55` |
-| RGB666 | 18 | Packed **or** loosely-packed 18-bit | `0x66` |
-| **RGB888** | 24 | Packed pixel stream, 24-bit | `0x77` |
-| Idle mode | 3 | 8 colours, via `39h IDMON` | — |
+| Format     | Bits | DSI packing                         | `COLMOD` value in `esp_lcd_jd9365` |
+| ---------- | ---: | ----------------------------------- | ---------------------------------- |
+| RGB565     |   16 | Packed pixel stream, 16-bit         | `0x55`                             |
+| RGB666     |   18 | Packed **or** loosely-packed 18-bit | `0x66`                             |
+| **RGB888** |   24 | Packed pixel stream, 24-bit         | `0x77`                             |
+| Idle mode  |    3 | 8 colours, via `39h IDMON`          | —                                  |
 
 Both Waveshare boards use **RGB888** **[SRC]**. The driver derives `COLMOD` from `bits_per_pixel` and rejects anything other than 16/18/24 **[SRC]**.
 
@@ -311,22 +311,22 @@ Note the cost: at 800 × 800 × 24 bpp a single frame is **1.92 MB**, which must
 
 ### 11.1 Sequences
 
-| Transition | Steps | Timings |
-|---|---|---|
-| Power on | Rails → reset → init table → `SLPOUT` → `DISPON` | `t_rstlow` ≥ 5 ms, `t_initial` ≥ 10 ms, `SLPOUT` +120 ms |
-| Power off | `DISPOFF` (`28h`) → `SLPIN` (`10h`) → rails down | `tDISOFF` 50 ms, `tSLPIN` 100 ms, `tCMD_OFF` ≥ 1 ms, `tMIPIOFF2` ≥ 0 ms |
-| **Deep standby** | `SLPIN`, then `P1_R54h = 0x01` | `t_discharge` ≥ 100 ms. Exit **only** by hardware reset |
-| Uncontrolled power off | GAS circuit discharges the panel | Display must blank within **1 s** (§9.6) |
+| Transition             | Steps                                            | Timings                                                                 |
+| ---------------------- | ------------------------------------------------ | ----------------------------------------------------------------------- |
+| Power on               | Rails → reset → init table → `SLPOUT` → `DISPON` | `t_rstlow` ≥ 5 ms, `t_initial` ≥ 10 ms, `SLPOUT` +120 ms                |
+| Power off              | `DISPOFF` (`28h`) → `SLPIN` (`10h`) → rails down | `tDISOFF` 50 ms, `tSLPIN` 100 ms, `tCMD_OFF` ≥ 1 ms, `tMIPIOFF2` ≥ 0 ms |
+| **Deep standby**       | `SLPIN`, then `P1_R54h = 0x01`                   | `t_discharge` ≥ 100 ms. Exit **only** by hardware reset                 |
+| Uncontrolled power off | GAS circuit discharges the panel                 | Display must blank within **1 s** (§9.6)                                |
 
 ### 11.2 DC/DC arrangements
 
 Three are documented **[DOC]** §4.4, selected by `BOOSTM`:
 
-| Mode | `BOOSTM` | AVDD/AVEE | VCI / VCIP range |
-|---|---|---|---|
-| External power mode 1 | `00` | External AVDD/AVEE **and** VGH/VGL | 2.5–6.0 V |
-| External power mode 2 | `01` | External AVDD/AVEE only | 2.5–6.0 V |
-| Internal DC/DC (mode 4) | `10` | Internal, **with FP7721** under driver-IC control | 2.5–4.8 V |
+| Mode                    | `BOOSTM` | AVDD/AVEE                                         | VCI / VCIP range |
+| ----------------------- | -------- | ------------------------------------------------- | ---------------- |
+| External power mode 1   | `00`     | External AVDD/AVEE **and** VGH/VGL                | 2.5–6.0 V        |
+| External power mode 2   | `01`     | External AVDD/AVEE only                           | 2.5–6.0 V        |
+| Internal DC/DC (mode 4) | `10`     | Internal, **with FP7721** under driver-IC control | 2.5–4.8 V        |
 
 The application note adds worked circuits pairing the JD9365DA-H3 with **FP7721** and **FP7723** for six BOE panels (10.1″, 8.9″ QV089WXQ-N80-3QP0, 8″ TV080WXQ-N86, 10.5″ TT105WXB-NW0, 6.95″ TV070WSU-N40, LTPS 10.1″ TS101WXQ-NW0) **[DOC]**. **Which arrangement the Waveshare modules use is unknown** — the module is a sealed COG assembly and Waveshare publishes no panel-side schematic.
 
@@ -334,14 +334,14 @@ The application note adds worked circuits pairing the JD9365DA-H3 with **FP7721*
 
 ## 12. Conflicts and unknowns
 
-| Item | Status |
-|---|---|
+| Item                                                                       | Status                                                                                                                   |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | Reset sequence: Espressif 5/10/120 ms vs Linux 5/10/130 ms + LP11 handling | **Both work on their targets.** Not a contradiction — Linux carries per-panel overrides Espressif's fixed path lacks. §6 |
-| `0x80` = `0x01` (Waveshare, 2-lane) vs `0x03` (most others, 4-lane) | **Unexplained.** Lane-count hypothesis in §3 is **[INF]** only |
-| Page-1 `0x40` on the 3.4C (`0x00` for an 800-wide panel) | **Open anomaly.** [README §5.5](README.md#55--what-remains-genuinely-unknown--do-not-overstate-this) |
-| Meaning of any page-1/2/4 register other than `P1_R54h` | **Undocumented in public.** §4.1 |
-| Whether these panels answer `RDID1-3` | **Untested.** §7.1 |
-| Fitted JD9365 suffix | **Unconfirmed.** COG die inside a sealed module |
+| `0x80` = `0x01` (Waveshare, 2-lane) vs `0x03` (most others, 4-lane)        | **Unexplained.** Lane-count hypothesis in §3 is **[INF]** only                                                           |
+| Page-1 `0x40` on the 3.4C (`0x00` for an 800-wide panel)                   | **Open anomaly.** [README §5.5](README.md#55--what-remains-genuinely-unknown--do-not-overstate-this)                     |
+| Meaning of any page-1/2/4 register other than `P1_R54h`                    | **Undocumented in public.** §4.1                                                                                         |
+| Whether these panels answer `RDID1-3`                                      | **Untested.** §7.1                                                                                                       |
+| Fitted JD9365 suffix                                                       | **Unconfirmed.** COG die inside a sealed module                                                                          |
 
 ---
 

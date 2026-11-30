@@ -16,10 +16,10 @@ Waveshare upstream** at commit `fc4f54334d087dae440e3e9ac2bf8d809dfcfb53` (2023-
 carry ZeroWriter's own edits. Anyone rebuilding a ZeroWriter 1 from stock Waveshare sources will
 silently get different behaviour in both.
 
-| File | Nature of change | Severity |
-|---|---|---|
-| `lib/waveshare_epd/epdconfig.py` | platform-autodetect fallback + CRLF→LF | breaks import on some Pi configurations if reverted |
-| `lib/waveshare_epd/epd3in7.py` | two waveform LUTs replaced, one init delay shortened | changes display drive behaviour |
+| File                             | Nature of change                                     | Severity                                            |
+| -------------------------------- | ---------------------------------------------------- | --------------------------------------------------- |
+| `lib/waveshare_epd/epdconfig.py` | platform-autodetect fallback + CRLF→LF               | breaks import on some Pi configurations if reverted |
+| `lib/waveshare_epd/epd3in7.py`   | two waveform LUTs replaced, one init delay shortened | changes display drive behaviour                     |
 
 **Scoping caveat:** these are ZeroWriter **1** (Raspberry Pi + discrete Waveshare panel) changes.
 ZeroWriter **Ink** — the device this record documents — uses an ESP32 and a Soldered Inkplate 5
@@ -44,15 +44,15 @@ Raspberry-Pi-only product, so on any Pi where the earlier probes fail the stock 
 import rather than running.
 
 This is not hypothetical for this project: the zerowriter1 README carries a prominent warning that
-*"raspberry pi OS has changed GPIO support, so it is important you use archived versions of the
-OS"* and links issue #26. The fallback change is a hedge against exactly that class of detection
+_"raspberry pi OS has changed GPIO support, so it is important you use archived versions of the
+OS"_ and links issue #26. The fallback change is a hedge against exactly that class of detection
 failure.
 
 The file was also converted from CRLF to LF. That is cosmetic, but it means a naive `diff` against
 upstream reports the whole file as changed — normalise line endings before diffing.
 
-*Evidence status: change verified from the archived file vs. upstream. The connection to the Pi OS
-GPIO breakage is **inferred** from the project README's own warning, not stated by the author.*
+_Evidence status: change verified from the archived file vs. upstream. The connection to the Pi OS
+GPIO breakage is **inferred** from the project README's own warning, not stated by the author._
 
 ---
 
@@ -70,9 +70,9 @@ Command `0x12` is SW RESET on this controller family. Upstream waits 300 ms; Zer
 100 ms. This shaves 200 ms off every `init()`. On a typewriter that wakes, draws a line of text
 and sleeps again, init latency is felt directly by the typist.
 
-*Evidence status: change verified. Whether 100 ms is reliably sufficient across panel batches and
+_Evidence status: change verified. Whether 100 ms is reliably sufficient across panel batches and
 temperatures is **untested** — this is a plausible place for intermittent init failures if you
-inherit the patch.*
+inherit the patch._
 
 ### 2b. The LUT layout, for context
 
@@ -82,22 +82,22 @@ trailing group. In the stock tables that trailing group is `0x22,0x22,0x22,0x22,
 
 Four LUTs are defined. Only three are ever used:
 
-| LUT | Referenced by | Modified by ZeroWriter? |
-|---|---|---|
-| `lut_4Gray_GC` | `display_4Gray()`, `Clear()` (4-gray mode) | **Yes** |
-| `lut_1Gray_GC` | **nothing — dead code** | **Yes** (therefore inert) |
-| `lut_1Gray_DU` | `Clear()` (1-gray mode) | No |
-| `lut_1Gray_A2` | `display_1Gray()` | No |
+| LUT            | Referenced by                              | Modified by ZeroWriter?   |
+| -------------- | ------------------------------------------ | ------------------------- |
+| `lut_4Gray_GC` | `display_4Gray()`, `Clear()` (4-gray mode) | **Yes**                   |
+| `lut_1Gray_GC` | **nothing — dead code**                    | **Yes** (therefore inert) |
+| `lut_1Gray_DU` | `Clear()` (1-gray mode)                    | No                        |
+| `lut_1Gray_A2` | `display_1Gray()`                          | No                        |
 
 That table is the single most important fact here: **the two LUTs ZeroWriter left alone
 (`A2`, `DU`) are the ones the fast 1-bit text path actually uses.**
 
 ### 2c. `lut_4Gray_GC` — replaced
 
-| | Rows 1–5 | Row 6 | Row 7 | Rows 8–10 | Trailing group |
-|---|---|---|---|---|---|
-| **Upstream** | four populated drive rows (`2A 06 15…`, `28 06 14…`, `20 06 10…`, `14 06 28…`) then zeros | `00 02 02 0A 00 00 00 08 08 02` | `00 02 02 0A 00 00 00 00 00 00` | zeros | `22 22 22 22 22` |
-| **ZeroWriter** | row 1 = `00 02 02 0A 00 00 00 08 08 02`, rows 2–5 zeros | zeros | zeros | zeros | **`00 00 00 00 00`** |
+|                | Rows 1–5                                                                                  | Row 6                           | Row 7                           | Rows 8–10 | Trailing group       |
+| -------------- | ----------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------- | --------- | -------------------- |
+| **Upstream**   | four populated drive rows (`2A 06 15…`, `28 06 14…`, `20 06 10…`, `14 06 28…`) then zeros | `00 02 02 0A 00 00 00 08 08 02` | `00 02 02 0A 00 00 00 00 00 00` | zeros     | `22 22 22 22 22`     |
+| **ZeroWriter** | row 1 = `00 02 02 0A 00 00 00 08 08 02`, rows 2–5 zeros                                   | zeros                           | zeros                           | zeros     | **`00 00 00 00 00`** |
 
 Two things happened: the surviving row was moved to position 1, and **the trailing group was
 zeroed**.
@@ -111,11 +111,11 @@ That is consistent with ZeroWriter 1 being a **1-bit text device**: it renders t
 `display_1Gray()`/`lut_1Gray_A2`, which is untouched. Disabling the greyscale path removes a slow
 (multi-second) refresh mode that the product never wants to enter.
 
-*Evidence status: the byte-level change is **verified** from the file. The reading of the trailing
+_Evidence status: the byte-level change is **verified** from the file. The reading of the trailing
 group as frame counts, and therefore the conclusion that the 4-gray path is neutered, is
 **inferred** from the LUT structure and from the fact that every other LUT in the file keeps
 `22 22 22 22 22`. It has **not** been confirmed against the panel controller datasheet or on
-hardware. Do not treat "greyscale is disabled" as established.*
+hardware. Do not treat "greyscale is disabled" as established._
 
 ### 2d. `lut_1Gray_GC` — replaced, but dead
 
@@ -141,8 +141,8 @@ So the modified driver is for a panel the shipping product does not use. The mos
 explanation is an earlier 3.7" prototype whose edits were never reverted before the initial import
 (`epd3in7.py` first appears in zerowriter1's "Initial commit", 2023-12-13, already patched).
 
-*Evidence status: **inferred**. No commit message, issue or README text in either repository
-explains the 3.7" edits.*
+_Evidence status: **inferred**. No commit message, issue or README text in either repository
+explains the 3.7" edits._
 
 ---
 
@@ -158,8 +158,8 @@ explains the 3.7" edits.*
 
 ## Sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|---|---|
-| S1 | `zerowriter1` repository, branch `main`, commit `e476d05` | Zerowriter (Adam Wilk) | primary | repository | <https://github.com/zerowriter/zerowriter1> | 2026-08-24 | the vendored tree and its two modified files |
-| S2 | `waveshareteam/e-Paper`, commit `fc4f5433` (2023-06-12) | Waveshare | primary | repository | <https://github.com/waveshareteam/e-Paper> | 2026-08-24 | the unmodified upstream baseline |
-| S3 | zerowriter1 README GPIO/OS warning + issue #26 | Zerowriter | primary | repository | <https://github.com/zerowriter/zerowriter1/issues/26> | 2026-08-24 | context for the `epdconfig.py` fallback change |
+| ID  | Title                                                     | Publisher              | Class   | Medium     | URL                                                   | Retrieved  | Establishes                                    |
+| --- | --------------------------------------------------------- | ---------------------- | ------- | ---------- | ----------------------------------------------------- | ---------- | ---------------------------------------------- |
+| S1  | `zerowriter1` repository, branch `main`, commit `e476d05` | Zerowriter (Adam Wilk) | primary | repository | <https://github.com/zerowriter/zerowriter1>           | 2026-08-24 | the vendored tree and its two modified files   |
+| S2  | `waveshareteam/e-Paper`, commit `fc4f5433` (2023-06-12)   | Waveshare              | primary | repository | <https://github.com/waveshareteam/e-Paper>            | 2026-08-24 | the unmodified upstream baseline               |
+| S3  | zerowriter1 README GPIO/OS warning + issue #26            | Zerowriter             | primary | repository | <https://github.com/zerowriter/zerowriter1/issues/26> | 2026-08-24 | context for the `epdconfig.py` fallback change |

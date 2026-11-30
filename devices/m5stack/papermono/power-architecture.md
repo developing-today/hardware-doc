@@ -31,13 +31,13 @@ rather than the other way round.
 
 Sheet 1 tabulates them as columns. Names are the vendor's.
 
-| State | Name | What is on | Wakes on |
-|---|---|---|---|
-| **L0** | Shipping | Charger, protection, `3V3_L0` only. M5PM1 alive. | Power button, USB insertion |
-| **L1** | Standby | + `3V3_L1` — RTC and IMU powered | Power button, RTC alarm, IMU motion |
-| **L2** | DeepSleep | + `3V3_L2` — ESP32-S3, touch, NFC, keys, expander | + touch, keys, NFC, LoRa |
-| **L3A** | Core active | + e-paper rail `EPD_3V3_L3B` | — |
-| **L3B** | All active | + frontlight `BL_15V_L3B`, microSD `TF_3V3_L3B`, microphone `PDM_VDD` | — |
+| State   | Name        | What is on                                                            | Wakes on                            |
+| ------- | ----------- | --------------------------------------------------------------------- | ----------------------------------- |
+| **L0**  | Shipping    | Charger, protection, `3V3_L0` only. M5PM1 alive.                      | Power button, USB insertion         |
+| **L1**  | Standby     | + `3V3_L1` — RTC and IMU powered                                      | Power button, RTC alarm, IMU motion |
+| **L2**  | DeepSleep   | + `3V3_L2` — ESP32-S3, touch, NFC, keys, expander                     | + touch, keys, NFC, LoRa            |
+| **L3A** | Core active | + e-paper rail `EPD_3V3_L3B`                                          | —                                   |
+| **L3B** | All active  | + frontlight `BL_15V_L3B`, microSD `TF_3V3_L3B`, microphone `PDM_VDD` | —                                   |
 
 The vendor's stated transitions:
 
@@ -52,20 +52,20 @@ Sheet 1's own annotation for the button behaviour is `开机` (power on) beside
 
 ## Rails and what produces them
 
-| Rail | Source | Enable | Feeds |
-|---|---|---|---|
-| `VUSB_IN` | USB-C connector | — | input only |
-| `VBUS_L0` | battery bus after protection; tied to `VBAT_L0` through `R20` (0 Ω) | — | everything downstream |
-| `3V3_L0` | `U4` SSP7615-33DFR LDO, 400 mA | always on | M5PM1, always-on logic |
-| `3V3_L1` | `U6` SSP7615-33DFR LDO, 400 mA | `3V3_L1_EN` ← M5PM1 `LDO3V3_EN_PP` | IMU (**not** the RTC — see below) |
-| `3V3_L2` | `U10` JW5712 DC-DC, 600 mA, `L2` = 2.2 µH | `3V3_L2_EN` ← M5PM1 `DCDC3V3_EN_PP` | ESP32-S3, I²C bus pull-ups, keys, NFC sub-board |
-| `3V3_L2_LoRa` | `U9` SSP7615-33DFR LDO, 400 mA | `PYG2_LoRa_EN` ← **M5PM1 G2** | Stamp LoRa-1262 |
-| `EPD_3V3_L3B` | `U5` SSP7615-33DFR LDO, 400 mA | `PYB_EPD_EN` ← **M5IOE1 IO3** | e-paper panel |
-| `BL_15V_L3B` | `U11` AW9967 boost | `PYG3_BL_PWM` ← **M5PM1 G3**, feedback `BL_FB` | frontlight |
-| `TF_3V3_L3B` | `U8` AW35122 load switch | `PYB_TF_EN` ← M5IOE1 IO14 | microSD |
-| `TP_VDD` | `U18` AW35122 load switch | `PYB_TP_EN` ← M5IOE1 IO13 | touch controller |
-| `PDM_VDD` | `U21` AW35122 load switch | `PYB_PDM_EN` ← M5IOE1 IO12 | PDM microphone |
-| `VDD_NOR` | from `3V3_L2` domain | — | SPI NOR flash |
+| Rail          | Source                                                              | Enable                                         | Feeds                                           |
+| ------------- | ------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------- |
+| `VUSB_IN`     | USB-C connector                                                     | —                                              | input only                                      |
+| `VBUS_L0`     | battery bus after protection; tied to `VBAT_L0` through `R20` (0 Ω) | —                                              | everything downstream                           |
+| `3V3_L0`      | `U4` SSP7615-33DFR LDO, 400 mA                                      | always on                                      | M5PM1, always-on logic                          |
+| `3V3_L1`      | `U6` SSP7615-33DFR LDO, 400 mA                                      | `3V3_L1_EN` ← M5PM1 `LDO3V3_EN_PP`             | IMU (**not** the RTC — see below)               |
+| `3V3_L2`      | `U10` JW5712 DC-DC, 600 mA, `L2` = 2.2 µH                           | `3V3_L2_EN` ← M5PM1 `DCDC3V3_EN_PP`            | ESP32-S3, I²C bus pull-ups, keys, NFC sub-board |
+| `3V3_L2_LoRa` | `U9` SSP7615-33DFR LDO, 400 mA                                      | `PYG2_LoRa_EN` ← **M5PM1 G2**                  | Stamp LoRa-1262                                 |
+| `EPD_3V3_L3B` | `U5` SSP7615-33DFR LDO, 400 mA                                      | `PYB_EPD_EN` ← **M5IOE1 IO3**                  | e-paper panel                                   |
+| `BL_15V_L3B`  | `U11` AW9967 boost                                                  | `PYG3_BL_PWM` ← **M5PM1 G3**, feedback `BL_FB` | frontlight                                      |
+| `TF_3V3_L3B`  | `U8` AW35122 load switch                                            | `PYB_TF_EN` ← M5IOE1 IO14                      | microSD                                         |
+| `TP_VDD`      | `U18` AW35122 load switch                                           | `PYB_TP_EN` ← M5IOE1 IO13                      | touch controller                                |
+| `PDM_VDD`     | `U21` AW35122 load switch                                           | `PYB_PDM_EN` ← M5IOE1 IO12                     | PDM microphone                                  |
+| `VDD_NOR`     | from `3V3_L2` domain                                                | —                                              | SPI NOR flash                                   |
 
 Each switched LDO carries a 1 MΩ pulldown on its enable (`R24`, `R26`, `R23`),
 so every optional rail defaults **off** on cold power-up. That is the correct
@@ -73,7 +73,7 @@ failure mode for a battery product, and it means firmware must explicitly bring
 up the panel rail before the display will respond — a blank screen is the
 expected result of forgetting.
 
-> **Naming trap.** `VBUS_L0` is *not* USB VBUS. USB 5 V is `VUSB_IN`; `VBUS_L0`
+> **Naming trap.** `VBUS_L0` is _not_ USB VBUS. USB 5 V is `VUSB_IN`; `VBUS_L0`
 > is the internal battery/system bus, tied to `VBAT_L0` through a 0 Ω link
 > (`R20`). Reading `VBUS` as "USB power" inverts the entire tree.
 
@@ -88,7 +88,7 @@ The RX8130CE (`U16`) has `VBAT` (pin 10), `VIO` (pin 1), `VDD` (pin 8) and
 always-on rail. Its `nIRQ` pull-up (`R49`, 100 kΩ) also goes to `3V3_L0`. The
 IMU beside it genuinely is on `3V3_L1`.
 
-This is architecturally the *better* arrangement — an RTC that loses power in
+This is architecturally the _better_ arrangement — an RTC that loses power in
 shipping mode would be useless — so the block diagram is the document at fault,
 not the board. Evidence: sheet 4 rendered at 200 dpi and read directly;
 `executed-success` for the extraction, `not-tested` electrically.
@@ -131,14 +131,14 @@ USB-C  →  AW32901FCR (OVP = 5.95 V, surge protection)  →  IP2315 charger  �
   (`R4` on CC1 **and** `R14` on CC2) that advertise a plain sink, but the **IP2315's own `CC1`/`CC2`
   sense pins are unpopulated** (`R1`, `R2` marked `NC`). Combined with the
   5.95 V OVP upstream, this is a 5 V-only input; the charger's PD capability is
-  deliberately depopulated. *(Two earlier readings of this circuit disagreed —
+  deliberately depopulated. _(Two earlier readings of this circuit disagreed —
   one saw only the `NC` resistors and concluded there were no CC resistors at
-  all. Both resistor groups exist and they are on different parts.)*
+  all. Both resistor groups exist and they are on different parts.)_
 - Battery connects at `J2` (`CON2_SMD`), a **2-contact** part carrying only
   `VBAT_L0` and ground. The `100K-RNTC` thermistor is **`R15` on the mainboard**,
   at the IP2315's `NTC` pin — not inside the pack. Capacity 1150 mAh, per the vendor specification.
 
-### The charger is normally *off* the I²C bus
+### The charger is normally _off_ the I²C bus
 
 This is the board's sharpest design quirk and it is documented by M5Stack
 themselves.
@@ -187,14 +187,14 @@ all three are fixable without touching the board.
 
 ## Wake sources and how they reach the M5PM1
 
-| Source | Path | Note |
-|---|---|---|
-| Power button | `PWR_BTN` → M5PM1 `BTN_PU` | single press = on/reset, double press = off |
-| RTC RX8130CE | `nIRQ` → `PYG0_RTC_INT` → **M5PM1 G0** | alarm/timer wake from L1 |
-| IMU BMI270 | `INT1` → `PYG4_IMU_INT` → **M5PM1 G4** | motion wake from L1 |
-| Touch FT6336G | `G4_TP_INT` → ESP32-S3 GPIO4 | "touch-to-wake supported" per sheet 1; wakes from L2 |
-| Keys | `G2_KEY1`, `G3_KEY2` → ESP32-S3 | also listed as M5PM1 wake inputs on sheet 1 |
-| LoRa, NFC, microSD insert | to ESP32-S3 | sheet 1 marks LoRa, NFC and card-detect as wake-capable |
+| Source                    | Path                                   | Note                                                    |
+| ------------------------- | -------------------------------------- | ------------------------------------------------------- |
+| Power button              | `PWR_BTN` → M5PM1 `BTN_PU`             | single press = on/reset, double press = off             |
+| RTC RX8130CE              | `nIRQ` → `PYG0_RTC_INT` → **M5PM1 G0** | alarm/timer wake from L1                                |
+| IMU BMI270                | `INT1` → `PYG4_IMU_INT` → **M5PM1 G4** | motion wake from L1                                     |
+| Touch FT6336G             | `G4_TP_INT` → ESP32-S3 GPIO4           | "touch-to-wake supported" per sheet 1; wakes from L2    |
+| Keys                      | `G2_KEY1`, `G3_KEY2` → ESP32-S3        | also listed as M5PM1 wake inputs on sheet 1             |
+| LoRa, NFC, microSD insert | to ESP32-S3                            | sheet 1 marks LoRa, NFC and card-detect as wake-capable |
 
 The critical structural point is that **the RTC and IMU interrupts do not go to
 the ESP32-S3 at all.** They terminate on the power manager. That is what makes
@@ -203,14 +203,14 @@ application processor has no power.
 
 The shipped factory firmware's own log string confirms the intent and the
 polarity: `PM1 shutdown, wake by BMI270 INT1 -> PM1 G4 falling edge`. Note that
-the vendor's prose documentation describes this interrupt as *active-high*,
+the vendor's prose documentation describes this interrupt as _active-high_,
 while the code (`BMI2_INT_ACTIVE_LOW` + `WAKE_FALLING`) and the shipped binary
 both say active-low. The prose is the outlier.
 
 ## What is not established
 
 - No current or battery-life figure of any kind is published, and none was
-  measured. The state table says what is *powered*, not what it *costs*.
+  measured. The state table says what is _powered_, not what it _costs_.
 - The IP2315 charge-current programming resistor was not resolved from the
   schematic, so the 0.5 C figure rests on the sheet-1 annotation alone.
 - The `U4` (`3V3_L0`) enable net could not be read with confidence; it is drawn

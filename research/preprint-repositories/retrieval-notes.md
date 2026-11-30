@@ -5,7 +5,7 @@ Findings from probing ~120 scholarly, archival and repository hosts on **2026-09
 > **Status: MERGED into the shared crawler table on 2026-09-20.**
 > Per [`AGENTS.md`](../../AGENTS.md) rule 8, these findings now live in
 > [`ai-crawler-site-access-table.md`](../../ai-crawler-site-access-table.md) under a new
-> **Scholarly / preprint / archival** section, plus seven additions to *General retrieval tips* and
+> **Scholarly / preprint / archival** section, plus seven additions to _General retrieval tips_ and
 > a **dated correction** to that file's existing `archive.org/wayback/available` guidance, which
 > this pass disproved (see §9). The merge appended only — no existing content was restructured, and
 > concurrent unstaged work in that file was left intact.
@@ -24,16 +24,16 @@ Findings from probing ~120 scholarly, archival and repository hosts on **2026-09
 The single most reusable output of this pass. **A 403 with a characteristic body size identifies the
 blocking product**, which tells you whether to retry, switch route, or give up.
 
-| Body size | Product | Hosts observed |
-|---|---|---|
-| **~5.2–6.1 kB** | Cloudflare managed challenge (`cf-mitigated: challenge`) | `techrxiv.org` 5,620 · `authorea.com` 5,620 · `essopenarchive.org` 5,622 · `scienceopen.com` 5,602 · `chemrxiv.org` 5,595 · `africarxiv.pubpub.org` 5,583 · `alldatasheet` 5,603 · Advance/SAGE 5,388–5,623 · **`oatd.org`** (incl. `robots.txt`) · `tdx.cat` · `ethos.bl.uk/catalog*` · `graz.elsevierpure.com` |
-| ~2.1–7.8 kB | ⚠ **Anubis — but it answers HTTP 200, not 403.** See the soft-200 table below and §3 | `archive.softwareheritage.org` · `rcaap.pt` · `portal.dnb.de` · `base-search.net` · `scipost.org` · `helda.helsinki.fi` |
-| **~651 kB** | SHERPA/OpenDOAR block page | `v2.sherpa.ac.uk` 651,922 |
-| **1,337 B** | **ETH Zürich custom "Access Restricted"** — self-documenting, gives a contact address, and is **IP/provider-scoped, not UA-scoped** | `research-collection.ethz.ch`. OAI-PMH is open behind it |
-| **1,697 B** | Oasisbr "Verificando conexão" interstitial | `bdtd.ibict.br` |
-| **~370 B** | minimal 403 (not Cloudflare) | `gao.gov` |
-| **369 B** | minimal 403 | `preprints.org` |
-| **283 B** | origin UA filter | `bitsavers.org` (to `Wget/1.21.4` and default `curl`) |
+| Body size       | Product                                                                                                                             | Hosts observed                                                                                                                                                                                                                                                                                                   |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **~5.2–6.1 kB** | Cloudflare managed challenge (`cf-mitigated: challenge`)                                                                            | `techrxiv.org` 5,620 · `authorea.com` 5,620 · `essopenarchive.org` 5,622 · `scienceopen.com` 5,602 · `chemrxiv.org` 5,595 · `africarxiv.pubpub.org` 5,583 · `alldatasheet` 5,603 · Advance/SAGE 5,388–5,623 · **`oatd.org`** (incl. `robots.txt`) · `tdx.cat` · `ethos.bl.uk/catalog*` · `graz.elsevierpure.com` |
+| ~2.1–7.8 kB     | ⚠ **Anubis — but it answers HTTP 200, not 403.** See the soft-200 table below and §3                                               | `archive.softwareheritage.org` · `rcaap.pt` · `portal.dnb.de` · `base-search.net` · `scipost.org` · `helda.helsinki.fi`                                                                                                                                                                                          |
+| **~651 kB**     | SHERPA/OpenDOAR block page                                                                                                          | `v2.sherpa.ac.uk` 651,922                                                                                                                                                                                                                                                                                        |
+| **1,337 B**     | **ETH Zürich custom "Access Restricted"** — self-documenting, gives a contact address, and is **IP/provider-scoped, not UA-scoped** | `research-collection.ethz.ch`. OAI-PMH is open behind it                                                                                                                                                                                                                                                         |
+| **1,697 B**     | Oasisbr "Verificando conexão" interstitial                                                                                          | `bdtd.ibict.br`                                                                                                                                                                                                                                                                                                  |
+| **~370 B**      | minimal 403 (not Cloudflare)                                                                                                        | `gao.gov`                                                                                                                                                                                                                                                                                                        |
+| **369 B**       | minimal 403                                                                                                                         | `preprints.org`                                                                                                                                                                                                                                                                                                  |
+| **283 B**       | origin UA filter                                                                                                                    | `bitsavers.org` (to `Wget/1.21.4` and default `curl`)                                                                                                                                                                                                                                                            |
 
 **Rule: record the byte size, not just the status.** A ~5.6 kB 403 means the host is alive and
 refusing a robot; it does not mean the resource is absent.
@@ -42,21 +42,21 @@ refusing a robot; it does not mean the resource is absent.
 
 Worse than a 403, because they look like success.
 
-| Host | Behaviour |
-|---|---|
-| `osf.io` | **HTTP 200, identical 4,207-byte SPA shell for providers that do not exist.** Confirmed independently — `ecsarxiv.org`, `biohackrxiv.org`, `arabixiv.org`, `psyarxiv.com`, `osf.io/preprints/` all returned exactly 4,207 bytes |
-| `unpaywall.org` | **HTTP 200, byte-identical 1,421-byte SPA shell for every path** |
-| `eccc.weizmann.ac.il` | **HTTP 200 + 17,041 bytes** for any nonexistent path (17,032 for a bogus year) |
-| `openreview.net` | `forum?id=<real>` and `forum?id=ZZZZZZZZZZ` **both** return HTTP 200, 4,787 bytes |
-| `papers.ssrn.com/oai` | HTTP 200 "Page Cannot be Found", byte-identical to a bogus path. **SSRN has no OAI-PMH** |
-| `optimization-online.org` | ~93,500-byte themed 404 bodies — content-length useless as an existence test |
-| `iris.eecs.berkeley.edu` | **58,829-byte themed 404 for every path**, including the technical-report index. See §5 |
-| `figshare.com`, `kilthub.cmu.edu` | **HTTP 202 with a zero-byte body** to a plain GET — neither success nor a usable error |
-| `escholarship.org` | **HTTP 202 / 0 bytes** — the same non-answer on a third independent tenant |
-| `ethos.bl.uk` | **`OrderDetails.do?uin=<bogus>` returns HTTP 200 and the home page.** A link-checker reports 100% success on any legacy EThOS bibliography |
-| Google cache | **HTTP 200 with a 91,694-byte Google Search shell.** Silent-corruption hazard — the cache route is gone but returns 200 |
-| **Anubis proof-of-work** (`rcaap.pt` 4,511 · `portal.dnb.de` 4,475 · `base-search.net` 7,846 · `scipost.org` 3,903) | **HTTP 200 with a challenge body.** Re-verified 2026-09-11. Detect by `<title>Making sure you're not a bot!</title>` — *not* by status or size. `helda.helsinki.fi` serves Anubis's error page, `<title>Oh noes!</title>`, also at 200 |
-| `chinaxiv.org/abs/*` | Same 403 for real and bogus identifiers. Existence untestable. A bogus `.htm` path *does* give a true 404 |
+| Host                                                                                                                | Behaviour                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `osf.io`                                                                                                            | **HTTP 200, identical 4,207-byte SPA shell for providers that do not exist.** Confirmed independently — `ecsarxiv.org`, `biohackrxiv.org`, `arabixiv.org`, `psyarxiv.com`, `osf.io/preprints/` all returned exactly 4,207 bytes        |
+| `unpaywall.org`                                                                                                     | **HTTP 200, byte-identical 1,421-byte SPA shell for every path**                                                                                                                                                                       |
+| `eccc.weizmann.ac.il`                                                                                               | **HTTP 200 + 17,041 bytes** for any nonexistent path (17,032 for a bogus year)                                                                                                                                                         |
+| `openreview.net`                                                                                                    | `forum?id=<real>` and `forum?id=ZZZZZZZZZZ` **both** return HTTP 200, 4,787 bytes                                                                                                                                                      |
+| `papers.ssrn.com/oai`                                                                                               | HTTP 200 "Page Cannot be Found", byte-identical to a bogus path. **SSRN has no OAI-PMH**                                                                                                                                               |
+| `optimization-online.org`                                                                                           | ~93,500-byte themed 404 bodies — content-length useless as an existence test                                                                                                                                                           |
+| `iris.eecs.berkeley.edu`                                                                                            | **58,829-byte themed 404 for every path**, including the technical-report index. See §5                                                                                                                                                |
+| `figshare.com`, `kilthub.cmu.edu`                                                                                   | **HTTP 202 with a zero-byte body** to a plain GET — neither success nor a usable error                                                                                                                                                 |
+| `escholarship.org`                                                                                                  | **HTTP 202 / 0 bytes** — the same non-answer on a third independent tenant                                                                                                                                                             |
+| `ethos.bl.uk`                                                                                                       | **`OrderDetails.do?uin=<bogus>` returns HTTP 200 and the home page.** A link-checker reports 100% success on any legacy EThOS bibliography                                                                                             |
+| Google cache                                                                                                        | **HTTP 200 with a 91,694-byte Google Search shell.** Silent-corruption hazard — the cache route is gone but returns 200                                                                                                                |
+| **Anubis proof-of-work** (`rcaap.pt` 4,511 · `portal.dnb.de` 4,475 · `base-search.net` 7,846 · `scipost.org` 3,903) | **HTTP 200 with a challenge body.** Re-verified 2026-09-11. Detect by `<title>Making sure you're not a bot!</title>` — _not_ by status or size. `helda.helsinki.fi` serves Anubis's error page, `<title>Oh noes!</title>`, also at 200 |
+| `chinaxiv.org/abs/*`                                                                                                | Same 403 for real and bogus identifiers. Existence untestable. A bogus `.htm` path _does_ give a true 404                                                                                                                              |
 
 **Clean, trustworthy status codes** — rare enough to be worth naming: `engrxiv.org` (22-byte 404s),
 `bitsavers.org` (280-byte 404s), `vixra.org`, and the `api.osf.io` JSON API (61-byte 404s).
@@ -76,7 +76,7 @@ and the failure mode.** The corrected picture:
    `200 200 000 000 000 200 200 000 000 000`. **A bulk fetch through a throttle window yields a
    silent mixture of retrieved and missing files, with nothing distinguishing "not archived" from
    "refused".** This is the finding most likely to corrupt a harvest.
-4. **CDX does *not* stay open.** It lives on `web.archive.org`, the same host as replay, and
+4. **CDX does _not_ stay open.** It lives on `web.archive.org`, the same host as replay, and
    degraded in both runs (`000` in refusal-mode, `503` in 429-mode). The earlier note claiming CDX
    survives while replay blocks is **wrong**.
 5. **What actually survives is the `archive.org` host.** During a live block, `wayback/available`,
@@ -85,7 +85,7 @@ and the failure mode.** The corrected picture:
    returned 200 in the same second that Googlebot and no-UA returned `000`. Sampling once would
    record a spurious "working user agent" that is really just the flapping.
 7. **Byte sizes drift day-to-day** (replay 16,004→16,006; metadata 4,438→4,437). Good for
-   recognising a *class* of response; useless for equality tests.
+   recognising a _class_ of response; useless for equality tests.
 
 **Practical rule: retry a CDX query at least twice before recording "no captures".**
 
@@ -104,17 +104,17 @@ recovery route. Caveat: undocumented endpoint, verified on one day only.
 A newer obstacle than Cloudflare. **Anubis / BotStopper** issue a JS proof-of-work challenge, and
 rotating user agents cannot help — there is no agent that is exempt.
 
-| Host | Behaviour | Way around it |
-|---|---|---|
-| `www.econstor.eu` | Website behind Anubis | **OAI-PMH wide open.** Probing only over HTTP wrongly concludes EconStor is down |
-| `cds.cern.ch` | ~~HTML and REST behind Anubis~~ — **no longer walled** as of 2026-09-11: HTTP 200, 41,946 B, real page | OAI-PMH open — 578,928 records |
-| `scipost.org` | Anubis — **HTTP 200** challenge, 3,903 B (re-verified 2026-09-11) | Crossref prefix `10.21468` — 12,558 works |
-| `base-search.net` | Anubis v1.27.0+dirty | None found. BASE's size is unverified as a result |
-| `archive.softwareheritage.org` | Anubis interstitial (4,667 B) to a browser UA | **A `curl`-style request gets JSON (1,643 B).** The ladder runs *backwards* here |
-| `web-archive.southampton.ac.uk` | HTTP **401** for real *and* bogus paths | None found. CogPrints' item count stays unverified |
-| `hprints` | Anubis wall | Open API behind it |
-| **`theses.hal.science`** (`devel`) · **`portal.dnb.de`** (1.25.0) · **`trove.nla.gov.au`** (v1.26.2) · **`helda.helsinki.fi`** (1.23.0) · **`dans.knaw.nl`** (1.25.0) | Anubis, national-library layer | Protocol change — OAI-PMH / REST |
-| **`rcaap.pt`** (v1.26.0-pre2) | Anubis — **HTTP 200** challenge, 4,511 B (re-verified 2026-09-11) | **None — the first host where the OAI-PMH escape hatch is *also* behind the wall.** The general rule below has an exception |
+| Host                                                                                                                                                                  | Behaviour                                                                                              | Way around it                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `www.econstor.eu`                                                                                                                                                     | Website behind Anubis                                                                                  | **OAI-PMH wide open.** Probing only over HTTP wrongly concludes EconStor is down                                            |
+| `cds.cern.ch`                                                                                                                                                         | ~~HTML and REST behind Anubis~~ — **no longer walled** as of 2026-09-11: HTTP 200, 41,946 B, real page | OAI-PMH open — 578,928 records                                                                                              |
+| `scipost.org`                                                                                                                                                         | Anubis — **HTTP 200** challenge, 3,903 B (re-verified 2026-09-11)                                      | Crossref prefix `10.21468` — 12,558 works                                                                                   |
+| `base-search.net`                                                                                                                                                     | Anubis v1.27.0+dirty                                                                                   | None found. BASE's size is unverified as a result                                                                           |
+| `archive.softwareheritage.org`                                                                                                                                        | Anubis interstitial (4,667 B) to a browser UA                                                          | **A `curl`-style request gets JSON (1,643 B).** The ladder runs _backwards_ here                                            |
+| `web-archive.southampton.ac.uk`                                                                                                                                       | HTTP **401** for real _and_ bogus paths                                                                | None found. CogPrints' item count stays unverified                                                                          |
+| `hprints`                                                                                                                                                             | Anubis wall                                                                                            | Open API behind it                                                                                                          |
+| **`theses.hal.science`** (`devel`) · **`portal.dnb.de`** (1.25.0) · **`trove.nla.gov.au`** (v1.26.2) · **`helda.helsinki.fi`** (1.23.0) · **`dans.knaw.nl`** (1.25.0) | Anubis, national-library layer                                                                         | Protocol change — OAI-PMH / REST                                                                                            |
+| **`rcaap.pt`** (v1.26.0-pre2)                                                                                                                                         | Anubis — **HTTP 200** challenge, 4,511 B (re-verified 2026-09-11)                                      | **None — the first host where the OAI-PMH escape hatch is _also_ behind the wall.** The general rule below has an exception |
 
 **Anubis has spread from a handful of sites to the national-library layer during this survey** — nine hosts now, versions 1.23.0 through 1.27.0. Treat it as the emerging default, not an oddity.
 
@@ -152,47 +152,47 @@ three were unreadable.
 
 Measured directly on **2026-09-01**, following redirects, Chrome 131 UA. `bytes` is the body size.
 
-| Host | Code | Bytes | Note |
-|---|---|---|---|
-| `arxiv.org` | 200 | 38,051 | |
-| `eprint.iacr.org` | 200 | 14,117 | 20/min per-path limit, see §6 |
-| `zenodo.org` | 200 | 69,556 | |
-| `hal.science` | 200 | 12,606 | default `curl` sufficient |
-| `optimization-online.org` | 200 | 98,725 | 404 bodies ~93.5 kB |
-| `engrxiv.org` | 200 | 22,323 | honest 404s |
-| `chinaxiv.org` | 200 | 104,948 | but `/abs/*` 403s all agents |
-| `jxiv.jst.go.jp` | 200 | 44,900 | |
-| `preprints.scielo.org` | 200 | 39,311 | |
-| `preprints.ru` | 200 | 27,658 | |
-| `preprints.aijr.org` | 200 | 31,101 | |
-| `researchsquare.com` | 200 | 22,147 | |
-| `qeios.com` | 200 | 411,206 | |
-| `vixra.org` | 200 | 10,486 | correct hard 404s |
-| `ssrn.com` | 200 | 70,049 | but `papers.ssrn.com` 403s everything |
-| `ideas.repec.org` | 200 | 29,872 | asks you not to scrape |
-| `econstor.eu` | 200 | 4,806 | Anubis; OAI open |
-| `biorxiv.org` | 200 | 31,863 | **429 to Chrome/curl/ClaudeBot; 200 to `WhatsApp/2.23.20.0`** |
-| `medrxiv.org` | 200 | 39,119 | |
-| `philarchive.org` | 200 | 635,810 | |
-| `philsci-archive.pitt.edu` | 200 | 45,028 | **ladder runs backwards — default `curl` beats Chrome** |
-| `lingbuzz.net` | 200 | 16,418 | **HTTP 502 for out-of-range IDs; no `HEAD`** |
-| `roa.rutgers.edu` | 200 | 6,278 | "API" is a 1,463-row XLSX |
-| `eprints.rclis.org` | 200 | 13,476 | EPrints 3.4.6 |
-| `web.ma.utexas.edu/mp_arc/` | 200 | 5,516 | frozen archive, intact |
-| `eartharxiv.org` | 200 | 11,141 | |
-| `socopen.org` | 200 | 82,394 | |
-| `indiarxiv.in` | 200 | 97,976 | relaunch, 0 records |
-| `osf.io/preprints/` · `ecsarxiv.org` · `biohackrxiv.org` · `arabixiv.org` · `psyarxiv.com` | 200 | **4,207** | identical SPA shell — meaningless |
-| `figshare.com` | **202** | **0** | zero-byte body |
-| `techrxiv.org` | 403 | 5,620 | every path except `/robots.txt` |
-| `authorea.com` | 403 | 5,620 | |
-| `scienceopen.com` | 403 | 5,602 | |
-| `chemrxiv.org` | 403 | 5,595 | |
-| `essopenarchive.org` | 403 | 5,622 | |
-| `africarxiv.pubpub.org` | 403 | 5,583 | block page **differs by agent** — ChatGPT-User got 25 B |
-| `preprints.org` | 403 | 369 | |
-| `synthical.com` | **000** | 0 | DNS resolves `162.55.17.19`; TCP :443 and :80 both time out |
-| `cogprints.org` | **000** | 0 | **TLS SAN mismatch** (cert is `CN=web-archive.southampton.ac.uk`). ⚠ **The plain-HTTP recovery route has since degraded** — on 2026-09-11 it 301s to Southampton and returns **HTTP 401** (7,493 B, BotStopper), not 200 |
+| Host                                                                                       | Code    | Bytes     | Note                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------ | ------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `arxiv.org`                                                                                | 200     | 38,051    |                                                                                                                                                                                                                           |
+| `eprint.iacr.org`                                                                          | 200     | 14,117    | 20/min per-path limit, see §6                                                                                                                                                                                             |
+| `zenodo.org`                                                                               | 200     | 69,556    |                                                                                                                                                                                                                           |
+| `hal.science`                                                                              | 200     | 12,606    | default `curl` sufficient                                                                                                                                                                                                 |
+| `optimization-online.org`                                                                  | 200     | 98,725    | 404 bodies ~93.5 kB                                                                                                                                                                                                       |
+| `engrxiv.org`                                                                              | 200     | 22,323    | honest 404s                                                                                                                                                                                                               |
+| `chinaxiv.org`                                                                             | 200     | 104,948   | but `/abs/*` 403s all agents                                                                                                                                                                                              |
+| `jxiv.jst.go.jp`                                                                           | 200     | 44,900    |                                                                                                                                                                                                                           |
+| `preprints.scielo.org`                                                                     | 200     | 39,311    |                                                                                                                                                                                                                           |
+| `preprints.ru`                                                                             | 200     | 27,658    |                                                                                                                                                                                                                           |
+| `preprints.aijr.org`                                                                       | 200     | 31,101    |                                                                                                                                                                                                                           |
+| `researchsquare.com`                                                                       | 200     | 22,147    |                                                                                                                                                                                                                           |
+| `qeios.com`                                                                                | 200     | 411,206   |                                                                                                                                                                                                                           |
+| `vixra.org`                                                                                | 200     | 10,486    | correct hard 404s                                                                                                                                                                                                         |
+| `ssrn.com`                                                                                 | 200     | 70,049    | but `papers.ssrn.com` 403s everything                                                                                                                                                                                     |
+| `ideas.repec.org`                                                                          | 200     | 29,872    | asks you not to scrape                                                                                                                                                                                                    |
+| `econstor.eu`                                                                              | 200     | 4,806     | Anubis; OAI open                                                                                                                                                                                                          |
+| `biorxiv.org`                                                                              | 200     | 31,863    | **429 to Chrome/curl/ClaudeBot; 200 to `WhatsApp/2.23.20.0`**                                                                                                                                                             |
+| `medrxiv.org`                                                                              | 200     | 39,119    |                                                                                                                                                                                                                           |
+| `philarchive.org`                                                                          | 200     | 635,810   |                                                                                                                                                                                                                           |
+| `philsci-archive.pitt.edu`                                                                 | 200     | 45,028    | **ladder runs backwards — default `curl` beats Chrome**                                                                                                                                                                   |
+| `lingbuzz.net`                                                                             | 200     | 16,418    | **HTTP 502 for out-of-range IDs; no `HEAD`**                                                                                                                                                                              |
+| `roa.rutgers.edu`                                                                          | 200     | 6,278     | "API" is a 1,463-row XLSX                                                                                                                                                                                                 |
+| `eprints.rclis.org`                                                                        | 200     | 13,476    | EPrints 3.4.6                                                                                                                                                                                                             |
+| `web.ma.utexas.edu/mp_arc/`                                                                | 200     | 5,516     | frozen archive, intact                                                                                                                                                                                                    |
+| `eartharxiv.org`                                                                           | 200     | 11,141    |                                                                                                                                                                                                                           |
+| `socopen.org`                                                                              | 200     | 82,394    |                                                                                                                                                                                                                           |
+| `indiarxiv.in`                                                                             | 200     | 97,976    | relaunch, 0 records                                                                                                                                                                                                       |
+| `osf.io/preprints/` · `ecsarxiv.org` · `biohackrxiv.org` · `arabixiv.org` · `psyarxiv.com` | 200     | **4,207** | identical SPA shell — meaningless                                                                                                                                                                                         |
+| `figshare.com`                                                                             | **202** | **0**     | zero-byte body                                                                                                                                                                                                            |
+| `techrxiv.org`                                                                             | 403     | 5,620     | every path except `/robots.txt`                                                                                                                                                                                           |
+| `authorea.com`                                                                             | 403     | 5,620     |                                                                                                                                                                                                                           |
+| `scienceopen.com`                                                                          | 403     | 5,602     |                                                                                                                                                                                                                           |
+| `chemrxiv.org`                                                                             | 403     | 5,595     |                                                                                                                                                                                                                           |
+| `essopenarchive.org`                                                                       | 403     | 5,622     |                                                                                                                                                                                                                           |
+| `africarxiv.pubpub.org`                                                                    | 403     | 5,583     | block page **differs by agent** — ChatGPT-User got 25 B                                                                                                                                                                   |
+| `preprints.org`                                                                            | 403     | 369       |                                                                                                                                                                                                                           |
+| `synthical.com`                                                                            | **000** | 0         | DNS resolves `162.55.17.19`; TCP :443 and :80 both time out                                                                                                                                                               |
+| `cogprints.org`                                                                            | **000** | 0         | **TLS SAN mismatch** (cert is `CN=web-archive.southampton.ac.uk`). ⚠ **The plain-HTTP recovery route has since degraded** — on 2026-09-11 it 301s to Southampton and returns **HTTP 401** (7,493 B, BotStopper), not 200 |
 
 **Blocking all agents tried:** `papers.ssrn.com` (including Googlebot) · `peerj.com` ·
 `hrbopenresearch.org` · `amrcopenresearch.org` · `cell.com` · `cabidigitallibrary.org` ·
@@ -217,8 +217,7 @@ size and the Wayback capture. The index is back at 200 / 122,784 B.
 
 `iris.eecs.berkeley.edu` still serves the 58,829-byte themed 404 (negative control confirmed), so it
 was a staging artefact of a migration in progress rather than a new home. The earlier note in this
-file recording `www2.eecs.berkeley.edu` as *TCP-dead* was a transient and is withdrawn.
-
+file recording `www2.eecs.berkeley.edu` as _TCP-dead_ was a transient and is withdrawn.
 
 ---
 
@@ -284,7 +283,7 @@ Not access control, but they will poison a dataset without erroring. Cross-refer
   re-derived.
 - **SSRN networks must never be summed** — 68 networks total 4,569,102 against ~1.5 M actual papers
   (≈3.0 cross-listings each).
-- **Zenodo, OSF and TechRxiv count *versions*, not works.** Measured inflation +1.6% to +50%;
+- **Zenodo, OSF and TechRxiv count _versions_, not works.** Measured inflation +1.6% to +50%;
   TechRxiv is 30,954 DOI records for 18,890 items.
 - **Unpaywall is DOI-keyed and has a measurable arXiv blind spot.** `10.1145/3079856.3080246` (the
   TPU paper) returns `oa_status: closed` with zero locations; OpenAlex agrees because it inherits
@@ -293,7 +292,7 @@ Not access control, but they will poison a dataset without erroring. Cross-refer
 - **Unpaywall's free bulk snapshot is ~21 months stale** (newest 2024-11-27, 39.2 GB). OpenAlex's S3
   snapshot is free and current.
 - **`CiteSeerX` is dead, and its negative control proves it**: every path — including `robots.txt`
-  and a deliberately bogus path — 301s to a *fixed* Wayback timestamp `20251230112235`. Following it
+  and a deliberately bogus path — 301s to a _fixed_ Wayback timestamp `20251230112235`. Following it
   returns 429.
 - **`api.biorxiv.org` returns two plausible totals in one object** — `total` (479,561, every
   version) and `count_new_papers` (348,506, distinct preprints). The obvious field is the wrong one
@@ -338,27 +337,27 @@ web.archive.org/cdx/search/cdx?url=...&output=json
   → captures 2018-05-11 … 2026-08-07, HTTP 200        # same URL, same minute
 ```
 
-**This is the worst failure mode in the whole survey**, because it fails *toward* unnecessary work
+**This is the worst failure mode in the whole survey**, because it fails _toward_ unnecessary work
 and false alarm: it tells you a document is unpreserved when it is safe. Anyone auditing link rot
 with `wayback/available` will manufacture phantom losses.
 
 **Rule: `wayback/available` is advisory only. Confirm absence with the CDX API before declaring
 anything unarchived.** Note this compounds with the throttling in §2 — CDX itself degrades under
-load, so retry twice before trusting a negative from *either*.
+load, so retry twice before trusting a negative from _either_.
 
 ### Resolved: the Torvalds thesis was never at risk
 
 Recorded in an earlier revision of this file as unarchived and needing urgent rescue. **It is fully
 preserved and byte-identical.**
 
-| Property | Value |
-|---|---|
-| URL | `cs.helsinki.fi/u/kutvonen/index_files/linus.pdf` |
-| Live size / type | **470,861 B**, `%PDF-1.3`, `Last-Modified: 2019-04-10` |
-| Live SHA-256 | `9fc48f477a9edc9592c52e912b3924da4595056b858486631d26f0f996b85714` |
-| Live SHA-1 (base32) | `ZVCIUY5JU6PJW3CN37K277F2Z4HLXYPV` |
-| Wayback CDX digest | `ZVCIUY5JU6PJW3CN37K277F2Z4HLXYPV` — **identical** |
-| Coverage | 2018-05-11 → **2026-08-07**, one digest throughout: the file has never changed |
+| Property            | Value                                                                          |
+| ------------------- | ------------------------------------------------------------------------------ |
+| URL                 | `cs.helsinki.fi/u/kutvonen/index_files/linus.pdf`                              |
+| Live size / type    | **470,861 B**, `%PDF-1.3`, `Last-Modified: 2019-04-10`                         |
+| Live SHA-256        | `9fc48f477a9edc9592c52e912b3924da4595056b858486631d26f0f996b85714`             |
+| Live SHA-1 (base32) | `ZVCIUY5JU6PJW3CN37K277F2Z4HLXYPV`                                             |
+| Wayback CDX digest  | `ZVCIUY5JU6PJW3CN37K277F2Z4HLXYPV` — **identical**                             |
+| Coverage            | 2018-05-11 → **2026-08-07**, one digest throughout: the file has never changed |
 
 The **CDX `length` field is the WARC record length, not the payload size** (422,587 / 418,490 /
 438,660 across captures of the same bytes). **Never compare `length` to a file size** — compare the
@@ -369,28 +368,28 @@ above.
 
 Despite the live series being down (§5), **all six reports have HTTP 200 Wayback captures**:
 
-| Report | Newest 200 capture |
-|---|---|
-| UCB/EECS-2011-62 | `20260505221228` |
-| UCB/EECS-2011-63 | `20250521085055` |
-| UCB/EECS-2014-54 | `20251231214818` |
-| UCB/EECS-2016-1 | `20260409151000` |
-| UCB/EECS-2016-118 | `20251115022521` |
-| UCB/EECS-2016-161 | `20220621081911` |
+| Report            | Newest 200 capture |
+| ----------------- | ------------------ |
+| UCB/EECS-2011-62  | `20260505221228`   |
+| UCB/EECS-2011-63  | `20250521085055`   |
+| UCB/EECS-2014-54  | `20251231214818`   |
+| UCB/EECS-2016-1   | `20260409151000`   |
+| UCB/EECS-2016-118 | `20251115022521`   |
+| UCB/EECS-2016-161 | `20220621081911`   |
 
 Durable form: `https://web.archive.org/web/<timestamp>/https://www2.eecs.berkeley.edu/Pubs/TechRpts/<year>/<report>.pdf`
 
 ### Remaining candidates
 
-| Candidate | Status |
-|---|---|
-| **Stanford CS/CSL technical-report index** (1,332 bytes) | **OPEN** — the only genuinely unchecked item. Verify with CDX, not `wayback/available` |
-| `web.ma.utexas.edu/mp_arc/` · `roa.rutgers.edu/info.html` · `optimization-online.org` old `DB_HTML` | Already captured |
+| Candidate                                                                                           | Status                                                                                 |
+| --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **Stanford CS/CSL technical-report index** (1,332 bytes)                                            | **OPEN** — the only genuinely unchecked item. Verify with CDX, not `wayback/available` |
+| `web.ma.utexas.edu/mp_arc/` · `roa.rutgers.edu/info.html` · `optimization-online.org` old `DB_HTML` | Already captured                                                                       |
 
 **Note on `save/` semantics:** HTTP **523** means the job was refused (throttling) and nothing was
 saved; HTTP **302** means it was accepted. Neither confirms a capture — **re-check via CDX**.
 
-**Standing finding worth propagating:** the DEC SRC/WRL/CRL research-report series survives *only*
+**Standing finding worth propagating:** the DEC SRC/WRL/CRL research-report series survives _only_
 because someone mirrored it to bitsavers in 2007 — 521 reports plus a 236,085,636-byte
 `Compaq-DEC_TRs_HPL_mirror_2007.zip`, while `hpl.hp.com` is TCP-dead. See
 [`recovering-dead-technical-sites.md`](recovering-dead-technical-sites.md). Berkeley is the same

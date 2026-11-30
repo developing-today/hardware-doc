@@ -13,21 +13,21 @@ is stated as "404" or "soft 404", that is an observed HTTP result.
 
 **The one-paragraph summary.** Semtech's documents are not on `semtech.com`. They are on a
 **Salesforce content-distribution front end** that no non-browser client has been shown to get bytes
-out of. Everything you need to *find* a document is machine-readable and easy (§3); everything you
-need to *download* one is hard (§4). **The practical answer is distributor mirrors** (§6), and the
+out of. Everything you need to _find_ a document is machine-readable and easy (§3); everything you
+need to _download_ one is hard (§4). **The practical answer is distributor mirrors** (§6), and the
 practical enumeration tool is a **1 984-entry JSON catalogue embedded in one page** (§3.2).
 
 ---
 
 ## 1. The hosts
 
-| Host | Owns | Stability |
-|---|---|---|
-| `www.semtech.com` | Product pages, the **document portal index**, `/uploads/*` marketing PDFs, sitemaps. **No datasheets.** | Stable. Returns a genuine **HTTP 404** (103 374 B HTML) for missing pages — pleasantly probeable. ⚠ One legacy subtree soft-404s (§2.3) |
-| **`semtech.my.salesforce.com`** | **Almost every technical document** — datasheets, application notes, user guides, reference designs, errata, test reports. **1 726 of 1 984 catalogue entries.** No login required | ⚠ **JavaScript/Lightning content-distribution shell.** HTTP 200 for valid *and* invalid tokens. See §4 |
-| **`semtech.my.site.com`** | **mySemtech Document Portal** — the **registration-walled** tier. 120 catalogue entries | Live. Serves a login page, HTTP 200, for valid and invalid `docId` alike |
-| ⚠ `semtech.force.com` | The **former** host of the same portal. **103 catalogue entries still point here** | ❌ **Dead.** HTTP **404 "URL No Longer Exists"** for every `docId`, valid or not. Recoverable — §5 |
-| `github.com/LoRa-Net` (= `Lora-net`) | Drivers, SDKs, stacks, LoRa Studio installer, firmware images. **30 catalogue entries link here directly** | The most reliable Semtech source there is. Prefer it for anything software |
+| Host                                 | Owns                                                                                                                                                                               | Stability                                                                                                                                |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `www.semtech.com`                    | Product pages, the **document portal index**, `/uploads/*` marketing PDFs, sitemaps. **No datasheets.**                                                                            | Stable. Returns a genuine **HTTP 404** (103 374 B HTML) for missing pages — pleasantly probeable. ⚠ One legacy subtree soft-404s (§2.3) |
+| **`semtech.my.salesforce.com`**      | **Almost every technical document** — datasheets, application notes, user guides, reference designs, errata, test reports. **1 726 of 1 984 catalogue entries.** No login required | ⚠ **JavaScript/Lightning content-distribution shell.** HTTP 200 for valid _and_ invalid tokens. See §4                                  |
+| **`semtech.my.site.com`**            | **mySemtech Document Portal** — the **registration-walled** tier. 120 catalogue entries                                                                                            | Live. Serves a login page, HTTP 200, for valid and invalid `docId` alike                                                                 |
+| ⚠ `semtech.force.com`               | The **former** host of the same portal. **103 catalogue entries still point here**                                                                                                 | ❌ **Dead.** HTTP **404 "URL No Longer Exists"** for every `docId`, valid or not. Recoverable — §5                                       |
+| `github.com/LoRa-Net` (= `Lora-net`) | Drivers, SDKs, stacks, LoRa Studio installer, firmware images. **30 catalogue entries link here directly**                                                                         | The most reliable Semtech source there is. Prefer it for anything software                                                               |
 
 Two hosts referenced by the catalogue but not worth a row: `apps.apple.com` (2) and
 `play.google.com` (1), for companion apps.
@@ -61,22 +61,22 @@ https://www.semtech.com/products/wireless-rf/<family>/<part-lowercase>
 `<family>` is **not** derivable from the part number, and this is the first thing that wastes an
 hour:
 
-| `<family>` | Marketing name | Contains |
-|---|---|---|
-| `lora-connect` | LoRa Connect™ | `sx1272 sx1276 sx1278 sx1261 sx1262 sx1268 llcc68 sx1280 sx1281` **and `lr1121`** |
-| `lora-edge` | LoRa Edge™ | `lr1110 lr1120` |
-| **`lora-plus`** | LoRa Plus™ | **`lr2012 lr2021 lr2022`** |
-| `lora-core` | LoRa Core™ | `sx1250 sx1255 sx1257 sx1258 sx1301 sx1302 sx1303 sx1308` |
-| `frequency-shift-keying-fsk` | — | `sx1211 sx1231 sx1276`-era FSK parts |
+| `<family>`                   | Marketing name | Contains                                                                          |
+| ---------------------------- | -------------- | --------------------------------------------------------------------------------- |
+| `lora-connect`               | LoRa Connect™ | `sx1272 sx1276 sx1278 sx1261 sx1262 sx1268 llcc68 sx1280 sx1281` **and `lr1121`** |
+| `lora-edge`                  | LoRa Edge™    | `lr1110 lr1120`                                                                   |
+| **`lora-plus`**              | LoRa Plus™    | **`lr2012 lr2021 lr2022`**                                                        |
+| `lora-core`                  | LoRa Core™    | `sx1250 sx1255 sx1257 sx1258 sx1301 sx1302 sx1303 sx1308`                         |
+| `frequency-shift-keying-fsk` | —              | `sx1211 sx1231 sx1276`-era FSK parts                                              |
 
 Verified 2026-09-04, with negative controls:
 
-| URL | Result |
-|---|---|
-| `…/lora-plus/lr2021` | **200**, 224 120 B |
-| `…/lora-connect/lr2021` | **404**, 106 118 B — the family is wrong, and this is the exact mistake to expect |
-| `…/lora-plus/lr9999` (**negative control**) | **404**, 106 118 B |
-| `…/lora-connect/sx1262` | **200**, 237 397 B |
+| URL                                         | Result                                                                            |
+| ------------------------------------------- | --------------------------------------------------------------------------------- |
+| `…/lora-plus/lr2021`                        | **200**, 224 120 B                                                                |
+| `…/lora-connect/lr2021`                     | **404**, 106 118 B — the family is wrong, and this is the exact mistake to expect |
+| `…/lora-plus/lr9999` (**negative control**) | **404**, 106 118 B                                                                |
+| `…/lora-connect/sx1262`                     | **200**, 237 397 B                                                                |
 
 **Evaluation-kit and shield part numbers get their own product pages** under the same family, e.g.
 `…/lora-plus/lr2021evk2xbs1`, `…/lora-connect/sx1262dvk1cas`. They are enumerated in the sitemap.
@@ -110,13 +110,13 @@ curl -sS -A "$UA_CHROME" https://www.semtech.com/sitemap-products.xml \
 
 This is the trap that produces HTML files with `.pdf` names in someone's artifact directory.
 
-| Path | Behaviour (verified 2026-09-04) |
-|---|---|
-| `/uploads/common/<file>.pdf` | ✅ Live. `PerSe_One_Pager.pdf` → **200**, 345 151 B, `application/pdf`, `%PDF` |
-| `/uploads/technology/**` | ✅ Live. `flood-prediction-112210.pdf` → **200**, 188 784 B, `%PDF` |
-| `/uploads/quality/<file>.pdf` | ✅ Live |
-| `/uploads/common/NEGATIVE_CONTROL_nope.pdf` | ✅ Honest **404**, 103 375 B HTML |
-| ⚠ **`/uploads/documents/<anything>.pdf`** | ❌ **HTTP 200 with 21 149 B of HTML titled *"Find Product Documentation"* — for every path, real or invented** |
+| Path                                        | Behaviour (verified 2026-09-04)                                                                                |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `/uploads/common/<file>.pdf`                | ✅ Live. `PerSe_One_Pager.pdf` → **200**, 345 151 B, `application/pdf`, `%PDF`                                 |
+| `/uploads/technology/**`                    | ✅ Live. `flood-prediction-112210.pdf` → **200**, 188 784 B, `%PDF`                                            |
+| `/uploads/quality/<file>.pdf`               | ✅ Live                                                                                                        |
+| `/uploads/common/NEGATIVE_CONTROL_nope.pdf` | ✅ Honest **404**, 103 375 B HTML                                                                              |
+| ⚠ **`/uploads/documents/<anything>.pdf`**  | ❌ **HTTP 200 with 21 149 B of HTML titled _"Find Product Documentation"_ — for every path, real or invented** |
 
 The `/uploads/documents/` subtree is the **retired legacy datasheet store**, now replaced by a
 search page that answers 200 to everything. Every one of these was tried and all four returned the
@@ -157,7 +157,7 @@ https://semtech.force.com/DP/DP_CommunityLogin?docId=<...>     ← DEAD, see §5
 
 ### 3.1 Per product — the product page
 
-Each product page carries a *Documents* table rendered server-side, so `curl` + `grep` works. Every
+Each product page carries a _Documents_ table rendered server-side, so `curl` + `grep` works. Every
 row is an `<a href>` to a `semtech.my.salesforce.com/sfc/p/…` URL, with a human title and a release
 date in the adjacent cells.
 
@@ -166,6 +166,7 @@ UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Ge
 curl -sS -A "$UA" 'https://www.semtech.com/products/wireless-rf/lora-plus/lr2021' \
   | grep -oE '<a[^>]+href="https://semtech\.my\.salesforce\.com/sfc/p/[^"]+"[^>]*>[^<]*</a>'
 ```
+
 `executed-success`, 2026-09-04 — 21 document links recovered for the LR2021 this way.
 
 The **Dev Kits & Shields**, **Software** and **Resources** tabs are in the same HTML, so one fetch
@@ -205,30 +206,31 @@ s = urllib.request.urlopen(req).read().decode('utf-8', 'replace')
 i = s.index('var doc_portal = ') + len('var doc_portal = ')
 catalogue, _ = json.JSONDecoder().raw_decode(s[i:])     # 1984 entries
 ```
+
 `executed-success`, 2026-09-04.
 
 **Category counts** (the document-class checklist you should run against any part):
 
-| Category | Entries |
-|---|---:|
-| Datasheets | 1 005 |
-| Application Notes | 346 |
-| User Guides | 224 |
-| Software Releases (Firmware) | 116 |
-| Reference Designs | 110 |
-| Reliability Report | 54 |
-| Product Briefs | 54 |
-| Tools & Software | 33 |
-| User Manual Hardware | 20 |
-| Design Guides | 7 |
-| *(blank)* | 7 |
-| **Errata** | **5** |
-| Technical articles/White papers | 3 |
+| Category                        | Entries |
+| ------------------------------- | ------: |
+| Datasheets                      |   1 005 |
+| Application Notes               |     346 |
+| User Guides                     |     224 |
+| Software Releases (Firmware)    |     116 |
+| Reference Designs               |     110 |
+| Reliability Report              |      54 |
+| Product Briefs                  |      54 |
+| Tools & Software                |      33 |
+| User Manual Hardware            |      20 |
+| Design Guides                   |       7 |
+| _(blank)_                       |       7 |
+| **Errata**                      |   **5** |
+| Technical articles/White papers |       3 |
 
 ⚠ **Only five Errata entries exist in the entire catalogue** — `SX1276-7-8 Errata Note` (×2),
 `SX1272 Errata Note`, `Corecell Reference design V1 … Errata note`, and one behind the login wall.
 **Do not conclude a part has no errata because none is listed.** Semtech's Gen-2 and Gen-4 errata
-live *inside the datasheet* — `DS.SX1261-2` §15 "Known Limitations" and `DS.LR20xx` §22 "Known
+live _inside the datasheet_ — `DS.SX1261-2` §15 "Known Limitations" and `DS.LR20xx` §22 "Known
 Limitations and Workarounds" — and Gen-4 workarounds additionally live in the **driver README** on
 GitHub. **The errata checklist item is satisfied by reading the datasheet's last chapters and the
 driver repo, not by looking for an errata PDF.**
@@ -238,9 +240,10 @@ driver repo, not by looking for an errata PDF.**
 `2.4 GHz Transceivers` (14), `LoRa Edge` (4).
 
 ⚠ **Three data-quality caveats**, all observed 2026-09-04:
+
 1. **Duplicate rows are normal.** `LR2021/22/12 Datasheet v2.2` appears **three times** with three
-   *different* `<recordId>/<token>` pairs — one per platform tag. Deduplicate on `Description`.
-2. **One row is malformed:** `document_entry_id: 1773` has a *description string* in its `URL`
+   _different_ `<recordId>/<token>` pairs — one per platform tag. Deduplicate on `Description`.
+2. **One row is malformed:** `document_entry_id: 1773` has a _description string_ in its `URL`
    field (`"LR1121 Module w 1x Johanson IPD fliter for 868/915 MHz…"` — Semtech's typo, not mine).
    Validate `URL.startswith('http')`.
 3. **103 rows point at the dead `semtech.force.com`** (§5.1).
@@ -248,14 +251,14 @@ driver repo, not by looking for an errata PDF.**
 ### 3.3 Per-product checklist
 
 For any Semtech part, work this list. It is derived from the catalogue's own categories plus the
-things that are *not* in the catalogue.
+things that are _not_ in the catalogue.
 
 - [ ] **Product page** under the right `<family>` (§2.1) — confirm via `sitemap-products.xml`
 - [ ] **Datasheet** — note that one datasheet often covers several parts (`DS.SX1261-2` = two parts;
       `DS.LR20xx` = **three**). Check the ordering table before quoting anything
 - [ ] **Revision history inside the datasheet**, usually p. 3. This is where silent spec changes are
       confessed
-- [ ] **Errata** → ⚠ read the datasheet's *Known Limitations* chapter **and** the driver README on
+- [ ] **Errata** → ⚠ read the datasheet's _Known Limitations_ chapter **and** the driver README on
       GitHub, not just the Errata category
 - [ ] **Application notes** — `AN1200.<nn>`; 63 distinct AN numbers appear in the catalogue.
       ⚠ Some ANs a datasheet cites are **not on the product page** (`AN1200.37` is cited by
@@ -278,10 +281,21 @@ things that are *not* in the catalogue.
 200** and **1 359 bytes** of HTML containing nothing but a self-submitting form:
 
 ```html
-<form id="postBack" name="postBack" action="/sfc/p/#E0000000JelG/a/RQ00000EZ5fu/<token>" method="POST">
-   <input type="hidden" name="compositePageName" value="E0000000JelG/a/RQ00000EZ5fu/<token>">
+<form
+  id="postBack"
+  name="postBack"
+  action="/sfc/p/#E0000000JelG/a/RQ00000EZ5fu/<token>"
+  method="POST"
+>
+  <input
+    type="hidden"
+    name="compositePageName"
+    value="E0000000JelG/a/RQ00000EZ5fu/<token>"
+  />
 </form>
-<script>document.postBack.submit()</script>
+<script>
+  document.postBack.submit();
+</script>
 ```
 
 ⚠ **Note the `#` in the form action.** Everything after it is a URL fragment, so a browser actually
@@ -309,14 +323,14 @@ $Lightning.use('forceContent:contentDistributionApp', function() {
 The real download URL is built **client-side by an Aura component** after an authenticated
 framework round-trip. Everything tried against it, `executed-failed` 2026-09-04:
 
-| Attempt | Result |
-|---|---|
-| `GET /sfc/ld/E0000000JelG/a/<rec>/<token>` | 200, **550 B**, *"Unable to Process Request — We couldn't access the content delivery"* |
-| `POST` the same with `compositePageName` | identical 550 B |
-| `…/app.js`, `…/app.js?aura.format=JSON&…`, `…/aura?r=1` under `/sfc/ld/` | identical 550 B |
+| Attempt                                                                              | Result                                                                                                                                  |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /sfc/ld/E0000000JelG/a/<rec>/<token>`                                           | 200, **550 B**, _"Unable to Process Request — We couldn't access the content delivery"_                                                 |
+| `POST` the same with `compositePageName`                                             | identical 550 B                                                                                                                         |
+| `…/app.js`, `…/app.js?aura.format=JSON&…`, `…/aura?r=1` under `/sfc/ld/`             | identical 550 B                                                                                                                         |
 | `GET /sfc/dist/version/download/?oid=00DE0000000JelG&d=/a/<rec>/<token>&asPdf=false` | **200 `application/json`, zero bytes** — the endpoint exists but wants an `ids=<ContentVersionId>` that only the Aura round-trip yields |
-| `GET /sfc/servlet.shepherd/document/download/05DRQ00000EZ5fu` | 200, 787 B of HTML |
-| `GET /sfc/p/<...>/<token>?download=1` | 200, the same 1 359 B shell |
+| `GET /sfc/servlet.shepherd/document/download/05DRQ00000EZ5fu`                        | 200, 787 B of HTML                                                                                                                      |
+| `GET /sfc/p/<...>/<token>?download=1`                                                | 200, the same 1 359 B shell                                                                                                             |
 
 **Verdict: `blocked` for automated clients.** A real browser is required. This corroborates and
 extends the finding first recorded in
@@ -341,22 +355,22 @@ one.** So:
 
 ### 4.3 What actually requires registration, exactly
 
-Two different gates, and they are frequently conflated. **The Salesforce `/sfc/p/` shell is *not* a
+Two different gates, and they are frequently conflated. **The Salesforce `/sfc/p/` shell is _not_ a
 login wall** — it needs no account, only a browser. The genuine login wall is the **mySemtech
 Document Portal** on `semtech.my.site.com`, and it covers a specific, measurable slice:
 
-| Document class | Public `/sfc/p/` | **Login-walled** |
-|---|---:|---:|
-| Datasheets | 970 | **35** |
-| Application Notes | 311 | **35** |
-| User Guides | 183 | **41** |
-| Software Releases (Firmware) | 47 | **35** *(+34 direct GitHub links)* |
-| Reference Designs | 102 | **8** |
-| **Reliability Report** | 6 | **48** ← the most-gated class by far |
-| Product Briefs | 44 | **10** |
-| User Manual Hardware | 10 | **10** |
-| Errata | 4 | **1** |
-| Tools & Software · Design Guides · White papers | 32 · 7 · 3 | 0 |
+| Document class                                  | Public `/sfc/p/` |                     **Login-walled** |
+| ----------------------------------------------- | ---------------: | -----------------------------------: |
+| Datasheets                                      |              970 |                               **35** |
+| Application Notes                               |              311 |                               **35** |
+| User Guides                                     |              183 |                               **41** |
+| Software Releases (Firmware)                    |               47 |   **35** _(+34 direct GitHub links)_ |
+| Reference Designs                               |              102 |                                **8** |
+| **Reliability Report**                          |                6 | **48** ← the most-gated class by far |
+| Product Briefs                                  |               44 |                               **10** |
+| User Manual Hardware                            |               10 |                               **10** |
+| Errata                                          |                4 |                                **1** |
+| Tools & Software · Design Guides · White papers |       32 · 7 · 3 |                                    0 |
 
 **And the finding that matters for anyone reading this guide for LoRa work:**
 
@@ -379,7 +393,7 @@ curl -sSL -A "$UA_CHROME" 'https://semtech.my.site.com/DP/DP_CommunityLogin?docI
 ```
 
 ⚠ **Both return HTTP 200 and a login page.** The two bodies differ slightly (322 432 vs 322 006 B),
-so a valid `docId` leaks *something*, but neither response distinguishes "needs login" from "does
+so a valid `docId` leaks _something_, but neither response distinguishes "needs login" from "does
 not exist". **Do not treat a 200 here as document existence either.**
 
 Registration is free but is an account-creation flow; **this pass did not create one**, so what lies
@@ -415,9 +429,9 @@ sed 's|semtech\.force\.com|semtech.my.site.com|' <<< "$URL"
 
 ### 5.2 The two dead `semtech.com` document stores
 
-| Old path | Era | Now | Recovery |
-|---|---|---|---|
-| `www.semtech.com/images/datasheet/<file>.pdf` | ~2011–2016 | ❌ gone | **Wayback.** The CDX index has hundreds of them |
+| Old path                                       | Era        | Now                    | Recovery                                                 |
+| ---------------------------------------------- | ---------- | ---------------------- | -------------------------------------------------------- |
+| `www.semtech.com/images/datasheet/<file>.pdf`  | ~2011–2016 | ❌ gone                | **Wayback.** The CDX index has hundreds of them          |
 | `www.semtech.com/uploads/documents/<file>.pdf` | ~2017–2020 | ⚠ **soft 404** (§2.3) | **Wayback**, then the catalogue for the current revision |
 
 ```bash
@@ -425,6 +439,7 @@ sed 's|semtech\.force\.com|semtech.my.site.com|' <<< "$URL"
 curl -sS "https://web.archive.org/cdx/search/cdx?url=semtech.com/*&matchType=domain\
 &output=text&fl=timestamp,original,statuscode,length&filter=mimetype:application/pdf&limit=6000"
 ```
+
 `executed-success` 2026-09-04 — 6 000 rows, including `sx1276_77_78_79.pdf` (2015-07-31, 2 378 028 B),
 `DS_SX1276-7-8-9_W_APP_V5.pdf` (2018-09-03, 1 983 317 B), `sx1276_77_78-errata.pdf`,
 `sx1272_73_errata.pdf`, `DS_SX1261-2_V1.1.pdf`, `sx1280-1.pdf`. Fetch with the `if_` modifier so
@@ -457,10 +472,10 @@ practical source for any current Semtech datasheet.** Both were verified 2026-09
 https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/<dir>/<num>_<Filename>.pdf
 ```
 
-| Probe | Result |
-|---|---|
+| Probe                                                | Result                                          |
+| ---------------------------------------------------- | ----------------------------------------------- |
 | `…/docus/8924/600_62785538.LR20xxDatasheet_V2_1.pdf` | **200**, 5 809 234 B, `application/pdf`, `%PDF` |
-| `…/docus/8924/600_00000000.NEGATIVE_CONTROL.pdf` | **404**, 3 340 B HTML |
+| `…/docus/8924/600_00000000.NEGATIVE_CONTROL.pdf`     | **404**, 3 340 B HTML                           |
 
 **No User-Agent games needed; honest 404s; correct content type.** This is the best-behaved Semtech
 mirror found. ⚠ The `<dir>` and `<num>` components are Digi-Key's opaque internal ids and are **not
@@ -475,10 +490,10 @@ https://www.mouser.com/pdfDocs/<opaque-id><Filename>.pdf
 ⚠ **Mouser blocks the ordinary browser agent on this path and serves the WhatsApp link-preview
 agent.** This is the reverse of the usual pattern:
 
-| UA | Result for `61979758LR2021_V1_1_datasheet.pdf` |
-|---|---|
-| `Mozilla/5.0 … Chrome/131.0.0.0 …` | **200**, 13 895 B, `text/html` — an *"Access Denied / captcha"* page. ⚠ **HTTP 200**, so a naive script saves it as a PDF |
-| **`WhatsApp/2.23.20.0`** | **200**, **5 158 757 B**, `application/pdf`, `%PDF` ✅ |
+| UA                                 | Result for `61979758LR2021_V1_1_datasheet.pdf`                                                                             |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `Mozilla/5.0 … Chrome/131.0.0.0 …` | **200**, 13 895 B, `text/html` — an _"Access Denied / captcha"_ page. ⚠ **HTTP 200**, so a naive script saves it as a PDF |
+| **`WhatsApp/2.23.20.0`**           | **200**, **5 158 757 B**, `application/pdf`, `%PDF` ✅                                                                     |
 
 **Negative control:** guessed filenames (`LR2021_datasheet.pdf`, `DS_LR2021_V1.0.pdf`) return
 **403**, 1 140 B. And `https://www.mouser.com/c/?q=<part>` returns the 13 895 B Access-Denied page to
@@ -488,11 +503,11 @@ agent.** This is the reverse of the usual pattern:
 
 Three sources, three revisions of the same document, on the same day:
 
-| Source | Revision | Bytes | SHA-256 (first 16) |
-|---|---|---:|---|
-| **Semtech** (canonical, `blocked`) | **v2.2, 2026-08-08** | — | — |
-| **Digi-Key** | **Rev 2.1, 13/04/26**, 243 pp | 5 809 234 | `0d9051db78b243bf` |
-| **Mouser** | **Rev 1.1, 10/14/25**, 236 pp | 5 158 757 | `926b88cbfb6434e3` |
+| Source                             | Revision                      |     Bytes | SHA-256 (first 16) |
+| ---------------------------------- | ----------------------------- | --------: | ------------------ |
+| **Semtech** (canonical, `blocked`) | **v2.2, 2026-08-08**          |         — | —                  |
+| **Digi-Key**                       | **Rev 2.1, 13/04/26**, 243 pp | 5 809 234 | `0d9051db78b243bf` |
+| **Mouser**                         | **Rev 1.1, 10/14/25**, 236 pp | 5 158 757 | `926b88cbfb6434e3` |
 
 **A distributor mirror tells you which revision that distributor's customers were designing
 against.** Keep both, name each for its source, and record which is current — the reasoning is in
@@ -517,24 +532,24 @@ File them under the **component**, name them `…-<vendor>-mirror.pdf`, and hash
 
 `www.semtech.com/products/wireless-rf/lora-connect/sx1262`, 2026-09-04:
 
-| User-Agent | Result |
-|---|---|
-| `Mozilla/5.0 … Chrome/131.0.0.0 …` | **200**, 237 397 B |
-| **`curl/8.0.1` (default)** | **200**, 237 397 B — ⚠ **no UA spoofing is needed for `semtech.com`** |
-| `…ClaudeBot/1.0; +claudebot@anthropic.com` | **200**, 237 397 B |
-| ⚠ **`WhatsApp/2.23.20.0`** | ❌ **403**, 919 B |
+| User-Agent                                 | Result                                                                 |
+| ------------------------------------------ | ---------------------------------------------------------------------- |
+| `Mozilla/5.0 … Chrome/131.0.0.0 …`         | **200**, 237 397 B                                                     |
+| **`curl/8.0.1` (default)**                 | **200**, 237 397 B — ⚠ **no UA spoofing is needed for `semtech.com`** |
+| `…ClaudeBot/1.0; +claudebot@anthropic.com` | **200**, 237 397 B                                                     |
+| ⚠ **`WhatsApp/2.23.20.0`**                | ❌ **403**, 919 B                                                      |
 
 **So `semtech.com` is the exact inverse of `mouser.com`**, and the inverse of `www.st.com` (which
 serves the WhatsApp agent and resets Chrome). There is no single agent that works everywhere. The
 rule for this vendor:
 
-| Host | Use |
-|---|---|
-| `www.semtech.com` | anything **except** WhatsApp. Default `curl` is fine |
-| `semtech.my.salesforce.com` | Chrome UA + cookie jar — and it still will not give you bytes (§4) |
-| `mm.digikey.com` | any UA |
-| **`www.mouser.com/pdfDocs/`** | **`WhatsApp/2.23.20.0`** — Chrome is blocked |
-| `api.github.com` | authenticate with `gh auth token`; UA is irrelevant |
+| Host                          | Use                                                                |
+| ----------------------------- | ------------------------------------------------------------------ |
+| `www.semtech.com`             | anything **except** WhatsApp. Default `curl` is fine               |
+| `semtech.my.salesforce.com`   | Chrome UA + cookie jar — and it still will not give you bytes (§4) |
+| `mm.digikey.com`              | any UA                                                             |
+| **`www.mouser.com/pdfDocs/`** | **`WhatsApp/2.23.20.0`** — Chrome is blocked                       |
+| `api.github.com`              | authenticate with `gh auth token`; UA is irrelevant                |
 
 Recorded in [`ai-crawler-site-access-table.md`](../../ai-crawler-site-access-table.md).
 
@@ -557,16 +572,16 @@ Then record, for every artifact:
 - **Document number and revision** — Semtech prints both in the running footer of every page, e.g.
   `LR2021/LR2022/LR2012 · Final Datasheet Rev. 2.1 · DS.LR20xx 13/04/26 · N of 243`. **Use the
   footer, not the filename** — the Digi-Key filename says `V2_1` but the footer says `Rev. 2.1`
-  *and* gives the date and the document number
+  _and_ gives the date and the document number
 - **The revision history table**, usually page 3, which is where silent spec changes are confessed
 - SHA-256, byte size, retrieval date, canonical URL **and** mirror URL
 
 ⚠ **Text-layer defects are common in Semtech PDFs and they are the quiet kind.** Two observed:
 
-| Document | Defect |
-|---|---|
-| `DS.SX1261-2` Rev 2.2 | **Figure fonts carry a uniform +31 code-point offset** — block-diagram labels extract as human-legible but *wrong* text (`-P3B¥` for `LoRa®`, `41*` for `SPI`). Body text and tables are clean |
-| `DS.LR20xx` Rev 2.1 | The **micro sign is dropped** — sleep currents extract as `A` where the page says `µA`, PA ramp times as `s` where the page says `µs`. Figures are **vector art with no text layer at all**, so pin-out diagrams and the package-marking drawing extract as bare word lists or as nothing |
+| Document              | Defect                                                                                                                                                                                                                                                                                    |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DS.SX1261-2` Rev 2.2 | **Figure fonts carry a uniform +31 code-point offset** — block-diagram labels extract as human-legible but _wrong_ text (`-P3B¥` for `LoRa®`, `41*` for `SPI`). Body text and tables are clean                                                                                           |
+| `DS.LR20xx` Rev 2.1   | The **micro sign is dropped** — sleep currents extract as `A` where the page says `µA`, PA ramp times as `s` where the page says `µs`. Figures are **vector art with no text layer at all**, so pin-out diagrams and the package-marking drawing extract as bare word lists or as nothing |
 
 **Cross-check every extracted value against the running footer and page numbering before
 transcribing, and never transcribe a figure label.**
@@ -580,10 +595,10 @@ transcribing, and never transcribe a figure label.**
   product page. ⚠ **That is a genuine conflict, not an oversight.** Record redistribution status as
   `unknown`, keep the artifact unstaged, and say so. Do not resolve it by preference.
 - **LR-FHSS is patent-encumbered.** Every datasheet covering an LR-FHSS-capable part carries a
-  notice that using Semtech's LR-FHSS software grants **no** patent rights; rights come *"by
+  notice that using Semtech's LR-FHSS software grants **no** patent rights; rights come _"by
   purchasing Semtech SX1261, SX1262, SX1268, LR1110, LR1120, LR1121, LR2012, LR2021 or LR2022
-  semiconductor devices, or their authorized counterparts"*.
-- **Bluetooth:** parts with a BLE PHY carry *"not certified or qualified Bluetooth products"*.
+  semiconductor devices, or their authorized counterparts"_.
+- **Bluetooth:** parts with a BLE PHY carry _"not certified or qualified Bluetooth products"_.
 - **Software is far more permissive than documents.** `LoRa-Net` driver repos are
   **BSD-3-Clause-Clear** (`sx126x_driver`, `llcc68_driver`, `SWDR001`, `SWL2001`, and the
   `lr20xx_driver` subtree inside `usp`), some are Apache-2.0 or MIT. ⚠ **GitHub's repo-level label
@@ -643,21 +658,21 @@ are case-insensitive) and return identical repository lists. Semtech's own pages
 
 ## 11. Parts documented using this guide
 
-| Part / family | Record |
-|---|---|
-| **LR2021** (Gen 4) | [`components/semtech/lr2021`](../../components/semtech/lr2021/README.md) |
-| LR1121 (Gen 3) | [`components/semtech/lr1121`](../../components/semtech/lr1121/README.md) |
-| LR1110 / LR1120 (Gen 3) | [`components/semtech/lr11x0`](../../components/semtech/lr11x0/README.md) |
-| SX1262 (Gen 2) | [`components/semtech/sx1262`](../../components/semtech/sx1262/README.md) — §11 of that record is what prompted this guide |
-| SX1268 (Gen 2) | [`components/semtech/sx1268`](../../components/semtech/sx1268/README.md) |
-| LLCC68 (Gen 2) | [`components/semtech/llcc68`](../../components/semtech/llcc68/README.md) |
-| SX1276 / SX127x (Gen 1) | [`components/semtech/sx1276`](../../components/semtech/sx1276/README.md) |
-| Cross-cutting | [`guides/hardware/lora-radio-generations.md`](../../guides/hardware/lora-radio-generations.md) |
+| Part / family           | Record                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **LR2021** (Gen 4)      | [`components/semtech/lr2021`](../../components/semtech/lr2021/README.md)                                                  |
+| LR1121 (Gen 3)          | [`components/semtech/lr1121`](../../components/semtech/lr1121/README.md)                                                  |
+| LR1110 / LR1120 (Gen 3) | [`components/semtech/lr11x0`](../../components/semtech/lr11x0/README.md)                                                  |
+| SX1262 (Gen 2)          | [`components/semtech/sx1262`](../../components/semtech/sx1262/README.md) — §11 of that record is what prompted this guide |
+| SX1268 (Gen 2)          | [`components/semtech/sx1268`](../../components/semtech/sx1268/README.md)                                                  |
+| LLCC68 (Gen 2)          | [`components/semtech/llcc68`](../../components/semtech/llcc68/README.md)                                                  |
+| SX1276 / SX127x (Gen 1) | [`components/semtech/sx1276`](../../components/semtech/sx1276/README.md)                                                  |
+| Cross-cutting           | [`guides/hardware/lora-radio-generations.md`](../../guides/hardware/lora-radio-generations.md)                            |
 
 ---
 
 ## 12. Change log for this guide
 
-| Date | Change |
-|---|---|
+| Date           | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **2026-09-04** | Created, during the LoRa generation-lineage pass. Everything above live-verified on this date with negative controls. New findings not previously recorded anywhere in this repository: the **embedded 1 984-entry JSON document catalogue** (§3.2); the **`/uploads/documents/` soft-404** (§2.3); the **`semtech.force.com` → `semtech.my.site.com` migration and its 103 stale catalogue rows** (§5.1); the **exact scope of the registration wall**, and the finding that **no LoRa document is behind it** (§4.3); the **`/sfc/ld/` and `/sfc/dist/version/download/` legs** of the Salesforce shell (§4.1); the **invalid-token negative control returning 200** (§4.2); **Digi-Key and Mouser URL templates with negative controls**, and Mouser's **inverted User-Agent requirement** (§6); and the measured **UA matrix** showing default `curl` is fine on `semtech.com` while WhatsApp is 403'd (§7) |

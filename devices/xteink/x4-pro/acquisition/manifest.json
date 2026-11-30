@@ -25,36 +25,12 @@
         "image_role": "merged full-flash image",
         "flash_offset": "0x0",
         "partitions": [
-          [
-            "nvs",
-            "0x009000",
-            "0x005000"
-          ],
-          [
-            "otadata",
-            "0x00E000",
-            "0x002000"
-          ],
-          [
-            "app0",
-            "0x010000",
-            "0x7E0000"
-          ],
-          [
-            "app1",
-            "0x7F0000",
-            "0x7E0000"
-          ],
-          [
-            "spiffs",
-            "0xFD0000",
-            "0x014000"
-          ],
-          [
-            "coredump",
-            "0xFE4000",
-            "0x01C000"
-          ]
+          ["nvs", "0x009000", "0x005000"],
+          ["otadata", "0x00E000", "0x002000"],
+          ["app0", "0x010000", "0x7E0000"],
+          ["app1", "0x7F0000", "0x7E0000"],
+          ["spiffs", "0xFD0000", "0x014000"],
+          ["coredump", "0xFE4000", "0x01C000"]
         ],
         "companion_images": null,
         "flash_instructions": "esptool.py --chip esp32s3 --port <port> --baud 921600 write_flash 0 <file>  [INFERRED, not executed]",

@@ -6,18 +6,18 @@
 
 ## Where it went
 
-| | |
-|---|---|
-| Was | `scratch/lilygo-k230/` |
-| Now | `archive/devices/lilygo/t-display-k230/artifacts/` |
+|                    |                                                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Was                | `scratch/lilygo-k230/`                                                                                           |
+| Now                | `archive/devices/lilygo/t-display-k230/artifacts/`                                                               |
 | Destination README | [`devices/lilygo/t-display-k230/artifacts/README`](../../../../archive/devices/lilygo/t-display-k230/artifacts/) |
-| Files | 717 |
-| Directories | 172 |
-| Symlinks | 0 |
-| Bytes | 205,434,499 |
-| Tree digest | `6b913f1d11d7bd3e6aff7e7c2c01498553b47abb5932511722ff46b1e11eda8c` |
-| Move method | `mv` only — no copy, no delete, no rename |
-| Verification | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical** |
+| Files              | 717                                                                                                              |
+| Directories        | 172                                                                                                              |
+| Symlinks           | 0                                                                                                                |
+| Bytes              | 205,434,499                                                                                                      |
+| Tree digest        | `6b913f1d11d7bd3e6aff7e7c2c01498553b47abb5932511722ff46b1e11eda8c`                                               |
+| Move method        | `mv` only — no copy, no delete, no rename                                                                        |
+| Verification       | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical**       |
 
 `archive/` is a tracked symlink to this repository's slice of the sibling `repo-archive`
 checkout. **It is machine-local — a fresh clone will not have it.** The destination README
@@ -28,11 +28,11 @@ Split in the archive into `source-snapshots/` (three upstream clones) and `resea
 
 **All three clones are shallow** — one commit each, no history:
 
-| Clone | Upstream | Commit | Tag |
-|---|---|---|---|
-| `T-Display-K230` | `Xinyuan-LilyGO/T-Display-K230` | `bb831ab358b66f5bd9a87ecd7c580fee4537492e` | `v0.2.4` |
+| Clone                     | Upstream                                 | Commit                                     | Tag      |
+| ------------------------- | ---------------------------------------- | ------------------------------------------ | -------- |
+| `T-Display-K230`          | `Xinyuan-LilyGO/T-Display-K230`          | `bb831ab358b66f5bd9a87ecd7c580fee4537492e` | `v0.2.4` |
 | `T-Display-K230-nRF52840` | `Xinyuan-LilyGO/T-Display-K230-nRF52840` | `4646a728580739d487126f47a521e9b8032b3c2c` | `v0.2.0` |
-| `T-Display-K230-nRF9151` | `Xinyuan-LilyGO/T-Display-K230-nRF9151` | `ed4ecbe34162dec9b81213a400198125bbd6e36f` | none |
+| `T-Display-K230-nRF9151`  | `Xinyuan-LilyGO/T-Display-K230-nRF9151`  | `ed4ecbe34162dec9b81213a400198125bbd6e36f` | none     |
 
 ## Digest recipe (locale-pinned)
 

@@ -1,15 +1,15 @@
 # Touch — Goodix GT9895
 
-**Question:** *How do I read touch input, and why does resetting HDMI break it?*
+**Question:** _How do I read touch input, and why does resetting HDMI break it?_
 
-| | |
-|---|---|
-| Controller | [Goodix GT9895](../../../../components/goodix/gt9895/README.md) ("Berlin" family) |
-| Bus | I²C3 — `GPIO37` SDA, `GPIO36` SCL |
-| Address | **`0x5D`** |
-| IRQ / RESET | `GPIO23` / `GPIO24` — **both shared with LT9611** |
-| Driver | `CONFIG_TOUCHSCREEN_GOODIX_BRL` (`goodix_berlin`), **built-in** |
-| Evidence | `reported-working` |
+|             |                                                                                   |
+| ----------- | --------------------------------------------------------------------------------- |
+| Controller  | [Goodix GT9895](../../../../components/goodix/gt9895/README.md) ("Berlin" family) |
+| Bus         | I²C3 — `GPIO37` SDA, `GPIO36` SCL                                                 |
+| Address     | **`0x5D`**                                                                        |
+| IRQ / RESET | `GPIO23` / `GPIO24` — **both shared with LT9611**                                 |
+| Driver      | `CONFIG_TOUCHSCREEN_GOODIX_BRL` (`goodix_berlin`), **built-in**                   |
+| Evidence    | `reported-working`                                                                |
 
 ## Software
 

@@ -46,6 +46,7 @@ Extraction: the pages are Vue/Nuxt shells but the content **is** in the served H
 ```bash
 curl -sS -A "$UA" -o sitemap.xml -L https://docs.m5stack.com/sitemap.xml   # executed-success: 200, 499000 B, 5703 <loc>
 ```
+
 **This is the only reliable way to enumerate M5Stack product pages** — `/en/products` is a JS
 shell with no product links in its HTML.
 
@@ -68,10 +69,12 @@ sha256sum *.pdf   # executed-success
 03ec335396e4f527119f89f697fca9887505dc1b28077871b2fb361ba6e4c070  K134_DIN_Meter_v1.0-schematic.pdf
 03ec335396e4f527119f89f697fca9887505dc1b28077871b2fb361ba6e4c070  K134-V11-schematic.pdf
 ```
+
 Two URLs, two filenames, **one file**. Same again for `Stamp-S3.stl` / `Stamp-S3A.stl` and
 `DinMeter.stl` / `DinMeter_v1.1.stl`.
 
 Magic-byte validation (no `file(1)` on this host):
+
 ```bash
 python3 -c "
 import sys
@@ -97,7 +100,7 @@ The **first** parse produced designators like `PPIIJJ110011` and `LP3218DT1GPPII
 
 **Diagnosis:** Altium's PDF publisher draws the invisible marker layer **twice** at identical
 coordinates. The word-grouping step interleaved the two copies character by character, yielding
-*human-legible but wrong* text — the most dangerous kind of extraction failure, because it does
+_human-legible but wrong_ text — the most dangerous kind of extraction failure, because it does
 not look broken.
 
 **Fix:** deduplicate glyphs on rounded `(x0, y0, x1, y1, char)` before grouping. `executed-success`
@@ -116,6 +119,7 @@ for p in ['COS1','COR20','COY1','COQ2','COS4','COU1','COM1']:
 #   COS1 0/0   COR20 0/0   COY1 0/0   COQ2 0/0
 #   COS4 1/0   COU1 1/0    COM1 1/0
 ```
+
 A **complete** census, not a search for expected parts. Result recorded in
 [`gaps-and-conflicts.md`](gaps-and-conflicts.md) §2.
 
@@ -151,10 +155,12 @@ curl -sS -A "$UA" -L https://shop.m5stack.com/products/m5stack-din-meter-with-m5
 curl -sS -A "$UA" -L https://shop.m5stack.com/products/m5stack-din-meter-w-m5stamps3.js
 # executed-success -> "[EOL] M5Stack Din Meter w/ M5StampS3", K134, 2450, available FALSE
 ```
+
 The working slug was recovered from a link in `bmorcelli/Launcher`'s README, not from M5Stack.
 
 Suggest-endpoint enumeration (note the brackets **must** be percent-encoded — a raw `[` makes
 curl try to parse a range):
+
 ```bash
 curl -sS -A "$UA" -L 'https://shop.m5stack.com/search/suggest.json?q=din+meter&resources%5Btype%5D=product&resources%5Blimit%5D=10'
 # executed-success
@@ -169,6 +175,7 @@ curl -sS -A 'WhatsApp/2.23.20.0' -G \
   --data-urlencode 'q=DinMeter' --data 'limit=50&sort=relevance&t=all&raw_json=1' \
   https://old.reddit.com/search.json          # executed-success: 200, 838509 B
 ```
+
 `www.reddit.com` returns 403 to automated clients; `old.reddit.com` with the WhatsApp
 link-preview UA returns 200. Consistent with this repository's existing access table.
 
@@ -182,6 +189,7 @@ curl -sS -A "$UA" -L 'https://community.m5stack.com/api/search?term=dinmeter&in=
 curl -sS -A "$UA" -L 'https://community.m5stack.com/search?term=dinmeter&in=titlesposts'
 # executed-success (HTTP 200, 16986 B) but useless: NodeBB JS shell, no results in the HTML
 ```
+
 Recorded rather than worked around. Rotating User-Agents would not help — this is
 authentication, not bot-blocking, and per the repository's retrieval policy UA substitution must
 not be used to bypass access controls.
@@ -193,6 +201,7 @@ find vendors/m5stack/README.md -mmin -30            # executed-success: empty ->
 find components/awinic/aw35122/README.md -mmin -30  # executed-success: empty -> safe to append a Used By row
 git status --porcelain                              # executed-success (read-only)
 ```
+
 No state-changing git command was run at any point in this pass.
 
 ---
@@ -227,7 +236,7 @@ idf.py set-target esp32s3 && idf.py build && idf.py -p /dev/ttyACM0 flash monito
 
 ## 11. Reusable scripts checked in
 
-| Script | Purpose | Status |
-|---|---|---|
-| [`artifacts/schematic/parse_dinmeter_sch.py`](artifacts/schematic/parse_dinmeter_sch.py) | Parse the Altium `CO`/`PI`/`NL` marker layer from bbox XML: designator census, net labels, pin→net mapping | `executed-success` |
-| [`acquisition/README.md`](acquisition/README.md) | Clean-clone reacquisition, in execution order | commands `not-tested` from a clean clone |
+| Script                                                                                   | Purpose                                                                                                    | Status                                   |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| [`artifacts/schematic/parse_dinmeter_sch.py`](artifacts/schematic/parse_dinmeter_sch.py) | Parse the Altium `CO`/`PI`/`NL` marker layer from bbox XML: designator census, net labels, pin→net mapping | `executed-success`                       |
+| [`acquisition/README.md`](acquisition/README.md)                                         | Clean-clone reacquisition, in execution order                                                              | commands `not-tested` from a clean clone |

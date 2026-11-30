@@ -11,8 +11,8 @@ the first RISC-V Linux target in this repository.
 
 > **Evidence boundary, stated up front.** Nothing here has been built. **No `nix build`, no
 > `nixos-rebuild`, no Buildroot run, no flash.** Every claim is either read directly out of the
-> vendor's committed build configuration (labelled *read from source*) or is reasoning about how
-> NixOS behaves (labelled *inferred*). Treat build success as unverified.
+> vendor's committed build configuration (labelled _read from source_) or is reasoning about how
+> NixOS behaves (labelled _inferred_). Treat build success as unverified.
 
 ---
 
@@ -20,7 +20,7 @@ the first RISC-V Linux target in this repository.
 
 That guide's §2 lists `pkgsCross.riscv64-embedded` and `pkgsCross.riscv32-embedded` as present
 in the locked nixpkgs. Both exist. **Neither is usable for this target**, for three independent
-reasons, all *read from source* in the vendor Buildroot defconfig:
+reasons, all _read from source_ in the vendor Buildroot defconfig:
 
 ```
 BR2_TOOLCHAIN_EXTERNAL=y
@@ -35,11 +35,11 @@ BR2_TARGET_OPTIMIZATION="-mcpu=c908v -mtune=c908 -mrvv-v0p10-compatible -mrvv-au
    Mainline `riscv64-unknown-linux-gnu-gcc` rejects it. There is no flag translation that
    preserves the vendor's intent, because the vendor compiler also carries T-Head-specific
    scheduling and extension support.
-2. **`-mrvv-v0p10-compatible` targets the *draft* RVV 0.10 encoding**, not ratified RVV 1.0.
+2. **`-mrvv-v0p10-compatible` targets the _draft_ RVV 0.10 encoding**, not ratified RVV 1.0.
    The C908 implements RVV 1.0, but the shipped userspace is deliberately built in the
    compatibility mode. A mainline RVV-1.0 GCC produces a different, non-interchangeable ABI.
 3. **`riscv64-embedded` is a bare-metal (`-elf`) cross, not `-linux-gnu`.** Wrong libc, wrong
-   target triple, wrong sysroot model. `pkgsCross.riscv64-linux` would be the right *shape*, but
+   target triple, wrong sysroot model. `pkgsCross.riscv64-linux` would be the right _shape_, but
    see (1) and (2).
 
 **Conclusion (inferred):** for the K230 Linux SDK there is no nixpkgs substitute. The vendor
@@ -52,15 +52,15 @@ normal distribution you untar the XuanTie release into `/opt/toolchain/` and it 
 no `/opt`, and even if you create one, the toolchain binaries are dynamically linked against a
 standard-FHS `ld-linux-x86-64.so.2` and glibc that do not exist at those paths.
 
-| Route | What it is | Assessment |
-|---|---|---|
-| **A. Docker** | Canaan publishes `ghcr.io/kendryte/k230_sdk` and documents it as the supported build environment. `virtualisation.docker.enable = true;` and build inside. | **Recommended.** It is the vendor's own supported path, it sidesteps every FHS issue, and it is what LilyGO's wiki tells you to do on Windows too. The one cost is that the container is opaque and unpinned by digest in the vendor's instructions — pin it yourself. |
-| **B. `buildFHSEnv`** | Wrap the whole Buildroot invocation in an FHS sandbox that provides `/opt/toolchain`, glibc, and the usual `/usr/lib` shape. | Workable and is the same pattern this repository already uses for [SquareLine Studio](README.md#5-squareline-studio). More work than Docker for a build that runs once. |
-| **C. `autoPatchelfHook` + a store path** | `fetchurl` the XuanTie tarball, patch its ELF interpreters, then either symlink it to `/opt/toolchain/...` or override `BR2_TOOLCHAIN_EXTERNAL_PATH`. | The most "Nix-native" answer and the most fragile. Buildroot also wants a *writable* tree in places and will fight a read-only store path. |
+| Route                                    | What it is                                                                                                                                                 | Assessment                                                                                                                                                                                                                                                             |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A. Docker**                            | Canaan publishes `ghcr.io/kendryte/k230_sdk` and documents it as the supported build environment. `virtualisation.docker.enable = true;` and build inside. | **Recommended.** It is the vendor's own supported path, it sidesteps every FHS issue, and it is what LilyGO's wiki tells you to do on Windows too. The one cost is that the container is opaque and unpinned by digest in the vendor's instructions — pin it yourself. |
+| **B. `buildFHSEnv`**                     | Wrap the whole Buildroot invocation in an FHS sandbox that provides `/opt/toolchain`, glibc, and the usual `/usr/lib` shape.                               | Workable and is the same pattern this repository already uses for [SquareLine Studio](README.md#5-squareline-studio). More work than Docker for a build that runs once.                                                                                                |
+| **C. `autoPatchelfHook` + a store path** | `fetchurl` the XuanTie tarball, patch its ELF interpreters, then either symlink it to `/opt/toolchain/...` or override `BR2_TOOLCHAIN_EXTERNAL_PATH`.      | The most "Nix-native" answer and the most fragile. Buildroot also wants a _writable_ tree in places and will fight a read-only store path.                                                                                                                             |
 
 **Whichever route you take, override the path rather than creating `/opt`.** Buildroot reads
 the variable from `.config`, so `make BR2_TOOLCHAIN_EXTERNAL_PATH=... ` or a `defconfig` fragment
-is cleaner than an impure filesystem mutation. *(Inferred — not executed.)*
+is cleaner than an impure filesystem mutation. _(Inferred — not executed.)_
 
 ## 3. The rest of the build is ordinary Buildroot, with ordinary Buildroot NixOS problems
 
@@ -85,17 +85,17 @@ script is `apt`-based and will not run on NixOS. Read it for the dependency list
 The K230 board is the extreme case where **one product needs four unrelated toolchains**. Only
 one of them is a problem on NixOS.
 
-| Target | Toolchain | NixOS status |
-|---|---|---|
-| K230 (RISC-V Linux) | XuanTie GCC + Buildroot | **Hard** — §2 above |
-| nRF52840 companion | **PlatformIO**, `platform = nordicnrf52`, board `nrf52840_dk_adafruit` | **Fine.** `platformio` is present in the locked nixpkgs, and `platformio-core.udev` is already in this repository's `services.udev.packages`. |
-| nRF9151 companion | **nRF Connect SDK v3.4.0** via `nrfutil sdk-manager` | **Mixed.** `nrfutil` is present in the locked nixpkgs. But `guides/nixos/README.md` §2 records `west` and `zephyr` as **absent** — and NCS *is* a Zephyr/west workspace. `nrfutil sdk-manager install --install-dir "$PWD/ncs" v3.4.0` downloads its own SDK and toolchain into a repository-relative directory, which is exactly the "downloaded binary toolchain" pattern from §2 and needs the same FHS treatment. |
-| Flashing the SD image | `dd` | Trivial. |
+| Target                | Toolchain                                                              | NixOS status                                                                                                                                                                                                                                                                                                                                                                                                          |
+| --------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| K230 (RISC-V Linux)   | XuanTie GCC + Buildroot                                                | **Hard** — §2 above                                                                                                                                                                                                                                                                                                                                                                                                   |
+| nRF52840 companion    | **PlatformIO**, `platform = nordicnrf52`, board `nrf52840_dk_adafruit` | **Fine.** `platformio` is present in the locked nixpkgs, and `platformio-core.udev` is already in this repository's `services.udev.packages`.                                                                                                                                                                                                                                                                         |
+| nRF9151 companion     | **nRF Connect SDK v3.4.0** via `nrfutil sdk-manager`                   | **Mixed.** `nrfutil` is present in the locked nixpkgs. But `guides/nixos/README.md` §2 records `west` and `zephyr` as **absent** — and NCS _is_ a Zephyr/west workspace. `nrfutil sdk-manager install --install-dir "$PWD/ncs" v3.4.0` downloads its own SDK and toolchain into a repository-relative directory, which is exactly the "downloaded binary toolchain" pattern from §2 and needs the same FHS treatment. |
+| Flashing the SD image | `dd`                                                                   | Trivial.                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 The nRF9151 case is the interesting one because it **installs into `$PWD/ncs` rather than a
 system path**, and honours `NCS_ROOT`. That is materially friendlier than `/opt/toolchain`: a
 `buildFHSEnv` shell with a project-local `ncs/` directory is enough, with no path override
-needed. *(Inferred from LilyGO's documented commands; not executed.)*
+needed. _(Inferred from LilyGO's documented commands; not executed.)_
 
 ## 5. Device access
 

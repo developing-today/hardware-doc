@@ -11,16 +11,16 @@ Applies to K134; the one v1.1-referenced asset is flagged in the manifest.
 `static-cdn.m5stack.com/resource/docs/products/core/M5DinMeter/`, all HTTP 200, all validated by
 `RIFF`…`WEBP` magic bytes. Total ≈ 333 KB.
 
-| Field | Value |
-|---|---|
-| Creator / rightsholder | **M5Stack Technology Co., Ltd** — corporate product photography; no individual photographer is credited |
-| Source pages | <https://docs.m5stack.com/en/core/M5DinMeter> and <https://docs.m5stack.com/en/core/DinMeter_v1.1> |
-| Retrieved | 2026-09-04 |
-| Published/updated | **unknown** — the CDN returned no `Last-Modified` in the captured response |
-| Licence | **unknown.** No licence statement on the page or in the files; the footer asserts `Copyright © M5Stack Technology Co., Ltd. All rights reserved.` |
-| Redistribution status | `unknown` |
-| Disposition | `repository`, **unstaged pending user review** |
-| Modifications | **none** — bytes exactly as served. Nothing cropped, rotated, annotated or watermark-stripped |
+| Field                  | Value                                                                                                                                              |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Creator / rightsholder | **M5Stack Technology Co., Ltd** — corporate product photography; no individual photographer is credited                                            |
+| Source pages           | <https://docs.m5stack.com/en/core/M5DinMeter> and <https://docs.m5stack.com/en/core/DinMeter_v1.1>                                                 |
+| Retrieved              | 2026-09-04                                                                                                                                         |
+| Published/updated      | **unknown** — the CDN returned no `Last-Modified` in the captured response                                                                         |
+| Licence                | **unknown.** No licence statement on the page or in the files; the footer asserts `Copyright © M5Stack Technology Co., Ltd. All rights reserved.` |
+| Redistribution status  | `unknown`                                                                                                                                          |
+| Disposition            | `repository`, **unstaged pending user review**                                                                                                     |
+| Modifications          | **none** — bytes exactly as served. Nothing cropped, rotated, annotated or watermark-stripped                                                      |
 
 Per-file SHA-256, byte size, caption and alt text are in the manifest.
 
@@ -42,16 +42,16 @@ anyone with a browser and it would materially improve the record.
 
 Searched and **not found**, from any source:
 
-| Wanted | Found |
-|---|---|
-| Bare-PCB photograph (front) | **none** |
-| Bare-PCB photograph (back) | **none** |
-| Teardown at any stage | **none** |
-| Close-up of the encoder body's marking | **none** |
-| Close-up of `LS1` (buzzer) marking | **none** |
+| Wanted                                          | Found    |
+| ----------------------------------------------- | -------- |
+| Bare-PCB photograph (front)                     | **none** |
+| Bare-PCB photograph (back)                      | **none** |
+| Teardown at any stage                           | **none** |
+| Close-up of the encoder body's marking          | **none** |
+| Close-up of `LS1` (buzzer) marking              | **none** |
 | Rear port/label close-up at readable resolution | **none** |
-| Photograph of the bundled pin sticker | **none** |
-| Revision markings / silkscreen | **none** |
+| Photograph of the bundled pin sticker           | **none** |
+| Revision markings / silkscreen                  | **none** |
 
 This is the **single most consequential media gap in the record**, because photographs would
 settle four separate open questions at once:
@@ -69,9 +69,9 @@ settle four separate open questions at once:
 
 Not duplicated here; filed by what they describe:
 
-| Image | Where |
-|---|---|
-| Stamp-S3 official pin map (`S007_PinMap_01.jpg`, 631 459 B) | [`components/m5stack/stamp-s3/artifacts/`](../../../components/m5stack/stamp-s3/artifacts/S007_PinMap_01.jpg) |
+| Image                                                             | Where                                                                                                                |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Stamp-S3 official pin map (`S007_PinMap_01.jpg`, 631 459 B)       | [`components/m5stack/stamp-s3/artifacts/`](../../../components/m5stack/stamp-s3/artifacts/S007_PinMap_01.jpg)        |
 | Stamp-S3A official pin map (`S007-V033_PinMap_01.jpg`, 693 286 B) | [`components/m5stack/stamp-s3a/artifacts/`](../../../components/m5stack/stamp-s3a/artifacts/S007-V033_PinMap_01.jpg) |
 
 Both are **JPEG diagrams that were not OCR'd** in this pass. Reading the Stamp-S3A pin map is the

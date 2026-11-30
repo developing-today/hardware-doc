@@ -17,13 +17,13 @@ The colored keys along the top row are the navigation / function keys
 application.
 
 | Symbol | Color   | Event |
-|--------|---------|-------|
+| ------ | ------- | ----- |
 | ✕      | red     | `F1`  |
-| △     | orange  | `F2`  |
+| △      | orange  | `F2`  |
 | ☐      | yellow  | `F3`  |
-| ◯     | green   | `F4`  |
-| ☁      | blue    | `F5`  |
-| ◇     | magenta | `F6`  |
+| ◯      | green   | `F4`  |
+| ☁     | blue    | `F5`  |
+| ◇      | magenta | `F6`  |
 
 Applications reuse the same colored keys for their own actions — a chat app
 might put an emoji picker on the green ◯ and a special-character picker on the
@@ -36,33 +36,33 @@ The default layout maps as follows (AltGr / AltGr+Shift):
 
 ### Letters
 
-| Key | AltGr | +Shift | | Key | AltGr | +Shift |
-|---|---|---|---|---|---|---|
-| Q | ä | Ä | | A | á | Á |
-| W | å | Å | | S | ß | § |
-| E | é | É | | D | ð | Ð |
-| R | ® | ™ | | F | ë | Ë |
-| T | þ | Þ | | J | ï | Ï |
-| Y | ü | Ü | | K | œ | Œ |
-| U | ú | Ú | | L | ø | |
-| I | í | Í | | Z | æ | Æ |
-| O | ó | Ó | | X | · | |
-| P | ö | Ö | | C | © | ¢ |
-| | | | | N | ñ | Ñ |
-| | | | | M | µ | ± |
+| Key | AltGr | +Shift |     | Key | AltGr | +Shift |
+| --- | ----- | ------ | --- | --- | ----- | ------ |
+| Q   | ä     | Ä      |     | A   | á     | Á      |
+| W   | å     | Å      |     | S   | ß     | §      |
+| E   | é     | É      |     | D   | ð     | Ð      |
+| R   | ®    | ™     |     | F   | ë     | Ë      |
+| T   | þ     | Þ      |     | J   | ï     | Ï      |
+| Y   | ü     | Ü      |     | K   | œ     | Œ      |
+| U   | ú     | Ú      |     | L   | ø     |        |
+| I   | í     | Í      |     | Z   | æ     | Æ      |
+| O   | ó     | Ó      |     | X   | ·     |        |
+| P   | ö     | Ö      |     | C   | ©    | ¢      |
+|     |       |        |     | N   | ñ     | Ñ      |
+|     |       |        |     | M   | µ     | ±      |
 
 ### Numbers and symbols
 
-| Key | AltGr | | Key | AltGr |
-|---|---|---|---|---|
-| 1 | ¡ | | 8 | ¾ |
-| 2 | ² | | 9 | ‘ |
-| 3 | ³ | | 0 | ’ |
-| 4 | ¤ | | - | ¥ |
-| 5 | € | | [ | « |
-| 6 | ¼ | | ] | » |
-| 7 | ½ | | / | ¿ |
-|   |   | | \ | ¬ |
+| Key | AltGr |     | Key | AltGr |
+| --- | ----- | --- | --- | ----- |
+| 1   | ¡     |     | 8   | ¾     |
+| 2   | ²     |     | 9   | ‘     |
+| 3   | ³     |     | 0   | ’     |
+| 4   | ¤     |     | -   | ¥     |
+| 5   | €     |     | [   | «     |
+| 6   | ¼     |     | ]   | »     |
+| 7   | ½     |     | /   | ¿     |
+|     |       |     | \   | ¬     |
 
 Several keys (`= ; ' , .` and the shifted number row) carry **combining
 diacritical marks** on the AltGr layer, which combine with the next character

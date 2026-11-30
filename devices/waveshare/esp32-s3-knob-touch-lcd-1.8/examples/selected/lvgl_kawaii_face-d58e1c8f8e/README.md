@@ -9,25 +9,25 @@ Renders eyes, eyebrows, blush, and a mouth on LVGL canvases with per-emotion dyn
 
 ## Emotions
 
-| Constant | Expression |
-|---|---|
-| `FACE_NEUTRAL` | Resting face with idle glance and micro-smile cycle |
-| `FACE_HAPPY` | Wide eyes, big smile, energetic bounce, cycling sparkles |
-| `FACE_WORRIED` | Nervous smile, twitching raised eyebrows, anxious fidget |
-| `FACE_SAD` | Droopy eyes, deep frown, falling tears, melancholy sway |
-| `FACE_CRY` | Squinted eyes, sobbing tremor, animated tear streams |
-| `FACE_SURPRISED` | Wide eyes, pulsing diamond/O mouth, shock vibration |
-| `FACE_ANGRY` | Furrowed brows, rage-flush blush, jaw trembling |
-| `FACE_SLEEPY` | Half-closed eyes, slow nod, lazy sweat drip |
-| `FACE_WINK` | One eye closed, playful smile, cycling sparkles |
-| `FACE_LOVE` | Heart-shaped eyes, heartbeat float, max blush |
-| `FACE_PLAYFUL` | Wide grin, wagging tongue, energetic bounce |
-| `FACE_SILLY` | Cross-eyed, darting pupils, goofy grin |
-| `FACE_SMIRK` | Asymmetric brows, slow side-glance, subtle smirk |
-| `FACE_WORKING_HARD` | Gritted teeth, focused gaze, dripping sweat |
-| `FACE_EXCITED` | Rapidly darting pupils, huge grin, rapid bounce |
-| `FACE_CONFUSED` | Asymmetric brows, Lissajous pupil orbit, head-tilt wobble |
-| `FACE_COOL` | Half-lidded squint, slow deliberate glance |
+| Constant            | Expression                                                |
+| ------------------- | --------------------------------------------------------- |
+| `FACE_NEUTRAL`      | Resting face with idle glance and micro-smile cycle       |
+| `FACE_HAPPY`        | Wide eyes, big smile, energetic bounce, cycling sparkles  |
+| `FACE_WORRIED`      | Nervous smile, twitching raised eyebrows, anxious fidget  |
+| `FACE_SAD`          | Droopy eyes, deep frown, falling tears, melancholy sway   |
+| `FACE_CRY`          | Squinted eyes, sobbing tremor, animated tear streams      |
+| `FACE_SURPRISED`    | Wide eyes, pulsing diamond/O mouth, shock vibration       |
+| `FACE_ANGRY`        | Furrowed brows, rage-flush blush, jaw trembling           |
+| `FACE_SLEEPY`       | Half-closed eyes, slow nod, lazy sweat drip               |
+| `FACE_WINK`         | One eye closed, playful smile, cycling sparkles           |
+| `FACE_LOVE`         | Heart-shaped eyes, heartbeat float, max blush             |
+| `FACE_PLAYFUL`      | Wide grin, wagging tongue, energetic bounce               |
+| `FACE_SILLY`        | Cross-eyed, darting pupils, goofy grin                    |
+| `FACE_SMIRK`        | Asymmetric brows, slow side-glance, subtle smirk          |
+| `FACE_WORKING_HARD` | Gritted teeth, focused gaze, dripping sweat               |
+| `FACE_EXCITED`      | Rapidly darting pupils, huge grin, rapid bounce           |
+| `FACE_CONFUSED`     | Asymmetric brows, Lissajous pupil orbit, head-tilt wobble |
+| `FACE_COOL`         | Half-lidded squint, slow deliberate glance                |
 
 ---
 
@@ -119,10 +119,10 @@ Pass `NULL` for both to restore the platform default.
 
 ## Requirements
 
-| | |
-|---|---|
-| ESP-IDF | ≥ 5.0 |
-| LVGL | ≥ 9.0 |
+|                 |                                          |
+| --------------- | ---------------------------------------- |
+| ESP-IDF         | ≥ 5.0                                    |
+| LVGL            | ≥ 9.0                                    |
 | `esp_lvgl_port` | Optional (auto-detected at compile time) |
 
 ---

@@ -4,21 +4,21 @@
 
 **Sources read side by side**
 
-| Role | Path / identity |
-|---|---|
-| Schematic | `artifacts/schematic/K134_DIN_Meter_v1.0-schematic.pdf`, traced in [`schematic-netlist.md`](schematic-netlist.md) |
+| Role          | Path / identity                                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Schematic     | `artifacts/schematic/K134_DIN_Meter_v1.0-schematic.pdf`, traced in [`schematic-netlist.md`](schematic-netlist.md)       |
 | Vendor driver | `artifacts/source-snapshots/M5DinMeter-8ccbad7297beb82a140f812e5606e060d8a5e0dc.tar.gz` → `m5stack-M5DinMeter-8ccbad7/` |
 
 ---
 
 ## A. Agreements — the driver matches the sheet
 
-| Claim | Source | Schematic | Verdict |
-|---|---|---|---|
-| `#define DIAL_ENCODER_PIN_A 41` | `src/M5DinMeter.h:8` | `J5.3` (`A`) → net `IN_A` → module pad 23, pin name **`G41/MTDI`** | ✅ |
-| `#define DIAL_ENCODER_PIN_B 40` | `src/M5DinMeter.h:9` | `J5.5` (`B`) → net `IN_B` → module pad 21, pin name **`G40/MTDO`** | ✅ |
-| Buzzer on GPIO3 (`spk_cfg.pin_data_out = GPIO_NUM_3`, M5Unified) | — | net `beep` → module pad 3, pin name `G3` | ✅ |
-| Buzzer modelled as a driven tone source, not on/off | M5Unified / ESP-IDF board support | base drive is **AC-coupled through `C27` 10 µF**; a DC level cannot reach the transistor | ✅ and now *explained* by the hardware |
+| Claim                                                            | Source                            | Schematic                                                                                | Verdict                                |
+| ---------------------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------- |
+| `#define DIAL_ENCODER_PIN_A 41`                                  | `src/M5DinMeter.h:8`              | `J5.3` (`A`) → net `IN_A` → module pad 23, pin name **`G41/MTDI`**                       | ✅                                     |
+| `#define DIAL_ENCODER_PIN_B 40`                                  | `src/M5DinMeter.h:9`              | `J5.5` (`B`) → net `IN_B` → module pad 21, pin name **`G40/MTDO`**                       | ✅                                     |
+| Buzzer on GPIO3 (`spk_cfg.pin_data_out = GPIO_NUM_3`, M5Unified) | —                                 | net `beep` → module pad 3, pin name `G3`                                                 | ✅                                     |
+| Buzzer modelled as a driven tone source, not on/off              | M5Unified / ESP-IDF board support | base drive is **AC-coupled through `C27` 10 µF**; a DC level cannot reach the transistor | ✅ and now _explained_ by the hardware |
 
 ## B. Findings
 
@@ -33,7 +33,7 @@ pinMode(_pin2, INPUT_PULLUP);
 
 The schematic fits `R2` and `R3`, both 10 kΩ, from `IN_A`/`IN_B` to `+3.3V`. The ESP32-S3's
 internal pull-up (nominally ~45 kΩ) lands in parallel, giving ≈ 8.2 kΩ. That is a stiffer
-pull-up than designed, not a fault, and it slightly *helps* the RC settling discussed next.
+pull-up than designed, not a fault, and it slightly _helps_ the RC settling discussed next.
 Harmless; recorded because it changes the filter time constant and someone measuring edge shapes
 will otherwise be puzzled.
 
@@ -58,7 +58,7 @@ practice. But the margin is 2.4 τ where the conventional figure is 5 τ, and th
 hard-coded in a library shared across boards with different filter components. **Inert here;
 a trap if this Encoder copy is reused with a larger capacitor.**
 
-This is also the first *quantitative* statement about the encoder input filter available
+This is also the first _quantitative_ statement about the encoder input filter available
 anywhere in this record, and it has a second consequence: the RC corner is
 1/(2π · 8.2 kΩ · 100 nF) ≈ **194 Hz**, which is the hardware ceiling on edge rate regardless of
 how fast the ISR is.
@@ -84,7 +84,7 @@ no ordering here to compare against a datasheet — stated explicitly, because "
 ### 5. The encoder is polled through an ISR that never reports loss — **inert**
 
 `Encoder::update()` is a 16-state quadrature decoder with `+2`/`-2` cases for "assume pin1 edges
-only" — i.e. it *detects* that it missed an intermediate state and guesses a direction rather
+only" — i.e. it _detects_ that it missed an intermediate state and guesses a direction rather
 than flagging it. On a hand-turned knob behind a 194 Hz RC filter this will not fire. There is no
 error counter, so a fast spin degrades silently. Worth knowing; not worth fixing.
 

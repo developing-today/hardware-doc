@@ -17,23 +17,23 @@ is a Chinese MEMS specialist (Shanghai STAR Market listed) making microphones, p
 inertial sensors. Their site tagline describes an ambition to be a leading global MEMS solutions
 provider (S1).
 
-They are a genuine MEMS *manufacturer* — they run their own process — rather than a fabless
+They are a genuine MEMS _manufacturer_ — they run their own process — rather than a fabless
 re-badger, which matters because it means the parts are real designs with real specifications, even
 where the public documentation is thin.
 
-MEMSensing is a *component* vendor; it appears only in
+MEMSensing is a _component_ vendor; it appears only in
 [`components/`](../../components/README.md).
 
 ---
 
 ## 2. Product lines
 
-| Line | What it is | Relevance |
-|---|---|---|
-| **`MSM` — MEMS microphones** | Analog and **digital (PDM / I²S)**, bottom- and top-port | [MSM261D4030H1CPM](../../components/memsensing/msm261d4030h1cpm/README.md) is a digital PDM part |
-| **`MPS` / pressure sensors** | Absolute and differential, barometric | Competes with [Bosch Sensortec](../bosch-sensortec/README.md) `BMP` series |
-| **Inertial (accel / gyro)** | 3-axis and 6-axis IMUs | Competes with [QST](../qst/README.md) and Bosch |
-| **Microphone modules / ASICs** | Packaged assemblies | |
+| Line                           | What it is                                               | Relevance                                                                                        |
+| ------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **`MSM` — MEMS microphones**   | Analog and **digital (PDM / I²S)**, bottom- and top-port | [MSM261D4030H1CPM](../../components/memsensing/msm261d4030h1cpm/README.md) is a digital PDM part |
+| **`MPS` / pressure sensors**   | Absolute and differential, barometric                    | Competes with [Bosch Sensortec](../bosch-sensortec/README.md) `BMP` series                       |
+| **Inertial (accel / gyro)**    | 3-axis and 6-axis IMUs                                   | Competes with [QST](../qst/README.md) and Bosch                                                  |
+| **Microphone modules / ASICs** | Packaged assemblies                                      |                                                                                                  |
 
 **How they fit together for an ESP32 board:** the digital PDM microphone is the interesting one,
 because the ESP32-S3 can clock a PDM mic directly from an I²S peripheral with no codec in between.
@@ -79,12 +79,12 @@ a working hypothesis.
 
 ## 5. Documentation: where it actually comes from
 
-| Rank | Source | Pattern | Notes |
-|---|---|---|---|
-| 1 | **LCSC datasheet mirror** | `https://datasheet.lcsc.com/lcsc/<upload-id>_<Manufacturer>-<Part>_<LCSC-code>.pdf` (S2) | ✅ How we got ours. **The most reliable source for Chinese component datasheets generally** |
-| 2 | **LCSC product page** | `https://www.lcsc.com/product-detail/<...>_C<NNNNN>.html` | The `C`-number is LCSC's stable part key — record it |
-| 3 | **Board-vendor mirror** | See [Waveshare guide](../waveshare/README.md) | |
-| 4 | **MEMSensing direct** | `https://www.memsensing.com/` (S1) | Chinese-first; product listings; downloads sparse or contact-gated |
+| Rank | Source                    | Pattern                                                                                  | Notes                                                                                       |
+| ---- | ------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 1    | **LCSC datasheet mirror** | `https://datasheet.lcsc.com/lcsc/<upload-id>_<Manufacturer>-<Part>_<LCSC-code>.pdf` (S2) | ✅ How we got ours. **The most reliable source for Chinese component datasheets generally** |
+| 2    | **LCSC product page**     | `https://www.lcsc.com/product-detail/<...>_C<NNNNN>.html`                                | The `C`-number is LCSC's stable part key — record it                                        |
+| 3    | **Board-vendor mirror**   | See [Waveshare guide](../waveshare/README.md)                                            |                                                                                             |
+| 4    | **MEMSensing direct**     | `https://www.memsensing.com/` (S1)                                                       | Chinese-first; product listings; downloads sparse or contact-gated                          |
 
 ### The LCSC pattern is the general lesson
 
@@ -101,12 +101,12 @@ your part.
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
-| **LCSC** | ✅ The primary channel, and the documentation host |
-| JLCPCB assembly | ✅ Stocked — which is why it lands on boards like ours |
-| Taobao / AliExpress | ✅ |
-| Mouser / Digi-Key | ❌ Essentially absent |
+| Channel             | Availability                                           |
+| ------------------- | ------------------------------------------------------ |
+| **LCSC**            | ✅ The primary channel, and the documentation host     |
+| JLCPCB assembly     | ✅ Stocked — which is why it lands on boards like ours |
+| Taobao / AliExpress | ✅                                                     |
+| Mouser / Digi-Key   | ❌ Essentially absent                                  |
 
 ---
 
@@ -131,8 +131,8 @@ your part.
 
 ## 8. Parts and devices we document
 
-| Record | Type | Used by |
-|---|---|---|
+| Record                                                                     | Type                        | Used by                                                                                                |
+| -------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------ |
 | [MSM261D4030H1CPM](../../components/memsensing/msm261d4030h1cpm/README.md) | Digital PDM MEMS microphone | [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) |
 
 Related audio-path records:
@@ -148,11 +148,11 @@ No device in this repository is manufactured by MEMSensing.
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | MEMSensing corporate site | primary | https://www.memsensing.com/ | 2026-08-24 | HTTP 200; title 苏州敏芯微电子技术股份有限公司; Chinese-first; MEMS positioning |
-| S2 | MSM261D4030H1CPM datasheet (LCSC mirror, LCSC code `C74250`) | primary (redistributed) | https://datasheet.lcsc.com/lcsc/1811081617_MEMSensing-MSM261D4030H1CPM_C74250.pdf | 2026-08-21 | The part's specifications; the LCSC mirror filename pattern. Cited by the [component record](../../components/memsensing/msm261d4030h1cpm/README.md) |
-| S3 | LCSC catalogue | primary | https://www.lcsc.com/ | 2026-08-24 | HTTP 200 |
+| ID  | Title                                                        | Class                   | URL                                                                               | Retrieved  | Establishes                                                                                                                                          |
+| --- | ------------------------------------------------------------ | ----------------------- | --------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S1  | MEMSensing corporate site                                    | primary                 | https://www.memsensing.com/                                                       | 2026-08-24 | HTTP 200; title 苏州敏芯微电子技术股份有限公司; Chinese-first; MEMS positioning                                                                      |
+| S2  | MSM261D4030H1CPM datasheet (LCSC mirror, LCSC code `C74250`) | primary (redistributed) | https://datasheet.lcsc.com/lcsc/1811081617_MEMSensing-MSM261D4030H1CPM_C74250.pdf | 2026-08-21 | The part's specifications; the LCSC mirror filename pattern. Cited by the [component record](../../components/memsensing/msm261d4030h1cpm/README.md) |
+| S3  | LCSC catalogue                                               | primary                 | https://www.lcsc.com/                                                             | 2026-08-24 | HTTP 200                                                                                                                                             |
 
 > **Evidence boundary.** S1 and S3 are **reachability probes performed 2026-08-24** and establish only
 > that the sites respond and what language they present. S2 was retrieved 2026-08-21. §4's numbering

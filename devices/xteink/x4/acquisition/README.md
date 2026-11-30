@@ -27,8 +27,8 @@ are the only route, and one of them (`zocs/eink-quick-flasher`) offers a
 
 ## Licensing and disposition
 
-| Artifact | Licence | Redistribution | Disposition |
-|---|---|---|---|
+| Artifact                            | Licence                                                         | Redistribution                   | Disposition                                                |
+| ----------------------------------- | --------------------------------------------------------------- | -------------------------------- | ---------------------------------------------------------- |
 | `xteink-x4-oem-full-flash-16mb.bin` | **None declared.** Vendor firmware re-uploaded by a third party | **unknown, probably prohibited** | `local-cache` (archived), **unstaged pending user review** |
 
 The upstream repository has **no LICENSE file** and a 55-byte README. This is
@@ -36,13 +36,13 @@ proprietary firmware; treat it as all-rights-reserved.
 
 ## Not downloaded, and why
 
-| Artifact | Status | Reacquisition |
-|---|---|---|
-| `x4_en_v5.1.6_ota.bin`, `x4_cn_v5.2.13_ota.bin` | **Git LFS pointers** in `zocs/eink-quick-flasher`; the ~130-byte pointers were seen, the blobs were not fetched | **`manual`** — needs `git lfs` or the LFS batch API. **Cheap to close** |
-| X4 SPIFFS contents (3.4 MB, `0xC90000`) | Present *inside* the archived dump but never extracted | **`automatic`** — extract from the held image |
-| Vendor OTA feed response | `http://gotaserver.xteink.com/api/check-update` | **`manual`** — request format unknown; contacting a vendor server was out of scope |
-| Delisted X4 product page + imagery | Wayback CDX **timed out** | **`blocked`** — retry with a longer timeout or `matchType=prefix` |
-| Any X4 teardown photograph | **Does not exist** | **`lost`** |
+| Artifact                                        | Status                                                                                                          | Reacquisition                                                                      |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `x4_en_v5.1.6_ota.bin`, `x4_cn_v5.2.13_ota.bin` | **Git LFS pointers** in `zocs/eink-quick-flasher`; the ~130-byte pointers were seen, the blobs were not fetched | **`manual`** — needs `git lfs` or the LFS batch API. **Cheap to close**            |
+| X4 SPIFFS contents (3.4 MB, `0xC90000`)         | Present _inside_ the archived dump but never extracted                                                          | **`automatic`** — extract from the held image                                      |
+| Vendor OTA feed response                        | `http://gotaserver.xteink.com/api/check-update`                                                                 | **`manual`** — request format unknown; contacting a vendor server was out of scope |
+| Delisted X4 product page + imagery              | Wayback CDX **timed out**                                                                                       | **`blocked`** — retry with a longer timeout or `matchType=prefix`                  |
+| Any X4 teardown photograph                      | **Does not exist**                                                                                              | **`lost`**                                                                         |
 
 ## Verification
 

@@ -8,32 +8,32 @@
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[DWG]** | XUNPU drawing for `TYPEC-302-BRP16SC08`, local copy `artifacts/typec-302-brp16sc08-xunpu-lcsc-mirror.pdf` | `not-tested` |
-| **[CAT]** | LCSC / JLCPCB catalogue entry `C2835312`, retrieved 2026-09-01 | `not-tested` |
-| **[SCH-V]** | Read off sheet 2 of `PaperMono_SCH_V0.6.2_20260522.pdf` rendered to PNG at 200 dpi | `executed-success` for the reading |
-| **[INF]** | Inference, flagged as such | `inferred` |
+| Marker      | Meaning                                                                                                   | Status                             |
+| ----------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| **[DWG]**   | XUNPU drawing for `TYPEC-302-BRP16SC08`, local copy `artifacts/typec-302-brp16sc08-xunpu-lcsc-mirror.pdf` | `not-tested`                       |
+| **[CAT]**   | LCSC / JLCPCB catalogue entry `C2835312`, retrieved 2026-09-01                                            | `not-tested`                       |
+| **[SCH-V]** | Read off sheet 2 of `PaperMono_SCH_V0.6.2_20260522.pdf` rendered to PNG at 200 dpi                        | `executed-success` for the reading |
+| **[INF]**   | Inference, flagged as such                                                                                | `inferred`                         |
 
 ---
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part | **`TYPEC-302-BRP16SC08`** | **[SCH-V]**, **[CAT]** |
-| Manufacturer | **XUNPU** (深圳市讯普电子有限公司) | **[CAT]** |
-| LCSC part | **`C2835312`** | **[CAT]** |
-| Function | USB Type-C **receptacle** (female), USB 3.1 body, 16 contacts | **[CAT]** |
-| Mounting | **SMD**, "laminated board" (板上贴片) style | **[CAT]** |
-| Contacts | **16** — 12 signal + **4 shell/shield legs** | **[SCH-V]** |
-| Current rating | **5 A** | **[CAT]** |
-| Voltage rating | **5 V** | **[CAT]** |
-| Durability | **10 000 insertion cycles** | **[CAT]** |
-| Operating temperature | **−45 °C to +85 °C** | **[CAT]** |
-| Body length | 6.5 mm | **[CAT]** |
-| Colour | black insulator | **[CAT]** |
-| RoHS | yes | **[CAT]** |
+| Property              | Value                                                         | Evidence               |
+| --------------------- | ------------------------------------------------------------- | ---------------------- |
+| Part                  | **`TYPEC-302-BRP16SC08`**                                     | **[SCH-V]**, **[CAT]** |
+| Manufacturer          | **XUNPU** (深圳市讯普电子有限公司)                            | **[CAT]**              |
+| LCSC part             | **`C2835312`**                                                | **[CAT]**              |
+| Function              | USB Type-C **receptacle** (female), USB 3.1 body, 16 contacts | **[CAT]**              |
+| Mounting              | **SMD**, "laminated board" (板上贴片) style                   | **[CAT]**              |
+| Contacts              | **16** — 12 signal + **4 shell/shield legs**                  | **[SCH-V]**            |
+| Current rating        | **5 A**                                                       | **[CAT]**              |
+| Voltage rating        | **5 V**                                                       | **[CAT]**              |
+| Durability            | **10 000 insertion cycles**                                   | **[CAT]**              |
+| Operating temperature | **−45 °C to +85 °C**                                          | **[CAT]**              |
+| Body length           | 6.5 mm                                                        | **[CAT]**              |
+| Colour                | black insulator                                               | **[CAT]**              |
+| RoHS                  | yes                                                           | **[CAT]**              |
 
 > ⚠ **The `5 V` voltage rating is the connector's own specification**, and it is
 > the number a designer should notice: this is a receptacle sold for 5 V
@@ -98,21 +98,21 @@ from the Lite's own drawing.
 
 Read from sheet 2 rendered at 200 dpi. Pin names are the connector symbol's own.
 
-| Pin | Name | Net on the PaperMono | Notes |
-|---:|---|---|---|
-| 1 | `GND` | `GND` | trace annotated **`20mil min`** |
-| 2 | `VBUS` | **`VUSB_IN`** | to the [AW32901FCR](../../awinic/aw32901/README.md) OVP switch |
-| 3 | `SBU2` | *(stub, unconnected)* | see §3.3 |
-| 4 | **`CC1`** | `CC1` → **`R4` = 5.1 kΩ** → `GND` | §3.2 |
-| 5 | `DN2` | `USB_N` | tied to pin 7 |
-| 6 | `DP1` | `USB_P` | tied to pin 8 |
-| 7 | `DN1` | `USB_N` | tied to pin 5 |
-| 8 | `DP2` | `USB_P` | tied to pin 6 |
-| 9 | `SBU1` | *(stub, unconnected)* | see §3.3 |
-| 10 | **`CC2`** | `CC2` → **`R14` = 5.1 kΩ** → `GND` | §3.2 |
-| 11 | `VBUS` | **`VUSB_IN`** | paralleled with pin 2 |
-| 12 | `GND` | `GND` | paralleled with pin 1 |
-| 13–16 | `SHELL` ×4 | shell / shield | |
+|   Pin | Name       | Net on the PaperMono               | Notes                                                          |
+| ----: | ---------- | ---------------------------------- | -------------------------------------------------------------- |
+|     1 | `GND`      | `GND`                              | trace annotated **`20mil min`**                                |
+|     2 | `VBUS`     | **`VUSB_IN`**                      | to the [AW32901FCR](../../awinic/aw32901/README.md) OVP switch |
+|     3 | `SBU2`     | _(stub, unconnected)_              | see §3.3                                                       |
+|     4 | **`CC1`**  | `CC1` → **`R4` = 5.1 kΩ** → `GND`  | §3.2                                                           |
+|     5 | `DN2`      | `USB_N`                            | tied to pin 7                                                  |
+|     6 | `DP1`      | `USB_P`                            | tied to pin 8                                                  |
+|     7 | `DN1`      | `USB_N`                            | tied to pin 5                                                  |
+|     8 | `DP2`      | `USB_P`                            | tied to pin 6                                                  |
+|     9 | `SBU1`     | _(stub, unconnected)_              | see §3.3                                                       |
+|    10 | **`CC2`**  | `CC2` → **`R14` = 5.1 kΩ** → `GND` | §3.2                                                           |
+|    11 | `VBUS`     | **`VUSB_IN`**                      | paralleled with pin 2                                          |
+|    12 | `GND`      | `GND`                              | paralleled with pin 1                                          |
+| 13–16 | `SHELL` ×4 | shell / shield                     |                                                                |
 
 `USB_N` and `USB_P` continue to `TVS1` and `TVS2`
 ([ESD5311](../../generic/esd5311/README.md)), then through the
@@ -125,13 +125,13 @@ This is the single most important thing about how this connector is wired.
 
 **Both CC lines carry a 5.1 kΩ pulldown to ground:**
 
-| Resistor | On | Value | Function |
-|---|---|---|---|
-| **`R4`** | `CC1` (pin 4) | **5.1 kΩ ±1 %** | R<sub>d</sub> |
+| Resistor  | On             | Value           | Function      |
+| --------- | -------------- | --------------- | ------------- |
+| **`R4`**  | `CC1` (pin 4)  | **5.1 kΩ ±1 %** | R<sub>d</sub> |
 | **`R14`** | `CC2` (pin 10) | **5.1 kΩ ±1 %** | R<sub>d</sub> |
 
 5.1 kΩ on both CC pins is the USB Type-C specification's **R<sub>d</sub>** — the
-advertisement *"I am a sink (UFP); give me default USB current"*. Putting it on
+advertisement _"I am a sink (UFP); give me default USB current"_. Putting it on
 both lines is what makes the cable orientation-independent: whichever CC the
 plug lands on, the source sees R<sub>d</sub> and applies V<sub>BUS</sub>.
 
@@ -162,11 +162,11 @@ from a 5 V supply. Nothing a user plugs in — PD brick, PPS supply, laptop port
 changes that. Anyone reading the IP2315 datasheet and expecting 9 V fast charge
 on a PaperMono will be disappointed, and the reason is here, not in the charger.
 
-### 3.3 `SBU1`/`SBU2` are unconnected — but that is an *omission*, not an assertion
+### 3.3 `SBU1`/`SBU2` are unconnected — but that is an _omission_, not an assertion
 
 Pins 3 and 9 terminate in short stubs with nothing attached and **no drawn
 no-connect marker**. That distinction matters: elsewhere on this schematic the
-designer *does* place explicit red ✗ markers (on the buzzer symbol on sheet 4,
+designer _does_ place explicit red ✗ markers (on the buzzer symbol on sheet 4,
 on the `PYB_NFC_EN` stub at `J3`). Here they did not.
 
 So the correct reading is **"unknown/unused"**, not "the designer asserted these
@@ -177,17 +177,17 @@ must not be connected". In practice SBU is used only for alternate modes
 
 ## 4. Equivalents and substitution
 
-The pin *function* order of a USB-C receptacle is fixed by the USB Type-C
+The pin _function_ order of a USB-C receptacle is fixed by the USB Type-C
 specification, so any 16-pin mid-mount/SMT receptacle is functionally a
 candidate. What is **not** interchangeable is the mechanical part: shell height,
 leg pattern, board cut-out and retention geometry differ between vendors and
 between "laminated board"/sinking depths within one vendor.
 
-| Alternative | vs. this part | When |
-|---|---|---|
-| XUNPU `TYPEC-304-BCP16` and siblings | Same vendor, different mount style | Same ecosystem, different board thickness |
-| Korean Hroparts / Jing Extension 16-pin USB-C | Widely stocked at LCSC | Cost |
-| Amphenol, Molex, JAE 16-pin USB-C | Documented, qualified, far more expensive | When the 5 V rating or the 10 000-cycle figure is not enough |
+| Alternative                                   | vs. this part                             | When                                                         |
+| --------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------ |
+| XUNPU `TYPEC-304-BCP16` and siblings          | Same vendor, different mount style        | Same ecosystem, different board thickness                    |
+| Korean Hroparts / Jing Extension 16-pin USB-C | Widely stocked at LCSC                    | Cost                                                         |
+| Amphenol, Molex, JAE 16-pin USB-C             | Documented, qualified, far more expensive | When the 5 V rating or the 10 000-cycle figure is not enough |
 
 > **Do not substitute by pin count alone.** 16-pin USB-C receptacles exist in at
 > least four incompatible footprints. Without the PaperMono's PCB layout — which
@@ -198,8 +198,8 @@ between "laminated board"/sinking depths within one vendor.
 ## 5. Integration pitfalls
 
 1. **This is a 5 V-rated connector on a 5 V-only port.** Correct as built, but
-   it forecloses retrofitting PD without changing the connector *and* `R1`/`R2`
-   *and* the AW32901's OVP threshold (§3.2).
+   it forecloses retrofitting PD without changing the connector _and_ `R1`/`R2`
+   _and_ the AW32901's OVP threshold (§3.2).
 2. **The datasheet has no electrical section** (§2). Do not quote a
    contact-resistance or dielectric figure for this part; none was obtained.
 3. **Two `U1`s on sheet 2** (§3). A designator-based search will find the wrong
@@ -234,10 +234,10 @@ board-to-board connector, for which **no datasheet exists at all**.
 **⚠ Retrieval finding — the LCSC PDF host trap, confirmed again.** For this part
 the working URL is on **`wmsc.lcsc.com`**:
 
-| URL | Result |
-|---|---|
-| `https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2105281102_XUNPU-TYPEC-302-BRP16SC08_C2835312.pdf` | **200, `%PDF` ✓** |
-| `https://www.lcsc.com/datasheet/…` (the form LCSC's own product page links) | **HTTP 200 with `text/html`** — an interstitial page, not the document |
+| URL                                                                                                    | Result                                                                 |
+| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| `https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2105281102_XUNPU-TYPEC-302-BRP16SC08_C2835312.pdf` | **200, `%PDF` ✓**                                                      |
+| `https://www.lcsc.com/datasheet/…` (the form LCSC's own product page links)                            | **HTTP 200 with `text/html`** — an interstitial page, not the document |
 
 `www.lcsc.com/datasheet/*.pdf` returns **HTTP 200 and a `.pdf` URL while serving
 HTML**. The status code is worthless; only the `%PDF` magic at byte 0 decides.
@@ -273,17 +273,17 @@ curl -s -X POST -H 'Content-Type: application/json' \
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|
-| D1 | `TYPEC-302-BRP16SC08` drawing | XUNPU (via LCSC CDN) | primary, via distributor mirror | <https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2105281102_XUNPU-TYPEC-302-BRP16SC08_C2835312.pdf> | 2026-09-01 | undated, 1 p | mechanical outline only — **no text layer**, §2 | `artifacts/typec-302-brp16sc08-xunpu-lcsc-mirror.pdf` |
-| C1 | LCSC catalogue entry `C2835312` | LCSC / JLCPCB | distributor | <https://www.lcsc.com/product-detail/usb-connectors_xunpu-typec-302-brp16sc08_C2835312.html> | 2026-09-01 | — | manufacturer, 16P, 5 A, 5 V, 10 000 cycles, −45…+85 °C, 6.5 mm | — |
-| S1 | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack | primary | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | V0.6.2, 6 sheets | the §3.1 pinout, `R4`/`R14` = 5.1 kΩ, `R1`/`R2` = `NC`, **the designator `USB` and its 16 pin markers** | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
+| ID  | Title                               | Publisher            | Class                           | URL                                                                                                    | Retrieved  | Version          | Establishes                                                                                             | Local path                                                                                 |
+| --- | ----------------------------------- | -------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------ | ---------- | ---------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| D1  | `TYPEC-302-BRP16SC08` drawing       | XUNPU (via LCSC CDN) | primary, via distributor mirror | <https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2105281102_XUNPU-TYPEC-302-BRP16SC08_C2835312.pdf> | 2026-09-01 | undated, 1 p     | mechanical outline only — **no text layer**, §2                                                         | `artifacts/typec-302-brp16sc08-xunpu-lcsc-mirror.pdf`                                      |
+| C1  | LCSC catalogue entry `C2835312`     | LCSC / JLCPCB        | distributor                     | <https://www.lcsc.com/product-detail/usb-connectors_xunpu-typec-302-brp16sc08_C2835312.html>           | 2026-09-01 | —                | manufacturer, 16P, 5 A, 5 V, 10 000 cycles, −45…+85 °C, 6.5 mm                                          | —                                                                                          |
+| S1  | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack              | primary                         | <https://docs.m5stack.com/en/core/PaperMono>                                                           | 2026-09-01 | V0.6.2, 6 sheets | the §3.1 pinout, `R4`/`R14` = 5.1 kΩ, `R1`/`R2` = `NC`, **the designator `USB` and its 16 pin markers** | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
 
 **Local artifacts**
 
-| File | Bytes | SHA-256 | Pages |
-|---|---:|---|---:|
-| `artifacts/typec-302-brp16sc08-xunpu-lcsc-mirror.pdf` | 115 078 | `99d0419afa7fb46d18ad9b441fef7c327482305ed9dd6a26013c40f4631df7ed` | 1 |
+| File                                                  |   Bytes | SHA-256                                                            | Pages |
+| ----------------------------------------------------- | ------: | ------------------------------------------------------------------ | ----: |
+| `artifacts/typec-302-brp16sc08-xunpu-lcsc-mirror.pdf` | 115 078 | `99d0419afa7fb46d18ad9b441fef7c327482305ed9dd6a26013c40f4631df7ed` |     1 |
 
 **Method note.** D1 was fetched with `curl`, validated as `%PDF` (`executed-success`),
 and found to carry no text layer (`pdftotext` yields 1 byte). The pinout in §3.1

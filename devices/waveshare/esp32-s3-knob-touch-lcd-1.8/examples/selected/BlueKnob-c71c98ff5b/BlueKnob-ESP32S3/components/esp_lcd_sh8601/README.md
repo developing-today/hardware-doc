@@ -4,14 +4,15 @@
 
 Implementation of the SH8601 LCD controller with [esp_lcd](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/lcd.html) component.
 
-| LCD controller | Communication interface | Component name |                               Link to datasheet                               |
-| :------------: | :---------------------: | :------------: | :---------------------------------------------------------------------------: |
+| LCD controller | Communication interface | Component name |                                             Link to datasheet                                              |
+| :------------: | :---------------------: | :------------: | :--------------------------------------------------------------------------------------------------------: |
 |     SH8601     |        SPI/QSPI         | esp_lcd_sh8601 | [PDF](https://dl.espressif.com/AE/esp-iot-solution/SH8601A0_DataSheet_Preliminary_V0.0_UCS__191107_1_.pdf) |
 
 ## Add to project
 
 Packages from this repository are uploaded to [Espressif's component service](https://components.espressif.com/).
 You can add them to your project via `idf.py add-dependancy`, e.g.
+
 ```
     idf.py add-dependency "espressif/esp_lcd_sh8601"
 ```
@@ -126,7 +127,7 @@ Alternatively, you can create `idf_component.yml`. More is in [Espressif's docum
 
 ## Notes
 
-* When utilizing `esp_panel_lcd_draw_bitmap()` to refresh the screen, ensure that `x_start`, `y_start`, `x_end` and `y_end` are divisible by `2`. This is a requirement of SH8610. For LVGL, register the following function into `rounder_cb` of `lv_disp_drv_t` to round the coordinates.
+- When utilizing `esp_panel_lcd_draw_bitmap()` to refresh the screen, ensure that `x_start`, `y_start`, `x_end` and `y_end` are divisible by `2`. This is a requirement of SH8610. For LVGL, register the following function into `rounder_cb` of `lv_disp_drv_t` to round the coordinates.
 
 ```c
 void lvgl_port_rounder_callback(struct _lv_disp_drv_t * disp_drv, lv_area_t * area)

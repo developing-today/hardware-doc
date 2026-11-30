@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/dinmeter/artifacts/certification/2AN3WM5DINMETER-fcc-rf-exposure-mpe.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/m5stack/dinmeter/artifacts/certification/2AN3WM5DINMETER-fcc-rf-exposure-mpe.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 126,464 B (0.12 MiB) |
-| SHA-256 | `aeb323a16a2ad99ca84494c240a74dbc768636ef8cbbbc5d6679a9b675ae617a` |
-| FCC ID | **`2AN3WM5DINMETER`** |
-| Exhibit type | **RF Exposure Info** |
-| Exhibit title, as filed | FCC RF Exposure-MPE |
-| FCC document id | 7497877 |
-| Upstream publication date | 2024-07-23 |
-| Grant date | 2024-07-23 |
-| Equipment class | M5DinMeter, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Dongguan Yaxu (AiT) Technology Limited |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/dinmeter/artifacts/certification/2AN3WM5DINMETER-fcc-rf-exposure-mpe.pdf`                                                                               |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/m5stack/dinmeter/artifacts/certification/2AN3WM5DINMETER-fcc-rf-exposure-mpe.pdf`                                          |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 126,464 B (0.12 MiB)                                                                                                                                                     |
+| SHA-256                   | `aeb323a16a2ad99ca84494c240a74dbc768636ef8cbbbc5d6679a9b675ae617a`                                                                                                       |
+| FCC ID                    | **`2AN3WM5DINMETER`**                                                                                                                                                    |
+| Exhibit type              | **RF Exposure Info**                                                                                                                                                     |
+| Exhibit title, as filed   | FCC RF Exposure-MPE                                                                                                                                                      |
+| FCC document id           | 7497877                                                                                                                                                                  |
+| Upstream publication date | 2024-07-23                                                                                                                                                               |
+| Grant date                | 2024-07-23                                                                                                                                                               |
+| Equipment class           | M5DinMeter, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                 |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Dongguan Yaxu (AiT) Technology Limited                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

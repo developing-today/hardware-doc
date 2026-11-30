@@ -4,13 +4,13 @@
 
 ## 1. Radio capability
 
-| Capability | Supported | Notes |
-|---|---|---|
-| Wi-Fi 802.11 b/g/n, **2.4 GHz** | ✅ | STA, AP, AP+STA, ESP-NOW |
-| **5 GHz Wi-Fi** | ❌ | No 5 GHz radio in the silicon |
-| Wi-Fi 6 | ❌ | 802.11n only |
-| **BLE 5.0** | ✅ | GAP/GATT, mesh, extended advertising |
-| **Bluetooth Classic (BR/EDR)** | ❌ **not present in silicon** | See §4 |
+| Capability                      | Supported                     | Notes                                |
+| ------------------------------- | ----------------------------- | ------------------------------------ |
+| Wi-Fi 802.11 b/g/n, **2.4 GHz** | ✅                            | STA, AP, AP+STA, ESP-NOW             |
+| **5 GHz Wi-Fi**                 | ❌                            | No 5 GHz radio in the silicon        |
+| Wi-Fi 6                         | ❌                            | 802.11n only                         |
+| **BLE 5.0**                     | ✅                            | GAP/GATT, mesh, extended advertising |
+| **Bluetooth Classic (BR/EDR)**  | ❌ **not present in silicon** | See §4                               |
 
 ## 2. The antenna is detachable and there is no fallback
 
@@ -23,7 +23,7 @@ Seeed claims "100 m+ remote communication when connected with U.FL antenna". Unv
 ## 3. Practical notes
 
 - **Antenna orientation matters** in wearables — the most common application for this board buries it in a printed case against a body. No measurements located.
-- **Wi-Fi + BLE coexistence works** but costs throughput. The factory firmware binary contains the string *"Error! Should enable WiFi modem sleep when both WiFi and Bluetooth are enabled!!!!!!"* — enable modem sleep when running both.
+- **Wi-Fi + BLE coexistence works** but costs throughput. The factory firmware binary contains the string _"Error! Should enable WiFi modem sleep when both WiFi and Bluetooth are enabled!!!!!!"_ — enable modem sleep when running both.
 - **ADC1 is unaffected by Wi-Fi.** All nine exposed analog pins are ADC1, so the well-known "ADC2 stops working with Wi-Fi" ESP32 problem does not apply here — ADC2 is not exposed at all. See [`../pinouts-and-buses.md` §1](../pinouts-and-buses.md#1-the-14-pin-user-header-u9).
 - **Streaming is the bottleneck, not capture.** Camera + Wi-Fi MJPEG is where this board runs out of headroom: PSRAM bandwidth, JPEG encoding and TX all contend.
 - **The 3.3 V rail is shared.** Wi-Fi TX bursts sit alongside the camera's 98–140 mA on a 600 mA budget — see [`../resources-and-conflicts.md` §5](../resources-and-conflicts.md#5-power-budget).
@@ -55,4 +55,5 @@ Note the factory firmware's Wi-Fi credentials are **compiled in** and are Seeed'
 **BLE is a coverage gap in this research pass:** no vendored example uses it, and no community BLE project for this board was catalogued. See [`../coverage.md`](../coverage.md).
 
 ## 7. Related
+
 - [`../pinouts-and-buses.md` §10](../pinouts-and-buses.md#10-antenna) · [`camera.md`](camera.md) · [`../resources-and-conflicts.md`](../resources-and-conflicts.md) · [`../performance.md`](../performance.md)

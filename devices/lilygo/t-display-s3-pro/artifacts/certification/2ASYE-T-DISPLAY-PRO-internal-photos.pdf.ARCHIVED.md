@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t-display-s3-pro/artifacts/certification/2ASYE-T-DISPLAY-PRO-internal-photos.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-s3-pro/artifacts/certification/2ASYE-T-DISPLAY-PRO-internal-photos.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 4,541,201 B (4.33 MiB) |
-| SHA-256 | `9624956bf203111d7f34f300d8106b7ebf84b5b267b635fdc0f803f51bed071b` |
-| FCC ID | **`2ASYE-T-DISPLAY-PRO`** |
-| Exhibit type | **Internal Photos** |
-| Exhibit title, as filed | Internal Photos |
-| FCC document id | 7203577 |
-| Upstream publication date | 2024-03-27 |
-| Grant date | 2024-03-27 |
-| Equipment class | T-Display-S3 Pro, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN) |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t-display-s3-pro/artifacts/certification/2ASYE-T-DISPLAY-PRO-internal-photos.pdf`                                                                        |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-s3-pro/artifacts/certification/2ASYE-T-DISPLAY-PRO-internal-photos.pdf`                                   |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 4,541,201 B (4.33 MiB)                                                                                                                                                   |
+| SHA-256                   | `9624956bf203111d7f34f300d8106b7ebf84b5b267b635fdc0f803f51bed071b`                                                                                                       |
+| FCC ID                    | **`2ASYE-T-DISPLAY-PRO`**                                                                                                                                                |
+| Exhibit type              | **Internal Photos**                                                                                                                                                      |
+| Exhibit title, as filed   | Internal Photos                                                                                                                                                          |
+| FCC document id           | 7203577                                                                                                                                                                  |
+| Upstream publication date | 2024-03-27                                                                                                                                                               |
+| Grant date                | 2024-03-27                                                                                                                                                               |
+| Equipment class           | T-Display-S3 Pro, 2402-2480 MHz, 2412-2462 MHz                                                                                                                           |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN)                                                                                                                              |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

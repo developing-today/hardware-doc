@@ -3,7 +3,7 @@
 Reusable knowledge for obtaining primary documentation for **any** Winbond serial-flash part.
 
 > **TL;DR** — Winbond's documentation is excellent and its download URLs are **unguessable**. The
-> datasheet filename embeds the revision letter *and* the release date *and* sometimes the word
+> datasheet filename embeds the revision letter _and_ the release date _and_ sometimes the word
 > `plus`, URL-encoded with literal spaces:
 > `https://www.winbond.com/resource-files/w25q128jv%20revf%2003272018%20plus.pdf` (S2).
 > Never guess a Winbond PDF URL — always resolve it from the product page.
@@ -16,23 +16,23 @@ Winbond Electronics Corporation (華邦電子, Taichung, Taiwan; TWSE: 2344) is 
 manufacturer. It is one of a small handful of vendors — with Macronix, GigaDevice, ISSI and Micron —
 that supply the serial NOR flash sitting next to essentially every embedded MCU in production.
 
-Winbond is a *component* vendor only; it does not sell boards, so it appears only in
+Winbond is a _component_ vendor only; it does not sell boards, so it appears only in
 [`components/`](../../components/README.md).
 
 ---
 
 ## 2. Product lines
 
-| Line | What it is | Relevance |
-|---|---|---|
-| **`W25Q` — SpiFlash NOR** | Serial NOR flash, 1 Mbit–2 Gbit, SPI / Dual / Quad / QPI | **The line we care about.** The de-facto industry standard part family |
-| **`W25N` — SpiFlash NAND** | Serial NAND, 1–4 Gbit, same SPI form factor | Where you go when `W25Q` runs out of density |
-| **`W25M`** | Stacked NOR+NAND in one package | Rare |
-| **`W95x` / `W97x` — Specialty DRAM** | Low-density DDR/LPDDR for consumer devices | Occasionally the PSRAM beside an MCU, though Espressif's is in-package |
-| **`W77` / `W78` — 8051 MCUs** | Legacy microcontrollers | Effectively historical |
-| **TrustME `W74M` / `W77Q`** | Secure flash with authenticated commands | Growing; relevant to secure-boot designs |
+| Line                                 | What it is                                               | Relevance                                                              |
+| ------------------------------------ | -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **`W25Q` — SpiFlash NOR**            | Serial NOR flash, 1 Mbit–2 Gbit, SPI / Dual / Quad / QPI | **The line we care about.** The de-facto industry standard part family |
+| **`W25N` — SpiFlash NAND**           | Serial NAND, 1–4 Gbit, same SPI form factor              | Where you go when `W25Q` runs out of density                           |
+| **`W25M`**                           | Stacked NOR+NAND in one package                          | Rare                                                                   |
+| **`W95x` / `W97x` — Specialty DRAM** | Low-density DDR/LPDDR for consumer devices               | Occasionally the PSRAM beside an MCU, though Espressif's is in-package |
+| **`W77` / `W78` — 8051 MCUs**        | Legacy microcontrollers                                  | Effectively historical                                                 |
+| **TrustME `W74M` / `W77Q`**          | Secure flash with authenticated commands                 | Growing; relevant to secure-boot designs                               |
 
-**How they fit together:** for an ESP32-class design the choice is nearly always *within* `W25Q` —
+**How they fit together:** for an ESP32-class design the choice is nearly always _within_ `W25Q` —
 you are picking a density and a package, not a family. The
 [W25Q128JVPIQ record](../../components/winbond/w25q128jv/README.md) is the worked example: 128 Mbit
 in an 8-pin SOIC, 3.3 V, quad-capable.
@@ -76,13 +76,13 @@ trusting a silkscreen or a vendor spec sheet.
 
 ## 5. Documentation: what exists and where
 
-| Document class | Where | Guessable? |
-|---|---|---|
-| Datasheet (PDF) | `https://www.winbond.com/resource-files/<messy-filename>.pdf` | ❌ **No.** See §7 |
-| Product page | `https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/?__locale=en&partNo=W25Q128JV` (S3) | ✅ Yes — `partNo=` takes the base part **without** package/temp suffixes |
-| Support / resource centre | `https://www.winbond.com/hq/support/resources/` (S4) | ✅ Yes |
-| Application notes | Under the same resource centre, gated behind the product page | Partially |
-| SFDP tables | **In the datasheet**, chapter "Serial Flash Discoverable Parameters" | — |
+| Document class            | Where                                                                                                              | Guessable?                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| Datasheet (PDF)           | `https://www.winbond.com/resource-files/<messy-filename>.pdf`                                                      | ❌ **No.** See §7                                                        |
+| Product page              | `https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/?__locale=en&partNo=W25Q128JV` (S3) | ✅ Yes — `partNo=` takes the base part **without** package/temp suffixes |
+| Support / resource centre | `https://www.winbond.com/hq/support/resources/` (S4)                                                               | ✅ Yes                                                                   |
+| Application notes         | Under the same resource centre, gated behind the product page                                                      | Partially                                                                |
+| SFDP tables               | **In the datasheet**, chapter "Serial Flash Discoverable Parameters"                                               | —                                                                        |
 
 ### The reliable procedure
 
@@ -92,18 +92,18 @@ trusting a silkscreen or a vendor spec sheet.
 4. **Record the revision letter and date from the filename**, because that is the only place they
    appear in the URL, and Winbond does not maintain a "latest" alias.
 
-Winbond is one of the few vendors where the URL *is* effectively a pinned revision — an accidental
+Winbond is one of the few vendors where the URL _is_ effectively a pinned revision — an accidental
 virtue of the ugly filename. Treat that as a feature and cite the full URL.
 
 ---
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
-| Mouser / Digi-Key | Excellent, full range |
-| LCSC | Excellent — this is where Chinese board houses buy, and JLCPCB stocks `W25Q` for assembly |
-| AliExpress | Common, and **a known counterfeit/re-mark vector**: re-marked lower-density dies sold as higher density |
+| Channel           | Availability                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------- |
+| Mouser / Digi-Key | Excellent, full range                                                                                   |
+| LCSC              | Excellent — this is where Chinese board houses buy, and JLCPCB stocks `W25Q` for assembly               |
+| AliExpress        | Common, and **a known counterfeit/re-mark vector**: re-marked lower-density dies sold as higher density |
 
 Verifying a suspect part is easy and worth doing: read the JEDEC ID, then write-and-verify across the
 full claimed address range. Re-marked parts alias at the real density boundary.
@@ -122,15 +122,15 @@ full claimed address range. Re-marked parts alias at the real density boundary.
 - **`partNo=` wants the base part.** Suffixes make the product-page query fail to match.
 - **The `hq` path segment matters.** Winbond runs regional sites; `www.winbond.com/hq/...` is the
   global English one. Other locales exist and have different paths.
-- **Board vendors substitute flash silently.** A schematic saying `W25Q128` is a *density and
-  interface* claim, not a manufacturer claim. Confirm by JEDEC ID on the actual unit.
+- **Board vendors substitute flash silently.** A schematic saying `W25Q128` is a _density and
+  interface_ claim, not a manufacturer claim. Confirm by JEDEC ID on the actual unit.
 
 ---
 
 ## 8. Parts and devices we document
 
-| Record | Type | Used by |
-|---|---|---|
+| Record                                                       | Type                           | Used by                                                                                                                                 |
+| ------------------------------------------------------------ | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | [W25Q128JVPIQ](../../components/winbond/w25q128jv/README.md) | 128 Mbit (16 MB) SPI NOR flash | [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) — the ESP32-S3 application flash |
 
 No device in this repository is manufactured by Winbond.
@@ -139,13 +139,13 @@ No device in this repository is manufactured by Winbond.
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | Winbond corporate site | primary | https://www.winbond.com/ | 2026-08-24 | Reachable (HTTP 200) |
-| S2 | W25Q128JV datasheet | primary | https://www.winbond.com/resource-files/w25q128jv%20revf%2003272018%20plus.pdf | 2026-08-21 | The `resource-files` filename convention. Cited by the [W25Q128JVPIQ record](../../components/winbond/w25q128jv/README.md) |
-| S3 | Serial NOR Flash product page, `partNo=W25Q128JV` | primary | https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/?__locale=en&partNo=W25Q128JV | 2026-08-21 | The `partNo=` query pattern |
-| S4 | Winbond support resources | primary | https://www.winbond.com/hq/support/resources/ | 2026-08-24 | HTTP 200 |
-| S5 | Negative probe — constructed filename | probe | https://www.winbond.com/resource-files/w25q128jv%20revi%2011162016.pdf | 2026-08-24 | **HTTP 404** — filenames cannot be constructed |
+| ID  | Title                                             | Class   | URL                                                                                                         | Retrieved  | Establishes                                                                                                                |
+| --- | ------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
+| S1  | Winbond corporate site                            | primary | https://www.winbond.com/                                                                                    | 2026-08-24 | Reachable (HTTP 200)                                                                                                       |
+| S2  | W25Q128JV datasheet                               | primary | https://www.winbond.com/resource-files/w25q128jv%20revf%2003272018%20plus.pdf                               | 2026-08-21 | The `resource-files` filename convention. Cited by the [W25Q128JVPIQ record](../../components/winbond/w25q128jv/README.md) |
+| S3  | Serial NOR Flash product page, `partNo=W25Q128JV` | primary | https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/?__locale=en&partNo=W25Q128JV | 2026-08-21 | The `partNo=` query pattern                                                                                                |
+| S4  | Winbond support resources                         | primary | https://www.winbond.com/hq/support/resources/                                                               | 2026-08-24 | HTTP 200                                                                                                                   |
+| S5  | Negative probe — constructed filename             | probe   | https://www.winbond.com/resource-files/w25q128jv%20revi%2011162016.pdf                                      | 2026-08-24 | **HTTP 404** — filenames cannot be constructed                                                                             |
 
 > **Evidence boundary.** S1, S4 and S5 are reachability probes performed **2026-08-24**. S2 and S3
 > were retrieved 2026-08-21 during the component pass and are cited in the part record. The

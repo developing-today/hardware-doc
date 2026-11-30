@@ -16,17 +16,17 @@ were pinned; none were gone or private.
 
 ## The portfolio
 
-| # | Project | Commit | Licence | Why it is here |
-|---|---|---|---|---|
-| 1 | [`m5stack/M5PaperMono-UserDemo`](https://github.com/m5stack/M5PaperMono-UserDemo) | `c1099107` | MIT | The only artifact exercising **NFC, LoRa, IMU, RTC, PDM, buzzer, RGB and the M5PM1/M5IOE1 power path together** |
-| 2 | [`m5stack/M5PaperMono-OTP-Demo`](https://github.com/m5stack/M5PaperMono-OTP-Demo) | `c7c02554` | MIT | Best e-paper diagnostic — drives the panel from built-in OTP waveforms |
-| 3 | [`m5stack/M5PM1`](https://github.com/m5stack/M5PM1) | `be9a5456` | MIT | The register documentation for a custom chip that has none |
-| 4 | [`m5stack/M5IOE1`](https://github.com/m5stack/M5IOE1) | `846eec7d` | MIT | Same; also the source of the `PIN_n` off-by-one trap |
-| 5 | [`m5stack/M5GFX`](https://github.com/m5stack/M5GFX) | `d91077b9` | MIT | The shipped display path, board probe and OPI-PSRAM abort |
-| 6 | [`m5stack/M5Unified`](https://github.com/m5stack/M5Unified) | `8530f537` | MIT | Defines `board_M5PaperMono`; cheapest route to a working build |
-| 7 | [`crosspoint-reader/crosspoint-reader`](https://github.com/crosspoint-reader/crosspoint-reader) | `e6139861` | MIT | Best integrated third-party application shipping PaperMono support |
-| 8 | [`Free-Ink/freeink-sdk`](https://github.com/Free-Ink/freeink-sdk) | `24003795` | MIT | Cleanest illustration of how a PaperMono port is structured |
-| 9 | [`MagicCube/free-ink-on-paper-mono`](https://github.com/MagicCube/free-ink-on-paper-mono) | `34cc8794` | **none** | **Negative example — see below** |
+| #   | Project                                                                                         | Commit     | Licence  | Why it is here                                                                                                  |
+| --- | ----------------------------------------------------------------------------------------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------- |
+| 1   | [`m5stack/M5PaperMono-UserDemo`](https://github.com/m5stack/M5PaperMono-UserDemo)               | `c1099107` | MIT      | The only artifact exercising **NFC, LoRa, IMU, RTC, PDM, buzzer, RGB and the M5PM1/M5IOE1 power path together** |
+| 2   | [`m5stack/M5PaperMono-OTP-Demo`](https://github.com/m5stack/M5PaperMono-OTP-Demo)               | `c7c02554` | MIT      | Best e-paper diagnostic — drives the panel from built-in OTP waveforms                                          |
+| 3   | [`m5stack/M5PM1`](https://github.com/m5stack/M5PM1)                                             | `be9a5456` | MIT      | The register documentation for a custom chip that has none                                                      |
+| 4   | [`m5stack/M5IOE1`](https://github.com/m5stack/M5IOE1)                                           | `846eec7d` | MIT      | Same; also the source of the `PIN_n` off-by-one trap                                                            |
+| 5   | [`m5stack/M5GFX`](https://github.com/m5stack/M5GFX)                                             | `d91077b9` | MIT      | The shipped display path, board probe and OPI-PSRAM abort                                                       |
+| 6   | [`m5stack/M5Unified`](https://github.com/m5stack/M5Unified)                                     | `8530f537` | MIT      | Defines `board_M5PaperMono`; cheapest route to a working build                                                  |
+| 7   | [`crosspoint-reader/crosspoint-reader`](https://github.com/crosspoint-reader/crosspoint-reader) | `e6139861` | MIT      | Best integrated third-party application shipping PaperMono support                                              |
+| 8   | [`Free-Ink/freeink-sdk`](https://github.com/Free-Ink/freeink-sdk)                               | `24003795` | MIT      | Cleanest illustration of how a PaperMono port is structured                                                     |
+| 9   | [`MagicCube/free-ink-on-paper-mono`](https://github.com/MagicCube/free-ink-on-paper-mono)       | `34cc8794` | **none** | **Negative example — see below**                                                                                |
 
 Nine selected, plus one deliberate negative. Ten of 43.
 
@@ -51,17 +51,17 @@ GPLv3/custom licence. That distinction is recorded per-entry.
 
 ## Feature coverage, and what is not covered
 
-| Feature | Covered by | Confidence |
-|---|---|---|
-| E-paper, waveforms, refresh | #2, #5, #9 | good — three independent implementations |
-| Touch | #1, #5 | adequate |
-| Power states, M5PM1 | #1, #3 | good |
-| I/O expander | #1, #4 | good |
-| NFC | **#1 only** | thin |
-| LoRa | **#1 only** | thin |
-| IMU, RTC, microSD, PDM, buzzer, RGB | #1, #6 | adequate |
-| Wi-Fi / BLE | #7 | generic ESP32-S3, nothing board-specific |
-| Frontlight | #1, #5 | adequate |
+| Feature                             | Covered by  | Confidence                               |
+| ----------------------------------- | ----------- | ---------------------------------------- |
+| E-paper, waveforms, refresh         | #2, #5, #9  | good — three independent implementations |
+| Touch                               | #1, #5      | adequate                                 |
+| Power states, M5PM1                 | #1, #3      | good                                     |
+| I/O expander                        | #1, #4      | good                                     |
+| NFC                                 | **#1 only** | thin                                     |
+| LoRa                                | **#1 only** | thin                                     |
+| IMU, RTC, microSD, PDM, buzzer, RGB | #1, #6      | adequate                                 |
+| Wi-Fi / BLE                         | #7          | generic ESP32-S3, nothing board-specific |
+| Frontlight                          | #1, #5      | adequate                                 |
 
 **NFC and LoRa rest on a single artifact each — the vendor's own demo.** There
 is no independent implementation of either on this board. If that demo is wrong,
@@ -77,7 +77,7 @@ Stated rather than padded:
   run on this board is not established here.
 - **No performance or resource-limit example.** Nothing in the population
   measures refresh timing, current draw, memory pressure or concurrency.
-- **No negative example of a *failure mode*** — the one negative entry is a
+- **No negative example of a _failure mode_** — the one negative entry is a
   licensing hazard, not a demonstrated technical failure.
 - **No example exercising realistic feature combinations** (e-paper + microSD +
   Wi-Fi concurrently, or LoRa + Wi-Fi). See

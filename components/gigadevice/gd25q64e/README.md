@@ -8,15 +8,15 @@
 
 ## Part number decode
 
-| Field | Meaning |
-|---|---|
+| Field   | Meaning                               |
+| ------- | ------------------------------------- |
 | `GD25Q` | GigaDevice 25-series **quad** SPI NOR |
-| `64` | **64 Mbit = 8 MB** |
-| `E` | generation/revision |
-| `N` | package code (USON-8) |
-| `I` | industrial temperature grade |
-| `G` | RoHS/green |
-| `R` | tape-and-reel |
+| `64`    | **64 Mbit = 8 MB**                    |
+| `E`     | generation/revision                   |
+| `N`     | package code (USON-8)                 |
+| `I`     | industrial temperature grade          |
+| `G`     | RoHS/green                            |
+| `R`     | tape-and-reel                         |
 
 Standard JEDEC-compatible command set (`0x9F` RDID, `0x03`/`0x0B` read, `0x02` page program, `0x20`/`0xD8` erase, `0x06` WREN). Pinout as wired: `/CS`(1) `DO`(2) `/WP`(3) `GND`(4) `DIO`(5) `CLK`(6) `/HOLD`(7) `VCC`(8).
 
@@ -26,15 +26,15 @@ Standard JEDEC-compatible command set (`0x9F` RDID, `0x03`/`0x0B` read, `0x02` p
 
 Reference designator **U5** — the sole program/data flash. Connected directly to the ESP32-S3R8's dedicated SPI flash pins:
 
-| Flash pin | Signal | ESP32-S3 pin |
-|---|---|---|
-| 1 `/CS` | `SPICS0` | U1.32 |
-| 2 `DO` | `SPIQ` | U1.34 |
-| 3 `/WP` | `SPIWP` | U1.31 |
-| 5 `DIO` | `SPID` | U1.35 |
-| 6 `CLK` | `SPICLK` | U1.33 |
-| 7 `/HOLD` | `SPIHD` | U1.30 |
-| 8 `VCC` | `VDD_SPI` (U1.29, decoupled by C22) | — |
+| Flash pin | Signal                              | ESP32-S3 pin |
+| --------- | ----------------------------------- | ------------ |
+| 1 `/CS`   | `SPICS0`                            | U1.32        |
+| 2 `DO`    | `SPIQ`                              | U1.34        |
+| 3 `/WP`   | `SPIWP`                             | U1.31        |
+| 5 `DIO`   | `SPID`                              | U1.35        |
+| 6 `CLK`   | `SPICLK`                            | U1.33        |
+| 7 `/HOLD` | `SPIHD`                             | U1.30        |
+| 8 `VCC`   | `VDD_SPI` (U1.29, decoupled by C22) | —            |
 
 These are the SoC's dedicated flash pins — **not general-purpose GPIO**, and not available for user I/O. Together with the in-package octal PSRAM (which consumes GPIO33–37), this is why the usable GPIO set on this board is as small as it is.
 
@@ -44,21 +44,20 @@ These are the SoC's dedicated flash pins — **not general-purpose GPIO**, and n
 
 > **Do not confuse the R8 suffix with flash.** The ESP32-S3**R8** designation refers to **8 MB of in-package PSRAM**, not flash. The 8 MB of flash is this separate external device.
 
-
 ---
 
 ## What differs from the Winbond W25Q128JV
 
-This repository holds a deep record for the **[Winbond W25Q128JV family](../../winbond/w25q128jv/README.md)** (16 MB, fitted on the Tanmatsu and the Waveshare Knob board). The GD25Q64E is the same *class* of device — JEDEC-compatible SPI NOR with dual and quad modes — so rather than restate the shared command set, this section records only the deltas. **For erase/program timing, the SFDP mechanism, the full command table, write-protection schemes and the DIO-versus-QIO discussion, read the Winbond record; it applies with the substitutions below.**
+This repository holds a deep record for the **[Winbond W25Q128JV family](../../winbond/w25q128jv/README.md)** (16 MB, fitted on the Tanmatsu and the Waveshare Knob board). The GD25Q64E is the same _class_ of device — JEDEC-compatible SPI NOR with dual and quad modes — so rather than restate the shared command set, this section records only the deltas. **For erase/program timing, the SFDP mechanism, the full command table, write-protection schemes and the DIO-versus-QIO discussion, read the Winbond record; it applies with the substitutions below.**
 
-| | **GD25Q64E** | **W25Q128JV** |
-|---|---|---|
-| Manufacturer | GigaDevice | Winbond |
-| Density | **64 Mbit = 8 MB** | 128 Mbit = 16 MB |
-| Package as fitted | **USON-8, 4 × 3 mm** (`GD25Q64ENIGR`) | SOIC-8 208 mil (`W25Q128JVS`) / WSON-8 (`W25Q128JVPIQ`) |
-| JEDEC `RDID` (`0x9F`) manufacturer byte | **`0xC8`** (GigaDevice) | **`0xEF`** (Winbond) |
-| Board | Seeed XIAO ESP32S3 Sense, `U5` | Tanmatsu `U9`; Waveshare Knob `U3` |
-| Datasheet in this repo | ❌ **not obtained** — see below | ✅ Rev F, retained |
+|                                         | **GD25Q64E**                          | **W25Q128JV**                                           |
+| --------------------------------------- | ------------------------------------- | ------------------------------------------------------- |
+| Manufacturer                            | GigaDevice                            | Winbond                                                 |
+| Density                                 | **64 Mbit = 8 MB**                    | 128 Mbit = 16 MB                                        |
+| Package as fitted                       | **USON-8, 4 × 3 mm** (`GD25Q64ENIGR`) | SOIC-8 208 mil (`W25Q128JVS`) / WSON-8 (`W25Q128JVPIQ`) |
+| JEDEC `RDID` (`0x9F`) manufacturer byte | **`0xC8`** (GigaDevice)               | **`0xEF`** (Winbond)                                    |
+| Board                                   | Seeed XIAO ESP32S3 Sense, `U5`        | Tanmatsu `U9`; Waveshare Knob `U3`                      |
+| Datasheet in this repo                  | ❌ **not obtained** — see below       | ✅ Rev F, retained                                      |
 
 ### The three things that actually differ in practice
 
@@ -77,7 +76,7 @@ The practical mitigations, in order of preference: read **SFDP** (JEDEC JESD216)
 Thirteen URLs were tried across three sessions; all failed. Full log in [`component-download-failures.txt`](../../../component-download-failures.txt). Two failures are worth repeating because they are traps rather than plain 404s:
 
 - **`gigadevice.com.cn` 404 pages are ~139 KB of HTML** (the `.com` ones are 86 bytes). A size-based sanity check would pass them.
-- The `wmsc.lcsc.com/.../v2/...` recipe that genuinely works for other parts returned, for a **guessed** GD25Q64E filename, **a valid 1,062,428-byte PDF that is an NPN bias-resistor transistor datasheet** (MMUN2211 series). Archived to `archive/.../WRONG-PART-mmun22xx-transistor-lcsc-C2919772.pdf`. **LCSC serves *something* for any plausible filename; the filename must be read off the real product page, and the extracted text must be grepped for the part number before the file is trusted.**
+- The `wmsc.lcsc.com/.../v2/...` recipe that genuinely works for other parts returned, for a **guessed** GD25Q64E filename, **a valid 1,062,428-byte PDF that is an NPN bias-resistor transistor datasheet** (MMUN2211 series). Archived to `archive/.../WRONG-PART-mmun22xx-transistor-lcsc-C2919772.pdf`. **LCSC serves _something_ for any plausible filename; the filename must be read off the real product page, and the extracted text must be grepped for the part number before the file is trusted.**
 
 **Consequently unverified here:** the QE bit location and default, the exact JEDEC device/capacity bytes, erase and program timings, supply and current limits, endurance and retention, and the SFDP contents.
 
@@ -90,4 +89,5 @@ Thirteen URLs were tried across three sessions; all failed. Full log in [`compon
 **GigaDevice Semiconductor (Beijing) Inc.** — no vendor sourcing guide exists in this repository yet. What was learned this session: the `gigadevice.com` `/Public/Uploads/uploadfile/files/<date>/<PART>Datasheet<rev>.pdf` pattern that appears in search results **404s for every date and revision tried**, on both the `.com` and `.com.cn` hosts, and the `.com.cn` 404 body is large enough to fool a size check.
 
 ## Related
+
 - [ESP32-S3R8](../../espressif/esp32-s3r8/README.md)

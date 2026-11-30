@@ -3,8 +3,8 @@
 Scripts here are meant to be **run**, unlike `artifacts/tools/`, which holds vendor-supplied
 utilities kept for the record.
 
-| Script | Purpose |
-|---|---|
+| Script                                           | Purpose                                                                                          |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | [`restore-demo-deps.sh`](./restore-demo-deps.sh) | Rebuild the two third-party libraries removed from the vendor demo tree, from upstream, verified |
 
 ---
@@ -20,10 +20,10 @@ would mean storing 200 MiB of reproducible third-party code.
 
 So they were removed, and this script puts them back **byte-for-byte**.
 
-| Library | Version | Upstream tag | Restored to |
-|---|---|---|---|
-| **LVGL** | 8.4.0 | [`v8.4.0`](https://github.com/lvgl/lvgl/releases/tag/v8.4.0) | `Arduino/libraries/lvgl/` |
-| **SensorLib** | 0.3.1 | [`v0.3.1`](https://github.com/lewisxhe/SensorLib/releases/tag/v0.3.1) | `ESP-IDF/03_DRV2605_Test/components/SensorLib/` |
+| Library       | Version | Upstream tag                                                          | Restored to                                     |
+| ------------- | ------- | --------------------------------------------------------------------- | ----------------------------------------------- |
+| **LVGL**      | 8.4.0   | [`v8.4.0`](https://github.com/lvgl/lvgl/releases/tag/v8.4.0)          | `Arduino/libraries/lvgl/`                       |
+| **SensorLib** | 0.3.1   | [`v0.3.1`](https://github.com/lewisxhe/SensorLib/releases/tag/v0.3.1) | `ESP-IDF/03_DRV2605_Test/components/SensorLib/` |
 
 Provenance, licensing and the full analysis:
 [`../artifacts/vendored-deps/README.md`](../artifacts/vendored-deps/README.md).
@@ -43,15 +43,15 @@ cp -a ../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo ~/knob-demo
 ./restore-demo-deps.sh --dest ~/knob-demo
 ```
 
-| Option | Effect |
-|---|---|
-| `--dest DIR` | **Required.** The demo-tree root — the directory containing `Arduino/` and `ESP-IDF/`. Created if absent |
-| `--only lvgl` \| `--only sensorlib` | Restore just one of the two |
-| `--no-datasheets` | Skip SensorLib's `datasheet/` directory: 15 PDFs, 17.9 MiB, **no effect on the build**. Verified against a separate code-only digest |
-| `--force` | Replace an existing tree even if it fails verification |
-| `--cache DIR` | Download cache. Default `$KNOB_DEPS_CACHE`, else `$TMPDIR/knob-demo-deps-cache` |
-| `--allow-zip-drift` | Continue if the GitHub source archive hash differs (see [below](#on-github-archive-hash-drift)) |
-| `-h`, `--help` | Usage |
+| Option                              | Effect                                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `--dest DIR`                        | **Required.** The demo-tree root — the directory containing `Arduino/` and `ESP-IDF/`. Created if absent                             |
+| `--only lvgl` \| `--only sensorlib` | Restore just one of the two                                                                                                          |
+| `--no-datasheets`                   | Skip SensorLib's `datasheet/` directory: 15 PDFs, 17.9 MiB, **no effect on the build**. Verified against a separate code-only digest |
+| `--force`                           | Replace an existing tree even if it fails verification                                                                               |
+| `--cache DIR`                       | Download cache. Default `$KNOB_DEPS_CACHE`, else `$TMPDIR/knob-demo-deps-cache`                                                      |
+| `--allow-zip-drift`                 | Continue if the GitHub source archive hash differs (see [below](#on-github-archive-hash-drift))                                      |
+| `-h`, `--help`                      | Usage                                                                                                                                |
 
 ### What it actually does
 

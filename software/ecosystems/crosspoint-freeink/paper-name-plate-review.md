@@ -1,7 +1,7 @@
 # `ciniml/paper_name_plate` — code review
 
 > A bare-metal Rust firmware for the M5Stack PaperMono, reviewed to the same
-> standard applied to `M5Unit-NFC` — including looking for the *same class* of
+> standard applied to `M5Unit-NFC` — including looking for the _same class_ of
 > bug.
 >
 > Reviewed **2026-09-11** at HEAD `7eac75dfc9`, 29 commits, sole author
@@ -34,7 +34,7 @@ Toolchain: `esp-hal 1.1.x`, `xtensa-esp32s3-none-elf`, `embedded-graphics 0.8`,
 `espflash`. Blocking, no `embassy` — a stated choice to revisit when event
 handling demands it.
 
-## The headline: it contains the *same logic error* as `M5Unit-NFC`, with a different outcome
+## The headline: it contains the _same logic error_ as `M5Unit-NFC`, with a different outcome
 
 This is the most instructive thing in the review, and it is a genuinely
 apples-to-apples comparison.
@@ -53,11 +53,11 @@ nfc.read_fifo(&mut rx[..n])?;
 
 **The consequence is not the same:**
 
-| | `M5Unit-NFC` (C++) | `paper_name_plate` (Rust) |
-|---|---|---|
-| `n > 64` | `readRegister` writes past `rx` — **stack overflow**, RF-controlled data | `&mut rx[..n]` **panics** — bounds-checked slice |
-| `bytes < 2` | n/a | `bytes - 2` **underflows**; debug panics, release wraps to `usize::MAX-1` → the slice index then panics anyway |
-| Class | **memory corruption** | **denial of service** |
+|             | `M5Unit-NFC` (C++)                                                       | `paper_name_plate` (Rust)                                                                                      |
+| ----------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `n > 64`    | `readRegister` writes past `rx` — **stack overflow**, RF-controlled data | `&mut rx[..n]` **panics** — bounds-checked slice                                                               |
+| `bytes < 2` | n/a                                                                      | `bytes - 2` **underflows**; debug panics, release wraps to `usize::MAX-1` → the slice index then panics anyway |
+| Class       | **memory corruption**                                                    | **denial of service**                                                                                          |
 
 Both are bugs and both are reachable from RF. Only one is a memory-safety
 failure. The device reboots instead of having its stack rewritten — which is
@@ -118,12 +118,12 @@ profile as the C++ library, where one of two sites was wrong.
 
 ## Safety posture
 
-| Metric | Count | Assessment |
-|---|---|---|
-| `unsafe` blocks | 7 | Low for bare-metal; **not individually audited** |
-| `panic!`/`unwrap`/`expect` | **3** | All init-time invariants, all legitimate |
-| Unchecked slice ranges | 12 | One is the defect above |
-| Checked `.get()`/`.get_mut()` | 20 | Checked access outnumbers raw indexing |
+| Metric                        | Count | Assessment                                       |
+| ----------------------------- | ----- | ------------------------------------------------ |
+| `unsafe` blocks               | 7     | Low for bare-metal; **not individually audited** |
+| `panic!`/`unwrap`/`expect`    | **3** | All init-time invariants, all legitimate         |
+| Unchecked slice ranges        | 12    | One is the defect above                          |
+| Checked `.get()`/`.get_mut()` | 20    | Checked access outnumbers raw indexing           |
 
 The three panic sites are `board.rs:143` `.expect("i2c config")`, `board.rs:203`
 `.expect("spi config")`, and `app/mod.rs:754`
@@ -131,20 +131,19 @@ The three panic sites are `board.rs:143` `.expect("i2c config")`, `board.rs:203`
 documented preconditions — the right places to panic. **There is no
 `unwrap()` in the RF data path**, which is the discipline that matters.
 
-
 ## The seven `unsafe` blocks — audited
 
 Previously counted but unread. All seven examined 2026-09-11:
 
-| # | Site | Purpose | Assessment |
-|---|---|---|---|
-| 1 | `ssd1677/framebuffer.rs:133` | In-place `MaybeUninit` init of the two-plane framebuffer via `addr_of_mut!` + `write_bytes` | **Sound.** Correct idiom — no reference to uninitialised memory is created. Avoids a large stack copy |
-| 2 | `bin/main.rs:39` | Registers a second heap region from `static mut MaybeUninit<[u8; N]>` | **Sound.** Standard `esp_alloc` pattern, one-shot at boot, `#[allow(static_mut_refs)]` acknowledged |
-| 3 | `app/mod.rs:80` | `doze_diag_set` writes a `static mut` diagnostic array | **Sound-ish.** Uses `addr_of_mut!`; `d[idx]` is a *bounds-checked* array index, so a bad index panics rather than corrupting. No synchronisation, but the path is single-threaded |
-| 4 | `app/mod.rs:92` | Reads the USB SOF frame counter via `esp32s3::USB_DEVICE::ptr()` | **Sound.** Ordinary PAC register read, used to detect a live USB host so the console stays usable |
-| 5 | `app/mod.rs:101` | Reads the diagnostic array (`addr_of!`) | **Sound** |
-| 6 | `app/mod.rs:108` | Zeroes the diagnostic array | **Sound** |
-| 7 | `board.rs:227` | **`clone_unchecked()` on four GPIOs** — all four also get live `Input` drivers | **Permanent duplicate ownership**, sound only by temporal discipline — see below |
+| #   | Site                         | Purpose                                                                                     | Assessment                                                                                                                                                                        |
+| --- | ---------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `ssd1677/framebuffer.rs:133` | In-place `MaybeUninit` init of the two-plane framebuffer via `addr_of_mut!` + `write_bytes` | **Sound.** Correct idiom — no reference to uninitialised memory is created. Avoids a large stack copy                                                                             |
+| 2   | `bin/main.rs:39`             | Registers a second heap region from `static mut MaybeUninit<[u8; N]>`                       | **Sound.** Standard `esp_alloc` pattern, one-shot at boot, `#[allow(static_mut_refs)]` acknowledged                                                                               |
+| 3   | `app/mod.rs:80`              | `doze_diag_set` writes a `static mut` diagnostic array                                      | **Sound-ish.** Uses `addr_of_mut!`; `d[idx]` is a _bounds-checked_ array index, so a bad index panics rather than corrupting. No synchronisation, but the path is single-threaded |
+| 4   | `app/mod.rs:92`              | Reads the USB SOF frame counter via `esp32s3::USB_DEVICE::ptr()`                            | **Sound.** Ordinary PAC register read, used to detect a live USB host so the console stays usable                                                                                 |
+| 5   | `app/mod.rs:101`             | Reads the diagnostic array (`addr_of!`)                                                     | **Sound**                                                                                                                                                                         |
+| 6   | `app/mod.rs:108`             | Zeroes the diagnostic array                                                                 | **Sound**                                                                                                                                                                         |
+| 7   | `board.rs:227`               | **`clone_unchecked()` on four GPIOs** — all four also get live `Input` drivers              | **Permanent duplicate ownership**, sound only by temporal discipline — see below                                                                                                  |
 
 ### The one worth scrutiny
 
@@ -166,7 +165,7 @@ let button_b = Input::new(p.GPIO3, /* … */);   // line 271
 `clone_unchecked()` deliberately duplicates pin ownership — precisely what
 esp-hal's type system exists to prevent. **All four cloned pins then receive live
 `Input` drivers within the next 45 lines**, and `Board` (`board.rs:294`) stores
-*both* sets:
+_both_ sets:
 
 ```rust
 Board { … tp_int, nfc_irq, button_a, button_b, …, wake_pins, … }
@@ -174,7 +173,7 @@ Board { … tp_int, nfc_irq, button_a, button_b, …, wake_pins, … }
 
 So the duplicate ownership is **structural and lasts the entire life of the
 program**, not a brief window — an earlier draft of this review said the window
-was small, which was wrong. What is small is the *use* of the clones: they are
+was small, which was wrong. What is small is the _use_ of the clones: they are
 touched only at `app/mod.rs:376`, destructured as `[nfc, tp, btn_a, btn_b]`
 immediately before deep sleep.
 
@@ -191,8 +190,8 @@ data path**, and the riskiest is documented. This is careful code.
 
 ## Engineering quality
 
-**Hardware bring-up is defensive.** A commit titled *"Recover from a flaky I2C bus
-at boot: retry IOE1 EPD power-on"* — independent corroboration that this board's
+**Hardware bring-up is defensive.** A commit titled _"Recover from a flaky I2C bus
+at boot: retry IOE1 EPD power-on"_ — independent corroboration that this board's
 shared I²C bus needs retry logic, matching what the device record says about bus
 contention.
 
@@ -202,12 +201,12 @@ contested point, states the `PYGn` 1-based/0-based trap explicitly, and records
 bus speeds (PM1/IOE1 100 kHz, touch/NFC 400 kHz) that no vendor document gives.
 
 **Driver decisions are justified in writing.** On writing its own drivers:
-*"existing crates do not anticipate the 800×480 4-gray + external-reset
-combination."* On licences, it notes M5GFX's LUTs are FreeBSD and reusable —
+_"existing crates do not anticipate the 800×480 4-gray + external-reset
+combination."_ On licences, it notes M5GFX's LUTs are FreeBSD and reusable —
 attribution done properly.
 
-**Commit messages are precise** — *"Clear the display image over BLE (CTRL 06)"*,
-*"Report rejected plate text as STATUS state 5"*. This reads as careful work.
+**Commit messages are precise** — _"Clear the display image over BLE (CTRL 06)"_,
+_"Report rejected plate text as STATUS state 5"_. This reads as careful work.
 
 ## Risks
 
@@ -219,7 +218,7 @@ attribution done properly.
 - ~~`unsafe` blocks not audited~~ — **all seven audited**; see above. One (`board.rs:227`, `clone_unchecked`) carries an unenforced invariant.
 - **BLE control surface not reviewed.** It accepts plate text and display
   commands over BLE; input validation was not examined. There is a hint of
-  validation (*"Report rejected plate text"*), but it was not verified.
+  validation (_"Report rejected plate text"_), but it was not verified.
 - Release-mode integer overflow behaviour was not confirmed against the project's
   `Cargo.toml` profile settings.
 

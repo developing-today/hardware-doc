@@ -6,18 +6,18 @@
 
 ## Where it went
 
-| | |
-|---|---|
-| Was | `scratch/zerowriter/` |
-| Now | `archive/devices/zerowriter/shared-artifacts/research-scratch/` |
+|                    |                                                                                                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Was                | `scratch/zerowriter/`                                                                                                                   |
+| Now                | `archive/devices/zerowriter/shared-artifacts/research-scratch/`                                                                         |
 | Destination README | [`devices/zerowriter/shared-artifacts/research-scratch/README`](../../../archive/devices/zerowriter/shared-artifacts/research-scratch/) |
-| Files | 49 |
-| Directories | 1 |
-| Symlinks | 0 |
-| Bytes | 2,972,954 |
-| Tree digest | `9d10176f05588b3324fe6bf6b790cbc76162998d0be6da298e46f18a6451675d` |
-| Move method | `mv` only — no copy, no delete, no rename |
-| Verification | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical** |
+| Files              | 49                                                                                                                                      |
+| Directories        | 1                                                                                                                                       |
+| Symlinks           | 0                                                                                                                                       |
+| Bytes              | 2,972,954                                                                                                                               |
+| Tree digest        | `9d10176f05588b3324fe6bf6b790cbc76162998d0be6da298e46f18a6451675d`                                                                      |
+| Move method        | `mv` only — no copy, no delete, no rename                                                                                               |
+| Verification       | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical**                              |
 
 `archive/` is a tracked symlink to this repository's slice of the sibling `repo-archive`
 checkout. **It is machine-local — a fresh clone will not have it.** The destination README

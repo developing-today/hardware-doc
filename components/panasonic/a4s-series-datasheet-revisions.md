@@ -20,15 +20,15 @@ at all.
 
 Anyone who reads only the 2013 mirrors will conclude that `AXE512127D` is not a real part
 number. It is. This is the [SKILL §18.2](../../.agents/skills/hardware-device-research/SKILL.md)
-case — *same document, different hash, keep both and investigate* — with a concrete consequence.
+case — _same document, different hash, keep both and investigate_ — with a concrete consequence.
 
 ## The three mirrors
 
-| Mirror | Bytes | SHA-256 | `ACCTB7E` rev | pp | `ACCTB48E` rev | pp | Total pp |
-|---|---:|---|---|---:|---|---:|---:|
-| **Digi-Key** | 399,357 | `292023186ef0758f1862f8aa2a5f545dc1c14659f4ba84f14f7183f6385503b4` | **201602** (2016-02) | 7 | **201606** (2016-06) | 3 + 1 unnumbered | **11** |
-| Future Electronics | 324,968 | `8245f6fa8ced22a64f4af4a836ad7a288598c899ba88ad3de1d82ce313aeabe1` | **201310** (2013-10) | 6 | **201303** (2013-03) | 4 | 10 |
-| Mouser | 298,896 | `934604bb0b4c27e1bdc0540894b71be4b951cdca9850c4de2d057e450cc201b2` | **201303** (2013-03) | 6 | **201303** (2013-03) | 4 | 10 |
+| Mirror             |   Bytes | SHA-256                                                            | `ACCTB7E` rev        |  pp | `ACCTB48E` rev       |               pp | Total pp |
+| ------------------ | ------: | ------------------------------------------------------------------ | -------------------- | --: | -------------------- | ---------------: | -------: |
+| **Digi-Key**       | 399,357 | `292023186ef0758f1862f8aa2a5f545dc1c14659f4ba84f14f7183f6385503b4` | **201602** (2016-02) |   7 | **201606** (2016-06) | 3 + 1 unnumbered |   **11** |
+| Future Electronics | 324,968 | `8245f6fa8ced22a64f4af4a836ad7a288598c899ba88ad3de1d82ce313aeabe1` | **201310** (2013-10) |   6 | **201303** (2013-03) |                4 |       10 |
+| Mouser             | 298,896 | `934604bb0b4c27e1bdc0540894b71be4b951cdca9850c4de2d057e450cc201b2` | **201303** (2013-03) |   6 | **201303** (2013-03) |                4 |       10 |
 
 Local copies, all three retained in [`axe512127d/artifacts/`](axe512127d/artifacts/):
 
@@ -38,10 +38,10 @@ Local copies, all three retained in [`axe512127d/artifacts/`](axe512127d/artifac
 
 The two documents in the bundle are:
 
-| Doc | Covers |
-|---|---|
-| `ACCTB7E` | The A4S datasheet proper — features, ordering key, specifications, dimensions, PC-board patterns, soldering conditions |
-| `ACCTB48E` | `PRODUCT TYPES` — the part-number-to-pin-count tables, split by tape-and-reel pitch, plus packing quantities |
+| Doc        | Covers                                                                                                                 |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `ACCTB7E`  | The A4S datasheet proper — features, ordering key, specifications, dimensions, PC-board patterns, soldering conditions |
+| `ACCTB48E` | `PRODUCT TYPES` — the part-number-to-pin-count tables, split by tape-and-reel pitch, plus packing quantities           |
 
 Revisions were read from the **per-page footers**, not from PDF metadata. The PDF
 `CreationDate` fields disagree with the Panasonic document dates and must not be used:
@@ -53,11 +53,11 @@ Digi-Key's copy reports `CreationDate 2016-03-01 / ModDate 2017-02-21` while car
 The ordering key's socket surface-treatment position changed between `ACCTB7E 201303` and
 `ACCTB7E 201310`, **with the description text left unchanged**:
 
-| Revision | Socket digit | Description |
-|---|---|---|
-| `ACCTB7E 201303` (Mouser) | **`4`** | Ni plating on base, Au plating on surface (for Ni barrier available) |
-| `ACCTB7E 201310` (Future) | **`7`** | Ni plating on base, Au plating on surface (for Ni barrier available) |
-| `ACCTB7E 201602` (Digi-Key) | **`7`** | Ni plating on base, Au plating on surface (for Ni barrier available) |
+| Revision                    | Socket digit | Description                                                          |
+| --------------------------- | ------------ | -------------------------------------------------------------------- |
+| `ACCTB7E 201303` (Mouser)   | **`4`**      | Ni plating on base, Au plating on surface (for Ni barrier available) |
+| `ACCTB7E 201310` (Future)   | **`7`**      | Ni plating on base, Au plating on surface (for Ni barrier available) |
+| `ACCTB7E 201602` (Digi-Key) | **`7`**      | Ni plating on base, Au plating on surface (for Ni barrier available) |
 
 The header digit stayed `4` throughout.
 
@@ -71,10 +71,10 @@ against the Mouser mirror will report the PaperMono's socket as an unknown part 
 
 ## Finding 2 — the `D` package suffix does not exist before `ACCTB48E 201606`
 
-| Revision | `D`-suffixed part numbers | `4 mm pitch embossed packaging` section |
-|---|---:|---|
-| `ACCTB48E 201303` (Mouser, Future) | **0** | **absent** |
-| `ACCTB48E 201606` (Digi-Key) | **26** | present |
+| Revision                           | `D`-suffixed part numbers | `4 mm pitch embossed packaging` section |
+| ---------------------------------- | ------------------------: | --------------------------------------- |
+| `ACCTB48E 201303` (Mouser, Future) |                     **0** | **absent**                              |
+| `ACCTB48E 201606` (Digi-Key)       |                    **26** | present                                 |
 
 The ordering key's `Package` position is only documented in the 2016 revision:
 
@@ -92,14 +92,14 @@ option in any form.
 Decoded against the `ACCTB7E 201602` ordering key and cross-checked against the
 `ACCTB48E 201606` `4 mm pitch embossed packaging` table:
 
-| Position | `AXE` **5** `12` **1** `2` **7** `D` | `AXE` **6** `12` **1** `2` **4** `D` |
-|---|---|---|
-| Series | A4S socket | A4S header |
-| Pins | **12** | **12** |
-| Mated height | `1` = 0.8 / 1.0 mm (socket covers both) | `1` = **0.8 mm** |
-| Functions | `2` = without positioning bosses | `2` = without positioning bosses |
-| Surface treatment | `7` = Ni base / Au surface, Ni barrier available | `4` = Ni base / Au surface |
-| Package | **`D` = 4 mm pitch embossed tape** | **`D` = 4 mm pitch embossed tape** |
+| Position          | `AXE` **5** `12` **1** `2` **7** `D`             | `AXE` **6** `12` **1** `2` **4** `D` |
+| ----------------- | ------------------------------------------------ | ------------------------------------ |
+| Series            | A4S socket                                       | A4S header                           |
+| Pins              | **12**                                           | **12**                               |
+| Mated height      | `1` = 0.8 / 1.0 mm (socket covers both)          | `1` = **0.8 mm**                     |
+| Functions         | `2` = without positioning bosses                 | `2` = without positioning bosses     |
+| Surface treatment | `7` = Ni base / Au surface, Ni barrier available | `4` = Ni base / Au surface           |
+| Package           | **`D` = 4 mm pitch embossed tape**               | **`D` = 4 mm pitch embossed tape**   |
 
 The `4 mm pitch embossed packaging` table pairs them on one row —
 **12 pins · `AXE512127D` socket · `AXE612124D` header** — under the **0.8 mm** mated-height
@@ -119,16 +119,16 @@ Two practical points follow:
   cites `ACCTB7E 201602-T` and decodes the ordering key correctly; the PaperMono
   [`bill-of-materials.md`](../../devices/m5stack/papermono/bill-of-materials.md) correctly
   lists `J6 = AXE512127D` and `J1 = AXE612124D`. Nothing in either needed correction.
-  Recorded here so this is not re-investigated. *(Checked 2026-09-20.)*
+  Recorded here so this is not re-investigated. _(Checked 2026-09-20.)_
 - **No conflict in the PaperMono BOM.** `bill-of-materials.md` line 161 describes `J1` on
-  *sheet 2* as a 6-pin frontlight connector while the `AXE612124D` decode gives 12 pins.
+  _sheet 2_ as a 6-pin frontlight connector while the `AXE612124D` decode gives 12 pins.
   That row is a **per-sheet designator-collision table** — the same string `J1` naming
-  different parts on sheets 2, 5 and 6 — and `AXE612124D` is the *sheet 5* entry. Not a
-  contradiction. *(Checked 2026-09-20.)*
+  different parts on sheets 2, 5 and 6 — and `AXE612124D` is the _sheet 5_ entry. Not a
+  contradiction. _(Checked 2026-09-20.)_
 - **Text layers validated** before any value was transcribed: the `FEATURES` heading and the
   `ORDERING INFORMATION` block were located in all three extractions and matched a rendered
   page. No glyph-subsetting or code-point-offset corruption was observed.
-- **Not verified:** whether Panasonic issued revisions *between* `201310` and `201602`, and
+- **Not verified:** whether Panasonic issued revisions _between_ `201310` and `201602`, and
   whether a revision later than `201606` exists. No Panasonic-hosted original was retrieved —
   all three copies are distributor mirrors. Resolving this needs `industrial.panasonic.com`,
   which was not attempted in this pass.
@@ -138,9 +138,9 @@ Two practical points follow:
 Mirror behaviour, as observed when these were fetched (2026-09-01) and recorded in
 [`axe512127d/README.md`](axe512127d/README.md):
 
-| Host | Result |
-|---|---|
-| `media.digikey.com` | 200, `application/pdf`, `%PDF` ✓ on first try with a Chrome 131 UA — the reliable mirror |
+| Host                                  | Result                                                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `media.digikey.com`                   | 200, `application/pdf`, `%PDF` ✓ on first try with a Chrome 131 UA — the reliable mirror                            |
 | `www.mouser.com/catalog/specsheets/…` | 200 but **13,897 B of non-PDF** under Chrome and ClaudeBot UAs; **succeeded only with the `WhatsApp/2.23.20.0` UA** |
 
 The Mouser copy retained here is the successful `WhatsApp` UA fetch. See
@@ -153,23 +153,22 @@ from the distributor's size — read the footer.
 
 ## Sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Published | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|---|
-| D1 | Narrow pitch connectors A4S (0.4 mm pitch) | Panasonic, via Digi-Key mirror | primary, via distributor mirror | datasheet | <https://media.digikey.com/pdf/Data%20Sheets/Panasonic%20Electric%20Works%20PDFs/A4S_Series.pdf> | 2026-09-01 | `ACCTB7E 201602-T` + `ACCTB48E 201606-T` | ordering key with `7`/`D`; the `D` product-types table; the 12-pin 0.8 mm pairing | [`axe512127d/artifacts/panasonic-a4s-series-connectors-digikey-mirror.pdf`](axe512127d/artifacts/panasonic-a4s-series-connectors-digikey-mirror.pdf) |
-| F1 | Narrow pitch connectors A4S (0.4 mm pitch) | Panasonic, via Future Electronics mirror | primary, via distributor mirror | datasheet | <https://www1.futureelectronics.com/doc/PANASONIC/AXE610224_panasonic.pdf> | 2026-09-01 | `ACCTB7E 201310-T` + `ACCTB48E 201303-T` | that the `4`→`7` renumbering had already happened by 2013-10, while `D` had not yet appeared | [`axe512127d/artifacts/panasonic-a4s-series-connectors-future-mirror-ACCTB7E-201310.pdf`](axe512127d/artifacts/panasonic-a4s-series-connectors-future-mirror-ACCTB7E-201310.pdf) |
-| M1 | A4S Series | Panasonic, via Mouser mirror | primary, via distributor mirror | datasheet | <https://www.mouser.com/catalog/specsheets/> (a4s-catalog.pdf; `WhatsApp/2.23.20.0` UA required) | 2026-09-01 | the pre-renumbering socket column `AXE5xx124` and surface-treatment digit `4` | [`axe512127d/artifacts/panasonic-a4s-series-connectors-mouser-mirror-ACCTB7E-201303.pdf`](axe512127d/artifacts/panasonic-a4s-series-connectors-mouser-mirror-ACCTB7E-201303.pdf) |
+| ID  | Title                                      | Publisher                                | Class                           | Medium    | URL                                                                                              | Retrieved  | Published                                                                     | Establishes                                                                                                                                                                      | Local path                                                                                                                                                                       |
+| --- | ------------------------------------------ | ---------------------------------------- | ------------------------------- | --------- | ------------------------------------------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | Narrow pitch connectors A4S (0.4 mm pitch) | Panasonic, via Digi-Key mirror           | primary, via distributor mirror | datasheet | <https://media.digikey.com/pdf/Data%20Sheets/Panasonic%20Electric%20Works%20PDFs/A4S_Series.pdf> | 2026-09-01 | `ACCTB7E 201602-T` + `ACCTB48E 201606-T`                                      | ordering key with `7`/`D`; the `D` product-types table; the 12-pin 0.8 mm pairing                                                                                                | [`axe512127d/artifacts/panasonic-a4s-series-connectors-digikey-mirror.pdf`](axe512127d/artifacts/panasonic-a4s-series-connectors-digikey-mirror.pdf)                             |
+| F1  | Narrow pitch connectors A4S (0.4 mm pitch) | Panasonic, via Future Electronics mirror | primary, via distributor mirror | datasheet | <https://www1.futureelectronics.com/doc/PANASONIC/AXE610224_panasonic.pdf>                       | 2026-09-01 | `ACCTB7E 201310-T` + `ACCTB48E 201303-T`                                      | that the `4`→`7` renumbering had already happened by 2013-10, while `D` had not yet appeared                                                                                     | [`axe512127d/artifacts/panasonic-a4s-series-connectors-future-mirror-ACCTB7E-201310.pdf`](axe512127d/artifacts/panasonic-a4s-series-connectors-future-mirror-ACCTB7E-201310.pdf) |
+| M1  | A4S Series                                 | Panasonic, via Mouser mirror             | primary, via distributor mirror | datasheet | <https://www.mouser.com/catalog/specsheets/> (a4s-catalog.pdf; `WhatsApp/2.23.20.0` UA required) | 2026-09-01 | the pre-renumbering socket column `AXE5xx124` and surface-treatment digit `4` | [`axe512127d/artifacts/panasonic-a4s-series-connectors-mouser-mirror-ACCTB7E-201303.pdf`](axe512127d/artifacts/panasonic-a4s-series-connectors-mouser-mirror-ACCTB7E-201303.pdf) |
 
-> **F1's "duplicate" status was wrong and is now corrected.**
-> [`axe512127d/README.md`](axe512127d/README.md) source row D2 previously recorded this file
-> as *"not retained (duplicate)"*. It is **not** a duplicate — different revision
+> **F1's "duplicate" status was wrong and is now corrected.** > [`axe512127d/README.md`](axe512127d/README.md) source row D2 previously recorded this file
+> as _"not retained (duplicate)"_. It is **not** a duplicate — different revision
 > (`ACCTB7E 201310-T` vs `201602-T`), different page count (10 vs 11), different SHA-256.
 > Refuted and corrected **2026-09-20**; the file is now retained.
 
 ## Licensing
 
-| Field | Value |
-|---|---|
-| Licence | `unknown` — no terms stated in any of the three PDFs |
-| Redistribution | `unknown` |
-| Disposition | `repository` (all three, ~1.0 MB total) |
+| Field                           | Value                                                                                           |
+| ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Licence                         | `unknown` — no terms stated in any of the three PDFs                                            |
+| Redistribution                  | `unknown`                                                                                       |
+| Disposition                     | `repository` (all three, ~1.0 MB total)                                                         |
 | Rationale for keeping all three | Not byte-identical, and not the same document: three distinct Panasonic revisions. SKILL §18.2. |

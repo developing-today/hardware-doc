@@ -12,11 +12,11 @@ Research retrieved **2026-08-30**.
 
 One of the most widely used display-driver IC vendors in the hobbyist and low-cost-module world. The `ILI` prefix is ubiquitous.
 
-| Family | Era / class | Examples |
-|---|---|---|
-| `ILI93xx` / `ILI94xx` | Older SPI / parallel controllers **with** internal GRAM | `ILI9341`, `ILI9488` |
-| `ILI98xx` | MIPI-DSI a-Si single-chip drivers, generally **GRAM-less** | **`ILI9881C`**, `ILI9882T`, `ILI9806E`, `ILI7807S` |
-| `ILI21xx` | Touch controllers | `ILI2118` |
+| Family                | Era / class                                                | Examples                                           |
+| --------------------- | ---------------------------------------------------------- | -------------------------------------------------- |
+| `ILI93xx` / `ILI94xx` | Older SPI / parallel controllers **with** internal GRAM    | `ILI9341`, `ILI9488`                               |
+| `ILI98xx`             | MIPI-DSI a-Si single-chip drivers, generally **GRAM-less** | **`ILI9881C`**, `ILI9882T`, `ILI9806E`, `ILI7807S` |
+| `ILI21xx`             | Touch controllers                                          | `ILI2118`                                          |
 
 ⚠ **The numbering is not a compatibility guide.** `ILI9341` and `ILI9881C` share a prefix and nothing else architecturally — different interface, different era, and one has GRAM while the other does not.
 
@@ -24,8 +24,8 @@ One of the most widely used display-driver IC vendors in the hobbyist and low-co
 
 ## 2. Parts we document
 
-| Part | Record | What it is |
-|---|---|---|
+| Part         | Record                                                                   | What it is                                                              |
+| ------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
 | **ILI9881C** | [components/ilitek/ili9881c](../../components/ilitek/ili9881c/README.md) | a-Si TFT single-chip driver, MIPI-DSI, 800×1280, 16.7 M colour, no GRAM |
 
 ---
@@ -51,8 +51,8 @@ curl -s "https://api.github.com/repos/torvalds/linux/contents/drivers/gpu/drm/pa
 
 No usable Ilitek public download portal was found. Specifications circulate through module houses, LCD resellers and document-aggregator sites.
 
-| Document | Actual source | Notes |
-|---|---|---|
+| Document                                                               | Actual source                                                            | Notes                                                              |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------ |
 | **ILI9881C Specification V092** (`ILI9881C_IDT_V092_20141105`, 320 pp) | `https://www.internetsomething.com/lcd/ILI9881C-3lane-mipi-gramless.pdf` | ⚠ **HTTP 520** on browser UAs; **`WhatsApp/2.23.20.0` succeeded** |
 
 **Notably, this is the URL Espressif itself links** from the `esp_lcd_ili9881c` component README, under the heading "Link to datasheet". Espressif is depending on the same third-party mirror — which means if that host goes away, the official pointer breaks too. The file has been retained in this repository accordingly.
@@ -78,26 +78,26 @@ The ILI9881C specification's §5 contains **per-page command descriptions across
 
 Compare:
 
-| Vendor | Page-select | Manufacturer registers documented? |
-|---|---|---|
-| **Ilitek** | `FFh` + `98h 81h <page>` | ✅ **Fully** |
-| [Sitronix](../sitronix/README.md) | `F0h`–`F3h` | ✅ Yes |
-| [Jadard](../jadard/README.md) | `E0h` after an `E1/E2/E3` unlock | ❌ **No** |
+| Vendor                            | Page-select                      | Manufacturer registers documented? |
+| --------------------------------- | -------------------------------- | ---------------------------------- |
+| **Ilitek**                        | `FFh` + `98h 81h <page>`         | ✅ **Fully**                       |
+| [Sitronix](../sitronix/README.md) | `F0h`–`F3h`                      | ✅ Yes                             |
+| [Jadard](../jadard/README.md)     | `E0h` after an `E1/E2/E3` unlock | ❌ **No**                          |
 
-**Practical use:** when reverse-engineering an undocumented paged init table from another vendor, an Ilitek spec of the same era and class is a useful *structural* analogue — it tells you what kinds of registers occupy a gate-timing or power page. It is **not** a substitute register map and values must never be carried across. This is how the [JD9365 analysis](../../components/jadard/jd9365/README.md#5--register-0x40--what-it-actually-is) framed its inferences.
+**Practical use:** when reverse-engineering an undocumented paged init table from another vendor, an Ilitek spec of the same era and class is a useful _structural_ analogue — it tells you what kinds of registers occupy a gate-timing or power page. It is **not** a substitute register map and values must never be carried across. This is how the [JD9365 analysis](../../components/jadard/jd9365/README.md#5--register-0x40--what-it-actually-is) framed its inferences.
 
 ---
 
 ## 6. Access traps
 
-| Trap | Detail |
-|---|---|
+| Trap                                                        | Detail                                                                                                                                                                                                                                                                                   |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`internetsomething.com` returns HTTP 520 to browser UAs** | A 16-byte `error` body. **`WhatsApp/2.23.20.0` returned the real 9.8 MB PDF.** ⚠ **Still to be added** to the repo-root [`ai-crawler-site-access-table.md`](../../ai-crawler-site-access-table.md) — this pass was scoped to `components/**` and `vendors/**` and could not write there |
-| **Espressif's "official" link is third-party** | §4. Mirror it locally; do not rely on the pointer |
-| **Per-configuration specification documents** | The retained file is the **3-lane, MIPI, GRAM-less** variant. Other lane counts / GRAM configurations may be separate documents. Check the cover before assuming a spec covers your configuration |
-| **Old parts** | The ILI9881C spec dates from **2014**. Lifecycle and availability need independent checking |
-| **Dense numbering** | §3 |
-| **Large files** | The ILI9881C spec is 9.8 MB. Budget for it |
+| **Espressif's "official" link is third-party**              | §4. Mirror it locally; do not rely on the pointer                                                                                                                                                                                                                                        |
+| **Per-configuration specification documents**               | The retained file is the **3-lane, MIPI, GRAM-less** variant. Other lane counts / GRAM configurations may be separate documents. Check the cover before assuming a spec covers your configuration                                                                                        |
+| **Old parts**                                               | The ILI9881C spec dates from **2014**. Lifecycle and availability need independent checking                                                                                                                                                                                              |
+| **Dense numbering**                                         | §3                                                                                                                                                                                                                                                                                       |
+| **Large files**                                             | The ILI9881C spec is 9.8 MB. Budget for it                                                                                                                                                                                                                                               |
 
 ---
 
@@ -112,11 +112,11 @@ Compare:
 
 ## 8. Software
 
-| Target | Driver |
-|---|---|
-| ESP-IDF | **`espressif/esp_lcd_ili9881c`** — registry, current **v1.1.0**. Requires ESP-IDF v5.3+ and a P4-class chip |
-| Linux | **`drivers/gpu/drm/panel/panel-ilitek-ili9881c.c`** — mainline, long-standing, covers multiple panels. Also a good source of real init sequences |
-| Arduino | None for DSI parts. The older GRAM-based `ILI9341`/`ILI9488` are extremely well supported (TFT_eSPI, Adafruit, LovyanGFX, Arduino_GFX) |
+| Target  | Driver                                                                                                                                           |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ESP-IDF | **`espressif/esp_lcd_ili9881c`** — registry, current **v1.1.0**. Requires ESP-IDF v5.3+ and a P4-class chip                                      |
+| Linux   | **`drivers/gpu/drm/panel/panel-ilitek-ili9881c.c`** — mainline, long-standing, covers multiple panels. Also a good source of real init sequences |
+| Arduino | None for DSI parts. The older GRAM-based `ILI9341`/`ILI9488` are extremely well supported (TFT_eSPI, Adafruit, LovyanGFX, Arduino_GFX)           |
 
 Mainline Ilitek panel drivers as of 2026-08-30: `ili7807s`, `ili9322`, `ili9341`, `ili9488`, `ili9805`, `ili9806e` (core/dsi/spi), `ili9881c`, `ili9882t`.
 
@@ -137,16 +137,16 @@ Mainline Ilitek panel drivers as of 2026-08-30: `ili7807s`, `ili9322`, `ili9341`
 
 ## 10. Sources
 
-| Title | URL | Retrieved | Notes |
-|---|---|---|---|
-| ILI9881C Specification V092 | <https://www.internetsomething.com/lcd/ILI9881C-3lane-mipi-gramless.pdf> | 2026-08-30 | 9 842 657 B, `57b146b8…`. 520 on browser UA; **WhatsApp UA worked** |
-| `esp_lcd_ili9881c` component | <https://components.espressif.com/components/espressif/esp_lcd_ili9881c> | 2026-08-30 | v1.1.0; its README supplies the mirror URL above |
-| `drivers/gpu/drm/panel/` listing | <https://github.com/torvalds/linux/tree/master/drivers/gpu/drm/panel> | 2026-08-30 | Ilitek driver inventory; disproves `ILI9981C` |
+| Title                            | URL                                                                      | Retrieved  | Notes                                                               |
+| -------------------------------- | ------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------- |
+| ILI9881C Specification V092      | <https://www.internetsomething.com/lcd/ILI9881C-3lane-mipi-gramless.pdf> | 2026-08-30 | 9 842 657 B, `57b146b8…`. 520 on browser UA; **WhatsApp UA worked** |
+| `esp_lcd_ili9881c` component     | <https://components.espressif.com/components/espressif/esp_lcd_ili9881c> | 2026-08-30 | v1.1.0; its README supplies the mirror URL above                    |
+| `drivers/gpu/drm/panel/` listing | <https://github.com/torvalds/linux/tree/master/drivers/gpu/drm/panel>    | 2026-08-30 | Ilitek driver inventory; disproves `ILI9981C`                       |
 
 ## Related
 
 - [ILI9881C component record](../../components/ilitek/ili9881c/README.md)
 - [Jadard sourcing guide](../jadard/README.md) — the contrasting case: no register map published
-- [Fitipower sourcing guide](../fitipower/README.md) — the driver pair on the *other* Espressif devkit panel revision
+- [Fitipower sourcing guide](../fitipower/README.md) — the driver pair on the _other_ Espressif devkit panel revision
 - [Sitronix sourcing guide](../sitronix/README.md) — the third paging convention
 - [Vendor guides index](../README.md)

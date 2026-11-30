@@ -14,15 +14,15 @@ published) · **reproduced documentation** (restates the vendor) · **firsthand 
 
 That is a finding, not a gap in the search. Stated precisely, with the sample:
 
-| Search | Result |
-|---|---|
-| GitHub repository search, `DinMeter in:name,description,readme` | **19 repositories**, of which **13** actually target the device (the rest are Launcher forks that inherit the board list, or false positives on "DIN") |
-| GitHub code search, `M5DinMeter extension:h` | 9 files across 6 repositories |
-| `old.reddit.com/search.json`, three query forms, 150 results inspected | **exactly one** relevant post |
-| `community.m5stack.com` search | API returns HTTP 401 (login required); HTML search page returns 200 but is a JS shell — **no thread could be enumerated** |
-| ESPHome | **zero** — `repo:esphome/esphome dinmeter` → 0 results |
-| Tasmota | **zero** — `repo:arendst/Tasmota dinmeter` → 0 results |
-| Meshtastic | **zero** — `repo:meshtastic/firmware dinmeter` and `din_meter` → 0 results each |
+| Search                                                                 | Result                                                                                                                                                 |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| GitHub repository search, `DinMeter in:name,description,readme`        | **19 repositories**, of which **13** actually target the device (the rest are Launcher forks that inherit the board list, or false positives on "DIN") |
+| GitHub code search, `M5DinMeter extension:h`                           | 9 files across 6 repositories                                                                                                                          |
+| `old.reddit.com/search.json`, three query forms, 150 results inspected | **exactly one** relevant post                                                                                                                          |
+| `community.m5stack.com` search                                         | API returns HTTP 401 (login required); HTML search page returns 200 but is a JS shell — **no thread could be enumerated**                              |
+| ESPHome                                                                | **zero** — `repo:esphome/esphome dinmeter` → 0 results                                                                                                 |
+| Tasmota                                                                | **zero** — `repo:arendst/Tasmota dinmeter` → 0 results                                                                                                 |
+| Meshtastic                                                             | **zero** — `repo:meshtastic/firmware dinmeter` and `din_meter` → 0 results each                                                                        |
 
 For comparison, the same repository holds a Waveshare knob device with an
 [ESPHome confirmation document](../../waveshare/esp32-s3-knob-touch-lcd-1.8/esphome-and-clone-confirmation.md)
@@ -30,7 +30,7 @@ because that ecosystem exists. **The DinMeter's does not.** If you need Home Ass
 integration you will be writing it yourself, or using M5Stack's own UiFlow2 → Home Assistant
 path.
 
-**Prevalence caveat.** "Almost no community" is a statement about *public, indexed* activity on
+**Prevalence caveat.** "Almost no community" is a statement about _public, indexed_ activity on
 GitHub and Reddit on 2026-09-04. M5Stack's own forum could not be enumerated (see above), and
 Chinese-language platforms (Bilibili, CSDN, Taobao Q&A) were not searched. Do not read this as
 "nobody uses it".
@@ -44,14 +44,14 @@ Chinese-language platforms (Bilibili, CSDN, Taobao Q&A) were not searched. Do no
 The most significant third-party support by a wide margin, and the only one with CI-built
 binaries.
 
-| Field | Value |
-|---|---|
-| Repository | <https://github.com/bmorcelli/Launcher> |
-| Created / last push | 2024-02-10 / **2026-09-04** (actively maintained) |
-| Board target | `boards/m5stack-dinmeter/platformio.ini` |
-| CI | `.github/workflows/main.yml` builds `{ env: "m5stack-dinmeter" }` on every release |
-| Distributed as | `Launcher-m5stack-dinmeter.bin`, MD5 `bccbefef5284357a2a7c3c7cc196fd98`, mapped in `support_files/m5burner_post.py` — i.e. **shipped through M5Burner** |
-| Status in README | listed twice, once as `[x] Port to M5-DinMeter` and once as `[ ] (Beta) M5-DinMeter port` — **the README contradicts itself**; the CI matrix and the MD5 map both say it ships |
+| Field               | Value                                                                                                                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Repository          | <https://github.com/bmorcelli/Launcher>                                                                                                                                        |
+| Created / last push | 2024-02-10 / **2026-09-04** (actively maintained)                                                                                                                              |
+| Board target        | `boards/m5stack-dinmeter/platformio.ini`                                                                                                                                       |
+| CI                  | `.github/workflows/main.yml` builds `{ env: "m5stack-dinmeter" }` on every release                                                                                             |
+| Distributed as      | `Launcher-m5stack-dinmeter.bin`, MD5 `bccbefef5284357a2a7c3c7cc196fd98`, mapped in `support_files/m5burner_post.py` — i.e. **shipped through M5Burner**                        |
+| Status in README    | listed twice, once as `[x] Port to M5-DinMeter` and once as `[ ] (Beta) M5-DinMeter port` — **the README contradicts itself**; the CI matrix and the MD5 map both say it ships |
 
 Its board file is also a genuinely useful **independent corroboration** of the pin map, from a
 party with no reason to copy M5Stack's table wrongly. Retained at
@@ -84,7 +84,7 @@ Two things worth extracting:
    1 MΩ pair. Independent of M5Stack.
 
 A separate note in `boards/lilygo-t-lora-pager/interface.cpp` says that board's quadrature pins
-are *"swapped on purpose … opposite to lilygo-t-embed-cc1101/m5stack-dinmeter"* — so the
+are _"swapped on purpose … opposite to lilygo-t-embed-cc1101/m5stack-dinmeter"_ — so the
 DinMeter's A/B ordering is treated as the reference convention in that codebase.
 
 **Forks that inherit DinMeter support** (lineage preserved, not separately verified):
@@ -123,20 +123,20 @@ GPIO3/GPIO42 ambiguity in M5Stack's own pin table by citing M5Unified. Fully quo
 
 ## 3. Application projects
 
-| Project | Stars | Language | Licence | Last push | What it is | Evidence type |
-|---|---:|---|---|---|---|---|
-| [`no-body-in-particular/m5din-hikoki`](https://github.com/no-body-in-particular/m5din-hikoki) | **25** | C++ | — | 2026-05-05 | HiKOKI power-tool battery analyser | demonstrable project |
-| [`Shark17e/M5DinMeter-KilnController`](https://github.com/Shark17e/M5DinMeter-KilnController) | 1 | C++ | NOASSERTION | 2026-08-08 | Ceramic-kiln controller: PID with auto-correction, temperature curves | demonstrable project |
-| [`kaz-mac/M5Authenticator`](https://github.com/kaz-mac/M5Authenticator) | 2 | C | MIT | 2025-04-26 | TOTP 2FA device; has a dedicated `src/DinMeterUI.h` | demonstrable project |
-| [`TuF3i/DinMeterDock`](https://github.com/TuF3i/DinMeterDock) | 0 | C | MIT | 2026-06-27 | Desktop dock controller (Chinese) | demonstrable project |
-| [`aoiastro/susuFW`](https://github.com/aoiastro/susuFW) | 1 | — | — | 2025-09-26 | Multi-function firmware for the DinMeter (Japanese) | demonstrable project |
-| [`shi78ge/DinMeter-chan`](https://github.com/shi78ge/DinMeter-chan) | 1 | C++ | NOASSERTION | 2024-04-15 | Character/mascot display — the earliest third-party project found, six weeks after launch | demonstrable project |
-| [`tarmn3/m5dinmeter-ble-volume-knob`](https://github.com/tarmn3/m5dinmeter-ble-volume-knob) | 0 | C++ | none | 2025-12-10 | BLE HID volume knob | demonstrable project |
-| [`Yuichiroh-Kobayashi/DinMeter_ScrambleMDtest`](https://github.com/Yuichiroh-Kobayashi/DinMeter_ScrambleMDtest) | 0 | — | MIT | 2026-06-03 | test sketch | demonstrable project |
-| [`todateman/Chibi-T_Furoshiki_Heater`](https://github.com/todateman/Chibi-T_Furoshiki_Heater) | 1 | C++ | NOASSERTION | 2026-08-15 | Heater controller | demonstrable project |
-| [`AH2005NA/m5stick-shark`](https://github.com/AH2005NA/m5stick-shark) | — | C++ | — | — | `Defines.h` references M5DinMeter | demonstrable project |
-| [`jd3096-mpy/micropython-Coin-Operated-Beverage-Machine`](https://github.com/jd3096-mpy/micropython-Coin-Operated-Beverage-Machine) | 0 | Python | MIT | 2025-07-10 | MicroPython vending machine | demonstrable project |
-| [`3110/m5stack-platformio-boilerplate-code`](https://github.com/3110/m5stack-platformio-boilerplate-code) | — | C++ | — | — | `include/main.hpp` includes a DinMeter branch | demonstrable project |
+| Project                                                                                                                             |  Stars | Language | Licence     | Last push  | What it is                                                                                | Evidence type        |
+| ----------------------------------------------------------------------------------------------------------------------------------- | -----: | -------- | ----------- | ---------- | ----------------------------------------------------------------------------------------- | -------------------- |
+| [`no-body-in-particular/m5din-hikoki`](https://github.com/no-body-in-particular/m5din-hikoki)                                       | **25** | C++      | —           | 2026-05-05 | HiKOKI power-tool battery analyser                                                        | demonstrable project |
+| [`Shark17e/M5DinMeter-KilnController`](https://github.com/Shark17e/M5DinMeter-KilnController)                                       |      1 | C++      | NOASSERTION | 2026-08-08 | Ceramic-kiln controller: PID with auto-correction, temperature curves                     | demonstrable project |
+| [`kaz-mac/M5Authenticator`](https://github.com/kaz-mac/M5Authenticator)                                                             |      2 | C        | MIT         | 2025-04-26 | TOTP 2FA device; has a dedicated `src/DinMeterUI.h`                                       | demonstrable project |
+| [`TuF3i/DinMeterDock`](https://github.com/TuF3i/DinMeterDock)                                                                       |      0 | C        | MIT         | 2026-06-27 | Desktop dock controller (Chinese)                                                         | demonstrable project |
+| [`aoiastro/susuFW`](https://github.com/aoiastro/susuFW)                                                                             |      1 | —        | —           | 2025-09-26 | Multi-function firmware for the DinMeter (Japanese)                                       | demonstrable project |
+| [`shi78ge/DinMeter-chan`](https://github.com/shi78ge/DinMeter-chan)                                                                 |      1 | C++      | NOASSERTION | 2024-04-15 | Character/mascot display — the earliest third-party project found, six weeks after launch | demonstrable project |
+| [`tarmn3/m5dinmeter-ble-volume-knob`](https://github.com/tarmn3/m5dinmeter-ble-volume-knob)                                         |      0 | C++      | none        | 2025-12-10 | BLE HID volume knob                                                                       | demonstrable project |
+| [`Yuichiroh-Kobayashi/DinMeter_ScrambleMDtest`](https://github.com/Yuichiroh-Kobayashi/DinMeter_ScrambleMDtest)                     |      0 | —        | MIT         | 2026-06-03 | test sketch                                                                               | demonstrable project |
+| [`todateman/Chibi-T_Furoshiki_Heater`](https://github.com/todateman/Chibi-T_Furoshiki_Heater)                                       |      1 | C++      | NOASSERTION | 2026-08-15 | Heater controller                                                                         | demonstrable project |
+| [`AH2005NA/m5stick-shark`](https://github.com/AH2005NA/m5stick-shark)                                                               |      — | C++      | —           | —          | `Defines.h` references M5DinMeter                                                         | demonstrable project |
+| [`jd3096-mpy/micropython-Coin-Operated-Beverage-Machine`](https://github.com/jd3096-mpy/micropython-Coin-Operated-Beverage-Machine) |      0 | Python   | MIT         | 2025-07-10 | MicroPython vending machine                                                               | demonstrable project |
+| [`3110/m5stack-platformio-boilerplate-code`](https://github.com/3110/m5stack-platformio-boilerplate-code)                           |      — | C++      | —           | —          | `include/main.hpp` includes a DinMeter branch                                             | demonstrable project |
 
 **Observations across the set.** Nine of the twelve are one-person single-purpose instruments —
 a kiln, a battery tester, a heater, a volume knob, an authenticator. That is the DinMeter being
@@ -158,12 +158,12 @@ query forms, ~150 results inspected, plus a subreddit-restricted pass.
 
 **One relevant result in the entire index:**
 
-| Date | Sub | Score | Comments | Post | Type |
-|---|---|---:|---:|---|---|
-| 2026-01-30 | r/M5Stack | 22–23 | 1 | ["Check out what's new this week!"](https://old.reddit.com/r/M5Stack/comments/1qr0ju2/check_out_whats_new_this_week/) — the official M5Stack weekly-products post announcing DinMeter v1.1 alongside the LLM-8850 Kit | **marketing** (vendor-posted) |
+| Date       | Sub       | Score | Comments | Post                                                                                                                                                                                                                  | Type                          |
+| ---------- | --------- | ----: | -------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| 2026-01-30 | r/M5Stack | 22–23 |        1 | ["Check out what's new this week!"](https://old.reddit.com/r/M5Stack/comments/1qr0ju2/check_out_whats_new_this_week/) — the official M5Stack weekly-products post announcing DinMeter v1.1 alongside the LLM-8850 Kit | **marketing** (vendor-posted) |
 
 Its body text is the same paragraph as the v1.1 product page. It has **one** comment. This is
-the *entire* Reddit footprint of the product line and it corroborates the launch date
+the _entire_ Reddit footprint of the product line and it corroborates the launch date
 (2026-01-30), which independently matches the shop listing's `created_at`.
 
 The other search hits matching "DIN meter" were about **ski-binding release settings**
@@ -173,10 +173,10 @@ The other search hits matching "DIN meter" were about **ski-binding release sett
 
 ## 5. M5Stack community forum — could not be enumerated
 
-| Attempt | Result |
-|---|---|
-| `https://community.m5stack.com/api/search?term=dinmeter&in=titlesposts` | **HTTP 401** — `{"status":{"code":"not-authorised","message":"A valid login session was not found."}}` |
-| `https://community.m5stack.com/search?term=dinmeter&in=titlesposts` (browser UA) | HTTP 200, 16 986 bytes — a NodeBB **JS shell**; no results in the served HTML |
+| Attempt                                                                          | Result                                                                                                 |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `https://community.m5stack.com/api/search?term=dinmeter&in=titlesposts`          | **HTTP 401** — `{"status":{"code":"not-authorised","message":"A valid login session was not found."}}` |
+| `https://community.m5stack.com/search?term=dinmeter&in=titlesposts` (browser UA) | HTTP 200, 16 986 bytes — a NodeBB **JS shell**; no results in the served HTML                          |
 
 The forum runs NodeBB with its search API behind authentication. **No forum thread could be
 cited.** This is a blocked source, not an empty one, and it is the largest single gap in this
@@ -187,16 +187,16 @@ index.
 
 ## 6. Other sources searched with nothing found
 
-| Source | Query | Result |
-|---|---|---|
-| Hackaday / Hackaday.io | project search | no DinMeter project located |
-| ESPHome | `repo:esphome/esphome dinmeter` | 0 |
-| Tasmota | `repo:arendst/Tasmota dinmeter` | 0 |
-| Meshtastic | `repo:meshtastic/firmware {dinmeter,din_meter}` | 0 each |
-| `pr3y/Bruce` (upstream Bruce) | `repo:pr3y/Bruce dinmeter` | 0 — **support is in `bmorcelli/Launcher`, not in Bruce upstream**. Easy to get wrong |
-| AliExpress clones | product search | none found (negative result, not proof of absence) |
-| YouTube / video | not systematically searched | **declared exclusion** |
-| Bilibili / CSDN / Chinese platforms | not searched | **declared exclusion** |
+| Source                              | Query                                           | Result                                                                               |
+| ----------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Hackaday / Hackaday.io              | project search                                  | no DinMeter project located                                                          |
+| ESPHome                             | `repo:esphome/esphome dinmeter`                 | 0                                                                                    |
+| Tasmota                             | `repo:arendst/Tasmota dinmeter`                 | 0                                                                                    |
+| Meshtastic                          | `repo:meshtastic/firmware {dinmeter,din_meter}` | 0 each                                                                               |
+| `pr3y/Bruce` (upstream Bruce)       | `repo:pr3y/Bruce dinmeter`                      | 0 — **support is in `bmorcelli/Launcher`, not in Bruce upstream**. Easy to get wrong |
+| AliExpress clones                   | product search                                  | none found (negative result, not proof of absence)                                   |
+| YouTube / video                     | not systematically searched                     | **declared exclusion**                                                               |
+| Bilibili / CSDN / Chinese platforms | not searched                                    | **declared exclusion**                                                               |
 
 ---
 

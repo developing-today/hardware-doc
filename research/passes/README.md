@@ -3,14 +3,14 @@
 Promoted out of `scratch/` on **2026-09-20**, because the records in this repository depend on
 them. Thirty-three files under `devices/`, `components/` and the repository root cite
 `corrections-requiring-review.md` as the authority for a dated correction, and the root
-[`README.md`](../../README.md) *Research passes* table links the merge reports. A repository
+[`README.md`](../../README.md) _Research passes_ table links the merge reports. A repository
 record cannot depend on a path in `scratch/`, and it cannot depend on one in `archive/` either —
 the archive is machine-local and a cloner never has it.
 
-| Directory | Pass | Date | What it records |
-|---|---|---|---|
-| [`index-merge/`](index-merge/README.md) | Index merge, rounds one and two | 2026-09-07, 2026-09-11 | Applying ten sessions' parked index fragments to the shared indexes; the 174-exhibit artifact split; what was deferred and why |
-| [`cross-cutting-synthesis-2026-09-07/`](cross-cutting-synthesis-2026-09-07/README.md) | Cross-cutting synthesis | 2026-09-07 | Four authored guides derived entirely from existing records, with no network retrieval — and the negative results found while writing them |
+| Directory                                                                             | Pass                            | Date                   | What it records                                                                                                                            |
+| ------------------------------------------------------------------------------------- | ------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`index-merge/`](index-merge/README.md)                                               | Index merge, rounds one and two | 2026-09-07, 2026-09-11 | Applying ten sessions' parked index fragments to the shared indexes; the 174-exhibit artifact split; what was deferred and why             |
+| [`cross-cutting-synthesis-2026-09-07/`](cross-cutting-synthesis-2026-09-07/README.md) | Cross-cutting synthesis         | 2026-09-07             | Four authored guides derived entirely from existing records, with no network retrieval — and the negative results found while writing them |
 
 ## What these are for
 
@@ -25,7 +25,7 @@ error repeated in four places, an unidentified part that turned out to have a re
 are **flagged, not adjudicated** — the merge passes researched nothing and verified no technical
 claim, and said so.
 
-**The deferrals.** `deferred.md` and `deferred-round2.md` record what was *not* applied and why —
+**The deferrals.** `deferred.md` and `deferred-round2.md` record what was _not_ applied and why —
 protected files, live sessions, out-of-scope targets. Without them, unapplied fragments look like
 oversights.
 

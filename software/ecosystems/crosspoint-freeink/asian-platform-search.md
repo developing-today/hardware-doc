@@ -21,20 +21,19 @@ Gitee and Zhihu remain inaccessible, so the picture is still incomplete.
 
 ## Platform results
 
-| Platform | Query path | Result |
-|---|---|---|
-| **Qiita** (JP) | public API `/api/v2/items` | ✅ **Productive** — see below |
-| Zenn (JP) | `/api/search` | 0 articles for `PaperMono` |
-| **Bilibili** (CN) | web search | 1 real hit — **the vendor's own product announcement only** |
-| Gitee (CN) | API `/api/v5/search/repositories` | **0 for `m5stack`, `esp32` *and* `arduino`** — control test proves the endpoint is gated, not empty. **No determination** |
-| Gitee search UI | `search.gitee.com` | 849 B — JS shell. **No determination** |
-| **CSDN** (CN) | **`so.csdn.net/api/v3/search`** | ✅ **Searchable after all** — see the correction below |
-| Zhihu (CN) | `/search` | **HTTP 403** — blocked |
+| Platform          | Query path                        | Result                                                                                                                    |
+| ----------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Qiita** (JP)    | public API `/api/v2/items`        | ✅ **Productive** — see below                                                                                             |
+| Zenn (JP)         | `/api/search`                     | 0 articles for `PaperMono`                                                                                                |
+| **Bilibili** (CN) | web search                        | 1 real hit — **the vendor's own product announcement only**                                                               |
+| Gitee (CN)        | API `/api/v5/search/repositories` | **0 for `m5stack`, `esp32` _and_ `arduino`** — control test proves the endpoint is gated, not empty. **No determination** |
+| Gitee search UI   | `search.gitee.com`                | 849 B — JS shell. **No determination**                                                                                    |
+| **CSDN** (CN)     | **`so.csdn.net/api/v3/search`**   | ✅ **Searchable after all** — see the correction below                                                                    |
+| Zhihu (CN)        | `/search`                         | **HTTP 403** — blocked                                                                                                    |
 
 The Gitee API returning zero results for `m5stack` — a vendor with a large Chinese
 following — is strong evidence the endpoint is gated rather than empty. **Do not
 read these as verified absences.**
-
 
 ## Correction: CSDN is searchable, and it changes two conclusions
 
@@ -50,16 +49,16 @@ With that, two earlier statements must be revised:
 
 **1. `M5PaperMono` genuinely has no Chinese-language coverage.** CSDN returns
 **4,301 articles for `M5Paper`** but **zero for `M5PaperMono`**. That is now a
-*measured* absence on China's largest developer-blog platform, not an untested
+_measured_ absence on China's largest developer-blog platform, not an untested
 guess. The general M5Paper line is well covered in Chinese; the Mono is not.
 
 **2. There is a real SSD1677 corpus — 69 articles.** Two look directly relevant to
 open questions in this knowledge base:
 
-| Date | Title | Why it matters |
-|---|---|---|
-| 2023-08-08 | 高分辨率大屏墨水屏调测问题 — *"Debugging issues with high-resolution large e-paper displays"* | Predates this device; the SSD1677 drives exactly that class of panel |
-| 2026-02-13 | SSD1683墨水屏驱动电压参数优化实战 — *"Practical driver voltage parameter optimisation for SSD1683 e-paper"* | **Voltage-parameter tuning on a sibling Solomon Systech controller** — the same family as the [C25 booster question](../../../devices/m5stack/papermono/gaps-and-conflicts.md) |
+| Date       | Title                                                                                                       | Why it matters                                                                                                                                                                 |
+| ---------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2023-08-08 | 高分辨率大屏墨水屏调测问题 — _"Debugging issues with high-resolution large e-paper displays"_               | Predates this device; the SSD1677 drives exactly that class of panel                                                                                                           |
+| 2026-02-13 | SSD1683墨水屏驱动电压参数优化实战 — _"Practical driver voltage parameter optimisation for SSD1683 e-paper"_ | **Voltage-parameter tuning on a sibling Solomon Systech controller** — the same family as the [C25 booster question](../../../devices/m5stack/papermono/gaps-and-conflicts.md) |
 
 **Neither article was read.** They are recorded as leads, identified from titles
 and dates only. The SSD1677 result set is also noisy — it contains QNAP NAS and
@@ -84,18 +83,18 @@ Gitee and Zhihu remain genuinely unsearched.
 
 Discovered only via a Qiita article, and **not present in any prior sweep**.
 
-| | |
-|---|---|
-| Repository | `mitsuharu/CardCase-For-M5Paper` |
-| Licence | **MIT** — unlike the other two badge projects |
-| Language | C++ · ★1 · 2.9 MB |
-| Created | **2025-03-28** — predates the PaperMono |
-| Pushed | 2026-09-07 |
-| Description | *"Display images saved on an SD card on M5Stack e-paper devices. Also displays images received via WiFi or NFC."* |
+|             |                                                                                                                   |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| Repository  | `mitsuharu/CardCase-For-M5Paper`                                                                                  |
+| Licence     | **MIT** — unlike the other two badge projects                                                                     |
+| Language    | C++ · ★1 · 2.9 MB                                                                                                 |
+| Created     | **2025-03-28** — predates the PaperMono                                                                           |
+| Pushed      | 2026-09-07                                                                                                        |
+| Description | _"Display images saved on an SD card on M5Stack e-paper devices. Also displays images received via WiFi or NFC."_ |
 
 Announced in [Qiita 6a764283f6f9e7ccf1b6](https://qiita.com/mitsuharu_e/items/6a764283f6f9e7ccf1b6)
-(2026-09-05, author `mitsuharu_e`): *"A name-badge solution with smartphone
-integration for M5Stack Paper v1.1 / S3 / Color / Mono."*
+(2026-09-05, author `mitsuharu_e`): _"A name-badge solution with smartphone
+integration for M5Stack Paper v1.1 / S3 / Color / Mono."_
 
 Two things make it notable:
 
@@ -110,12 +109,12 @@ Two things make it notable:
 
 With this addition the convergence is striking:
 
-| Project | Language | Licence | Approach |
-|---|---|---|---|
-| `ciniml/paper_name_plate` | Rust | none | NFC **tag emulation**, BLE config |
-| `Corvelis/m5-touch-card` | C++ | MIT | NFC exchange + **smartphone app** |
-| `mitsuharu/CardCase-For-M5Paper` | C++ | **MIT** | Image display, **NFC/WiFi image receive**, 4 devices |
-| *(vendor demo)* | C++ | MIT | NFC identity read only |
+| Project                          | Language | Licence | Approach                                             |
+| -------------------------------- | -------- | ------- | ---------------------------------------------------- |
+| `ciniml/paper_name_plate`        | Rust     | none    | NFC **tag emulation**, BLE config                    |
+| `Corvelis/m5-touch-card`         | C++      | MIT     | NFC exchange + **smartphone app**                    |
+| `mitsuharu/CardCase-For-M5Paper` | C++      | **MIT** | Image display, **NFC/WiFi image receive**, 4 devices |
+| _(vendor demo)_                  | C++      | MIT     | NFC identity read only                               |
 
 **Three independent Japanese developers built a digital name badge within weeks of
 launch.** That is not coincidence: Japanese technical-conference culture places
@@ -129,13 +128,13 @@ sweep, and **it was invisible to English-language search.**
 
 Article counts by query (API, `per_page=100`, so 100 means "at least 100"):
 
-| Query | Items |
-|---|---|
-| `M5Paper` | **100+** |
+| Query                    | Items    |
+| ------------------------ | -------- |
+| `M5Paper`                | **100+** |
 | `電子ペーパー` (e-paper) | **100+** |
-| `ESP32 NFC` | 43 |
-| **`M5Unit-NFC`** | **24** |
-| **`ST25R3916`** | **11** |
+| `ESP32 NFC`              | 43       |
+| **`M5Unit-NFC`**         | **24**   |
+| **`ST25R3916`**          | **11**   |
 
 **24 articles on `M5Unit-NFC`** — the library with the
 [stack overflow documented here](m5unit-nfc-overflow.md). If community knowledge
@@ -144,14 +143,14 @@ project has not read it.
 
 Relevant articles spotted:
 
-- `fknaopen`, 2026-08-17 — *"Reading NFC-F (FeliCa) with Unit NFC (for the legacy
-  M5Stack library)"*. FeliCa is the Japanese transit/payment standard; the
+- `fknaopen`, 2026-08-17 — _"Reading NFC-F (FeliCa) with Unit NFC (for the legacy
+  M5Stack library)"_. FeliCa is the Japanese transit/payment standard; the
   ST25R3916 supports it and Western coverage of that path is thin.
-- `misoca12`, 2024-11-29 (LGTM 5) — *"Reading multiple RFID tags simultaneously
-  with M5Stack"* — anticollision, which is exactly the code path containing the
+- `misoca12`, 2024-11-29 (LGTM 5) — _"Reading multiple RFID tags simultaneously
+  with M5Stack"_ — anticollision, which is exactly the code path containing the
   overflow.
-- `ksasao`, 2025-12-19 — *"Writing 'when and where' onto a paper business card on
-  the spot"* — the same problem space, pre-dating the PaperMono.
+- `ksasao`, 2025-12-19 — _"Writing 'when and where' onto a paper business card on
+  the spot"_ — the same problem space, pre-dating the PaperMono.
 
 ## What this changes
 

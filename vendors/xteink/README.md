@@ -1,8 +1,8 @@
 # Xteink (Shenzhen Xiaohu Xingtong Technology Co., Ltd. · 深圳市小虎星瞳科技有限公司)
 
-*Written 2026-09-11 by the round-two index merge, from the sourcing findings of the Xteink
+_Written 2026-09-11 by the round-two index merge, from the sourcing findings of the Xteink
 round-two and certification/market passes. Everything below was **observed**, not recalled;
-every claim carries the date it was observed on.*
+every claim carries the date it was observed on._
 
 Shenzhen maker of low-cost pocket e-ink readers — the [Xteink family](../../devices/README.md#xteink-阅星瞳--星瞳-star-pupil),
 and the hardware target of the CrossPoint Reader / FreeInk firmware ecosystem.
@@ -11,22 +11,22 @@ and the hardware target of the CrossPoint Reader / FreeInk firmware ecosystem.
 > support portal**. There is a Shopify storefront and nothing else. That sounds like a dead end
 > and is not: the storefront's JSON endpoints and the company's **FCC grantee record** between
 > them yield launch dates, SKUs, stock, prices, the legal entity, and the complete list of
-> products — *including ones the vendor has never announced*. This guide is about those two
+> products — _including ones the vendor has never announced_. This guide is about those two
 > routes.
 
 ---
 
 ## 1. Identity
 
-| Field | Value | Evidence |
-|---|---|---|
-| Legal name | **Shenzhen Xiaohu Xingtong Technology Co., Ltd.** | FCC grantee record, 2026-09-11 |
-| Brand names | Xteink · 阅星瞳 · 星瞳 ("Star Pupil") | vendor site, community |
-| **FCC grantee code** | **`2BTR9`**, registered **2025-12-21** | <https://fccid.io/2BTR9> |
-| FCC contact | Chen Chu, `chuchen@xteink.cn` | FCC grantee record |
-| Address | Room 1209, Yichuang International Center, Building 2B, No. 8 Golf Avenue, Guangpei Community, Guanlan Street, Longhua District, Shenzhen | FCC grantee record |
-| Storefront | `xteink.com` — **stock Shopify** | measured 2026-09-11 |
-| Chinese domain | `xteink.cn` — **confirmed theirs by the FCC filing**, but the apex was unreachable from the research host. `bofi.xteink.cn` is referenced inside X4 firmware | 2026-09-11 |
+| Field                | Value                                                                                                                                                        | Evidence                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------ |
+| Legal name           | **Shenzhen Xiaohu Xingtong Technology Co., Ltd.**                                                                                                            | FCC grantee record, 2026-09-11 |
+| Brand names          | Xteink · 阅星瞳 · 星瞳 ("Star Pupil")                                                                                                                        | vendor site, community         |
+| **FCC grantee code** | **`2BTR9`**, registered **2025-12-21**                                                                                                                       | <https://fccid.io/2BTR9>       |
+| FCC contact          | Chen Chu, `chuchen@xteink.cn`                                                                                                                                | FCC grantee record             |
+| Address              | Room 1209, Yichuang International Center, Building 2B, No. 8 Golf Avenue, Guangpei Community, Guanlan Street, Longhua District, Shenzhen                     | FCC grantee record             |
+| Storefront           | `xteink.com` — **stock Shopify**                                                                                                                             | measured 2026-09-11            |
+| Chinese domain       | `xteink.cn` — **confirmed theirs by the FCC filing**, but the apex was unreachable from the research host. `bofi.xteink.cn` is referenced inside X4 firmware | 2026-09-11                     |
 
 ---
 
@@ -52,7 +52,7 @@ grams** — which is how launch dates and withdrawals in this repository are dat
 - ⚠ **`body_html` can be empty.** The X4 Classic's entire specification table exists **only in
   the rendered product-page HTML**, not in the JSON. **Fetch both**, always.
 - ⚠ **The product prose is SEO-generated and demonstrably wrong.** Where the prose and the JSON
-  disagree, the JSON is evidence and the prose is marketing. Where the prose and the *hardware*
+  disagree, the JSON is evidence and the prose is marketing. Where the prose and the _hardware_
   disagree, both lose.
 - ⚠ **`compare_at_price` is not a former selling price.** It is a Shopify "was" anchor. The X4
   Classic was published at 79.00 and has never been listed at the 89.00 it is compared against.
@@ -62,7 +62,7 @@ grams** — which is how launch dates and withdrawals in this repository are dat
   after-sale charges. Exclude them from any price range, or "cheapest item in the store" returns
   **USD 1.00**.
 - **An empty collection is a pre-launch signal.** A `x4-classic` collection handle existed with
-  zero devices in it days before the device was listed. A collection whose *device* is gone but
+  zero devices in it days before the device was listed. A collection whose _device_ is gone but
   whose accessories remain is the opposite — an end-of-life signature.
 - Reviews are **Judge.me**, embedded as JSON inside the product page rather than fetched
   separately.
@@ -80,18 +80,18 @@ https://fccid.io/<FCC-ID>       # one filing: dates, frequencies, exhibit list, 
 https://fccid.io/<FCC-ID>/<Type-Slug>/<Doc-Slug>.pdf    # an exhibit
 ```
 
-Searching for *"Xteink"* by **product name** finds little. Enumerating the **grantee code**
+Searching for _"Xteink"_ by **product name** finds little. Enumerating the **grantee code**
 returned five devices on 2026-09-11 — **one of which the vendor has never announced, listed or
 priced**: the [X4 Light](../../devices/xteink/x4-light/README.md), `2BTR9-X4L`, granted
 2026-08-13.
 
-| FCC ID | Granted | Device |
-|---|---|---|
-| `2BTR9-X4L` | 2026-08-13 | XTEINK X4 Light — **never announced** |
-| `2BTR9-X4C` | 2026-07-20 | XTEINK X4 Classic |
-| `2BTR9-X4PRO` | 2026-06-16 | XTEINK X4 Pro |
-| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4 |
-| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3 |
+| FCC ID           | Granted    | Device                                |
+| ---------------- | ---------- | ------------------------------------- |
+| `2BTR9-X4L`      | 2026-08-13 | XTEINK X4 Light — **never announced** |
+| `2BTR9-X4C`      | 2026-07-20 | XTEINK X4 Classic                     |
+| `2BTR9-X4PRO`    | 2026-06-16 | XTEINK X4 Pro                         |
+| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4                             |
+| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3                             |
 
 **Grant dates lead store listings by weeks to months** — `2BTR9-X4C` was granted 2026-07-20 and
 the X4 Classic appeared in the store on 2026-09-06. The grantee index is therefore a **forward
@@ -109,9 +109,9 @@ indicator**, not just a record.
 
 ### What they never will
 
-⚠ **Schematics, block diagrams and operational descriptions are under *long-term*
+⚠ **Schematics, block diagrams and operational descriptions are under _long-term_
 confidentiality on all five filings.** That is permanent. **The FCC is not a route to an Xteink
-schematic.** Photographs, users manuals and test setup photos are withheld under *short-term*
+schematic.** Photographs, users manuals and test setup photos are withheld under _short-term_
 confidentiality and **do** unlock — X4 Pro **2026-12-12**, X4 Classic **2027-01-16**, X4 Light
 **2027-02-09**.
 
@@ -135,13 +135,13 @@ Full method, with the measured user-agent matrix and the control procedure:
 
 ## 4. What Xteink does not publish
 
-| Class | Status |
-|---|---|
-| Datasheet, schematic, BOM, EDA sources | ❌ **none, for any product** |
-| Wiki, support portal, docs site | ❌ none |
-| Firmware downloads, OTA URLs | ❌ none official. Community dumps exist for the X3 and X4 |
-| Certification page | ❌ none — despite holding five FCC grants |
-| Declaration of Conformity (CE) | ❌ none located. CE is self-declared and **has no database to search** |
+| Class                                  | Status                                                                 |
+| -------------------------------------- | ---------------------------------------------------------------------- |
+| Datasheet, schematic, BOM, EDA sources | ❌ **none, for any product**                                           |
+| Wiki, support portal, docs site        | ❌ none                                                                |
+| Firmware downloads, OTA URLs           | ❌ none official. Community dumps exist for the X3 and X4              |
+| Certification page                     | ❌ none — despite holding five FCC grants                              |
+| Declaration of Conformity (CE)         | ❌ none located. CE is self-declared and **has no database to search** |
 
 **Consequence:** essentially every technical claim about an Xteink device in this repository
 traces to third-party reverse engineering (`Free-Ink/freeink-sdk`, CrossPoint Reader), community

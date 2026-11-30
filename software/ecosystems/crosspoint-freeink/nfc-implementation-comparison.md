@@ -9,16 +9,16 @@
 
 ## The three
 
-| | **Vendor UserDemo** | **`ciniml/paper_name_plate`** | **`Corvelis/m5-touch-card`** |
-|---|---|---|---|
-| Language | C++ / Arduino | **Rust, `no_std`** | C++ / Arduino |
-| Framework | ESP-IDF 5.5.1 + arduino-esp32 3.3.10 | **esp-hal 1.1.x** | PlatformIO, espressif32 6.12.0, `-std=gnu++17` |
-| NFC driver | `M5Unit-NFC`, as shipped | **written from scratch** (28.9 KB) | `M5Unit-NFC` **pinned + patched** |
-| NFC role | reader — identity probe | **tag emulation** (T2T, ISO-DEP, NDEF) | **tag emulation** (NFC-A) |
-| Graphics | M5GFX | own SSD1677 + `embedded-graphics 0.8` | M5GFX 0.2.27 |
-| Storage | — | `config_store.rs` | **LittleFS**, 16 MB OTA partition table |
-| Companion | — | Web Bluetooth page (GitHub Pages) | **smartphone app** (`mobile/`) |
-| Licence | MIT | **none** | MIT |
+|            | **Vendor UserDemo**                  | **`ciniml/paper_name_plate`**          | **`Corvelis/m5-touch-card`**                   |
+| ---------- | ------------------------------------ | -------------------------------------- | ---------------------------------------------- |
+| Language   | C++ / Arduino                        | **Rust, `no_std`**                     | C++ / Arduino                                  |
+| Framework  | ESP-IDF 5.5.1 + arduino-esp32 3.3.10 | **esp-hal 1.1.x**                      | PlatformIO, espressif32 6.12.0, `-std=gnu++17` |
+| NFC driver | `M5Unit-NFC`, as shipped             | **written from scratch** (28.9 KB)     | `M5Unit-NFC` **pinned + patched**              |
+| NFC role   | reader — identity probe              | **tag emulation** (T2T, ISO-DEP, NDEF) | **tag emulation** (NFC-A)                      |
+| Graphics   | M5GFX                                | own SSD1677 + `embedded-graphics 0.8`  | M5GFX 0.2.27                                   |
+| Storage    | —                                    | `config_store.rs`                      | **LittleFS**, 16 MB OTA partition table        |
+| Companion  | —                                    | Web Bluetooth page (GitHub Pages)      | **smartphone app** (`mobile/`)                 |
+| Licence    | MIT                                  | **none**                               | MIT                                            |
 
 Three positions on the same axis: **use the vendor library**, **fix the vendor
 library**, **replace it entirely**.
@@ -29,10 +29,10 @@ library**, **replace it entirely**.
 **pre-build script that patches the vendor library in place** before compiling.
 Its docstring states the problem plainly:
 
-> *"M5Unit-NFC 0.1.0 uses 64-byte stack buffers in the NFC-A emulation listener.
+> _"M5Unit-NFC 0.1.0 uses 64-byte stack buffers in the NFC-A emulation listener.
 > PaperMono's tested transport uses a 253-byte command (240-byte DATA payload),
 > so both listener buffers are expanded to 256 bytes. The explicit length guard
-> also makes malformed RF frames fail closed before the FIFO read."*
+> also makes malformed RF frames fail closed before the FIFO read."_
 
 The original code reads a length from the chip's FIFO and then reads that many
 bytes into a **64-byte stack buffer with no bounds check**:
@@ -65,25 +65,25 @@ Whether it is practically exploitable versus merely a crash was **not tested**,
 and nothing was run. Recorded because the method calls for auditing vendor driver
 source, and this is exactly what that is for.
 
-Note the vendor's own UserDemo uses `M5Unit-NFC` **unpatched** — but in *reader*
+Note the vendor's own UserDemo uses `M5Unit-NFC` **unpatched** — but in _reader_
 mode, where the emulation listener is not the active path.
 
 ## Six more defects the same patch fixes
 
 `patch_m5unit_nfc.py` is a small vendor-library audit in its own right:
 
-| # | Fix | What it says about the library |
-|---|---|---|
-| 1 | `uint8_t rx[64]` → `rx[256]` (both listener buffers) | Sized for a protocol smaller than the one in use |
-| 2 | Length guard before `readFIFO` | **The overflow above** |
-| 3 | IRQ poll: also check `gpio_get_level(irq)` | *"The ST25R3916 IRQ output stays high until its interrupt registers are read. If the GPIO rising edge is missed, checking only the ISR flag **deadlocks NFC-A emulation in Ready forever**."* A missed edge is unrecoverable |
-| 4 | `gpio_isr_handler_remove()` before `add` | *"A failed `begin()` can leave this instance's IRQ handler installed"* — retry path leaks a handler |
-| 5 | `picc.isMifareUltralight()` instead of an explicit type pair | Library had responses for the whole Ultralight family but gated emulation to two types |
-| 6 | Field-off detect adds `is_extra_field()`; `begin()` reports *why* it failed | Field detection and diagnostics |
+| #   | Fix                                                                         | What it says about the library                                                                                                                                                                                               |
+| --- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `uint8_t rx[64]` → `rx[256]` (both listener buffers)                        | Sized for a protocol smaller than the one in use                                                                                                                                                                             |
+| 2   | Length guard before `readFIFO`                                              | **The overflow above**                                                                                                                                                                                                       |
+| 3   | IRQ poll: also check `gpio_get_level(irq)`                                  | _"The ST25R3916 IRQ output stays high until its interrupt registers are read. If the GPIO rising edge is missed, checking only the ISR flag **deadlocks NFC-A emulation in Ready forever**."_ A missed edge is unrecoverable |
+| 4   | `gpio_isr_handler_remove()` before `add`                                    | _"A failed `begin()` can leave this instance's IRQ handler installed"_ — retry path leaks a handler                                                                                                                          |
+| 5   | `picc.isMifareUltralight()` instead of an explicit type pair                | Library had responses for the whole Ultralight family but gated emulation to two types                                                                                                                                       |
+| 6   | Field-off detect adds `is_extra_field()`; `begin()` reports _why_ it failed | Field detection and diagnostics                                                                                                                                                                                              |
 
 Fix 3 is the one most likely to be mistaken for a hardware fault: emulation
 silently wedges in `Ready` and never recovers. The patch notes the library's own
-blocking `wait_for_interrupt()` already polls the pin level *for the same reason*
+blocking `wait_for_interrupt()` already polls the pin level _for the same reason_
 — so the fix pattern was present elsewhere in the same driver and simply not
 applied here.
 
@@ -91,10 +91,10 @@ applied here.
 
 `ciniml/paper_name_plate` states its reasoning in `DESIGN.md`:
 
-> *"We implement drivers ourselves rather than relying on external crates
+> _"We implement drivers ourselves rather than relying on external crates
 > (`ssd1677` etc.). PaperMono has many device-specific circumstances — 4-gray,
 > OTP waveforms, reset via IOE1 — and existing crates do not anticipate the
-> 800×480 4-gray + external-reset combination."*
+> 800×480 4-gray + external-reset combination."_
 
 That reasoning is about the **display**, but the same logic produced a
 from-scratch `st25r3916.rs` (28.9 KB) plus `t2t_emu.rs` (19.8 KB), `isodep.rs`
@@ -144,7 +144,7 @@ scripts. `M5Unit-NFC` at the pinned commit `93745b54` presumably still has the
 missing bound.
 
 **Two independent projects converged on tag emulation**, not tag reading — the
-PaperMono's natural NFC product is *being* a tag, not reading one.
+PaperMono's natural NFC product is _being_ a tag, not reading one.
 
 ## Open questions
 

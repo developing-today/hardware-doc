@@ -11,8 +11,8 @@ slug: /sensecraft-ai/xiao-esp32s3-workspace
 last_update:
   date: 08/22/2024
   author: Frank
-createdAt: '2024-08-21'
-updatedAt: '2025-09-02'
+createdAt: "2024-08-21"
+updatedAt: "2025-09-02"
 url: https://wiki.seeedstudio.com/sensecraft-ai/xiao-esp32s3-workspace/
 ---
 
@@ -24,7 +24,7 @@ url: https://wiki.seeedstudio.com/sensecraft-ai/xiao-esp32s3-workspace/
 
 ![](https://files.seeedstudio.com/wiki/SenseCraft_AI/img/image4.png)
 
-2. Connect the XIAO ESP32S3 Sense to your computer via USB and  Select USB JAG/serial debug unit to connect device.
+2. Connect the XIAO ESP32S3 Sense to your computer via USB and Select USB JAG/serial debug unit to connect device.
 
 :::note
 

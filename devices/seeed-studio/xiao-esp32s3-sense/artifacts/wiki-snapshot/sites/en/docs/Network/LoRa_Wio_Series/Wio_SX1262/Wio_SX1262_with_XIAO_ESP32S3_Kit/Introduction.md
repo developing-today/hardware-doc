@@ -8,11 +8,10 @@ sidebar_position: 1
 last_update:
   date: 09/30/2024
   author: Evelyn Chen
-createdAt: '2024-10-08'
-updatedAt: '2026-06-15'
+createdAt: "2024-10-08"
+updatedAt: "2026-06-15"
 url: https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/
 ---
-
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/2.png" style={{width:600, height:'auto'}}/></div>
 
@@ -34,9 +33,9 @@ url: https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/
     Get One from Seeed Online Store
   </a>
 
-  <a
-    href="https://s.click.aliexpress.com/e/_o2E9vLh"
-    style={{
+<a
+href="https://s.click.aliexpress.com/e/_o2E9vLh"
+style={{
       display: 'inline-block',
       margin: '0 12px',
       padding: '12px 24px',
@@ -47,8 +46,11 @@ url: https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/
       borderRadius: '8px',
       textDecoration: 'none',
     }}
-  >
+
+>
+
     Get One from Aliexpress
+
   </a>
 </div>
 
@@ -66,35 +68,35 @@ Seeed provides 3 applications for this XIAO ESP32S3 & Wio-SX1262 Kit.
 ## Features
 
 - **Meshtactic works out of the box**: Pre-flashed with Meshtastic firmware, it is ready to work once powered on.
-- **Outstanding RF performance**: Supports LoRa(862-930MHz)  2.4GHz Wi-Fi and BLE 5.0 dual wireless communication, support 2~5km(LoRa) and 100m+(Wi-Fi/BLE) remote communication when connected with U.FL antenna.
+- **Outstanding RF performance**: Supports LoRa(862-930MHz) 2.4GHz Wi-Fi and BLE 5.0 dual wireless communication, support 2~5km(LoRa) and 100m+(Wi-Fi/BLE) remote communication when connected with U.FL antenna.
 - **Thumb-sized Compact Design**: 21 x 18mm, adopting the classic form factor of XIAO, suitable for space-limited projects like wearable devices.
 - **Powerful MCU Board**: Incorporate the ESP32S3 32-bit, dual-core, Xtensa processor running at up to 240MHz, mounted multiple development ports, Arduino / MicroPython supported.
 - **Elaborate Power Design**: Includes a Type-C USB interface and lithium battery charge management.
 
 ## Specification
 
-| Feature | Details |
-| ---- | ---- |
-| ESP32S3 | ESP32-S3R8, Xtensa LX7 dual-core, 32-bit processor running up to 240 MHz |
-| LoRa | Based on Semtech SX1262, supports 862-930MHz |
-| BLE | Bluetooth 5.0, Bluetooth mesh |
-| Wi-Fi | Complete 2.4GHz Wi-Fi subsystem |
-| Interface (ESP32S3) | 1x UART, 1x IIC, 1x IIS, 1x SPI(connect to SX1262),11x GPIO(PWM), 9x ADC, 1x User LED, 1x Charge LED, 1x Reset button, 1x Boot button |
-| Interface (Wio-SX1262) | 1x User button, 1x SPI(connect to ESP32S3) |
-| Power | Input voltage (Type-C): 5V <br/> Input voltage (BAT): 4.2V <br/> Charging battery current: 100mA |
-| Working Temperature | -40°C ~ 65°C |
-| Dimensions | 21 x 17.8mm |
+| Feature                | Details                                                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| ESP32S3                | ESP32-S3R8, Xtensa LX7 dual-core, 32-bit processor running up to 240 MHz                                                              |
+| LoRa                   | Based on Semtech SX1262, supports 862-930MHz                                                                                          |
+| BLE                    | Bluetooth 5.0, Bluetooth mesh                                                                                                         |
+| Wi-Fi                  | Complete 2.4GHz Wi-Fi subsystem                                                                                                       |
+| Interface (ESP32S3)    | 1x UART, 1x IIC, 1x IIS, 1x SPI(connect to SX1262),11x GPIO(PWM), 9x ADC, 1x User LED, 1x Charge LED, 1x Reset button, 1x Boot button |
+| Interface (Wio-SX1262) | 1x User button, 1x SPI(connect to ESP32S3)                                                                                            |
+| Power                  | Input voltage (Type-C): 5V <br/> Input voltage (BAT): 4.2V <br/> Charging battery current: 100mA                                      |
+| Working Temperature    | -40°C ~ 65°C                                                                                                                          |
+| Dimensions             | 21 x 17.8mm                                                                                                                           |
 
 ## Hardware Preparation
 
 ### Part List
 
-| Item | Quantity |
-| ---- | ---- |
-| XIAO ESP32S3 | x1 |
-| Wio-SX1262 extension board | x1 |
-| Wi-Fi antenna | x1 |
-| LoRa antenna | x1 |
+| Item                       | Quantity |
+| -------------------------- | -------- |
+| XIAO ESP32S3               | x1       |
+| Wio-SX1262 extension board | x1       |
+| Wi-Fi antenna              | x1       |
+| LoRa antenna               | x1       |
 
 ### Recommended accessories
 

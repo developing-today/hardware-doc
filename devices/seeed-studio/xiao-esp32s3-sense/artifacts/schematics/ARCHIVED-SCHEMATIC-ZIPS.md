@@ -9,12 +9,12 @@ read the designs; re-fetch only if you want the vendor's original container.
 
 ## What was archived
 
-| File | Bytes (ZIP) | SHA-256 (of the ZIP) | Extraction retained at |
-|---|---:|---|---|
-| `schematics/xiao-esp32s3-v1.1-sch-pcb.zip` | 1 203 582 | `0110d0baa6e27b9d895d79a1e966312c35343f56b4a22f186e95c33c195bf694` | [`../extracted/xiao-esp32s3-v1.1-sch-pcb/`](../extracted/xiao-esp32s3-v1.1-sch-pcb/) |
-| `schematics/xiao-esp32s3-sense-v1.5-sch-pcb.zip` | 836 170 | `a82247725c8a8bcd8cac81a7acbd126396217e5b680f6dfe28958851e02d5cdb` | [`../extracted/xiao-esp32s3-sense-v1.5-sch-pcb/`](../extracted/xiao-esp32s3-sense-v1.5-sch-pcb/) |
-| `schematics/xiao-esp32s3-expansion-board-v1.0-sch-pcb.zip` | 717 005 | `5ee313210515bbc45428779e80944ceb7065c0ba508073dee22e698104ba1a47` | [`../extracted/xiao-esp32s3-expansion-board-v1.0-sch-pcb/`](../extracted/xiao-esp32s3-expansion-board-v1.0-sch-pcb/) |
-| `kicad/xiao-esp32s3-plus-v1.1-kicad.zip` | 678 481 | `8a90aa5990a835e97bc1e74afdd36f6a84dc32ad2eee2c423a6818157e1e65cd` | [`../extracted/xiao-esp32s3-plus-v1.1-kicad/`](../extracted/xiao-esp32s3-plus-v1.1-kicad/) |
+| File                                                       | Bytes (ZIP) | SHA-256 (of the ZIP)                                               | Extraction retained at                                                                                               |
+| ---------------------------------------------------------- | ----------: | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `schematics/xiao-esp32s3-v1.1-sch-pcb.zip`                 |   1 203 582 | `0110d0baa6e27b9d895d79a1e966312c35343f56b4a22f186e95c33c195bf694` | [`../extracted/xiao-esp32s3-v1.1-sch-pcb/`](../extracted/xiao-esp32s3-v1.1-sch-pcb/)                                 |
+| `schematics/xiao-esp32s3-sense-v1.5-sch-pcb.zip`           |     836 170 | `a82247725c8a8bcd8cac81a7acbd126396217e5b680f6dfe28958851e02d5cdb` | [`../extracted/xiao-esp32s3-sense-v1.5-sch-pcb/`](../extracted/xiao-esp32s3-sense-v1.5-sch-pcb/)                     |
+| `schematics/xiao-esp32s3-expansion-board-v1.0-sch-pcb.zip` |     717 005 | `5ee313210515bbc45428779e80944ceb7065c0ba508073dee22e698104ba1a47` | [`../extracted/xiao-esp32s3-expansion-board-v1.0-sch-pcb/`](../extracted/xiao-esp32s3-expansion-board-v1.0-sch-pcb/) |
+| `kicad/xiao-esp32s3-plus-v1.1-kicad.zip`                   |     678 481 | `8a90aa5990a835e97bc1e74afdd36f6a84dc32ad2eee2c423a6818157e1e65cd` | [`../extracted/xiao-esp32s3-plus-v1.1-kicad/`](../extracted/xiao-esp32s3-plus-v1.1-kicad/)                           |
 
 A fifth ZIP, `xiao-esp32s3-v1.4-sch-pcb.zip`, was **byte-identical** to the Sense v1.5 ZIP and is
 recorded separately in
@@ -32,7 +32,7 @@ curl -fsSL "$B/202003753_XIAO%20ESP32S3%20Sense_v1.5_SCH%26PCB_260226.zip" -o xi
 curl -fsSL "$B/XIAO_ESP32S3_ExpBoard_v1.0_SCH%26PCB.zip"                   -o xiao-esp32s3-expansion-board-v1.0-sch-pcb.zip
 ```
 
-Retrieved **2026-08-24** from the wiki's *Resources → Schematic / PCB* section.
+Retrieved **2026-08-24** from the wiki's _Resources → Schematic / PCB_ section.
 
 ## Independent sources
 
@@ -40,7 +40,7 @@ Retrieved **2026-08-24** from the wiki's *Resources → Schematic / PCB* section
 host, so the commands are one hostname's lifetime from useless. Two independent ways to
 rediscover the links:
 
-- **Seeed wiki page** (separate host, human-readable *Resources* section):  
+- **Seeed wiki page** (separate host, human-readable _Resources_ section):  
   <https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/>
 - **Wiki source on GitHub** — different infrastructure entirely, and the markdown carries the
   download URLs verbatim, so the links survive even if the rendered wiki changes:  
@@ -51,9 +51,8 @@ rediscover the links:
 > `..._SCH%26PCB_260226.zip`, while the wiki snapshot in
 > [`../wiki-snapshot/`](../wiki-snapshot/) references `..._SCH&PCB_230327.zip` and
 > `XIAO_ESP32S3_ExpBoard_v1.0_SCH&PCB_230324.zip` for the same designs. If a URL 404s, list the
-> *Resources* section rather than assuming the artifact is gone — the suffix has most likely
+> _Resources_ section rather than assuming the artifact is gone — the suffix has most likely
 > moved on. Match by SHA-256, not by filename.
-
 
 > ⚠ The expansion-board ZIP is the **Sense daughterboard** design, published under the
 > misleading name `XIAO_ESP32S3_ExpBoard_v1.0_SCH&PCB`. It is not an "expansion board" in the
@@ -69,12 +68,12 @@ The Plus KiCad set is served from the **same** `…/SeeedStudio-XIAO-ESP32S3/res
 These design files are the primary evidence behind most of this device's documentation. Everything
 load-bearing is already in committed Markdown:
 
-| Extracted to | What |
-|---|---|
-| [`pinouts-and-buses.md`](../../pinouts-and-buses.md) | Net-level pin mapping, resolved from the `.kicad_pcb` net names |
-| [`sense-daughterboard.md`](../../sense-daughterboard.md) | The B2B connector pinout, camera rail LDOs, `PWDN`/`RESET` strapping |
+| Extracted to                                                           | What                                                                               |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [`pinouts-and-buses.md`](../../pinouts-and-buses.md)                   | Net-level pin mapping, resolved from the `.kicad_pcb` net names                    |
+| [`sense-daughterboard.md`](../../sense-daughterboard.md)               | The B2B connector pinout, camera rail LDOs, `PWDN`/`RESET` strapping               |
 | [`bom-and-board-construction.md`](../../bom-and-board-construction.md) | Component designators, values, board outline **17.78 × 21.14 mm** from `Edge.Cuts` |
-| [`gaps-and-conflicts.md`](../../gaps-and-conflicts.md) | The `VCC_1V8`-is-actually-1.3 V discrepancy, and the v1.4/v1.5 packaging bug |
+| [`gaps-and-conflicts.md`](../../gaps-and-conflicts.md)                 | The `VCC_1V8`-is-actually-1.3 V discrepancy, and the v1.4/v1.5 packaging bug       |
 
 Two findings that came only from these files, and would be lost without them:
 

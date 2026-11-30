@@ -11,10 +11,11 @@ type: gettingstarted
 last_update:
   date: 05/14/2026
   author: Luki
-createdAt: '2023-03-22'
-updatedAt: '2026-07-08'
+createdAt: "2023-03-22"
+updatedAt: "2026-07-08"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
 ---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
@@ -62,6 +63,7 @@ The **OV2640 camera** has been discontinued, and the subsequent XIAO ESP32-S3 Se
 :::
 
 ### Specification
+
 <table>
   <tr>
     <th>Product</th>
@@ -153,7 +155,7 @@ The **OV2640 camera** has been discontinued, and the subsequent XIAO ESP32-S3 Se
 ### Features
 
 - **Powerful MCU Board**: Incorporate the ESP32S3 32-bit, dual-core, Xtensa processor chip operating up to 240 MHz, mounted multiple development ports, Arduino / MicroPython supported
-- **Advanced Functionality** (for Sense): Detachable **OV2640 camera sensor for 1600x1200** resolution and **OV3660 camera sensor for  2048x1536** compatible with OV5640 camera sensor, intergating additional digital microphone
+- **Advanced Functionality** (for Sense): Detachable **OV2640 camera sensor for 1600x1200** resolution and **OV3660 camera sensor for 2048x1536** compatible with OV5640 camera sensor, intergating additional digital microphone
 - **Elaborate Power Design**: Lithium battery charge management capability, offer 4 power consumption model which allows for deep sleep mode with power consumption as low as 14μA
 - **Great Memory for more Possibilities**: Offer 8MB PSRAM and 8MB FLASH (16MB in **Plus** version), supporting SD card slot for external 32GB FAT memory (only for XIAO ESP32-S3)
 - **Outstanding RF performance**: Support 2.4GHz Wi-Fi and BLE dual wireless communication, support 100m+ remote communication when connected with U.FL antenna
@@ -199,33 +201,33 @@ Before everything starts, it is quite essential to have some basic parameters of
 
 **Pin Map**
 
-| XIAO Pin                 | Function         | Chip Pin  | Alternate Functions | Description                          |
-| :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
-| 5V                      | VBUS             |           |                    | Power Input/Output                   |
-| GND                     |                  |           |                    |                                      |
-| 3V3                     | 3V3_OUT          |           |                    | Power Output                         |
-| D0                      | Analog           | GPIO1     | TOUCH1             | GPIO, ADC                            |
-| D1                      | Analog           | GPIO2     | TOUCH2             | GPIO, ADC                            |
-| D2                      | Analog           | GPIO3     | TOUCH3             | GPIO, ADC                            |
-| D3                      | Analog           | GPIO4     | TOUCH4             | GPIO, ADC                            |
-| D4                      | Analog, SDA      | GPIO5     | TOUCH5             | GPIO, I2C Data, ADC                  |
-| D5                      | Analog, SCL      | GPIO6     | TOUCH6             | GPIO, I2C Clock, ADC                 |
-| D6                      | TX               | GPIO43    |                    | GPIO, UART Transmit                  |
-| D7                      | RX               | GPIO44    |                    | GPIO, UART Receive                   |
-| D8                      | Analog, SCK      | GPIO7     | TOUCH7             | GPIO, SPI Clock, ADC                 |
-| D9                      | Analog, MISO     | GPIO8     | TOUCH8             | GPIO, SPI Data, ADC                  |
-| D10                     | Analog, MOSI     | GPIO9     | TOUCH9             | GPIO, SPI Data, ADC                  |
-| D11                     | Analog           | GPIO42    | TOUCH12            | GPIO, ADC                            |
-| D12                     | Analog           | GPIO41    | TOUCH13            | GPIO, ADC                            |
-| MTDO                    |                  | GPIO40    |                    | JTAG                                 |
-| MTDI                    |                  | GPIO41    |                    | JTAG, ADC                            |
-| MTCK                    |                  | GPIO39    |                    | JTAG, ADC                            |
-| MTMS                    |                  | GPIO42    |                    | JTAG, ADC                            |
-| Reset                   |                  | CHIP_PU   |                    |                                      |
-| Boot                    |                  | GPIO0     |                    | Enter Boot Mode                      |
-| U.FL-R-SMT1             |                  | LNA_IN    |                    | UFL antenna                          |
-| CHARGE_LED              |                  |           |                    | CHG-LED                              |
-| USER_LED                |                  | GPIO21    |                    | User Light                           |
+|  XIAO Pin   |   Function   | Chip Pin | Alternate Functions | Description          |
+| :---------: | :----------: | :------: | :-----------------: | :------------------- |
+|     5V      |     VBUS     |          |                     | Power Input/Output   |
+|     GND     |              |          |                     |                      |
+|     3V3     |   3V3_OUT    |          |                     | Power Output         |
+|     D0      |    Analog    |  GPIO1   |       TOUCH1        | GPIO, ADC            |
+|     D1      |    Analog    |  GPIO2   |       TOUCH2        | GPIO, ADC            |
+|     D2      |    Analog    |  GPIO3   |       TOUCH3        | GPIO, ADC            |
+|     D3      |    Analog    |  GPIO4   |       TOUCH4        | GPIO, ADC            |
+|     D4      | Analog, SDA  |  GPIO5   |       TOUCH5        | GPIO, I2C Data, ADC  |
+|     D5      | Analog, SCL  |  GPIO6   |       TOUCH6        | GPIO, I2C Clock, ADC |
+|     D6      |      TX      |  GPIO43  |                     | GPIO, UART Transmit  |
+|     D7      |      RX      |  GPIO44  |                     | GPIO, UART Receive   |
+|     D8      | Analog, SCK  |  GPIO7   |       TOUCH7        | GPIO, SPI Clock, ADC |
+|     D9      | Analog, MISO |  GPIO8   |       TOUCH8        | GPIO, SPI Data, ADC  |
+|     D10     | Analog, MOSI |  GPIO9   |       TOUCH9        | GPIO, SPI Data, ADC  |
+|     D11     |    Analog    |  GPIO42  |       TOUCH12       | GPIO, ADC            |
+|     D12     |    Analog    |  GPIO41  |       TOUCH13       | GPIO, ADC            |
+|    MTDO     |              |  GPIO40  |                     | JTAG                 |
+|    MTDI     |              |  GPIO41  |                     | JTAG, ADC            |
+|    MTCK     |              |  GPIO39  |                     | JTAG, ADC            |
+|    MTMS     |              |  GPIO42  |                     | JTAG, ADC            |
+|    Reset    |              | CHIP_PU  |                     |                      |
+|    Boot     |              |  GPIO0   |                     | Enter Boot Mode      |
+| U.FL-R-SMT1 |              |  LNA_IN  |                     | UFL antenna          |
+| CHARGE_LED  |              |          |                     | CHG-LED              |
+|  USER_LED   |              |  GPIO21  |                     | User Light           |
 
 </TabItem>
 <TabItem value="ESP32S3Sense" label="XIAO ESP32-S3 Sense">
@@ -240,58 +242,58 @@ Before everything starts, it is quite essential to have some basic parameters of
 
 **Pin Map**
 
-| XIAO Pin                 | Function         | Chip Pin  | Alternate Functions | Description                          |
-| :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
-| 5V                      | VBUS             |           |                    | Power Input/Output                   |
-| GND                     |                  |           |                    |                                      |
-| 3V3                     | 3V3_OUT          |           |                    | Power Output                         |
-| D0                      | Analog           | GPIO1     | TOUCH1             | GPIO, ADC                            |
-| D1                      | Analog           | GPIO2     | TOUCH2             | GPIO, ADC                            |
-| D2                      | Analog           | GPIO3     | TOUCH3             | GPIO, ADC                            |
-| D3                      | Analog           | GPIO4     | TOUCH4             | GPIO, ADC                            |
-| D4                      | Analog, SDA      | GPIO5     | TOUCH5             | GPIO, I2C Data, ADC                  |
-| D5                      | Analog, SCL      | GPIO6     | TOUCH6             | GPIO, I2C Clock, ADC                 |
-| D6                      | TX               | GPIO43    |                    | GPIO, UART Transmit                  |
-| D7                      | RX               | GPIO44    |                    | GPIO, UART Receive                   |
-| D8                      | Analog, SCK      | GPIO7     | TOUCH7             | GPIO, SPI Clock, ADC                 |
-| D9                      | Analog, MISO     | GPIO8     | TOUCH8             | GPIO, SPI Data, ADC                  |
-| D10                     | Analog, MOSI     | GPIO9     | TOUCH9             | GPIO, SPI Data, ADC                  |
-| D11                     | Analog           | GPIO42    | TOUCH12            | GPIO, ADC                            |
-| D12                     | Analog           | GPIO41    | TOUCH13            | GPIO, ADC                            |
-| MTDO                    |                  | GPIO40    |                    | JTAG                                 |
-| MTDI                    |                  | GPIO41    |                    | JTAG, ADC                            |
-| MTCK                    |                  | GPIO39    |                    | JTAG, ADC                            |
-| MTMS                    |                  | GPIO42    |                    | JTAG, ADC                            |
-| Reset                   |                  | CHIP_PU   |                    |                                      |
-| Boot                    |                  | GPIO0     |                    | Enter Boot Mode                      |
-| U.FL-R-SMT1             |                  | LNA_IN    |                    | UFL antenna                          |
-| CHARGE_LED              |                  |           |                    | CHG-LED                              |
-| USER_LED                |                  | GPIO21    |                    | User Light                           |
-| Digital microphone_CLK  |                  | GPIO42    |                    | PDM clock pin for MIC                |
-| Digital microphone_DATA |                  | GPIO41    |                    | PDM data pin for MIC                 |
-| Onboard SD Card__CS     |                  | GPIO3     |                    | SD card chip select pin              |
-| Onboard SD Card_SCK     |                  | GPIO7     |                    | SD card clock pin                    |
-| Onboard SD Card_MISO    |                  | GPIO8     |                    | SD card data input pin               |
-| Onboard SD Card Slot_MOSI|                 | GPIO9     |                    | SD card data output pin              |
+|         XIAO Pin          |   Function   | Chip Pin | Alternate Functions | Description             |
+| :-----------------------: | :----------: | :------: | :-----------------: | :---------------------- |
+|            5V             |     VBUS     |          |                     | Power Input/Output      |
+|            GND            |              |          |                     |                         |
+|            3V3            |   3V3_OUT    |          |                     | Power Output            |
+|            D0             |    Analog    |  GPIO1   |       TOUCH1        | GPIO, ADC               |
+|            D1             |    Analog    |  GPIO2   |       TOUCH2        | GPIO, ADC               |
+|            D2             |    Analog    |  GPIO3   |       TOUCH3        | GPIO, ADC               |
+|            D3             |    Analog    |  GPIO4   |       TOUCH4        | GPIO, ADC               |
+|            D4             | Analog, SDA  |  GPIO5   |       TOUCH5        | GPIO, I2C Data, ADC     |
+|            D5             | Analog, SCL  |  GPIO6   |       TOUCH6        | GPIO, I2C Clock, ADC    |
+|            D6             |      TX      |  GPIO43  |                     | GPIO, UART Transmit     |
+|            D7             |      RX      |  GPIO44  |                     | GPIO, UART Receive      |
+|            D8             | Analog, SCK  |  GPIO7   |       TOUCH7        | GPIO, SPI Clock, ADC    |
+|            D9             | Analog, MISO |  GPIO8   |       TOUCH8        | GPIO, SPI Data, ADC     |
+|            D10            | Analog, MOSI |  GPIO9   |       TOUCH9        | GPIO, SPI Data, ADC     |
+|            D11            |    Analog    |  GPIO42  |       TOUCH12       | GPIO, ADC               |
+|            D12            |    Analog    |  GPIO41  |       TOUCH13       | GPIO, ADC               |
+|           MTDO            |              |  GPIO40  |                     | JTAG                    |
+|           MTDI            |              |  GPIO41  |                     | JTAG, ADC               |
+|           MTCK            |              |  GPIO39  |                     | JTAG, ADC               |
+|           MTMS            |              |  GPIO42  |                     | JTAG, ADC               |
+|           Reset           |              | CHIP_PU  |                     |                         |
+|           Boot            |              |  GPIO0   |                     | Enter Boot Mode         |
+|        U.FL-R-SMT1        |              |  LNA_IN  |                     | UFL antenna             |
+|        CHARGE_LED         |              |          |                     | CHG-LED                 |
+|         USER_LED          |              |  GPIO21  |                     | User Light              |
+|  Digital microphone_CLK   |              |  GPIO42  |                     | PDM clock pin for MIC   |
+|  Digital microphone_DATA  |              |  GPIO41  |                     | PDM data pin for MIC    |
+|   Onboard SD Card\_\_CS   |              |  GPIO3   |                     | SD card chip select pin |
+|    Onboard SD Card_SCK    |              |  GPIO7   |                     | SD card clock pin       |
+|   Onboard SD Card_MISO    |              |  GPIO8   |                     | SD card data input pin  |
+| Onboard SD Card Slot_MOSI |              |  GPIO9   |                     | SD card data output pin |
 
 **Camera**
 
-| Chip Pin  | Description                          |
-| :-------: | :---------------------------------- |
-| GPIO10    | Camera-related clock pin            |
-| GPIO11    | Camera video data pin (Y8)          |
-| GPIO12    | Camera video data pin (Y7)          |
-| GPIO13    | Camera pixel clock pin              |
-| GPIO14    | Camera video data pin (Y6)          |
-| GPIO15    | Camera video data pin (Y2)          |
-| GPIO16    | Camera video data pin (Y5)          |
-| GPIO17    | Camera video data pin (Y3)          |
-| GPIO18    | Camera video data pin (Y4)          |
-| GPIO40    | I2C data pin for Camera             |
-| GPIO39    | I2C clock pin for Camera            |
-| GPIO38    | Camera vertical sync pin            |
-| GPIO47    | Camera horizontal sync pin          |
-| GPIO48    | Camera video data pin (Y9)          |
+| Chip Pin | Description                |
+| :------: | :------------------------- |
+|  GPIO10  | Camera-related clock pin   |
+|  GPIO11  | Camera video data pin (Y8) |
+|  GPIO12  | Camera video data pin (Y7) |
+|  GPIO13  | Camera pixel clock pin     |
+|  GPIO14  | Camera video data pin (Y6) |
+|  GPIO15  | Camera video data pin (Y2) |
+|  GPIO16  | Camera video data pin (Y5) |
+|  GPIO17  | Camera video data pin (Y3) |
+|  GPIO18  | Camera video data pin (Y4) |
+|  GPIO40  | I2C data pin for Camera    |
+|  GPIO39  | I2C clock pin for Camera   |
+|  GPIO38  | Camera vertical sync pin   |
+|  GPIO47  | Camera horizontal sync pin |
+|  GPIO48  | Camera video data pin (Y9) |
 
 </TabItem>
 <TabItem value="ESP32S3Plus" label="XIAO ESP32-S3 Plus">
@@ -306,50 +308,51 @@ Before everything starts, it is quite essential to have some basic parameters of
 
 **Pin Map**
 
-| XIAO Pin                 | Function         | Chip Pin  | Alternate Functions | Description                          |
-| :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
-| 5V                      | VBUS             |           |                    | Power Input/Output                   |
-| GND                     |                  |           |                    |                                      |
-| 3V3                     | 3V3_OUT          |           |                    | Power Output                         |
-| D0                      | Analog           | GPIO1     |                    | GPIO, ADC                            |
-| D1                      | Analog           | GPIO2     |                    | GPIO, ADC                            |
-| D2                      | Analog           | GPIO3     |                    | GPIO, ADC                            |
-| D3                      | Analog           | GPIO4     |                    | GPIO, ADC                            |
-| D4                      | Analog, SDA      | GPIO5     |                    | GPIO, I2C Data, ADC                  |
-| D5                      | Analog, SCL      | GPIO6     |                    | GPIO, I2C Clock, ADC                 |
-| D6                      | TX               | GPIO43    |                    | GPIO, UART Transmit                  |
-| D7                      | RX               | GPIO44    |                    | GPIO, UART Receive                   |
-| D8                      | Analog, SCK      | GPIO7     |                    | GPIO, SPI Clock, ADC                 |
-| D9                      | Analog, MISO     | GPIO8     |                    | GPIO, SPI Data, ADC                  |
-| D10                     | Analog, MOSI     | GPIO9     |                    | GPIO, SPI Data, ADC                  |
-| D11                     |                  | GPIO38    |                    | GPIO, ADC                            |
-| D12                     |                  | GPIO39    |                    | GPIO, ADC                            |
-| D13                     |                  | GPIO40    |                    |                                      |
-| D14                     |                  | GPIO41    |                    |                                      |
-| D15                     |                  | GPIO42    |                    |                                      |
-| D16                     |                  | GPIO10    |                    |                                      |
-| D17                     |                  | GPIO13    |                    |                                      |
-| D18                     |                  | GPIO12    |                    |                                      |
-| D19                     |                  | GPIO11    |                    |                                      |
-| MTDO                    |                  | GPIO40    |                    | JTAG                                 |
-| MTDI                    |                  | GPIO41    |                    | JTAG, ADC                            |
-| MTCK                    |                  | GPIO39    |                    | JTAG, ADC                            |
-| MTMS                    |                  | GPIO42    |                    | JTAG, ADC                            |
-| Reset                   |                  | CHIP_PU   |                    |                                      |
-| Boot                    |                  | GPIO0     |                    | Enter Boot Mode                      |
-| ADC_BAT                 |                  | GPIO10    |                    | Read the BAT voltage value           |
-| U.FL-R-SMT1             |                  | LNA_IN    |                    | UFL antenna                          |
-| CHARGE_LED              |                  | VCC_3V3   |                    | CHG-LED                              |
-| USER_LED                |                  | GPIO21    |                    | User Light                           |
+|  XIAO Pin   |   Function   | Chip Pin | Alternate Functions | Description                |
+| :---------: | :----------: | :------: | :-----------------: | :------------------------- |
+|     5V      |     VBUS     |          |                     | Power Input/Output         |
+|     GND     |              |          |                     |                            |
+|     3V3     |   3V3_OUT    |          |                     | Power Output               |
+|     D0      |    Analog    |  GPIO1   |                     | GPIO, ADC                  |
+|     D1      |    Analog    |  GPIO2   |                     | GPIO, ADC                  |
+|     D2      |    Analog    |  GPIO3   |                     | GPIO, ADC                  |
+|     D3      |    Analog    |  GPIO4   |                     | GPIO, ADC                  |
+|     D4      | Analog, SDA  |  GPIO5   |                     | GPIO, I2C Data, ADC        |
+|     D5      | Analog, SCL  |  GPIO6   |                     | GPIO, I2C Clock, ADC       |
+|     D6      |      TX      |  GPIO43  |                     | GPIO, UART Transmit        |
+|     D7      |      RX      |  GPIO44  |                     | GPIO, UART Receive         |
+|     D8      | Analog, SCK  |  GPIO7   |                     | GPIO, SPI Clock, ADC       |
+|     D9      | Analog, MISO |  GPIO8   |                     | GPIO, SPI Data, ADC        |
+|     D10     | Analog, MOSI |  GPIO9   |                     | GPIO, SPI Data, ADC        |
+|     D11     |              |  GPIO38  |                     | GPIO, ADC                  |
+|     D12     |              |  GPIO39  |                     | GPIO, ADC                  |
+|     D13     |              |  GPIO40  |                     |                            |
+|     D14     |              |  GPIO41  |                     |                            |
+|     D15     |              |  GPIO42  |                     |                            |
+|     D16     |              |  GPIO10  |                     |                            |
+|     D17     |              |  GPIO13  |                     |                            |
+|     D18     |              |  GPIO12  |                     |                            |
+|     D19     |              |  GPIO11  |                     |                            |
+|    MTDO     |              |  GPIO40  |                     | JTAG                       |
+|    MTDI     |              |  GPIO41  |                     | JTAG, ADC                  |
+|    MTCK     |              |  GPIO39  |                     | JTAG, ADC                  |
+|    MTMS     |              |  GPIO42  |                     | JTAG, ADC                  |
+|    Reset    |              | CHIP_PU  |                     |                            |
+|    Boot     |              |  GPIO0   |                     | Enter Boot Mode            |
+|   ADC_BAT   |              |  GPIO10  |                     | Read the BAT voltage value |
+| U.FL-R-SMT1 |              |  LNA_IN  |                     | UFL antenna                |
+| CHARGE_LED  |              | VCC_3V3  |                     | CHG-LED                    |
+|  USER_LED   |              |  GPIO21  |                     | User Light                 |
 
 </TabItem>
 </Tabs>
 
 :::caution
+
 - Although the XIAO ESP32-S3 assigns GPIO41 and GPIO42 to pins A11 and A12, due to the nature of the ESP32-S3 chip, pins A11 and A12 do not support ADC functionality. Please be sure to distinguish and differentiate between them.
 
 - The B2B connector of XIAO ESP32-S3 Plus is compatible with [Wio-SX1262 extension board](https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html) but not with Plug-in camera sensor board.
-:::
+  :::
 
 ### Power Pins
 
@@ -404,7 +407,7 @@ Starting from **June 2025**, the factory firmware of XIAO ESP32-S3 Sense enables
 
 - **SSID:** `XIAO_ESP32S3_Sense`
 - **Password:** `seeedstudio`
-:::
+  :::
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/98.png" style={{width:900, height:'auto'}}/></div>
 
@@ -485,12 +488,12 @@ Ensure optimal cooling for your XIAO ESP32-S3 Sense by installing our upgraded h
 
 Our testing has demonstrated the benefits of the upgraded heat sink over the original setup:
 
-| Test Sample           | Peak Temperature on Backside |
-| --------------------- | ---------------------------- |
-| **Without Heat Sink** | 63.6°C                       |
-| **With dual Heat Sinks** | 53.5°C (🔻10°C)           |
+| Test Sample              | Peak Temperature on Backside |
+| ------------------------ | ---------------------------- |
+| **Without Heat Sink**    | 63.6°C                       |
+| **With dual Heat Sinks** | 53.5°C (🔻10°C)              |
 
-***Test Details:***
+**_Test Details:_**
 
 - **Environment**: Air-conditioned room (approximately 27°C)
 - **Temperature Measuring Tool**: OMEGA CL3515R thermocouple
@@ -499,7 +502,7 @@ Our testing has demonstrated the benefits of the upgraded heat sink over the ori
 - **Power Supply**: Type-C 5V
 - **Operating Duration**: 1 hour
 
-***Key result:***
+**_Key result:_**
 
 - The device equipped with the heat sink maintained stable operation for over an hour, reaching its peak temperature without performance degradation.
 - During testing with the WebCamera in SVGA (800x600) mode:
@@ -509,7 +512,7 @@ Our testing has demonstrated the benefits of the upgraded heat sink over the ori
 
 </details>
 
-***Gather the following items before starting the installation:***
+**_Gather the following items before starting the installation:_**
 
 - Selected heat sink (single or dual)
 - A clean ESP32S3
@@ -518,20 +521,20 @@ Ensure your device is powered off and unplugged from any power source before you
 
 :::tip notice
 
-***Purchasing Note:*** When purchasing your XIAO ESP32-S3 Sense, it's important to note that only **models equipped with a camera** come with a heat sink included. If you have a version of the ESP32S3 that does not include a camera, you will need to purchase a heat sink separately.
+**_Purchasing Note:_** When purchasing your XIAO ESP32-S3 Sense, it's important to note that only **models equipped with a camera** come with a heat sink included. If you have a version of the ESP32S3 that does not include a camera, you will need to purchase a heat sink separately.
 
-***Installation Tip:*** Prioritize covering the Thermal PAD with the heat sink, as it is directly above the ESP32S3 chip, the primary source of heat. Proper alignment ensures optimal heat dissipation, and note keep the BAT pins as unobstructed as possible.
+**_Installation Tip:_** Prioritize covering the Thermal PAD with the heat sink, as it is directly above the ESP32S3 chip, the primary source of heat. Proper alignment ensures optimal heat dissipation, and note keep the BAT pins as unobstructed as possible.
 :::
 
 Now, let’s begin the installation process:
 
-***Step 1. Prepare the Heat Sink:***
+**_Step 1. Prepare the Heat Sink:_**
 Start by removing the protective cover from the heat sink to expose the thermal adhesive. This will prepare the heat sink for a secure attachment to the ESP32S3 chip.
 
 <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/heat-sink.jpg" style={{width:400, height:'auto'}}/></div></td>
 <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/remove-heat-sink-cover.jpg" style={{width:400, height:'auto'}}/></div></td>
 
-***Step 2. Assemble the Heat Sink:***
+**_Step 2. Assemble the Heat Sink:_**
 
 <Tabs>
   <TabItem value="single" label="Single Heat Sink" default>
@@ -554,7 +557,7 @@ If you want to use the BAT pin of the XIAO ESP32-S3 Plus, this case dual heat si
   </TabItem>
 </Tabs>
 
-***Step 3: Final Inspection and Testing***
+**_Step 3: Final Inspection and Testing_**
 
 After installation, ensure everything is properly secured with no risk of short circuits. Verify that the heat sink is properly aligned and securely attached.
 
@@ -691,8 +694,8 @@ With this preparation, you can start writing programs for XIAO ESP32-S3 to compi
 
 Sometimes, using the wrong program can cause the XIAO to lose its port or not function correctly. Common issues include:
 
-- The XIAO is connected to the computer, but *no port number* is found.
-- The XIAO is connected, and a port number appears, but the *program upload fails*.
+- The XIAO is connected to the computer, but _no port number_ is found.
+- The XIAO is connected, and a port number appears, but the _program upload fails_.
 
 When you encounter the above two situations, you can try to put XIAO into BootLoader mode, which can solve most of the problems of unrecognized devices and failed uploads. The specific method is:
 
@@ -883,82 +886,92 @@ To flash the firmware, simply run the appropriate `.bat` file. If the flashing p
 ### For Seeed Studio XIAO ESP32-S3
 
 **Hardware Design**
-- **📄[Datasheet]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
+
+- **📄[Datasheet]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf)
 - **📄[Schematic]** [XIAO ESP32-S3 Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH_260226.pdf.pdf)
 - **🗃️[PCB Design Files]**
   - [XIAO ESP32-S3 KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH&PCB_260226.zip)
 - **🗃️[PCB Design Libraries]**
-  - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
-  - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[Pinout Diagram]** [XIAO ESP32-S3 Pinout Sheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx )
+  - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip)
+  - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip)
+- **📄[Pinout Diagram]** [XIAO ESP32-S3 Pinout Sheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx)
 
 **Mechanical Design**
-- **📄[2D Dimensions]** [XIAO ESP32-S3 Dimension in DXF](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_v1.1_Dimensioning.dxf )
-- **🗃️[3D Model]** [XIAO ESP32-S3 3D Model](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip )
+
+- **📄[2D Dimensions]** [XIAO ESP32-S3 Dimension in DXF](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_v1.1_Dimensioning.dxf)
+- **🗃️[3D Model]** [XIAO ESP32-S3 3D Model](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip)
 
 **Software & Tools**
-- **🗃️[Factory Firmware]** [XIAO ESP32-S3 Factory Firmware](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-firmware-20240814.zip )
+
+- **🗃️[Factory Firmware]** [XIAO ESP32-S3 Factory Firmware](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-firmware-20240814.zip)
 
 ### For Seeed Studio XIAO ESP32-S3 Sense
 
 <!-- - **[PDF]** [Seeed Studio XIAO Step By Step Course](https://files.seeedstudio.com/wiki/Seeeduino-XIAO/res/Seeeduino-XIAO-in-Action-Minitype&Wearable-Projects-Step-by-Step.pdf) -->
+
 **Hardware Design**
-- **📄[Datasheet]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
+
+- **📄[Datasheet]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf)
 - **📄[Schematic]** [XIAO ESP32-S3 Sense Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003753_XIAO%20ESP32S3%20Sense_v1.5_SCH_260226.pdf.pdf)
 - **📄[Schematic]** [XIAO ESP32-S3 ExpBoard Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_SCH.pdf)
 - **🗃️[PCB Design Files]**
   - [XIAO ESP32-S3 Sense KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003753_XIAO%20ESP32S3%20Sense_v1.5_SCH&PCB_260226.zip)
 - **🗃️[PCB Design Libraries]**
-  - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
-  - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[Pinout Diagram]** [XIAO ESP32-S3 Sense Pinout Sheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx )
+  - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip)
+  - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip)
+- **📄[Pinout Diagram]** [XIAO ESP32-S3 Sense Pinout Sheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx)
 
 **Mechanical Design**
-- **📄[2D Dimensions]** [XIAO ESP32-S3 Sense Dimension in DXF (Top)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_top.dxf )
-- **📄[2D Dimensions]** [XIAO ESP32-S3 Sense Dimension in DXF (Bottom)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_bot.dxf )
-- **🗃️[3D Model]** [XIAO ESP32-S3 Sense 3D Model](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip )
-- **📄[3D Model]** [XIAO ESP32-S3 Sense 3D Printing Purple Enclosure (Top)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp )
-- **📄[3D Model]** [XIAO ESP32-S3 Sense 3D Printing Purple Enclosure (Bottom)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp )
+
+- **📄[2D Dimensions]** [XIAO ESP32-S3 Sense Dimension in DXF (Top)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_top.dxf)
+- **📄[2D Dimensions]** [XIAO ESP32-S3 Sense Dimension in DXF (Bottom)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_bot.dxf)
+- **🗃️[3D Model]** [XIAO ESP32-S3 Sense 3D Model](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip)
+- **📄[3D Model]** [XIAO ESP32-S3 Sense 3D Printing Purple Enclosure (Top)](<https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp>)
+- **📄[3D Model]** [XIAO ESP32-S3 Sense 3D Printing Purple Enclosure (Bottom)](<https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp>)
 
 **Software & Tools**
-- **🗃️[Factory Firmware]** [XIAO ESP32-S3 Sense Factory Firmware](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-firmware-20240814.zip )
+
+- **🗃️[Factory Firmware]** [XIAO ESP32-S3 Sense Factory Firmware](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-firmware-20240814.zip)
 
 ### For Seeed Studio XIAO ESP32-S3 Plus
 
 **Hardware Design**
-- **📄[Datasheet]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
-- **📄[Schematic]** [XIAO ESP32-S3 Plus Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Plus_V1.1_SCH_260115.pdf )
+
+- **📄[Datasheet]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf)
+- **📄[Schematic]** [XIAO ESP32-S3 Plus Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Plus_V1.1_SCH_260115.pdf)
 - **🗃️[PCB Design Files]**
-  - [XIAO ESP32-S3 Plus KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Plus_V1.1_KiCad_260115.zip )
-  - [XIAO Plus Base （with bottom pad lead out） KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_Plus_Base_with_botton_pad_lead_out_V1.0.zip )
-  - [XIAO Plus Base （without bottom pad lead out） KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_Plus_Base_without_botton_pad_lead_out_V1.0.zip )
+  - [XIAO ESP32-S3 Plus KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Plus_V1.1_KiCad_260115.zip)
+  - [XIAO Plus Base （with bottom pad lead out） KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_Plus_Base_with_botton_pad_lead_out_V1.0.zip)
+  - [XIAO Plus Base （without bottom pad lead out） KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_Plus_Base_without_botton_pad_lead_out_V1.0.zip)
 - **🗃️[PCB Design Libraries]**
-  - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
-  - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[Pinout Diagram]** [XIAO ESP32-S3 Plus Pinout Sheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/Seeed_Studio_XIAO_ESP32S3_Plus_Pinout.xlsx )
+  - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip)
+  - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip)
+- **📄[Pinout Diagram]** [XIAO ESP32-S3 Plus Pinout Sheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/Seeed_Studio_XIAO_ESP32S3_Plus_Pinout.xlsx)
 
 **Mechanical Design**
-- **📄[2D Dimensions]** [XIAO ESP32-S3 Plus Dimension in DXF (Top)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/TOP.dxf )
-- **📄[2D Dimensions]** [XIAO ESP32-S3 Plus Dimension in DXF (Bottom)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/BOTTOM.dxf )
-- **🔗[3D Model]** [XIAO ESP32-S3 Plus 3D Model](https://grabcad.com/library/seeed-studio-xiao-esp32s3-plus-1/files )
+
+- **📄[2D Dimensions]** [XIAO ESP32-S3 Plus Dimension in DXF (Top)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/TOP.dxf)
+- **📄[2D Dimensions]** [XIAO ESP32-S3 Plus Dimension in DXF (Bottom)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/BOTTOM.dxf)
+- **🔗[3D Model]** [XIAO ESP32-S3 Plus 3D Model](https://grabcad.com/library/seeed-studio-xiao-esp32s3-plus-1/files)
 
 ### For Seeed Studio XIAO ESP32-S3 Sense Camera
 
 **Hardware Design**
+
 - **[OV3660]**
   - **📄[Datasheet]** [OV3660 Camera Module Specification](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV3660_Camera_Module_Specification.pdf)
-  - **📄[Datasheet]** [OV3660 CMOS Sensor Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV3660_datasheet.pdf )
+  - **📄[Datasheet]** [OV3660 CMOS Sensor Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV3660_datasheet.pdf)
 - **[OV5640]**
-  - **📄[Datasheet]** [OV5640 Camera Module Specification](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV5640_Camera_Module_Specification.pdf )
-  - **📄[Datasheet]** [OV5640 CMOS Sensor Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV5640_datasheet.pdf )
+  - **📄[Datasheet]** [OV5640 Camera Module Specification](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV5640_Camera_Module_Specification.pdf)
+  - **📄[Datasheet]** [OV5640 CMOS Sensor Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV5640_datasheet.pdf)
 - **[OV2640]**
-  - **📄[Datasheet]** [OV2640 CMOS Sensor Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV2640_datasheet.pdf )
+  - **📄[Datasheet]** [OV2640 CMOS Sensor Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV2640_datasheet.pdf)
 
 <JetsonLeadQuote
-  buttonText="Request Quote of Customization"
-  imageSrc="https://files.seeedstudio.com/wiki/JetsonLeadQuote-Component/Seeed_Studio_XIAO.jpg"
-  imageAlt="Request Quote for XIAO"
-  triggerValue={typeof window !== 'undefined' ? window.location.href : ''}
+buttonText="Request Quote of Customization"
+imageSrc="https://files.seeedstudio.com/wiki/JetsonLeadQuote-Component/Seeed_Studio_XIAO.jpg"
+imageAlt="Request Quote for XIAO"
+triggerValue={typeof window !== 'undefined' ? window.location.href : ''}
 />
 
 ## Course Resources
@@ -969,10 +982,10 @@ To flash the firmware, simply run the appropriate `.bat` file. If the flashing p
 
 ### Other
 
-- **[STP]** [XIAO ESP32-S3 Sense housing design (top)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp)
-- **[STP]** [XIAO ESP32-S3 Sense housing design (bottom)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp)
+- **[STP]** [XIAO ESP32-S3 Sense housing design (top)](<https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp>)
+- **[STP]** [XIAO ESP32-S3 Sense housing design (bottom)](<https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp>)
 
-*The remaining open source material is being compiled, so stay tuned!*
+_The remaining open source material is being compiled, so stay tuned!_
 
 ## Tech Support & Product Discussion
 

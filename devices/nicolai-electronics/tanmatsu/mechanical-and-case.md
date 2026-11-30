@@ -10,14 +10,14 @@ These four are **archived** as of 2026-09-20 — bulky geometry and CAD, moved o
 a placeholder left at each former path. Every placeholder carries SHA-256, byte size, the upstream
 commit and licence, and recovery URLs, so the files are reacquirable **without** the archive.
 
-| File | Size | What |
-|---|---:|---|
-| [~~`Tanmatsu_3D-printed.FCStd`~~](artifacts/mechanical/Tanmatsu_3D-printed.FCStd.ARCHIVED.md) | 16.3 MB | **FreeCAD master design** — all parts integrated |
-| [~~`Tanmatsu_3D-printed-ebyte.FCStd`~~](artifacts/mechanical/Tanmatsu_3D-printed-ebyte.FCStd.ARCHIVED.md) | 20.4 MB | Variant for the **Ebyte LoRa module** build |
-| [~~`tanmatsu.step`~~](artifacts/mechanical/tanmatsu.step.ARCHIVED.md) | 34.1 MB | Mainboard PCB as STEP |
-| [~~`frontpanel.step`~~](artifacts/mechanical/frontpanel.step.ARCHIVED.md) | 11.4 MB | Front panel PCB as STEP |
-| `tools/freecad_export.py`, `tools/export_manufacturing_files.sh` | — | Automated export pipeline — **left in scratch**, see [`artifacts/mechanical/README.md`](artifacts/mechanical/README.md) |
-| `.github/workflows/{build,release}.yml` | — | CI that builds and publishes the printable files — left in scratch |
+| File                                                                                                      |    Size | What                                                                                                                    |
+| --------------------------------------------------------------------------------------------------------- | ------: | ----------------------------------------------------------------------------------------------------------------------- |
+| [~~`Tanmatsu_3D-printed.FCStd`~~](artifacts/mechanical/Tanmatsu_3D-printed.FCStd.ARCHIVED.md)             | 16.3 MB | **FreeCAD master design** — all parts integrated                                                                        |
+| [~~`Tanmatsu_3D-printed-ebyte.FCStd`~~](artifacts/mechanical/Tanmatsu_3D-printed-ebyte.FCStd.ARCHIVED.md) | 20.4 MB | Variant for the **Ebyte LoRa module** build                                                                             |
+| [~~`tanmatsu.step`~~](artifacts/mechanical/tanmatsu.step.ARCHIVED.md)                                     | 34.1 MB | Mainboard PCB as STEP                                                                                                   |
+| [~~`frontpanel.step`~~](artifacts/mechanical/frontpanel.step.ARCHIVED.md)                                 | 11.4 MB | Front panel PCB as STEP                                                                                                 |
+| `tools/freecad_export.py`, `tools/export_manufacturing_files.sh`                                          |       — | Automated export pipeline — **left in scratch**, see [`artifacts/mechanical/README.md`](artifacts/mechanical/README.md) |
+| `.github/workflows/{build,release}.yml`                                                                   |       — | CI that builds and publishes the printable files — left in scratch                                                      |
 
 Everything this page and [`pricing-and-dimensions.md`](pricing-and-dimensions.md) establish was
 extracted **before** the move, so the archive can be absent without loss. Directory-level notes:
@@ -33,15 +33,15 @@ Overall device size (from the specifications page): **120 × 135 × 18 mm**, **2
 
 This is the most useful thing in the repository, and it resolves a question the hardware repo cannot answer.
 
-> *"You can find out your mainboard revision by going to `Settings > Device information` in the launcher firmware."*
+> _"You can find out your mainboard revision by going to `Settings > Device information` in the launcher firmware."_
 >
-> *"If you have board revision 1 or 2 you need the 'for revision 2' files. If you have a newer board revision you need the 'for revision 3' files."*
+> _"If you have board revision 1 or 2 you need the 'for revision 2' files. If you have a newer board revision you need the 'for revision 3' files."_
 
 So **at least three mainboard revisions exist** (1, 2, 3), and the launcher reports which one you have — a software-readable revision, not a silkscreen hunt.
 
 **The case is not compatible across the rev2/rev3 boundary:**
 
-> *"The breaking change in case design is due to us having to move the audio jack down by two millimetres and outwards by two millimetres to solve a manufacturing problem."*
+> _"The breaking change in case design is due to us having to move the audio jack down by two millimetres and outwards by two millimetres to solve a manufacturing problem."_
 
 A 2 mm × 2 mm relocation of the 3.5 mm jack. If you print the wrong case revision, the headphone socket will not line up.
 
@@ -58,7 +58,7 @@ STEP and AMF files appear in `./release/` with correct names.
 
 **Prerequisite:** install the **Fasteners** workbench via FreeCAD's add-on manager — the design uses it for bolts.
 
-> ⚠ Known issue, documented by the authors: *"The script does produce some errors from the Fasteners Workbench."* Tracked upstream at [FreeCAD_FastenersWB#454](https://github.com/shaise/FreeCAD_FastenersWB/issues/454). The errors are expected and do not prevent export.
+> ⚠ Known issue, documented by the authors: _"The script does produce some errors from the Fasteners Workbench."_ Tracked upstream at [FreeCAD_FastenersWB#454](https://github.com/shaise/FreeCAD_FastenersWB/issues/454). The errors are expected and do not prevent export.
 
 `tools/test_freecad_file.FCStd` is a deliberately small file for debugging the export scripts without waiting on the full design.
 
@@ -69,15 +69,15 @@ STEP and AMF files appear in `./release/` with correct names.
 If you modify the electronics and need the case to follow, the README gives the exact procedure:
 
 1. Clone both the **mainboard** and a **frontpanel** repository
-2. Open the design in **KiCad** → PCB editor → *Export → "STEP / GLB / etc."*
+2. Open the design in **KiCad** → PCB editor → _Export → "STEP / GLB / etc."_
 3. Choose **STEP**, default settings, Export
-4. Import into the FreeCAD file — **disable the `Linkgroup` setting while importing**, *"otherwise deleting the PCB will become very tiresome"*
+4. Import into the FreeCAD file — **disable the `Linkgroup` setting while importing**, _"otherwise deleting the PCB will become very tiresome"_
 5. Position by setting `Data → Placement → Position → z`:
 
-| Part | Z offset |
-|---|---|
+| Part                       | Z offset     |
+| -------------------------- | ------------ |
 | **Tanmatsu mainboard PCB** | **−1.55 mm** |
-| **Front panel PCB** | **+2.40 mm** |
+| **Front panel PCB**        | **+2.40 mm** |
 
 Those two Z offsets are the practical detail you would otherwise have to reverse-engineer.
 
@@ -85,12 +85,12 @@ Those two Z offsets are the practical detail you would otherwise have to reverse
 
 The front panel is a **separate PCB**, and Badge.Team explicitly support custom ones:
 
-> *"Custom front panels are feasible using the provided information, and 3D printable case designs are also available for those interested in additional customization."*
+> _"Custom front panels are feasible using the provided information, and 3D printable case designs are also available for those interested in additional customization."_
 
 Nicolai Electronics publish two ready-made alternatives:
 
-| Repo | Design |
-|---|---|
+| Repo                                                                                                    | Design                |
+| ------------------------------------------------------------------------------------------------------- | --------------------- |
 | [`tanmatsu-frontpanel-cyberdeck`](https://github.com/Nicolai-Electronics/tanmatsu-frontpanel-cyberdeck) | Cyberdeck front panel |
 | [`tanmatsu-frontpanel-honeycomb`](https://github.com/Nicolai-Electronics/tanmatsu-frontpanel-honeycomb) | Honeycomb front panel |
 
@@ -124,10 +124,10 @@ Document.xml`. FreeCAD and CadQuery were both unavailable here (CadQuery fails o
 
 ### Fasteners — answered
 
-| Item | Value |
-|---|---|
+| Item       | Value                                       |
+| ---------- | ------------------------------------------- |
 | **Screws** | **M2 × 12 mm** (`M2x12-Screw`, 7 instances) |
-| **Nuts** | **M2** (`M2-Nut`, 7 instances) |
+| **Nuts**   | **M2** (`M2-Nut`, 7 instances)              |
 
 So the case closes with **seven M2×12 screws and seven M2 nuts**. The nuts are captive — there is a
 dedicated `sketch_space_nuts` / `space_for_nuts` feature pair in the model. The 18650 expansion board
@@ -176,14 +176,14 @@ indicative, and measure in CAD before relying on any of them.
 
 ## Gaps
 
-| Question | Status |
-|---|---|
-| What changed between revisions 1 → 2? | **Unknown.** Only the rev2 → rev3 audio-jack change is documented |
-| Which revision is currently shipping? | **Unknown.** Determinable per-unit via `Settings > Device information`, but not published |
-| Print settings — material, layer height, supports, tolerances | **Not published** in the README |
-| Case wall thickness, fastener sizes and count | **Largely resolved** — **7 × M2×12 screws + 7 × M2 nuts**, dominant 5.0 mm extrusion. Extracted from `Document.xml`; see above. True wall thickness still needs CAD |
-| Is the `-ebyte` variant needed for all LoRa builds, or only some? | **Unclear.** All current Tanmatsus ship with an Ebyte module, so the distinction is unexplained |
-| Are `release/` artifacts published? | The directory is an empty `.gitkeep`; CI (`release.yml`) presumably publishes to GitHub Releases — **not checked** |
+| Question                                                          | Status                                                                                                                                                              |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| What changed between revisions 1 → 2?                             | **Unknown.** Only the rev2 → rev3 audio-jack change is documented                                                                                                   |
+| Which revision is currently shipping?                             | **Unknown.** Determinable per-unit via `Settings > Device information`, but not published                                                                           |
+| Print settings — material, layer height, supports, tolerances     | **Not published** in the README                                                                                                                                     |
+| Case wall thickness, fastener sizes and count                     | **Largely resolved** — **7 × M2×12 screws + 7 × M2 nuts**, dominant 5.0 mm extrusion. Extracted from `Document.xml`; see above. True wall thickness still needs CAD |
+| Is the `-ebyte` variant needed for all LoRa builds, or only some? | **Unclear.** All current Tanmatsus ship with an Ebyte module, so the distinction is unexplained                                                                     |
+| Are `release/` artifacts published?                               | The directory is an empty `.gitkeep`; CI (`release.yml`) presumably publishes to GitHub Releases — **not checked**                                                  |
 
 ## Related
 

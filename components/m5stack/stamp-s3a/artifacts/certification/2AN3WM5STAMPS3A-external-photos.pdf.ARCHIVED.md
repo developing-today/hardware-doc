@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `components/m5stack/stamp-s3a/artifacts/certification/2AN3WM5STAMPS3A-external-photos.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/components/m5stack/stamp-s3a/artifacts/certification/2AN3WM5STAMPS3A-external-photos.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 2,142,184 B (2.04 MiB) |
-| SHA-256 | `6910fdc8e5f4691389cb89c8f277a3ef50ebd4038089d632a0d0daef4456773a` |
-| FCC ID | **`2AN3WM5STAMPS3A`** |
-| Exhibit type | **External Photos** |
-| Exhibit title, as filed | External Photos |
-| FCC document id | 8045271 |
-| Upstream publication date | 2025-02-13 |
-| Grant date | 2025-02-13 |
-| Equipment class | M5StampS3A, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Dongguan Yaxu (AiT) Technology Limited |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `components/m5stack/stamp-s3a/artifacts/certification/2AN3WM5STAMPS3A-external-photos.pdf`                                                                               |
+| Archived to               | `/home/user/repo-archive/hardware-doc/components/m5stack/stamp-s3a/artifacts/certification/2AN3WM5STAMPS3A-external-photos.pdf`                                          |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 2,142,184 B (2.04 MiB)                                                                                                                                                   |
+| SHA-256                   | `6910fdc8e5f4691389cb89c8f277a3ef50ebd4038089d632a0d0daef4456773a`                                                                                                       |
+| FCC ID                    | **`2AN3WM5STAMPS3A`**                                                                                                                                                    |
+| Exhibit type              | **External Photos**                                                                                                                                                      |
+| Exhibit title, as filed   | External Photos                                                                                                                                                          |
+| FCC document id           | 8045271                                                                                                                                                                  |
+| Upstream publication date | 2025-02-13                                                                                                                                                               |
+| Grant date                | 2025-02-13                                                                                                                                                               |
+| Equipment class           | M5StampS3A, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                 |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Dongguan Yaxu (AiT) Technology Limited                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

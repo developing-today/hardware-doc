@@ -7,17 +7,17 @@
 
 ## Summary: go to GitHub first
 
-Soldered's most reliable, most complete and most machine-readable documentation is **in their GitHub organisation**, not on their website. Product pages are marketing; the hardware repos contain the KiCad sources, BOM CSVs, schematic PDFs, gerbers, 3D models, interactive BOMs *and* the CE/UKCA compliance certificates.
+Soldered's most reliable, most complete and most machine-readable documentation is **in their GitHub organisation**, not on their website. Product pages are marketing; the hardware repos contain the KiCad sources, BOM CSVs, schematic PDFs, gerbers, 3D models, interactive BOMs _and_ the CE/UKCA compliance certificates.
 
-| What you want | Where to get it |
-|---|---|
-| Schematics, BOM, gerbers, 3D, compliance | `github.com/SolderedElectronics/Soldered-<Product>-hardware-design` |
-| Library source, examples, board defines | `github.com/SolderedElectronics/Inkplate-Arduino-library` |
-| Authoritative pin/resolution constants | `src/boards/<BoardName>/pins.h` and `waveforms.h` in the Arduino library |
-| Prose documentation | `soldered.com/documentation/inkplate` (**current**) |
-| Tutorials | `learn.soldered.com` |
-| Community support | `community.soldered.com` |
-| Custom PCB service | `pcb.soldered.com` |
+| What you want                            | Where to get it                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------ |
+| Schematics, BOM, gerbers, 3D, compliance | `github.com/SolderedElectronics/Soldered-<Product>-hardware-design`      |
+| Library source, examples, board defines  | `github.com/SolderedElectronics/Inkplate-Arduino-library`                |
+| Authoritative pin/resolution constants   | `src/boards/<BoardName>/pins.h` and `waveforms.h` in the Arduino library |
+| Prose documentation                      | `soldered.com/documentation/inkplate` (**current**)                      |
+| Tutorials                                | `learn.soldered.com`                                                     |
+| Community support                        | `community.soldered.com`                                                 |
+| Custom PCB service                       | `pcb.soldered.com`                                                       |
 
 ## URL templates
 
@@ -35,12 +35,12 @@ https://www.solde.red/<SKU>                                               # shor
 
 Older repos use the **pre-rebrand** naming without the `Soldered-` prefix:
 
-| Newer convention | Older convention |
-|---|---|
+| Newer convention                       | Older convention       |
+| -------------------------------------- | ---------------------- |
 | `Soldered-Inkplate-10-hardware-design` | `Inkplate-10-hardware` |
-| `Soldered-Inkplate-6-hardware-design` | `Inkplate-6-hardware` |
+| `Soldered-Inkplate-6-hardware-design`  | `Inkplate-6-hardware`  |
 
-**Both often exist for the same product** and are *not* the same content — the older repo may cover an earlier board revision. `Inkplate-6-hardware` (205★, last pushed 2021) and `Soldered-Inkplate-6-hardware-design` (5★) are different artifacts. Check both.
+**Both often exist for the same product** and are _not_ the same content — the older repo may cover an earlier board revision. `Inkplate-6-hardware` (205★, last pushed 2021) and `Soldered-Inkplate-6-hardware-design` (5★) are different artifacts. Check both.
 
 Also note the **Gen2** repos are named `...-Gen2-...` while the Arduino library calls the same board `Inkplate5V2` and the store calls it "Gen 2". Three names, one board.
 
@@ -82,15 +82,15 @@ Two things to know:
 
 ⚠ **GitHub reports these repos as `NOASSERTION`** because its licence detector does not recognise TAPR OHL. Do not take that as "unlicensed". The `LICENSE.md` in the repo root is an unambiguous grant. Several Soldered hardware repos show `NOASSERTION` or `None` in the API and are all TAPR OHL.
 
-Software licences vary per repository and *are* correctly detected:
+Software licences vary per repository and _are_ correctly detected:
 
-| Repo | Licence |
-|---|---|
-| `Inkplate-Arduino-library` | **LGPL-3.0** |
-| `Inkplate-micropython` | MIT |
-| `Inkplate-ESP-IDF-component` | GPL-3.0 |
-| `Soldered-Inkplate-ESPHome` | GPL-3.0 |
-| `Inkplate-LVGL-Library` | GPL-3.0 |
+| Repo                         | Licence      |
+| ---------------------------- | ------------ |
+| `Inkplate-Arduino-library`   | **LGPL-3.0** |
+| `Inkplate-micropython`       | MIT          |
+| `Inkplate-ESP-IDF-component` | GPL-3.0      |
+| `Soldered-Inkplate-ESPHome`  | GPL-3.0      |
+| `Inkplate-LVGL-Library`      | GPL-3.0      |
 
 ## Documentation migration: readthedocs → soldered.com
 
@@ -108,7 +108,7 @@ Consequences:
 
 - **Fetching a readthedocs page with `curl` returns a redirect shim, not content.** The text is invisible to naive scraping.
 - The **`.rst` source in the GitHub repo is still fully readable** and is the best machine-readable form of the prose documentation. `Inkplate-documentation/source/*.rst` — roughly 10,000 lines across `arduino.rst` (4,556), `micropython.rst` (2,404), `esp-idf.rst` (1,222), `peripheral-mode.rst` (633), `examples.rst`, `features.rst`, `gui-designer.rst`.
-- The repo also has some **stale content**: `hardware-reference.rst` still says *"Inkplate 5 hardware repository is coming soon"*, although that repository has existed since 2024-10-20.
+- The repo also has some **stale content**: `hardware-reference.rst` still says _"Inkplate 5 hardware repository is coming soon"_, although that repository has existed since 2024-10-20.
 
 **Recommendation:** clone `Inkplate-documentation` and read `source/*.rst` directly. Ignore the rendered readthedocs site.
 
@@ -116,16 +116,16 @@ Consequences:
 
 ## Traps encountered
 
-| Trap | Detail |
-|---|---|
-| Product-page 404s | `soldered.com/product/...` slugs change. `.../soldered-inkplate-5-9-7-e-paper-board-copy/` returned **404 with a 561 KB HTML body** — validate on status code, not on response size |
-| GitHub org pagination | 200+ repos; page 1 omits most Inkplate hardware repos |
-| `NOASSERTION` licences | TAPR OHL is not machine-detected; read `LICENSE.md` |
-| Template READMEs | Placeholder text in real, populated repos |
-| Three names per board | "Inkplate 5 Gen 2" (store) = `Inkplate5V2` (library) = `Soldered-Inkplate-5-Gen2-hardware-design` (repo) |
-| readthedocs JS redirect | Rendered docs unscrapeable; use the `.rst` source |
-| Mixed CSV delimiters | Semicolon in Soldered exports, comma in forks |
-| Old vs new brand | `e-radionicacom` is **not** a valid GitHub org today; use `SolderedElectronics` |
+| Trap                    | Detail                                                                                                                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product-page 404s       | `soldered.com/product/...` slugs change. `.../soldered-inkplate-5-9-7-e-paper-board-copy/` returned **404 with a 561 KB HTML body** — validate on status code, not on response size |
+| GitHub org pagination   | 200+ repos; page 1 omits most Inkplate hardware repos                                                                                                                               |
+| `NOASSERTION` licences  | TAPR OHL is not machine-detected; read `LICENSE.md`                                                                                                                                 |
+| Template READMEs        | Placeholder text in real, populated repos                                                                                                                                           |
+| Three names per board   | "Inkplate 5 Gen 2" (store) = `Inkplate5V2` (library) = `Soldered-Inkplate-5-Gen2-hardware-design` (repo)                                                                            |
+| readthedocs JS redirect | Rendered docs unscrapeable; use the `.rst` source                                                                                                                                   |
+| Mixed CSV delimiters    | Semicolon in Soldered exports, comma in forks                                                                                                                                       |
+| Old vs new brand        | `e-radionicacom` is **not** a valid GitHub org today; use `SolderedElectronics`                                                                                                     |
 
 ## The authoritative source for board constants
 

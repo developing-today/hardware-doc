@@ -17,16 +17,16 @@ consumes it, and symlinked into place from there.
 Two sibling directories matter, and both are located **relative to the real repository
 root**, not the working directory and not `~`.
 
-| What | Location |
-|---|---|
-| This repo | `<repo-parent>/hardware-doc` |
+| What                  | Location                     |
+| --------------------- | ---------------------------- |
+| This repo             | `<repo-parent>/hardware-doc` |
 | Bulk artifact archive | `<repo-parent>/repo-archive` |
 
 The archive is **its own git repository**, typically **unpublished/private** because of its
 size (multiple GB). It is not a submodule of this repo and is not required — every archived
 artifact leaves a placeholder here carrying hashes and recovery URLs.
 
-**Resolve the real root with the git *common* directory**, which is worktree-safe:
+**Resolve the real root with the git _common_ directory**, which is worktree-safe:
 
 ```bash
 ROOT="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
@@ -36,7 +36,7 @@ ARCHIVE="$PARENT/repo-archive"
 
 `--git-common-dir` matters: inside a linked worktree, `--git-dir` points at
 `.git/worktrees/<name>` while `--git-common-dir` still points at the main `.git`. Using
-`--show-toplevel` would give you the *worktree* root, which is the wrong parent.
+`--show-toplevel` would give you the _worktree_ root, which is the wrong parent.
 
 Historically the archive was referred to as `../repo-archive`. That happens to be
 correct when the repo lives at `~/hardware-doc`, but it is wrong under worktrees and on
@@ -47,14 +47,14 @@ repo root, or resolve it with the command above.**
 
 Two symlinks are **tracked**, both committed in **relative** form:
 
-| Link | Committed target | Points at |
-|---|---|---|
-| `archive` (this repo) | `../repo-archive/hardware-doc` | this repo's subtree of the bulk-artifact archive |
-| `scratch` (this repo) | `../repo-archive/scratch/hardware-doc` | this repo's subtree of the archive's scratch area |
-| `doc/hardware` (consuming repo) | `../../hardware-doc` | this repo |
+| Link                            | Committed target                       | Points at                                         |
+| ------------------------------- | -------------------------------------- | ------------------------------------------------- |
+| `archive` (this repo)           | `../repo-archive/hardware-doc`         | this repo's subtree of the bulk-artifact archive  |
+| `scratch` (this repo)           | `../repo-archive/scratch/hardware-doc` | this repo's subtree of the archive's scratch area |
+| `doc/hardware` (consuming repo) | `../../hardware-doc`                   | this repo                                         |
 
 ⚠ Both archive links end in **`hardware-doc` — the name of this repository**, not at the archive
-root. `repo-archive` serves *any* sibling repo and namespaces everything by source repo name, so
+root. `repo-archive` serves _any_ sibling repo and namespaces everything by source repo name, so
 the general form is `../repo-archive/<reponame>` and `../repo-archive/scratch/<reponame>`.
 
 The practical consequence: `archive/components/…` resolves to
@@ -70,18 +70,18 @@ worktree parked outside the repo parent. There, `hardware-doc-init.sh` substitut
 Substituting makes the worktree differ from `HEAD`, so the script then marks the path
 `--skip-worktree`.
 
-> **`.gitignore` cannot do this.** It applies only to *untracked* paths. A tracked file
+> **`.gitignore` cannot do this.** It applies only to _untracked_ paths. A tracked file
 > keeps reporting modifications no matter what `.gitignore` says. `--skip-worktree` is the
 > only thing that suppresses it. The `archive/*` and `doc/hardware/*` ignore entries exist
-> to stop the link *contents* being committed if a link is replaced by a real directory.
+> to stop the link _contents_ being committed if a link is replaced by a real directory.
 
 ### Reference archived artifacts as `archive/…` and `scratch/…`
 
 Two tracked symlinks point into this repo's **own slice** of the shared archive:
 
-| Link | Target | Contains |
-|---|---|---|
-| `archive` | `../repo-archive/hardware-doc` | bulky artifacts moved out of here |
+| Link      | Target                                 | Contains                                         |
+| --------- | -------------------------------------- | ------------------------------------------------ |
+| `archive` | `../repo-archive/hardware-doc`         | bulky artifacts moved out of here                |
 | `scratch` | `../repo-archive/scratch/hardware-doc` | raw fetches, provenance snapshots, working files |
 
 So a placeholder reads:
@@ -124,12 +124,12 @@ relative default genuinely does not work.
 
 ## What belongs where
 
-| Content | Goes in |
-|---|---|
-| Authored research — device records, component records, feature guides, vendor guides | **this repo** |
-| Small primary artifacts — schematics, datasheets, BOMs, firmware images, EDA sources | **this repo**, under `devices/**/artifacts/` or `components/**/artifacts/` |
-| Bulky derived output — 3D STEP models, panelisation files, generated doc builds, enclosure meshes, prebuilt binaries already published upstream | **`../repo-archive/`**, with a `*.ARCHIVED.md` placeholder left behind |
-| Scratch downloads, raw HTML fetches, working files | `../hardware-doc-scratch/` |
+| Content                                                                                                                                         | Goes in                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Authored research — device records, component records, feature guides, vendor guides                                                            | **this repo**                                                              |
+| Small primary artifacts — schematics, datasheets, BOMs, firmware images, EDA sources                                                            | **this repo**, under `devices/**/artifacts/` or `components/**/artifacts/` |
+| Bulky derived output — 3D STEP models, panelisation files, generated doc builds, enclosure meshes, prebuilt binaries already published upstream | **`../repo-archive/`**, with a `*.ARCHIVED.md` placeholder left behind     |
+| Scratch downloads, raw HTML fetches, working files                                                                                              | `../hardware-doc-scratch/`                                                 |
 
 Never delete an acquired artifact. Move it to the archive and leave a placeholder that
 records size, SHA-256, upstream commit/author/licence and **multiple recovery URLs**.
@@ -167,9 +167,9 @@ When retrieving public web content with `curl`, `wget`, Python HTTP clients, or 
 5. Do not use altered User-Agent headers when testing or debugging the actual HTTP behaviour of an application, API, website, authentication flow, or client, because doing so could hide genuine access-control or compatibility problems.
 6. Do not treat a successful response obtained with an alternate User-Agent as evidence that the resource works normally for ordinary clients.
 7. Do not use User-Agent substitution to bypass authentication, account permissions, or other explicit access controls.
-8. **Document what works.** When plain requests fail but an alternate path succeeds, add your findings to `ai-crawler-site-access-table.md` (the agent's subsection under *User Agents*, the domain's subsection under *Sites*, or *General retrieval tips*) at any time, regardless of what the current session is about, and include the update in your next commit. Failures are worth recording too: e.g. "UA X has known failures on example.com, but UA Y worked."
+8. **Document what works.** When plain requests fail but an alternate path succeeds, add your findings to `ai-crawler-site-access-table.md` (the agent's subsection under _User Agents_, the domain's subsection under _Sites_, or _General retrieval tips_) at any time, regardless of what the current session is about, and include the update in your next commit. Failures are worth recording too: e.g. "UA X has known failures on example.com, but UA Y worked."
 9. **Preserve scarce sources.** If a URL was genuinely useful and hard to acquire — very few copies online, or hosted somewhere unlikely to persist — submit it to `https://web.archive.org/save/<url>` (works unauthenticated). This applies to the kind of thing that has no mirror: datasheets/whitepaper/manual PDFs, technical docs on fragile personal or CMS-hosted pages, demo/example projects that exist only to illustrate how some code works, hard-to-find header files or source snippets not in any repo or package manager, one-off benchmark posts. It does **not** apply to widely-mirrored content (Wikipedia, MDN, popular repos) or anything already covered elsewhere — you can't and shouldn't archive every page you visit. Anonymous saves are rate-limited to roughly a few per minute; don't hammer it.
-   - **Rare case:** if you are confident the site is still up but you are blocked or rate-limited, and you already know from some other source that the URL is valuable (a citation, an API doc you need, source code relevant to the task), you may submit it unseen and record that it wasn't directly accessible but was submitted on `<date>` — e.g. in the relevant *Sites* subsection of `ai-crawler-site-access-table.md` — so a future agent can check `web.archive.org` for the capture. Only do this when there's a concrete reason the page matters, not speculatively.
+   - **Rare case:** if you are confident the site is still up but you are blocked or rate-limited, and you already know from some other source that the URL is valuable (a citation, an API doc you need, source code relevant to the task), you may submit it unseen and record that it wasn't directly accessible but was submitted on `<date>` — e.g. in the relevant _Sites_ subsection of `ai-crawler-site-access-table.md` — so a future agent can check `web.archive.org` for the capture. Only do this when there's a concrete reason the page matters, not speculatively.
 
 ### GitHub: authenticate rather than rotate agents
 
@@ -216,7 +216,7 @@ citation in prose.
 
 ### Why
 
-A recorded pin is evidence for a claim made *at that ref*. If you replace
+A recorded pin is evidence for a claim made _at that ref_. If you replace
 `67ee512` with today's HEAD, every sentence in the tree that was written from
 `67ee512` silently becomes unsourced — and nothing flags it. The old ref usually
 still resolves on the host, and if the repo is later deleted, renamed or
@@ -229,14 +229,14 @@ and the code they were actually read from.
 
 ### The rule, concretely
 
-| Situation | Do |
-|---|---|
-| Upstream moved | Add the new SHA to `commit`; push the old into `prior_refs[]` |
-| A claim was read at an older ref | Set `analysed_at_commit` and say so |
-| A URL 404s | Keep it, add `status: dead` and the date; add the replacement alongside |
-| A project is renamed | Keep the old `canonical_url` as a `prior_refs[]` entry |
-| A hash changes | **Stop.** A changed hash for the same name+version is itself a finding — record both |
-| An entry is incomplete | Keep it. Mark the unknown fields `null` with a `_note_*` explaining why |
+| Situation                        | Do                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------ |
+| Upstream moved                   | Add the new SHA to `commit`; push the old into `prior_refs[]`                        |
+| A claim was read at an older ref | Set `analysed_at_commit` and say so                                                  |
+| A URL 404s                       | Keep it, add `status: dead` and the date; add the replacement alongside              |
+| A project is renamed             | Keep the old `canonical_url` as a `prior_refs[]` entry                               |
+| A hash changes                   | **Stop.** A changed hash for the same name+version is itself a finding — record both |
+| An entry is incomplete           | Keep it. Mark the unknown fields `null` with a `_note_*` explaining why              |
 
 **Incomplete entries are never deleted for being incomplete.** An entry with three
 verified fields is strictly better than no entry, because it records that the
@@ -276,11 +276,11 @@ was **removed or changed in place** rather than appended.
 When an artifact is moved into `archive/`, its original path does **not** go empty. Three
 things sit together, and all three are committed:
 
-| Path | What it is |
-|---|---|
-| `foo.step` | **symlink** into `archive/`, so the file still resolves in place |
-| `foo.step.ARCHIVED.md` | **placeholder** — the required record: hash, size, sourcing, recovery URLs |
-| `foo.step.ARCHIVED.link` | symlink to `foo.step`, for a predictable naming scheme |
+| Path                     | What it is                                                                 |
+| ------------------------ | -------------------------------------------------------------------------- |
+| `foo.step`               | **symlink** into `archive/`, so the file still resolves in place           |
+| `foo.step.ARCHIVED.md`   | **placeholder** — the required record: hash, size, sourcing, recovery URLs |
+| `foo.step.ARCHIVED.link` | symlink to `foo.step`, for a predictable naming scheme                     |
 
 The symlink target is always relative and always routes through this repo's **own**
 `archive/` symlink — `../../../archive/devices/foo/bar.step`, never `../../repo-archive/…`
@@ -307,8 +307,8 @@ Each placeholder must carry, or explicitly point at, the following:
   artifact. If only one exists — or genuinely none — the placeholder says so in as many words
   rather than leaving a silent gap that reads like an oversight.
 - **Sourcing detail**: version, tag, release, author, publication date, licence, how hard it was
-  to obtain, and any access quirks. Whatever is known. Nothing is not an option; *unknown,
-  recorded as unknown* is.
+  to obtain, and any access quirks. Whatever is known. Nothing is not an option; _unknown,
+  recorded as unknown_ is.
 
 ### Detail may live elsewhere, but must be findable
 
@@ -320,7 +320,7 @@ across forty placeholders is worse than not repeating it. So the detail may live
 - the **acquisition manifest** for that device, which is the machine-readable form.
 
 When it does, the placeholder must **name where it lives** (`documented_in`). The rule is not
-"every placeholder repeats everything" — it is *no fact is absent without a pointer to it*. A
+"every placeholder repeats everything" — it is _no fact is absent without a pointer to it_. A
 placeholder that silently omits sourcing is a defect; one that says "see
 `../ACQUISITION.md`" is correct.
 
@@ -329,7 +329,7 @@ backstop that keeps a bulk operation from quietly producing forty under-document
 
 ### Write the prose, not just the fields
 
-Hashes and URLs make an artifact *recoverable*; they do not make it *understandable*. A
+Hashes and URLs make an artifact _recoverable_; they do not make it _understandable_. A
 directory-level `README.md` or `ARCHIVED-<TOPIC>.md` is the right place for the things that
 have no field to live in, and it is actively encouraged to write it at length:
 
@@ -338,7 +338,7 @@ have no field to live in, and it is actively encouraged to write it at length:
 - **Why** it went out — size, redundancy, a vendored copy of an upstream library, a duplicate
   of something already held, or material that turned out to be the wrong part.
 - **Why it is safe to have moved it** — reproducible from a named upstream at a named commit,
-  regenerable by a documented command, or simply held elsewhere. If it is *not* reproducible,
+  regenerable by a documented command, or simply held elsewhere. If it is _not_ reproducible,
   say that too; that artifact is the one to guard.
 - **What was learned from it** before it was moved, so the reasoning survives even if the file
   never comes back.
@@ -361,15 +361,14 @@ python3 tools/link_archived.py     # dry run; --apply creates the symlinks
 archive is mentioned **nowhere** in the repo, which is the one that actually loses things. It
 also lists records carrying fewer than two URLs, and records whose URLs all point at a **single
 host** — five links to one vendor CDN are one outage from useless, so that is tracked separately.
-Neither is a hard gate: two sources is the rule *where it is possible*, and where it is not, the
+Neither is a hard gate: two sources is the rule _where it is possible_, and where it is not, the
 record should say so plainly instead of leaving a silent gap.
 
 Run it after any bulk archive operation. Nothing runs it automatically.
 
-
 ### Patched or derived artifacts
 
-An artifact that is *upstream at some commit, plus changes* is meaningless without its base.
+An artifact that is _upstream at some commit, plus changes_ is meaningless without its base.
 Record a `base` block — repository, commit, tag, the patches applied in order, and the sibling
 artifacts sharing that base — and it is rendered into **every** placeholder derived from it.
 
@@ -398,11 +397,11 @@ cd archive && git add -A && git commit -m "..."      # or: git -C archive add -A
 
 **Both links land in the same repository**, so you do not need to do it twice:
 
-| From `archive/` or `scratch/` | Stages |
-|---|---|
-| `git add -A` | **the whole archive repo — both tiers.** This is what you want |
-| `git add .` | only the directory you are standing in |
-| `git add -A :/` | explicit whole-repo, same as `-A` |
+| From `archive/` or `scratch/` | Stages                                                         |
+| ----------------------------- | -------------------------------------------------------------- |
+| `git add -A`                  | **the whole archive repo — both tiers.** This is what you want |
+| `git add .`                   | only the directory you are standing in                         |
+| `git add -A :/`               | explicit whole-repo, same as `-A`                              |
 
 So one `cd archive && git add -A && git commit` covers scratch material too.
 
@@ -421,7 +420,7 @@ These checkouts are shared, but this needs no ceremony: **`git add -A` and commi
 respects `.gitignore`, and sweeping up another session's in-progress files is harmless — a
 scruffy commit is not a problem, and an uncommitted artifact is the one that gets lost.
 
-What *is* worth avoiding:
+What _is_ worth avoiding:
 
 - **Don't `reset`, `stash`, `checkout --`, or `clean`** — those discard work irrecoverably.
   Committing someone else's file is fine; deleting it is not.
@@ -435,6 +434,6 @@ That's the whole rule. Add everything, commit, don't delete.
 - Do not amend or push **in this repository** unless asked.
 - Never stage a deletion as part of an archive operation: stage the file's content, then
   move it. With the artifact symlinks in place the original path stays populated anyway, so
-  an archive operation should show up as *added symlink + added placeholder*, not a delete.
+  an archive operation should show up as _added symlink + added placeholder_, not a delete.
 - Filenames contain spaces (vendor EDA exports). Use `-z`/NUL-delimited git plumbing when
   scripting over `git status`.

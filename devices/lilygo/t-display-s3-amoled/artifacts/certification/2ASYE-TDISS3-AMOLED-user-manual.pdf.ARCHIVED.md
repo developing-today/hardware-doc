@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t-display-s3-amoled/artifacts/certification/2ASYE-TDISS3-AMOLED-user-manual.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-s3-amoled/artifacts/certification/2ASYE-TDISS3-AMOLED-user-manual.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 2,753,493 B (2.63 MiB) |
-| SHA-256 | `d4106c5cc334ca45ca17c4f9b321b088d288065668defcde15e209b18d681638` |
-| FCC ID | **`2ASYE-TDISS3-AMOLED`** |
-| Exhibit type | **Users Manual** |
-| Exhibit title, as filed | User Manual |
-| FCC document id | 8123278 |
-| Upstream publication date | 2025-03-17 |
-| Grant date | 2025-03-17 |
-| Equipment class | T-Display-S3-AMOLED, 2402-2480 MHz, 2412-2472 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | Bay Area Compliance Laboratories Corp (Shenzhen) |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t-display-s3-amoled/artifacts/certification/2ASYE-TDISS3-AMOLED-user-manual.pdf`                                                                         |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-s3-amoled/artifacts/certification/2ASYE-TDISS3-AMOLED-user-manual.pdf`                                    |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 2,753,493 B (2.63 MiB)                                                                                                                                                   |
+| SHA-256                   | `d4106c5cc334ca45ca17c4f9b321b088d288065668defcde15e209b18d681638`                                                                                                       |
+| FCC ID                    | **`2ASYE-TDISS3-AMOLED`**                                                                                                                                                |
+| Exhibit type              | **Users Manual**                                                                                                                                                         |
+| Exhibit title, as filed   | User Manual                                                                                                                                                              |
+| FCC document id           | 8123278                                                                                                                                                                  |
+| Upstream publication date | 2025-03-17                                                                                                                                                               |
+| Grant date                | 2025-03-17                                                                                                                                                               |
+| Equipment class           | T-Display-S3-AMOLED, 2402-2480 MHz, 2412-2472 MHz                                                                                                                        |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | Bay Area Compliance Laboratories Corp (Shenzhen)                                                                                                                         |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

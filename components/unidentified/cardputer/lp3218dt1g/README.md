@@ -8,22 +8,22 @@
 
 ## What is actually known
 
-| Fact | Evidence | Confidence |
-|---|---|---|
-| The value string is exactly `LP3218DT1G` | appears three times on Cardputer ADV schematic sheet 1 and on the v1.0/v1.1 shared schematic | **high** — read from a rendered sheet crop, not only from the text layer |
-| Three are fitted, designators **Q1, Q2, Q3** | designator census, all four ADV sheets | **high** |
-| They sit in the **battery power path** | Q1 between `VBAT_IN` and the charger/supervisor block; Q2 and Q3 between `BAT+` and `VBAT_OUT` | **high** |
-| The symbol is a **P-channel MOSFET with a body diode**, drawn source-up in a high-side load-switch configuration | rendered crop of sheet 1 | **medium** — read from the symbol, which is a vendor drawing |
-| Gate network involves R7 100 kΩ and the CN809J's `RESET` output | rendered crop | **medium** |
+| Fact                                                                                                             | Evidence                                                                                       | Confidence                                                               |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| The value string is exactly `LP3218DT1G`                                                                         | appears three times on Cardputer ADV schematic sheet 1 and on the v1.0/v1.1 shared schematic   | **high** — read from a rendered sheet crop, not only from the text layer |
+| Three are fitted, designators **Q1, Q2, Q3**                                                                     | designator census, all four ADV sheets                                                         | **high**                                                                 |
+| They sit in the **battery power path**                                                                           | Q1 between `VBAT_IN` and the charger/supervisor block; Q2 and Q3 between `BAT+` and `VBAT_OUT` | **high**                                                                 |
+| The symbol is a **P-channel MOSFET with a body diode**, drawn source-up in a high-side load-switch configuration | rendered crop of sheet 1                                                                       | **medium** — read from the symbol, which is a vendor drawing             |
+| Gate network involves R7 100 kΩ and the CN809J's `RESET` output                                                  | rendered crop                                                                                  | **medium**                                                               |
 
 ## What is not known
 
-* **Manufacturer.** The `DT1G` suffix is an **ON Semiconductor / onsemi packaging convention**
+- **Manufacturer.** The `DT1G` suffix is an **ON Semiconductor / onsemi packaging convention**
   (`D` = SOT-223-class or dual, `T1G` = tape-and-reel, green), which is suggestive but is used by
   several vendors and by second sources copying the convention. `LP3218` itself does not resolve
   to an onsemi part in any source located in this pass.
-* Voltage and current ratings, `R_DS(on)`, gate threshold, package.
-* Whether all three are the same channel type.
+- Voltage and current ratings, `R_DS(on)`, gate threshold, package.
+- Whether all three are the same channel type.
 
 ## Why it is recorded rather than guessed
 
@@ -41,10 +41,10 @@ a BOM. Neither is published.
 
 **Q1, Q2, Q3** on schematic sheet 1.
 
-* **Q1** sits between `VBAT_IN` and the downstream rail, gated from the network that includes the
+- **Q1** sits between `VBAT_IN` and the downstream rail, gated from the network that includes the
   **CN809J** supervisor's `RESET` output and R7 (100 kΩ). This is the classic arrangement for
   "hold the load off until the supply is good".
-* **Q2** and **Q3** sit between the battery connector `J8` (`BAT+`/`BAT-`) and `VBAT_OUT`,
+- **Q2** and **Q3** sit between the battery connector `J8` (`BAT+`/`BAT-`) and `VBAT_OUT`,
   back-to-back — the usual way to make a bidirectional switch out of two MOSFETs whose body
   diodes would otherwise conduct.
 
@@ -53,7 +53,7 @@ it selects between USB and battery, and prevents the battery back-feeding USB.
 
 **Firmware relevance: none directly** — no GPIO reaches these gates. They matter because they
 determine what happens when USB is inserted or removed under load, and they are part of the
-circuit that makes M5Stack's *"switch the power to ON to charge"* instruction necessary.
+circuit that makes M5Stack's _"switch the power to ON to charge"_ instruction necessary.
 
 ### M5Stack Cardputer v1.0 (K132) and v1.1 (K132-V11)
 

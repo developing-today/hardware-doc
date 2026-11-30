@@ -5,18 +5,18 @@
 
 ## 1. The filing
 
-| Field | Value |
-|---|---|
-| **FCC ID** | **`Z4T-XIAOESP32S3`** |
-| Grantee code | **`Z4T`** — Seeed Technology Co., Ltd. |
-| Product code | `XIAOESP32S3` |
-| **Covers** | **"Seeed Studio XIAO ESP32S3, Seeed Studio XIAO ESP32S3 Sense"** — one grant, both models |
-| Application date | **2023-04-21** |
-| Purpose | Original Equipment |
-| Frequency range | 2402–2480 MHz |
-| Test firm | Centre Testing International (CTI) |
-| Test report No. | `EED32P80440601` |
-| Sibling filing | `Z4T-XIAOESP32S3P` — the **Plus** variant (separate grant) |
+| Field            | Value                                                                                     |
+| ---------------- | ----------------------------------------------------------------------------------------- |
+| **FCC ID**       | **`Z4T-XIAOESP32S3`**                                                                     |
+| Grantee code     | **`Z4T`** — Seeed Technology Co., Ltd.                                                    |
+| Product code     | `XIAOESP32S3`                                                                             |
+| **Covers**       | **"Seeed Studio XIAO ESP32S3, Seeed Studio XIAO ESP32S3 Sense"** — one grant, both models |
+| Application date | **2023-04-21**                                                                            |
+| Purpose          | Original Equipment                                                                        |
+| Frequency range  | 2402–2480 MHz                                                                             |
+| Test firm        | Centre Testing International (CTI)                                                        |
+| Test report No.  | `EED32P80440601`                                                                          |
+| Sibling filing   | `Z4T-XIAOESP32S3P` — the **Plus** variant (separate grant)                                |
 
 The **Sense is covered by the same grant as the plain board.** That is consistent with the daughterboard containing no radio — the RF design is entirely on the mainboard.
 
@@ -28,28 +28,28 @@ There is also a **Module approval letter**, meaning Seeed sought modular approva
 
 The **FPC Antenna Specification** exhibit ([`artifacts/regulatory/fpc-antenna-spec.pdf`](artifacts/regulatory/fpc-antenna-spec.pdf), 18 pages) is a supplier datasheet, and it is the only source of real antenna performance data for this board.
 
-| Parameter | Value |
-|---|---|
-| **Supplier** | **ShenZhen MyAntenna RF Technology Co., Ltd** |
-| **Part number** | **`M01-0600890R0A`** (Seeed code `318020748`) |
-| Type | **FPC (flexible printed circuit)**, not a rubber-duck |
-| **FPC size** | **40.0 × 20.0 mm** ±0.3/±0.2 |
-| **Coax pigtail** | **Ø1.13 × 80.0 mm** ±2.0 |
-| Connector | **IPEX / U.FL** |
-| Frequency range | 2400–2500 MHz |
-| **Peak gain** | **2.90 dBi** |
-| **Efficiency** | **70.5 %** |
-| VSWR | ≤ 2.0 (measured 1.52 @ 2.4 GHz, **1.23 @ 2.45 GHz**, 1.47 @ 2.5 GHz) |
-| Impedance | 50 Ω |
-| Polarisation | **Vertical** |
-| Working temp | −30 °C to +80 °C |
-| Marking | "Seeed Studio V1.0" (V1.2 on the unit photographed) |
+| Parameter        | Value                                                                |
+| ---------------- | -------------------------------------------------------------------- |
+| **Supplier**     | **ShenZhen MyAntenna RF Technology Co., Ltd**                        |
+| **Part number**  | **`M01-0600890R0A`** (Seeed code `318020748`)                        |
+| Type             | **FPC (flexible printed circuit)**, not a rubber-duck                |
+| **FPC size**     | **40.0 × 20.0 mm** ±0.3/±0.2                                         |
+| **Coax pigtail** | **Ø1.13 × 80.0 mm** ±2.0                                             |
+| Connector        | **IPEX / U.FL**                                                      |
+| Frequency range  | 2400–2500 MHz                                                        |
+| **Peak gain**    | **2.90 dBi**                                                         |
+| **Efficiency**   | **70.5 %**                                                           |
+| VSWR             | ≤ 2.0 (measured 1.52 @ 2.4 GHz, **1.23 @ 2.45 GHz**, 1.47 @ 2.5 GHz) |
+| Impedance        | 50 Ω                                                                 |
+| Polarisation     | **Vertical**                                                         |
+| Working temp     | −30 °C to +80 °C                                                     |
+| Marking          | "Seeed Studio V1.0" (V1.2 on the unit photographed)                  |
 
 Measured gain and efficiency across the band:
 
-| Freq (MHz) | 2400 | 2410 | 2420 | 2430 | 2440 | 2450 | 2460 | 2470 | 2480 | 2490 | 2500 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Gain (dBi) | 2.43 | 2.80 | 2.68 | 2.63 | 2.44 | 2.26 | 2.54 | 2.77 | 2.81 | 2.84 | 2.90 |
+| Freq (MHz)     | 2400 | 2410 | 2420 | 2430 | 2440 | 2450 | 2460 | 2470 | 2480 | 2490 | 2500 |
+| -------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| Gain (dBi)     | 2.43 | 2.80 | 2.68 | 2.63 | 2.44 | 2.26 | 2.54 | 2.77 | 2.81 | 2.84 | 2.90 |
 | Efficiency (%) | 61.8 | 67.3 | 67.8 | 66.7 | 64.6 | 63.6 | 66.2 | 69.7 | 70.0 | 69.8 | 70.5 |
 
 Three practical points:
@@ -60,7 +60,7 @@ Three practical points:
 
 **Polarisation is vertical**, and it is a flat FPC. Orientation matters: laying the antenna flat inside a horizontal enclosure while the access point is vertically polarised costs real signal. Wearable projects that fold the antenna against a body will do worse again.
 
-> ⚠ **The document is titled for the `Seeed XIAO ESP32C3`.** It is a shared antenna across the XIAO family, submitted as part of the ESP32-S3 filing. The dated revision history (2022-05-13 → 2022-06-13, "Change FPC") predates this board. Treat it as *the antenna Seeed ships*, not as a document specific to this product.
+> ⚠ **The document is titled for the `Seeed XIAO ESP32C3`.** It is a shared antenna across the XIAO family, submitted as part of the ESP32-S3 filing. The dated revision history (2022-05-13 → 2022-06-13, "Change FPC") predates this board. Treat it as _the antenna Seeed ships_, not as a document specific to this product.
 
 ## 3. What the internal photos show
 
@@ -84,7 +84,7 @@ This explains the v1.3 revision note about "shield positioning hole spacing" and
 
 ### 3.3 The camera is a separate module on an FPC ribbon
 
-[`camera-module-with-fpc.jpg`](artifacts/regulatory/fcc-photos/camera-module-with-fpc.jpg) shows the camera as a ~10 mm module with a lens barrel, terminating in an FPC ribbon and a **ZIF connector** — so the camera detaches from the *daughterboard* as well as the daughterboard detaching from the XIAO. That is the mechanism by which the OV2640 → OV3660 → OV5640 swap is possible.
+[`camera-module-with-fpc.jpg`](artifacts/regulatory/fcc-photos/camera-module-with-fpc.jpg) shows the camera as a ~10 mm module with a lens barrel, terminating in an FPC ribbon and a **ZIF connector** — so the camera detaches from the _daughterboard_ as well as the daughterboard detaching from the XIAO. That is the mechanism by which the OV2640 → OV3660 → OV5640 swap is possible.
 
 ### 3.4 The certification label
 
@@ -119,7 +119,7 @@ So the RF measurements in the test reports were taken on the **Sense** configura
 >
 > "**Their electrical circuit design, layout, components used and internal wiring are identical.**"
 >
-> — signed *Albert Miao*, Seeed Technology Co., Ltd
+> — signed _Albert Miao_, Seeed Technology Co., Ltd
 
 This is a materially useful fact that Seeed does not state in its product documentation:
 
@@ -129,7 +129,7 @@ This is a materially useful fact that Seeed does not state in its product docume
 
 It also explains why [the two models share one FCC grant](#1-the-filing): they are electrically the same radio on the same board.
 
-**Buying implication:** the $6.50 difference between the plain board and the Sense buys the daughterboard *and* the fitted connector. If there is any chance you will want the camera, buy the Sense — the upgrade path afterwards is effectively closed. See [`comparisons-and-recommendations.md` §4](comparisons-and-recommendations.md#4-versus-the-plain-xiao-esp32s3).
+**Buying implication:** the $6.50 difference between the plain board and the Sense buys the daughterboard _and_ the fitted connector. If there is any chance you will want the camera, buy the Sense — the upgrade path afterwards is effectively closed. See [`comparisons-and-recommendations.md` §4](comparisons-and-recommendations.md#4-versus-the-plain-xiao-esp32s3).
 
 `module-approval-letter.pdf` (1 page, also scanned) is the routine modular-approval request and adds nothing beyond the fact of modular approval already noted in §1.
 
@@ -142,17 +142,17 @@ It also explains why [the two models share one FCC grant](#1-the-filing): they a
 
 ## 6. Artifacts
 
-| File | Pages | Contents |
-|---|---:|---|
-| [`fpc-antenna-spec.pdf`](artifacts/regulatory/fpc-antenna-spec.pdf) | 18 | **Antenna performance, dimensions, supplier** — the most useful exhibit |
-| [`internal-photos-1.pdf`](artifacts/regulatory/internal-photos-1.pdf) | 10 | Board, antenna, camera module |
-| [`internal-photos-2.pdf`](artifacts/regulatory/internal-photos-2.pdf) | 3 | Additional views |
-| [`external-photos-1.pdf`](artifacts/regulatory/external-photos-1.pdf) | — | External views |
-| [`label-and-location.pdf`](artifacts/regulatory/label-and-location.pdf) | 1 | Label artwork and placement |
-| [`model-differences.pdf`](artifacts/regulatory/model-differences.pdf) | 2 | **Scanned, unread** — plain vs Sense |
-| [`module-approval-letter.pdf`](artifacts/regulatory/module-approval-letter.pdf) | 1 | **Scanned, unread** — modular approval |
-| [`user-manual.pdf`](artifacts/regulatory/user-manual.pdf) | — | As-filed user manual |
-| [`sar-exclusion.pdf`](artifacts/regulatory/sar-exclusion.pdf) | — | RF exposure |
+| File                                                                            | Pages | Contents                                                                |
+| ------------------------------------------------------------------------------- | ----: | ----------------------------------------------------------------------- |
+| [`fpc-antenna-spec.pdf`](artifacts/regulatory/fpc-antenna-spec.pdf)             |    18 | **Antenna performance, dimensions, supplier** — the most useful exhibit |
+| [`internal-photos-1.pdf`](artifacts/regulatory/internal-photos-1.pdf)           |    10 | Board, antenna, camera module                                           |
+| [`internal-photos-2.pdf`](artifacts/regulatory/internal-photos-2.pdf)           |     3 | Additional views                                                        |
+| [`external-photos-1.pdf`](artifacts/regulatory/external-photos-1.pdf)           |     — | External views                                                          |
+| [`label-and-location.pdf`](artifacts/regulatory/label-and-location.pdf)         |     1 | Label artwork and placement                                             |
+| [`model-differences.pdf`](artifacts/regulatory/model-differences.pdf)           |     2 | **Scanned, unread** — plain vs Sense                                    |
+| [`module-approval-letter.pdf`](artifacts/regulatory/module-approval-letter.pdf) |     1 | **Scanned, unread** — modular approval                                  |
+| [`user-manual.pdf`](artifacts/regulatory/user-manual.pdf)                       |     — | As-filed user manual                                                    |
+| [`sar-exclusion.pdf`](artifacts/regulatory/sar-exclusion.pdf)                   |     — | RF exposure                                                             |
 
 **Licensing:** FCC equipment-authorisation exhibits are **public records** published by a US federal agency. The antenna specification within is a supplier document (ShenZhen MyAntenna) reproduced in a public filing. Redistribution status recorded as `public-record`.
 
@@ -175,6 +175,7 @@ curl -fsSL -A "curl/8.5.0" \
 Recorded in the [Seeed vendor guide](../../../vendors/seeed-studio/README.md) and in `ai-crawler-site-access-table.md`.
 
 ## 8. Related
+
 - [`features/wifi-and-bluetooth.md`](features/wifi-and-bluetooth.md) — antenna behaviour in use
 - [`pinouts-and-buses.md`](pinouts-and-buses.md) — JTAG pads and test points
 - [`gaps-and-conflicts.md`](gaps-and-conflicts.md) — what remains unresolved

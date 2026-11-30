@@ -10,24 +10,24 @@ limits are **silicon**, **board**, **framework** or **observed**.
 > `reported-working`. No flash sequence, API call or register write here has been
 > verified electrically. Snapshot **2026-09-01**, hardware revision **V0.6.2**.
 
-| Guide | Covers | Headline gotcha |
-|---|---|---|
-| [`epaper-display.md`](epaper-display.md) | SSD1677 + DKE panel, refresh modes, OTP waveforms | **Vendor says its own M5GFX waveforms are unstable**; continuous partial refresh destroys the panel |
-| [`frontlight.md`](frontlight.md) | AW9967 boost, brightness, gamma | Driven from the **M5PM1**, not the expander — and `PYG3` means the other chip |
-| [`touch.md`](touch.md) | FT6336G, coordinates, wake-on-touch | Usable area is **X 5–475, Y 5–795** — a dead border you cannot widen |
-| [`buttons-and-rgb-led.md`](buttons-and-rgb-led.md) | Two user keys, power button, RGB indicator | **Red has no PWM** — the LED is not a full-colour indicator |
-| [`power-and-sleep.md`](power-and-sleep.md) | Five power states, wake sources, shutdown | RTC and IMU interrupts land on the **M5PM1**, not the ESP32-S3 |
-| [`battery-and-charging.md`](battery-and-charging.md) | IP2315, battery ADC, charge state | `0x75` **not appearing in an I²C scan is correct** — the charger is gated off the bus |
-| [`wifi-and-bluetooth.md`](wifi-and-bluetooth.md) | 2.4 GHz Wi-Fi, BLE | Bluetooth is a **silicon** capability M5Stack never specifies |
-| [`lora.md`](lora.md) | Stamp LoRa-1262 / SX1262 via RadioLib | Sub-GHz — it does **not** share the Wi-Fi radio. Regional bands are undocumented |
-| [`nfc.md`](nfc.md) | ST25R3916, ISO14443A/B, FeliCa, ISO15693 | **Not fitted on the Lite**; which card types were actually tested is unknown |
-| [`imu.md`](imu.md) | BMI270, motion wake | Its interrupt goes to the **power manager**, and vendor prose has the polarity wrong |
-| [`rtc.md`](rtc.md) | RX8130CE, alarms, timed wake | Alarm wake works with the ESP32-S3 **unpowered** |
-| [`microsd.md`](microsd.md) | 4-bit SDMMC on GPIO8–13 | Power (IO14) and detect (IO1) are both behind the **expander** |
-| [`microphone.md`](microphone.md) | PDM mic, I²S | On **GPIO45/46 — both strapping pins** |
-| [`buzzer.md`](buzzer.md) | Magnetic buzzer on GPIO42 | LEDC only; there is **no speaker and no amplifier** |
-| [`usb-and-serial.md`](usb-and-serial.md) | USB CDC, UART0, download mode | **No USB-PD.** Download mode is the **power button**, not a reset button |
-| [`io-expander.md`](io-expander.md) | M5IOE1 — the chip everything else goes through | `M5IOE1_PIN_3 = 2`, and `PYG3` denotes two different pins |
+| Guide                                                | Covers                                            | Headline gotcha                                                                                     |
+| ---------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [`epaper-display.md`](epaper-display.md)             | SSD1677 + DKE panel, refresh modes, OTP waveforms | **Vendor says its own M5GFX waveforms are unstable**; continuous partial refresh destroys the panel |
+| [`frontlight.md`](frontlight.md)                     | AW9967 boost, brightness, gamma                   | Driven from the **M5PM1**, not the expander — and `PYG3` means the other chip                       |
+| [`touch.md`](touch.md)                               | FT6336G, coordinates, wake-on-touch               | Usable area is **X 5–475, Y 5–795** — a dead border you cannot widen                                |
+| [`buttons-and-rgb-led.md`](buttons-and-rgb-led.md)   | Two user keys, power button, RGB indicator        | **Red has no PWM** — the LED is not a full-colour indicator                                         |
+| [`power-and-sleep.md`](power-and-sleep.md)           | Five power states, wake sources, shutdown         | RTC and IMU interrupts land on the **M5PM1**, not the ESP32-S3                                      |
+| [`battery-and-charging.md`](battery-and-charging.md) | IP2315, battery ADC, charge state                 | `0x75` **not appearing in an I²C scan is correct** — the charger is gated off the bus               |
+| [`wifi-and-bluetooth.md`](wifi-and-bluetooth.md)     | 2.4 GHz Wi-Fi, BLE                                | Bluetooth is a **silicon** capability M5Stack never specifies                                       |
+| [`lora.md`](lora.md)                                 | Stamp LoRa-1262 / SX1262 via RadioLib             | Sub-GHz — it does **not** share the Wi-Fi radio. Regional bands are undocumented                    |
+| [`nfc.md`](nfc.md)                                   | ST25R3916, ISO14443A/B, FeliCa, ISO15693          | **Not fitted on the Lite**; which card types were actually tested is unknown                        |
+| [`imu.md`](imu.md)                                   | BMI270, motion wake                               | Its interrupt goes to the **power manager**, and vendor prose has the polarity wrong                |
+| [`rtc.md`](rtc.md)                                   | RX8130CE, alarms, timed wake                      | Alarm wake works with the ESP32-S3 **unpowered**                                                    |
+| [`microsd.md`](microsd.md)                           | 4-bit SDMMC on GPIO8–13                           | Power (IO14) and detect (IO1) are both behind the **expander**                                      |
+| [`microphone.md`](microphone.md)                     | PDM mic, I²S                                      | On **GPIO45/46 — both strapping pins**                                                              |
+| [`buzzer.md`](buzzer.md)                             | Magnetic buzzer on GPIO42                         | LEDC only; there is **no speaker and no amplifier**                                                 |
+| [`usb-and-serial.md`](usb-and-serial.md)             | USB CDC, UART0, download mode                     | **No USB-PD.** Download mode is the **power button**, not a reset button                            |
+| [`io-expander.md`](io-expander.md)                   | M5IOE1 — the chip everything else goes through    | `M5IOE1_PIN_3 = 2`, and `PYG3` denotes two different pins                                           |
 
 ## Cross-cutting constraints
 

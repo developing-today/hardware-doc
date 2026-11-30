@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/stamp-c6lora/artifacts/certification/2AN3WM5STAMPC6LORA-user-manual.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/m5stack/stamp-c6lora/artifacts/certification/2AN3WM5STAMPC6LORA-user-manual.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 1,928,952 B (1.84 MiB) |
-| SHA-256 | `30447e175f34062a42acffb08dc49bbb97fa9f4e4a0ea8ca7b071af310dc6038` |
-| FCC ID | **`2AN3WM5STAMPC6LORA`** |
-| Exhibit type | **Users Manual** |
-| Exhibit title, as filed | User manual |
-| FCC document id | 8765609 |
-| Upstream publication date | 2025-11-19 |
-| Grant date | 2025-11-19 |
-| Equipment class | M5Stamp C6LORA, 2402-2480 MHz, 2412-2462 MHz, 902.3-914.9 MHz, 903-914.2 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Guangdong Asia Hongke Test Technology Limited |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/stamp-c6lora/artifacts/certification/2AN3WM5STAMPC6LORA-user-manual.pdf`                                                                                |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/m5stack/stamp-c6lora/artifacts/certification/2AN3WM5STAMPC6LORA-user-manual.pdf`                                           |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 1,928,952 B (1.84 MiB)                                                                                                                                                   |
+| SHA-256                   | `30447e175f34062a42acffb08dc49bbb97fa9f4e4a0ea8ca7b071af310dc6038`                                                                                                       |
+| FCC ID                    | **`2AN3WM5STAMPC6LORA`**                                                                                                                                                 |
+| Exhibit type              | **Users Manual**                                                                                                                                                         |
+| Exhibit title, as filed   | User manual                                                                                                                                                              |
+| FCC document id           | 8765609                                                                                                                                                                  |
+| Upstream publication date | 2025-11-19                                                                                                                                                               |
+| Grant date                | 2025-11-19                                                                                                                                                               |
+| Equipment class           | M5Stamp C6LORA, 2402-2480 MHz, 2412-2462 MHz, 902.3-914.9 MHz, 903-914.2 MHz                                                                                             |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Guangdong Asia Hongke Test Technology Limited                                                                                                                            |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

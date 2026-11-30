@@ -16,13 +16,13 @@ figshare is a **generalist repository** in the same category as Zenodo: upload a
 get a DOI, no review. It began as a personal tool Mark Hahnel built to publish the figures,
 videos and negative results generated during his stem-cell PhD that no journal would take
 (S6) [WEB]. That origin still shows in the product — figshare's native unit is the
-*figure*, *dataset* or *media object*, not the paper.
+_figure_, _dataset_ or _media object_, not the paper.
 
 The more consequential fact, and the reason this record exists, is that **figshare is
 infrastructure**. Far more figshare exists than figshare.com. The same platform is sold as:
 
 - **figshare for Institutions** — white-labelled institutional repositories, frequently on
-  the university's *own domain* so the figshare branding is invisible.
+  the university's _own domain_ so the figshare branding is invisible.
 - **figshare for Publishers** — supplementary-data hosting behind journals.
 - **the substrate under whole preprint servers** — IEEE's TechRxiv, ACS's ChemRxiv and
   SAGE's Advance were all built on it (§4).
@@ -49,18 +49,18 @@ are a minority type.
 Distribution of the 100 most recently published items (S1) [API], as a rough indicator
 only — this is a single snapshot of the newest items, not the corpus:
 
-| Type | Count (of 100) |
-|---|---|
-| journal contribution | 49 |
-| dataset | 28 |
-| report | 5 |
-| conference contribution | 4 |
-| thesis | 4 |
-| figure | 4 |
-| preprint | 2 |
-| chapter | 2 |
-| software | 1 |
-| poster | 1 |
+| Type                    | Count (of 100) |
+| ----------------------- | -------------- |
+| journal contribution    | 49             |
+| dataset                 | 28             |
+| report                  | 5              |
+| conference contribution | 4              |
+| thesis                  | 4              |
+| figure                  | 4              |
+| preprint                | 2              |
+| chapter                 | 2              |
+| software                | 1              |
+| poster                  | 1              |
 
 ## 3. Size and growth
 
@@ -75,15 +75,15 @@ one.** Two independent attempts failed (§6):
 So I obtained counts from **DataCite**, where figshare registers its DOIs. Retrieved
 2026-09-01 (S2) [API]:
 
-| DataCite client | DOIs | What it is |
-|---|---|---|
-| `figshare.ars` | **4,106,613** | figshare Academic Research System — the main figshare.com |
-| `si.figshare` | 5,481 | Figshare for Institutions |
-| `figshare.asha` | 4,315 | ASHA Publications instance |
-| `figshare.orcid` | 2,015 | ORCID integration |
-| `figshare.plus` | 762 | Figshare+ |
-| `figshare.sage` | **0** | SAGE instance — see §5.2 |
-| `figshare.test` | 17 | test datacentre |
+| DataCite client  | DOIs          | What it is                                                |
+| ---------------- | ------------- | --------------------------------------------------------- |
+| `figshare.ars`   | **4,106,613** | figshare Academic Research System — the main figshare.com |
+| `si.figshare`    | 5,481         | Figshare for Institutions                                 |
+| `figshare.asha`  | 4,315         | ASHA Publications instance                                |
+| `figshare.orcid` | 2,015         | ORCID integration                                         |
+| `figshare.plus`  | 762           | Figshare+                                                 |
+| `figshare.sage`  | **0**         | SAGE instance — see §5.2                                  |
+| `figshare.test`  | 17            | test datacentre                                           |
 
 A prefix query for `10.6084` (figshare's main prefix) independently returned
 **4,106,628** at a slightly later moment (S2) [API] — the ~15-record difference across a
@@ -94,20 +94,20 @@ returns **33 clients** (S2) [API]. Summing the 25 retrieved gives **4,244,934** 
 Institutional instances carry their own prefixes and client IDs, and several do not have
 "figshare" in the repository name at all:
 
-| Client | DOIs | Institution |
-|---|---|---|
-| `swin.repo2` | 37,062 | Swinburne University of Technology |
-| `au.ir` | 33,882 | American University Research Archive |
-| `bl.lboro` | 25,789 | Loughborough University Research Repository |
-| `dk.dtic` | 6,369 | DTU Data |
-| `bl.shef` | 5,378 | ORDA — University of Sheffield |
-| `ardcx.deakin` | 4,776 | Deakin University |
-| `mmu.fig` | 4,179 | Manchester Metropolitan University |
-| `snd.su` | 2,029 | Stockholm University Figshare Repository |
+| Client         | DOIs   | Institution                                 |
+| -------------- | ------ | ------------------------------------------- |
+| `swin.repo2`   | 37,062 | Swinburne University of Technology          |
+| `au.ir`        | 33,882 | American University Research Archive        |
+| `bl.lboro`     | 25,789 | Loughborough University Research Repository |
+| `dk.dtic`      | 6,369  | DTU Data                                    |
+| `bl.shef`      | 5,378  | ORDA — University of Sheffield              |
+| `ardcx.deakin` | 4,776  | Deakin University                           |
+| `mmu.fig`      | 4,179  | Manchester Metropolitan University          |
+| `snd.su`       | 2,029  | Stockholm University Figshare Repository    |
 
 > **Total corpus size: [NOT-VERIFIED].** ~4.1M for figshare.com proper is well evidenced;
 > the true federation total is unknown because (a) the client list is not exhaustively
-> enumerable by name-matching, and (b) publisher instances mint DOIs under *the publisher's*
+> enumerable by name-matching, and (b) publisher instances mint DOIs under _the publisher's_
 > prefix, not figshare's, and are therefore invisible to any figshare-centric count. Do not
 > quote a single "figshare size" figure.
 
@@ -119,9 +119,9 @@ URLs in the same sample included `https://dro.deakin.edu.au/...` and
 `https://frontiersin.figshare.com/...` — a figshare-powered repository on a university's
 own domain, and a publisher-branded subdomain, both served by the same API.
 
-**Wikipedia conflict:** the *List of preprint repositories* records figshare's size as
-*"unknown"* (S7) [WEB]. That is at least honest, and consistent with my finding — but the
-figshare.com figure of ~4.1M *is* obtainable via DataCite and can now be cited.
+**Wikipedia conflict:** the _List of preprint repositories_ records figshare's size as
+_"unknown"_ (S7) [WEB]. That is at least honest, and consistent with my finding — but the
+figshare.com figure of ~4.1M _is_ obtainable via DataCite and can now be cited.
 
 ## 4. Screening and moderation — what gets in
 
@@ -134,7 +134,7 @@ a policy page equivalent to Zenodo's General Policies. **Do not assume figshare'
 match Zenodo's** — treat the specifics of its takedown, curation and retention rules as
 unverified in this record.
 
-One structural point *is* verifiable: on **institutional** instances the customer
+One structural point _is_ verifiable: on **institutional** instances the customer
 institution, not figshare, controls curation policy. So "deposited on figshare" does not
 denote a single screening regime — it denotes a software platform that may sit behind
 anything from an uncurated public upload to a librarian-mediated institutional deposit.
@@ -150,7 +150,7 @@ same warning that applies to Zenodo applies here: the identifier is plumbing.
 An additional figshare-specific caution: because the platform is white-labelled, **you
 often cannot tell from the URL that you are looking at figshare**. `dro.deakin.edu.au` is
 figshare. Assessing "who stands behind this record" requires identifying the operator of
-the *instance*, not the platform.
+the _instance_, not the platform.
 
 ### 5.2 The infrastructure-churn finding — the durability point
 
@@ -158,11 +158,11 @@ figshare has powered several major publisher preprint servers. Their subsequent 
 is the most useful durability evidence in this record. All figures retrieved from Crossref
 2026-09-01 (S4) [API]:
 
-| Server | Prefix | Crossref owner | Works | Status found |
-|---|---|---|---|---|
-| **TechRxiv** | 10.36227 | Institute of Electrical and Electronics Engineers (IEEE) | 30,954 | **migrated off figshare** |
-| **ChemRxiv** | 10.26434 | American Chemical Society (ACS) | 55,400 | migrated off figshare |
-| **SAGE Advance** | 10.31124 | SAGE Publications | 4,417 | still on figshare URLs; no 2026 deposits |
+| Server           | Prefix   | Crossref owner                                           | Works  | Status found                             |
+| ---------------- | -------- | -------------------------------------------------------- | ------ | ---------------------------------------- |
+| **TechRxiv**     | 10.36227 | Institute of Electrical and Electronics Engineers (IEEE) | 30,954 | **migrated off figshare**                |
+| **ChemRxiv**     | 10.26434 | American Chemical Society (ACS)                          | 55,400 | migrated off figshare                    |
+| **SAGE Advance** | 10.31124 | SAGE Publications                                        | 4,417  | still on figshare URLs; no 2026 deposits |
 
 **How the TechRxiv migration is visible in the data.** Resolving two TechRxiv DOIs
 2026-09-01 (S5) [API]:
@@ -177,7 +177,7 @@ is the most useful durability evidence in this record. All figures retrieved fro
 
 That second pattern is byte-for-byte the pattern used by Authorea
 (`www.authorea.com/doi/full/10.22541/au.175225950.03002018/v1`, S4) [API]. TechRxiv also
-returns the *same* Cloudflare-style 403 body size as authorea.com and essopenarchive.org
+returns the _same_ Cloudflare-style 403 body size as authorea.com and essopenarchive.org
 (5,620 / 5,620 / 5,622 bytes, S5) [WEB]. The combined evidence is that **TechRxiv moved
 from figshare onto the Atypon/Wiley "Authorea" stack**. [INF]
 
@@ -185,7 +185,7 @@ ChemRxiv shows the same `/doi/full/` grammar
 (`chemrxiv.org/doi/full/10.26434/chemrxiv-2025-g5cqm-v2`, S4) [API] and is likewise no
 longer on figshare URLs. [INF]
 
-**The good news for durability:** the *old* figshare-era TechRxiv DOI still resolves, and
+**The good news for durability:** the _old_ figshare-era TechRxiv DOI still resolves, and
 still resolves to a figshare-shaped path on the new host. Legacy identifiers were carried
 across rather than broken. That is the outcome you want, and it did not happen by accident.
 
@@ -241,15 +241,15 @@ as noted, **no `completeListSize`**.
 
 **Negative controls** (S1, S3) [API]:
 
-| Probe | Result |
-|---|---|
-| `stats.figshare.com/total/views/article` | HTTP **400**, `{"code":"InvalidParams"…"Unknown or usupported item type"}` — endpoint rejects bad params properly |
-| `oai?verb=Identify` vs a real fetch | valid XML, correct structure |
-| DataCite client-name search for a real vs absent term | see §5.2 method note |
+| Probe                                                 | Result                                                                                                            |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `stats.figshare.com/total/views/article`              | HTTP **400**, `{"code":"InvalidParams"…"Unknown or usupported item type"}` — endpoint rejects bad params properly |
+| `oai?verb=Identify` vs a real fetch                   | valid XML, correct structure                                                                                      |
+| DataCite client-name search for a real vs absent term | see §5.2 method note                                                                                              |
 
 ## 7. Landmark papers
 
-figshare hosts no landmark software, systems or electronics *papers* that I could verify as
+figshare hosts no landmark software, systems or electronics _papers_ that I could verify as
 originating there. Its significance to this knowledge base is **as infrastructure**
 (§1, §5.2), not as a venue. No table.
 
@@ -258,15 +258,15 @@ originating there. Its significance to this knowledge base is **as infrastructur
 **Author-chosen from a controlled list.** The `GET /v2/licenses` endpoint returns the
 global vocabulary (S1) [API], retrieved 2026-09-01:
 
-| Licence | URL |
-|---|---|
-| CC BY 4.0 | creativecommons.org/licenses/by/4.0/ |
-| CC0 | creativecommons.org/publicdomain/zero/1.0/ |
-| MIT | opensource.org/licenses/MIT |
-| GPL | gnu.org/copyleft/gpl.html |
-| GPL 2.0+ | gnu.org/licenses/gpl-2.0.html |
-| GPL 3.0+ | gnu.org/licenses/gpl-3.0.html |
-| Apache 2.0 | apache.org/licenses/LICENSE-2.0.html |
+| Licence    | URL                                        |
+| ---------- | ------------------------------------------ |
+| CC BY 4.0  | creativecommons.org/licenses/by/4.0/       |
+| CC0        | creativecommons.org/publicdomain/zero/1.0/ |
+| MIT        | opensource.org/licenses/MIT                |
+| GPL        | gnu.org/copyleft/gpl.html                  |
+| GPL 2.0+   | gnu.org/licenses/gpl-2.0.html              |
+| GPL 3.0+   | gnu.org/licenses/gpl-3.0.html              |
+| Apache 2.0 | apache.org/licenses/LICENSE-2.0.html       |
 
 Note that this list includes **software licences as first-class options**, which is
 consistent with `software` being a supported item type.
@@ -294,7 +294,7 @@ policy, were not confirmed from an operator policy document.
    [WEB]. A repository whose continuity depends on a commercial parent's product strategy
    carries a different risk profile from CERN-hosted Zenodo — and the preprint-server
    migrations in §5.2 are exactly what that risk looks like in practice, even though in
-   those cases the *customers* left rather than the platform failing.
+   those cases the _customers_ left rather than the platform failing.
 4. **Registry split.** figshare content is registered across **both** DataCite and Crossref
    depending on instance and customer. Any bibliometric study that queries one registry
    will undercount (§5.2 method note).
@@ -317,7 +317,7 @@ policy, were not confirmed from an operator policy document.
   Supports: 30 sets and the 25 article types, placeholder `earliestDatestamp`,
   `deletedRecord: transient`, absence of `completeListSize`.
 - **S4** — Crossref API: `https://api.crossref.org/prefixes/{10.36227,10.26434,10.31124,
-  10.22541}` and `/works` with `facet=published`. Retrieved 2026-09-01. Supports: TechRxiv
+10.22541}` and `/works` with `facet=published`. Retrieved 2026-09-01. Supports: TechRxiv
   30,954 works (IEEE), ChemRxiv 55,400 (ACS), SAGE Advance 4,417 with per-year breakdown
   2018–2025 and no 2026 works, current resource URLs and their grammars.
 - **S5** — DOI resolution probes via `https://doi.org/` for
@@ -326,11 +326,11 @@ policy, were not confirmed from an operator policy document.
   HTTP 404); plus direct HTTP probes of `www.techrxiv.org`, `chemrxiv.org`,
   `advance.sagepub.com`. Retrieved 2026-09-01. Supports: §5.2 migration evidence and the
   403-fingerprint observation.
-- **S6** — Wikipedia, *Figshare*, retrieved via the MediaWiki API 2026-09-01. Supports:
+- **S6** — Wikipedia, _Figshare_, retrieved via the MediaWiki API 2026-09-01. Supports:
   January 2011 launch by Mark Hahnel, January 2012 Digital Science relaunch, Digital
   Science / Springer Nature ownership, PLOS and ImpactStory integrations, hosted
   institutional repository service from September 2013.
-- **S7** — Wikipedia, *List of preprint repositories*, wikitext via MediaWiki API,
+- **S7** — Wikipedia, _List of preprint repositories_, wikitext via MediaWiki API,
   2026-09-01. Supports: the "unknown" size entry, 2011 year, Springer Nature operator.
 
 ## 11. Retrieval note

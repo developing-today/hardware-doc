@@ -80,9 +80,7 @@
       "commit": "bb831ab358b66f5bd9a87ecd7c580fee4537492e",
       "device": "T-Display K230",
       "framework": "LVGL over DRM",
-      "features": [
-        "per-feature reference implementations"
-      ],
+      "features": ["per-feature reference implementations"],
       "license": "NONE DECLARED",
       "build_status": "not-attempted",
       "notable_modules": {
@@ -123,12 +121,7 @@
       "commit": "4646a728580739d487126f47a521e9b8032b3c2c",
       "device": "nRF52840 base board",
       "framework": "PlatformIO platform=nordicnrf52, board=nrf52840_dk_adafruit, framework=arduino",
-      "features": [
-        "ble-central",
-        "uart-at",
-        "uart-dfu",
-        "5v-boost-enable"
-      ],
+      "features": ["ble-central", "uart-at", "uart-dfu", "5v-boost-enable"],
       "artifacts": {
         "firmware/k230_nrf52840_at_20260816_r4_k230_uart_dfu.uf2": {
           "bytes": 296960,
@@ -167,14 +160,7 @@
         "0004-k230-gnss-nmea-urc-worker",
         "0005-k230-led-at-control"
       ],
-      "features": [
-        "lte-m",
-        "nb-iot",
-        "gnss",
-        "nmea",
-        "at",
-        "tfm"
-      ],
+      "features": ["lte-m", "nb-iot", "gnss", "nmea", "at", "tfm"],
       "license": "NONE DECLARED (LilyGO); upstream Nordic 5-clause",
       "build_status": "not-attempted",
       "selected": true,

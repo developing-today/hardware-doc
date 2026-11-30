@@ -7,14 +7,14 @@
 
 Parsed from the shipped `partition-table.bin`:
 
-| Partition | Type | Offset | Size | Purpose |
-|---|---|---:|---:|---|
-| `nvs` | data/nvs | `0x009000` | 20 KB | Wi-Fi credentials, key-value settings |
-| `otadata` | data/ota | `0x00e000` | 8 KB | Which OTA slot to boot |
-| **`app0`** | app/ota_0 | `0x010000` | **3,264 KB** | Running application |
-| **`app1`** | app/ota_1 | `0x340000` | **3,264 KB** | OTA target |
-| `spiffs` | data/spiffs | `0x670000` | 1,536 KB | User filesystem |
-| `coredump` | data | `0x7f0000` | 64 KB | Crash dumps |
+| Partition  | Type        |     Offset |         Size | Purpose                               |
+| ---------- | ----------- | ---------: | -----------: | ------------------------------------- |
+| `nvs`      | data/nvs    | `0x009000` |        20 KB | Wi-Fi credentials, key-value settings |
+| `otadata`  | data/ota    | `0x00e000` |         8 KB | Which OTA slot to boot                |
+| **`app0`** | app/ota_0   | `0x010000` | **3,264 KB** | Running application                   |
+| **`app1`** | app/ota_1   | `0x340000` | **3,264 KB** | OTA target                            |
+| `spiffs`   | data/spiffs | `0x670000` |     1,536 KB | User filesystem                       |
+| `coredump` | data        | `0x7f0000` |        64 KB | Crash dumps                           |
 
 Total: exactly **8.00 MB**, fully allocated.
 
@@ -28,12 +28,12 @@ That is with camera + Wi-Fi + `esp-dl`. Adding BLE (Bluedroid), a TinyML model, 
 
 Your options when you run out:
 
-| Scheme | App space | OTA? | Use when |
-|---|---:|---|---|
-| **8M with spiffs** (default) | 3,264 KB | ✅ | Balanced; what ships |
-| **Huge APP (3 MB no OTA)** | ~3,072 KB | ❌ | TinyML, large models — frees `app1` |
-| **8M Flash (custom)** | up to ~7 MB | ❌ | Very large single app |
-| Custom `partitions.csv` | your choice | your choice | Production designs |
+| Scheme                       |   App space | OTA?        | Use when                            |
+| ---------------------------- | ----------: | ----------- | ----------------------------------- |
+| **8M with spiffs** (default) |    3,264 KB | ✅          | Balanced; what ships                |
+| **Huge APP (3 MB no OTA)**   |   ~3,072 KB | ❌          | TinyML, large models — frees `app1` |
+| **8M Flash (custom)**        | up to ~7 MB | ❌          | Very large single app               |
+| Custom `partitions.csv`      | your choice | your choice | Production designs                  |
 
 **Choosing "Huge APP" does not double your space** — it removes the OTA slot but does not merge it into `app0` under the stock definitions. To genuinely get >3.3 MB you need a **custom partition table**. That is the honest answer, and it is often misunderstood.
 
@@ -87,7 +87,6 @@ Status: **`inferred`** — standard Arduino-ESP32 usage. Not tested on this boar
 - **Power matters.** A ~3 MB download plus flash writes is a sustained load. On battery, with the camera also drawing, this is a bad moment to be near cut-off.
 - **`esp32-birdnet-mic` implements OTA on this hardware** — see [`../examples/selected/esp32-birdnet-mic/`](../examples/selected/esp32-birdnet-mic/), which ships both a web flasher and manual OTA images. It is the only surveyed project that does.
 
-
 ## 3A. TinyUF2 — drag-and-drop flashing (undocumented by Seeed)
 
 Seeed's Arduino board package ([`artifacts/kicad/xiao-esp32s3-package.zip`](../artifacts/kicad/xiao-esp32s3-package.zip), retained) contains files that are **not mentioned anywhere in Seeed's wiki**:
@@ -102,24 +101,24 @@ XIAO_ESP32S3/partitions-8MB-tinyuf2.csv     397 B
 
 The alternate partition layout it requires:
 
-| Partition | Type | Offset | Size |
-|---|---|---:|---:|
-| `nvs` | data/nvs | `0x9000` | 20 KB |
-| `otadata` | data/ota | `0xe000` | 8 KB |
-| `ota_0` | app | `0x10000` | **2,048 KB** |
-| `ota_1` | app | `0x210000` | **2,048 KB** |
-| **`uf2`** | app/factory | `0x410000` | 256 KB |
-| **`ffat`** | data/fat | `0x450000` | **3,776 KB** |
+| Partition  | Type        |     Offset |         Size |
+| ---------- | ----------- | ---------: | -----------: |
+| `nvs`      | data/nvs    |   `0x9000` |        20 KB |
+| `otadata`  | data/ota    |   `0xe000` |         8 KB |
+| `ota_0`    | app         |  `0x10000` | **2,048 KB** |
+| `ota_1`    | app         | `0x210000` | **2,048 KB** |
+| **`uf2`**  | app/factory | `0x410000` |       256 KB |
+| **`ffat`** | data/fat    | `0x450000` | **3,776 KB** |
 
 The Arduino board definition calls this **"TinyUF2 Compatibility (2MB APP / 3.7MB FFAT)"**, and flashes `tinyuf2.bin` to `0x410000` alongside a `bootloader_tinyuf2`.
 
 ### The trade-off is significant
 
-| | Standard "8M with spiffs" | **TinyUF2** |
-|---|---:|---:|
-| **App slot** | **3,264 KB** | **2,048 KB** — 37 % smaller |
-| Filesystem | 1,536 KB SPIFFS | **3,776 KB FAT** |
-| Flashing | esptool / serial | **drag-and-drop** |
+|              | Standard "8M with spiffs" |                 **TinyUF2** |
+| ------------ | ------------------------: | --------------------------: |
+| **App slot** |              **3,264 KB** | **2,048 KB** — 37 % smaller |
+| Filesystem   |           1,536 KB SPIFFS |            **3,776 KB FAT** |
+| Flashing     |          esptool / serial |           **drag-and-drop** |
 
 **The factory `CameraWebServer.bin` is 2,941,584 bytes — it does not fit in a 2,048 KB TinyUF2 app slot.** So TinyUF2 and a full-featured camera application are effectively mutually exclusive on this board. That is very likely why Seeed ships the standard scheme and does not advertise the UF2 option.
 
@@ -129,13 +128,13 @@ TinyUF2 is worth considering for **non-camera** XIAO ESP32S3 projects that need 
 
 ## 4. The other storage options
 
-| Store | Size | Survives reflash? | Use for |
-|---|---:|---|---|
-| **NVS** | 20 KB | ✅ (unless erased) | Wi-Fi credentials, settings, counters |
-| **SPIFFS** | 1,536 KB | ✅ | Web assets, config files, small logs |
-| **microSD** | ≤ 32 GB | ✅ | Images, audio, bulk logs — [`microsd.md`](microsd.md) |
-| **PSRAM** | 8 MB | ❌ volatile | Framebuffers, model arenas |
-| `coredump` | 64 KB | — | Post-crash backtraces |
+| Store       |     Size | Survives reflash?  | Use for                                               |
+| ----------- | -------: | ------------------ | ----------------------------------------------------- |
+| **NVS**     |    20 KB | ✅ (unless erased) | Wi-Fi credentials, settings, counters                 |
+| **SPIFFS**  | 1,536 KB | ✅                 | Web assets, config files, small logs                  |
+| **microSD** |  ≤ 32 GB | ✅                 | Images, audio, bulk logs — [`microsd.md`](microsd.md) |
+| **PSRAM**   |     8 MB | ❌ volatile        | Framebuffers, model arenas                            |
+| `coredump`  |    64 KB | —                  | Post-crash backtraces                                 |
 
 ### NVS
 
@@ -172,7 +171,7 @@ Worth enabling in any project you cannot debug interactively — which on a Sens
 
 - **Do not casually change the partition scheme** on a board whose data you care about — reflashing with a different layout invalidates SPIFFS contents and can strand NVS.
 - **Check your binary size early.** `Sketch uses X bytes (Y%) of program storage` in the Arduino output is the number that matters; if Y is above ~85 % you are close to un-OTA-able.
-- **If you need OTA *and* a big application, buy the [XIAO ESP32S3 Plus](../comparisons-and-recommendations.md#6-versus-the-xiao-esp32s3-plus--examined-from-the-schematics)** ($7.90, **16 MB** flash) rather than fighting the 8 MB layout — but note it cannot take the camera daughterboard.
+- **If you need OTA _and_ a big application, buy the [XIAO ESP32S3 Plus](../comparisons-and-recommendations.md#6-versus-the-xiao-esp32s3-plus--examined-from-the-schematics)** ($7.90, **16 MB** flash) rather than fighting the 8 MB layout — but note it cannot take the camera daughterboard.
 
 ## 7. Coverage status
 
@@ -181,6 +180,7 @@ Partition data is **primary evidence** (parsed from the shipped binary with [`to
 One vendored project ([`esp32-birdnet-mic`](../examples/selected/esp32-birdnet-mic/)) demonstrates OTA on this hardware in practice.
 
 ## 8. Related
+
 - [`../factory-firmware.md`](../factory-firmware.md) — where the partition table came from, and restore procedure
 - [`microsd.md`](microsd.md) — bulk storage
 - [`../development.md`](../development.md) — partition-scheme selection in the IDE

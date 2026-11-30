@@ -22,13 +22,13 @@ Waveshare's product material states that the board charges a battery, and sells 
 
 **Nothing.** All five sheets were searched **[SCH]**:
 
-| Sheet | Contents | Charger present? |
-|---|---|---|
-| `1_LCD&POWER.png` | `CN1` header, the **TLV62569 3V3 buck**, both knob switches, the LCD connector `U5`, the backlight circuit | **No** |
-| `2_ESP32S3-R8.png` | ESP32-S3, its crystal, `ANT1`, the SPI flash, the full net-alias table | No |
-| `3_ESP32-CHIP.png` | ESP32-U4WDH, its crystal, `ANT2`, the USB-UART bridge `U10` | No |
-| `4_OTHER.png` | `BATT_ADC` divider, the PDM microphone, the microSD socket | **No** |
-| `5_DAC.png` | PCM5100A, DRV2605L, the SGM2036 LDO, the CH445P mux | No |
+| Sheet              | Contents                                                                                                   | Charger present? |
+| ------------------ | ---------------------------------------------------------------------------------------------------------- | ---------------- |
+| `1_LCD&POWER.png`  | `CN1` header, the **TLV62569 3V3 buck**, both knob switches, the LCD connector `U5`, the backlight circuit | **No**           |
+| `2_ESP32S3-R8.png` | ESP32-S3, its crystal, `ANT1`, the SPI flash, the full net-alias table                                     | No               |
+| `3_ESP32-CHIP.png` | ESP32-U4WDH, its crystal, `ANT2`, the USB-UART bridge `U10`                                                | No               |
+| `4_OTHER.png`      | `BATT_ADC` divider, the PDM microphone, the microSD socket                                                 | **No**           |
+| `5_DAC.png`        | PCM5100A, DRV2605L, the SGM2036 LDO, the CH445P mux                                                        | No               |
 
 Despite the sheet named "LCD&POWER", the only power circuitry drawn is the 3.3 V buck. **The `5V` net simply appears, as a labelled net, with no source.**
 
@@ -36,20 +36,20 @@ Despite the sheet named "LCD&POWER", the only power circuitry drawn is the 3.3 V
 
 Everything about charging and power-path, specifically:
 
-| Unknown | Consequence of not knowing |
-|---|---|
-| **Charger IC part number** | No datasheet, no register map, no known behaviour |
-| **Charge current** | Charge time unknown; whether the cell is charged within its C-rate unknown |
-| **Termination voltage** (4.2 V? 4.35 V?) | **You cannot safely substitute a cell of a different chemistry.** See [generic/lipo-102035 §6](../lipo-102035/README.md#6-charging--what-is-and-is-not-known) |
-| **Whether the charge current is programmable** | If it is set by an `ISET` resistor, it is fixed at manufacture |
-| **NTC / temperature qualification** | Whether charging is inhibited when hot or cold. Most low-cost single-cell chargers omit it |
-| **Pre-charge / trickle behaviour** | Whether a deeply discharged cell recovers |
-| **Safety timer** | Whether a fault condition eventually terminates |
-| **Power-path topology** | Whether the load runs from the charger or from the cell while charging, and whether the cell can be charged and the board used simultaneously |
-| **Whether there is a boost converter** | A 3.7 V cell cannot directly produce the board's 5 V net. **Something must boost it, and that something is also not drawn.** §2.1 |
-| **Charge-status output** | **Confirmed absent from both MCUs** — see §3. This one *is* established |
-| **Over-voltage / over-current input protection** | Behaviour with a non-compliant USB supply is unknown |
-| **Reverse-current protection** | Whether the cell can back-feed a disconnected USB port |
+| Unknown                                          | Consequence of not knowing                                                                                                                                    |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Charger IC part number**                       | No datasheet, no register map, no known behaviour                                                                                                             |
+| **Charge current**                               | Charge time unknown; whether the cell is charged within its C-rate unknown                                                                                    |
+| **Termination voltage** (4.2 V? 4.35 V?)         | **You cannot safely substitute a cell of a different chemistry.** See [generic/lipo-102035 §6](../lipo-102035/README.md#6-charging--what-is-and-is-not-known) |
+| **Whether the charge current is programmable**   | If it is set by an `ISET` resistor, it is fixed at manufacture                                                                                                |
+| **NTC / temperature qualification**              | Whether charging is inhibited when hot or cold. Most low-cost single-cell chargers omit it                                                                    |
+| **Pre-charge / trickle behaviour**               | Whether a deeply discharged cell recovers                                                                                                                     |
+| **Safety timer**                                 | Whether a fault condition eventually terminates                                                                                                               |
+| **Power-path topology**                          | Whether the load runs from the charger or from the cell while charging, and whether the cell can be charged and the board used simultaneously                 |
+| **Whether there is a boost converter**           | A 3.7 V cell cannot directly produce the board's 5 V net. **Something must boost it, and that something is also not drawn.** §2.1                             |
+| **Charge-status output**                         | **Confirmed absent from both MCUs** — see §3. This one _is_ established                                                                                       |
+| **Over-voltage / over-current input protection** | Behaviour with a non-compliant USB supply is unknown                                                                                                          |
+| **Reverse-current protection**                   | Whether the cell can back-feed a disconnected USB port                                                                                                        |
 
 ### 1.4 Designator census, and the ETA/SGM leads tested directly — 2026-08-24
 
@@ -57,28 +57,28 @@ A later pass re-read all five sheets as tiled crops upscaled 6–14×, specifica
 
 Reference designators actually present across the five sheets **[SCH]**:
 
-| Designator | Part | Sheet |
-|---|---|---|
-| `U2` | ESP32-S3(R8) | 2 |
-| `U3` | W25Q128JVPIQ | 2 |
-| `U5` | LCD/touch FPC connector | 1 |
-| `U10` | unmarked USB-UART bridge (identified CH340X) | 3 |
-| `U12` | PCM5100APWR | 5 |
-| `U13` | DRV2605LDGSR | 5 |
-| `U14` | ESP32-U4WDH | 3 |
-| `U18` | CH445P | 5 |
-| `U19` | TLV62569DBVT | 1 |
-| `U20` | SGM2036-3.3YN5G/TR | 5 |
+| Designator | Part                                         | Sheet |
+| ---------- | -------------------------------------------- | ----- |
+| `U2`       | ESP32-S3(R8)                                 | 2     |
+| `U3`       | W25Q128JVPIQ                                 | 2     |
+| `U5`       | LCD/touch FPC connector                      | 1     |
+| `U10`      | unmarked USB-UART bridge (identified CH340X) | 3     |
+| `U12`      | PCM5100APWR                                  | 5     |
+| `U13`      | DRV2605LDGSR                                 | 5     |
+| `U14`      | ESP32-U4WDH                                  | 3     |
+| `U18`      | CH445P                                       | 5     |
+| `U19`      | TLV62569DBVT                                 | 1     |
+| `U20`      | SGM2036-3.3YN5G/TR                           | 5     |
 
 **Absent entirely: `U1`, `U4`, `U6`, `U7`, `U8`, `U9`, `U11`, `U15`, `U16`, `U17`.** Ten gaps in a twenty-designator sequence — itself corroborating §2.4's reading that a sheet is missing rather than that the parts do not exist.
 
-**Where the two names came from.** Almost certainly from **§3 of this very page**, which is an explicitly-labelled checklist of families to compare a physical top marking against, not a reading of anything. `ETA9740` appears there by name. `SGM40561` is one character from `SGM40567`, a charger that *is* documented in this tree — [`components/sgmicro/sgm40567`](../../sgmicro/sgm40567/README.md) — but which belongs to **a different board** (a Seeed XIAO ESP32S3 Sense), where it was read from an actual KiCad netlist.
+**Where the two names came from.** Almost certainly from **§3 of this very page**, which is an explicitly-labelled checklist of families to compare a physical top marking against, not a reading of anything. `ETA9740` appears there by name. `SGM40561` is one character from `SGM40567`, a charger that _is_ documented in this tree — [`components/sgmicro/sgm40567`](../../sgmicro/sgm40567/README.md) — but which belongs to **a different board** (a Seeed XIAO ESP32S3 Sense), where it was read from an actual KiCad netlist.
 
 This is exactly the failure mode §3 warns about, and it happened anyway. **The warning at the end of §3 is therefore restated here: no component record has been created for `ETA9740` or `SGM40561`, and none should be, until someone reads a top marking off a physical board.**
 
-What the pass *did* confirm, by census rather than by block inspection: no charger, no power-path IC, no battery connector, no USB Type-C receptacle, and **no source for the `5V` net**. The `5V` net is consumed by `U19` (sheet 1), by `L8`/`U20` (sheet 5), by the `R62`/`R63` divider (sheet 4) and by `CN1` pin 1 (sheet 1), and produced by nothing. §2.1's experiment remains the highest-value next step.
+What the pass _did_ confirm, by census rather than by block inspection: no charger, no power-path IC, no battery connector, no USB Type-C receptacle, and **no source for the `5V` net**. The `5V` net is consumed by `U19` (sheet 1), by `L8`/`U20` (sheet 5), by the `R62`/`R63` divider (sheet 4) and by `CN1` pin 1 (sheet 1), and produced by nothing. §2.1's experiment remains the highest-value next step.
 
-## 2. What *can* be inferred from the board
+## 2. What _can_ be inferred from the board
 
 Rigorously, these are the only inferences the published material supports.
 
@@ -97,10 +97,10 @@ A single LiPo cell runs from about 3.0 V (empty) to 4.2 V (full). **It cannot pr
 
 The two most likely arrangements **[INF]**:
 
-| Arrangement | Implication for `BATT_ADC` | Implication for runtime |
-|---|---|---|
-| **Charger + boost to a regulated 5 V** | Reads ~5.0 V always; **useless as a fuel gauge** | Boost efficiency (~85–90%) multiplies into every runtime figure |
-| **Charger + ideal-diode OR, `5V` net is really `VSYS`** and sags to cell voltage on battery | **Tracks the cell** and could be calibrated into a state-of-charge estimate | Better efficiency; but the LDO would drop out below ~3.55 V |
+| Arrangement                                                                                 | Implication for `BATT_ADC`                                                  | Implication for runtime                                         |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| **Charger + boost to a regulated 5 V**                                                      | Reads ~5.0 V always; **useless as a fuel gauge**                            | Boost efficiency (~85–90%) multiplies into every runtime figure |
+| **Charger + ideal-diode OR, `5V` net is really `VSYS`** and sags to cell voltage on battery | **Tracks the cell** and could be calibrated into a state-of-charge estimate | Better efficiency; but the LDO would drop out below ~3.55 V     |
 
 **Distinguishing these takes one measurement:** run the board on battery only and measure the `5V` net (available on `CN1` pin 1). If it reads ~5.0 V, it is boosted. If it tracks the cell, it is a `VSYS` node. **This is the single highest-value experiment on this page.**
 
@@ -121,27 +121,27 @@ So: **charging is entirely autonomous. Firmware cannot start it, stop it, observ
 **[INF]** The most economical explanation is that **Waveshare published an incomplete schematic** — five sheets covering the digital design and omitting a power/charging sheet — rather than that the function is implemented by some exotic means. Supporting points:
 
 - The sheets are numbered 1–5 and are internally consistent; nothing suggests a missing sheet was renumbered
-- But sheet 1 is titled "LCD&POWER" and contains only *one* power block, which is a thin interpretation of "POWER"
+- But sheet 1 is titled "LCD&POWER" and contains only _one_ power block, which is a thin interpretation of "POWER"
 - The `5V` net having no source is exactly the signature of a cross-sheet reference to a sheet that was not published
 
 This is worth stating plainly because it changes the research strategy: **the answer is very unlikely to be found by re-reading the published files. It requires either a fuller schematic release from Waveshare, or physical inspection.**
 
-## 3. What Waveshare typically fits — as a *lead*, not a conclusion
+## 3. What Waveshare typically fits — as a _lead_, not a conclusion
 
 Explicitly **[INF]**, and explicitly not to be treated as established. The purpose of this section is to give someone with the board in hand a short list to check the top marking against, not to name a part.
 
 Waveshare's small ESP32 boards commonly use single-cell linear chargers in SOT-23-5/6 or DFN packages, most often from these families:
 
-| Family | Typical marking | Notes |
-|---|---|---|
-| **TP4054 / TP4056** | `4054`, `4056`, or a two-letter code | Extremely common in Chinese designs. TP4056 is SOP-8; TP4054 is SOT-23-5 |
-| **MCP73831** | `DFAB`-style two/three-character code | Microchip, SOT-23-5, `ISET`-programmed |
-| **LTH7 / LTC4054 clones** | `LTH7`, `LN4054` | |
-| **ETA family** (ETA6003, ETA9740, ETA6096) | `ETAxxxx` or a house code | ETA parts often integrate **charger + boost in one package**, which would neatly explain both missing functions at once — see §2.1 |
-| **IP5306 / IP5305** | `IP5306` | Integrated charger + boost + power path + button + LED gauge. Very common in power-bank-style designs |
-| **SGM41511 / SGMicro chargers** | SGMicro house code | The board already uses SGMicro for the audio LDO, so a second SGMicro part is plausible |
+| Family                                     | Typical marking                       | Notes                                                                                                                              |
+| ------------------------------------------ | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **TP4054 / TP4056**                        | `4054`, `4056`, or a two-letter code  | Extremely common in Chinese designs. TP4056 is SOP-8; TP4054 is SOT-23-5                                                           |
+| **MCP73831**                               | `DFAB`-style two/three-character code | Microchip, SOT-23-5, `ISET`-programmed                                                                                             |
+| **LTH7 / LTC4054 clones**                  | `LTH7`, `LN4054`                      |                                                                                                                                    |
+| **ETA family** (ETA6003, ETA9740, ETA6096) | `ETAxxxx` or a house code             | ETA parts often integrate **charger + boost in one package**, which would neatly explain both missing functions at once — see §2.1 |
+| **IP5306 / IP5305**                        | `IP5306`                              | Integrated charger + boost + power path + button + LED gauge. Very common in power-bank-style designs                              |
+| **SGM41511 / SGMicro chargers**            | SGMicro house code                    | The board already uses SGMicro for the audio LDO, so a second SGMicro part is plausible                                            |
 
-**The ETA and IP5xxx rows are the interesting ones** **[INF]**, because a single IC providing charger + boost + power path would explain why *two* functions are absent from the schematic rather than one. A board with a `5V` net and a LiPo connector and no visible boost is the classic signature of an integrated charge-and-boost part.
+**The ETA and IP5xxx rows are the interesting ones** **[INF]**, because a single IC providing charger + boost + power path would explain why _two_ functions are absent from the schematic rather than one. A board with a `5V` net and a LiPo connector and no visible boost is the classic signature of an integrated charge-and-boost part.
 
 **Do not write any of these into documentation as the fitted part.** They are a checklist for someone reading a top marking.
 
@@ -196,15 +196,15 @@ The published archive is five raster PNGs with no BOM, no Gerbers and no mechani
 
 Every item in §1.3, plus:
 
-| Question | Priority | Method |
-|---|---|---|
+| Question                                                  | Priority                                          | Method                  |
+| --------------------------------------------------------- | ------------------------------------------------- | ----------------------- |
 | **Is there a boost converter, or is `5V` really `VSYS`?** | **Highest** — determines fuel-gauging and runtime | §4.2, one meter reading |
-| Charger IC identity | High | §4.1, a photograph |
-| Termination voltage | **Highest for safety** | §4.3 |
-| Charge current and time | Medium | §4.3 |
-| NTC present? | High for safety | §4.4 |
-| Is there a charge-status LED? | Low | §4.1 |
-| Does a fuller schematic exist? | Would close everything | §4.5 |
+| Charger IC identity                                       | High                                              | §4.1, a photograph      |
+| Termination voltage                                       | **Highest for safety**                            | §4.3                    |
+| Charge current and time                                   | Medium                                            | §4.3                    |
+| NTC present?                                              | High for safety                                   | §4.4                    |
+| Is there a charge-status LED?                             | Low                                               | §4.1                    |
+| Does a fuller schematic exist?                            | Would close everything                            | §4.5                    |
 
 ## Used By
 
@@ -220,12 +220,12 @@ Every item in §1.3, plus:
 
 ## Authoritative sources
 
-| Title | URL | Retrieved | Local artifact |
-|---|---|---:|---|
-| Board schematic archive — **all five sheets, searched; no charger block present** | https://files.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip` |
-| Schematic sheet 1 "LCD&POWER" — contains only the 3V3 buck; the `5V` net has **no source** | — | 2026-08-21 | `.../artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png` |
-| Schematic sheet 4 — the `BATT_ADC` divider, the only battery-adjacent circuitry published | — | 2026-08-21 | `.../artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/4_OTHER.png` |
-| Waveshare product page — the charging claim and the battery option | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-product-31623.html` |
-| Waveshare wiki | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8 | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-wiki-current.html` |
-| TLV62569 datasheet — the UVLO and `VIN` range used in §2.1 | https://www.ti.com/lit/gpn/TLV62569 | 2026-08-21 | `../../texas-instruments/tlv62569dbvt/artifacts/tlv62569-datasheet.pdf` |
-| SGM2036 datasheet — the 3.55 V dropout floor used in §2.1 | https://www.sg-micro.com/product/SGM2036 | 2026-08-23 | `../../sgmicro/sgm2036-3.3/artifacts/sgm2036-datasheet.pdf` |
+| Title                                                                                      | URL                                                                                                    |  Retrieved | Local artifact                                                                                                         |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ---------: | ---------------------------------------------------------------------------------------------------------------------- |
+| Board schematic archive — **all five sheets, searched; no charger block present**          | https://files.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip` |
+| Schematic sheet 1 "LCD&POWER" — contains only the 3V3 buck; the `5V` net has **no source** | —                                                                                                      | 2026-08-21 | `.../artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png`                                        |
+| Schematic sheet 4 — the `BATT_ADC` divider, the only battery-adjacent circuitry published  | —                                                                                                      | 2026-08-21 | `.../artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/4_OTHER.png`                                            |
+| Waveshare product page — the charging claim and the battery option                         | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm                                              | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-product-31623.html`                                                          |
+| Waveshare wiki                                                                             | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8                                             | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-wiki-current.html`                                                           |
+| TLV62569 datasheet — the UVLO and `VIN` range used in §2.1                                 | https://www.ti.com/lit/gpn/TLV62569                                                                    | 2026-08-21 | `../../texas-instruments/tlv62569dbvt/artifacts/tlv62569-datasheet.pdf`                                                |
+| SGM2036 datasheet — the 3.55 V dropout floor used in §2.1                                  | https://www.sg-micro.com/product/SGM2036                                                               | 2026-08-23 | `../../sgmicro/sgm2036-3.3/artifacts/sgm2036-datasheet.pdf`                                                            |

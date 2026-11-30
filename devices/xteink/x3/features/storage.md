@@ -3,13 +3,13 @@
 > SPI, shared with the display — **but with a power rail the X4 lacks.**
 > 2026-09-04.
 
-| Signal | GPIO |
-|---|---:|
-| SCLK | **8** (shared with EPD) |
-| MOSI | **10** (shared with EPD) |
-| MISO | **7** |
-| CS | **12** |
-| **powerEnable** | **13**, **active-HIGH** |
+| Signal          |                     GPIO |
+| --------------- | -----------------------: |
+| SCLK            |  **8** (shared with EPD) |
+| MOSI            | **10** (shared with EPD) |
+| MISO            |                    **7** |
+| CS              |                   **12** |
+| **powerEnable** |  **13**, **active-HIGH** |
 
 `separateSpi = false`, `spiHz = 0` → SD manager default. Driver: SdFat.
 

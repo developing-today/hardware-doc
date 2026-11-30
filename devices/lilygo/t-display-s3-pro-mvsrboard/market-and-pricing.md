@@ -19,30 +19,30 @@ Single request to the vendor's Shopify catalogue endpoint, `https://www.lilygo.c
 
 ### Observations
 
-| Product (store title) | Published | Variant | SKU | Price | In stock |
-|---|---|---|---|---|---|
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / With GC0308 Camera / White | `K239` | **USD 46.54** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / With GC0308 Camera / White with Orange | `K240` | **USD 46.54** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / With GC0308 Camera / Black | `K241` | **USD 46.54** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / With GC0308 Camera / Orange | `K242` | **USD 46.54** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / With OV5640 Camera / White | `K232` | **USD 56.99** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / With OV5640 Camera / White with Orange | `K235` | **USD 56.99** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / With OV5640 Camera / Black | `K236` | **USD 56.99** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / With OV5640 Camera / Orange | `K238` | **USD 56.99** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / Without Camera / White | `K231` | **USD 37.99** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / Without Camera / White with Orange | `K233` | **USD 37.99** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / Without Camera / Black | `K234` | **USD 37.99** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / Without Camera / Orange | `K237` | **USD 37.99** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / Only Black Lens Cover / Only Black Lens Cover | `H688` | **USD 6.02** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / Only MVSR Board / Only MVSR Board | `H751` | **USD 10.20** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / Black Mainboard With MVSR Board / Black Mainboard With MVSR Board | `K255` | **USD 42.33** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | China [For Worldwide] / White Mainboard With MVSR Board / White Mainboard With MVSR Board | `K255-01` | **USD 42.33** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | Germany [ For Europe only] / With GC0308 Camera / White | `K239DE` | **USD 48.99** | ✅ yes |
-| T-Display S3 Pro | 2023-09-07 | Germany [ For Europe only] / Without Camera / White | `K231DE` | **USD 41.72** | ❌ no |
+| Product (store title) | Published  | Variant                                                                                   | SKU       | Price         | In stock |
+| --------------------- | ---------- | ----------------------------------------------------------------------------------------- | --------- | ------------- | -------- |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / With GC0308 Camera / White                                        | `K239`    | **USD 46.54** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / With GC0308 Camera / White with Orange                            | `K240`    | **USD 46.54** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / With GC0308 Camera / Black                                        | `K241`    | **USD 46.54** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / With GC0308 Camera / Orange                                       | `K242`    | **USD 46.54** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / With OV5640 Camera / White                                        | `K232`    | **USD 56.99** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / With OV5640 Camera / White with Orange                            | `K235`    | **USD 56.99** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / With OV5640 Camera / Black                                        | `K236`    | **USD 56.99** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / With OV5640 Camera / Orange                                       | `K238`    | **USD 56.99** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / Without Camera / White                                            | `K231`    | **USD 37.99** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / Without Camera / White with Orange                                | `K233`    | **USD 37.99** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / Without Camera / Black                                            | `K234`    | **USD 37.99** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / Without Camera / Orange                                           | `K237`    | **USD 37.99** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / Only Black Lens Cover / Only Black Lens Cover                     | `H688`    | **USD 6.02**  | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / Only MVSR Board / Only MVSR Board                                 | `H751`    | **USD 10.20** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / Black Mainboard With MVSR Board / Black Mainboard With MVSR Board | `K255`    | **USD 42.33** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | China [For Worldwide] / White Mainboard With MVSR Board / White Mainboard With MVSR Board | `K255-01` | **USD 42.33** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | Germany [ For Europe only] / With GC0308 Camera / White                                   | `K239DE`  | **USD 48.99** | ✅ yes   |
+| T-Display S3 Pro      | 2023-09-07 | Germany [ For Europe only] / Without Camera / White                                       | `K231DE`  | **USD 41.72** | ❌ no    |
 
-Citation form required by [`guides/markets/vendor-comparison.md`](../../../guides/markets/vendor-comparison.md) § *A note on prices*, for the first row:
+Citation form required by [`guides/markets/vendor-comparison.md`](../../../guides/markets/vendor-comparison.md) § _A note on prices_, for the first row:
 
-> *USD 46.54, 1 unit, retrieved 2026-09-11, `https://www.lilygo.cc/products/t-display-s3-pro`, ships from Shenzhen, CN*
+> _USD 46.54, 1 unit, retrieved 2026-09-11, `https://www.lilygo.cc/products/t-display-s3-pro`, ships from Shenzhen, CN_
 
 ### Normalisation and caveats
 
@@ -52,19 +52,18 @@ Within the `t-display-s3-pro` handle: `H751` **MVSR board alone** USD 10.20; `K2
 
 The task asked for AliExpress, Amazon/eBay, Taobao/JD and used/refurbished sampling. **None was obtained.** Measured 2026-09-11 from this host:
 
-| Channel | Result |
-|---|---|
-| AliExpress search | HTTP 200 but **bot-wall page** |
-| `m5stack.aliexpress.com` | HTTP 200 but **bot-wall page** |
-| eBay search | **HTTP 403** |
-| Amazon search | HTTP 200, **zero prices in the HTML** (JS shell) |
-| Taobao search | HTTP 200, **34 KB SPA shell**, no listings |
-| JD search | HTTP 200, **2.7 KB shell**, no listings |
-| Used / refurbished | **not attempted** — every marketplace above was already blocked |
+| Channel                  | Result                                                          |
+| ------------------------ | --------------------------------------------------------------- |
+| AliExpress search        | HTTP 200 but **bot-wall page**                                  |
+| `m5stack.aliexpress.com` | HTTP 200 but **bot-wall page**                                  |
+| eBay search              | **HTTP 403**                                                    |
+| Amazon search            | HTTP 200, **zero prices in the HTML** (JS shell)                |
+| Taobao search            | HTTP 200, **34 KB SPA shell**, no listings                      |
+| JD search                | HTTP 200, **2.7 KB shell**, no listings                         |
+| Used / refurbished       | **not attempted** — every marketplace above was already blocked |
 
-**No marketplace, clone or used-market price is reported, because none was observed.** A 200 response containing no prices is a failure, not a datum. This leaves the sweep's gap *partially* open: official-store pricing is now dated and complete; **street, clone and used pricing remain unsampled.**
+**No marketplace, clone or used-market price is reported, because none was observed.** A 200 response containing no prices is a failure, not a datum. This leaves the sweep's gap _partially_ open: official-store pricing is now dated and complete; **street, clone and used pricing remain unsampled.**
 
 ### Sample size
 
 Inspected catalogue: **664 products** (`shop.m5stack.com`), **214** (`www.lilygo.cc`), **25** (`xteink.com`), enumerated in full on 2026-09-11. Statements of the form "no such product exists" above are against that complete enumeration, not against a search-result page.
-

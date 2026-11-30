@@ -22,12 +22,12 @@ LilyGO's own description, verbatim from the repository metadata:
 Read from the datasheets and schematics the Pro repository ships for it. **This is inference
 from co-located documents, not from a traced schematic of the MVSRBoard itself.**
 
-| Function | Part | Component record |
-|---|---|---|
-| Speaker amplifier | **MAX98357A** (I²S class-D) | [`analog-devices/max98357a`](../../../components/analog-devices/max98357a/README.md) |
-| Microphone | **MEMSensing MSM261S4030H0R** (PDM) | [`memsensing/msm261s4030h0r`](../../../components/memsensing/msm261s4030h0r/README.md) |
-| RTC | **NXP PCF85063ATL** | [`nxp/pcf85063a`](../../../components/nxp/pcf85063a/README.md) |
-| Vibration | motor, part unidentified | [`generic/lra-motor`](../../../components/generic/lra-motor/README.md) *(family record)* |
+| Function          | Part                                | Component record                                                                         |
+| ----------------- | ----------------------------------- | ---------------------------------------------------------------------------------------- |
+| Speaker amplifier | **MAX98357A** (I²S class-D)         | [`analog-devices/max98357a`](../../../components/analog-devices/max98357a/README.md)     |
+| Microphone        | **MEMSensing MSM261S4030H0R** (PDM) | [`memsensing/msm261s4030h0r`](../../../components/memsensing/msm261s4030h0r/README.md)   |
+| RTC               | **NXP PCF85063ATL**                 | [`nxp/pcf85063a`](../../../components/nxp/pcf85063a/README.md)                           |
+| Vibration         | motor, part unidentified            | [`generic/lra-motor`](../../../components/generic/lra-motor/README.md) _(family record)_ |
 
 ## Sibling
 

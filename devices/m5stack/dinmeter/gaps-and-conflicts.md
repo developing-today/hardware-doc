@@ -9,18 +9,18 @@ resolved by preference; each says what evidence would settle it.
 
 **The claim in dispute:** which physical Grove wire carries which signal.
 
-| Source | Class | Says |
-|---|---|---|
-| M5Stack DinMeter PinMap (both v1.0 and v1.1 pages) | primary | PORT.A `Yellow=G13, White=G15`; PORT.B `Yellow=G2, White=G1` |
-| M5Stack **M5Dial** PinMap | primary | **the same table**, `Yellow=G13, White=G15` |
-| DinMeter schematic, `PIJ30x`/`PIJ40x` markers | primary | `J3` pin1 = `IIC_SCL` → GPIO15, pin2 = `IIC_SDA` → GPIO13; `J4` pin1 = `GI` → GPIO1, pin2 = `GO` → GPIO2 |
-| `M5Unified.cpp:96` | primary (framework) | `board_M5DinMeter`: **EX SCL = GPIO_NUM_15, EX SDA = GPIO_NUM_13** |
-| `M5Unified.cpp:157-160` | primary (framework) | port-B table, comment `p1 close to 5V`, values `GPIO_NUM_1, GPIO_NUM_2` |
-| `espressif/esp-board-manager` `board_peripherals.yaml` | community | "PORT.A (GPIO13 yellow / GPIO15 white) and PORT.B (GPIO2 yellow / GPIO1 white)" — **but its own header says `Source: M5Stack Din Meter official documentation (pin map)`**, so it is a *reproduction* of the disputed table, not corroboration |
+| Source                                                 | Class               | Says                                                                                                                                                                                                                                           |
+| ------------------------------------------------------ | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M5Stack DinMeter PinMap (both v1.0 and v1.1 pages)     | primary             | PORT.A `Yellow=G13, White=G15`; PORT.B `Yellow=G2, White=G1`                                                                                                                                                                                   |
+| M5Stack **M5Dial** PinMap                              | primary             | **the same table**, `Yellow=G13, White=G15`                                                                                                                                                                                                    |
+| DinMeter schematic, `PIJ30x`/`PIJ40x` markers          | primary             | `J3` pin1 = `IIC_SCL` → GPIO15, pin2 = `IIC_SDA` → GPIO13; `J4` pin1 = `GI` → GPIO1, pin2 = `GO` → GPIO2                                                                                                                                       |
+| `M5Unified.cpp:96`                                     | primary (framework) | `board_M5DinMeter`: **EX SCL = GPIO_NUM_15, EX SDA = GPIO_NUM_13**                                                                                                                                                                             |
+| `M5Unified.cpp:157-160`                                | primary (framework) | port-B table, comment `p1 close to 5V`, values `GPIO_NUM_1, GPIO_NUM_2`                                                                                                                                                                        |
+| `espressif/esp-board-manager` `board_peripherals.yaml` | community           | "PORT.A (GPIO13 yellow / GPIO15 white) and PORT.B (GPIO2 yellow / GPIO1 white)" — **but its own header says `Source: M5Stack Din Meter official documentation (pin map)`**, so it is a _reproduction_ of the disputed table, not corroboration |
 
 **The analysis.** Under the Grove standard (connector pin 1 = yellow, pin 2 = white), the
 schematic makes yellow = GPIO15 = SCL and white = GPIO13 = SDA — the opposite of the vendor
-table. Every M5Stack PORT.A elsewhere is documented as *yellow = SCL, white = SDA*; if the
+table. Every M5Stack PORT.A elsewhere is documented as _yellow = SCL, white = SDA_; if the
 DinMeter really put SDA on yellow, a standard Grove I²C unit would receive SDA on its SCL pin
 and nothing would work. Since Grove units demonstrably do work on M5Dial and DinMeter, the most
 likely reading is that **the vendor table's Yellow/White columns are transposed**.
@@ -29,7 +29,7 @@ likely reading is that **the vendor table's Yellow/White columns are transposed*
 (b) M5Stack's HY2.0 symbol numbers pin 1 at the black end, in which case the table is right and
 the Grove-pin-1 assumption is wrong.
 
-**Consequence:** *none* for anyone using M5Unified, UiFlow2 or a Grove cable — the software
+**Consequence:** _none_ for anyone using M5Unified, UiFlow2 or a Grove cable — the software
 drives the right pins and the cable is symmetric in the right way. It matters **only** for
 hand-wiring to bare leads.
 
@@ -44,11 +44,11 @@ or M5Stack's PCB/Gerber files, which are not published.
 marker** anywhere in the document. Searched exhaustively in both single and double-struck glyph
 forms; zero hits for `COS1`, `COR20`, `COY1`.
 
-| Text | Position | Adjacent | Assessment |
-|---|---|---|---|
-| `S1` | (246.7, 242.9) | `SW-PB` 16.8 units below — the identical designator/part spacing that `S4` uses | A drawn WAKE push-button. **Not asserted as DNP** |
-| `R20` | (249.3, 276.9) | `10 kΩ` below, on the RTC `INT` net | Almost certainly a real pull-up on `INT` |
-| `Y1` | (163.8, 495.0) | immediately right of `SS8050` on the same baseline, under `COQ5`/`Q5` | **Probably not a designator at all** — `Y1` is the SOT-23 marking code for an SS8050 NPN |
+| Text  | Position       | Adjacent                                                                        | Assessment                                                                               |
+| ----- | -------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `S1`  | (246.7, 242.9) | `SW-PB` 16.8 units below — the identical designator/part spacing that `S4` uses | A drawn WAKE push-button. **Not asserted as DNP**                                        |
+| `R20` | (249.3, 276.9) | `10 kΩ` below, on the RTC `INT` net                                             | Almost certainly a real pull-up on `INT`                                                 |
+| `Y1`  | (163.8, 495.0) | immediately right of `SS8050` on the same baseline, under `COQ5`/`Q5`           | **Probably not a designator at all** — `Y1` is the SOT-23 marking code for an SS8050 NPN |
 
 **Context that matters:** ~20 `PI` markers are missing overall (238 recovered vs ~260 expected
 for 84 parts), because Altium glues some markers to adjacent text in a way the parser's
@@ -61,16 +61,16 @@ discard. So an **extraction loss is the more likely explanation** for `S1` and `
 
 ## 3. ⚠ M5Stack publishes v1.0 assets under v1.1 filenames — **established, and it is a finding**
 
-| Asset | v1.0 URL | v1.1 URL | SHA-256 |
-|---|---|---|---|
-| Schematic | `…/500/DIN_Meter_v1.0.pdf` | `…/1211/K134-V11_DIN_Meter_v1.0_2025_11_25_17_15_58.pdf` | **identical** `03ec3353…6e4c070` |
-| Structure STL | `Products/K134_DinMeter/…/DinMeter.stl` | `Products/K134-V11_DinMeter_v1.1/…/DinMeter_v1.1.stl` | **identical** `90f04d6a…4aef00fbf7` |
-| Dimension drawing | `…/1211/K134-din_meter_asm_v1.pdf` | **the same URL** | — |
+| Asset             | v1.0 URL                                | v1.1 URL                                                 | SHA-256                             |
+| ----------------- | --------------------------------------- | -------------------------------------------------------- | ----------------------------------- |
+| Schematic         | `…/500/DIN_Meter_v1.0.pdf`              | `…/1211/K134-V11_DIN_Meter_v1.0_2025_11_25_17_15_58.pdf` | **identical** `03ec3353…6e4c070`    |
+| Structure STL     | `Products/K134_DinMeter/…/DinMeter.stl` | `Products/K134-V11_DinMeter_v1.1/…/DinMeter_v1.1.stl`    | **identical** `90f04d6a…4aef00fbf7` |
+| Dimension drawing | `…/1211/K134-din_meter_asm_v1.pdf`      | **the same URL**                                         | —                                   |
 
 The v1.1 schematic's own filename contains `_v1.0_`.
 
 **What this licenses us to conclude:** M5Stack has published **no v1.1-specific board
-documentation**. It does **not** prove the PCB is unchanged — it proves the *documentation* is.
+documentation**. It does **not** prove the PCB is unchanged — it proves the _documentation_ is.
 The two boards could differ in ways no published document shows.
 
 **What would settle it:** a v1.1 schematic, or a teardown photograph of a v1.1 PCB.
@@ -153,22 +153,22 @@ document mentions either pin.
 
 ## 9. Sources searched with no result (negative findings, recorded so they are not re-chased)
 
-| Question | Searched | Result |
-|---|---|---|
-| ESPHome support | `repo:esphome/esphome dinmeter` | **0** |
-| Tasmota support | `repo:arendst/Tasmota dinmeter` | **0** |
-| Meshtastic support | `repo:meshtastic/firmware dinmeter`, `din_meter` | **0** each |
-| Bruce upstream support | `repo:pr3y/Bruce dinmeter` | **0** — the port lives in `bmorcelli/Launcher` |
-| ME3116AM6G datasheet | web + aggregators | **not found** |
-| SY7088 datasheet | web + aggregators | **not found** |
-| BL8075 datasheet | web + aggregators | **not found** |
-| SGM2578 datasheet | web + aggregators | **not found** |
-| Stamp-S3A `U4` part number | schematic + vendor pages | **not printed anywhere** |
-| Rotary encoder part number | schematic + both product pages | **not published** |
-| Buzzer `LS1` part number | schematic + both product pages | **not published** |
-| DinMeter teardown / bare-PCB photograph | image and web search | **none found** |
-| AliExpress clones | marketplace search | **none found** |
-| M5Stack forum threads | `community.m5stack.com` API + HTML | **HTTP 401 / JS shell — blocked, not empty** |
+| Question                                | Searched                                         | Result                                         |
+| --------------------------------------- | ------------------------------------------------ | ---------------------------------------------- |
+| ESPHome support                         | `repo:esphome/esphome dinmeter`                  | **0**                                          |
+| Tasmota support                         | `repo:arendst/Tasmota dinmeter`                  | **0**                                          |
+| Meshtastic support                      | `repo:meshtastic/firmware dinmeter`, `din_meter` | **0** each                                     |
+| Bruce upstream support                  | `repo:pr3y/Bruce dinmeter`                       | **0** — the port lives in `bmorcelli/Launcher` |
+| ME3116AM6G datasheet                    | web + aggregators                                | **not found**                                  |
+| SY7088 datasheet                        | web + aggregators                                | **not found**                                  |
+| BL8075 datasheet                        | web + aggregators                                | **not found**                                  |
+| SGM2578 datasheet                       | web + aggregators                                | **not found**                                  |
+| Stamp-S3A `U4` part number              | schematic + vendor pages                         | **not printed anywhere**                       |
+| Rotary encoder part number              | schematic + both product pages                   | **not published**                              |
+| Buzzer `LS1` part number                | schematic + both product pages                   | **not published**                              |
+| DinMeter teardown / bare-PCB photograph | image and web search                             | **none found**                                 |
+| AliExpress clones                       | marketplace search                               | **none found**                                 |
+| M5Stack forum threads                   | `community.m5stack.com` API + HTML               | **HTTP 401 / JS shell — blocked, not empty**   |
 
 ---
 
@@ -176,16 +176,16 @@ document mentions either pin.
 
 Recorded so nobody re-investigates them.
 
-| Claim | Verified against | Verdict |
-|---|---|---|
-| Encoder A = GPIO41, B = GPIO40 | schematic + `M5DinMeter.h:8-9` + `esp-board-manager` + Bruce | **correct**, four independent sources |
-| Buzzer = GPIO3, **not** GPIO42 | schematic + `M5Unified.cpp:2921-2928` | **correct**; the vendor table's adjacent rows make this easy to misread, and Espressif's board file flags it explicitly |
-| Power hold = GPIO46, active high | schematic + `M5Unified.cpp:282` + vendor Learn + `esp-board-manager` | **correct** |
-| Display GRAM offset (52, 40), `INVON`, 40 MHz | M5Stack's own factory firmware + `esp-board-manager` + Bruce/Launcher | **correct**, three independent sources |
-| Battery ADC on GPIO10, divider ratio 2.0 | schematic `R7`/`R8` 1 MΩ + 1 MΩ + Bruce/Launcher comment | **correct** |
-| Internal I²C (RTC) ≠ external I²C (PORT.A) | schematic + `M5Unified.cpp:96` | **correct** |
-| No PSRAM | vendor spec (`FN8`) + Bruce `build_unflags = -DBOARD_HAS_PSRAM` | **correct** |
-| ESP32-S3 datasheet already in this repo | SHA-256 `b6db403d…` matches `components/espressif/esp32-s3r8/artifacts/esp32-s3-datasheet-v2.0-m5stack-mirror.pdf` | **duplicate — not re-added**, extra URL recorded instead |
+| Claim                                         | Verified against                                                                                                   | Verdict                                                                                                                 |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Encoder A = GPIO41, B = GPIO40                | schematic + `M5DinMeter.h:8-9` + `esp-board-manager` + Bruce                                                       | **correct**, four independent sources                                                                                   |
+| Buzzer = GPIO3, **not** GPIO42                | schematic + `M5Unified.cpp:2921-2928`                                                                              | **correct**; the vendor table's adjacent rows make this easy to misread, and Espressif's board file flags it explicitly |
+| Power hold = GPIO46, active high              | schematic + `M5Unified.cpp:282` + vendor Learn + `esp-board-manager`                                               | **correct**                                                                                                             |
+| Display GRAM offset (52, 40), `INVON`, 40 MHz | M5Stack's own factory firmware + `esp-board-manager` + Bruce/Launcher                                              | **correct**, three independent sources                                                                                  |
+| Battery ADC on GPIO10, divider ratio 2.0      | schematic `R7`/`R8` 1 MΩ + 1 MΩ + Bruce/Launcher comment                                                           | **correct**                                                                                                             |
+| Internal I²C (RTC) ≠ external I²C (PORT.A)    | schematic + `M5Unified.cpp:96`                                                                                     | **correct**                                                                                                             |
+| No PSRAM                                      | vendor spec (`FN8`) + Bruce `build_unflags = -DBOARD_HAS_PSRAM`                                                    | **correct**                                                                                                             |
+| ESP32-S3 datasheet already in this repo       | SHA-256 `b6db403d…` matches `components/espressif/esp32-s3r8/artifacts/esp32-s3-datasheet-v2.0-m5stack-mirror.pdf` | **duplicate — not re-added**, extra URL recorded instead                                                                |
 
 ---
 

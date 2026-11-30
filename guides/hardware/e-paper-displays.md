@@ -19,7 +19,7 @@ cannot:
    on their own parts.
 2. **Cross-links** the facts that only make sense together — the panel's temperature dependence and
    the PMIC's thermistor input are documented in two different files and the interesting finding is
-   what happens *between* them.
+   what happens _between_ them.
 3. States, in one place, **what is publicly establishable about E Ink panels and what is not**,
    because that boundary is the single most consequential thing about working with this technology.
 
@@ -46,9 +46,9 @@ page.
 **A pixel is addressed by a sequence of pulses over time, not by a voltage.** You cannot write "grey
 level 6" to an electrophoretic pixel the way you write a value to an LCD. You apply a calibrated
 pattern of push, pull and rest frames, and the particles end up somewhere. That pattern is the
-**waveform**, and it depends on the starting level, the target level, the film temperature *and the
-panel lot* — E Ink states that a waveform file *"is specifically adjusted for a particular display
-module lot"* **[DOC-EINK]**
+**waveform**, and it depends on the starting level, the target level, the film temperature _and the
+panel lot_ — E Ink states that a waveform file _"is specifically adjusted for a particular display
+module lot"_ **[DOC-EINK]**
 ([ED052TC4 §7.1](../../components/e-ink/ed052tc4/README.md)).
 
 **The drive voltages are large.** Moving pigment through fluid needs tens of volts, not the 3.3 V
@@ -64,12 +64,12 @@ A "waveform" in practice is a look-up table indexed by phase. The
 2-bit drive codes** — 8 grey levels × 9 phases — where each code means one of four things on the
 wire **[SRC]**:
 
-| 2-bit code | Meaning |
-|---|---|
-| `00` | **discharge** |
-| `01` | **drive dark** |
-| `10` | **drive light** |
-| `11` | **skip** — no drive at all |
+| 2-bit code | Meaning                    |
+| ---------- | -------------------------- |
+| `00`       | **discharge**              |
+| `01`       | **drive dark**             |
+| `10`       | **drive light**            |
+| `11`       | **skip** — no drive at all |
 
 That fourth code is the key to partial update: unchanged pixels are simply never driven. The library
 builds each bus byte as `LUTW[diffw] & LUTB[diffb]`, both tables defaulting to `0xFF` (all-skip),
@@ -80,7 +80,7 @@ Two structural observations from the actual tables, both **[SRC]**, both instruc
 - **The white row is all zeros.** Grey level 7 requires no drive, because the clean sequence that
   precedes every full update has already left the panel white.
 - **These are absolute-target waveforms, not transition tables.** The index is the destination level
-  only. That is legitimate *only because* the clean sequence resets the whole panel to a known state
+  only. That is legitimate _only because_ the clean sequence resets the whole panel to a known state
   first — which is precisely why greyscale mode cannot skip the flashing (§7).
 
 The tables the Inkplate uses are **Soldered's, not E Ink's**: hand-tuned approximations to what a
@@ -89,12 +89,12 @@ only public waveforms for these panels.
 
 ### 1.2 What a real waveform file contains
 
-Worth knowing because it shows exactly what the Inkplate approach is doing *without*. From E Ink's
+Worth knowing because it shows exactly what the Inkplate approach is doing _without_. From E Ink's
 own `800-1101 Rev01` **[DOC-EINK]** ([ED052TC4 §8.2](../../components/e-ink/ed052tc4/README.md)):
 a CRC32, a file length, a **serial number**, an **FPL lot number** (the film lot this waveform was
 tuned for), a mode-version byte, the **AMEPD part number**, a frame rate, and — at offset `0x19` — a
-**VCOM offset**, with the instruction *"User should set the Vcom to VCOM stored in the module flash
-plus the VCOM_OFFSET"*.
+**VCOM offset**, with the instruction _"User should set the Vcom to VCOM stored in the module flash
+plus the VCOM_OFFSET"_.
 
 So E Ink's model is: **the panel carries its own VCOM in flash, and the waveform carries an offset
 to it.** Hold that thought until §5.
@@ -106,13 +106,13 @@ to it.** Hold that thought until §5.
 This distinction decides almost everything, and getting it wrong is
 [pitfall #3](../../components/e-ink/ed052tc4/README.md) in the panel record.
 
-| | **Controller-in-panel** (small SPI modules) | **Bare panel** (parallel "DES") |
-|---|---|---|
-| Examples | SSD1680, UC8151, IL0373 — the Waveshare / Good Display range | `ED052TC2`, `ED052TC4`, `ED060SC4`, `ED097OC4` |
-| Contains | An integrated controller with its own frame buffer, LUT registers and a `display()` command | **Row and column driver ICs only. No memory, no controller, no LUT storage** |
-| Host job | Push a bitmap, send a command, wait | **Hold the framebuffer, hold the previous image, sequence every waveform phase, time the gate scan, select by temperature** — all in real time, line by line |
-| Bias supply | Usually generated on the module | **External multi-rail PMIC required** (§4) |
-| In this library | ZeroWriter 1 (the Raspberry Pi predecessor) used a 3.7″ SPI module | **All three documented boards** |
+|                 | **Controller-in-panel** (small SPI modules)                                                 | **Bare panel** (parallel "DES")                                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Examples        | SSD1680, UC8151, IL0373 — the Waveshare / Good Display range                                | `ED052TC2`, `ED052TC4`, `ED060SC4`, `ED097OC4`                                                                                                               |
+| Contains        | An integrated controller with its own frame buffer, LUT registers and a `display()` command | **Row and column driver ICs only. No memory, no controller, no LUT storage**                                                                                 |
+| Host job        | Push a bitmap, send a command, wait                                                         | **Hold the framebuffer, hold the previous image, sequence every waveform phase, time the gate scan, select by temperature** — all in real time, line by line |
+| Bias supply     | Usually generated on the module                                                             | **External multi-rail PMIC required** (§4)                                                                                                                   |
+| In this library | ZeroWriter 1 (the Raspberry Pi predecessor) used a 3.7″ SPI module                          | **All three documented boards**                                                                                                                              |
 
 The library's three e-paper devices are all in the right-hand column. On an Inkplate the host is an
 ESP32 **abusing its I2S1 peripheral as an LCD interface**, with four framebuffers in PSRAM —
@@ -121,15 +121,15 @@ and analysed at register level in [ED052TC4 §6](../../components/e-ink/ed052tc4
 
 ### 2.1 The signals a bare panel needs
 
-Nine, split into fast and slow groups — and *where each is driven from* is the interesting part
+Nine, split into fast and slow groups — and _where each is driven from_ is the interesting part
 **[SCH]** + **[SRC]**:
 
-| Group | Signals | Driven from, on an Inkplate |
-|---|---|---|
-| **Fast — source data** | `D0`–`D7`, `CL` (source shift clock), `LE` (latch), `SPH` (horizontal start) | ESP32 GPIO, **I2S1 in LCD mode, DMA-fed**; `CL`, `LE`, `SPH` bit-banged via direct `GPIO.out_w1ts` register writes |
-| **Fast — gate scan** | `CKV` (gate clock) | ESP32 GPIO32, same hot loop |
-| **Slow — frame control** | `SPV` (vertical start), `OE` (output enable), `GMOD` (gate mode) | **Behind the I²C expander** at `0x20` |
-| Present but unused | `XON`, `THERM`, panel SPI EEPROM, `VDD_1V8`/`VDD2` | broken out to unpopulated pads (§5.2, §8.2) |
+| Group                    | Signals                                                                      | Driven from, on an Inkplate                                                                                        |
+| ------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Fast — source data**   | `D0`–`D7`, `CL` (source shift clock), `LE` (latch), `SPH` (horizontal start) | ESP32 GPIO, **I2S1 in LCD mode, DMA-fed**; `CL`, `LE`, `SPH` bit-banged via direct `GPIO.out_w1ts` register writes |
+| **Fast — gate scan**     | `CKV` (gate clock)                                                           | ESP32 GPIO32, same hot loop                                                                                        |
+| **Slow — frame control** | `SPV` (vertical start), `OE` (output enable), `GMOD` (gate mode)             | **Behind the I²C expander** at `0x20`                                                                              |
+| Present but unused       | `XON`, `THERM`, panel SPI EEPROM, `VDD_1V8`/`VDD2`                           | broken out to unpopulated pads (§5.2, §8.2)                                                                        |
 
 **Each byte on the data bus carries four pixels at two bits each**, which is why a line is
 `WIDTH/4 + 16` bytes — 336 for the 1280-wide TC4, 256 for the 960-wide TC2.
@@ -149,14 +149,14 @@ Two structural consequences the Inkplate record draws out and that generalise:
 
 A bare panel needs, simultaneously and in a specific order, rails your MCU cannot produce:
 
-| Rail | Typical value | Drives | Max load (TPS65186) |
-|---|---:|---|---:|
-| `VPOS` | **+15.0 V** | source drivers | 120 mA |
-| `VNEG` | **−15.0 V** | source drivers | 120 mA |
-| `VDDH` | **+22 V** | gate drivers | **10 mA** |
-| `VEE` | **−20 V** | gate drivers | **12 mA** |
-| `VCOM` | **0 to −5.11 V**, panel-specific | the common back-plane | 15 mA |
-| `V3P3` | +3.3 V, **switched** | panel logic *and* the `CL` clock buffer | R<sub>DS(on)</sub> 10.5 Ω |
+| Rail   |                    Typical value | Drives                                  |       Max load (TPS65186) |
+| ------ | -------------------------------: | --------------------------------------- | ------------------------: |
+| `VPOS` |                      **+15.0 V** | source drivers                          |                    120 mA |
+| `VNEG` |                      **−15.0 V** | source drivers                          |                    120 mA |
+| `VDDH` |                        **+22 V** | gate drivers                            |                 **10 mA** |
+| `VEE`  |                        **−20 V** | gate drivers                            |                 **12 mA** |
+| `VCOM` | **0 to −5.11 V**, panel-specific | the common back-plane                   |                     15 mA |
+| `V3P3` |             +3.3 V, **switched** | panel logic _and_ the `CL` clock buffer | R<sub>DS(on)</sub> 10.5 Ω |
 
 All six from a single 3.0–6.0 V input — one Li-ion cell. Values and limits from
 [TPS65186 §2](../../components/texas-instruments/tps65186/README.md) **[DOC]**.
@@ -167,7 +167,7 @@ rather than failing loudly **[INF]**.
 
 ### 3.1 It is a sequencer, not a set of regulators
 
-This is the part people underestimate. The TPS65186 is a state machine: you write the *order* you
+This is the part people underestimate. The TPS65186 is a state machine: you write the _order_ you
 want into registers `0x09`–`0x0C` and then trigger it with a single `PWRUP` edge. Firmware does not
 enable rails individually and **must not try** — the dependencies are enforced in silicon
 **[DOC]**:
@@ -179,9 +179,9 @@ enable rails individually and **must not try** — the dependencies are enforced
 So a nonsensical power-**up** order does not destroy anything: the hardware refuses, the 50 ms
 power-good timeout expires, and you get a **silent no-refresh, not smoke**.
 
-**Power-*down* is where the danger is.** TI's `DWNSEQ1` register carries a `DFCTR` bit that
-multiplies the inter-strobe delays by 16, provided *"to allow the user to space out the power down of
-the rails to avoid crossing during discharge"* **[DOC]**. "Crossing" means a gate rail and a source
+**Power-_down_ is where the danger is.** TI's `DWNSEQ1` register carries a `DFCTR` bit that
+multiplies the inter-strobe delays by 16, provided _"to allow the user to space out the power down of
+the rails to avoid crossing during discharge"_ **[DOC]**. "Crossing" means a gate rail and a source
 rail passing each other on the way down, putting the TFTs into a bias combination the waveform never
 intended. Soldered's driver is blunter:
 
@@ -198,19 +198,19 @@ and refuses to clock data at all if the rails are not up:
 if (!einkOn()) return;
 ```
 
-> **Evidence boundary, restated from the component record.** That wrong bias *destroys* panels is
+> **Evidence boundary, restated from the component record.** That wrong bias _destroys_ panels is
 > asserted by Soldered **[SRC]** and is standard integration folklore **[COM]**. **TI's datasheet
 > does not say it.** What TI does establish is the dependency gating, the explicit `DFCTR` provision,
 > and "active discharge" in the product title. Well-supported; not TI-documented.
 
 ### 3.2 A deviation worth knowing about
 
-TI's reset defaults are *"the default settings support the E Ink Vizplex panel and typically do not
-need to be changed"* — power-down spacing of **6 / 24 / 48 ms**. **Soldered compresses all three gaps
+TI's reset defaults are _"the default settings support the E Ink Vizplex panel and typically do not
+need to be changed"_ — power-down spacing of **6 / 24 / 48 ms**. **Soldered compresses all three gaps
 to 6 ms** ([TPS65186 §8.1](../../components/texas-instruments/tps65186/README.md)).
 
-That is a deliberate deviation from vendor-recommended defaults *in exactly the direction the
-datasheet warns about*. Soldered ship it in volume, so on a warm, lightly-loaded panel it is
+That is a deliberate deviation from vendor-recommended defaults _in exactly the direction the
+datasheet warns about_. Soldered ship it in volume, so on a warm, lightly-loaded panel it is
 evidently fine. But if you are chasing intermittent artefacts on a custom board, **restoring
 `DWNSEQ1 = 0xE0` is a one-line experiment** and the component record flags it as the first thing to
 try.
@@ -226,7 +226,7 @@ Two small circuit facts from the Inkplate that are worth stealing **[SCH]**:
   has not been initialised, the PMIC therefore sits safely in SLEEP with no rails up. Preserve that
   in any respin.
 
-And one to *not* copy: **the QFN thermal pad is `PBKG`, the die substrate at −16 V.** Soldered tie
+And one to _not_ copy: **the QFN thermal pad is `PBKG`, the die substrate at −16 V.** Soldered tie
 it to `VN` over thirteen stitching pads. Grounding it — the instinctive thing to do with a thermal
 pad — shorts the negative substrate. If you respin this design, do not "fix" it.
 
@@ -238,7 +238,7 @@ Documented plainly in [TPS65186 §4](../../components/texas-instruments/tps65186
 repeating because it costs people an afternoon:
 
 **I²C to `0x48` NACKs because `WAKEUP` is low.** There is nothing wrong with your bus. In SLEEP the
-chip is electrically absent *and its registers have been reset*, so anything you wrote before
+chip is electrically absent _and its registers have been reset_, so anything you wrote before
 sleeping — including a sequencer configuration — is gone. This is exactly why the Inkplate driver
 re-writes `UPSEQ0` and `DWNSEQ0` inside **every** `powerUp()` rather than trusting `begin()`.
 
@@ -252,7 +252,7 @@ accident, and it is the value a reader will copy. Use `0xE4`.**
 
 ## 5. VCOM, and why it is per-panel
 
-`VCOM` is the bias on the panel's common back-plane. The pixel sees the *difference* between its
+`VCOM` is the bias on the panel's common back-plane. The pixel sees the _difference_ between its
 source-driver voltage and VCOM, so a wrong VCOM offsets every pixel's drive symmetrically. **The
 right value is a property of the individual panel lot** — it comes from the manufacturing process,
 not from a formula.
@@ -261,7 +261,7 @@ not from a formula.
 
 This is what makes it insidious. A wrong VCOM does not produce a blank screen. It produces
 **washed-out blacks, uneven background, greyscale steps compressed at one end, and ghosting that a
-full refresh does not clear**. If a board displays *something* but never looks quite right, suspect
+full refresh does not clear**. If a board displays _something_ but never looks quite right, suspect
 VCOM before you suspect waveforms.
 
 ### 5.2 The Inkplate cannot discover it, because the panel's EEPROM is not wired
@@ -282,31 +282,31 @@ Consequences:
 
 ### 5.3 Three places a VCOM number can live, and only one is authoritative
 
-| Location | Written by | Authoritative? |
-|---|---|---|
+| Location                     | Written by     | Authoritative?                             |
+| ---------------------------- | -------------- | ------------------------------------------ |
 | **TPS65186 internal EEPROM** | the `PROG` bit | ✅ **Yes — this is what biases the panel** |
-| ESP32 EEPROM offset 0 | `setVCOM()` | ❌ a display-only cache |
-| Panel FPC SPI EEPROM | the factory | ❌ **not wired** (§5.2) |
+| ESP32 EEPROM offset 0        | `setVCOM()`    | ❌ a display-only cache                    |
+| Panel FPC SPI EEPROM         | the factory    | ❌ **not wired** (§5.2)                    |
 
-`getVCOMValue()` reads the *second* of those. On a board you did not personally program it returns
+`getVCOMValue()` reads the _second_ of those. On a board you did not personally program it returns
 garbage or zero while the panel is biased perfectly correctly. To read the real value, read `VCOM1`
 / `VCOM2` from the PMIC while it is awake.
 
 ### 5.4 ⚠ One hundred writes. That is the entire budget.
 
-TI's electrical characteristics: *"Max number of EEPROM writes — VCOM calibration — **100**"*
-**[DOC]**. Soldered say the same in plainer words in their own example sketch: *"Do NOT run this
+TI's electrical characteristics: _"Max number of EEPROM writes — VCOM calibration — **100**"_
+**[DOC]**. Soldered say the same in plainer words in their own example sketch: _"Do NOT run this
 sketch repeatedly or 'tune' VCOM by trial-and-error. Program it once (only if needed) and leave it
-unchanged."*
+unchanged."_
 
 **Do not put `setVCOM()` in `setup()`.** A board that reprograms VCOM on every boot exhausts its
 budget in a few days of development.
 
 ### 5.5 Measuring it properly is gated behind an NDA
 
-The TPS65186 *can* measure the panel's kick-back voltage in-system: put the `VCOM` pin in its 150 MΩ
+The TPS65186 _can_ measure the panel's kick-back voltage in-system: put the `VCOM` pin in its 150 MΩ
 Hi-Z state, **drive the panel with the E Ink NULL waveform**, set `ACQ`, wait for `ACQC`, read the
-result. TI's own instruction for step 3 is *"Refer to E Ink specification for detail"* — and that
+result. TI's own instruction for step 3 is _"Refer to E Ink specification for detail"_ — and that
 specification is NDA-gated (§9). **This is the reason nobody outside a panel-integration programme
 performs this measurement**, and it is a compact illustration of how the NDA boundary propagates
 into a chip whose datasheet is entirely public.
@@ -321,15 +321,15 @@ From `800-1101 Rev01` **[DOC-EINK]**, for a **Carta panel with an E Ink-approved
 at **25 °C and an 85 Hz frame rate**
 ([ED052TC4 §8.1](../../components/e-ink/ed052tc4/README.md)):
 
-| Mode | Transitions | Ghosting | Intended use | Typical |
-|---|---|---|---|---:|
-| **INIT** | anything → white | n/a | erase completely; use when memory does not match the optical state | **2000 ms** |
-| **DU** | any grey → **black or white only** | Low | monochrome menus, text entry, pen | **260 ms** |
-| **GC16** | 16 greys → 16 greys | Very low | **high-quality images — the reference full update** | **450 ms** |
-| GL16 | 16 → 16 | Medium | text on white | 450 ms |
-| GLR16 / GLD16 | + states 29/31 | Low | text on white, reduced flash | 450 ms |
-| **A2** | black/white only | **Medium** | **fast page flipping**, animation, at reduced contrast | **120 ms** |
-| DU4 | any grey → 4 greys | Medium | anti-aliased menu text | 290 ms |
+| Mode          | Transitions                        | Ghosting   | Intended use                                                       |     Typical |
+| ------------- | ---------------------------------- | ---------- | ------------------------------------------------------------------ | ----------: |
+| **INIT**      | anything → white                   | n/a        | erase completely; use when memory does not match the optical state | **2000 ms** |
+| **DU**        | any grey → **black or white only** | Low        | monochrome menus, text entry, pen                                  |  **260 ms** |
+| **GC16**      | 16 greys → 16 greys                | Very low   | **high-quality images — the reference full update**                |  **450 ms** |
+| GL16          | 16 → 16                            | Medium     | text on white                                                      |      450 ms |
+| GLR16 / GLD16 | + states 29/31                     | Low        | text on white, reduced flash                                       |      450 ms |
+| **A2**        | black/white only                   | **Medium** | **fast page flipping**, animation, at reduced contrast             |  **120 ms** |
+| DU4           | any grey → 4 greys                 | Medium     | anti-aliased menu text                                             |      290 ms |
 
 > ⚠ **Applicability caveat, carried over verbatim in spirit from the panel record.** This describes
 > the **AF** waveform for E Ink Carta panels driven by an approved Generation-II controller with a
@@ -340,9 +340,9 @@ at **25 °C and an 85 Hz frame rate**
 
 Two pieces of E Ink guidance in that document explain a behaviour everyone has seen:
 
-> *"The use of a white image in the transition from 4-bit to 1-bit images will reduce ghosting and
-> improve image quality for A2 updates"* … *"It is also recommended to use a white image after a
-> sequence of A2 updates"* — followed by a **GC16**.
+> _"The use of a white image in the transition from 4-bit to 1-bit images will reduce ghosting and
+> improve image quality for A2 updates"_ … _"It is also recommended to use a white image after a
+> sequence of A2 updates"_ — followed by a **GC16**.
 
 **That is the white flash on a Kindle every few page turns. It is specified by the manufacturer, not
 a bug.**
@@ -352,17 +352,17 @@ a bug.**
 Soldered's own published figures, from `features.rst`, reproduced in the
 [Inkplate 5 record](../../devices/soldered-electronics/inkplate-5/README.md#family-comparison):
 
-| Board | Resolution | Greys | **Full refresh** | **Fast refresh** |
-|---|---|---:|---:|---:|
-| Inkplate 2 (colour) | 202 × 104 | – | **21 s** | – |
-| Inkplate 4 TEMPERA | 600 × 600 | 8 | 0.86 s | 0.18 s |
-| **Inkplate 5** | **960 × 540** | 8 | **1.02 s** | **0.12 s** |
-| **Inkplate 5 V2 / Gen 2** | **1280 × 720** | 8 | **1.13 s** | **0.26 s** |
-| Inkplate 6 | 800 × 600 | 8 | 1.26 s | 0.26 s |
-| Inkplate 6COLOR (colour) | 600 × 448 | – | **12 s** | – |
-| Inkplate 6PLUS | 1024 × 758 | 8 | 1.27 s | 0.64 s |
-| Inkplate 6FLICK | 1024 × 758 | 8 | 1.55 s | 0.23 s |
-| Inkplate 10 | 1200 × 825 | 8 | 1.61 s | 0.62 s |
+| Board                     | Resolution     | Greys | **Full refresh** | **Fast refresh** |
+| ------------------------- | -------------- | ----: | ---------------: | ---------------: |
+| Inkplate 2 (colour)       | 202 × 104      |     – |         **21 s** |                – |
+| Inkplate 4 TEMPERA        | 600 × 600      |     8 |           0.86 s |           0.18 s |
+| **Inkplate 5**            | **960 × 540**  |     8 |       **1.02 s** |       **0.12 s** |
+| **Inkplate 5 V2 / Gen 2** | **1280 × 720** |     8 |       **1.13 s** |       **0.26 s** |
+| Inkplate 6                | 800 × 600      |     8 |           1.26 s |           0.26 s |
+| Inkplate 6COLOR (colour)  | 600 × 448      |     – |         **12 s** |                – |
+| Inkplate 6PLUS            | 1024 × 758     |     8 |           1.27 s |           0.64 s |
+| Inkplate 6FLICK           | 1024 × 758     |     8 |           1.55 s |           0.23 s |
+| Inkplate 10               | 1200 × 825     |     8 |           1.61 s |           0.62 s |
 
 Three readings the device record draws out, all worth internalising:
 
@@ -370,7 +370,7 @@ Three readings the device record draws out, all worth internalising:
   Size is not the predictor.
 - **The Gen 2 pays only 11 % more full-refresh time for 78 % more pixels** (1.02 → 1.13 s), because
   full-refresh time is dominated by **waveform duration**, not data transfer. **Fast refresh roughly
-  doubles** (0.12 → 0.26 s), where transfer *is* a large fraction.
+  doubles** (0.12 → 0.26 s), where transfer _is_ a large fraction.
 - **Colour costs enormously.** 12–21 s full refresh and **no fast-refresh mode at all**. If your
   product needs to feel responsive, colour e-paper is not a trade-off, it is a different product
   category.
@@ -385,15 +385,15 @@ Calculated in [ED052TC4 §6.4](../../components/e-ink/ed052tc4/README.md) **[INF
 own constants, at the vendor's stated ~16 MHz byte clock: a 336-byte TC4 line ≈ 21 µs, so one
 full-screen pass over 720 lines ≈ **15.1 ms**.
 
-| Operation (`ED052TC4`) | Full-screen passes | Estimate |
-|---|---:|---:|
-| `clean()` sequence preceding every full update | **48** | ≈ 740 ms |
-| 1-bit image data (3 × `LUTB`, 1 × `LUT2`, 1 × discharge) | 5 | ≈ 77 ms |
-| **`display()`, 1-bit** | **53** | **≈ 0.8 s** |
-| 3-bit greyscale image data (9 waveform phases) | 9 | ≈ 139 ms |
-| **`display()`, 3-bit** | **58** | **≈ 0.9 s** |
-| **`partialUpdate()`** | **6** | **≈ 92 ms** |
-| PMIC power sequencing, per update unless `leaveOn` | — | ≈ 30–100 ms |
+| Operation (`ED052TC4`)                                   | Full-screen passes |    Estimate |
+| -------------------------------------------------------- | -----------------: | ----------: |
+| `clean()` sequence preceding every full update           |             **48** |    ≈ 740 ms |
+| 1-bit image data (3 × `LUTB`, 1 × `LUT2`, 1 × discharge) |                  5 |     ≈ 77 ms |
+| **`display()`, 1-bit**                                   |             **53** | **≈ 0.8 s** |
+| 3-bit greyscale image data (9 waveform phases)           |                  9 |    ≈ 139 ms |
+| **`display()`, 3-bit**                                   |             **58** | **≈ 0.9 s** |
+| **`partialUpdate()`**                                    |              **6** | **≈ 92 ms** |
+| PMIC power sequencing, per update unless `leaveOn`       |                  — | ≈ 30–100 ms |
 
 **The single most useful number here: roughly 90 % of a full refresh is the black-white-black-white
 flashing, not the image.** That is inherent to a high-quality update (§6.1) and it is the entire
@@ -413,12 +413,12 @@ measurement made here.** Logged as
 
 The API is narrower than E Ink's taxonomy — you get two modes and a threshold:
 
-| Call | Cost | Constraint |
-|---|---|---|
-| `display()` in `INKPLATE_1BIT` | ≈0.8 s, flashing | — |
+| Call                           | Cost             | Constraint                                                             |
+| ------------------------------ | ---------------- | ---------------------------------------------------------------------- |
+| `display()` in `INKPLATE_1BIT` | ≈0.8 s, flashing | —                                                                      |
 | `display()` in `INKPLATE_3BIT` | ≈0.9 s, flashing | Always runs the full clean sequence first — **not optional**, see §7.2 |
-| `partialUpdate()` | ≈0.1 s, no flash | **1-bit mode only.** Silently forced full every *n*th call, §7.1 |
-| `clean(code, reps)` | one pass per rep | **≥ 5 s between calls** (§8) |
+| `partialUpdate()`              | ≈0.1 s, no flash | **1-bit mode only.** Silently forced full every *n*th call, §7.1       |
+| `clean(code, reps)`            | one pass per rep | **≥ 5 s between calls** (§8)                                           |
 
 ---
 
@@ -446,12 +446,12 @@ bypasses it once.
 > ⚠ **`setFullUpdateThreshold(0)` disables ghosting mitigation.** It is tempting for a typewriter, a
 > clock, or anything latency-sensitive. The cost is **cumulative image degradation with no automatic
 > recovery** — you must then call `display()` yourself on some schedule. There is also a separate
-> `_blockPartial` flag that forces the *next* update to be full after certain operations regardless.
+> `_blockPartial` flag that forces the _next_ update to be full after certain operations regardless.
 
 ### 7.2 There is a second, independent reason
 
 The greyscale waveform is an **absolute-target** table (§1.1), valid only from a known panel state.
-Partial updates leave the panel in an *unknown* state. So **a greyscale update always runs the full
+Partial updates leave the panel in an _unknown_ state. So **a greyscale update always runs the full
 clean sequence first — that is not a tuning choice and cannot be skipped.**
 
 This is the cleanest statement of why "e-paper flashes" is not laziness on anyone's part: it is what
@@ -462,22 +462,22 @@ waveform table because those tables are NDA-gated (§9).
 
 ## 8. Temperature dependence — the gap between what exists and what is used
 
-E Ink's model is a **temperature-indexed set of LUTs**: *"The waveform flash file contains multiple
-temperature look-up-tables (LUTs)"*, and the controller selects one at update time **[DOC-EINK]**.
+E Ink's model is a **temperature-indexed set of LUTs**: _"The waveform flash file contains multiple
+temperature look-up-tables (LUTs)"_, and the controller selects one at update time **[DOC-EINK]**.
 
 The Inkplate has **[SRC]** + **[SCH]**:
 
-| | Status |
-|---|---|
-| A temperature sensor | ✅ the TPS65186's ADC on a **board-mounted** NTC (`R2` = `NCP18XH103F03RB`), readable as `display.readTemperature()` |
-| The panel's own thermistor | ✅ brought to the connector — ❌ **unrouted**, terminates on a header pad |
-| A temperature dimension in the waveform | ❌ **none. One table. All temperatures.** |
+|                                         | Status                                                                                                               |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| A temperature sensor                    | ✅ the TPS65186's ADC on a **board-mounted** NTC (`R2` = `NCP18XH103F03RB`), readable as `display.readTemperature()` |
+| The panel's own thermistor              | ✅ brought to the connector — ❌ **unrouted**, terminates on a header pad                                            |
+| A temperature dimension in the waveform | ❌ **none. One table. All temperatures.**                                                                            |
 
-`readTemperature()` is exposed to the application and used by Soldered's own examples to *display* a
+`readTemperature()` is exposed to the application and used by Soldered's own examples to _display_ a
 temperature. **Nothing in the display path reads it.**
 
 **This is the sharpest cross-record finding in the library.** Three files each hold one piece: E Ink
-says waveforms must be temperature-selected; the schematic shows the *better* sensor — the one
+says waveforms must be temperature-selected; the schematic shows the _better_ sensor — the one
 actually touching the film — sitting on an unpopulated pad while a board-mounted NTC next to the
 PMIC is used instead; and the driver source shows the value is never consumed anyway. None of the
 three is wrong; together they explain a behaviour nobody documents.
@@ -486,12 +486,12 @@ three is wrong; together they explain a behaviour nobody documents.
 
 - **Cold**: refreshes settle more slowly and ghost more. **Hot**: more over-drive and flashing
   artefacts.
-- **The board's own floor is −10 °C**, set by the PMIC — *warmer* than the −40 °C of the rest of the
+- **The board's own floor is −10 °C**, set by the PMIC — _warmer_ than the −40 °C of the rest of the
   silicon (the [PCAL6416A](../../components/nxp/pcal6416a/README.md) goes to −40 °C). On a
   cold-weather deployment **the PMIC, not the panel and not the ESP32, is the binding component.**
 - **If you deploy outdoors and see seasonal image-quality changes, this is why.** There is no library
   setting that fixes it; it would need per-temperature waveform tables that do not exist publicly.
-- Even the sensor that *is* used reports the PCB next to the PMIC, not the film. Under self-heating,
+- Even the sensor that _is_ used reports the PCB next to the PMIC, not the film. Under self-heating,
   or with the board in a case and the panel exposed, those differ.
 
 One more efficiency note: `readTemperature()` **asserts `PWRUP`**, i.e. runs a full high-voltage
@@ -518,7 +518,7 @@ That is **68 full-screen passes per cycle**, against 48 for a normal refresh —
 aggressive black/white cycling, with a caller-specified inter-cycle delay. The `clean()`
 documentation carries a hard constraint:
 
-> *"@note Should not be used in intervals smaller than 5 seconds"*
+> _"@note Should not be used in intervals smaller than 5 seconds"_
 
 **Why 5 seconds is not explained by anyone.** The obvious reading is thermal and charge recovery:
 back-to-back full-panel drive without settling stresses the film **[INF]**.
@@ -538,8 +538,8 @@ guesswork presented as fact.
 **E Ink's business model is NDA distribution.** The one E Ink-authored document this library holds
 says so on its own first page **[DOC-EINK]**:
 
-> *"This specification document is for use by **E Ink Corporation and their customers under
-> non-disclosure agreements**."*
+> _"This specification document is for use by **E Ink Corporation and their customers under
+> non-disclosure agreements**."_
 
 That is deliberate, not accidental. E Ink sells to module integrators who receive a full panel
 specification, a per-lot waveform file and an applications engineer. A hobbyist reading a schematic
@@ -550,25 +550,25 @@ is not a customer. The same posture appears at
 
 From [ED052TC4 §1](../../components/e-ink/ed052tc4/README.md), 2026-08-24 **[WEB]**:
 
-| Probe | Result |
-|---|---|
-| `eink.com/product/ED052TC4` | HTTP 200 — but serves the **generic category page**. No per-part page exists |
-| `eink.com/products` | 204 kB of marketing; a regex scan for `ED\d{3}` returned **zero part numbers**. **E Ink publishes no public part catalogue at all** |
-| `panelook.com` (the database that *does* index E Ink parts) | **Slider-CAPTCHA bot block**, with and without a browser UA |
-| `crystalfontz.com/product/ed052tc4` | 404 |
+| Probe                                                       | Result                                                                                                                              |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `eink.com/product/ED052TC4`                                 | HTTP 200 — but serves the **generic category page**. No per-part page exists                                                        |
+| `eink.com/products`                                         | 204 kB of marketing; a regex scan for `ED\d{3}` returned **zero part numbers**. **E Ink publishes no public part catalogue at all** |
+| `panelook.com` (the database that _does_ index E Ink parts) | **Slider-CAPTCHA bot block**, with and without a browser UA                                                                         |
+| `crystalfontz.com/product/ed052tc4`                         | 404                                                                                                                                 |
 
 ### 10.2 The boundary, stated once
 
-| Publicly establishable | Not publicly establishable |
-|---|---|
-| ✅ Resolutions, diagonal, grey levels **as driven** — from library headers **[SRC]** and part numbers | ❌ **Pixel pitch, contrast ratio, reflectance, viewing angle** |
-| ✅ **Complete connector pinouts, both variants** — recovered from open KiCad PCB netlists **[SCH]** | ❌ **Operating and storage temperature range of the panel** |
-| ✅ Bias rails and their voltages — from the schematic + the TPS65186 datasheet | ❌ **Interface timing**: no setup/hold, no max `CL` frequency, no `CKV` pulse-width spec |
-| ✅ Signal names, and which are fast vs slow | ❌ **Panel lifetime / update-count endurance** |
-| ✅ The waveform LUTs *the Inkplate uses* **[SRC]** | ❌ **E Ink's actual waveforms** for this panel |
-| ✅ That waveforms are temperature-dependent and per-lot **[DOC-EINK]** | ❌ **The correct VCOM** — per-panel-lot by construction |
-| ✅ The standard update-mode taxonomy and typical times **[DOC-EINK]** — ⚠ for *a* Carta panel, not necessarily this one | ❌ **Which E Ink film generation** this is (Pearl? Carta? Carta 1.2?) |
-| ✅ That on-FPC EEPROM and thermistor **exist** — four SPI pins and a `THERM` pin on the connector | ❌ What the `XON` pin does. Pulled up 10 kΩ, broken out, undriven, purpose unknown |
+| Publicly establishable                                                                                                   | Not publicly establishable                                                               |
+| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| ✅ Resolutions, diagonal, grey levels **as driven** — from library headers **[SRC]** and part numbers                    | ❌ **Pixel pitch, contrast ratio, reflectance, viewing angle**                           |
+| ✅ **Complete connector pinouts, both variants** — recovered from open KiCad PCB netlists **[SCH]**                      | ❌ **Operating and storage temperature range of the panel**                              |
+| ✅ Bias rails and their voltages — from the schematic + the TPS65186 datasheet                                           | ❌ **Interface timing**: no setup/hold, no max `CL` frequency, no `CKV` pulse-width spec |
+| ✅ Signal names, and which are fast vs slow                                                                              | ❌ **Panel lifetime / update-count endurance**                                           |
+| ✅ The waveform LUTs _the Inkplate uses_ **[SRC]**                                                                       | ❌ **E Ink's actual waveforms** for this panel                                           |
+| ✅ That waveforms are temperature-dependent and per-lot **[DOC-EINK]**                                                   | ❌ **The correct VCOM** — per-panel-lot by construction                                  |
+| ✅ The standard update-mode taxonomy and typical times **[DOC-EINK]** — ⚠ for _a_ Carta panel, not necessarily this one | ❌ **Which E Ink film generation** this is (Pearl? Carta? Carta 1.2?)                    |
+| ✅ That on-FPC EEPROM and thermistor **exist** — four SPI pins and a `THERM` pin on the connector                        | ❌ What the `XON` pin does. Pulled up 10 kΩ, broken out, undriven, purpose unknown       |
 
 **The most valuable single thing in the panel record is the connector pinout**, and it exists only
 because Soldered publish KiCad sources under TAPR OHL. That is the general lesson: **when the panel
@@ -579,7 +579,7 @@ vendor publishes nothing, the board vendor's open design files are the substitut
 
 Check for an **E Ink header and a document number** (e.g. `800-1101 Rev01`) before believing
 anything in a PDF you found. The library's own copy is a **5-page excerpt** of a waveform-file format
-specification obtained from a *Waveshare* product page, not from E Ink; given the NDA notice on its
+specification obtained from a _Waveshare_ product page, not from E Ink; given the NDA notice on its
 own first page, its public availability is presumably unintentional. It **never names the ED052TC4**.
 Any document quoting a pixel pitch or a contrast ratio for a specific E Ink part, without such a
 header, is unsourced.
@@ -592,7 +592,7 @@ header, is unsourced.
 
 **Select the right Arduino board and nothing else matters as much.** `Soldered Inkplate5`
 (`ED052TC2`) vs **`Soldered Inkplate5v2`** (`ED052TC4`) sets the resolution, the waveform table
-*and* the clean sequence at compile time. Choose wrong and **the library builds, runs, and displays
+_and_ the clean sequence at compile time. Choose wrong and **the library builds, runs, and displays
 garbage with no error.**
 
 ```c
@@ -629,9 +629,9 @@ peripheral, and IDF's modern `i2s_std`/`i2s_tdm` drivers do not expose LCD mode.
 `driver/i2c_master.h`; the complete minimum-viable sequence is given in
 [TPS65186 §12.3](../../components/texas-instruments/tps65186/README.md).
 
-*(On an ESP32-S3 you would instead use `esp_lcd_panel_io_i80` with `LCD_CAM`, which is a much better
+_(On an ESP32-S3 you would instead use `esp_lcd_panel_io_i80` with `LCD_CAM`, which is a much better
 fit — but no board in this library does that. See
-[display-interfaces.md](display-interfaces.md).)*
+[display-interfaces.md](display-interfaces.md).)_
 
 ### 11.3 The single highest-value improvement over the stock driver
 
@@ -647,12 +647,12 @@ Adding a single `INT2` read after each `powerUp()` is cheap and, per the compone
 
 - **Route the panel's `THERM` line** and the on-FPC **SPI EEPROM**. Both exist on the flex; both are
   on pads. Routing them would let firmware discover its own panel and compensate for temperature —
-  the two capabilities §5 and §8 identify as missing. *(The panel thermistor's electrical
-  characteristics are NDA-gated, so this is a real experiment, not a certainty.)*
+  the two capabilities §5 and §8 identify as missing. _(The panel thermistor's electrical
+  characteristics are NDA-gated, so this is a real experiment, not a certainty.)_
 - **Keep the pull-downs** on `WAKEUP`/`PWRUP`/`VCOM_CTRL` (§3.3).
 - **Tie the PowerPad to `VN`, not ground** (§3.3).
 - **Start from TI's default sequencer values**, not Soldered's compressed ones (§3.2).
-- **Do not substitute a TPS65185.** Different pinout *and* different register map — and Inkplate
+- **Do not substitute a TPS65185.** Different pinout _and_ different register map — and Inkplate
   firmware writes sequencer registers by absolute address, so a part with a different map will
   accept the writes and mis-sequence the panel.
 - **Design around a panel you can actually buy.** You cannot purchase an `ED052TC4` from a
@@ -697,16 +697,16 @@ causes.
 
 Ranked by value, drawn from the two component records' own lists.
 
-| Question | Why it matters | How to close it |
-|---|---|---|
-| **Measured** full, greyscale and partial update times | §6.3 is arithmetic with a 2× uncertainty; §6.2 is a vendor table. Neither is a measurement | `micros()` around `display()` / `partialUpdate()` on real hardware. **The single most useful contribution to these records** |
-| Does `lcd_tx_wrx2_en = 1` halve the effective byte rate? | Resolves the 2× uncertainty above | ESP32 TRM § I2S, LCD mode |
-| Does the compressed `DWNSEQ1 = 0x00` power-down spacing shorten panel life? | §3.2 — a deviation from vendor defaults, shipped in volume | Instrumented A/B on real hardware |
-| Which E Ink film generation is the `ED052TC4`? | Determines which public waveform literature applies at all | Unresolved; NDA |
-| What is `XON` for? | Present, pulled up, broken out, undriven on all three boards | Needs the panel spec |
-| Why must `clean()` calls be ≥ 5 s apart? | Asserted by Soldered, unexplained | — |
-| Would per-temperature waveform tables measurably improve cold performance? | §8 | Requires LUTs that do not exist publicly |
-| What VCOM does Soldered program at the factory? | Would give a starting point for a panel swap | Not published; per-lot by construction |
+| Question                                                                    | Why it matters                                                                             | How to close it                                                                                                              |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Measured** full, greyscale and partial update times                       | §6.3 is arithmetic with a 2× uncertainty; §6.2 is a vendor table. Neither is a measurement | `micros()` around `display()` / `partialUpdate()` on real hardware. **The single most useful contribution to these records** |
+| Does `lcd_tx_wrx2_en = 1` halve the effective byte rate?                    | Resolves the 2× uncertainty above                                                          | ESP32 TRM § I2S, LCD mode                                                                                                    |
+| Does the compressed `DWNSEQ1 = 0x00` power-down spacing shorten panel life? | §3.2 — a deviation from vendor defaults, shipped in volume                                 | Instrumented A/B on real hardware                                                                                            |
+| Which E Ink film generation is the `ED052TC4`?                              | Determines which public waveform literature applies at all                                 | Unresolved; NDA                                                                                                              |
+| What is `XON` for?                                                          | Present, pulled up, broken out, undriven on all three boards                               | Needs the panel spec                                                                                                         |
+| Why must `clean()` calls be ≥ 5 s apart?                                    | Asserted by Soldered, unexplained                                                          | —                                                                                                                            |
+| Would per-temperature waveform tables measurably improve cold performance?  | §8                                                                                         | Requires LUTs that do not exist publicly                                                                                     |
+| What VCOM does Soldered program at the factory?                             | Would give a starting point for a panel swap                                               | Not published; per-lot by construction                                                                                       |
 
 ---
 
@@ -715,7 +715,7 @@ Ranked by value, drawn from the two component records' own lists.
 - **[E Ink ED052TC4 / ED052TC2](../../components/e-ink/ed052tc4/README.md)** — the panel record. Connector pinouts, drive codes, waveform tables, timing constants, refresh arithmetic
 - **[Texas Instruments TPS65186](../../components/texas-instruments/tps65186/README.md)** — the PMIC record. Register map, sequencing, VCOM procedures, failure symptoms, an ESP-IDF recipe
 - [Soldered Inkplate 5 / Gen 2](../../devices/soldered-electronics/inkplate-5/README.md) · [Inkplate 5 Gen 2](../../devices/soldered-electronics/inkplate-5-gen2/README.md) · [ZeroWriter Ink](../../devices/zerowriter/zerowriter-ink/README.md)
-- [ZeroWriter 1 e-paper driver notes](../../devices/zerowriter/zerowriter-ink/zerowriter1-epaper-driver-notes.md) — a worked example of waveform-LUT tampering, on a *different* panel and controller
+- [ZeroWriter 1 e-paper driver notes](../../devices/zerowriter/zerowriter-ink/zerowriter1-epaper-driver-notes.md) — a worked example of waveform-LUT tampering, on a _different_ panel and controller
 - [NXP PCAL6416A](../../components/nxp/pcal6416a/README.md) — carries `OE`, `GMOD`, `SPV` and every PMIC control line
 - [Espressif ESP32-WROVER](../../components/espressif/esp32-wrover/README.md) — the PSRAM that makes the framebuffers possible
 - [E Ink documentation-sourcing guide](../../vendors/e-ink/README.md) · [Soldered Electronics vendor guide](../../vendors/soldered-electronics/README.md)
@@ -731,12 +731,12 @@ records named at the top, as they stood on **2026-08-30**, and carries their evi
 transitively:
 
 - **[DOC-EINK]** claims (§1.2, §6.1, §8, §10) come from a **5-page excerpt** of E Ink `800-1101
-  Rev01`, obtained third-hand from a Waveshare product page, which **never names the ED052TC4**.
+Rev01`, obtained third-hand from a Waveshare product page, which **never names the ED052TC4**.
   Use it for concepts, not specifications.
 - **[DOC]** claims about rails, sequencing and VCOM come from TI **SLVSB04A**, held locally and read
   in full. These are solid.
 - **[SCH]** claims come from resolved KiCad PCB netlists of three boards — ground truth for
-  connectivity, but only for *these boards*.
+  connectivity, but only for _these boards_.
 - **[SRC]** claims come from the Inkplate Arduino library **v11.1.4** and the MicroPython port.
 - **§6.3 timings are calculated, not measured**, with an acknowledged 2× uncertainty. **§6.2 timings
   are the vendor's published figures**, not verified here.

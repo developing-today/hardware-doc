@@ -5,17 +5,17 @@
 
 ## Capability summary
 
-| Radio | Status |
-|---|---|
-| Wi-Fi 2.4 GHz b/g/n | Present (ESP32-S3 integrated) |
-| Bluetooth LE 5 | Present (ESP32-S3 integrated) |
-| Bluetooth Classic | **Not available** — the ESP32-S3 has no BR/EDR radio |
-| Antenna | **Not characterised.** No teardown, no FCC filing |
+| Radio               | Status                                               |
+| ------------------- | ---------------------------------------------------- |
+| Wi-Fi 2.4 GHz b/g/n | Present (ESP32-S3 integrated)                        |
+| Bluetooth LE 5      | Present (ESP32-S3 integrated)                        |
+| Bluetooth Classic   | **Not available** — the ESP32-S3 has no BR/EDR radio |
+| Antenna             | **Not characterised.** No teardown, no FCC filing    |
 
 ## Evidence status — read this first
 
 The X4 Pro `BoardProfile` says nothing about radios; the SDK simply relies on the
-SoC. The **X4 Classic** doc states plainly *"WiFi and BLE radios are present"*,
+SoC. The **X4 Classic** doc states plainly _"WiFi and BLE radios are present"_,
 and the X4 Classic shares this board. That is the strongest statement located.
 
 So: radio presence is **`inferred` from the SoC and from a sibling's
@@ -27,10 +27,10 @@ but it has not been demonstrated here.
 
 Recovered from the **X4 (C3)** dump and assumed shared:
 
-| Endpoint | Role |
-|---|---|
+| Endpoint                                        | Role                                  |
+| ----------------------------------------------- | ------------------------------------- |
 | `http://gotaserver.xteink.com/api/check-update` | OTA check — **plain HTTP, not HTTPS** |
-| `http://bofi.xteink.cn/index.html` | On-device web file manager |
+| `http://bofi.xteink.cn/index.html`              | On-device web file manager            |
 
 Also present in that dump: the string `XT-EPD`, plausibly an AP SSID or BLE
 device name — **not confirmed**.
@@ -42,8 +42,8 @@ support for Bluetooth page-turner remotes. There is an established accessory
 ecosystem around this (`CrazyCoder/free2-updater-patch` exists to fix a broken
 VID check in a JieLi page-turner's updater so it pairs with Xteink devices).
 
-`hannah-nula/crosspoint-x3-ble-page-turner` is a fork specifically for *"validated
-BLE page-turner reconnect support"* — implying reconnect is fragile by default.
+`hannah-nula/crosspoint-x3-ble-page-turner` is a fork specifically for _"validated
+BLE page-turner reconnect support"_ — implying reconnect is fragile by default.
 
 ## Resource notes
 
@@ -61,18 +61,17 @@ throughput and power. **No coexistence testing on this device was found.**
 
 The line(s) below, still present above and deliberately unedited, are **refuted**:
 
-> *line 13:* | Antenna | **Not characterised.** No teardown, no FCC filing |
->
+> _line 13:_ | Antenna | **Not characterised.** No teardown, no FCC filing |
 
 **Xteink is an FCC grantee.** Applicant **Shenzhen Xiaohu Xingtong Technology Co., Ltd.**, grantee code **`2BTR9`**, registered 2025-12-21, holding **five granted Original Equipment authorisations**:
 
-| FCC ID | Granted | Device |
-|---|---|---|
-| `2BTR9-X4L` | 2026-08-13 | XTEINK X4 Light |
-| `2BTR9-X4C` | 2026-07-20 | XTEINK X4 Classic |
-| `2BTR9-X4PRO` | 2026-06-16 | XTEINK X4 Pro |
-| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4 |
-| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3 |
+| FCC ID           | Granted    | Device            |
+| ---------------- | ---------- | ----------------- |
+| `2BTR9-X4L`      | 2026-08-13 | XTEINK X4 Light   |
+| `2BTR9-X4C`      | 2026-07-20 | XTEINK X4 Classic |
+| `2BTR9-X4PRO`    | 2026-06-16 | XTEINK X4 Pro     |
+| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4         |
+| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3         |
 
 The original finding confused **"no mark visible in a product photograph"** with **"no grant exists"**. Those are different claims, and only the first was tested.
 

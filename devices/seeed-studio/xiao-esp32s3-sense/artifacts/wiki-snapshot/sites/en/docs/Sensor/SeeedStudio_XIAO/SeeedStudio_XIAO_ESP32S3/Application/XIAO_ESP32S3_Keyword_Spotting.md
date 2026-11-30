@@ -9,8 +9,8 @@ slug: /xiao_esp32s3_keyword_spotting
 last_update:
   date: 07/20/2023
   author: Citric
-createdAt: '2023-07-25'
-updatedAt: '2025-09-02'
+createdAt: "2023-07-25"
+updatedAt: "2025-09-02"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_keyword_spotting/
 ---
 

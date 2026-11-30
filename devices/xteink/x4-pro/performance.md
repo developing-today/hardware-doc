@@ -5,14 +5,14 @@
 
 ## The only quantitative figures that exist
 
-| Quantity | Value | Status |
-|---|---:|---|
-| **OEM display SPI clock** | **5 MHz** (`SPISettings 0x4C4B40`) | **[DUMP]** recovered constant — a hard fact about the stock firmware |
-| FreeInk display SPI clock | **20 MHz** | developer-chosen; SSD1677 datasheet write maximum |
-| Frontlight PWM (stock 7.0.8) | **25 kHz, 10-bit**, LEDC ch4/ch5 | **[DUMP]** recovered |
-| Frontlight PWM (bring-up dump) | 10 kHz | **[DUMP]** — an older image |
-| SDMMC | 1-bit, slot 1, **40 MHz** | board profile |
-| I²C | 400 kHz | board profile |
+| Quantity                       |                              Value | Status                                                               |
+| ------------------------------ | ---------------------------------: | -------------------------------------------------------------------- |
+| **OEM display SPI clock**      | **5 MHz** (`SPISettings 0x4C4B40`) | **[DUMP]** recovered constant — a hard fact about the stock firmware |
+| FreeInk display SPI clock      |                         **20 MHz** | developer-chosen; SSD1677 datasheet write maximum                    |
+| Frontlight PWM (stock 7.0.8)   |   **25 kHz, 10-bit**, LEDC ch4/ch5 | **[DUMP]** recovered                                                 |
+| Frontlight PWM (bring-up dump) |                             10 kHz | **[DUMP]** — an older image                                          |
+| SDMMC                          |          1-bit, slot 1, **40 MHz** | board profile                                                        |
+| I²C                            |                            400 kHz | board profile                                                        |
 
 ## The most actionable performance finding in the subject
 
@@ -50,18 +50,18 @@ expectation — but the S3's DMA and PSRAM behaviour differ, and nobody has chec
 
 ## What has never been measured
 
-| Quantity | Note |
-|---|---|
-| **Battery capacity** | **Unknown.** No teardown exists. The X3 is 650 mAh; the Pro is unmeasured |
-| **Runtime** | No figure anywhere |
-| **Sleep current** | Never measured. The SDK explicitly flags it: the sleep path drives the active-low enables to their off level, and *"worth a power-draw check"* |
-| Active current | Never measured |
-| Page-turn latency, end to end | Never measured — waveform time dominates and is unquantified |
-| Frontlight brightness / CCT range | Never measured |
-| SDMMC throughput | Never measured |
-| Wi-Fi / BLE throughput, range, coexistence | Never measured |
-| Touch latency or report rate | Never measured |
-| Boot time | Never measured |
+| Quantity                                   | Note                                                                                                                                           |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Battery capacity**                       | **Unknown.** No teardown exists. The X3 is 650 mAh; the Pro is unmeasured                                                                      |
+| **Runtime**                                | No figure anywhere                                                                                                                             |
+| **Sleep current**                          | Never measured. The SDK explicitly flags it: the sleep path drives the active-low enables to their off level, and _"worth a power-draw check"_ |
+| Active current                             | Never measured                                                                                                                                 |
+| Page-turn latency, end to end              | Never measured — waveform time dominates and is unquantified                                                                                   |
+| Frontlight brightness / CCT range          | Never measured                                                                                                                                 |
+| SDMMC throughput                           | Never measured                                                                                                                                 |
+| Wi-Fi / BLE throughput, range, coexistence | Never measured                                                                                                                                 |
+| Touch latency or report rate               | Never measured                                                                                                                                 |
+| Boot time                                  | Never measured                                                                                                                                 |
 
 ## The measurement attempt that produced nothing
 
@@ -74,12 +74,12 @@ Nobody has attempted it on an X4 Pro.
 
 Reasoning, not measurement:
 
-| Advantage | Why |
-|---|---|
-| **8 MB PSRAM** | Multi-buffer rendering and damage-window partial refresh become possible. [`goodyttoor/inkback-freeink-sdk`](https://github.com/goodyttoor/inkback-freeink-sdk) implements exactly this — *"InkMotion (PSRAM multi-buffer, damage windows, ghost budget) and X4 Pro display work"* |
-| **Native SDMMC, dedicated pins** | The card does not contend with the display bus, unlike the C3 devices where both share SCLK/MOSI |
-| **Dual-core Xtensa LX7 at up to 240 MHz** | vs a single RISC-V core at 160 MHz |
-| **No OTA out-of-memory** | The documented C3 failure mode does not apply |
+| Advantage                                 | Why                                                                                                                                                                                                                                                                                |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **8 MB PSRAM**                            | Multi-buffer rendering and damage-window partial refresh become possible. [`goodyttoor/inkback-freeink-sdk`](https://github.com/goodyttoor/inkback-freeink-sdk) implements exactly this — _"InkMotion (PSRAM multi-buffer, damage windows, ghost budget) and X4 Pro display work"_ |
+| **Native SDMMC, dedicated pins**          | The card does not contend with the display bus, unlike the C3 devices where both share SCLK/MOSI                                                                                                                                                                                   |
+| **Dual-core Xtensa LX7 at up to 240 MHz** | vs a single RISC-V core at 160 MHz                                                                                                                                                                                                                                                 |
+| **No OTA out-of-memory**                  | The documented C3 failure mode does not apply                                                                                                                                                                                                                                      |
 
 **None of this is quantified.** It is the reason the X4 Pro is the ecosystem's
 "design floor", but no benchmark supports it.

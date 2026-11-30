@@ -10,10 +10,10 @@ colours **unresolved** — see the warning. **Last verified:** 2026-09-04.
 
 Two HY2.0-4P ("Grove") sockets on the back:
 
-| Port | Connector | Signals | GPIO | Intended for | Rail |
-|---|---|---|---|---|---|
-| **PORT.A** (red) | `J3` `HY-2.0_IIC` | `IIC_SCL`, `IIC_SDA` | **15**, **13** | I²C units | `+5VOUT` |
-| **PORT.B** (black) | `J4` `HY-2.0_IO` | `GI`, `GO` | **1**, **2** | plain GPIO / ADC / PWM | `+5VOUT` |
+| Port               | Connector         | Signals              | GPIO           | Intended for           | Rail     |
+| ------------------ | ----------------- | -------------------- | -------------- | ---------------------- | -------- |
+| **PORT.A** (red)   | `J3` `HY-2.0_IIC` | `IIC_SCL`, `IIC_SDA` | **15**, **13** | I²C units              | `+5VOUT` |
+| **PORT.B** (black) | `J4` `HY-2.0_IO`  | `GI`, `GO`           | **1**, **2**   | plain GPIO / ADC / PWM | `+5VOUT` |
 
 - Load limit **5 V @ 220 mA per port**.
 - PORT.A carries 10 kΩ pull-ups (`R2`, `R3`) to `+3.3V`. **These are 3.3 V-logic buses on a 5 V
@@ -24,6 +24,7 @@ Two HY2.0-4P ("Grove") sockets on the back:
 DinMeter.Ex_I2C.begin();                          // PORT.A  (GPIO15/13) - external
 DinMeter.In_I2C.begin();                          // internal (GPIO12/11) - the RTC
 ```
+
 `M5DinMeter.h:28,31`. **These are separate buses.** A Grove unit cannot collide with the RTC even
 if it answers at 0x51.
 
@@ -31,10 +32,10 @@ if it answers at 0x51.
 
 The vendor PinMap renders:
 
-| | Black | Red | Yellow | White |
-|---|---|---|---|---|
-| PORT.A | GND | 5V | **G13** | **G15** |
-| PORT.B | GND | 5V | **G2** | **G1** |
+|        | Black | Red | Yellow  | White   |
+| ------ | ----- | --- | ------- | ------- |
+| PORT.A | GND   | 5V  | **G13** | **G15** |
+| PORT.B | GND   | 5V  | **G2**  | **G1**  |
 
 The schematic says `J3` pin 1 = `IIC_SCL` → GPIO15 and pin 2 = `IIC_SDA` → GPIO13; `J4` pin 1 =
 `GI` → GPIO1 and pin 2 = `GO` → GPIO2. Under the Grove convention (pin 1 = yellow, pin 2 =
@@ -58,6 +59,7 @@ Both ports are ordinary GPIOs. The most striking demonstration is Bruce/Launcher
 -DSDCARD_CS=13    -DSDCARD_SCK=15     ; PORT.A
 -DSDCARD_MISO=2   -DSDCARD_MOSI=1     ; PORT.B
 ```
+
 `reported-working` — that target is in the project's CI matrix and ships as
 `Launcher-m5stack-dinmeter.bin`. It is the only evidenced way to get storage onto this board,
 and it costs you both ports.
@@ -68,27 +70,27 @@ two analogue inputs), all four are LEDC-capable (PWM out), and any of them can b
 
 ## Resource cost and conflicts
 
-| Resource | Used |
-|---|---|
-| GPIO | 13, 15 (PORT.A); 1, 2 (PORT.B) |
+| Resource  | Used                                                                         |
+| --------- | ---------------------------------------------------------------------------- |
+| GPIO      | 13, 15 (PORT.A); 1, 2 (PORT.B)                                               |
 | I²C ports | 1 (if you use PORT.A as I²C) — the ESP32-S3 has 2, and the RTC has the other |
-| Rail | shared 220 mA per port from `+5VOUT` |
+| Rail      | shared 220 mA per port from `+5VOUT`                                         |
 
 **No conflict with anything else on the board.** Display, encoder, RTC, buzzer and both ports
 can all run simultaneously — this is the one board where the pin budget is tight but the
-*peripheral* budget is not.
+_peripheral_ budget is not.
 
 **The real constraint is quantity.** Four signals total. If you need five, you are out.
 
 ## Pitfalls
 
-| Symptom | Cause |
-|---|---|
-| Grove unit not found on `Ex_I2C` | You initialised `In_I2C` (the RTC bus) instead |
-| Unit works on USB, browns out on battery | 220 mA limit, and the boost has to supply it |
-| 5 V sensor reads wrong / damaged | The signal pins are **3.3 V**, only the power pin is 5 V |
-| Hand-wired I²C dead | The yellow/white conflict — swap and retry |
-| Grove rail measures 5.38 V not 5.0 V | Expected: `U3`'s divider computes to 5.38 V. See [`../gaps-and-conflicts.md`](../gaps-and-conflicts.md) §6 |
+| Symptom                                  | Cause                                                                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Grove unit not found on `Ex_I2C`         | You initialised `In_I2C` (the RTC bus) instead                                                             |
+| Unit works on USB, browns out on battery | 220 mA limit, and the boost has to supply it                                                               |
+| 5 V sensor reads wrong / damaged         | The signal pins are **3.3 V**, only the power pin is 5 V                                                   |
+| Hand-wired I²C dead                      | The yellow/white conflict — swap and retry                                                                 |
+| Grove rail measures 5.38 V not 5.0 V     | Expected: `U3`'s divider computes to 5.38 V. See [`../gaps-and-conflicts.md`](../gaps-and-conflicts.md) §6 |
 
 ## Related
 

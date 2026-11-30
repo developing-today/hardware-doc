@@ -2,15 +2,15 @@
 
 Practical, reusable patterns organised by subsystem. Each entry gives **the minimal working pattern**, the **library/component and version**, the **gotcha** that will cost you an afternoon, and a **citation**.
 
-This page is deliberately *not* a hardware reference. Pin tables live in [pinouts-and-buses.md](pinouts-and-buses.md); per-chip analysis lives in the component pages linked from each section. Nothing here is duplicated from those — follow the links.
+This page is deliberately _not_ a hardware reference. Pin tables live in [pinouts-and-buses.md](pinouts-and-buses.md); per-chip analysis lives in the component pages linked from each section. Nothing here is duplicated from those — follow the links.
 
 ## Evidence labels
 
-| Tag | Meaning |
-|---|---|
+| Tag       | Meaning                                                                                                                   |
+| --------- | ------------------------------------------------------------------------------------------------------------------------- |
 | **[SRC]** | Read from real code in [`artifacts/demo/`](artifacts/demo/) or a catalogued repository. Paths and line numbers are given. |
-| **[COM]** | Community claim — a forum post, issue or video. Not independently reproduced by us. |
-| **[INF]** | Inference from datasheets, schematic or arithmetic. Reasoning is shown so you can check it. |
+| **[COM]** | Community claim — a forum post, issue or video. Not independently reproduced by us.                                       |
+| **[INF]** | Inference from datasheets, schematic or arithmetic. Reasoning is shown so you can check it.                               |
 
 All `[SRC]` citations below were re-verified against the demo tree on **2026-08-24**.
 
@@ -20,7 +20,7 @@ All `[SRC]` citations below were re-verified against the demo tree on **2026-08-
 
 ### 1.1 Bring-up: get the bus parameters right, ignore the controller-name argument
 
-The single most useful fact about this panel is that **the bus parameters matter and the driver name does not.** The vendor code calls the driver `esp_lcd_sh8601`, the product page says **ST77916**, and this conflict is *unresolved* — see [gaps-and-conflicts.md](gaps-and-conflicts.md#L29) and [Sitronix ST77916 §2](../../../components/sitronix/st77916/README.md). Community projects succeed with **both** driver names, which is itself the evidence that the naming is not what makes the panel work. **[COM]** ([examples/catalog.md](examples/catalog.md) — `juggernautwins608` patches `Arduino_GFX` for "ST77916 V2"; `UnkMihai` and `BlueKnob` use `esp_lcd_sh8601`; all three work.)
+The single most useful fact about this panel is that **the bus parameters matter and the driver name does not.** The vendor code calls the driver `esp_lcd_sh8601`, the product page says **ST77916**, and this conflict is _unresolved_ — see [gaps-and-conflicts.md](gaps-and-conflicts.md#L29) and [Sitronix ST77916 §2](../../../components/sitronix/st77916/README.md). Community projects succeed with **both** driver names, which is itself the evidence that the naming is not what makes the panel work. **[COM]** ([examples/catalog.md](examples/catalog.md) — `juggernautwins608` patches `Arduino_GFX` for "ST77916 V2"; `UnkMihai` and `BlueKnob` use `esp_lcd_sh8601`; all three work.)
 
 What actually has to be right is **QSPI, 32-bit command frames, 40 MHz**:
 
@@ -88,10 +88,10 @@ disp_drv.rounder_cb = example_lvgl_rounder_cb;   // <-- easy to forget
 
 ### 1.3 Draw buffers and LVGL version
 
-| | |
-|---|---|
+|             |                                                                              |
+| ----------- | ---------------------------------------------------------------------------- |
 | **Library** | `lvgl/lvgl` **8.4.0**, `esp_lcd_sh8601` version `*` (unpinned by the vendor) |
-| **Source** | **[SRC]** `artifacts/demo/.../ESP-IDF/08_LVGL_Test/main/idf_component.yml` |
+| **Source**  | **[SRC]** `artifacts/demo/.../ESP-IDF/08_LVGL_Test/main/idf_component.yml`   |
 
 ```c
 #define EXAMPLE_LVGL_BUF_HEIGHT (360 / 10)   // 36 lines = 1/10 screen
@@ -144,12 +144,13 @@ I2C_read_buff(0x15, 0x00, data, 7);     // called from lv_indev read_cb — pure
 **[SRC]** `.../08_LVGL_Test/cst816.cpp:55` — the file contains no `gpio_isr`, no INT pin reference, and no reset sequence at all.
 
 > **Gotcha, two of them.**
-> 1. **You get no power benefit and added latency.** The INT line *is* wired (GPIO 9). Attaching an ISR and reading only on assertion is straightforward and strictly better if you are running from battery.
+>
+> 1. **You get no power benefit and added latency.** The INT line _is_ wired (GPIO 9). Attaching an ISR and reading only on assertion is straightforward and strictly better if you are running from battery.
 > 2. **The vendor driver's init is buggy beyond the missing reset.** Do not treat `cst816.cpp` as a reference implementation. The specific defects are catalogued in **[../../../components/hynitron/cst816d/README.md](../../../components/hynitron/cst816d/README.md)** — read that before writing touch code.
 
 ### 2.3 Rotation is applied in software
 
-If you `#define EXAMPLE_Rotate_90`, the touch coordinates are swapped in the LVGL callback (`data->point.x = tp_y; data->point.y = 360 - tp_x;`) *and* the panel gets MADCTL `0x36 = 0x60`. **[SRC]** `lcd_bsp.c:368-382` and `:200-204`. Change one without the other and touch is mirrored relative to the display — a classic self-inflicted bug on this board.
+If you `#define EXAMPLE_Rotate_90`, the touch coordinates are swapped in the LVGL callback (`data->point.x = tp_y; data->point.y = 360 - tp_x;`) _and_ the panel gets MADCTL `0x36 = 0x60`. **[SRC]** `lcd_bsp.c:368-382` and `:200-204`. Change one without the other and touch is mirrored relative to the display — a classic self-inflicted bug on this board.
 
 ---
 
@@ -177,7 +178,7 @@ static void knob_handler(knob_dev_t *knob)
 }
 ```
 
-**[SRC]** `ESP-IDF/04_Encoder_Test/components/user_encoder_bsp/src/bidi_switch_knob.c:88-100`. There is no A-vs-B phase comparison anywhere in the file — direction comes solely from *which pin fired*.
+**[SRC]** `ESP-IDF/04_Encoder_Test/components/user_encoder_bsp/src/bidi_switch_knob.c:88-100`. There is no A-vs-B phase comparison anywhere in the file — direction comes solely from _which pin fired_.
 
 Polling is a periodic `esp_timer` at **3 ms**, with a **2-tick debounce** (so ~6 ms to confirm an edge):
 
@@ -191,7 +192,7 @@ esp_timer_start_periodic(s_knob_timer_handle, TICKS_INTERVAL * 1000U);
 
 > **Gotcha #1 — do not reach for a PCNT quadrature decoder.** It will not work. There is no phase relationship to decode.
 
-> **Gotcha #2 — the ~30 pulses/sec ceiling.** `iot_knob` is *software* PCNT: a 3 ms timer with a 2-tick debounce cannot resolve events faster than roughly **30 per second**. Spin the knob briskly and you will drop counts. **[INF]** from the constants above.
+> **Gotcha #2 — the ~30 pulses/sec ceiling.** `iot_knob` is _software_ PCNT: a 3 ms timer with a 2-tick debounce cannot resolve events faster than roughly **30 per second**. Spin the knob briskly and you will drop counts. **[INF]** from the constants above.
 
 > **Gotcha #3 — hardware PCNT is sitting unused.** Both MCUs have a hardware pulse counter peripheral. Because the channels are independent switch closures rather than quadrature, you can attach each channel to its own hardware PCNT unit (or a GPIO ISR) and remove the rate ceiling entirely. This is the highest-leverage change available to a project that cares about fast knob spins. **[INF]**
 
@@ -232,7 +233,7 @@ drv.setWaveform(1, 0);      // terminator
 drv.go();
 ```
 
-> **Gotcha.** Driving an LRA from an ERM library gives weak, buzzy, off-resonance haptics — it *works*, which is why the bug survived, but the actuator is being driven far from its resonant frequency. Auto-calibration is a once-per-device operation; run it, store the coefficients, and reload them at boot rather than calibrating on every start.
+> **Gotcha.** Driving an LRA from an ERM library gives weak, buzzy, off-resonance haptics — it _works_, which is why the bug survived, but the actuator is being driven far from its resonant frequency. Auto-calibration is a once-per-device operation; run it, store the coefficients, and reload them at boot rather than calibrating on every start.
 
 ---
 
@@ -305,7 +306,7 @@ esp_vfs_fat_sdmmc_mount(SDlist, &host, &slot, &mount, &card_host);
 
 **(b) No card-detect line.** Nothing tells you a card was inserted or removed. **[SRC]** — no CD pin appears in `sdcard_bsp.c` or the pin tables.
 
-> You must poll by attempting a mount, and handle hot-removal by detecting I/O errors rather than an event. `format_if_mount_failed = false` is the right default: with it set to `true`, a transient read failure on a *good* card can reformat the user's media.
+> You must poll by attempting a mount, and handle hot-removal by detecting I/O errors rather than an event. `format_if_mount_failed = false` is the right default: with it set to `true`, a transient read failure on a _good_ card can reformat the user's media.
 
 **(c) Factory apps expect fixed lowercase directories.** `music/`, `mjpeg/`, `pic/`, `txt/`, `fonts/`, `weather/`. **[SRC]** — layout recovered from the as-shipped SD archive, analysed in [factory-demo-apps.md](factory-demo-apps.md).
 
@@ -330,7 +331,7 @@ Two wires, full duplex, **no flow control**: S3 **GPIO 38 TX** → U4WDH GPIO 18
 
 Framing is **pull-based**: the receiver requests a numbered packet with a `"Need packet:%d"` string and the sender replies. **[FW]** [dual-mcu-architecture.md §2.4](dual-mcu-architecture.md#24-the-protocol--what-is-known-and-what-is-not).
 
-> **Gotcha — the baud rate is UNKNOWN and you must not guess.** No `.c/.h/.cpp/.ino` file in the entire demo tree contains `uart_driver_install`, `uart_param_config`, `uart_set_pin`, `UART_NUM_1`, `Serial1` or `Serial2`; every baud literal in the tree is a *console* baud (115200) in `sdkconfig` only. **Do not assume 115200 for the inter-MCU link** — that is a different UART on a different peripheral instance. Recover it with a logic analyser on GPIO 38/48 (minutes of work) before writing any protocol code. **[SRC]** [dual-mcu-architecture.md §2.3.1](dual-mcu-architecture.md#231-the-configured-baud-rate-is-unknown).
+> **Gotcha — the baud rate is UNKNOWN and you must not guess.** No `.c/.h/.cpp/.ino` file in the entire demo tree contains `uart_driver_install`, `uart_param_config`, `uart_set_pin`, `UART_NUM_1`, `Serial1` or `Serial2`; every baud literal in the tree is a _console_ baud (115200) in `sdkconfig` only. **Do not assume 115200 for the inter-MCU link** — that is a different UART on a different peripheral instance. Recover it with a logic analyser on GPIO 38/48 (minutes of work) before writing any protocol code. **[SRC]** [dual-mcu-architecture.md §2.3.1](dual-mcu-architecture.md#231-the-configured-baud-rate-is-unknown).
 
 > **Gotcha — no RTS/CTS.** With no hardware flow control, a busy receiver drops bytes silently. The pull-based `"Need packet:%d"` framing exists precisely to provide application-level flow control; if you design your own protocol, you must supply an equivalent. **[INF]**
 

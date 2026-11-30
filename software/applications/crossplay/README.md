@@ -25,19 +25,19 @@ It is also, relevantly to this knowledge base, **a firmware that builds for the
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Repository | `ma-r-s/crossplay` |
-| Upstream parent | `crosspoint-reader/crosspoint-reader` (API `parent` and `source` both) |
-| Default branch | **`xteink`** — not `main`, not `develop` |
-| Licence | MIT |
-| Language | C / C++ |
-| Author | Mario Alejandro Ruiz |
-| Homepage | `https://crossplay.ma-r-s.com` |
-| Submodule | `freeink-sdk` → **`ma-r-s/freeink-sdk`**, branch `x4pro-measured-insets` |
+| Field           | Value                                                                    |
+| --------------- | ------------------------------------------------------------------------ |
+| Repository      | `ma-r-s/crossplay`                                                       |
+| Upstream parent | `crosspoint-reader/crosspoint-reader` (API `parent` and `source` both)   |
+| Default branch  | **`xteink`** — not `main`, not `develop`                                 |
+| Licence         | MIT                                                                      |
+| Language        | C / C++                                                                  |
+| Author          | Mario Alejandro Ruiz                                                     |
+| Homepage        | `https://crossplay.ma-r-s.com`                                           |
+| Submodule       | `freeink-sdk` → **`ma-r-s/freeink-sdk`**, branch `x4pro-measured-insets` |
 
 The submodule is worth noting on its own: **CrossPoint consumes the FreeInk SDK
-as a git submodule**, and CrossPlay forks that too. So the fork is a *pair* of
+as a git submodule**, and CrossPlay forks that too. So the fork is a _pair_ of
 forks, and a port has two moving upstreams, not one.
 
 ## Divergence from upstream
@@ -45,27 +45,27 @@ forks, and a port has two moving upstreams, not one.
 Measured 2026-09-02 via `GET /repos/crosspoint-reader/crosspoint-reader/compare/develop...ma-r-s:crossplay:xteink`
 (`executed-success` — the API call was made; the numbers are GitHub's).
 
-| Metric | Value |
-|---|---|
-| Status | diverged |
-| Ahead | **2,391 commits** |
-| Behind | **65 commits** |
+| Metric        | Value                                                              |
+| ------------- | ------------------------------------------------------------------ |
+| Status        | diverged                                                           |
+| Ahead         | **2,391 commits**                                                  |
+| Behind        | **65 commits**                                                     |
 | Files changed | 300 (**API caps the file list at 300 — the true count is higher**) |
-| Lines | +18,096 / −862 within that capped set |
+| Lines         | +18,096 / −862 within that capped set                              |
 
 Where the churn is concentrated, by top-level path:
 
-| Path | Lines changed | Nature |
-|---|---|---|
-| `docs/` | 12,445 | new files |
-| `host-tests/` | 2,956 | new files |
-| `assets_local/` | 1,063 | new files |
-| `.github/` | 933 | fork identity |
-| `README.md`, `AGENTS.md`, `LOCAL_SCOPE.md`, `USER_GUIDE.md`, `ROADMAP.md` | ~1,250 | fork identity |
+| Path                                                                      | Lines changed | Nature        |
+| ------------------------------------------------------------------------- | ------------- | ------------- |
+| `docs/`                                                                   | 12,445        | new files     |
+| `host-tests/`                                                             | 2,956         | new files     |
+| `assets_local/`                                                           | 1,063         | new files     |
+| `.github/`                                                                | 933           | fork identity |
+| `README.md`, `AGENTS.md`, `LOCAL_SCOPE.md`, `USER_GUIDE.md`, `ROADMAP.md` | ~1,250        | fork identity |
 
 **Read that table carefully: essentially all of it is new files.** The
 −862 deletions across 300 files is the real signal — this is an overwhelmingly
-*additive* fork. "2,391 commits ahead" sounds like massive divergence and is not.
+_additive_ fork. "2,391 commits ahead" sounds like massive divergence and is not.
 
 ## The quarantine pattern
 
@@ -83,30 +83,30 @@ docs/               fork documentation
 New files cannot conflict. That is the whole trick, and it is applied
 consistently.
 
-### The upstream files it *does* touch
+### The upstream files it _does_ touch
 
 `LOCAL_SCOPE.md` enumerates **28 upstream files**, of which roughly half are
 identity (README, LICENSE, GOVERNANCE, ROADMAP, `.github/` templates, funding,
 workflows) and merge trivially or not at all. The genuine **code seams** are
 these — quoted from the repository's own table:
 
-| File | Why | Size |
-|---|---|---|
-| `src/activities/home/HomeActivity.{cpp,h}` | Games and Apps rows on Home, plus `upstreamMenuRows()` | 4 hooks + 1 method |
-| `src/components/themes/BaseTheme.h` | Two values **appended** to the `UIIcon` palette | 1 appended block |
-| `src/components/themes/lyra/LyraTheme.cpp` | Two cases mapping them to bitmaps | 4 lines |
-| `src/activities/ActivityManager.cpp` | `Frontlight.present()` guard on the light-panel gesture | 1 guard |
-| `src/MappedInputManager.{h,cpp}` | `swallowCurrentTouch()` wrapper over the SDK suppression latch | 1 method |
-| `src/network/OtaUpdater.cpp` | Release URL repointed — upstream's would flash a **C3 build onto an S3** | 1 URL |
-| `lib/hal/HalStorage.{h,cpp}` | `openFileForAppend()` — upstream's write carries `O_TRUNC` | 1 method |
-| `lib/GfxRenderer/GfxRenderer.cpp` | Thick lines thicken across their direction; vertical paths drew 1 px | 1 fix |
-| `lib/PngToBmpConverter/PngToBmpConverter.*` | `…FitWithin()` — contain, not cover | 1 method |
-| `lib/KOReaderSync/KOReaderCredentialStore.cpp` | comment only | — |
-| `src/components/UITheme.cpp` | `getScreenSafeArea()` starts from bezel viewable insets | 1 block |
-| `.gitignore` | ignore `qa-artifacts/` and simulator SD cards | 3 lines, append-only |
-| `platformio.ini` | one `extra_configs` line | 1 line |
-| `.skills/SKILL.md` / `CLAUDE.md` | agent-facing banner | ~20 lines |
-| `SCOPE.md` | one-line pointer | 2 lines |
+| File                                           | Why                                                                      | Size                 |
+| ---------------------------------------------- | ------------------------------------------------------------------------ | -------------------- |
+| `src/activities/home/HomeActivity.{cpp,h}`     | Games and Apps rows on Home, plus `upstreamMenuRows()`                   | 4 hooks + 1 method   |
+| `src/components/themes/BaseTheme.h`            | Two values **appended** to the `UIIcon` palette                          | 1 appended block     |
+| `src/components/themes/lyra/LyraTheme.cpp`     | Two cases mapping them to bitmaps                                        | 4 lines              |
+| `src/activities/ActivityManager.cpp`           | `Frontlight.present()` guard on the light-panel gesture                  | 1 guard              |
+| `src/MappedInputManager.{h,cpp}`               | `swallowCurrentTouch()` wrapper over the SDK suppression latch           | 1 method             |
+| `src/network/OtaUpdater.cpp`                   | Release URL repointed — upstream's would flash a **C3 build onto an S3** | 1 URL                |
+| `lib/hal/HalStorage.{h,cpp}`                   | `openFileForAppend()` — upstream's write carries `O_TRUNC`               | 1 method             |
+| `lib/GfxRenderer/GfxRenderer.cpp`              | Thick lines thicken across their direction; vertical paths drew 1 px     | 1 fix                |
+| `lib/PngToBmpConverter/PngToBmpConverter.*`    | `…FitWithin()` — contain, not cover                                      | 1 method             |
+| `lib/KOReaderSync/KOReaderCredentialStore.cpp` | comment only                                                             | —                    |
+| `src/components/UITheme.cpp`                   | `getScreenSafeArea()` starts from bezel viewable insets                  | 1 block              |
+| `.gitignore`                                   | ignore `qa-artifacts/` and simulator SD cards                            | 3 lines, append-only |
+| `platformio.ini`                               | one `extra_configs` line                                                 | 1 line               |
+| `.skills/SKILL.md` / `CLAUDE.md`               | agent-facing banner                                                      | ~20 lines            |
+| `SCOPE.md`                                     | one-line pointer                                                         | 2 lines              |
 
 ## Patch portability — which of these would survive upstream churn
 
@@ -118,7 +118,7 @@ addition, the `LyraTheme` switch cases, the `.gitignore` lines, the
 `platformio.ini` include. Appending a value to the end of an enum preserves every
 number below it; adding a case to a switch is a pure addition. The author states
 explicitly that **none of these grow when an app is added** — the theme edits are
-per *folder* and there are exactly two folders.
+per _folder_ and there are exactly two folders.
 
 **Portable, and arguably belong upstream.** Four of the seams are not
 game-specific at all — they are **bug fixes and missing primitives**:
@@ -126,8 +126,8 @@ game-specific at all — they are **bug fixes and missing primitives**:
 - `GfxRenderer` thick-line direction fix
 - `HalStorage::openFileForAppend()` (upstream cannot append to a file at all)
 - `PngToBmpConverter::…FitWithin()` (contain vs cover)
-- `UITheme::getScreenSafeArea()` bezel insets — without which *upstream's own
-  screens draw under the glass*
+- `UITheme::getScreenSafeArea()` bezel insets — without which _upstream's own
+  screens draw under the glass_
 
 Any of these could be a small upstream PR. That they live in a fork is a
 maintenance liability for both sides, and the fourth in particular is a
@@ -146,18 +146,18 @@ being a fork.
 append-only seams**. It is much closer to "a patch series plus a large additive
 tree" than to a divergent codebase. The `SCOPE.md` disagreement — upstream says
 interactive apps are out of scope, the fork says they are the point — is a
-*policy* fork, not a technical one.
+_policy_ fork, not a technical one.
 
 ## Device support
 
 Build environments in `platformio.ini`:
 
-| Env | Board | Notes |
-|---|---|---|
-| `default`, `gh_release`, `gh_release_rc`, `slim` | `esp32-c3-devkitm-1` | inherited from upstream |
-| `sticky`, `gh_release_sticky` | `esp32-s3-devkitc1-n16r8` | Seeed reTerminal Sticky, added 2026-08-25 |
-| `x4pro`, `gh_release_x4pro` | ESP32-S3 | **Xteink X4 Pro — the design floor** |
-| **`papermono`, `papermono-gh_release`, `papermono-gh_release_rc`** | `esp32-s3-devkitc1-n16r8` | **M5Stack PaperMono** |
+| Env                                                                | Board                     | Notes                                     |
+| ------------------------------------------------------------------ | ------------------------- | ----------------------------------------- |
+| `default`, `gh_release`, `gh_release_rc`, `slim`                   | `esp32-c3-devkitm-1`      | inherited from upstream                   |
+| `sticky`, `gh_release_sticky`                                      | `esp32-s3-devkitc1-n16r8` | Seeed reTerminal Sticky, added 2026-08-25 |
+| `x4pro`, `gh_release_x4pro`                                        | ESP32-S3                  | **Xteink X4 Pro — the design floor**      |
+| **`papermono`, `papermono-gh_release`, `papermono-gh_release_rc`** | `esp32-s3-devkitc1-n16r8` | **M5Stack PaperMono**                     |
 
 `LOCAL_SCOPE.md` names the X4 Pro (ESP32-S3, 480×800 touch, frontlight) and the
 reTerminal Sticky (same S3, same 800×480 panel, GT911 touch, three buttons, no
@@ -188,10 +188,10 @@ its own return destination (`shelf::leave()`).
 
 Scoped entirely to `src/apps_local/`, and documented rather than accidental:
 
-| Upstream rule | CrossPlay in local apps | Stated reason |
-|---|---|---|
-| All user-facing text uses `tr()` | Raw `const char*` | `tr()` means editing `lib/I18n/translations/*.yaml` per app — per-app churn in an upstream file |
-| Icons are `UIIcon` enum variants per app | Shelf items carry a generated `freeink::Icon` (Lucide) | An enum growing per app vs 1,735 icons resolved as assets |
+| Upstream rule                            | CrossPlay in local apps                                | Stated reason                                                                                   |
+| ---------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| All user-facing text uses `tr()`         | Raw `const char*`                                      | `tr()` means editing `lib/I18n/translations/*.yaml` per app — per-app churn in an upstream file |
+| Icons are `UIIcon` enum variants per app | Shelf items carry a generated `freeink::Icon` (Lucide) | An enum growing per app vs 1,735 icons resolved as assets                                       |
 
 This is a genuinely good pattern to note: **the fork deviates from upstream style
 specifically where following it would increase the upstream-file conflict
@@ -221,14 +221,14 @@ into the repository: `README.md`, `LOCAL_SCOPE.md`, `SCOPE.md`, `.gitmodules`,
 
 ## Sources
 
-| ID | What | URL | Retrieved | Establishes |
-|---|---|---|---|---|
-| CP01 | Repository metadata | `api.github.com/repos/ma-r-s/crossplay` | 2026-09-02 | Identity, parent, licence, branch, dates |
-| CP02 | Compare vs upstream | `.../compare/develop...ma-r-s:crossplay:xteink` | 2026-09-02 | 2,391 ahead / 65 behind, +18,096/−862 |
-| CP03 | `LOCAL_SCOPE.md` | `raw.githubusercontent.com/ma-r-s/crossplay/xteink/LOCAL_SCOPE.md` | 2026-09-02 | The seam table, quarantine pattern, deviations |
-| CP04 | `platformio.ini` | same host | 2026-09-02 | Build environments incl. PaperMono |
-| CP05 | `src/apps_local/` listing | `api.github.com/.../contents/src/apps_local?ref=xteink` | 2026-09-02 | 36 entries |
-| CP06 | `.gitmodules` | same host | 2026-09-02 | FreeInk SDK submodule and its fork |
+| ID   | What                      | URL                                                                | Retrieved  | Establishes                                    |
+| ---- | ------------------------- | ------------------------------------------------------------------ | ---------- | ---------------------------------------------- |
+| CP01 | Repository metadata       | `api.github.com/repos/ma-r-s/crossplay`                            | 2026-09-02 | Identity, parent, licence, branch, dates       |
+| CP02 | Compare vs upstream       | `.../compare/develop...ma-r-s:crossplay:xteink`                    | 2026-09-02 | 2,391 ahead / 65 behind, +18,096/−862          |
+| CP03 | `LOCAL_SCOPE.md`          | `raw.githubusercontent.com/ma-r-s/crossplay/xteink/LOCAL_SCOPE.md` | 2026-09-02 | The seam table, quarantine pattern, deviations |
+| CP04 | `platformio.ini`          | same host                                                          | 2026-09-02 | Build environments incl. PaperMono             |
+| CP05 | `src/apps_local/` listing | `api.github.com/.../contents/src/apps_local?ref=xteink`            | 2026-09-02 | 36 entries                                     |
+| CP06 | `.gitmodules`             | same host                                                          | 2026-09-02 | FreeInk SDK submodule and its fork             |
 
 ## Open questions
 

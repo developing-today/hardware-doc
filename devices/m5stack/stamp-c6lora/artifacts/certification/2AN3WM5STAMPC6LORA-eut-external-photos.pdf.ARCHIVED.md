@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/stamp-c6lora/artifacts/certification/2AN3WM5STAMPC6LORA-eut-external-photos.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/m5stack/stamp-c6lora/artifacts/certification/2AN3WM5STAMPC6LORA-eut-external-photos.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 1,252,196 B (1.19 MiB) |
-| SHA-256 | `c1d9b24c18c383c7c8a090c70d4a6b6e484ab4f2b413fa4a81d4fb6891920ef4` |
-| FCC ID | **`2AN3WM5STAMPC6LORA`** |
-| Exhibit type | **External Photos** |
-| Exhibit title, as filed | EUT External photos |
-| FCC document id | 8765573 |
-| Upstream publication date | 2025-11-19 |
-| Grant date | 2025-11-19 |
-| Equipment class | M5Stamp C6LORA, 2402-2480 MHz, 2412-2462 MHz, 902.3-914.9 MHz, 903-914.2 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Guangdong Asia Hongke Test Technology Limited |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/stamp-c6lora/artifacts/certification/2AN3WM5STAMPC6LORA-eut-external-photos.pdf`                                                                        |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/m5stack/stamp-c6lora/artifacts/certification/2AN3WM5STAMPC6LORA-eut-external-photos.pdf`                                   |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 1,252,196 B (1.19 MiB)                                                                                                                                                   |
+| SHA-256                   | `c1d9b24c18c383c7c8a090c70d4a6b6e484ab4f2b413fa4a81d4fb6891920ef4`                                                                                                       |
+| FCC ID                    | **`2AN3WM5STAMPC6LORA`**                                                                                                                                                 |
+| Exhibit type              | **External Photos**                                                                                                                                                      |
+| Exhibit title, as filed   | EUT External photos                                                                                                                                                      |
+| FCC document id           | 8765573                                                                                                                                                                  |
+| Upstream publication date | 2025-11-19                                                                                                                                                               |
+| Grant date                | 2025-11-19                                                                                                                                                               |
+| Equipment class           | M5Stamp C6LORA, 2402-2480 MHz, 2412-2462 MHz, 902.3-914.9 MHz, 903-914.2 MHz                                                                                             |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Guangdong Asia Hongke Test Technology Limited                                                                                                                            |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

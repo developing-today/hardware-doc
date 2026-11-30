@@ -13,22 +13,22 @@ The board ships running Espressif's **`CameraWebServer`** Arduino example, built
 
 Two vendor bundles exist for the Sense, both retrieved 2026-08-24:
 
-| File | Local path | Bytes | SHA-256 (full) |
-|---|---|---:|---|
-| `XIAO-ESP32S3-Sense-firmware-20240814.zip` | [`artifacts/firmware/`](artifacts/firmware/) | 9,520,580 | *(see [`acquisition/manifest.json`](acquisition/manifest.json))* |
-| `XIAOESP32S3-Sense-firmware.zip` ("legacy") | [`artifacts/firmware/`](artifacts/firmware/) | 9,516,661 | *(idem)* |
+| File                                        | Local path                                   |     Bytes | SHA-256 (full)                                                   |
+| ------------------------------------------- | -------------------------------------------- | --------: | ---------------------------------------------------------------- |
+| `XIAO-ESP32S3-Sense-firmware-20240814.zip`  | [`artifacts/firmware/`](artifacts/firmware/) | 9,520,580 | _(see [`acquisition/manifest.json`](acquisition/manifest.json))_ |
+| `XIAOESP32S3-Sense-firmware.zip` ("legacy") | [`artifacts/firmware/`](artifacts/firmware/) | 9,516,661 | _(idem)_                                                         |
 
 ### 1.1 The two releases contain identical firmware
 
 A file-by-file hash comparison shows every **binary** is byte-identical between the "legacy" bundle and the "20240814" bundle:
 
-| Member | SHA-256 (first 16) | Bytes | legacy | 20240814 |
-|---|---|---:|:-:|:-:|
-| `CameraWebServer.bin` | `8b2f3c7ca30b1ad9` | 2,941,584 | ✅ | ✅ |
-| `bootloader.bin` | `a82c5cf7828dfaff` | 21,408 | ✅ | ✅ |
-| `partition-table.bin` | `1d9cca96de0fe07a` | 3,072 | ✅ | ✅ |
-| `boot_app0.bin` | `f94c5d786a7a8fab` | 8,192 | ✅ | ✅ |
-| `esptool.exe` | `ce5a63d638cf8544` | 7,671,328 | ✅ | ✅ |
+| Member                | SHA-256 (first 16) |     Bytes | legacy | 20240814 |
+| --------------------- | ------------------ | --------: | :----: | :------: |
+| `CameraWebServer.bin` | `8b2f3c7ca30b1ad9` | 2,941,584 |   ✅   |    ✅    |
+| `bootloader.bin`      | `a82c5cf7828dfaff` |    21,408 |   ✅   |    ✅    |
+| `partition-table.bin` | `1d9cca96de0fe07a` |     3,072 |   ✅   |    ✅    |
+| `boot_app0.bin`       | `f94c5d786a7a8fab` |     8,192 |   ✅   |    ✅    |
+| `esptool.exe`         | `ce5a63d638cf8544` | 7,671,328 |   ✅   |    ✅    |
 
 Only the **flashing wrapper** changed: the legacy bundle nests everything in `Auto_flash_User_firmware_v1.0/` and drives it with `0.testcode_flash.py`; the 2024 bundle flattens the layout and ships `esp32_flasher.py` v2.0.0 (MIT, by Spencer Yan, spencer@seeed.cc) plus a `project_config.json`.
 
@@ -40,25 +40,25 @@ Only the **flashing wrapper** changed: the legacy bundle nests everything in `Au
 
 All images carry chip ID **9 = ESP32-S3**, confirming target compatibility.
 
-| Image | Magic | Segments | Entry | Flash mode | Flash size | Flash freq |
-|---|---|---:|---|---|---|---|
-| `bootloader.bin` | 0xE9 | 3 | `0x403b622c` | **DIO** | 8 MB | 80 MHz |
-| `CameraWebServer.bin` | 0xE9 | 5 | `0x40376aac` | **DIO** | 8 MB | 80 MHz |
-| `boot_app0.bin` | — | — | — | — | — | not an ESP image (an 8 KB OTA-select blob) |
+| Image                 | Magic | Segments | Entry        | Flash mode | Flash size | Flash freq                                 |
+| --------------------- | ----- | -------: | ------------ | ---------- | ---------- | ------------------------------------------ |
+| `bootloader.bin`      | 0xE9  |        3 | `0x403b622c` | **DIO**    | 8 MB       | 80 MHz                                     |
+| `CameraWebServer.bin` | 0xE9  |        5 | `0x40376aac` | **DIO**    | 8 MB       | 80 MHz                                     |
+| `boot_app0.bin`       | —     |        — | —            | —          | —          | not an ESP image (an 8 KB OTA-select blob) |
 
-Note the factory images are built for **DIO** flash mode, while the Arduino IDE's default for this board and most community advice is **QIO**. Both work on the GD25Q64; QIO is faster. Mixing is safe because the mode byte in the *bootloader* header is what the ROM honours — but if you reflash only the application and leave the vendor bootloader in place, you keep DIO timing.
+Note the factory images are built for **DIO** flash mode, while the Arduino IDE's default for this board and most community advice is **QIO**. Both work on the GD25Q64; QIO is faster. Mixing is safe because the mode byte in the _bootloader_ header is what the ROM honours — but if you reflash only the application and leave the vendor bootloader in place, you keep DIO timing.
 
 ## 3. Application descriptor (`esp_app_desc_t`)
 
 Read from offset `0x20` of `CameraWebServer.bin`:
 
-| Field | Value |
-|---|---|
-| Project name | `arduino-lib-builder` |
-| App version | `esp-idf: v4.4.4 e8bdaf9198` |
-| **Build date/time** | **`Feb 8 2023 18:07:54`** |
-| **ESP-IDF version** | **`v4.4.4`** |
-| ELF SHA-256 | `06d08da8437626efbe8f85d8d2e7e937c2863a28e526cb33a422ee72de5873da` |
+| Field               | Value                                                              |
+| ------------------- | ------------------------------------------------------------------ |
+| Project name        | `arduino-lib-builder`                                              |
+| App version         | `esp-idf: v4.4.4 e8bdaf9198`                                       |
+| **Build date/time** | **`Feb 8 2023 18:07:54`**                                          |
+| **ESP-IDF version** | **`v4.4.4`**                                                       |
+| ELF SHA-256         | `06d08da8437626efbe8f85d8d2e7e937c2863a28e526cb33a422ee72de5873da` |
 
 Embedded build paths in the binary pin the toolchain precisely:
 
@@ -75,14 +75,14 @@ The driver supports **OV2640, OV3660 and OV5640** — all three sensor strings a
 
 Parsed from `partition-table.bin` (magic `0xAA50`, 32-byte entries):
 
-| Name | Type | SubType | Offset | Size | Notes |
-|---|---|---|---:|---:|---|
-| `nvs` | data | nvs | `0x009000` | 20 KB | Wi-Fi credentials, preferences |
-| `otadata` | data | otadata | `0x00e000` | 8 KB | OTA slot selector |
-| `app0` | app | ota_0 | `0x010000` | 3,264 KB | **factory application lives here** |
-| `app1` | app | ota_1 | `0x340000` | 3,264 KB | OTA target |
-| `spiffs` | data | spiffs | `0x670000` | 1,536 KB | user filesystem |
-| `coredump` | data | `0x3` | `0x7f0000` | 64 KB | crash dumps |
+| Name       | Type | SubType |     Offset |     Size | Notes                              |
+| ---------- | ---- | ------- | ---------: | -------: | ---------------------------------- |
+| `nvs`      | data | nvs     | `0x009000` |    20 KB | Wi-Fi credentials, preferences     |
+| `otadata`  | data | otadata | `0x00e000` |     8 KB | OTA slot selector                  |
+| `app0`     | app  | ota_0   | `0x010000` | 3,264 KB | **factory application lives here** |
+| `app1`     | app  | ota_1   | `0x340000` | 3,264 KB | OTA target                         |
+| `spiffs`   | data | spiffs  | `0x670000` | 1,536 KB | user filesystem                    |
+| `coredump` | data | `0x3`   | `0x7f0000` |    64 KB | crash dumps                        |
 
 Total: exactly **8.00 MB**, fully allocated. This is the stock Arduino **"8M with spiffs (3MB APP / 1.5MB SPIFFS)"** scheme.
 
@@ -118,7 +118,7 @@ and the two adjacent string-table entries here are **`seeedstudio`** and **`XIAO
 
 There is no way to supply credentials to the factory image at runtime — no provisioning portal, no serial prompt, no NVS override, because the SSID is a compile-time constant, not read from `nvs`. **The only path to a working camera demo is to rebuild the sketch with your own credentials**, which is what [`development.md`](development.md) and [`features/camera.md`](features/camera.md) cover.
 
-> Evidence status: the credential strings are **observed in the binary** (firsthand, reproducible). The *mapping* of which string is the SSID and which is the password is **inferred** from their adjacency and from the stock example's declaration order. It has not been confirmed on hardware. Treat the pairing as probable, not certain.
+> Evidence status: the credential strings are **observed in the binary** (firsthand, reproducible). The _mapping_ of which string is the SSID and which is the password is **inferred** from their adjacency and from the stock example's declaration order. It has not been confirmed on hardware. Treat the pairing as probable, not certain.
 
 Once connected, the app serves the usual CameraWebServer endpoints — `/capture` (also offering `image/x-windows-bmp`), a stream endpoint, and a control endpoint with permissive `Access-Control-Allow-*` headers.
 
@@ -204,17 +204,17 @@ An untouched board reports IDF `v4.4.4`, build `Feb 8 2023 18:07:54`. Status: **
 The ESP32-S3 keeps a **mask-ROM** bootloader that cannot be overwritten by `write_flash`. Consequently:
 
 - **You cannot brick this board by flashing bad firmware.** BOOT+RESET always returns you to a flashable state.
-- You *can* make it stop enumerating over USB by writing an application that reconfigures or disables USB, or that crashes before USB init. That is not a brick; it is the same BOOT+RESET recovery.
+- You _can_ make it stop enumerating over USB by writing an application that reconfigures or disables USB, or that crashes before USB init. That is not a brick; it is the same BOOT+RESET recovery.
 - The genuinely irreversible risks are **eFuse** operations (`espefuse.py`) — enabling flash encryption or secure boot, or burning `DIS_USB_JTAG`. Nothing in the vendor bundle touches eFuses, and you should not either unless you mean it.
 - The `coredump` partition at `0x7f0000` is worth knowing about: after a crash, `espcoredump.py` can pull a backtrace out of it, which is far more informative than watching the serial monitor reboot.
 
 ## 8. Licensing of these artifacts
 
-| Artifact | Terms | Redistribution status |
-|---|---|---|
-| `esp32_flasher.py` | **MIT**, declared in-file (`__license__ = "MIT"`) | `allowed` |
-| `CameraWebServer.bin`, `bootloader.bin`, `boot_app0.bin`, `partition-table.bin` | No accompanying licence. Derived from Arduino-ESP32 (LGPL-2.1) + ESP-IDF (Apache-2.0) + `esp-dl`; distributed by Seeed as a support download without stated terms | **`unknown`** — retained pending review |
-| `esptool.exe` | Espressif esptool is **GPL-2.0**; this is a PyInstaller-packed Windows binary, 7.6 MB | `conditional` (GPL source-offer obligations), and redundant — upstream `esptool.py` is trivially installable |
+| Artifact                                                                        | Terms                                                                                                                                                             | Redistribution status                                                                                        |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `esp32_flasher.py`                                                              | **MIT**, declared in-file (`__license__ = "MIT"`)                                                                                                                 | `allowed`                                                                                                    |
+| `CameraWebServer.bin`, `bootloader.bin`, `boot_app0.bin`, `partition-table.bin` | No accompanying licence. Derived from Arduino-ESP32 (LGPL-2.1) + ESP-IDF (Apache-2.0) + `esp-dl`; distributed by Seeed as a support download without stated terms | **`unknown`** — retained pending review                                                                      |
+| `esptool.exe`                                                                   | Espressif esptool is **GPL-2.0**; this is a PyInstaller-packed Windows binary, 7.6 MB                                                                             | `conditional` (GPL source-offer obligations), and redundant — upstream `esptool.py` is trivially installable |
 
 See [`acquisition/manifest.json`](acquisition/manifest.json) for the per-file disposition and the recommendation on `esptool.exe`.
 

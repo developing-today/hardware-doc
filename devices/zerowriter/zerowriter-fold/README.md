@@ -8,32 +8,32 @@
 
 ## Specifications (as claimed)
 
-| | |
-|---|---|
-| Display | **6" e-ink, frontlit, 10 brightness levels**. 5" × 3.75" viewing area |
-| Keyboard | Low-profile mechanical, **Choc v1**, hot-swappable, standard 60 % layout, custom keycaps |
-| Dimensions | **12" × 5" × 1.25"** closed; opens to **0.6"** thin |
-| Weight | **900 g** |
-| Battery | **50–100 hours**, instant-on |
-| Storage | microSD |
-| Connectivity | USB-C + SD |
-| File formats | **`.txt` and `.md`** |
-| Price | ~$329 USD retail; **~$239 USD First Wave** (limited to 500 units) |
-| Origin | Designed and assembled in **Ottawa, Canada**; stated capacity >300 units/month |
-| Kickstarter | <https://www.kickstarter.com/projects/zerowriter/zerowriter-fold> — "Projects We Love" |
+|              |                                                                                          |
+| ------------ | ---------------------------------------------------------------------------------------- |
+| Display      | **6" e-ink, frontlit, 10 brightness levels**. 5" × 3.75" viewing area                    |
+| Keyboard     | Low-profile mechanical, **Choc v1**, hot-swappable, standard 60 % layout, custom keycaps |
+| Dimensions   | **12" × 5" × 1.25"** closed; opens to **0.6"** thin                                      |
+| Weight       | **900 g**                                                                                |
+| Battery      | **50–100 hours**, instant-on                                                             |
+| Storage      | microSD                                                                                  |
+| Connectivity | USB-C + SD                                                                               |
+| File formats | **`.txt` and `.md`**                                                                     |
+| Price        | ~$329 USD retail; **~$239 USD First Wave** (limited to 500 units)                        |
+| Origin       | Designed and assembled in **Ottawa, Canada**; stated capacity >300 units/month           |
+| Kickstarter  | <https://www.kickstarter.com/projects/zerowriter/zerowriter-fold> — "Projects We Love"   |
 
 ## What is different from the Ink
 
-| | [Zerowriter **Ink**](../zerowriter-ink/README.md) | **Zerowriter Fold** |
-|---|---|---|
-| Display | 5.2" Inkplate 5 Gen 2, 1280×720, **no frontlight** | **6" frontlit**, 10 levels |
-| Form factor | Flat slab, 300 × 195 × 15 mm | **Folding**, laptop-style, adjustable angle |
-| Weight | not published | 900 g |
-| Battery | ~100 h claimed | 50–100 h claimed |
-| Formats | `.txt` | **`.txt` + `.md`** |
-| Price | $285 | ~$329 retail / ~$239 First Wave |
-| Platform | Soldered Inkplate 5 Gen 2 respin | **In-house** — "developed our own underlying display technologies, boards, and processes" |
-| Status | Shipping since Jan 2026 | Prototype; ships late 2026 |
+|             | [Zerowriter **Ink**](../zerowriter-ink/README.md)  | **Zerowriter Fold**                                                                       |
+| ----------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Display     | 5.2" Inkplate 5 Gen 2, 1280×720, **no frontlight** | **6" frontlit**, 10 levels                                                                |
+| Form factor | Flat slab, 300 × 195 × 15 mm                       | **Folding**, laptop-style, adjustable angle                                               |
+| Weight      | not published                                      | 900 g                                                                                     |
+| Battery     | ~100 h claimed                                     | 50–100 h claimed                                                                          |
+| Formats     | `.txt`                                             | **`.txt` + `.md`**                                                                        |
+| Price       | $285                                               | ~$329 retail / ~$239 First Wave                                                           |
+| Platform    | Soldered Inkplate 5 Gen 2 respin                   | **In-house** — "developed our own underlying display technologies, boards, and processes" |
+| Status      | Shipping since Jan 2026                            | Prototype; ships late 2026                                                                |
 
 The most consequential difference is the last one: the Ink is built on a [Soldered Inkplate](../../soldered-electronics/inkplate-5/README.md), whereas the Fold is claimed to be **in-house hardware**. If accurate, the Fold will not inherit the Inkplate Arduino library or the TAPR-licensed design data, and the [Inkplate research](../../soldered-electronics/inkplate-5/README.md) will not transfer.
 
@@ -98,10 +98,10 @@ Everything, essentially. Specifically:
 Full manifest with class, medium, retrieval dates, what each source establishes and its
 limitations: **[`sources.md`](sources.md)**.
 
-| Source | URL | Class |
-|---|---|---|
-| Product page (retained snapshot) | <https://zerowriter.ink/pages/zerowriter-fold> | primary (marketing) |
-| Kickstarter campaign | <https://www.kickstarter.com/projects/zerowriter/zerowriter-fold> | primary — **not retrieved**; HTTP 403 to every user agent |
+| Source                           | URL                                                               | Class                                                     |
+| -------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------- |
+| Product page (retained snapshot) | <https://zerowriter.ink/pages/zerowriter-fold>                    | primary (marketing)                                       |
+| Kickstarter campaign             | <https://www.kickstarter.com/projects/zerowriter/zerowriter-fold> | primary — **not retrieved**; HTTP 403 to every user agent |
 
 Retrieved 2026-08-24; re-verified 2026-08-28. A local snapshot of the product page is kept at
 [`artifacts/product-page-2026-08-24.html`](artifacts/product-page-2026-08-24.html).

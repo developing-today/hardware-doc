@@ -13,17 +13,17 @@ Stamp module when the board is running from the Li-ion cell.
 
 ## 1. What is established
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part string | **`SY7088`** | DinMeter schematic, visible value text at (586, 214.8), associated with `U3` |
-| Pin count / names | **9**: `LX`, `LX`, `OUT`, `OUT`, `IN`, `EN`, `FB`, `GND`, `PGND` | DinMeter schematic `U3`, `PIU301`–`PIU309` |
-| Topology | synchronous boost (`LX` + `OUT` both present, no external Schottky in the loop) | pin set + fitted parts |
-| Input on this board | `VBAT_OUT` (Li-ion, ~3.0–4.24 V) | schematic net |
-| Output on this board | `+5VOUT` — Grove `J3`/`J4` pin 3 | schematic net |
-| Inductor | `L4` **1.5 µH**, 3015 package (`R12` 0 Ω in series) | schematic |
-| Feedback divider | `R16` **52.3 kΩ** / `R18` **15 kΩ** | schematic |
-| Vendor formula printed on the sheet | **`Vout = 1.2 V × (R1/R2 + 1)`** | schematic annotation at (575.4, 233.2) |
-| Output capacitance | `C18` 22 µF, `C19` 22 µF, `C16`/`C17` 10 µF | schematic |
+| Property                            | Value                                                                           | Evidence                                                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Part string                         | **`SY7088`**                                                                    | DinMeter schematic, visible value text at (586, 214.8), associated with `U3` |
+| Pin count / names                   | **9**: `LX`, `LX`, `OUT`, `OUT`, `IN`, `EN`, `FB`, `GND`, `PGND`                | DinMeter schematic `U3`, `PIU301`–`PIU309`                                   |
+| Topology                            | synchronous boost (`LX` + `OUT` both present, no external Schottky in the loop) | pin set + fitted parts                                                       |
+| Input on this board                 | `VBAT_OUT` (Li-ion, ~3.0–4.24 V)                                                | schematic net                                                                |
+| Output on this board                | `+5VOUT` — Grove `J3`/`J4` pin 3                                                | schematic net                                                                |
+| Inductor                            | `L4` **1.5 µH**, 3015 package (`R12` 0 Ω in series)                             | schematic                                                                    |
+| Feedback divider                    | `R16` **52.3 kΩ** / `R18` **15 kΩ**                                             | schematic                                                                    |
+| Vendor formula printed on the sheet | **`Vout = 1.2 V × (R1/R2 + 1)`**                                                | schematic annotation at (575.4, 233.2)                                       |
+| Output capacitance                  | `C18` 22 µF, `C19` 22 µF, `C16`/`C17` 10 µF                                     | schematic                                                                    |
 
 **Computed output:** 1.2 × (52.3 / 15 + 1) = **≈ 5.38 V**.
 
@@ -79,4 +79,4 @@ Records: [v1.0](../../../devices/m5stack/cardputer-v1.0/README.md) ·
 [v1.1](../../../devices/m5stack/cardputer-v1.1/README.md) ·
 [ADV](../../../devices/m5stack/cardputer-adv/README.md)
 
-*Added 2026-09-07 from `archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md` §3.8.*
+_Added 2026-09-07 from `archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md` §3.8._

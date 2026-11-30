@@ -30,15 +30,15 @@ So in principle this is `pio run -e papermono` on that branch and nothing more.
 
 ## What has actually been verified here
 
-| Claim | Status |
-|---|---|
-| `[env:papermono]` exists on `feat-sd-plugins` | **verified** — read from the branch |
-| Branch is 66 ahead / 0 behind `develop` | **verified** — `git rev-list --left-right --count` |
-| Plugin API endpoints exist on the branch | **verified** — `/api/plugins`, `/api/relay`, `/api/crypto`, `/api/fetch`, `/api/plugin-fs` in `CrossPointWebServer.cpp` |
-| `ContentProtection.cpp` exists (DRM read path) | **verified** — present in `lib/Epub/` |
-| **A PaperMono build of this branch compiles** | **NOT verified** |
-| **It runs on PaperMono hardware** | **NOT verified — no device** |
-| **Anyone has done this** | **no report found** |
+| Claim                                          | Status                                                                                                                  |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `[env:papermono]` exists on `feat-sd-plugins`  | **verified** — read from the branch                                                                                     |
+| Branch is 66 ahead / 0 behind `develop`        | **verified** — `git rev-list --left-right --count`                                                                      |
+| Plugin API endpoints exist on the branch       | **verified** — `/api/plugins`, `/api/relay`, `/api/crypto`, `/api/fetch`, `/api/plugin-fs` in `CrossPointWebServer.cpp` |
+| `ContentProtection.cpp` exists (DRM read path) | **verified** — present in `lib/Epub/`                                                                                   |
+| **A PaperMono build of this branch compiles**  | **NOT verified**                                                                                                        |
+| **It runs on PaperMono hardware**              | **NOT verified — no device**                                                                                            |
+| **Anyone has done this**                       | **no report found**                                                                                                     |
 
 The gap between rows 4 and 5 is the whole risk.
 
@@ -73,7 +73,7 @@ which keeps the toolchain download inside the checkout.
 ## Things that will probably bite, and why
 
 Drawn from the PaperMono device record and the SDK, so these are hardware facts
-rather than speculation — but their interaction with *this branch* is untested.
+rather than speculation — but their interaction with _this branch_ is untested.
 
 **Octal PSRAM is mandatory.** M5GFX aborts display init with
 `"M5PaperMono need OPI-PSRAM enabled"`. A misconfigured build presents as a blank
@@ -82,7 +82,7 @@ screen on working hardware with one easily-missed log line. Check
 
 **The render task stack.** The independent porter of CrossPlay to PaperMono
 (`fperuzzo72/crossplay-papermono`, 2026-09-11) needed a commit
-*"give the render task the same 16384 stack the x4pro render task uses"*. That is
+_"give the render task the same 16384 stack the x4pro render task uses"_. That is
 a different codebase, but it is the same panel size and the same SoC — if the
 display crashes or renders partially, stack size is the first thing to check.
 
@@ -93,13 +93,13 @@ esptool auto-reset assumptions may not apply.
 **No OTA slot in the stock partition layout.** The vendor's factory image uses a
 single ~15 MiB `factory` app with no OTA partition. If the branch's updater
 expects OTA, the partition table needs attention — note that
-`fperuzzo72` also needed *"publish the release asset its updater asks for"* and
-*"point the update check at this fork's releases"*.
+`fperuzzo72` also needed _"publish the release asset its updater asks for"_ and
+_"point the update check at this fork's releases"_.
 
 **The shared I²C bus is busy.** RTC `0x32`, touch `0x38`, expander `0x4F`, IMU
 `0x68`, PMIC `0x6E`, and a charger at `0x75` that is normally gated **off** the
-bus. `ciniml/paper_name_plate` needed a commit *"Recover from a flaky I2C bus at
-boot: retry IOE1 EPD power-on"* — independent evidence that bus bring-up on this
+bus. `ciniml/paper_name_plate` needed a commit _"Recover from a flaky I2C bus at
+boot: retry IOE1 EPD power-on"_ — independent evidence that bus bring-up on this
 board needs to be defensive.
 
 ## Plugin-specific considerations on this board
@@ -121,11 +121,11 @@ knowing the caps exist before diagnosing a stall as a device fault. See
 
 ## Prior art worth reading first
 
-| Project | Why |
-|---|---|
+| Project                                                                               | Why                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`fperuzzo72/crossplay-papermono`](https://github.com/fperuzzo72/crossplay-papermono) | **The only known in-progress PaperMono bring-up of a CrossPoint-family firmware.** Branch `papermono-bringup`, started 2026-09-11. Its commits are effectively a checklist |
-| [`ciniml/paper_name_plate`](https://github.com/ciniml/paper_name_plate) | Independent Rust firmware; its `DESIGN.md` is the best third-party PaperMono hardware writeup and confirms the pin map |
-| `m5stack/M5PaperMono-UserDemo` | Vendor reference — the only artifact exercising NFC, LoRa, IMU, RTC, PDM and the power path together |
+| [`ciniml/paper_name_plate`](https://github.com/ciniml/paper_name_plate)               | Independent Rust firmware; its `DESIGN.md` is the best third-party PaperMono hardware writeup and confirms the pin map                                                     |
+| `m5stack/M5PaperMono-UserDemo`                                                        | Vendor reference — the only artifact exercising NFC, LoRa, IMU, RTC, PDM and the power path together                                                                       |
 
 ## Honest summary
 
@@ -148,11 +148,11 @@ display path first.
 - Does the plugin web server behave on this board's Wi-Fi + e-paper combination?
   Untested.
 - Is there an OTA partition in the branch's papermono partition table? Not checked.
-- Has anyone run *any* CrossPoint build on a PaperMono? **No report found.**
+- Has anyone run _any_ CrossPoint build on a PaperMono? **No report found.**
 
 ## See also
 
 - [The Libby path](libby-path.md) · [SD-card plugins](sd-plugins-and-protected-content.md)
 - [PaperMono device record](../../../../devices/m5stack/papermono/README.md) · [development](../../../../devices/m5stack/papermono/development.md)
-- [Simulator build notes](../../../tooling/crosspoint-simulator-build-notes.md) — the one build that *was* completed
+- [Simulator build notes](../../../tooling/crosspoint-simulator-build-notes.md) — the one build that _was_ completed
 - [New PaperMono projects](../../../ecosystems/crosspoint-freeink/new-papermono-projects-2026-09.md)

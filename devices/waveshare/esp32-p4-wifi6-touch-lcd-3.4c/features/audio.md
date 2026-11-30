@@ -19,15 +19,15 @@ ESP32-P4 --I2S--> ES8311 codec --> power amp --> PH2.0 speaker header (8 ohm 2 W
          --GPIO53--> amplifier enable
 ```
 
-| Signal | GPIO | Evidence |
-|---|---:|---|
-| I²S MCLK | **13** | `05_I2SCodec/main/example_config.h`, `CONFIG_IDF_TARGET_ESP32P4` branch |
-| I²S BCLK | **12** | same |
-| I²S WS / LRCK | **10** | same |
-| I²S DOUT (P4 → codec) | **9** | same |
-| I²S DIN (codec → P4) | **11** | same |
-| Amplifier enable (PA) | **53** | same, `GPIO_OUTPUT_PA` |
-| I²C SDA / SCL | **7** / **8** | same |
+| Signal                |          GPIO | Evidence                                                                |
+| --------------------- | ------------: | ----------------------------------------------------------------------- |
+| I²S MCLK              |        **13** | `05_I2SCodec/main/example_config.h`, `CONFIG_IDF_TARGET_ESP32P4` branch |
+| I²S BCLK              |        **12** | same                                                                    |
+| I²S WS / LRCK         |        **10** | same                                                                    |
+| I²S DOUT (P4 → codec) |         **9** | same                                                                    |
+| I²S DIN (codec → P4)  |        **11** | same                                                                    |
+| Amplifier enable (PA) |        **53** | same, `GPIO_OUTPUT_PA`                                                  |
+| I²C SDA / SCL         | **7** / **8** | same                                                                    |
 
 These come from the **`CONFIG_IDF_TARGET_ESP32P4` branch** of Waveshare's config header. The same
 file contains ESP32/S2/S3/H2 branches with entirely different pins — read the right branch. Taking
@@ -59,7 +59,7 @@ It ships `canon.pcm` as test audio. Broad shape:
 
 ## A working capture reference
 
-No *official* example exercises the ES7210, but **XiaoZhi** (`78/xiaozhi-esp32`,
+No _official_ example exercises the ES7210, but **XiaoZhi** (`78/xiaozhi-esp32`,
 `main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h`) configures it for real:
 
 ```c
@@ -88,12 +88,12 @@ PH2.0 2-pin header, **8 Ω 2 W recommended** by Waveshare. Two practical points:
 
 ## Resource conflicts
 
-| Resource | Shared with | Note |
-|---|---|---|
-| I²C GPIO7/8 | **GT911 touch** | Three devices on one bus — see [touch.md](./touch.md) |
-| I²S GPIO9–13 | Nothing else known | Audio-exclusive |
-| GPIO53 | Nothing else known | Amplifier enable |
-| PSRAM bandwidth | Display, camera | Audio buffers are small by comparison |
+| Resource        | Shared with        | Note                                                  |
+| --------------- | ------------------ | ----------------------------------------------------- |
+| I²C GPIO7/8     | **GT911 touch**    | Three devices on one bus — see [touch.md](./touch.md) |
+| I²S GPIO9–13    | Nothing else known | Audio-exclusive                                       |
+| GPIO53          | Nothing else known | Amplifier enable                                      |
+| PSRAM bandwidth | Display, camera    | Audio buffers are small by comparison                 |
 
 The shared I²C bus is the one that matters: a wedged codec stalls **touch** too, and vice versa.
 `03_i2c_tools` should confirm all three devices answer before you debug either subsystem.
@@ -104,13 +104,13 @@ frame is not. Treat audio as latency-sensitive when scheduling alongside camera 
 
 ## Limits
 
-| Limit | Value | Kind |
-|---|---|---|
-| Speaker | 8 Ω 2 W recommended | Board |
-| Codec | ES8311 (mono) | Silicon |
-| Capture | ES7210 AEC ADC | Silicon |
-| Sample rates / bit depths | **Not established** | — |
-| Measured latency, SNR, output power | **Unknown — not measured** | — |
+| Limit                               | Value                      | Kind    |
+| ----------------------------------- | -------------------------- | ------- |
+| Speaker                             | 8 Ω 2 W recommended        | Board   |
+| Codec                               | ES8311 (mono)              | Silicon |
+| Capture                             | ES7210 AEC ADC             | Silicon |
+| Sample rates / bit depths           | **Not established**        | —       |
+| Measured latency, SNR, output power | **Unknown — not measured** | —       |
 
 ## Pitfalls
 

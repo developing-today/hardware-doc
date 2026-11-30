@@ -1,18 +1,18 @@
 # Battery and power
 
-**Question:** *How do I read battery state, configure charging, and stop it shutting down at the
-wrong voltage?*
+**Question:** _How do I read battery state, configure charging, and stop it shutting down at the
+wrong voltage?_
 
-| | |
-|---|---|
-| Charger | [TI BQ25896](../../../../components/texas-instruments/bq25896/README.md), I²C4, **`0x6B`** |
+|            |                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------ |
+| Charger    | [TI BQ25896](../../../../components/texas-instruments/bq25896/README.md), I²C4, **`0x6B`** |
 | Fuel gauge | [TI BQ27220](../../../../components/texas-instruments/bq27220/README.md), I²C4, **`0x55`** |
-| Cell | **21700** in the keyboard-base compartment |
-| 5 V boost | enabled by the **nRF52840's `P0.04`** |
-| Power key | K230 **PMU INT0**, `GPIO64`, driver `k230-pmu-pwrkey` |
-| USB in | 5 V, 500 mA |
-| PMIC | **unidentified** ([U1](../../../../components/unidentified/t-display-k230/README.md)) |
-| Evidence | `reported-working` |
+| Cell       | **21700** in the keyboard-base compartment                                                 |
+| 5 V boost  | enabled by the **nRF52840's `P0.04`**                                                      |
+| Power key  | K230 **PMU INT0**, `GPIO64`, driver `k230-pmu-pwrkey`                                      |
+| USB in     | 5 V, 500 mA                                                                                |
+| PMIC       | **unidentified** ([U1](../../../../components/unidentified/t-display-k230/README.md))      |
+| Evidence   | `reported-working`                                                                         |
 
 ## The chain
 
@@ -74,16 +74,16 @@ on-die temperature sensor. The launcher exposes it. `K230_FAN_ENABLED 0` and a "
 
 ## Limits and unknowns
 
-| Item | Status |
-|---|---|
+| Item                                    | Status                                                                           |
+| --------------------------------------- | -------------------------------------------------------------------------------- |
 | Cell capacity, chemistry, protection IC | **unknown** ([U6](../../../../components/unidentified/t-display-k230/README.md)) |
-| PMIC | **unknown** |
-| Battery life under any workload | **never measured or published** |
-| Idle / suspend current | **unknown** |
-| Deep-sleep support on this board | K230 silicon claims ≤ 20 µW standby; **nothing on this board demonstrates it** |
-| Charge current setting | BQ25896 is capable of 3 A; input is 500 mA |
+| PMIC                                    | **unknown**                                                                      |
+| Battery life under any workload         | **never measured or published**                                                  |
+| Idle / suspend current                  | **unknown**                                                                      |
+| Deep-sleep support on this board        | K230 silicon claims ≤ 20 µW standby; **nothing on this board demonstrates it**   |
+| Charge current setting                  | BQ25896 is capable of 3 A; input is 500 mA                                       |
 
-Community scepticism is on record and unanswered: *"the battery life on this would be less than
-it would be with just a phone and a regular nRF node on a 1000mAh battery"* (2025-07-07,
+Community scepticism is on record and unanswered: _"the battery life on this would be less than
+it would be with just a phone and a regular nRF node on a 1000mAh battery"_ (2025-07-07,
 opinion). Nobody has published a measurement either way. This is the **largest single evidence
 gap** about the product.

@@ -13,13 +13,13 @@ What follows is the board-specific delta and nothing else.
 ([`components/espressif/esp32-s3r8`](../../../../components/espressif/esp32-s3r8/README.md)),
 which is a bare QFN die on the main board rather than a shielded module.
 
-| Item | Status |
-|---|---|
-| **Wi-Fi 2.4 GHz** | Listed in M5Stack's specification table |
-| **Bluetooth LE** | **A silicon capability M5Stack never lists.** Not in the spec table, not in the feature list, not in the comparison table |
-| Wi-Fi 5 GHz / 6 | Not present — ESP32-S3 is 2.4 GHz only |
-| Bluetooth Classic | Not present — ESP32-S3 has **no** BR/EDR. No A2DP, HFP or SPP |
-| Antenna | Not identified in any retrieved document (see §5) |
+| Item              | Status                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Wi-Fi 2.4 GHz** | Listed in M5Stack's specification table                                                                                   |
+| **Bluetooth LE**  | **A silicon capability M5Stack never lists.** Not in the spec table, not in the feature list, not in the comparison table |
+| Wi-Fi 5 GHz / 6   | Not present — ESP32-S3 is 2.4 GHz only                                                                                    |
+| Bluetooth Classic | Not present — ESP32-S3 has **no** BR/EDR. No A2DP, HFP or SPP                                                             |
+| Antenna           | Not identified in any retrieved document (see §5)                                                                         |
 
 > **"Bluetooth 5.0 LE + Mesh" is a publication's inference, not a vendor spec.** One
 > launch article printed it; M5Stack's own specification table does not mention Bluetooth
@@ -70,34 +70,34 @@ NimBLE or Bluedroid, provisioning. There is no PaperMono-specific setup step.
 
 ## 4. Resources consumed
 
-| Resource | Value |
-|---|---|
-| ESP32-S3 GPIO | **none** — the radio is internal |
-| RAM | The Wi-Fi and BLE stacks take internal SRAM out of the 512 KB, competing with the display driver's own allocations |
-| PSRAM | Not required by the radio, but the display **mandates OPI PSRAM** anyway |
-| Power | Unquantified. Wi-Fi TX bursts are the largest transient load on the board |
+| Resource      | Value                                                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------------------------------ |
+| ESP32-S3 GPIO | **none** — the radio is internal                                                                                   |
+| RAM           | The Wi-Fi and BLE stacks take internal SRAM out of the 512 KB, competing with the display driver's own allocations |
+| PSRAM         | Not required by the radio, but the display **mandates OPI PSRAM** anyway                                           |
+| Power         | Unquantified. Wi-Fi TX bursts are the largest transient load on the board                                          |
 
 ## 5. Limits
 
-| Class | Limit |
-|---|---|
-| **Silicon** | 2.4 GHz only; **no Bluetooth Classic**; single radio shared between Wi-Fi and BLE with the usual coexistence scheduling |
-| **Board** | The ESP32-S3 is a **bare die, not a shielded module**, alongside a [LoRa module](lora.md) and an [NFC front end](nfc.md) — three radios in a 62 × 101 × 8 mm slab |
-| **Board** | **Antenna identified 2026-09-20.** Supplier Shenzhen Rongshengyuan, part **`RSY-E8131`** (V3.0, 2026-02-01), a multi-band assembly whose 2.4 GHz element is 14.42 × 5.04 mm, IPEX4, VSWR < 4. Measured gain across 2400–2480 MHz is **−0.94 to +0.16 dBi**, total efficiency **19.9–24.1 %**; it is tuned slightly high, peaking at 2490–2500 MHz. The FCC internal photos annotate the Wi-Fi/BLE element on the **bottom edge of the main PCB** |
-| **Board** | **Certified 2026-08-12 — FCC ID `2AN3WM5PAPERMONO`.** Corrected 2026-09-20: `docs.m5stack.com/en/certification` really does return zero matches, but the board is certified. **Wi-Fi channels 1–11 only (2412–2462 MHz); 40 MHz only on 2422–2452 MHz.** Measured conducted output: 17.17 dBm max (802.11b), 16.22 (g), 15.43 (n20), 15.51 (n40); BLE 5.56 dBm. **Wi-Fi and BLE are declared *not* simultaneously transmitting.** [`../certification.md`](../certification.md) |
-| **Framework** | None specific |
-| **Observed** | **Nothing at all.** No throughput, range, sensitivity or power measurement exists from M5Stack or from any independent source. The FCC filing gives *conducted* power and antenna gain — not throughput, not range, and **no EIRP figure for any 2.4 GHz mode** |
+| Class         | Limit                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Silicon**   | 2.4 GHz only; **no Bluetooth Classic**; single radio shared between Wi-Fi and BLE with the usual coexistence scheduling                                                                                                                                                                                                                                                                                                                                                        |
+| **Board**     | The ESP32-S3 is a **bare die, not a shielded module**, alongside a [LoRa module](lora.md) and an [NFC front end](nfc.md) — three radios in a 62 × 101 × 8 mm slab                                                                                                                                                                                                                                                                                                              |
+| **Board**     | **Antenna identified 2026-09-20.** Supplier Shenzhen Rongshengyuan, part **`RSY-E8131`** (V3.0, 2026-02-01), a multi-band assembly whose 2.4 GHz element is 14.42 × 5.04 mm, IPEX4, VSWR < 4. Measured gain across 2400–2480 MHz is **−0.94 to +0.16 dBi**, total efficiency **19.9–24.1 %**; it is tuned slightly high, peaking at 2490–2500 MHz. The FCC internal photos annotate the Wi-Fi/BLE element on the **bottom edge of the main PCB**                               |
+| **Board**     | **Certified 2026-08-12 — FCC ID `2AN3WM5PAPERMONO`.** Corrected 2026-09-20: `docs.m5stack.com/en/certification` really does return zero matches, but the board is certified. **Wi-Fi channels 1–11 only (2412–2462 MHz); 40 MHz only on 2422–2452 MHz.** Measured conducted output: 17.17 dBm max (802.11b), 16.22 (g), 15.43 (n20), 15.51 (n40); BLE 5.56 dBm. **Wi-Fi and BLE are declared _not_ simultaneously transmitting.** [`../certification.md`](../certification.md) |
+| **Framework** | None specific                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Observed**  | **Nothing at all.** No throughput, range, sensitivity or power measurement exists from M5Stack or from any independent source. The FCC filing gives _conducted_ power and antenna gain — not throughput, not range, and **no EIRP figure for any 2.4 GHz mode**                                                                                                                                                                                                                |
 
 ## 6. Conflicts and simultaneous use
 
-| Combination | Verdict | Mechanism |
-|---|---|---|
-| **Wi-Fi + [LoRa](lora.md)** | ✅ **they do not share a radio** | Wi-Fi/BLE is 2.4 GHz on the ESP32-S3 die; LoRa is **sub-GHz (868–923 MHz)** on a separate SX1262 module with its own antenna. There is no RF contention between them and no shared peripheral — LoRa is on `SPI3_HOST`, the radio is internal. The only shared resources are CPU time and the power budget |
-| Wi-Fi + BLE | ⚠ coexistence | One 2.4 GHz radio, time-sliced. Standard ESP32-S3 behaviour; enable modem sleep |
-| **Wi-Fi + [display](epaper-display.md) refresh + [microSD](microsd.md)** | ⚠ **untested and worth testing** | No pin conflict whatsoever. The contention is GDMA channels, PSRAM bandwidth and the L3B rail during a multi-second refresh. **Nobody has run this combination.** See [`../resources-and-conflicts.md`](../resources-and-conflicts.md) |
-| Wi-Fi + [battery](battery-and-charging.md) | ⚠ unquantified | TX bursts on a 1150 mAh cell with no published current figure |
-| Wi-Fi + [NFC](nfc.md) | ✅ no RF interaction | 13.56 MHz vs 2.4 GHz. Both compete for CPU and the single I²C bus, not for spectrum |
-| Wi-Fi + [sleep](power-and-sleep.md) | ✅ standard | Modem sleep, then the M5PM1 states below it |
+| Combination                                                              | Verdict                           | Mechanism                                                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------ | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Wi-Fi + [LoRa](lora.md)**                                              | ✅ **they do not share a radio**  | Wi-Fi/BLE is 2.4 GHz on the ESP32-S3 die; LoRa is **sub-GHz (868–923 MHz)** on a separate SX1262 module with its own antenna. There is no RF contention between them and no shared peripheral — LoRa is on `SPI3_HOST`, the radio is internal. The only shared resources are CPU time and the power budget |
+| Wi-Fi + BLE                                                              | ⚠ coexistence                    | One 2.4 GHz radio, time-sliced. Standard ESP32-S3 behaviour; enable modem sleep                                                                                                                                                                                                                            |
+| **Wi-Fi + [display](epaper-display.md) refresh + [microSD](microsd.md)** | ⚠ **untested and worth testing** | No pin conflict whatsoever. The contention is GDMA channels, PSRAM bandwidth and the L3B rail during a multi-second refresh. **Nobody has run this combination.** See [`../resources-and-conflicts.md`](../resources-and-conflicts.md)                                                                     |
+| Wi-Fi + [battery](battery-and-charging.md)                               | ⚠ unquantified                   | TX bursts on a 1150 mAh cell with no published current figure                                                                                                                                                                                                                                              |
+| Wi-Fi + [NFC](nfc.md)                                                    | ✅ no RF interaction              | 13.56 MHz vs 2.4 GHz. Both compete for CPU and the single I²C bus, not for spectrum                                                                                                                                                                                                                        |
+| Wi-Fi + [sleep](power-and-sleep.md)                                      | ✅ standard                       | Modem sleep, then the M5PM1 states below it                                                                                                                                                                                                                                                                |
 
 ## 7. Debugging
 
@@ -111,7 +111,7 @@ to diagnose anything — see [`usb-and-serial.md`](usb-and-serial.md).
 (`esp-radio` + `bleps`, `src/app/ble.rs`). Dated 2026-09-04 in its design
 document and described as implemented with a measured figure — **~12–14 s for a
 full screen from a PC** — though it carries no explicit hardware-verified stamp.
-Recorded as *reported working*, not verified.
+Recorded as _reported working_, not verified.
 
 It is worth documenting because it solves three problems this board actually has.
 
@@ -135,9 +135,9 @@ carries text content via `CTRL 11 len crc32 ack_every`, sending UTF-8
 > （Android Chrome が高速書き込みを許可する条件）。bleps は `mtu128`（`Data` の 256B
 > バッファを超えないため）。」
 
-*"The GATT table is hand-assembled to declare **Write-Without-Response (0x04)** on
+_"The GATT table is hand-assembled to declare **Write-Without-Response (0x04)** on
 DATA/CTRL — **the condition under which Android Chrome permits fast writes**.
-`bleps` is set to `mtu128` so as not to exceed `Data`'s 256-byte buffer."*
+`bleps` is set to `mtu128` so as not to exceed `Data`'s 256-byte buffer."_
 
 The first is a browser-compatibility constraint, not a BLE one: **Web Bluetooth
 on Android Chrome only grants fast writes if the characteristic advertises
@@ -148,8 +148,8 @@ Write-Without-Response.** That is the kind of detail that costs a day.
 > 「BLE と NFC タグエミュレーションは 1 コアで競合するため、BLE 接続中は NFC 待受を
 > 止めて BLE を優先する」
 
-*"BLE and NFC tag emulation contend on a single core, so while BLE is connected
-the NFC listen is stopped and BLE is prioritised"* (`tick_light`). During
+_"BLE and NFC tag emulation contend on a single core, so while BLE is connected
+the NFC listen is stopped and BLE is prioritised"_ (`tick_light`). During
 reception everything except the HCI pump is halted.
 
 **This is a real constraint for anyone planning to run both**, and it is not
@@ -162,9 +162,9 @@ Compare [`nfc.md`](nfc.md) and the resource table in
 > 「ヒープ ~155KB に BLE スタック + 受信画像 48KB + 表示中画像 48KB は入らないため、
 > 8KB を超える画像は描画・保存後にヒープから捨て、再描画時にフラッシュから読み直す」
 
-*"A ~155 KB heap cannot hold the BLE stack plus a 48 KB received image plus a
+_"A ~155 KB heap cannot hold the BLE stack plus a 48 KB received image plus a
 48 KB displayed image, so images over 8 KB are dropped from the heap after being
-drawn and saved, and re-read from flash on redraw"* (`draw_plate` / `trim_image`).
+drawn and saved, and re-read from flash on redraw"_ (`draw_plate` / `trim_image`).
 Flash writes split header and data into two writes **to avoid making a copy**.
 
 This is a concrete data point on the recurring PaperMono question of whether
@@ -202,13 +202,13 @@ Image transfer over NFC also exists for small images (**≤ ~630 B**), as an
 
 ## Applicability
 
-| Field | Value |
-|---|---|
-| Hardware revision | **V0.6.2**; identical on C153 and C153-LITE |
-| Framework range | arduino-esp32 3.3.10 · ESP-IDF 5.5.1 |
-| Evidence | Capability: **silicon-level**, plus M5Stack's Wi-Fi spec line. Scan sketch: **read from vendor source** (`app_wifi_scan.cpp`). Everything performance-related: **absent** |
-| Confidence | High that it works (it is stock ESP32-S3); **zero on how well** |
-| Last verified | **2026-09-01** |
+| Field             | Value                                                                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hardware revision | **V0.6.2**; identical on C153 and C153-LITE                                                                                                                               |
+| Framework range   | arduino-esp32 3.3.10 · ESP-IDF 5.5.1                                                                                                                                      |
+| Evidence          | Capability: **silicon-level**, plus M5Stack's Wi-Fi spec line. Scan sketch: **read from vendor source** (`app_wifi_scan.cpp`). Everything performance-related: **absent** |
+| Confidence        | High that it works (it is stock ESP32-S3); **zero on how well**                                                                                                           |
+| Last verified     | **2026-09-01**                                                                                                                                                            |
 
 ## Related
 

@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t-dongle-s3/artifacts/certification/2ASYE-T-DONGLE-S3-rf-exposure-info-2.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-dongle-s3/artifacts/certification/2ASYE-T-DONGLE-S3-rf-exposure-info-2.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 100,039 B (0.10 MiB) |
-| SHA-256 | `63c30902c6cb6a87bda967b28de623d7cecafa0641b6c879862000ef1a700611` |
-| FCC ID | **`2ASYE-T-DONGLE-S3`** |
-| Exhibit type | **RF Exposure Info** |
-| Exhibit title, as filed | RF Exposure Info 2 |
-| FCC document id | 6953256 |
-| Upstream publication date | 2023-11-30 |
-| Grant date | 2023-11-30 |
-| Equipment class | T-Dongle-S3, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN) |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t-dongle-s3/artifacts/certification/2ASYE-T-DONGLE-S3-rf-exposure-info-2.pdf`                                                                            |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-dongle-s3/artifacts/certification/2ASYE-T-DONGLE-S3-rf-exposure-info-2.pdf`                                       |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 100,039 B (0.10 MiB)                                                                                                                                                     |
+| SHA-256                   | `63c30902c6cb6a87bda967b28de623d7cecafa0641b6c879862000ef1a700611`                                                                                                       |
+| FCC ID                    | **`2ASYE-T-DONGLE-S3`**                                                                                                                                                  |
+| Exhibit type              | **RF Exposure Info**                                                                                                                                                     |
+| Exhibit title, as filed   | RF Exposure Info 2                                                                                                                                                       |
+| FCC document id           | 6953256                                                                                                                                                                  |
+| Upstream publication date | 2023-11-30                                                                                                                                                               |
+| Grant date                | 2023-11-30                                                                                                                                                               |
+| Equipment class           | T-Dongle-S3, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN)                                                                                                                              |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

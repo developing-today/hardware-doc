@@ -29,34 +29,34 @@ ESP32-S3 (Stamp-S3A) ── SPI ──▶ M1  Stamp LoRa-1262 Mini ──▶ pin
                                     module pin 5 3V3 ◀── JW5712 buck (no host enable)
 ```
 
-| Element | Part | Record |
-|---|---|---|
-| Module | `Stamp LoRa-1262 Mini`, `M1` | [`components/m5stack/stamp-lora-1262`](../../../../components/m5stack/stamp-lora-1262/README.md) |
-| Radio | **Semtech SX1262** | [`components/semtech/sx1262`](../../../../components/semtech/sx1262/README.md) |
-| Antenna switch control | `PI4IOE5V6408` P0 @ 0x43 | [`components/diodes-incorporated/pi4ioe5v6408`](../../../../components/diodes-incorporated/pi4ioe5v6408/README.md) |
-| 3.3 V rail | `JW5712` | [`components/joulwatt/jw5712`](../../../../components/joulwatt/jw5712/README.md) |
-| Antenna connector | `E4` `SMA-KE` | [`components/generic/rp-sma-and-sma-antenna-connectors`](../../../../components/generic/rp-sma-and-sma-antenna-connectors/README.md) |
+| Element                | Part                         | Record                                                                                                                               |
+| ---------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Module                 | `Stamp LoRa-1262 Mini`, `M1` | [`components/m5stack/stamp-lora-1262`](../../../../components/m5stack/stamp-lora-1262/README.md)                                     |
+| Radio                  | **Semtech SX1262**           | [`components/semtech/sx1262`](../../../../components/semtech/sx1262/README.md)                                                       |
+| Antenna switch control | `PI4IOE5V6408` P0 @ 0x43     | [`components/diodes-incorporated/pi4ioe5v6408`](../../../../components/diodes-incorporated/pi4ioe5v6408/README.md)                   |
+| 3.3 V rail             | `JW5712`                     | [`components/joulwatt/jw5712`](../../../../components/joulwatt/jw5712/README.md)                                                     |
+| Antenna connector      | `E4` `SMA-KE`                | [`components/generic/rp-sma-and-sma-antenna-connectors`](../../../../components/generic/rp-sma-and-sma-antenna-connectors/README.md) |
 
 ## 2. Resources consumed
 
-| Resource | Value | Contention |
-|---|---|---|
-| Host GPIO | **7** — G40, G14, G39 (SPI), G5 (NSS), G6 (BUSY), G4 (DIO1), G3 (NRST) | SPI trio shared with **microSD** (CS = G12) |
-| I²C | `0x43` on G8/G9 | shared with TCA8418 keyboard, BMI270 IMU, ES8311 codec, Grove port |
-| SPI clock | M5Stack examples leave it to RadioLib's default; Meshtastic runs the shared bus with `spiLock` arbitration | |
-| Interrupt | G4, rising edge (RadioLib's `setPacketReceivedAction`) | |
-| 3.3 V budget | `JW5712` sheet annotation `IOUT: 0~0.6 A`; SX1262 TX at +22 dBm is the dominant load | |
+| Resource     | Value                                                                                                      | Contention                                                         |
+| ------------ | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Host GPIO    | **7** — G40, G14, G39 (SPI), G5 (NSS), G6 (BUSY), G4 (DIO1), G3 (NRST)                                     | SPI trio shared with **microSD** (CS = G12)                        |
+| I²C          | `0x43` on G8/G9                                                                                            | shared with TCA8418 keyboard, BMI270 IMU, ES8311 codec, Grove port |
+| SPI clock    | M5Stack examples leave it to RadioLib's default; Meshtastic runs the shared bus with `spiLock` arbitration |                                                                    |
+| Interrupt    | G4, rising edge (RadioLib's `setPacketReceivedAction`)                                                     |                                                                    |
+| 3.3 V budget | `JW5712` sheet annotation `IOUT: 0~0.6 A`; SX1262 TX at +22 dBm is the dominant load                       |                                                                    |
 
 > **The SPI bus is shared with the SD card and this is deliberate upstream.** Meshtastic's
-> `variant.h` comment is explicit: *"SD card slot — shares the SPI bus with the LoRa radio
+> `variant.h` comment is explicit: _"SD card slot — shares the SPI bus with the LoRa radio
 > (separate chip select). The default SPI instance is used; spiLock arbitrates access
-> between radio and SD."* Any firmware that opens the radio on a dedicated bus and the SD
+> between radio and SD."_ Any firmware that opens the radio on a dedicated bus and the SD
 > on another will fight itself. **[SRC]**
 
 ## 3. Bring-up order
 
 Unlike the PaperMono, **there is no host power-enable to sequence** — the JW5712 comes up
-with the host's 5 V (`R1` 10 kΩ pull-up on `ENB`). What *does* have to happen before RF
+with the host's 5 V (`R1` 10 kΩ pull-up on `ENB`). What _does_ have to happen before RF
 works is the antenna switch:
 
 1. Bring up I²C on **G8/G9**.
@@ -70,14 +70,14 @@ Both M5Stack and Meshtastic do the three expander writes in exactly that order. 
 
 ## 4. Software options
 
-| Stack | What it gives you | Where |
-|---|---|---|
-| **RadioLib** (jgromes) | Raw LoRa / (G)FSK point-to-point. What both M5Stack examples use. **MIT** licensed (verified from the repository's licence metadata, 2026-09-04) | `github.com/jgromes/RadioLib`, latest release **7.7.1** (2026-05-31), head `187ef247…` (2026-08-22) |
-| **Meshtastic** | Full mesh firmware with UI, BLE, GNSS, keyboard. **Officially supported upstream** — see §6 | `meshtastic/firmware`, board `m5stack-cardputer-adv` |
-| **MeshCore** | Alternative mesh protocol. Community ports only | §7 of [`../projects-and-community.md`](../projects-and-community.md) |
-| **UiFlow2 / MicroPython** | Block + MicroPython API, `uiflow-micropython.readthedocs.io/en/latest/cap/lora1262.html` | vendor |
-| **LoRaWAN** | **Nothing demonstrated.** RadioLib has a LoRaWAN class that supports SX1262, but no M5Stack example, no community project and no regional-parameters configuration for this board was located | gap **G8** |
-| M5Stack-specific LoRa driver | **Does not exist.** There is no `M5Unit-LoRa`-style library for either Cap; the docs' "Arduino LoRa Driver Library" link points straight at RadioLib | verified by GitHub org search, 0 results |
+| Stack                        | What it gives you                                                                                                                                                                             | Where                                                                                               |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **RadioLib** (jgromes)       | Raw LoRa / (G)FSK point-to-point. What both M5Stack examples use. **MIT** licensed (verified from the repository's licence metadata, 2026-09-04)                                              | `github.com/jgromes/RadioLib`, latest release **7.7.1** (2026-05-31), head `187ef247…` (2026-08-22) |
+| **Meshtastic**               | Full mesh firmware with UI, BLE, GNSS, keyboard. **Officially supported upstream** — see §6                                                                                                   | `meshtastic/firmware`, board `m5stack-cardputer-adv`                                                |
+| **MeshCore**                 | Alternative mesh protocol. Community ports only                                                                                                                                               | §7 of [`../projects-and-community.md`](../projects-and-community.md)                                |
+| **UiFlow2 / MicroPython**    | Block + MicroPython API, `uiflow-micropython.readthedocs.io/en/latest/cap/lora1262.html`                                                                                                      | vendor                                                                                              |
+| **LoRaWAN**                  | **Nothing demonstrated.** RadioLib has a LoRaWAN class that supports SX1262, but no M5Stack example, no community project and no regional-parameters configuration for this board was located | gap **G8**                                                                                          |
+| M5Stack-specific LoRa driver | **Does not exist.** There is no `M5Unit-LoRa`-style library for either Cap; the docs' "Arduino LoRa Driver Library" link points straight at RadioLib                                          | verified by GitHub org search, 0 results                                                            |
 
 ## 5. The vendor's exact radio configuration
 
@@ -128,7 +128,7 @@ void setup() {
 Receive-side helpers in the same guide: `radio.readData()`, `radio.getPacketLength()`,
 `radio.getRSSI()`, `radio.getSNR()`, `radio.getFrequencyError()`.
 
-**Prose on those numbers.** SF12 / BW 125 kHz / CR 4/5 at 868.0 MHz is a *long-range demo*
+**Prose on those numbers.** SF12 / BW 125 kHz / CR 4/5 at 868.0 MHz is a _long-range demo_
 setting: on the order of ~250 bit/s of raw chip rate with airtimes measured in seconds for
 a short payload. It is not a sane default for anything interactive, and in EU 868 the 1 %
 duty-cycle limit will bite quickly at that airtime. `useRegulatorLDO = true` disables the
@@ -138,17 +138,17 @@ firmware makes, and the SX1262 record explains what it costs
 
 ## 6. Meshtastic — officially supported, with the exact provenance
 
-| Fact | Value |
-|---|---|
-| Board target | **`m5stack-cardputer-adv`** (PlatformIO env `[env:m5stack-cardputer-adv]`, `board = m5stack-stamps3`) |
-| Variant directory | [`variants/esp32s3/m5stack_cardputer_adv/`](https://github.com/meshtastic/firmware/tree/master/variants/esp32s3/m5stack_cardputer_adv) — `variant.h` (2 349 B, blob `778d95f200fe116a7a413d47c7276d4193d6c7dc`), `platformio.ini` (1 164 B, blob `a38317e5be3fd62607ad6b06a1f7c7ea176a1657`), `pins_arduino.h` (494 B, blob `12581cde0200a5787d77889d4abe418229cc6952`) |
-| Extra variant code | [`src/platform/extra_variants/m5stack_cardputer_adv/variant.cpp`](https://github.com/meshtastic/firmware/blob/master/src/platform/extra_variants/m5stack_cardputer_adv/variant.cpp) (2 782 B) |
-| Introduced by | PR **[#9540 "Cardputer Kit"](https://github.com/meshtastic/firmware/pull/9540)** by **caveman99**, opened 2026-02-05, **merged 2026-03-06T11:34:41Z**, merge commit **`969aefa551d645e6110be11f330774e15ad9c87d`** |
-| **First release containing it** | **`v2.7.20.6658ec2`, published 2026-03-11T11:43:26Z** (prerelease). Verified with the compare API: `969aefa5…` is **17 commits behind** that tag and **177 commits ahead** of the previous release `v2.7.19.bb3d6d5` (2026-02-11) |
-| Device index | `firmware-2.7.20.6658ec2.json` lists `{"board": "m5stack-cardputer-adv", "platform": "esp32s3"}`; still present in `firmware-2.7.26.54e0d8d.json` |
-| Protobuf hardware model | **`meshtastic_HardwareModel_M5STACK_CARDPUTER_ADV = 112`** (`src/mesh/generated/meshtastic/mesh.pb.h`). Sibling entry `M5STACK_C6L = 111` |
-| Antenna-switch bug + fix | The expander init was **wrong at first**: [PR #10491 "Fix Antenna Switch on Cardputer"](https://github.com/meshtastic/firmware/pull/10491) merged **2026-05-18** (`3261c04afbdc`), followed by **`98e0604edf87`** *"Fix antenna switch initialization logic once more"* on **2026-05-19**. First release with both: **`v2.7.24.472b14c`, 2026-05-23** |
-| Other notable commits | `a4b55bc6f24a` 2026-04-22 moved `variant.cpp` to `extra_variants/`; `163c54877c5b` 2026-03-24 fixed I2S sound; `8d3ad2a1462d` 2026-08-02 removed `board_check` |
+| Fact                            | Value                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Board target                    | **`m5stack-cardputer-adv`** (PlatformIO env `[env:m5stack-cardputer-adv]`, `board = m5stack-stamps3`)                                                                                                                                                                                                                                                                   |
+| Variant directory               | [`variants/esp32s3/m5stack_cardputer_adv/`](https://github.com/meshtastic/firmware/tree/master/variants/esp32s3/m5stack_cardputer_adv) — `variant.h` (2 349 B, blob `778d95f200fe116a7a413d47c7276d4193d6c7dc`), `platformio.ini` (1 164 B, blob `a38317e5be3fd62607ad6b06a1f7c7ea176a1657`), `pins_arduino.h` (494 B, blob `12581cde0200a5787d77889d4abe418229cc6952`) |
+| Extra variant code              | [`src/platform/extra_variants/m5stack_cardputer_adv/variant.cpp`](https://github.com/meshtastic/firmware/blob/master/src/platform/extra_variants/m5stack_cardputer_adv/variant.cpp) (2 782 B)                                                                                                                                                                           |
+| Introduced by                   | PR **[#9540 "Cardputer Kit"](https://github.com/meshtastic/firmware/pull/9540)** by **caveman99**, opened 2026-02-05, **merged 2026-03-06T11:34:41Z**, merge commit **`969aefa551d645e6110be11f330774e15ad9c87d`**                                                                                                                                                      |
+| **First release containing it** | **`v2.7.20.6658ec2`, published 2026-03-11T11:43:26Z** (prerelease). Verified with the compare API: `969aefa5…` is **17 commits behind** that tag and **177 commits ahead** of the previous release `v2.7.19.bb3d6d5` (2026-02-11)                                                                                                                                       |
+| Device index                    | `firmware-2.7.20.6658ec2.json` lists `{"board": "m5stack-cardputer-adv", "platform": "esp32s3"}`; still present in `firmware-2.7.26.54e0d8d.json`                                                                                                                                                                                                                       |
+| Protobuf hardware model         | **`meshtastic_HardwareModel_M5STACK_CARDPUTER_ADV = 112`** (`src/mesh/generated/meshtastic/mesh.pb.h`). Sibling entry `M5STACK_C6L = 111`                                                                                                                                                                                                                               |
+| Antenna-switch bug + fix        | The expander init was **wrong at first**: [PR #10491 "Fix Antenna Switch on Cardputer"](https://github.com/meshtastic/firmware/pull/10491) merged **2026-05-18** (`3261c04afbdc`), followed by **`98e0604edf87`** _"Fix antenna switch initialization logic once more"_ on **2026-05-19**. First release with both: **`v2.7.24.472b14c`, 2026-05-23**                   |
+| Other notable commits           | `a4b55bc6f24a` 2026-04-22 moved `variant.cpp` to `extra_variants/`; `163c54877c5b` 2026-03-24 fixed I2S sound; `8d3ad2a1462d` 2026-08-02 removed `board_check`                                                                                                                                                                                                          |
 
 Radio-relevant `variant.h` lines, verbatim:
 
@@ -184,7 +184,7 @@ pi4ioWrite(bus, PI4IO_REG_OUT_H_IM, 0b00000000);   // P0 not high-Z
 pi4ioWrite(bus, PI4IO_REG_OUT_SET,  0b00000001);   // P0 high
 ```
 
-Its comment says *"PI4IOE5V6408 on the optional Cap LoRa-1262 **(and Cap LoRa868)**"* —
+Its comment says _"PI4IOE5V6408 on the optional Cap LoRa-1262 **(and Cap LoRa868)**"_ —
 which contradicts M5Stack's comparison table, where the U201 has **no** RF-switch control.
 The code probes and degrades gracefully either way, so the discrepancy is inert; it is
 recorded as conflict **G4** in [`../gaps-and-conflicts.md`](../gaps-and-conflicts.md).
@@ -192,30 +192,30 @@ recorded as conflict **G4** in [`../gaps-and-conflicts.md`](../gaps-and-conflict
 ### 6.1 Meshtastic licensing of the Mesh Kit
 
 M5Stack states the **Cardputer Mesh Kit has been officially licensed by Meshtastic**, with
-a registration flow at an "M5 Meshtastic Device registration page", and adds: *"Only
+a registration flow at an "M5 Meshtastic Device registration page", and adds: _"Only
 devices in the Cardputer Mesh Kit set can be registered. Other Cardputer/-Adv devices are
-not eligible."* **[DOC]** So a Cardputer-Adv + separately-bought U214 runs the same
+not eligible."_ **[DOC]** So a Cardputer-Adv + separately-bought U214 runs the same
 firmware but cannot claim the authorised-device mark. See
 [`../../cardputer-mesh-kit/README.md`](../../cardputer-mesh-kit/README.md).
 
 ## 7. Regional bands, antennas and legality — the honest position
 
-| Question | Answer |
-|---|---|
-| Band the SKU claims | **868 – 923 MHz**, one wideband range |
-| Regional variants | **None.** One SKU worldwide |
-| Antenna supplied | **One** 3 dBi 108 mm whip, **868 MHz** |
-| What M5Stack's example uses | **868.0 MHz** hard-coded (EU) |
-| Certification identifier | **None published.** `docs.m5stack.com/en/certification` has no entry for `U214`, `Cap LoRa` or `Cardputer` |
-| Duty-cycle handling | none in any vendor code |
+| Question                    | Answer                                                                                                     |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Band the SKU claims         | **868 – 923 MHz**, one wideband range                                                                      |
+| Regional variants           | **None.** One SKU worldwide                                                                                |
+| Antenna supplied            | **One** 3 dBi 108 mm whip, **868 MHz**                                                                     |
+| What M5Stack's example uses | **868.0 MHz** hard-coded (EU)                                                                              |
+| Certification identifier    | **None published.** `docs.m5stack.com/en/certification` has no entry for `U214`, `Cap LoRa` or `Cardputer` |
+| Duty-cycle handling         | none in any vendor code                                                                                    |
 
 Practical consequence, reported repeatedly by owners: **North-American buyers get an
 868 MHz antenna and have to source a 915 MHz one.** u/Hyena_Triangles, 2026-08-22:
-*"your antennae is 868MHz and for North America you need 915MHz … Edit: new antenna
-worked."* ([r/CardPuter](https://old.reddit.com/r/CardPuter/comments/1vvlcs9/)). Another
+_"your antennae is 868MHz and for North America you need 915MHz … Edit: new antenna
+worked."_ ([r/CardPuter](https://old.reddit.com/r/CardPuter/comments/1vvlcs9/)). Another
 owner in the same thread reports the stock antenna working fine in NA, which is what you
-would expect from a mismatched-but-not-catastrophic whip. u/goattrybe: *"the 868mhz antenna
-will work for 915 btw … just a tiny difference in size"*
+would expect from a mismatched-but-not-catastrophic whip. u/goattrybe: _"the 868mhz antenna
+will work for 915 btw … just a tiny difference in size"_
 ([r/M5Stack, 2026-02-03](https://old.reddit.com/r/M5Stack/comments/1pzazbe/)). **[COM]**
 Three reports across the ~217 threads reviewed; that is enough to say the problem occurs,
 not enough to quantify how often.
@@ -225,13 +225,13 @@ it wrong — see conflict **G1** in [`../gaps-and-conflicts.md`](../gaps-and-con
 
 ## 8. ⚠ The TCXO voltage conflict — the highest-stakes open question here
 
-| Source | `DIO3` TCXO voltage |
-|---|---|
-| M5Stack Arduino example (both Caps) | **3.0 V** |
-| M5Stack PaperMono firmware, same `Stamp LoRa-1262` module family | **3.0 V** |
-| **Meshtastic upstream `variant.h`** | **1.8 V**, plus `TCXO_OPTIONAL` |
+| Source                                                           | `DIO3` TCXO voltage             |
+| ---------------------------------------------------------------- | ------------------------------- |
+| M5Stack Arduino example (both Caps)                              | **3.0 V**                       |
+| M5Stack PaperMono firmware, same `Stamp LoRa-1262` module family | **3.0 V**                       |
+| **Meshtastic upstream `variant.h`**                              | **1.8 V**, plus `TCXO_OPTIONAL` |
 
-On the SX1262, `DIO3` is a *regulated supply output* for a TCXO, not a logic pin, and
+On the SX1262, `DIO3` is a _regulated supply output_ for a TCXO, not a logic pin, and
 setting it wrong is the classic failure that produces a radio which initialises cleanly and
 then never transmits or receives ([`components/semtech/sx1262` §5.2](../../../../components/semtech/sx1262/README.md)).
 Both values are in shipping software and both are reported to work, which means either the
@@ -239,51 +239,51 @@ TCXO tolerates a wide supply or `TCXO_OPTIONAL` is masking the difference by ret
 without TCXO. **No module datasheet exists** to settle it (gap **G2**).
 
 **Guidance:** start from **3.0 V**, because that is the vendor's own number for this exact
-board. If you are cloning Meshtastic's behaviour, use 1.8 V *with* the optional-retry path.
+board. If you are cloning Meshtastic's behaviour, use 1.8 V _with_ the optional-retry path.
 Do not silently change either to `0`.
 
 ## 9. Conflicts and simultaneous use
 
-| Combination | Verdict | Mechanism |
-|---|---|---|
-| LoRa + Wi-Fi/BLE | ✅ different bands, different antennas | sub-GHz SX1262 vs 2.4 GHz ESP32-S3. They share CPU and battery, not spectrum |
-| **LoRa + microSD** | ⚠ **shared SPI bus** | G40/G14/G39 are the SD bus too (`SDCARD_CS` 12). Needs chip-select discipline; Meshtastic uses `spiLock` |
-| LoRa + GNSS (same Cap) | ✅ | GNSS is UART1; different peripheral entirely |
-| LoRa + Grove I²C device | ⚠ | The expander at `0x43` sits on the same bus a Grove sensor joins. Address collisions with `0x43` will break the antenna switch |
-| LoRa + keyboard / IMU / audio | ⚠ I²C bus contention only | TCA8418, BMI270 and ES8311 all live on G8/G9 |
-| LoRa TX + battery | ⚠ unquantified | +22 dBm through a 5 V→3.3 V buck off a 1750 mAh cell. Vendor gives one aggregate number (163.4 mA at 5 V) with no stated conditions |
-| LoRa + deep sleep | ❓ untested | No host power-gate exists; the Cap draws from the host's 5 V rail whenever it is up |
+| Combination                   | Verdict                                | Mechanism                                                                                                                           |
+| ----------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| LoRa + Wi-Fi/BLE              | ✅ different bands, different antennas | sub-GHz SX1262 vs 2.4 GHz ESP32-S3. They share CPU and battery, not spectrum                                                        |
+| **LoRa + microSD**            | ⚠ **shared SPI bus**                  | G40/G14/G39 are the SD bus too (`SDCARD_CS` 12). Needs chip-select discipline; Meshtastic uses `spiLock`                            |
+| LoRa + GNSS (same Cap)        | ✅                                     | GNSS is UART1; different peripheral entirely                                                                                        |
+| LoRa + Grove I²C device       | ⚠                                     | The expander at `0x43` sits on the same bus a Grove sensor joins. Address collisions with `0x43` will break the antenna switch      |
+| LoRa + keyboard / IMU / audio | ⚠ I²C bus contention only             | TCA8418, BMI270 and ES8311 all live on G8/G9                                                                                        |
+| LoRa TX + battery             | ⚠ unquantified                        | +22 dBm through a 5 V→3.3 V buck off a 1750 mAh cell. Vendor gives one aggregate number (163.4 mA at 5 V) with no stated conditions |
+| LoRa + deep sleep             | ❓ untested                            | No host power-gate exists; the Cap draws from the host's 5 V rail whenever it is up                                                 |
 
 ## 10. Debugging
 
-| Symptom | First thing to check |
-|---|---|
-| `radio.begin()` returns an error | Wrong pin order in `new Module(...)` — it is **NSS, DIO1, RST, BUSY** = 5, 4, 3, 6 |
-| Initialises but nothing is heard, nothing gets through | **Antenna switch not set** (expander `0x43`, P0 high) — §3. Then the TCXO voltage — §8 |
-| Works at 1 m, dead at 50 m | Wrong-band antenna (868 whip on 915 MHz), or the RP-SMA/SMA adapter is not making contact |
-| Radio fine, "GPS not found" | Different subsystem — [`gnss.md` §6](gnss.md) |
-| Works in one firmware, not another | A recurring **launcher/state** problem, not the radio: several owners traced 2026-08 breakage to M5Launcher 2.8.0 and fixed it by reflashing an earlier launcher ([r/CardPuter 2026-08-28](https://old.reddit.com/r/CardPuter/comments/1w0gv7y/)) |
-| SD card corrupts while the radio is busy | SPI arbitration — §2 |
+| Symptom                                                | First thing to check                                                                                                                                                                                                                              |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `radio.begin()` returns an error                       | Wrong pin order in `new Module(...)` — it is **NSS, DIO1, RST, BUSY** = 5, 4, 3, 6                                                                                                                                                                |
+| Initialises but nothing is heard, nothing gets through | **Antenna switch not set** (expander `0x43`, P0 high) — §3. Then the TCXO voltage — §8                                                                                                                                                            |
+| Works at 1 m, dead at 50 m                             | Wrong-band antenna (868 whip on 915 MHz), or the RP-SMA/SMA adapter is not making contact                                                                                                                                                         |
+| Radio fine, "GPS not found"                            | Different subsystem — [`gnss.md` §6](gnss.md)                                                                                                                                                                                                     |
+| Works in one firmware, not another                     | A recurring **launcher/state** problem, not the radio: several owners traced 2026-08 breakage to M5Launcher 2.8.0 and fixed it by reflashing an earlier launcher ([r/CardPuter 2026-08-28](https://old.reddit.com/r/CardPuter/comments/1w0gv7y/)) |
+| SD card corrupts while the radio is busy               | SPI arbitration — §2                                                                                                                                                                                                                              |
 
-## 11. Porting checklist — what it takes to add SX1262 LoRa to *other* firmware
+## 11. Porting checklist — what it takes to add SX1262 LoRa to _other_ firmware
 
 Written for the wider project's goal of adding LoRa to e-ink reader firmware
 (CrossPoint Reader / FreeInk). Compare with the PaperMono's arrangement in
 [`devices/m5stack/papermono/features/lora.md`](../../papermono/features/lora.md), which is
-the *same radio module family* wired very differently — reading the two side by side is the
+the _same radio module family_ wired very differently — reading the two side by side is the
 fastest way to see which parts are the chip's and which are the board's.
 
 **Minimum hardware resources an SX1262 needs from a host:**
 
-| Resource | Count | Negotiable? |
-|---|---|---|
-| SPI (SCK/MOSI/MISO) | 3 | Shareable with other SPI devices if you arbitrate chip-selects |
-| Chip select (`NSS`) | 1 | No |
-| `BUSY` | 1 | **No.** It is a mandatory handshake, not a status LED. Polling SPI without it loses commands |
-| `DIO1` interrupt | 1 | Strongly recommended; polling works but wastes power |
-| `NRST` | 1 | Can be omitted (`RADIOLIB_NC`) *only* if something else resets the module — PaperMono routes it through an I²C expander |
-| Antenna/RF switch control | 0–1 | **Board-specific.** Cap LoRa-1262 needs one I²C write; PaperMono needs a different expander pin; Cap LoRa868 needs nothing |
-| 3.3 V at TX current | — | Budget for +22 dBm; SX1262 `setCurrentLimit()` caps at 140 mA |
+| Resource                  | Count | Negotiable?                                                                                                                |
+| ------------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------- |
+| SPI (SCK/MOSI/MISO)       | 3     | Shareable with other SPI devices if you arbitrate chip-selects                                                             |
+| Chip select (`NSS`)       | 1     | No                                                                                                                         |
+| `BUSY`                    | 1     | **No.** It is a mandatory handshake, not a status LED. Polling SPI without it loses commands                               |
+| `DIO1` interrupt          | 1     | Strongly recommended; polling works but wastes power                                                                       |
+| `NRST`                    | 1     | Can be omitted (`RADIOLIB_NC`) _only_ if something else resets the module — PaperMono routes it through an I²C expander    |
+| Antenna/RF switch control | 0–1   | **Board-specific.** Cap LoRa-1262 needs one I²C write; PaperMono needs a different expander pin; Cap LoRa868 needs nothing |
+| 3.3 V at TX current       | —     | Budget for +22 dBm; SX1262 `setCurrentLimit()` caps at 140 mA                                                              |
 
 **Minimum software:**
 
@@ -299,21 +299,21 @@ fastest way to see which parts are the chip's and which are the board's.
    examples do not call it** — one more reason not to copy a config across boards.
 5. Board-specific: whatever pin turns the external antenna switch on.
 
-**What is *not* portable between these boards, despite the same radio:**
+**What is _not_ portable between these boards, despite the same radio:**
 
-| Aspect | Cap LoRa-1262 | PaperMono |
-|---|---|---|
-| Reset | host GPIO G3 | I²C expander `M5IOE1` IO10 |
-| Antenna switch | I²C expander `PI4IOE5V6408` P0 @ 0x43 | I²C expander `M5IOE1` IO2 |
-| Rail enable | none (always on) | `M5PM1` G2 gates `3V3_L2_LoRa` |
-| SPI host | shared with microSD | dedicated (display is on a separate host) |
-| `setDio2AsRfSwitch` | not called in the vendor example | `true` |
-| TCXO | 3.0 V (vendor) / 1.8 V (Meshtastic) | 3.0 V |
-| Antenna | external SMA + rubber duck | built-in FPC |
+| Aspect              | Cap LoRa-1262                         | PaperMono                                 |
+| ------------------- | ------------------------------------- | ----------------------------------------- |
+| Reset               | host GPIO G3                          | I²C expander `M5IOE1` IO10                |
+| Antenna switch      | I²C expander `PI4IOE5V6408` P0 @ 0x43 | I²C expander `M5IOE1` IO2                 |
+| Rail enable         | none (always on)                      | `M5PM1` G2 gates `3V3_L2_LoRa`            |
+| SPI host            | shared with microSD                   | dedicated (display is on a separate host) |
+| `setDio2AsRfSwitch` | not called in the vendor example      | `true`                                    |
+| TCXO                | 3.0 V (vendor) / 1.8 V (Meshtastic)   | 3.0 V                                     |
+| Antenna             | external SMA + rubber duck            | built-in FPC                              |
 
 **If you want mesh networking rather than raw packets**, do not write it yourself: the
 Meshtastic variant above is 3 small files plus one `variant.cpp`, and the whole
-board-support delta for a new board is roughly *that* much work. The expensive part of
+board-support delta for a new board is roughly _that_ much work. The expensive part of
 Meshtastic is the UI/display/input integration, not the radio.
 
 ## 12. Unresolved
@@ -329,10 +329,10 @@ Meshtastic is the UI/display/input integration, not the radio.
 
 ## Applicability
 
-| Field | Value |
-|---|---|
-| Hardware | Cap **U214**, schematic **V1.1 / 2025-10-29**, on **Cardputer-Adv** (also claimed for CardputerZero) |
-| Firmware range | RadioLib ≥ 7.x · Meshtastic ≥ **2.7.20** (antenna-switch fix from **2.7.24**) · M5Unified with `PI4IOE5V6408_Class` |
-| Evidence | Pin map: **schematic + vendor pin-map + upstream variant.h, three-way cross-confirmed**. Radio parameters: **read from vendor source**, `executed-success`. TCXO: **conflicting primary sources**. RF performance: **none** |
-| Confidence | High on wiring and software configuration; **none on RF performance or on legality in any region** |
-| Last verified | **2026-09-04** |
+| Field          | Value                                                                                                                                                                                                                       |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hardware       | Cap **U214**, schematic **V1.1 / 2025-10-29**, on **Cardputer-Adv** (also claimed for CardputerZero)                                                                                                                        |
+| Firmware range | RadioLib ≥ 7.x · Meshtastic ≥ **2.7.20** (antenna-switch fix from **2.7.24**) · M5Unified with `PI4IOE5V6408_Class`                                                                                                         |
+| Evidence       | Pin map: **schematic + vendor pin-map + upstream variant.h, three-way cross-confirmed**. Radio parameters: **read from vendor source**, `executed-success`. TCXO: **conflicting primary sources**. RF performance: **none** |
+| Confidence     | High on wiring and software configuration; **none on RF performance or on legality in any region**                                                                                                                          |
+| Last verified  | **2026-09-04**                                                                                                                                                                                                              |

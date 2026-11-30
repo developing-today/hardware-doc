@@ -10,7 +10,7 @@
 Exactly one line of evidence:
 
 > 类似TP4056的电池管理芯片
-> *"a battery-management chip similar to the TP4056"*
+> _"a battery-management chip similar to the TP4056"_
 > — [`sunwoods/Xteink-X3`](https://github.com/sunwoods/Xteink-X3) BOM, firsthand teardown
 
 **The author explicitly wrote "similar to", not "is".** This record preserves that
@@ -35,15 +35,15 @@ the teardown author phrased it that way.
 
 ## Why the missing status line is interesting
 
-The X3 has the family's best battery *gauge*
+The X3 has the family's best battery _gauge_
 ([BQ27220](../../../texas-instruments/bq27220/README.md)) and, apparently, **no
-charge-state signal at all**. The BQ27220 *can* report charge/discharge direction
+charge-state signal at all**. The BQ27220 _can_ report charge/discharge direction
 through its flags register — which no Xteink firmware reads — so the stock
 firmware may derive charging state from the gauge rather than a GPIO. **Not
 established.**
 
 Note also the physical evidence that a charge indicator exists: an owner
-describes *"the XTEINK where the **led glows red while charging**"* on the back of
+describes _"the XTEINK where the **led glows red while charging**"_ on the back of
 the device ([r/XTEINK `1vkuhbi`](https://old.reddit.com/r/XTEINK/comments/1vkuhbi/),
 2026-08-10, firsthand). A TP4056-class part drives exactly such an LED from its
 `CHRG` pin **without host involvement** — which would explain both the LED and the
@@ -54,7 +54,7 @@ That is a coherent hypothesis, and it is **not** confirmed.
 ## What would resolve it
 
 A legible top-marking photograph. The archived teardown includes chip close-ups
-explicitly captioned *"at an angle to better read the chip labels"* —
+explicitly captioned _"at an angle to better read the chip labels"_ —
 **not examined at full resolution.**
 See [`devices/xteink/x3/media.md`](../../../../devices/xteink/x3/media.md).
 

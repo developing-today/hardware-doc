@@ -7,23 +7,23 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/nicolai-electronics/tanmatsu/artifacts/keebdeck-basic/mechanical/keebdeck_basic_faceplate.step` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/nicolai-electronics/tanmatsu/artifacts/keebdeck-basic/mechanical/keebdeck_basic_faceplate.step` |
-| Type | file |
-| Size | 2,846,452 B (2.71 MiB) |
-| SHA-256 | `ace479c86502fb49bd9489c7d70ad03472b33730458d6d11d65f69ec46c2668d` |
-| Last modified (mtime) | 2026-08-26 15:16:56Z |
-| Upstream repository | solderparty/keebdeck_basic_hw |
-| Commit | `2b537ce5fef3da50b016c18ca66aac520af5abd1` |
-| Tag / release | `rev1.1` |
-| Author / committer | arturo182 <github@solder.party> |
-| Commit date | 2025-11-08T06:10:37+01:00 |
-| Retrieved | 2026-08-26 |
-| License | CERN-OHL v1.2 |
-| Path within upstream repo | `keebdeck_basic_faceplate.step` |
-| Difficulty to re-obtain | easy - public GitHub repository |
+| Field                     | Value                                                                                                                                         |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original repo path        | `devices/nicolai-electronics/tanmatsu/artifacts/keebdeck-basic/mechanical/keebdeck_basic_faceplate.step`                                      |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/nicolai-electronics/tanmatsu/artifacts/keebdeck-basic/mechanical/keebdeck_basic_faceplate.step` |
+| Type                      | file                                                                                                                                          |
+| Size                      | 2,846,452 B (2.71 MiB)                                                                                                                        |
+| SHA-256                   | `ace479c86502fb49bd9489c7d70ad03472b33730458d6d11d65f69ec46c2668d`                                                                            |
+| Last modified (mtime)     | 2026-08-26 15:16:56Z                                                                                                                          |
+| Upstream repository       | solderparty/keebdeck_basic_hw                                                                                                                 |
+| Commit                    | `2b537ce5fef3da50b016c18ca66aac520af5abd1`                                                                                                    |
+| Tag / release             | `rev1.1`                                                                                                                                      |
+| Author / committer        | arturo182 <github@solder.party>                                                                                                               |
+| Commit date               | 2025-11-08T06:10:37+01:00                                                                                                                     |
+| Retrieved                 | 2026-08-26                                                                                                                                    |
+| License                   | CERN-OHL v1.2                                                                                                                                 |
+| Path within upstream repo | `keebdeck_basic_faceplate.step`                                                                                                               |
+| Difficulty to re-obtain   | easy - public GitHub repository                                                                                                               |
 
 ## How to get it back
 
@@ -63,4 +63,3 @@ echo "ace479c86502fb49bd9489c7d70ad03472b33730458d6d11d65f69ec46c2668d  keebdeck
 If every URL above is dead, try the Wayback Machine:
 
     https://web.archive.org/web/2/https://raw.githubusercontent.com/solderparty/keebdeck_basic_hw/2b537ce5fef3da50b016c18ca66aac520af5abd1/keebdeck_basic_faceplate.step
-

@@ -10,13 +10,13 @@ The 3.3 V regulator of the **LilyGO T-Display-S3**, designator `U7`.
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Schematic part string | **`AP2112K-3.3V(RT9013)`** | designator/part text `OUT 5 U7 AP2112K-3.3V(RT9013)` recovered from `T_Display_S3.pdf` @ `ec889e7` |
-| Pins shown | `IN 1`, `GND 2`, `EN 3`, `NC 4`, `OUT 5` | same |
-| Alternate part | **RT9013** (Richtek), named in parentheses on the sheet | same |
-| Datasheet | **not retrieved by this pass.** Diodes Inc. publishes AP2112 openly at `diodes.com`; acquisition is straightforward and simply was not done | — |
-| Local artifact | **none** | — |
+| Property              | Value                                                                                                                                       | Evidence                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Schematic part string | **`AP2112K-3.3V(RT9013)`**                                                                                                                  | designator/part text `OUT 5 U7 AP2112K-3.3V(RT9013)` recovered from `T_Display_S3.pdf` @ `ec889e7` |
+| Pins shown            | `IN 1`, `GND 2`, `EN 3`, `NC 4`, `OUT 5`                                                                                                    | same                                                                                               |
+| Alternate part        | **RT9013** (Richtek), named in parentheses on the sheet                                                                                     | same                                                                                               |
+| Datasheet             | **not retrieved by this pass.** Diodes Inc. publishes AP2112 openly at `diodes.com`; acquisition is straightforward and simply was not done | —                                                                                                  |
+| Local artifact        | **none**                                                                                                                                    | —                                                                                                  |
 
 **The parenthesised `(RT9013)` is the interesting part.** It is LilyGO explicitly declaring a
 **second source**: AP2112K-3.3 and RT9013-33 are pin-compatible SOT-23-5 3.3 V LDOs from
@@ -25,7 +25,7 @@ by design rather than by drift — a rare case where LilyGO documented an altern
 
 Practical difference between the two: AP2112K is rated **600 mA**, RT9013 **500 mA**. Both
 comfortably exceed the ESP32-S3's needs, but if you are budgeting the header's 3V rail against
-the vendor's stated **100 mA** limit, note that the limit is a *board* figure, not the LDO's.
+the vendor's stated **100 mA** limit, note that the limit is a _board_ figure, not the LDO's.
 
 ## 2. Board integration
 
@@ -52,6 +52,7 @@ only its designators.
 ## 4. Used by
 
 ### LilyGO T-Display-S3 / T-Display-S3 Touch — designator `U7`
+
 → [`devices/lilygo/t-display-s3`](../../../devices/lilygo/t-display-s3/README.md)
 
 Sole 3.3 V regulator. Its output is unswitched to the SoC and switched via GPIO15 to

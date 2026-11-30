@@ -1,20 +1,19 @@
 # Cardputer ADV — IMU
 
-> **Question:** *"How do I read motion on a Cardputer ADV?"*
-> **ADV only.** v1.0 and v1.1 have no IMU at all. Verified **2026-09-04**.
+> **Question:** _"How do I read motion on a Cardputer ADV?"_ > **ADV only.** v1.0 and v1.1 have no IMU at all. Verified **2026-09-04**.
 
 ## Hardware
 
 **Bosch BMI270**, 6-axis (3-axis accelerometer + 3-axis gyroscope), designator **U7** on
 schematic sheet 3, on the **internal** I²C bus.
 
-| Property | Value | Evidence |
-|---|---|---|
-| Bus | internal I²C — SDA **G8**, SCL **G9** | docs PinMap; schematic U7 pins 14 (`SDX`) and 13 (`SCX`) |
-| Address | **`0x69`** | the schematic prints **"7-bit Address 69H"** beside U7; R43 3.3 kΩ pulls `SDO` high |
-| Interrupts | `INT1` (pin 4) and `INT2` (pin 9) present on the symbol; **neither traced to a GPIO** | schematic |
-| Aux interface | `ASDX`/`ASCX`/`OSDO`/`OCSB` present (BMI270 auxiliary I²C for a magnetometer) — **no magnetometer fitted** | designator census of sheet 3 |
-| Decoupling | C25 10 µF/10 V, C27 100 nF, FB7 120 Ω/MB ferrite on `VDD` | schematic |
+| Property      | Value                                                                                                      | Evidence                                                                            |
+| ------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Bus           | internal I²C — SDA **G8**, SCL **G9**                                                                      | docs PinMap; schematic U7 pins 14 (`SDX`) and 13 (`SCX`)                            |
+| Address       | **`0x69`**                                                                                                 | the schematic prints **"7-bit Address 69H"** beside U7; R43 3.3 kΩ pulls `SDO` high |
+| Interrupts    | `INT1` (pin 4) and `INT2` (pin 9) present on the symbol; **neither traced to a GPIO**                      | schematic                                                                           |
+| Aux interface | `ASDX`/`ASCX`/`OSDO`/`OCSB` present (BMI270 auxiliary I²C for a magnetometer) — **no magnetometer fitted** | designator census of sheet 3                                                        |
+| Decoupling    | C25 10 µF/10 V, C27 100 nF, FB7 120 Ω/MB ferrite on `VDD`                                                  | schematic                                                                           |
 
 Component record: [`bosch-sensortec/bmi270`](../../../../components/bosch-sensortec/bmi270/README.md).
 
@@ -49,11 +48,11 @@ v1.0/v1.1 the same row is `255, 255` — there is no internal bus to probe.
 
 ## Alternatives
 
-| Approach | Notes |
-|---|---|
-| `M5Unified` `M5.Imu` | default; abstracts BMI270 vs other parts |
+| Approach                          | Notes                                                             |
+| --------------------------------- | ----------------------------------------------------------------- |
+| `M5Unified` `M5.Imu`              | default; abstracts BMI270 vs other parts                          |
 | `BoschSensortec/BMI270_SensorAPI` | full feature set — step counter, wrist gestures, any-motion, FIFO |
-| `M5Cardputer-UserDemo` `app_imu` | M5Stack's own ESP-IDF demo app, on the `CardputerADV` branch |
+| `M5Cardputer-UserDemo` `app_imu`  | M5Stack's own ESP-IDF demo app, on the `CardputerADV` branch      |
 
 The BMI270 needs a ~8 KB configuration blob uploaded at init; every driver does this, and it is
 why first `begin()` is slow. Do not be surprised by a ~100 ms init.
@@ -63,21 +62,21 @@ why first `begin()` is slow. Do not be surprised by a ~100 ms init.
 `INT1`/`INT2` are on the symbol but were not traced to any GPIO, and no vendor document or
 driver references a BMI270 interrupt pin on this board. That means:
 
-* **No motion-wake.** You cannot use the IMU to bring the ESP32-S3 out of deep sleep.
-* Everything is polled, so sample rate is bounded by your loop and by bus contention with the
+- **No motion-wake.** You cannot use the IMU to bring the ESP32-S3 out of deep sleep.
+- Everything is polled, so sample rate is bounded by your loop and by bus contention with the
   keyboard scanner and the codec.
 
-Stated as *not established* rather than *absent*: the sheet-3 pin table shows the names but the
+Stated as _not established_ rather than _absent_: the sheet-3 pin table shows the names but the
 band-based text extraction did not resolve their nets, and there is no page render at
 sufficient resolution in this pass to be certain. Recorded in
 [`../gaps-and-conflicts.md`](../gaps-and-conflicts.md).
 
 ## Resources and conflicts
 
-| Resource | Used |
-|---|---|
+| Resource                       | Used                                      |
+| ------------------------------ | ----------------------------------------- |
 | I²C `0x69` on the internal bus | shared with TCA8418 `0x34`, ES8311 `0x18` |
-| GPIO | none exclusively |
+| GPIO                           | none exclusively                          |
 
 High-rate IMU polling competes with keyboard event latency on the same bus. Nothing has been
 measured; treat "1 kHz IMU + responsive keyboard" as unproven.

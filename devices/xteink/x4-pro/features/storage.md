@@ -5,11 +5,11 @@
 
 ## Capability summary
 
-| Signal | GPIO |
-|---|---:|
-| CLK | **41** |
-| CMD | **42** |
-| DAT0 | **40** |
+| Signal       |                   GPIO |
+| ------------ | ---------------------: |
+| CLK          |                 **41** |
+| CMD          |                 **42** |
+| DAT0         |                 **40** |
 | power enable | **5** — **ACTIVE-LOW** |
 
 Slot 1, 1-bit, internal pull-ups, 40 MHz. DAT1/2/3 unused.
@@ -30,7 +30,7 @@ From the OEM `mountSD`, reproduced in `SdmmcBlockDevice::begin`:
 1. **Power-cycle GPIO5 and retry the WHOLE mount.** Before each attempt, pulse
    GPIO5 HIGH (80 ms) → LOW (120 ms), then run `sdmmc_card_init` **and a real
    sector-0 read**.
-   *Why:* retrying only `card_init` leaves SdFat's first, un-retried block read to
+   _Why:_ retrying only `card_init` leaves SdFat's first, un-retried block read to
    hit a still-marginal data path and fail with
    `sdmmc_read_sectors_dma … 0x107`. Validating a real read before publishing the
    card means the retry actually covers block I/O.
@@ -51,13 +51,13 @@ The enable is active-LOW, so the sleep path drives GPIO5 **HIGH** to cut the car
 
 ## Pitfalls
 
-| Symptom | Cause |
-|---|---|
-| Card silent to CMD0 | You are trying SPI mode. Use SDMMC |
-| Every read fails `0x107` | GPIO5 held HIGH |
+| Symptom                      | Cause                                         |
+| ---------------------------- | --------------------------------------------- |
+| Card silent to CMD0          | You are trying SPI mode. Use SDMMC            |
+| Every read fails `0x107`     | GPIO5 held HIGH                               |
 | First read after mount fails | Retrying `card_init` only, not the full mount |
-| Mounts but data corrupt | Missing the DMA bounce buffer |
+| Mounts but data corrupt      | Missing the DMA bounce buffer                 |
 
 ## Status
 
-`hardware-confirmed` — *"CONFIRMED WORKING on hardware."*
+`hardware-confirmed` — _"CONFIRMED WORKING on hardware."_

@@ -4,14 +4,14 @@ Source: **`Nicolai-Electronics/tanmatsu-hardware`** @ `640805dd` (2026-02-25). L
 **CERN-OHL-P** (`LICENSE-CERN-OHL-P`); branding, logos and artwork are **explicitly excluded** and
 remain all-rights-reserved. Cloned 2026-08-24.
 
-| Path | Added | Contents |
-|---|---|---|
-| `tanmatsu-schematic.pdf` | 2026-08-24 | Exported schematic, 1 153 359 B |
-| `kicad/` | 2026-08-24 | 11 schematic sheets, `tanmatsu.kicad_pcb`, `tanmatsu.kicad_pro` |
-| `kicad/library/` | **2026-09-20** | **75 custom symbols and footprints** — see below |
-| `kicad/fp-lib-table`, `kicad/sym-lib-table` | **2026-09-20** | Library tables the project needs to resolve `library/` |
-| `design/` | **2026-09-20** | Board outline and the coprocessor latch-circuit figure |
-| `hardware-repo-README.md`, `LICENSE-CERN-OHL-P` | 2026-08-24 | Upstream README and licence |
+| Path                                            | Added          | Contents                                                        |
+| ----------------------------------------------- | -------------- | --------------------------------------------------------------- |
+| `tanmatsu-schematic.pdf`                        | 2026-08-24     | Exported schematic, 1 153 359 B                                 |
+| `kicad/`                                        | 2026-08-24     | 11 schematic sheets, `tanmatsu.kicad_pcb`, `tanmatsu.kicad_pro` |
+| `kicad/library/`                                | **2026-09-20** | **75 custom symbols and footprints** — see below                |
+| `kicad/fp-lib-table`, `kicad/sym-lib-table`     | **2026-09-20** | Library tables the project needs to resolve `library/`          |
+| `design/`                                       | **2026-09-20** | Board outline and the coprocessor latch-circuit figure          |
+| `hardware-repo-README.md`, `LICENSE-CERN-OHL-P` | 2026-08-24     | Upstream README and licence                                     |
 
 ## Why `library/` was added
 
@@ -44,11 +44,11 @@ prunable), `fabrication.kicad_jobset`, `fabrication-toolkit-options.json` and `.
 
 ## `design/`
 
-| File | Bytes | What it is |
-|---|---:|---|
-| `board.kicad_mod` | 559 105 | **Mainboard outline as a KiCad footprint** — what an add-on or front-panel designer imports to get the board shape and connector placement right |
-| `board.svg` | 83 622 | Same outline, vector |
-| `board_case.svg` | 92 166 | Outline with case |
+| File                            |   Bytes | What it is                                                                                                                                                                                    |
+| ------------------------------- | ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `board.kicad_mod`               | 559 105 | **Mainboard outline as a KiCad footprint** — what an add-on or front-panel designer imports to get the board shape and connector placement right                                              |
+| `board.svg`                     |  83 622 | Same outline, vector                                                                                                                                                                          |
+| `board_case.svg`                |  92 166 | Outline with case                                                                                                                                                                             |
 | `coprocessor-latch-circuit.png` | 204 175 | Upstream `latch.png` — the circuit letting the always-on CH32V203 power the whole device up by emulating a power-button press. Renamed from `latch.png`, which said nothing about its subject |
 
 The latch figure is the visual source for the architecture claim in
@@ -64,10 +64,10 @@ because it affects how those artifacts verify.
 [`../production/bom.csv`](../production/bom.csv) and
 [`../production/positions.csv`](../production/positions.csv) are **not byte-identical to upstream**:
 
-| File | Upstream SHA-256 | Repository SHA-256 | Δ bytes |
-|---|---|---|---:|
-| `bom.csv` | `1e2329e4b4aa9467…` | `db385cd1ca78c0ea…` | −85 |
-| `positions.csv` | `a71154b38a4d7c8d…` | `9540faff84265154…` | −333 |
+| File            | Upstream SHA-256    | Repository SHA-256  | Δ bytes |
+| --------------- | ------------------- | ------------------- | ------: |
+| `bom.csv`       | `1e2329e4b4aa9467…` | `db385cd1ca78c0ea…` |     −85 |
+| `positions.csv` | `a71154b38a4d7c8d…` | `9540faff84265154…` |    −333 |
 
 The upstream files use **CRLF**; the repository copies use **LF**. The deltas are exactly one byte
 per line (85 lines, 333 lines). Stripping `\r` from the upstream copies reproduces the repository

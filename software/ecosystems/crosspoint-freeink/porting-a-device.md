@@ -31,6 +31,7 @@ Support landed in `crosspoint-reader@bbca4886` — "feat: Add support for x4pro 
 devices (#2983)", 2026-08-15, Justin Mitchell.
 
 **The real open questions for PaperMono are therefore not "can it be ported" but:**
+
 1. ~~**Partial/windowed refresh is incomplete upstream.**~~ **Resolved 2026-09-20 —
    it is complete upstream.** `MagicCube/free-ink-on-paper-mono` carries
    `patches/freeink-paper-mono-window-refresh.patch`, adding RAM window addressing
@@ -77,18 +78,18 @@ The documented procedure is `freeink-sdk/README.md:789-814`, summarised:
 
 ### What that costs in practice — three measured examples (`executed-success`)
 
-**(a) Xteink X4 Classic** — new device, *existing* board, *existing* drivers.
+**(a) Xteink X4 Classic** — new device, _existing_ board, _existing_ drivers.
 `freeink-sdk@8eb982d`, **7 files, +295 / −30**:
 
-| File | Why |
-|---|---|
-| `libs/hardware/BoardConfig/include/BoardConfig.h` | +141 — the profile, flag, capability rows |
-| `docs/xteink-x4c-support.md` | +103 — new device doc (expected, not optional in practice) |
-| `platformio.sample.ini` | +21 — sample env |
-| `libs/hardware/XteinkDetect/src/XteinkDetect.cpp` | +29 — detection |
-| `libs/display/.../driver/Uc8279X4Driver.cpp` | +17 — controller variant handling |
-| `libs/hardware/SDCardManager/src/SdmmcBlockDevice.cpp` | +8 — SDMMC quirk |
-| `README.md` | +6 — device table row |
+| File                                                   | Why                                                        |
+| ------------------------------------------------------ | ---------------------------------------------------------- |
+| `libs/hardware/BoardConfig/include/BoardConfig.h`      | +141 — the profile, flag, capability rows                  |
+| `docs/xteink-x4c-support.md`                           | +103 — new device doc (expected, not optional in practice) |
+| `platformio.sample.ini`                                | +21 — sample env                                           |
+| `libs/hardware/XteinkDetect/src/XteinkDetect.cpp`      | +29 — detection                                            |
+| `libs/display/.../driver/Uc8279X4Driver.cpp`           | +17 — controller variant handling                          |
+| `libs/hardware/SDCardManager/src/SdmmcBlockDevice.cpp` | +8 — SDMMC quirk                                           |
+| `README.md`                                            | +6 — device table row                                      |
 
 **(b) M5Stack PaperS3** — new device reusing the LovyanGFX driver, but needing its own
 board-support library. `freeink-sdk@d0c81dcd`, **10 files, +397 / −18**: the four above plus
@@ -97,7 +98,7 @@ a whole new `libs/hardware/BoardPaperS3/` (`library.json`, `include/BoardPaperS3
 `+22` in `LgfxEpdDriver.cpp`.
 
 **(c) OnePage** — new device **and a new MCU family** (ESP32-C61).
-`freeink-sdk@3e5aff1`, **8 files, +245 / −20**, and note it touched four *managers*:
+`freeink-sdk@3e5aff1`, **8 files, +245 / −20**, and note it touched four _managers_:
 `BoardConfig.h` (+74), `InputManager.cpp` (+40, a new `InputStyle::OnePageAdcLadder`),
 `BatteryMonitor.cpp` (+13, charge-pause sampling), `SDCardManager.cpp` (+10, rail settle +
 retry), `PowerManager.cpp` (+3, C61 deep-sleep guard), plus docs, README and sample ini.
@@ -106,16 +107,16 @@ by non-maintainers.
 
 ### The canonical SDK porting file set
 
-| Always | Usually | Only if… |
-|---|---|---|
-| `libs/hardware/BoardConfig/include/BoardConfig.h` — device flag, MCU-family row, capability rows, `BoardProfile`, `selectDevice` case | `docs/<device>-support.md` | new controller → `libs/display/FreeInkDisplay/src/driver/<New>Driver.{h,cpp}` + `FREEINK_DRIVER_*` |
-| `platformio.sample.ini` — sample env | `README.md` — device table + a support section | complex power/reset → `libs/hardware/BoardConfig/include/<Device>Board.h` (+ PMIC/expander headers) |
-| | | new board-support lib → `libs/hardware/Board<Name>/{library.json,include/,src/}` |
-| | | new input topology → `libs/hardware/InputManager/src/InputManager.cpp` |
-| | | non-standard battery → `libs/hardware/BatteryMonitor/src/BatteryMonitor.cpp` |
-| | | SD quirks → `libs/hardware/SDCardManager/src/{SDCardManager,SdmmcBlockDevice}.cpp` |
-| | | new MCU family → `libs/hardware/PowerManager/src/PowerManager.cpp` + `FREEINK_MCU_*` |
-| | | external display lib → per-env `lib_deps` + `#include` inside the driver's `#if` guard |
+| Always                                                                                                                                | Usually                                        | Only if…                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `libs/hardware/BoardConfig/include/BoardConfig.h` — device flag, MCU-family row, capability rows, `BoardProfile`, `selectDevice` case | `docs/<device>-support.md`                     | new controller → `libs/display/FreeInkDisplay/src/driver/<New>Driver.{h,cpp}` + `FREEINK_DRIVER_*`  |
+| `platformio.sample.ini` — sample env                                                                                                  | `README.md` — device table + a support section | complex power/reset → `libs/hardware/BoardConfig/include/<Device>Board.h` (+ PMIC/expander headers) |
+|                                                                                                                                       |                                                | new board-support lib → `libs/hardware/Board<Name>/{library.json,include/,src/}`                    |
+|                                                                                                                                       |                                                | new input topology → `libs/hardware/InputManager/src/InputManager.cpp`                              |
+|                                                                                                                                       |                                                | non-standard battery → `libs/hardware/BatteryMonitor/src/BatteryMonitor.cpp`                        |
+|                                                                                                                                       |                                                | SD quirks → `libs/hardware/SDCardManager/src/{SDCardManager,SdmmcBlockDevice}.cpp`                  |
+|                                                                                                                                       |                                                | new MCU family → `libs/hardware/PowerManager/src/PowerManager.cpp` + `FREEINK_MCU_*`                |
+|                                                                                                                                       |                                                | external display lib → per-env `lib_deps` + `#include` inside the driver's `#if` guard              |
 
 **Realistic effort:** ~250–400 lines across 7–10 files for a device whose controller is
 already supported. A genuinely new panel controller adds a driver (the existing ones run
@@ -127,7 +128,7 @@ workflows.**
 ## 3. CrossPoint Reader — file-by-file
 
 CrossPoint has **no device abstraction of its own**; it consumes the SDK's. So the minimum
-is small, and the real cost is proportional to *new capabilities*, not new devices.
+is small, and the real cost is proportional to _new capabilities_, not new devices.
 
 ### Minimum for a device the SDK already supports
 
@@ -146,21 +147,21 @@ in the pinned commit (`.gitmodules` + gitlink).
 
 ### What it actually cost for PaperMono + X4 Pro
 
-`crosspoint-reader@bbca4886` — **54 files, +1,419 / −176**, *plus* a `freeink-sdk` submodule
+`crosspoint-reader@bbca4886` — **54 files, +1,419 / −176**, _plus_ a `freeink-sdk` submodule
 bump. But this landed **two devices at once and three new capabilities** (frontlight
 control, swipe gestures, the X4 Pro home key). Grouped:
 
-| Group | Files | Note |
-|---|---|---|
-| Build & CI | `platformio.ini` (+97), `ci.yml` (+107/−…), `release.yml` (+83), `release_candidate.yml` (+45), `release-fonts.yml` | the unavoidable core |
-| Submodule | `freeink-sdk` gitlink | |
-| HAL wrappers | `lib/hal/HalDisplay.{h,cpp}`, `HalFrontlight.{h,cpp}` (+67, **new**), `HalGPIO.{h,cpp}`, `HalPowerManager.cpp` | new capability plumbing |
-| OTA safety | `src/network/FirmwareBoardTag.{h,cpp}` (+125, **new**), `FirmwareFlasher.{h,cpp}`, `OtaUpdater.{h,cpp}`, `lib/JsonParser/ReleaseJsonParser.{h,cpp}` | per-device artifacts need per-device identification |
-| New UI | `src/activities/util/FrontlightPanelActivity.{h,cpp}` (+326, **new**) | because the device *has* a frontlight |
-| Input | `src/MappedInputManager.{h,cpp}`, `src/activities/ActivityManager.cpp`, `src/activities/reader/ReaderUtils.h` (+71) | touch/swipe |
-| Settings & i18n | `src/CrossPointSettings.h`, `src/SettingsList.h`, `lib/I18n/translations/english.yaml` (+9) | new user-visible options |
-| Runtime | `src/main.cpp` (+160) | boot/power sequencing per device |
-| Touched-in-passing | ~20 activity files, +4-13 lines each | UI scale / capability guards |
+| Group              | Files                                                                                                                                               | Note                                                |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Build & CI         | `platformio.ini` (+97), `ci.yml` (+107/−…), `release.yml` (+83), `release_candidate.yml` (+45), `release-fonts.yml`                                 | the unavoidable core                                |
+| Submodule          | `freeink-sdk` gitlink                                                                                                                               |                                                     |
+| HAL wrappers       | `lib/hal/HalDisplay.{h,cpp}`, `HalFrontlight.{h,cpp}` (+67, **new**), `HalGPIO.{h,cpp}`, `HalPowerManager.cpp`                                      | new capability plumbing                             |
+| OTA safety         | `src/network/FirmwareBoardTag.{h,cpp}` (+125, **new**), `FirmwareFlasher.{h,cpp}`, `OtaUpdater.{h,cpp}`, `lib/JsonParser/ReleaseJsonParser.{h,cpp}` | per-device artifacts need per-device identification |
+| New UI             | `src/activities/util/FrontlightPanelActivity.{h,cpp}` (+326, **new**)                                                                               | because the device _has_ a frontlight               |
+| Input              | `src/MappedInputManager.{h,cpp}`, `src/activities/ActivityManager.cpp`, `src/activities/reader/ReaderUtils.h` (+71)                                 | touch/swipe                                         |
+| Settings & i18n    | `src/CrossPointSettings.h`, `src/SettingsList.h`, `lib/I18n/translations/english.yaml` (+9)                                                         | new user-visible options                            |
+| Runtime            | `src/main.cpp` (+160)                                                                                                                               | boot/power sequencing per device                    |
+| Touched-in-passing | ~20 activity files, +4-13 lines each                                                                                                                | UI scale / capability guards                        |
 
 **Rule of thumb:** if the new device is capability-identical to an existing target, expect
 **4–6 files**. If it introduces a capability CrossPoint has never rendered (frontlight,
@@ -171,22 +172,22 @@ touch, colour, audio), expect **dozens**, because a new activity, new settings e
 
 ## 4. Side-by-side
 
-| | **FreeInk SDK** | **CrossPoint Reader** |
-|---|---|---|
-| Owns | pins, panel drivers, peripherals, power rails | build envs, UI, OTA identity, user settings |
-| Device definition | `BoardProfile` struct + `FREEINK_DEVICE_*` flag in `BoardConfig.h` | a `[env:...]` block passing the SDK's flag |
-| Capability model | derived macros over the device set (`BoardConfig.h:193-299`) | consumes them; adds UI where a capability is user-visible |
-| Single file that matters most | `libs/hardware/BoardConfig/include/BoardConfig.h` (2,010 lines) | `platformio.ini` (402 lines) |
-| Typical port size | 7–10 files, ~250–400 lines | 4–6 files if capability-identical; 50+ if not |
-| Panel work needed? | yes if new controller; else inject a config struct | never |
-| Docs expected | `docs/<device>-support.md` + README row | none formally |
-| CI validation | **none** (no workflows) | yes — 4-env matrix with size reporting |
-| Review load | 1 dominant maintainer (74 % of commits) | 56 authors / 200 commits; 156 PRs merged in Aug 2026 |
-| Order | **first** | second |
+|                               | **FreeInk SDK**                                                    | **CrossPoint Reader**                                     |
+| ----------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------- |
+| Owns                          | pins, panel drivers, peripherals, power rails                      | build envs, UI, OTA identity, user settings               |
+| Device definition             | `BoardProfile` struct + `FREEINK_DEVICE_*` flag in `BoardConfig.h` | a `[env:...]` block passing the SDK's flag                |
+| Capability model              | derived macros over the device set (`BoardConfig.h:193-299`)       | consumes them; adds UI where a capability is user-visible |
+| Single file that matters most | `libs/hardware/BoardConfig/include/BoardConfig.h` (2,010 lines)    | `platformio.ini` (402 lines)                              |
+| Typical port size             | 7–10 files, ~250–400 lines                                         | 4–6 files if capability-identical; 50+ if not             |
+| Panel work needed?            | yes if new controller; else inject a config struct                 | never                                                     |
+| Docs expected                 | `docs/<device>-support.md` + README row                            | none formally                                             |
+| CI validation                 | **none** (no workflows)                                            | yes — 4-env matrix with size reporting                    |
+| Review load                   | 1 dominant maintainer (74 % of commits)                            | 56 authors / 200 commits; 156 PRs merged in Aug 2026      |
+| Order                         | **first**                                                          | second                                                    |
 
 ---
 
-## 5. Porting to a *genuinely* new device — recommended sequence
+## 5. Porting to a _genuinely_ new device — recommended sequence
 
 1. **Confirm the MCU family is supported.** C3, C61, S3, classic ESP32
    (`BoardConfig.h:91-97`). A fifth family means touching `PowerManager` and the family

@@ -1,9 +1,9 @@
 # ESP32-S3 BOOT button
 
 - **Category:** ESP32-S3 download-mode control
-- **Reference designator on this board:** **none.** ⚠ **No button symbol appears in the five published schematic sheets.** What *is* in the schematic is the net it must pull down, and its pull-up resistor
+- **Reference designator on this board:** **none.** ⚠ **No button symbol appears in the five published schematic sheets.** What _is_ in the schematic is the net it must pull down, and its pull-up resistor
 - **Owning MCU:** **ESP32-S3** — GPIO0
-- **Research status:** the button's *function* is stated by Waveshare; the *net* it acts on is now established by elimination from the schematic (§2). The button part, its debounce and its physical placement remain undocumented
+- **Research status:** the button's _function_ is stated by Waveshare; the _net_ it acts on is now established by elimination from the schematic (§2). The button part, its debounce and its physical placement remain undocumented
 - **Retrieved:** 2026-08-21; the `GPIO0` net traced across three sheets and its triple role identified 2026-08-23
 
 ## Evidence labelling
@@ -24,12 +24,12 @@ On any ESP32-S3, download mode is entered by holding the **BOOT strapping pin, G
 
 The schematic shows the supporting circuitry for exactly that **[SCH]**:
 
-| Element | Value | Sheet |
-|---|---|---|
-| `R58` — pull-up on `GPIO0` | **10 kΩ to 3V3** | 1 |
-| `R57` — pull-up on `CHIP_PU` | **10 kΩ to 3V3** | 1 |
-| `C8` — reset capacitor on `CHIP_PU` | **1 µF** | 2 |
-| `GPIO0` alias | `I2S_SWITCH_IN` | 2 |
+| Element                             | Value            | Sheet |
+| ----------------------------------- | ---------------- | ----- |
+| `R58` — pull-up on `GPIO0`          | **10 kΩ to 3V3** | 1     |
+| `R57` — pull-up on `CHIP_PU`        | **10 kΩ to 3V3** | 1     |
+| `C8` — reset capacitor on `CHIP_PU` | **1 µF**         | 2     |
+| `GPIO0` alias                       | `I2S_SWITCH_IN`  | 2     |
 
 **Both pull-ups exist, both are in the standard 10 kΩ position, and neither has a switch drawn against it.** The pull-ups are exactly what a momentary-to-ground button needs on the other side.
 
@@ -41,16 +41,16 @@ So **[INF]**, with high confidence: **the BOOT button is a momentary switch from
 
 This is the interesting part, and it is specific to this design.
 
-| Job | Detail | Evidence |
-|---|---|---|
-| **1. BOOT strapping pin** | Sampled at reset. Low → ROM download mode. Pulled up by `R58` 10 kΩ | [SCH], [DOC] |
+| Job                                                              | Detail                                                                                | Evidence             |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------- | -------------------- |
+| **1. BOOT strapping pin**                                        | Sampled at reset. Low → ROM download mode. Pulled up by `R58` 10 kΩ                   | [SCH], [DOC]         |
 | **2. `I2S_SWITCH_IN`** — the **CH445P audio multiplexer select** | Chooses whether the ESP32-S3 or the ESP32-U4WDH drives the PCM5100A DAC. `U18` pin 15 | [SCH sheets 2 and 5] |
-| **3. Exposed on `CN1` pin 8** | Available on the expansion/interconnect header | [SCH sheet 1] |
+| **3. Exposed on `CN1` pin 8**                                    | Available on the expansion/interconnect header                                        | [SCH sheet 1]        |
 
 **Consequences:**
 
 - **Pressing BOOT at runtime switches the audio source.** It is not an inert button once the board has started; it is the mux select. If audio cuts out when someone presses BOOT, that is why.
-- **The vendor's audio example drives GPIO0 high at startup** — `gpio_set_level(GPIO_NUM_0, 1)` with the comment *"give control of the PCM5100A to the ESP32-S3"* **[SRC `audio_bsp.c`]**. It also sets `GPIO_PULLUP_ENABLE` on the pin, redundantly with `R58`.
+- **The vendor's audio example drives GPIO0 high at startup** — `gpio_set_level(GPIO_NUM_0, 1)` with the comment _"give control of the PCM5100A to the ESP32-S3"_ **[SRC `audio_bsp.c`]**. It also sets `GPIO_PULLUP_ENABLE` on the pin, redundantly with `R58`.
 - **The power-on default audio routing is unverified.** `R58` holds GPIO0 high before firmware runs, but **which logic level selects which mux bank is unknown**, because no CH445P datasheet has been obtained. See [wch/ch445p](../../wch/ch445p/README.md) and [gaps-and-conflicts](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/gaps-and-conflicts.md).
 - **You cannot use GPIO0 as a free application input.** Any firmware that reads it as a "button" is also, unavoidably, driving the audio mux.
 
@@ -73,7 +73,7 @@ Waveshare's instruction — hold BOOT while powering on **[WEB]** — is the sam
 - You have flashed something that hangs in `app_main`
 - You need to recover from a bad OTA
 
-That last set is exactly when you *most* need a recovery path, which is why the button is worth knowing about even though it is rarely used.
+That last set is exactly when you _most_ need a recovery path, which is why the button is worth knowing about even though it is rarely used.
 
 **Note there is no serial fallback for the S3.** Its UART0 is not routed to the USB bridge **[SCH]**; native USB is the only path. See [generic/usb-c-interface §4](../usb-c-interface/README.md#4-the-esp32-s3-side-native-usb).
 
@@ -103,14 +103,14 @@ gpio_config(&cfg);
 
 ## 5. What remains unknown
 
-| Unknown | Note |
-|---|---|
-| **Button part number** | No symbol in the schematic, therefore no BOM string |
-| Physical type (tactile SMT? side-actuated? through a hole in the metal body?) | **Unknown** |
-| Debounce components | **None are drawn.** `C8` 1 µF is on `CHIP_PU`, not on `GPIO0` **[SCH]**. **[INF]** GPIO0 has no hardware debounce — debounce in software if you read it |
-| Physical placement and accessibility | **Unknown.** On a sealed metal knob this matters: the button may be recessed, or may require disassembly |
-| Whether it is user-accessible at all | **Unknown** |
-| Contact rating and cycle life | **Unknown** |
+| Unknown                                                                       | Note                                                                                                                                                    |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Button part number**                                                        | No symbol in the schematic, therefore no BOM string                                                                                                     |
+| Physical type (tactile SMT? side-actuated? through a hole in the metal body?) | **Unknown**                                                                                                                                             |
+| Debounce components                                                           | **None are drawn.** `C8` 1 µF is on `CHIP_PU`, not on `GPIO0` **[SCH]**. **[INF]** GPIO0 has no hardware debounce — debounce in software if you read it |
+| Physical placement and accessibility                                          | **Unknown.** On a sealed metal knob this matters: the button may be recessed, or may require disassembly                                                |
+| Whether it is user-accessible at all                                          | **Unknown**                                                                                                                                             |
+| Contact rating and cycle life                                                 | **Unknown**                                                                                                                                             |
 
 Every one of these is closed by a single board photograph.
 
@@ -139,12 +139,12 @@ Every one of these is closed by a single board photograph.
 
 ## Authoritative sources
 
-| Title | URL | Retrieved | Local artifact |
-|---|---|---:|---|
-| Waveshare product page — the "BOOT button, hold while powering on" instruction | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/source-snapshots/waveshare-product-31623.html` |
-| Waveshare wiki | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8 | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-wiki-current.html` |
-| Board schematic sheet 1 — the pull-up bank containing `R57` (`CHIP_PU`) and `R58` (`GPIO0`), both 10 kΩ | — | 2026-08-21 | `.../artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png` |
-| Board schematic sheet 2 — `GPIO0` aliased to `I2S_SWITCH_IN`; `CHIP_PU` with `C8` 1 µF | — | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png` |
-| Board schematic sheet 5 — `I2S_SWITCH_IN` arriving at CH445P `U18` pin 15 | — | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/5_DAC.png` |
-| Waveshare demo `07_Audio_Test` — `audio_bsp.c` drives GPIO0 high to claim the DAC | — | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/examples/07_Audio_Test/` |
-| ESP32-S3 datasheet — GPIO0 strapping behaviour and download mode | https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf | 2026-08-21 | `../../espressif/esp32-s3r8/artifacts/esp32-s3-datasheet.pdf` |
+| Title                                                                                                   | URL                                                                                   |  Retrieved | Local artifact                                                                                                   |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------: | ---------------------------------------------------------------------------------------------------------------- |
+| Waveshare product page — the "BOOT button, hold while powering on" instruction                          | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm                             | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/source-snapshots/waveshare-product-31623.html` |
+| Waveshare wiki                                                                                          | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8                            | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-wiki-current.html`                                                     |
+| Board schematic sheet 1 — the pull-up bank containing `R57` (`CHIP_PU`) and `R58` (`GPIO0`), both 10 kΩ | —                                                                                     | 2026-08-21 | `.../artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png`                                  |
+| Board schematic sheet 2 — `GPIO0` aliased to `I2S_SWITCH_IN`; `CHIP_PU` with `C8` 1 µF                  | —                                                                                     | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png`                                           |
+| Board schematic sheet 5 — `I2S_SWITCH_IN` arriving at CH445P `U18` pin 15                               | —                                                                                     | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/5_DAC.png`                                                  |
+| Waveshare demo `07_Audio_Test` — `audio_bsp.c` drives GPIO0 high to claim the DAC                       | —                                                                                     | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/examples/07_Audio_Test/`                            |
+| ESP32-S3 datasheet — GPIO0 strapping behaviour and download mode                                        | https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf | 2026-08-21 | `../../espressif/esp32-s3r8/artifacts/esp32-s3-datasheet.pdf`                                                    |

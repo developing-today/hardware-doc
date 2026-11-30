@@ -7,14 +7,14 @@ Seven Markdown documents retrieved **2026-09-04** from `github.com/kendryte/k230
 sha256sum -c SHA256SUMS       # expect 7 × OK
 ```
 
-| File | Bytes | Upstream path (under `en/`) |
-|---|---:|---|
-| `K230_datasheet-v1.0-2023-07-06.md` | 83 002 | `00_hardware/K230_datasheet.md` |
-| `K230_brief_datasheet.md` | 7 781 | `K230_brief_datasheet.md` — **tree root, not `00_hardware/`** |
-| `K230_Hardware_Design_Guide.md` | 49 061 | `00_hardware/K230_Hardware_Design_Guide.md` |
-| `K230_PMU_User_Guide.md` | 10 039 | `01_software/board/osdrv/K230_PMU_User_Guide.md` |
-| `K230_nncase_Development_Guide.md` | 81 128 | `01_software/board/ai/K230_nncase_Development_Guide.md` |
-| `K230_RVV_In_Action.md` | 12 528 | `02_applications/tutorials/K230_RVV_In_Action.md` |
+| File                                               |  Bytes | Upstream path (under `en/`)                                                  |
+| -------------------------------------------------- | -----: | ---------------------------------------------------------------------------- |
+| `K230_datasheet-v1.0-2023-07-06.md`                | 83 002 | `00_hardware/K230_datasheet.md`                                              |
+| `K230_brief_datasheet.md`                          |  7 781 | `K230_brief_datasheet.md` — **tree root, not `00_hardware/`**                |
+| `K230_Hardware_Design_Guide.md`                    | 49 061 | `00_hardware/K230_Hardware_Design_Guide.md`                                  |
+| `K230_PMU_User_Guide.md`                           | 10 039 | `01_software/board/osdrv/K230_PMU_User_Guide.md`                             |
+| `K230_nncase_Development_Guide.md`                 | 81 128 | `01_software/board/ai/K230_nncase_Development_Guide.md`                      |
+| `K230_RVV_In_Action.md`                            | 12 528 | `02_applications/tutorials/K230_RVV_In_Action.md`                            |
 | `K230_RVV_optimization_performance_description.md` | 12 004 | `02_applications/tutorials/K230_RVV_optimization_performance_description.md` |
 
 Renames: only `K230_datasheet.md` → `K230_datasheet-v1.0-2023-07-06.md`, to carry the document

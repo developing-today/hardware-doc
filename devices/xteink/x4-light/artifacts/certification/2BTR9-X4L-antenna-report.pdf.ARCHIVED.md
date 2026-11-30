@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/xteink/x4-light/artifacts/certification/2BTR9-X4L-antenna-report.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/xteink/x4-light/artifacts/certification/2BTR9-X4L-antenna-report.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 1,563,068 B (1.49 MiB) |
-| SHA-256 | `9de0e036e525f5e6ca232f2e41ee07ffda5192fbe6e75d4bf9840e65ae19de04` |
-| FCC ID | **`2BTR9-X4L`** |
-| Exhibit type | **Test Report** |
-| Exhibit title, as filed | Antenna Report |
-| FCC document id | 9556499 |
-| Upstream publication date | 2026-08-13 |
-| Grant date | 2026-08-13 |
-| Equipment class | XTEINK X4 Light, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | Shenzhen Xiaohu Xingtong Technology Co., Ltd. 🇨🇳 |
-| Test firm | Shenzhen BKC Testing Co., Ltd. |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/xteink/x4-light/artifacts/certification/2BTR9-X4L-antenna-report.pdf`                                                                                           |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/xteink/x4-light/artifacts/certification/2BTR9-X4L-antenna-report.pdf`                                                      |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 1,563,068 B (1.49 MiB)                                                                                                                                                   |
+| SHA-256                   | `9de0e036e525f5e6ca232f2e41ee07ffda5192fbe6e75d4bf9840e65ae19de04`                                                                                                       |
+| FCC ID                    | **`2BTR9-X4L`**                                                                                                                                                          |
+| Exhibit type              | **Test Report**                                                                                                                                                          |
+| Exhibit title, as filed   | Antenna Report                                                                                                                                                           |
+| FCC document id           | 9556499                                                                                                                                                                  |
+| Upstream publication date | 2026-08-13                                                                                                                                                               |
+| Grant date                | 2026-08-13                                                                                                                                                               |
+| Equipment class           | XTEINK X4 Light, 2402-2480 MHz, 2412-2462 MHz                                                                                                                            |
+| Applicant                 | Shenzhen Xiaohu Xingtong Technology Co., Ltd. 🇨🇳                                                                                                                         |
+| Test firm                 | Shenzhen BKC Testing Co., Ltd.                                                                                                                                           |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

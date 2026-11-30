@@ -7,19 +7,19 @@
 
 ## 1. What is established
 
-| Property | Value | Evidence |
-|---|---|---|
-| Designator | `LS1`, 2 pads (`PILS101`, `PILS102`) | DinMeter schematic |
-| Label on sheet | `Buzzer` | schematic, (158, 464.1) |
-| Drive | **`Q5` SS8050 NPN** low-side, base resistor **`R25` 470 Ω** from net `beep` | schematic |
-| Flyback | **`D6` 1N4148WT** across the coil | schematic — *a flyback diode implies an inductive (magnetic) buzzer, not a piezo* |
-| Supply | `+5VIN` | schematic |
-| Local bulk | `C27` 10 µF | schematic |
-| Control GPIO | `beep` → Stamp pad 3 → **ESP32-S3 GPIO3** | schematic; M5Unified |
-| Passive, not self-driving | ESP-IDF board support models it as a **LEDC PWM tone source**, not an on/off element | `esp-board-manager` `ledc_buzzer` |
-| Default tone config | LEDC channel 1, timer 1, **4 kHz**, 10-bit resolution, low-speed mode | `esp-board-manager` |
-| M5Unified config | `spk_cfg.pin_data_out = GPIO_NUM_3`, `spk_cfg.buzzer = true`, `magnification = 48` | `M5Unified/src/M5Unified.cpp:2921-2928` |
-| Frequencies used in vendor examples | 4 000 Hz, 8 000 Hz, 10 000 Hz | `M5DinMeter/examples/Basic/{buzzer,button,encoder}.ino` |
+| Property                            | Value                                                                                | Evidence                                                                          |
+| ----------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| Designator                          | `LS1`, 2 pads (`PILS101`, `PILS102`)                                                 | DinMeter schematic                                                                |
+| Label on sheet                      | `Buzzer`                                                                             | schematic, (158, 464.1)                                                           |
+| Drive                               | **`Q5` SS8050 NPN** low-side, base resistor **`R25` 470 Ω** from net `beep`          | schematic                                                                         |
+| Flyback                             | **`D6` 1N4148WT** across the coil                                                    | schematic — _a flyback diode implies an inductive (magnetic) buzzer, not a piezo_ |
+| Supply                              | `+5VIN`                                                                              | schematic                                                                         |
+| Local bulk                          | `C27` 10 µF                                                                          | schematic                                                                         |
+| Control GPIO                        | `beep` → Stamp pad 3 → **ESP32-S3 GPIO3**                                            | schematic; M5Unified                                                              |
+| Passive, not self-driving           | ESP-IDF board support models it as a **LEDC PWM tone source**, not an on/off element | `esp-board-manager` `ledc_buzzer`                                                 |
+| Default tone config                 | LEDC channel 1, timer 1, **4 kHz**, 10-bit resolution, low-speed mode                | `esp-board-manager`                                                               |
+| M5Unified config                    | `spk_cfg.pin_data_out = GPIO_NUM_3`, `spk_cfg.buzzer = true`, `magnification = 48`   | `M5Unified/src/M5Unified.cpp:2921-2928`                                           |
+| Frequencies used in vendor examples | 4 000 Hz, 8 000 Hz, 10 000 Hz                                                        | `M5DinMeter/examples/Basic/{buzzer,button,encoder}.ino`                           |
 
 The `SS8050` transistor is annotated on the sheet with `Y1` immediately to its right — that is
 the SOT-23 **marking code** for an SS8050, not a separate designator. See
@@ -61,7 +61,7 @@ package/footprint dimensions. Nothing about the acoustic behaviour is published.
 
 ## Update — 2026-09-07: drive circuit re-traced. **`C27` is in series with the base, not a bulk capacitor.**
 
-Appended, not substituted. The table above records *"Local bulk | `C27` 10 µF"*. Net tracing
+Appended, not substituted. The table above records _"Local bulk | `C27` 10 µF"_. Net tracing
 shows `C27` is **in the base-drive path**, between `R25` and the transistor — an AC coupling
 capacitor, not decoupling. Method:
 [`guides/reverse-engineering/tracing-nets-from-schematic-pdfs.md`](../../../../guides/reverse-engineering/tracing-nets-from-schematic-pdfs.md).
@@ -80,7 +80,7 @@ PIQ501  @ 121.00, 491.37   Q5 base
 
 A series chain on one horizontal wire. A decoupling capacitor would have one pin on the rail and
 one on ground; both of `C27`'s pins are on the signal path. Confirmed by a 300 dpi render, which
-shows the capacitor symbol drawn *in* the wire between `R25` and the base node.
+shows the capacitor symbol drawn _in_ the wire between `R25` and the base node.
 
 `D7` `1N4148WT` hangs off the base node at x = 99.50 — cathode `PID702` @ y 502.57 (up, to the
 base), anode `PID701` @ y 523.57 (down, to `GND` @ y 553.60): a **negative-excursion clamp**,
@@ -96,7 +96,7 @@ beep ── R25 470Ω ── C27 10µF ──┬── Q5 base (SS8050 NPN)
 - **The row "Local bulk | `C27` 10 µF" is superseded.** `C27` is a coupling capacitor. There is
   no local bulk capacitor identified on the `+5VIN` node in this branch.
 - **The transducer cannot be driven with a DC level.** A steady GPIO high produces one brief
-  pulse and then nothing. It *must* be driven with a waveform. The record's existing statement
+  pulse and then nothing. It _must_ be driven with a waveform. The record's existing statement
   that the part is passive and modelled as a PWM tone source is therefore **confirmed by the
   hardware**, not merely by how the library treats it.
 - **High-pass corner ≈ 34 Hz** (1 / 2π · 470 Ω · 10 µF), so the whole audio band passes and the
@@ -104,14 +104,14 @@ beep ── R25 470Ω ── C27 10µF ──┬── Q5 base (SS8050 NPN)
 
 ### Re-confirmed unchanged
 
-| Property | Value | Token |
-|---|---|---|
-| `LS1`, 2 pads | value field `Buzzer` | `PILS101` @ 142.50, 448.37 · `PILS102` @ 142.50, 455.37 |
-| `D6` `1N4148WT` anti-parallel across `LS1` | flyback | `PID602` @ 99.50, 426.57 · `PID601` @ 99.50, 448.57 |
-| `Q5` `SS8050` low-side NPN | collector/emitter | `PIQ503` @ 135.50, 476.77 · `PIQ502` @ 135.50, 505.77 → `GND` |
-| `R25` 470 Ω | base resistor | above |
-| Supply | `+5VIN` | — |
-| Control GPIO | `beep` → module pad 3 → `G3` | `NLbeep` @ 29.50, 488.20 |
+| Property                                   | Value                        | Token                                                         |
+| ------------------------------------------ | ---------------------------- | ------------------------------------------------------------- |
+| `LS1`, 2 pads                              | value field `Buzzer`         | `PILS101` @ 142.50, 448.37 · `PILS102` @ 142.50, 455.37       |
+| `D6` `1N4148WT` anti-parallel across `LS1` | flyback                      | `PID602` @ 99.50, 426.57 · `PID601` @ 99.50, 448.57           |
+| `Q5` `SS8050` low-side NPN                 | collector/emitter            | `PIQ503` @ 135.50, 476.77 · `PIQ502` @ 135.50, 505.77 → `GND` |
+| `R25` 470 Ω                                | base resistor                | above                                                         |
+| Supply                                     | `+5VIN`                      | —                                                             |
+| Control GPIO                               | `beep` → module pad 3 → `G3` | `NLbeep` @ 29.50, 488.20                                      |
 
 **The flyback diode remains the strongest evidence for the category.** `D6` is drawn
 anti-parallel across `LS1`; a catch diode is only needed for an inductive load. This supports the

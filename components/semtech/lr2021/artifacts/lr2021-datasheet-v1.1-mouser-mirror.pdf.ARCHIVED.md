@@ -7,19 +7,19 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `components/semtech/lr2021/artifacts/lr2021-datasheet-v1.1-mouser-mirror.pdf` |
-| Archived to | `archive/components/semtech/lr2021/artifacts/lr2021-datasheet-v1.1-mouser-mirror.pdf` (the path after `archive/` is the path it had here) |
-| Type | file |
-| Size | 5,158,757 B (4.92 MiB) |
-| SHA-256 | `926b88cbfb6434e3954569b3f0d96e47c3ca2952245ebc1d01f65ab52d382ff7` |
-| Last modified (mtime) | 2026-09-07 10:31:43Z |
-| Author / committer | Semtech Corporation (PDF /Author 'julie') |
-| Commit date | 2025-10-13 (PDF CreationDate D:20251013170105Z) |
-| License | unknown - (c) Semtech Corporation, marked 'Proprietary & Confidential' on every page |
-| Document identity | **`DS.LR2021`, Final Datasheet Rev. 1.1, dated `10/14/25`, 236 pages.** PDF `/Title` `LR2021_V1_1_datasheet.pdf`, `/Creator` FrameMaker 17.0.4, `/Producer` Adobe PDF Library 17.0 |
-| Type validated | Yes — magic bytes `%PDF-1.6`, 236 pages parsed with `pypdf` |
+| Field                 | Value                                                                                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original repo path    | `components/semtech/lr2021/artifacts/lr2021-datasheet-v1.1-mouser-mirror.pdf`                                                                                                      |
+| Archived to           | `archive/components/semtech/lr2021/artifacts/lr2021-datasheet-v1.1-mouser-mirror.pdf` (the path after `archive/` is the path it had here)                                          |
+| Type                  | file                                                                                                                                                                               |
+| Size                  | 5,158,757 B (4.92 MiB)                                                                                                                                                             |
+| SHA-256               | `926b88cbfb6434e3954569b3f0d96e47c3ca2952245ebc1d01f65ab52d382ff7`                                                                                                                 |
+| Last modified (mtime) | 2026-09-07 10:31:43Z                                                                                                                                                               |
+| Author / committer    | Semtech Corporation (PDF /Author 'julie')                                                                                                                                          |
+| Commit date           | 2025-10-13 (PDF CreationDate D:20251013170105Z)                                                                                                                                    |
+| License               | unknown - (c) Semtech Corporation, marked 'Proprietary & Confidential' on every page                                                                                               |
+| Document identity     | **`DS.LR2021`, Final Datasheet Rev. 1.1, dated `10/14/25`, 236 pages.** PDF `/Title` `LR2021_V1_1_datasheet.pdf`, `/Creator` FrameMaker 17.0.4, `/Producer` Adobe PDF Library 17.0 |
+| Type validated        | Yes — magic bytes `%PDF-1.6`, 236 pages parsed with `pypdf`                                                                                                                        |
 
 ## How to get it back
 
@@ -28,11 +28,11 @@ canonical link for this document is a Salesforce content-distribution shell that
 non-browser client has been able to get bytes out of (see
 [`vendors/semtech/README.md` §4](../../../../vendors/semtech/README.md)).
 
-| # | Source | URL | Verified |
-|---|---|---|---|
-| 1 | **Mouser Electronics mirror** — where this copy came from | `https://www.mouser.com/pdfDocs/61979758LR2021_V1_1_datasheet.pdf` | 2026-09-04, HTTP 200, `application/pdf`, 5 158 757 B. ⚠ **Requires a non-default User-Agent** — see below |
-| 2 | **Wayback Machine** capture of the Mouser URL | `https://web.archive.org/web/2026/https://www.mouser.com/pdfDocs/61979758LR2021_V1_1_datasheet.pdf` | submitted to `web.archive.org/save/` 2026-09-04 because Mouser is bot-hostile and a single-host recovery path is one outage from useless |
-| 3 | **Semtech product page** (canonical, but gated) | `https://www.semtech.com/products/wireless-rf/lora-plus/lr2021` → *Documents* → *Datasheet*. ⚠ Now serves **v2.2**, not v1.1 — Semtech does not publish superseded revisions. **This route cannot return this file.** Recorded so nobody wastes an hour on it | 2026-09-04 |
+| #   | Source                                                    | URL                                                                                                                                                                                                                                                            | Verified                                                                                                                                 |
+| --- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Mouser Electronics mirror** — where this copy came from | `https://www.mouser.com/pdfDocs/61979758LR2021_V1_1_datasheet.pdf`                                                                                                                                                                                             | 2026-09-04, HTTP 200, `application/pdf`, 5 158 757 B. ⚠ **Requires a non-default User-Agent** — see below                               |
+| 2   | **Wayback Machine** capture of the Mouser URL             | `https://web.archive.org/web/2026/https://www.mouser.com/pdfDocs/61979758LR2021_V1_1_datasheet.pdf`                                                                                                                                                            | submitted to `web.archive.org/save/` 2026-09-04 because Mouser is bot-hostile and a single-host recovery path is one outage from useless |
+| 3   | **Semtech product page** (canonical, but gated)           | `https://www.semtech.com/products/wireless-rf/lora-plus/lr2021` → _Documents_ → _Datasheet_. ⚠ Now serves **v2.2**, not v1.1 — Semtech does not publish superseded revisions. **This route cannot return this file.** Recorded so nobody wastes an hour on it | 2026-09-04                                                                                                                               |
 
 ⚠ **Mouser blocks the ordinary browser User-Agent for this path and serves the WhatsApp
 link-preview agent.** This is the reverse of the usual pattern and it is not a typo:

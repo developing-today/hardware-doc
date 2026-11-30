@@ -8,27 +8,27 @@ Permalink:
 `https://github.com/Free-Ink/freeink-sdk/blob/24003795381a6c23630a26472ae3b06550333e71/libs/hardware/BoardConfig/include/BoardConfig.h#L844-L874`
 
 Corroboration: the [X3 teardowns](../x3/media.md) are of the **same board family**
-and their author states the main pins were *"measured with a multimeter and
-cross-checked against the CrossPoint project source"*.
+and their author states the main pins were _"measured with a multimeter and
+cross-checked against the CrossPoint project source"_.
 
 ## Complete GPIO map
 
-| GPIO | Signal | Dir | Bus / role | Notes |
-|---:|---|---|---|---|
-| **0** | **Battery voltage ADC** | in | ADC1_CH0 | `batteryDividerMultiplier = 2.0` |
-| **1** | **Button ADC ladder group 1** | in | ADC1_CH1 | Back / Confirm / Left / Right |
-| **2** | **Button ADC ladder group 2** | in | ADC1_CH2 | Up / Down |
-| **3** | **Power button** | in | digital | active-LOW (`INPUT_PULLUP`) |
-| **4** | EPD **DC** | out | display | |
-| **5** | EPD **RST** | out | display | |
-| **6** | EPD **BUSY** | in | display | |
-| **7** | SD **MISO** | in | shared SPI | the only SD-specific data line |
-| **8** | **SCLK** | out | **shared SPI** | display **and** SD |
-| **10** | **MOSI** | out | **shared SPI** | display **and** SD |
-| **12** | SD **CS** | out | shared SPI | |
-| **13** | **Battery MOSFET latch** | out | power | HIGH = hold; **LOW = power off** |
-| **20** | `usbDetect` | in | USB | **see the conflict note below** |
-| **21** | EPD **CS** | out | display | |
+|   GPIO | Signal                        | Dir | Bus / role     | Notes                            |
+| -----: | ----------------------------- | --- | -------------- | -------------------------------- |
+|  **0** | **Battery voltage ADC**       | in  | ADC1_CH0       | `batteryDividerMultiplier = 2.0` |
+|  **1** | **Button ADC ladder group 1** | in  | ADC1_CH1       | Back / Confirm / Left / Right    |
+|  **2** | **Button ADC ladder group 2** | in  | ADC1_CH2       | Up / Down                        |
+|  **3** | **Power button**              | in  | digital        | active-LOW (`INPUT_PULLUP`)      |
+|  **4** | EPD **DC**                    | out | display        |                                  |
+|  **5** | EPD **RST**                   | out | display        |                                  |
+|  **6** | EPD **BUSY**                  | in  | display        |                                  |
+|  **7** | SD **MISO**                   | in  | shared SPI     | the only SD-specific data line   |
+|  **8** | **SCLK**                      | out | **shared SPI** | display **and** SD               |
+| **10** | **MOSI**                      | out | **shared SPI** | display **and** SD               |
+| **12** | SD **CS**                     | out | shared SPI     |                                  |
+| **13** | **Battery MOSFET latch**      | out | power          | HIGH = hold; **LOW = power off** |
+| **20** | `usbDetect`                   | in  | USB            | **see the conflict note below**  |
+| **21** | EPD **CS**                    | out | display        |                                  |
 
 `batteryChargeStatus`, `sd.powerEnable`, `display.powerEnable`: **unassigned**.
 
@@ -46,15 +46,15 @@ repurposed it for I²C when the RTC/gauge/IMU were added. **Not verified.** See
 
 ## Display bus
 
-| Signal | GPIO |
-|---|---:|
-| SCLK | **8** |
-| MOSI | **10** |
-| CS | **21** |
-| DC | **4** |
-| RST | **5** |
-| BUSY | **6** |
-| powerEnable | — |
+| Signal      |   GPIO |
+| ----------- | -----: |
+| SCLK        |  **8** |
+| MOSI        | **10** |
+| CS          | **21** |
+| DC          |  **4** |
+| RST         |  **5** |
+| BUSY        |  **6** |
+| powerEnable |      — |
 
 **Clock policy, quoted from the source:**
 
@@ -67,21 +67,21 @@ repurposed it for I²C when the RTC/gauge/IMU were added. **Not verified.** See
 ```
 
 The SDK cites the SSD1677 datasheet directly:
-`https://files.waveshare.com/upload/2/2a/SSD1677_1.0.pdf` — *"MCU interface: SPI
-serial peripheral, Maximum 20 MHz for write"*.
+`https://files.waveshare.com/upload/2/2a/SSD1677_1.0.pdf` — _"MCU interface: SPI
+serial peripheral, Maximum 20 MHz for write"_.
 
 **Note a trap:** `Ssd1677Driver`'s own 0-default is **40 MHz**, so any board that
 leaves `displaySpiHz = 0` silently runs out of spec.
 
 ## SD card — shares the display SPI bus
 
-| Signal | GPIO |
-|---|---:|
-| SCLK | **8** (shared) |
-| MOSI | **10** (shared) |
-| MISO | **7** |
-| CS | **12** |
-| powerEnable | **none** |
+| Signal      |            GPIO |
+| ----------- | --------------: |
+| SCLK        |  **8** (shared) |
+| MOSI        | **10** (shared) |
+| MISO        |           **7** |
+| CS          |          **12** |
+| powerEnable |        **none** |
 
 `separateSpi = false`, `spiHz = 0` (SD manager default, 40 MHz).
 
@@ -100,11 +100,11 @@ the card cannot be powered down for sleep.
 
 Recorded raw 12-bit values from three real devices:
 
-| | BACK | CONFIRM | LEFT | RIGHT |
-|---|---:|---:|---:|---:|
-| unit 1 | 3597 | 2760 | 1530 | 6 |
-| unit 2 | 3470 | 2666 | 1480 | 6 |
-| unit 3 | 3470 | 2655 | 1470 | 3 |
+|             |     BACK |  CONFIRM |     LEFT | RIGHT |
+| ----------- | -------: | -------: | -------: | ----: |
+| unit 1      |     3597 |     2760 |     1530 |     6 |
+| unit 2      |     3470 |     2666 |     1480 |     6 |
+| unit 3      |     3470 |     2655 |     1470 |     3 |
 | **average** | **3512** | **2694** | **1493** | **5** |
 
 Decision thresholds are the midpoints of adjacent averages:
@@ -112,6 +112,7 @@ Decision thresholds are the midpoints of adjacent averages:
 ```c
 const int InputManager::ADC_RANGES_1[] = {ADC_NO_BUTTON, 3100, 2090, 750, INT32_MIN};
 ```
+
 Button `i` is pressed when `ranges[i+1] < adc <= ranges[i]`.
 
 ### Group 2 — GPIO2, two buttons
@@ -138,10 +139,10 @@ an easy and serious mistake.
 
 ## Power
 
-| Rail | GPIO | Note |
-|---|---:|---|
+| Rail                 |   GPIO | Note                                                  |
+| -------------------- | -----: | ----------------------------------------------------- |
 | Battery MOSFET latch | **13** | Assert HIGH to hold power. **Drive LOW to power off** |
-| Battery sense | 0 | ADC, ÷2 divider |
+| Battery sense        |      0 | ADC, ÷2 divider                                       |
 
 **Two board revisions exist.** Most units self-latch through a pull once the power
 button bridges the rail, so firmware never needed to assert GPIO13. **At least one
@@ -149,17 +150,17 @@ field revision does not self-latch and stays powered only while the button is
 held.** Asserting the latch is harmless on self-latching units — always do it.
 
 Note the same GPIO13 is the **SD power enable on the X3**. The X4 keeps it as
-`power.latch0`, driven by the consumer's sleep path, and it is *"left unchanged"*
+`power.latch0`, driven by the consumer's sleep path, and it is _"left unchanged"_
 by the SD code.
 
 ## Resource conflicts
 
-| Resource | Contenders | Note |
-|---|---|---|
-| SPI bus (8/10) | EPD **and** microSD | Only CS separates them |
-| GPIO13 | Power latch (X4) vs SD rail (X3) | **Same pin, different meaning per model** — do not port blindly |
-| GPIO20 | `usbDetect` (X4) vs I²C SDA (X3) | Unresolved |
-| ADC1 | GPIO0 battery + GPIO1/2 buttons | Three channels of one ADC; sequential reads |
+| Resource       | Contenders                       | Note                                                            |
+| -------------- | -------------------------------- | --------------------------------------------------------------- |
+| SPI bus (8/10) | EPD **and** microSD              | Only CS separates them                                          |
+| GPIO13         | Power latch (X4) vs SD rail (X3) | **Same pin, different meaning per model** — do not port blindly |
+| GPIO20         | `usbDetect` (X4) vs I²C SDA (X3) | Unresolved                                                      |
+| ADC1           | GPIO0 battery + GPIO1/2 buttons  | Three channels of one ADC; sequential reads                     |
 
 ## Absent
 

@@ -40,23 +40,23 @@ The launcher firmware allows starting user made applications and in addition it 
 
 ## Summary of hardware features
 
- - ESP32-P4 dual-core 360MHz RISC-V microcontroller with 32MB of built-in PSRAM
- - ESP32-C6 radio module for WiFi, BLE and IEEE 802.15.4 mesh networking connectivity
- - Ebyte [E22-900M22S](https://www.cdebyte.com/products/E22-900M22S) module for long range communication using LoRa modulation and generic (G)FSK modulation for short range classic wireless radio applications in the `850~930 MHz` band.
- - 16MB of built-in flash storage for firmware and applications
- - Fast and big 800x480 MIPI DSI display
- - QWERTY keyboard
- - 2500mAh Li-Po battery
- - Audio output via headphone jack and speaker
- - I2C and I3C connectivity via Qwiic compatible JST SH style connector
- - SD card socket
- - Side facing expansion port with SAO, PMOD and JTAG debugging capabilities, we call this the `CATT` port, for Connect All The Things
- - Back facing expansion port for expanding functionality using personality modules
+- ESP32-P4 dual-core 360MHz RISC-V microcontroller with 32MB of built-in PSRAM
+- ESP32-C6 radio module for WiFi, BLE and IEEE 802.15.4 mesh networking connectivity
+- Ebyte [E22-900M22S](https://www.cdebyte.com/products/E22-900M22S) module for long range communication using LoRa modulation and generic (G)FSK modulation for short range classic wireless radio applications in the `850~930 MHz` band.
+- 16MB of built-in flash storage for firmware and applications
+- Fast and big 800x480 MIPI DSI display
+- QWERTY keyboard
+- 2500mAh Li-Po battery
+- Audio output via headphone jack and speaker
+- I2C and I3C connectivity via Qwiic compatible JST SH style connector
+- SD card socket
+- Side facing expansion port with SAO, PMOD and JTAG debugging capabilities, we call this the `CATT` port, for Connect All The Things
+- Back facing expansion port for expanding functionality using personality modules
 
 ## Summary of software features
 
- - Launcher menu for easy access to multiple applications and firmwares
- - Access to user generated content and applications repository
+- Launcher menu for easy access to multiple applications and firmwares
+- Access to user generated content and applications repository
 
 ## Open source
 

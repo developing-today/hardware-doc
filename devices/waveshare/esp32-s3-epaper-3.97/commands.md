@@ -257,7 +257,7 @@ print({ord(w)-ord(e) for e,w in zip(enc,want)})    # -> {29}
 EOF
 ```
 
-A single uniform offset of **+29** across letters *and* digits, and a second subset
+A single uniform offset of **+29** across letters _and_ digits, and a second subset
 font at **+26**. Decoder: `tools/deshift.py`.
 
 ```bash
@@ -316,10 +316,10 @@ Status: `executed-success`. See
 
 ## 9. Not run — and why
 
-| Command | Why not | Where recorded |
-|---|---|---|
-| `git clone` of the vendor repo | ~50 MB; API reads answered the questions asked | [G2](gaps-and-conflicts.md#gaps) |
-| Download of `260304.bin` / `260314.bin` | 2 × 16 MB, plus 21 MB of xiaozhi images | [G3](gaps-and-conflicts.md#gaps), [manifest](acquisition/manifest.json) |
-| `tools/esp_image_info.py` on the firmware | Depends on the download above | [G3](gaps-and-conflicts.md#gaps) |
-| Any `esptool` operation | **No hardware.** The flash command in [`development.md`](development.md) is labelled `inferred` and must not be run unverified | [development.md](development.md#flashing) |
-| Rendering schematic page 1 | No rasteriser available on this host | [G1](gaps-and-conflicts.md#gaps) |
+| Command                                   | Why not                                                                                                                        | Where recorded                                                          |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `git clone` of the vendor repo            | ~50 MB; API reads answered the questions asked                                                                                 | [G2](gaps-and-conflicts.md#gaps)                                        |
+| Download of `260304.bin` / `260314.bin`   | 2 × 16 MB, plus 21 MB of xiaozhi images                                                                                        | [G3](gaps-and-conflicts.md#gaps), [manifest](acquisition/manifest.json) |
+| `tools/esp_image_info.py` on the firmware | Depends on the download above                                                                                                  | [G3](gaps-and-conflicts.md#gaps)                                        |
+| Any `esptool` operation                   | **No hardware.** The flash command in [`development.md`](development.md) is labelled `inferred` and must not be run unverified | [development.md](development.md#flashing)                               |
+| Rendering schematic page 1                | No rasteriser available on this host                                                                                           | [G1](gaps-and-conflicts.md#gaps)                                        |

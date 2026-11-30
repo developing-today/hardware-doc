@@ -12,6 +12,7 @@ The keyboard is a **standalone ESP32-WROOM-32U-N4** running its own Arduino firm
 The author's own comment is worth quoting, because it is unusually candid:
 
 > Architecture improvements we could make:
+>
 > - every key could send key down / key up signals instead of just mod keys (which would make full-keyboard mapping doable)
 > - **we should move away from esp32 to a STM chip, or a cheaper/lower power alternative** — just need something that offers sleep, low power, serial output
 
@@ -21,12 +22,12 @@ So the choice of an ESP32 for the keyboard is acknowledged by the developer as o
 
 **One byte per event, transmit-only.**
 
-| Setting | Value |
-|---|---|
-| Baud | **921600** |
-| Framing | `SERIAL_8N1` |
-| TX pin | **GPIO 1** |
-| RX pin | **`-1` — disabled** |
+| Setting | Value               |
+| ------- | ------------------- |
+| Baud    | **921600**          |
+| Framing | `SERIAL_8N1`        |
+| TX pin  | **GPIO 1**          |
+| RX pin  | **`-1` — disabled** |
 
 ```c
 Serial.begin(921600, SERIAL_8N1, -1, 1);
@@ -40,18 +41,18 @@ The comment explains the choice:
 
 ### Byte encoding
 
-| Byte range | Meaning |
-|---|---|
-| **0–60** | Key index. `0` = top-left (`` ` ``), `60` = bottom-right (Right Arrow) |
-| **240** | `MOD_SHIFT_DOWN` |
-| **241** | `MOD_SHIFT_UP` |
-| **242** | `MOD_CTRL_DOWN` |
-| **243** | `MOD_CTRL_UP` |
-| **244** | `MOD_ALT_DOWN` |
-| **245** | `MOD_ALT_UP` |
-| **246** | `MOD_META_DOWN` |
-| **247** | `MOD_META_UP` |
-| **255** | Sentinel in the matrix table — "no key at this position". Not transmitted |
+| Byte range | Meaning                                                                   |
+| ---------- | ------------------------------------------------------------------------- |
+| **0–60**   | Key index. `0` = top-left (`` ` ``), `60` = bottom-right (Right Arrow)    |
+| **240**    | `MOD_SHIFT_DOWN`                                                          |
+| **241**    | `MOD_SHIFT_UP`                                                            |
+| **242**    | `MOD_CTRL_DOWN`                                                           |
+| **243**    | `MOD_CTRL_UP`                                                             |
+| **244**    | `MOD_ALT_DOWN`                                                            |
+| **245**    | `MOD_ALT_UP`                                                              |
+| **246**    | `MOD_META_DOWN`                                                           |
+| **247**    | `MOD_META_UP`                                                             |
+| **255**    | Sentinel in the matrix table — "no key at this position". Not transmitted |
 
 The asymmetry is the important detail: **modifiers send both down and up events; ordinary keys send only a single byte on press.** There is no key-release event for normal keys. This is precisely the limitation the author flags — it is why full N-key remapping is not currently possible, and why key-repeat has to be synthesised on the keyboard side rather than by the host.
 
@@ -66,11 +67,11 @@ const uint8_t rowPins[ROWS] = { 13, 12, 27, 26, 14 };
 const uint8_t colPins[COLS] = { 19, 21, 23, 22, 2, 15, 4, 16, 17, 5, 18, 25, 33, 32 };
 ```
 
-| | GPIO |
-|---|---|
-| Rows (5) | 13, 12, 27, 26, 14 |
+|              | GPIO                                                |
+| ------------ | --------------------------------------------------- |
+| Rows (5)     | 13, 12, 27, 26, 14                                  |
 | Columns (14) | 19, 21, 23, 22, 2, 15, 4, 16, 17, 5, 18, 25, 33, 32 |
-| UART TX | 1 |
+| UART TX      | 1                                                   |
 
 Key index layout (`255` = unpopulated position):
 
@@ -84,13 +85,13 @@ row 4:  53   -  54   -  55   -  56   -   -   -  57  58  59  60
 
 Special indices:
 
-| Index | Key |
-|---|---|
-| 28 | Caps Lock |
-| 41, 52 | Shift (left, right) |
-| 53 | Ctrl |
-| 54 | Alt |
-| 55 | Meta |
+| Index          | Key                          |
+| -------------- | ---------------------------- |
+| 28             | Caps Lock                    |
+| 41, 52         | Shift (left, right)          |
+| 53             | Ctrl                         |
+| 54             | Alt                          |
+| 55             | Meta                         |
 | 57, 58, 59, 60 | Left, Up, Right, Down arrows |
 
 Row 4 is the sparse modifier/space row — matrix positions (4,6) is Space, and (4,10)–(4,13) are the arrow keys, which matches the campaign's "optional arrow keys to replace bottom right modifier keys".
@@ -124,12 +125,12 @@ Notes:
 
 ## Timing / feel constants
 
-| Constant | Value | Effect |
-|---|---|---|
+| Constant             | Value      | Effect                             |
+| -------------------- | ---------- | ---------------------------------- |
 | `initialRepeatDelay` | **470 ms** | Before a held key starts repeating |
-| `repeatTimer` | **75 ms** | Between repeats (~13 chars/s) |
-| `sleepDelay` | **200 ms** | Idle before light sleep |
-| `debounceTime` | **10 ms** | Matrix debounce |
+| `repeatTimer`        | **75 ms**  | Between repeats (~13 chars/s)      |
+| `sleepDelay`         | **200 ms** | Idle before light sleep            |
+| `debounceTime`       | **10 ms**  | Matrix debounce                    |
 
 These are the knobs to change if the typing feel is wrong — they are plain constants at the top of the file.
 

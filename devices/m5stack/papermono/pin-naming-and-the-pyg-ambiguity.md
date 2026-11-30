@@ -17,20 +17,20 @@ Related: [`pinouts-and-buses.md`](pinouts-and-buses.md) ·
 The PaperMono carries **two** M5Stack custom chips, and the schematic uses the
 `PYG` prefix for **both** — but at different layers of the drawing.
 
-| Chip | `PYG<n>` appears as | The other layer is |
-|---|---|---|
-| **M5IOE1** (I/O expander, I²C `0x4F`) | the **symbol pin name** — `PYG1` … `PYG14` | net names, which are `PYB_<function>` |
+| Chip                                     | `PYG<n>` appears as                                                              | The other layer is                                          |
+| ---------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| **M5IOE1** (I/O expander, I²C `0x4F`)    | the **symbol pin name** — `PYG1` … `PYG14`                                       | net names, which are `PYB_<function>`                       |
 | **M5PM1** (power management, I²C `0x6E`) | the **net name** — `PYG0_RTC_INT`, `PYG2_LoRa_EN`, `PYG3_BL_PWM`, `PYG4_IMU_INT` | symbol pin names, which are `G<n>_WAKEin(...)_IRQout_<cap>` |
 
-The convention is *inverted* between the two chips. So the bare token `PYG3`
+The convention is _inverted_ between the two chips. So the bare token `PYG3`
 denotes an M5IOE1 **pin** and an M5PM1 **net**, in the same document, and they
 are not the same signal:
 
-| Token | On M5IOE1 it is | On M5PM1 it is |
-|---|---|---|
-| `PYG2` | pin 11 → `PYB_LoRa_ANT_SW` (LoRa antenna switch) | pin 20 → `PYG2_LoRa_EN` (LoRa rail enable) |
+| Token  | On M5IOE1 it is                                       | On M5PM1 it is                                         |
+| ------ | ----------------------------------------------------- | ------------------------------------------------------ |
+| `PYG2` | pin 11 → `PYB_LoRa_ANT_SW` (LoRa antenna switch)      | pin 20 → `PYG2_LoRa_EN` (LoRa rail enable)             |
 | `PYG3` | pin 14 → `PYB_EPD_EN` (**e-paper 3.3 V rail enable**) | pin 13 → `PYG3_BL_PWM` (**frontlight brightness PWM**) |
-| `PYG4` | pin 16 → `PYB_NFC_EN` (NFC enable) | pin 12 → `PYG4_IMU_INT` (IMU wake interrupt) |
+| `PYG4` | pin 16 → `PYB_NFC_EN` (NFC enable)                    | pin 12 → `PYG4_IMU_INT` (IMU wake interrupt)           |
 
 `PYG0` exists only on the M5PM1 — the M5IOE1's pins start at `PYG1`, and its
 Arduino library has no `PIN_0` constant. `PYG5`–`PYG14` exist only on the
@@ -49,13 +49,13 @@ rendered sheet).
 **M5PM1 — designator `U7`, sheet 2.** Symbol pin name on the left, attached net
 on the right:
 
-| Pin | Symbol pin name | Net |
-|---|---|---|
-| 3 | `G0_WAKEin(INT0/2)_IRQout_NEOPIXEL` | `PYG0_RTC_INT` |
-| 12 | `G4_WAKEin(INT3/4)_IRQout_PWM` | `PYG4_IMU_INT` |
-| 13 | `G3_WAKEin(INT3/4)_IRQout_PWM` | `PYG3_BL_PWM` |
-| 17 | `G1_IRQout_ADC` | `G1_PY_IRQ` |
-| 20 | `G2_WAKEin(INT0/2)_IRQout_ADC` | `PYG2_LoRa_EN` |
+| Pin | Symbol pin name                     | Net            |
+| --- | ----------------------------------- | -------------- |
+| 3   | `G0_WAKEin(INT0/2)_IRQout_NEOPIXEL` | `PYG0_RTC_INT` |
+| 12  | `G4_WAKEin(INT3/4)_IRQout_PWM`      | `PYG4_IMU_INT` |
+| 13  | `G3_WAKEin(INT3/4)_IRQout_PWM`      | `PYG3_BL_PWM`  |
+| 17  | `G1_IRQout_ADC`                     | `G1_PY_IRQ`    |
+| 20  | `G2_WAKEin(INT0/2)_IRQout_ADC`      | `PYG2_LoRa_EN` |
 
 Note pin 17: its net is `G1_PY_IRQ`, **not** `PYG1_…`. The M5PM1 net prefix is
 not applied consistently even within its own symbol — which is part of why the
@@ -63,22 +63,22 @@ pattern is easy to miss.
 
 **M5IOE1 — designator `U17`, sheet 4.** The relationship is the other way round:
 
-| Pin | Symbol pin name | Net |
-|---|---|---|
-| 7 | `PYG1` | `PYB_TF_DET` |
-| 11 | `PYG2_ADC1` | `PYB_LoRa_ANT_SW` |
-| 12 | `PYG8_PWM2` | `PYB_LED_G` |
-| 13 | `PYG9_PWM1` | `PYB_LED_B` |
-| 14 | `PYG3` | `PYB_EPD_EN` |
-| 15 | `PYG13` | `PYB_TP_EN` |
-| 16 | `PYG4_ADC2` | `PYB_NFC_EN` |
-| 17 | `PYG5_ADC3` | `PYB_EINK_RST` |
-| 18 | `PYG6` | `PYB_TP_RST` |
-| 19 | `PYG7_ADC4` | `ADD_SET` |
-| 20 | `PYG10_PWM4` | `PYB_LoRa_RST` |
-| 10 | `PYG11_PWM3` | `PYB_CHG_IIC` |
-| 5 | `PYG12` | `PYB_PDM_EN` |
-| 3 | `PYG14` | `PYB_TF_EN` |
+| Pin | Symbol pin name | Net               |
+| --- | --------------- | ----------------- |
+| 7   | `PYG1`          | `PYB_TF_DET`      |
+| 11  | `PYG2_ADC1`     | `PYB_LoRa_ANT_SW` |
+| 12  | `PYG8_PWM2`     | `PYB_LED_G`       |
+| 13  | `PYG9_PWM1`     | `PYB_LED_B`       |
+| 14  | `PYG3`          | `PYB_EPD_EN`      |
+| 15  | `PYG13`         | `PYB_TP_EN`       |
+| 16  | `PYG4_ADC2`     | `PYB_NFC_EN`      |
+| 17  | `PYG5_ADC3`     | `PYB_EINK_RST`    |
+| 18  | `PYG6`          | `PYB_TP_RST`      |
+| 19  | `PYG7_ADC4`     | `ADD_SET`         |
+| 20  | `PYG10_PWM4`    | `PYB_LoRa_RST`    |
+| 10  | `PYG11_PWM3`    | `PYB_CHG_IIC`     |
+| 5   | `PYG12`         | `PYB_PDM_EN`      |
+| 3   | `PYG14`         | `PYB_TF_EN`       |
 
 The `_ADC<n>` and `_PWM<n>` suffixes match the M5IOE1 manual's channel tables
 position for position, which independently confirms that `PYG<n>` on this symbol
@@ -91,7 +91,7 @@ the same underlying part: **`PY32L020F15U6`**, annotated `PY32L020F15U6_IIC` —
 Puya PY32 Cortex-M0+ microcontroller running M5Stack firmware, not an ASIC. See
 [`components/puya/py32l020f15u6`](../../../components/puya/py32l020f15u6/README.md).
 
-`PY` is therefore *the die*, not *the role*, and `PYG<n>` reads as "PY32 GPIO n".
+`PY` is therefore _the die_, not _the role_, and `PYG<n>` reads as "PY32 GPIO n".
 Applying that prefix to two different PY32s in one design is what produces the
 ambiguity. `PYB_*` appears to be the companion prefix for signals crossing out of
 a PY32 into the rest of the board, but M5Stack does not document either
@@ -138,7 +138,7 @@ libraries the two chips number their pins differently:
 - `M5PM1_GPIO_NUM_3 = 3` — label and value agree
 
 So passing a documentation "`PYG<n>`" straight into the M5IOE1 API reaches pin
-*n+1*. See the warning sections in the two component records for the exact
+_n+1_. See the warning sections in the two component records for the exact
 `file:line` citations.
 
 ## Recommendation

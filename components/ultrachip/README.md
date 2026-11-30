@@ -6,10 +6,10 @@ delivered **chip-on-glass or chip-on-film inside a display module**, so they hav
 no board reference designator and are identified from the module datasheet, the
 driver source, or a runtime register read.
 
-| Part | Role in this knowledge base |
-|---|---|
-| [`uc8253`](uc8253/README.md) | Xteink X3 (792×528) — original production |
-| [`uc8179`](uc8179/README.md) | Xteink X4 / X4 Pro / X4 Classic (800×480) — newer batches |
+| Part                         | Role in this knowledge base                                                             |
+| ---------------------------- | --------------------------------------------------------------------------------------- |
+| [`uc8253`](uc8253/README.md) | Xteink X3 (792×528) — original production                                               |
+| [`uc8179`](uc8179/README.md) | Xteink X4 / X4 Pro / X4 Classic (800×480) — newer batches                               |
 | [`uc8279`](uc8279/README.md) | Xteink X3 (as UC8279d) and X4-family (800×480) — newer batches; also EEGO A4 as UC8279C |
 
 ## The family trait that matters most

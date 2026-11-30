@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t-qt/artifacts/certification/2ASYE-T-QT-PRO-external-photos.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-qt/artifacts/certification/2ASYE-T-QT-PRO-external-photos.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 199,661 B (0.19 MiB) |
-| SHA-256 | `a6424be9d8f42f8afbe2a0e576af45417a8fad3d9dcac100e8387760bd711853` |
-| FCC ID | **`2ASYE-T-QT-PRO`** |
-| Exhibit type | **External Photos** |
-| Exhibit title, as filed | External Photos |
-| FCC document id | 6304969 |
-| Upstream publication date | 2022-12-31 |
-| Grant date | 2022-12-31 |
-| Equipment class | T-QT Pro, 2402-2480 MHz, 2412-2472 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | Shenzhen Accurate Technology Co., Ltd. |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t-qt/artifacts/certification/2ASYE-T-QT-PRO-external-photos.pdf`                                                                                         |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-qt/artifacts/certification/2ASYE-T-QT-PRO-external-photos.pdf`                                                    |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 199,661 B (0.19 MiB)                                                                                                                                                     |
+| SHA-256                   | `a6424be9d8f42f8afbe2a0e576af45417a8fad3d9dcac100e8387760bd711853`                                                                                                       |
+| FCC ID                    | **`2ASYE-T-QT-PRO`**                                                                                                                                                     |
+| Exhibit type              | **External Photos**                                                                                                                                                      |
+| Exhibit title, as filed   | External Photos                                                                                                                                                          |
+| FCC document id           | 6304969                                                                                                                                                                  |
+| Upstream publication date | 2022-12-31                                                                                                                                                               |
+| Grant date                | 2022-12-31                                                                                                                                                               |
+| Equipment class           | T-QT Pro, 2402-2480 MHz, 2412-2472 MHz                                                                                                                                   |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | Shenzhen Accurate Technology Co., Ltd.                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

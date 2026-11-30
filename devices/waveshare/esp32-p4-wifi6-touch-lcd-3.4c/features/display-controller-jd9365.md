@@ -3,7 +3,7 @@
 > Both P4 Touch-LCD variants drive their panels with a Jadard **JD9365DA**-family
 > controller over MIPI DSI. No official datasheet was obtained during the original
 > research pass, which left register `0x40` unexplained. This page aggregates what
-> *public* sources do establish. Research pass **2026-08-24**.
+> _public_ sources do establish. Research pass **2026-08-24**.
 >
 > ⚠ Which exact suffix Waveshare fits (-H3? -B3? a custom program?) is **unknown**;
 > everything below describes the JD9365DA-H3 as documented publicly and should be
@@ -13,11 +13,11 @@
 
 ## 1. New public sources found (2026-08-24)
 
-| Source | What it gives | Where |
-|---|---|---|
-| **JD9365DA-H3 Application Note V0.03** (2021-02-01) | Application circuits for BOE panels (10.1″, 8.9″, 8″, 6.95″…), 3-power-mode wiring, companion FP7721/FP7723 PMIC pairings | [lcddisplay.co PDF](https://lcddisplay.co/wp-content/uploads/2023/01/JD9365DA_V0.03_20210201.pdf) — submitted to web.archive.org 2026-08-24 |
-| **Linux kernel driver `panel-jadard-jd9365da-h3.c`** | Register-level init tables for four production panels (Radxa 8HD AD002, CZ CZ101B4001, Kingdisplay KD101NE3, Melfas LMFBX101117480), reset/power sequencing timings | [torvalds/linux](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c) |
-| **LKML patch series (v2–v7, Jun–Jul 2024)** | Confirms the command-transfer protocol change (see §4) and documents real-world init timing | [patch v6](https://lists.openwall.net/linux-kernel/2024/06/28/733) |
+| Source                                               | What it gives                                                                                                                                                       | Where                                                                                                                                       |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **JD9365DA-H3 Application Note V0.03** (2021-02-01)  | Application circuits for BOE panels (10.1″, 8.9″, 8″, 6.95″…), 3-power-mode wiring, companion FP7721/FP7723 PMIC pairings                                           | [lcddisplay.co PDF](https://lcddisplay.co/wp-content/uploads/2023/01/JD9365DA_V0.03_20210201.pdf) — submitted to web.archive.org 2026-08-24 |
+| **Linux kernel driver `panel-jadard-jd9365da-h3.c`** | Register-level init tables for four production panels (Radxa 8HD AD002, CZ CZ101B4001, Kingdisplay KD101NE3, Melfas LMFBX101117480), reset/power sequencing timings | [torvalds/linux](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c)                            |
+| **LKML patch series (v2–v7, Jun–Jul 2024)**          | Confirms the command-transfer protocol change (see §4) and documents real-world init timing                                                                         | [patch v6](https://lists.openwall.net/linux-kernel/2024/06/28/733)                                                                          |
 
 ## 2. Controller architecture (from kernel driver, confirmed across panels)
 
@@ -57,18 +57,18 @@ reset low 5 ms → high 10 ms → low 130 ms → init codes → sleep-out handle
 > **horizontal-resolution selector**:
 >
 > | `0x40` | Horizontal resolution | Panels |
-> |---|---|---|
-> | `0x02` | 600 | 1 |
-> | `0x03` | 640 | 1 |
-> | `0x04` | **720** | 3 |
-> | `0x06` | **800** | 7 |
+> | ------ | --------------------- | ------ |
+> | `0x02` | 600                   | 1      |
+> | `0x03` | 640                   | 1      |
+> | `0x04` | **720**               | 3      |
+> | `0x06` | **800**               | 7      |
 >
 > 12 of 13 are consistent. The JD9365DA datasheet corroborates independently: §3.1 lists
 > exactly 800/768/750/720/640/600 RGB as supported widths, and §6 tabulates source-channel
 > remapping per width.
 >
 > This **explains the 3.4C/4C difference directly** — the two boards differ only in width
-> (800 vs 720), which is exactly what the differing byte encodes. It is *not* an untouchable
+> (800 vs 720), which is exactly what the differing byte encodes. It is _not_ an untouchable
 > per-panel magic number.
 >
 > **One anomaly remains open:** the 3.4C writes `0x00` for an 800-wide panel, which fits no
@@ -81,11 +81,11 @@ reset low 5 ms → high 10 ms → low 130 ms → init codes → sleep-out handle
 
 The original reasoning, retained for provenance:
 
-- In all four kernel panel tables *then available*, page-0x01 `0x40` is written to **0x06**, sitting in
+- In all four kernel panel tables _then available_, page-0x01 `0x40` is written to **0x06**, sitting in
   a dense block (`0x37…0x45`) alongside what are recognizably gate/source timing and
   VCOM-adjacent tunables by their value patterns.
 - Waveshare writes **0x00** (3.4C) and **0x04** (4C) at the same location — i.e. the
-  byte varies *per panel* even within one vendor's product line, consistent with it
+  byte varies _per panel_ even within one vendor's product line, consistent with it
   being a panel-specific tune rather than a fixed-function mode bit.
 - ~~**Practical rule stands:** the byte is part of the panel's tuned characterisation.~~
   **Revised:** do not port the byte between the 3.4C and 4C — but because it selects
@@ -98,7 +98,7 @@ vendor magic numbers in both Waveshare tables.
 ## 4. Practical gotcha from upstream: where you send init codes matters
 
 The LKML series documents that sending the ~200-instruction init table while the DSI
-host is in **high-speed mode** costs ~17 ms *per instruction* (mode-switch overhead:
+host is in **high-speed mode** costs ~17 ms _per instruction_ (mode-switch overhead:
 HS→LP→cmd→HS each write), versus ~25 µs when sent in LP mode — 3.5 s total vs ~5 ms.
 On ESP32-P4 + `esp_lcd`, the DBI/DPI command path used by Waveshare's demos sends
 commands before enabling HS video, so this mostly bites people porting the panel to
@@ -109,7 +109,7 @@ reset and first frame, not corruption.
 
 `espressif/esp_lcd_jd9365` **v2.0.2** (2025-12-10) records:
 
-> *Start from esp-idf v6.0, DMA2D can only be enable by calling `esp_lcd_dpi_panel_enable_dma2d`*
+> _Start from esp-idf v6.0, DMA2D can only be enable by calling `esp_lcd_dpi_panel_enable_dma2d`_
 
 If you move this board to ESP-IDF v6.x, the 2D-DMA acceleration path is **not** enabled
 implicitly. The panel still renders — there is no error and no visual defect — but through the

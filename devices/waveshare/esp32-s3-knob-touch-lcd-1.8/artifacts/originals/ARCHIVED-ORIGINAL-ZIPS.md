@@ -10,11 +10,11 @@ what remains checked in, and only after **two independent, byte-verified downloa
 established. The one remaining file (`ESP32-S3-Knob-Touch-LCD-1.8-14.jpg`, a product photo) is
 untouched — see [`README.md`](./README.md).
 
-| # | File | Archived | Verified sources |
-|---|---|---|---|
-| 1 | `ESP32-S3-Knob-Touch-LCD-1.8-BIN.zip` | 2026-08-24 | vendor + 2 IA captures |
-| 2 | `ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip` | 2026-08-24 | vendor + 2 IA captures |
-| 3 | [`ESP32-S3-Knob-Touch-LCD-1.8-Demo.zip`](#3-esp32-s3-knob-touch-lcd-18-demozip) | 2026-08-24 | vendor **(hash-verified)** + 1 IA capture **(hash-verified)** |
+| #   | File                                                                            | Archived   | Verified sources                                              |
+| --- | ------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------- |
+| 1   | `ESP32-S3-Knob-Touch-LCD-1.8-BIN.zip`                                           | 2026-08-24 | vendor + 2 IA captures                                        |
+| 2   | `ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip`                                     | 2026-08-24 | vendor + 2 IA captures                                        |
+| 3   | [`ESP32-S3-Knob-Touch-LCD-1.8-Demo.zip`](#3-esp32-s3-knob-touch-lcd-18-demozip) | 2026-08-24 | vendor **(hash-verified)** + 1 IA capture **(hash-verified)** |
 
 **Why "two URLs" mattered here.** The [`README.md`](./README.md) in this directory previously
 recorded these as single-source, Waveshare-only files with "no GitHub, distributor, or archive
@@ -28,22 +28,22 @@ archiving defensible. The `README.md` statement should be read as superseded by 
 
 ## 1. `ESP32-S3-Knob-Touch-LCD-1.8-BIN.zip`
 
-| Field | Value |
-|---|---|
-| Original relative path | `devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-BIN.zip` |
-| Archived to | `archive/devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-BIN.zip` |
-| What it is | Waveshare's as-shipped **factory firmware images** for both MCUs on this board, distributed as a ZIP from the product wiki's "Demo" section |
-| Archive SHA-256 | `7d29fc1fb356059f7291eccd74bfb5c9fa7538998bc3f5ff811cd87f04c1691c` |
-| Archive size (pre-extract, on-disk ZIP) | **2,032,893 bytes** (1.94 MiB) |
-| Extracted total size (post-extract) | **3,268,896 bytes** (3.12 MiB) |
-| File count when extracted | **2** (plus one directory entry, `ESP32-S3-Knob-Touch-LCD-1.8-BIN/`) |
-| Extracted tree content digest | `859e0bead984cadb46ac9df62e6489c89edbd0aa3c0a7b0055537a40ea4a8c3c` |
-| Version | No version string in the archive. The payload names it: **`WX-ESP32S3-KNOB_V1.2`** for the ESP32-S3 application; the ESP32 secondary image carries no version |
-| Build / release date | Member mtimes: `ESP32-KNOB_ESP32_0.bin` **2025-05-27 14:03**, `WX-ESP32S3-KNOB_V1.2.bin` **2025-06-09 14:06**. Server `Last-Modified` **Thu, 19 Jun 2025 12:56:40 GMT** |
-| Author / vendor | Waveshare Electronics (Shenzhen Waveshare International Ltd.) |
-| License | **None stated.** Proprietary vendor firmware binaries. Redistribution status `unknown` |
-| Upstream repo / git commit | **Not applicable** — no public source repository exists for this firmware. See [`../../examples/catalog.md` §1.1](../../examples/catalog.md) for the closest thing (the Guition JC3636K518 vendor source, which a third party reports may be the same application) |
-| Disposition | archived (`local-cache` outside the repository) |
+| Field                                   | Value                                                                                                                                                                                                                                                              |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original relative path                  | `devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-BIN.zip`                                                                                                                                                            |
+| Archived to                             | `archive/devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-BIN.zip`                                                                                                                                                    |
+| What it is                              | Waveshare's as-shipped **factory firmware images** for both MCUs on this board, distributed as a ZIP from the product wiki's "Demo" section                                                                                                                        |
+| Archive SHA-256                         | `7d29fc1fb356059f7291eccd74bfb5c9fa7538998bc3f5ff811cd87f04c1691c`                                                                                                                                                                                                 |
+| Archive size (pre-extract, on-disk ZIP) | **2,032,893 bytes** (1.94 MiB)                                                                                                                                                                                                                                     |
+| Extracted total size (post-extract)     | **3,268,896 bytes** (3.12 MiB)                                                                                                                                                                                                                                     |
+| File count when extracted               | **2** (plus one directory entry, `ESP32-S3-Knob-Touch-LCD-1.8-BIN/`)                                                                                                                                                                                               |
+| Extracted tree content digest           | `859e0bead984cadb46ac9df62e6489c89edbd0aa3c0a7b0055537a40ea4a8c3c`                                                                                                                                                                                                 |
+| Version                                 | No version string in the archive. The payload names it: **`WX-ESP32S3-KNOB_V1.2`** for the ESP32-S3 application; the ESP32 secondary image carries no version                                                                                                      |
+| Build / release date                    | Member mtimes: `ESP32-KNOB_ESP32_0.bin` **2025-05-27 14:03**, `WX-ESP32S3-KNOB_V1.2.bin` **2025-06-09 14:06**. Server `Last-Modified` **Thu, 19 Jun 2025 12:56:40 GMT**                                                                                            |
+| Author / vendor                         | Waveshare Electronics (Shenzhen Waveshare International Ltd.)                                                                                                                                                                                                      |
+| License                                 | **None stated.** Proprietary vendor firmware binaries. Redistribution status `unknown`                                                                                                                                                                             |
+| Upstream repo / git commit              | **Not applicable** — no public source repository exists for this firmware. See [`../../examples/catalog.md` §1.1](../../examples/catalog.md) for the closest thing (the Guition JC3636K518 vendor source, which a third party reports may be the same application) |
+| Disposition                             | archived (`local-cache` outside the repository)                                                                                                                                                                                                                    |
 
 ### Why removal was OK
 
@@ -51,15 +51,15 @@ Both members are already present in this repository, **byte-identical**, at
 `../demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Firmware/`. Verified member-by-member on 2026-08-24 by
 hashing the ZIP members in memory and comparing against the on-disk files:
 
-| ZIP member | Bytes | SHA-256 | On-disk counterpart | Result |
-|---|---:|---|---|:--:|
-| `ESP32-S3-Knob-Touch-LCD-1.8-BIN/ESP32-KNOB_ESP32_0.bin` | 1,130,672 | `0c1c21b9822d4c2d80d58534b33eb0083880de4ed7354a38b4c78ba51757349d` | `../demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Firmware/ESP32-KNOB_ESP32_0.bin` | ✅ **MATCH** |
+| ZIP member                                                 |     Bytes | SHA-256                                                            | On-disk counterpart                                                          |    Result    |
+| ---------------------------------------------------------- | --------: | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- | :----------: |
+| `ESP32-S3-Knob-Touch-LCD-1.8-BIN/ESP32-KNOB_ESP32_0.bin`   | 1,130,672 | `0c1c21b9822d4c2d80d58534b33eb0083880de4ed7354a38b4c78ba51757349d` | `../demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Firmware/ESP32-KNOB_ESP32_0.bin`   | ✅ **MATCH** |
 | `ESP32-S3-Knob-Touch-LCD-1.8-BIN/WX-ESP32S3-KNOB_V1.2.bin` | 2,138,224 | `f7c1cc18b687559f3bd69e5c9ab526bc61c2b2d9c502f38367f7f2bfe4ff8e87` | `../demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Firmware/WX-ESP32S3-KNOB_V1.2.bin` | ✅ **MATCH** |
 
 So the ZIP was **pure container overhead**: 1.94 MiB storing nothing that is not already here in
 uncompressed, directly usable form. Unlike `ESP32-S3-Knob-Touch-LCD-1.8-Demo.zip` — which is
 deliberately retained because the extracted tree next to it has renamed files and pruned
-subtrees, making the ZIP the only byte-exact original — the extraction of *this* ZIP is complete
+subtrees, making the ZIP the only byte-exact original — the extraction of _this_ ZIP is complete
 and unmodified. There is no information in the container that is not in the extraction, other
 than the deflate stream itself.
 
@@ -105,45 +105,45 @@ find . -type f -exec sha256sum {} + | sed 's|  \./|  |' | sort -k2 | sha256sum
 
 ### URL probe results (2026-08-24)
 
-| URL | HTTP | Content-Length | Last-Modified | Payload SHA-256 verified? |
-|---|---|---:|---|---|
-| `https://files.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8/ESP32-S3-Knob-Touch-LCD-1.8-BIN.zip` | `200 OK` | 2032893 — **matches** | `Thu, 19 Jun 2025 12:56:40 GMT` | size match (HEAD only) |
-| `https://web.archive.org/web/20250822191102id_/…BIN.zip` | `200 OK` | 2032893 — **matches** | capture 2025-08-22 19:11:02 UTC | ✅ **downloaded and hashed — exact match** |
-| `https://web.archive.org/web/20260106222409id_/…BIN.zip` | `200 OK` (CDX `warc/revisit`) | — | capture 2026-01-06 22:24:09 UTC | same CDX content digest `7KQR2YVKU4UZQFRRCE3NSWLQFK2NKNO2` as the 2025 capture |
+| URL                                                                                                | HTTP                          |        Content-Length | Last-Modified                   | Payload SHA-256 verified?                                                      |
+| -------------------------------------------------------------------------------------------------- | ----------------------------- | --------------------: | ------------------------------- | ------------------------------------------------------------------------------ |
+| `https://files.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8/ESP32-S3-Knob-Touch-LCD-1.8-BIN.zip` | `200 OK`                      | 2032893 — **matches** | `Thu, 19 Jun 2025 12:56:40 GMT` | size match (HEAD only)                                                         |
+| `https://web.archive.org/web/20250822191102id_/…BIN.zip`                                           | `200 OK`                      | 2032893 — **matches** | capture 2025-08-22 19:11:02 UTC | ✅ **downloaded and hashed — exact match**                                     |
+| `https://web.archive.org/web/20260106222409id_/…BIN.zip`                                           | `200 OK` (CDX `warc/revisit`) |                     — | capture 2026-01-06 22:24:09 UTC | same CDX content digest `7KQR2YVKU4UZQFRRCE3NSWLQFK2NKNO2` as the 2025 capture |
 
 ---
 
 ## 2. `ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip`
 
-| Field | Value |
-|---|---|
-| Original relative path | `devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip` |
-| Archived to | `archive/devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip` |
-| What it is | Waveshare's published **schematic for this board, as five PNG page renders**. Not EDA source; not PDF. This is the only schematic Waveshare publishes for the product |
-| Archive SHA-256 | `baa5ac1bf75fbbd86a8135b123ff498bd7db4a5c68184481db6b82cadbaca0e5` |
-| Archive size (pre-extract, on-disk ZIP) | **672,290 bytes** (656.5 KiB) |
-| Extracted total size (post-extract) | **1,335,012 bytes** (1.27 MiB) |
-| File count when extracted | **5** (plus one directory entry, `ESP32-S3-Knob-Touch-LCD-1.8-schematic/`) |
-| Extracted tree content digest | `8bf774c802460c6b29c5ecb214faeb84833db8fb6b29f23e053d919171451981` |
-| Version | **No revision marking anywhere** — not in filenames, not in the ZIP, not in PNG metadata. Waveshare publishes this schematic unversioned. Treat the mtime as the only version proxy |
-| Build / release date | All five members mtime **2025-05-27, 14:06–14:09**. Server `Last-Modified` **Thu, 19 Jun 2025 12:56:40 GMT** |
-| Author / vendor | Waveshare Electronics (Shenzhen Waveshare International Ltd.) |
-| License | **None stated.** Vendor documentation. Redistribution status `unknown` |
-| Upstream repo / git commit | **Not applicable** — no public repository |
-| Disposition | archived (`local-cache` outside the repository) |
+| Field                                   | Value                                                                                                                                                                               |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original relative path                  | `devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip`                                                                       |
+| Archived to                             | `archive/devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip`                                                               |
+| What it is                              | Waveshare's published **schematic for this board, as five PNG page renders**. Not EDA source; not PDF. This is the only schematic Waveshare publishes for the product               |
+| Archive SHA-256                         | `baa5ac1bf75fbbd86a8135b123ff498bd7db4a5c68184481db6b82cadbaca0e5`                                                                                                                  |
+| Archive size (pre-extract, on-disk ZIP) | **672,290 bytes** (656.5 KiB)                                                                                                                                                       |
+| Extracted total size (post-extract)     | **1,335,012 bytes** (1.27 MiB)                                                                                                                                                      |
+| File count when extracted               | **5** (plus one directory entry, `ESP32-S3-Knob-Touch-LCD-1.8-schematic/`)                                                                                                          |
+| Extracted tree content digest           | `8bf774c802460c6b29c5ecb214faeb84833db8fb6b29f23e053d919171451981`                                                                                                                  |
+| Version                                 | **No revision marking anywhere** — not in filenames, not in the ZIP, not in PNG metadata. Waveshare publishes this schematic unversioned. Treat the mtime as the only version proxy |
+| Build / release date                    | All five members mtime **2025-05-27, 14:06–14:09**. Server `Last-Modified` **Thu, 19 Jun 2025 12:56:40 GMT**                                                                        |
+| Author / vendor                         | Waveshare Electronics (Shenzhen Waveshare International Ltd.)                                                                                                                       |
+| License                                 | **None stated.** Vendor documentation. Redistribution status `unknown`                                                                                                              |
+| Upstream repo / git commit              | **Not applicable** — no public repository                                                                                                                                           |
+| Disposition                             | archived (`local-cache` outside the repository)                                                                                                                                     |
 
 ### Why removal was OK
 
 All five members are already present in this repository, **byte-identical**, at
 `../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/`. Verified member-by-member on 2026-08-24:
 
-| ZIP member | Bytes | SHA-256 | Result |
-|---|---:|---|:--:|
-| `ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png` | 264,945 | `00bc1fc92958076c73ffbd02f50ccff425b58c1962dd2593bb0f937a614970d6` | ✅ **MATCH** |
+| ZIP member                                               |   Bytes | SHA-256                                                            |    Result    |
+| -------------------------------------------------------- | ------: | ------------------------------------------------------------------ | :----------: |
+| `ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png`  | 264,945 | `00bc1fc92958076c73ffbd02f50ccff425b58c1962dd2593bb0f937a614970d6` | ✅ **MATCH** |
 | `ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png` | 321,092 | `1d35d84fb0f5a55588e4428259318cdba57468d1f58785638ea84b092fd58966` | ✅ **MATCH** |
 | `ESP32-S3-Knob-Touch-LCD-1.8-schematic/3_ESP32-CHIP.png` | 303,239 | `4ff7d4aef1891a0da867854c76bf795bf81c0a8d33493aafbe4b3fbd73041c80` | ✅ **MATCH** |
-| `ESP32-S3-Knob-Touch-LCD-1.8-schematic/4_OTHER.png` | 154,263 | `0dfb9c802562a992c3241078db05b0b2019d72b1c1add270752c71199e3456c1` | ✅ **MATCH** |
-| `ESP32-S3-Knob-Touch-LCD-1.8-schematic/5_DAC.png` | 291,473 | `816ef3ae7196cd1508a7c7265eb49303faf70780f901814ceb6a8256c000ca92` | ✅ **MATCH** |
+| `ESP32-S3-Knob-Touch-LCD-1.8-schematic/4_OTHER.png`      | 154,263 | `0dfb9c802562a992c3241078db05b0b2019d72b1c1add270752c71199e3456c1` | ✅ **MATCH** |
+| `ESP32-S3-Knob-Touch-LCD-1.8-schematic/5_DAC.png`        | 291,473 | `816ef3ae7196cd1508a7c7265eb49303faf70780f901814ceb6a8256c000ca92` | ✅ **MATCH** |
 
 Filenames on disk are **unchanged** from the ZIP — including the `&` in `1_LCD&POWER.png`. There
 are no renames to reconcile, so the extraction is a complete and faithful representation of the
@@ -190,11 +190,11 @@ diff -rq . ../../../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/
 
 ### URL probe results (2026-08-24)
 
-| URL | HTTP | Content-Length | Last-Modified | Payload SHA-256 verified? |
-|---|---|---:|---|---|
-| `https://files.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip` | `200 OK` | 672290 — **matches** | `Thu, 19 Jun 2025 12:56:40 GMT` | size match (HEAD only) |
-| `https://web.archive.org/web/20250822191121id_/…schematic.zip` | `200 OK` | 672290 — **matches** | capture 2025-08-22 19:11:21 UTC | ✅ **downloaded and hashed — exact match** |
-| `https://web.archive.org/web/20260107092458id_/…schematic.zip` | `200 OK` | 672290 — **matches** | capture 2026-01-07 09:24:58 UTC | ✅ **downloaded and hashed — exact match** |
+| URL                                                                                                      | HTTP     |       Content-Length | Last-Modified                   | Payload SHA-256 verified?                  |
+| -------------------------------------------------------------------------------------------------------- | -------- | -------------------: | ------------------------------- | ------------------------------------------ |
+| `https://files.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8/ESP32-S3-Knob-Touch-LCD-1.8-schematic.zip` | `200 OK` | 672290 — **matches** | `Thu, 19 Jun 2025 12:56:40 GMT` | size match (HEAD only)                     |
+| `https://web.archive.org/web/20250822191121id_/…schematic.zip`                                           | `200 OK` | 672290 — **matches** | capture 2025-08-22 19:11:21 UTC | ✅ **downloaded and hashed — exact match** |
+| `https://web.archive.org/web/20260107092458id_/…schematic.zip`                                           | `200 OK` | 672290 — **matches** | capture 2026-01-07 09:24:58 UTC | ✅ **downloaded and hashed — exact match** |
 
 Both Internet Archive captures share the CDX content digest `PY44LGYDHPOB43FTZF5ODAXWDRHHZRFD`.
 
@@ -203,27 +203,27 @@ Both Internet Archive captures share the CDX content digest `PY44LGYDHPOB43FTZF5
 ## 3. `ESP32-S3-Knob-Touch-LCD-1.8-Demo.zip`
 
 > **This one needed more care than the other two**, because — unlike them — its extraction in
-> this repository is *not* complete: two bundled libraries were removed from it, and three
+> this repository is _not_ complete: two bundled libraries were removed from it, and three
 > filenames differ. It was archived only after a full member-by-member reconciliation and after
 > a **second source was downloaded and hash-verified**. Both checks are recorded below.
 
-| Field | Value |
-|---|---|
-| Original relative path | `devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-Demo.zip` |
-| Archived to | `archive/devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-Demo.zip` |
-| What it is | Waveshare's complete **demo/example distribution** for this board: the Arduino sketch tree, eight ESP-IDF projects, the two factory firmware binaries, and two bundled third-party libraries |
-| Archive SHA-256 | `11e382444fe93470fbe463829c1e0ebad5bdb5115fd2d72f6159cd7700015030` |
-| Archive size (on-disk ZIP) | **68,704,748 bytes** (65.5 MiB) |
-| ZIP member count | **2,145 entries** = **1,802 files** + 343 directory entries |
-| Extracted total size | **214,245,659 bytes** (204.3 MiB) |
-| Extracted content digest (name-independent) | `b786db26f67146c92028fc5a11c653eaaf3ff813a7150e96f41d9c9060ca7c38` |
-| Top-level layout | `Arduino/` 1,387 files · `ESP-IDF/` 413 files · `Firmware/` 2 files |
-| Version | No version string for the archive as a whole. The payload names the S3 application **`WX-ESP32S3-KNOB_V1.2`** |
-| Build / release date | Member mtimes span **2024-05-13** to **2025-06-20**. Server `Last-Modified` **Fri, 20 Jun 2025 09:19:41 GMT** |
-| Author / vendor | Waveshare Electronics (Shenzhen Waveshare International Ltd.) |
-| License | **None stated.** No `LICENSE` file exists anywhere in the archive. Bundled LVGL (MIT) and SensorLib (MIT) carry their own. Waveshare's own demo files: redistribution status `unknown` |
-| Upstream repo / git commit | **Not applicable** — no public repository |
-| Disposition | archived (`local-cache` outside the repository) |
+| Field                                       | Value                                                                                                                                                                                        |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original relative path                      | `devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-Demo.zip`                                                                                     |
+| Archived to                                 | `archive/devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/originals/ESP32-S3-Knob-Touch-LCD-1.8-Demo.zip`                                                                             |
+| What it is                                  | Waveshare's complete **demo/example distribution** for this board: the Arduino sketch tree, eight ESP-IDF projects, the two factory firmware binaries, and two bundled third-party libraries |
+| Archive SHA-256                             | `11e382444fe93470fbe463829c1e0ebad5bdb5115fd2d72f6159cd7700015030`                                                                                                                           |
+| Archive size (on-disk ZIP)                  | **68,704,748 bytes** (65.5 MiB)                                                                                                                                                              |
+| ZIP member count                            | **2,145 entries** = **1,802 files** + 343 directory entries                                                                                                                                  |
+| Extracted total size                        | **214,245,659 bytes** (204.3 MiB)                                                                                                                                                            |
+| Extracted content digest (name-independent) | `b786db26f67146c92028fc5a11c653eaaf3ff813a7150e96f41d9c9060ca7c38`                                                                                                                           |
+| Top-level layout                            | `Arduino/` 1,387 files · `ESP-IDF/` 413 files · `Firmware/` 2 files                                                                                                                          |
+| Version                                     | No version string for the archive as a whole. The payload names the S3 application **`WX-ESP32S3-KNOB_V1.2`**                                                                                |
+| Build / release date                        | Member mtimes span **2024-05-13** to **2025-06-20**. Server `Last-Modified` **Fri, 20 Jun 2025 09:19:41 GMT**                                                                                |
+| Author / vendor                             | Waveshare Electronics (Shenzhen Waveshare International Ltd.)                                                                                                                                |
+| License                                     | **None stated.** No `LICENSE` file exists anywhere in the archive. Bundled LVGL (MIT) and SensorLib (MIT) carry their own. Waveshare's own demo files: redistribution status `unknown`       |
+| Upstream repo / git commit                  | **Not applicable** — no public repository                                                                                                                                                    |
+| Disposition                                 | archived (`local-cache` outside the repository)                                                                                                                                              |
 
 ### Member-by-member reconciliation (2026-08-24)
 
@@ -231,17 +231,17 @@ Every one of the **1,802** ZIP members was hashed in memory and matched against 
 tree. **All 1,802 are accounted for, with zero unexplained absences and zero content
 mismatches:**
 
-| Category | Count | Status |
-|---|---:|---|
-| Present on disk, **name and content byte-identical** | **145** | ✅ verified by SHA-256, member by member |
-| Present on disk, **content byte-identical, filename CP437-mangled** | **3** | ✅ content-matched; the three Chinese-named SensorLib datasheets |
-| Absent — bundled **LVGL 8.4.0** tree | **1,355** | ✅ expected; archived, reproducible |
-| Absent — bundled **SensorLib 0.3.1** tree | **299** | ✅ expected; archived, reproducible |
-| **Total** | **1,802** | |
-| Files on disk **not** in the ZIP | **0** | ✅ nothing foreign in the extraction |
+| Category                                                            |     Count | Status                                                           |
+| ------------------------------------------------------------------- | --------: | ---------------------------------------------------------------- |
+| Present on disk, **name and content byte-identical**                |   **145** | ✅ verified by SHA-256, member by member                         |
+| Present on disk, **content byte-identical, filename CP437-mangled** |     **3** | ✅ content-matched; the three Chinese-named SensorLib datasheets |
+| Absent — bundled **LVGL 8.4.0** tree                                | **1,355** | ✅ expected; archived, reproducible                              |
+| Absent — bundled **SensorLib 0.3.1** tree                           |   **299** | ✅ expected; archived, reproducible                              |
+| **Total**                                                           | **1,802** |                                                                  |
+| Files on disk **not** in the ZIP                                    |     **0** | ✅ nothing foreign in the extraction                             |
 
 > **A correction to the earlier record.** [`README.md`](./README.md) states that three datasheets
-> were "renamed on disk" to ASCII. That is not what happened *in the demo tree*. The ASCII-named
+> were "renamed on disk" to ASCII. That is not what happened _in the demo tree_. The ASCII-named
 > copies live in the component records (`components/chipsemi/chsc5816/…`, `vendors/hynitron/…`,
 > `components/generic/ambient-light-…/…`); the copies still sitting in the demo tree retain
 > **CP437-mangled** names, because `unzip` decoded the original Chinese filenames without UTF-8.
@@ -253,8 +253,8 @@ in the demo tree with mangled names.
 
 ### Why removal is OK — the extraction is now fully reproducible
 
-This is the part that changed the calculus. Previously this ZIP was described as *"the only
-byte-exact original"* and *"the fallback source for restoring those archived libraries"*. Both
+This is the part that changed the calculus. Previously this ZIP was described as _"the only
+byte-exact original"_ and _"the fallback source for restoring those archived libraries"_. Both
 statements are now superseded:
 
 1. **The removed libraries are reproducible from upstream without this ZIP.**
@@ -285,7 +285,7 @@ content digest `12b3da12a1c5a3bf928a70006dd6839d7bffe2d27945348ce7c8fb52b86220f6
   `WX-ESP32S3-KNOB_V1.2.bin`. The ESP32 one is the **only copy of the Classic Bluetooth
   application in existence**.
 - ✅ **`Arduino/libraries/lv_conf.h`** — Waveshare's board-specific LVGL configuration, which is
-  *not* upstream and *not* reproducible.
+  _not_ upstream and _not_ reproducible.
 - ✅ The three SensorLib datasheets described above (with mangled names).
 
 **Not present, by design:**
@@ -344,10 +344,10 @@ diff -rq . ../../../demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/ \
 
 ### URL probe results (2026-08-24)
 
-| URL | HTTP | Content-Length | Last-Modified / capture | Payload SHA-256 verified? |
-|---|---|---:|---|---|
+| URL                                                                                                 | HTTP     |         Content-Length | Last-Modified / capture         | Payload SHA-256 verified?                          |
+| --------------------------------------------------------------------------------------------------- | -------- | ---------------------: | ------------------------------- | -------------------------------------------------- |
 | `https://files.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8/ESP32-S3-Knob-Touch-LCD-1.8-Demo.zip` | `200 OK` | 68704748 — **matches** | `Fri, 20 Jun 2025 09:19:41 GMT` | ✅ **downloaded in full and hashed — exact match** |
-| `https://web.archive.org/web/20250822191154id_/…Demo.zip` | `200 OK` | 68704748 — **matches** | capture 2025-08-22 19:11:54 UTC | ✅ **downloaded in full and hashed — exact match** |
+| `https://web.archive.org/web/20250822191154id_/…Demo.zip`                                           | `200 OK` | 68704748 — **matches** | capture 2025-08-22 19:11:54 UTC | ✅ **downloaded in full and hashed — exact match** |
 
 The Internet Archive CDX content digest for the capture is
 `KTS7EGKGWOFW6FSZFD2CKRTW64QVBXWJ`.
@@ -358,21 +358,20 @@ The Internet Archive CDX content digest for the capture is
 > therefore currently the only Internet Archive copy** — it was verified byte-for-byte, but a
 > second capture would be worth re-requesting periodically.
 
-
 ---
 
 ## Net effect
 
-| | Originally | After BIN + schematic | After Demo ZIP |
-|---|---:|---:|---:|
-| `artifacts/originals/` in repository | 71,476,469 B (68.2 MiB) | 68,771,286 B (65.6 MiB) | **66,538 B (65 KiB)** |
-| Moved to `archive/` | — | 2,705,183 B (2.58 MiB) | **71,409,931 B (68.1 MiB)** |
+|                                      |              Originally |   After BIN + schematic |              After Demo ZIP |
+| ------------------------------------ | ----------------------: | ----------------------: | --------------------------: |
+| `artifacts/originals/` in repository | 71,476,469 B (68.2 MiB) | 68,771,286 B (65.6 MiB) |       **66,538 B (65 KiB)** |
+| Moved to `archive/`                  |                       — |  2,705,183 B (2.58 MiB) | **71,409,931 B (68.1 MiB)** |
 
 This directory now holds a single product photograph and these records. Everything else has a
 verified reacquisition path.
 
 The Demo ZIP dominates the numbers, and it is the one whose removal was least obvious. The
-justification is not "it is redundant" — it was *not* fully redundant, since two library trees
+justification is not "it is redundant" — it was _not_ fully redundant, since two library trees
 had been removed from its extraction. The justification is that **the extraction became
 reproducible**: `../../tools/restore-demo-deps.sh` closes the gap from upstream, and that was
 verified against this exact ZIP before it was moved. Combined with two independently

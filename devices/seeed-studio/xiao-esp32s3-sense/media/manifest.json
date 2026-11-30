@@ -72,27 +72,21 @@
       "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/105.jpg",
       "bytes": 438489,
       "sha256": "4e8c3698a858cfec84056ceae35cbdc8b28888e6d5a9e74ff10a7147d3d3d02a",
-      "renamed_from": [
-        "105.jpg"
-      ]
+      "renamed_from": ["105.jpg"]
     },
     {
       "file": "b2b-connector-detail.png",
       "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/106.png",
       "bytes": 42055,
       "sha256": "c47c02606ea0fb77f1bdb736994814b130c6b8e6423c32b4a5f1a1bc6d82bfd0",
-      "renamed_from": [
-        "106.png"
-      ]
+      "renamed_from": ["106.png"]
     },
     {
       "file": "sense-assembly.png",
       "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/107.png",
       "bytes": 339916,
       "sha256": "017a20b71a28f95737935bb4db6a97ff3a77de00d58bce9838319b47ebc76fa7",
-      "renamed_from": [
-        "107.png"
-      ]
+      "renamed_from": ["107.png"]
     },
     {
       "file": "block-diagram-v1.5.png",

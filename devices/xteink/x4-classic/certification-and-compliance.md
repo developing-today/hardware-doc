@@ -12,16 +12,16 @@ Compiled **2026-09-11** by the round-2 index merge, from the certification pass'
 
 **FCC: granted.** `2BTR9-X4C`, 2026-07-20.
 
-| Regime | Status |
-|---|---|
-| **FCC (US)** | ✅ `2BTR9-X4C` — granted **2026-07-20** |
-| **CE / RED (EU)** | ⚠ no published DoC located; no database exists to search (§4) |
-| **UKCA** | ⚠ not determined (§4) |
-| **SRRC / CCC (CN)** | ⚠ **not searched** — database unreachable (§4) |
-| **MIC 技適 (JP)** | ⚠ **not searched** — reachable, not queried (§4) |
-| **ISED (CA)** | ⚠ **not searched** — 503 (§4) |
+| Regime              | Status                                                         |
+| ------------------- | -------------------------------------------------------------- |
+| **FCC (US)**        | ✅ `2BTR9-X4C` — granted **2026-07-20**                        |
+| **CE / RED (EU)**   | ⚠ no published DoC located; no database exists to search (§4) |
+| **UKCA**            | ⚠ not determined (§4)                                         |
+| **SRRC / CCC (CN)** | ⚠ **not searched** — database unreachable (§4)                |
+| **MIC 技適 (JP)**   | ⚠ **not searched** — reachable, not queried (§4)              |
+| **ISED (CA)**       | ⚠ **not searched** — 503 (§4)                                 |
 
-⚠ **This reverses the 2026-09-04 finding of *no FCC/CE filings*.** See §5.
+⚠ **This reverses the 2026-09-04 finding of _no FCC/CE filings_.** See §5.
 
 ---
 
@@ -30,14 +30,14 @@ Compiled **2026-09-11** by the round-2 index merge, from the certification pass'
 An absence is only evidence if the method demonstrably finds things that are present. Every
 probe below ran on **2026-09-11**, in one session, against one host, with one tool.
 
-| ID probed | HTTP | Verdict | Role |
-|---|---|---|---|
-| `2BTR9-XTEINKX4` | **200** | granted | **positive** — a real Xteink grant |
-| `2AC7Z-ESPS3WROOM1` | **200** | granted | **positive** — ESP32-S3-WROOM-1 (Espressif), a module known to be certified |
-| `2AN3WM5CARDPUTER` | **200** | granted | **positive** — M5Stack Cardputer |
-| `2AN3WM5CARDPUTERZERO` | **404** | absent | **negative** — invented, plausible form |
-| `2ASYE-T-DISPLAY-K230` | **404** | absent | **negative** — invented, exact LilyGO house style |
-| `2ZZZZNOSUCHGRANTEE` | **404** | absent | **negative** — invented grantee |
+| ID probed              | HTTP    | Verdict | Role                                                                        |
+| ---------------------- | ------- | ------- | --------------------------------------------------------------------------- |
+| `2BTR9-XTEINKX4`       | **200** | granted | **positive** — a real Xteink grant                                          |
+| `2AC7Z-ESPS3WROOM1`    | **200** | granted | **positive** — ESP32-S3-WROOM-1 (Espressif), a module known to be certified |
+| `2AN3WM5CARDPUTER`     | **200** | granted | **positive** — M5Stack Cardputer                                            |
+| `2AN3WM5CARDPUTERZERO` | **404** | absent  | **negative** — invented, plausible form                                     |
+| `2ASYE-T-DISPLAY-K230` | **404** | absent  | **negative** — invented, exact LilyGO house style                           |
+| `2ZZZZNOSUCHGRANTEE`   | **404** | absent  | **negative** — invented grantee                                             |
 
 **Positives → 200. Negatives → 404.** Raw run:
 `scratch/market-and-certification/logs/fcc-controls.txt`.
@@ -49,7 +49,7 @@ chasing a link.
 
 Beyond the ID probes, **the grantee was enumerated in full rather than guessed**: `2BTR9`
 yields **five** FCC IDs and no more. A product absent from a complete grantee listing is
-*absent*, not merely *un-found* — which is exactly the distinction the 2026-09-04 sweep could
+_absent_, not merely _un-found_ — which is exactly the distinction the 2026-09-04 sweep could
 not make, because it had no grantee code to enumerate.
 
 ⚠ **A counter-trap worth recording.** `https://fccid.io/2BTR9` prints **"6 FCC IDs"** in its
@@ -60,22 +60,22 @@ exist in the HTML. The headline counter and the table disagree. **Trust the tabl
 
 ## 3. The whole grantee — `2BTR9`
 
-| Field | Value |
-|---|---|
-| Applicant | **Shenzhen Xiaohu Xingtong Technology Co., Ltd.** |
-| Grantee code | **`2BTR9`** |
-| Registered | **2025-12-21** |
-| Contact | Chen Chu |
-| Address | Room 1209, Yichuang International Center, Building 2B, No. 8 Golf Avenue, Guangpei Community, Guanlan Street, Longhua District, Shenzhen, China |
-| FCC IDs | **5** |
+| Field        | Value                                                                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Applicant    | **Shenzhen Xiaohu Xingtong Technology Co., Ltd.**                                                                                               |
+| Grantee code | **`2BTR9`**                                                                                                                                     |
+| Registered   | **2025-12-21**                                                                                                                                  |
+| Contact      | Chen Chu                                                                                                                                        |
+| Address      | Room 1209, Yichuang International Center, Building 2B, No. 8 Golf Avenue, Guangpei Community, Guanlan Street, Longhua District, Shenzhen, China |
+| FCC IDs      | **5**                                                                                                                                           |
 
-| FCC ID | Granted | Device | Purpose | Record |
-|---|---|---|---|---|
-| `2BTR9-X4L` | **2026-08-13** | XTEINK X4 Light | Original Equipment | [`x4-light`](../x4-light/README.md) |
-| `2BTR9-X4C` | **2026-07-20** | XTEINK X4 Classic | Original Equipment | [`x4-classic`](../x4-classic/README.md) |
-| `2BTR9-X4PRO` | **2026-06-16** | XTEINK X4 Pro | Original Equipment | [`x4-pro`](../x4-pro/README.md) |
-| `2BTR9-XTEINKX4` | **2026-01-05** | XTEINK X4 | Original Equipment | [`x4`](../x4/README.md) |
-| `2BTR9-XTEINKX3` | **2025-12-26** | XTEINK X3 | Original Equipment | [`x3`](../x3/README.md) |
+| FCC ID           | Granted        | Device            | Purpose            | Record                                  |
+| ---------------- | -------------- | ----------------- | ------------------ | --------------------------------------- |
+| `2BTR9-X4L`      | **2026-08-13** | XTEINK X4 Light   | Original Equipment | [`x4-light`](../x4-light/README.md)     |
+| `2BTR9-X4C`      | **2026-07-20** | XTEINK X4 Classic | Original Equipment | [`x4-classic`](../x4-classic/README.md) |
+| `2BTR9-X4PRO`    | **2026-06-16** | XTEINK X4 Pro     | Original Equipment | [`x4-pro`](../x4-pro/README.md)         |
+| `2BTR9-XTEINKX4` | **2026-01-05** | XTEINK X4         | Original Equipment | [`x4`](../x4/README.md)                 |
+| `2BTR9-XTEINKX3` | **2025-12-26** | XTEINK X3         | Original Equipment | [`x3`](../x3/README.md)                 |
 
 All five: 2402–2480 MHz (BLE) and 2412–2462 MHz (Wi-Fi, US channels 1–11). Long-term
 confidentiality granted on all five for Schematics, Block Diagram and Operational Description.
@@ -90,21 +90,20 @@ into the board**, not a drop-in pre-certified Espressif module. A design like th
 inherit a module grant, so the vendor had to certify the whole device. That is consistent with,
 and corroborates, the grant record.
 
-
 ### The `2BTR9-X4C` filing
 
-| Field | Value |
-|---|---|
-| FCC ID | **`2BTR9-X4C`** |
-| Device description | XTEINK X4 Classic |
-| Applicant | Shenzhen Xiaohu Xingtong Technology Co., Ltd. 🇨🇳 |
-| Granted | **2026-07-20** |
-| Frequency ranges | 2402-2480 MHz, 2412-2462 MHz |
-| Test firm | Shenzhen BKC Testing Co., Ltd. |
-| Long-term confidentiality | Yes |
-| Short-term confidentiality | Yes |
-| Exhibit rows | 12 |
-| Filing page | <https://fccid.io/2BTR9-X4C> — HTTP 200, retrieved 2026-09-11 |
+| Field                      | Value                                                         |
+| -------------------------- | ------------------------------------------------------------- |
+| FCC ID                     | **`2BTR9-X4C`**                                               |
+| Device description         | XTEINK X4 Classic                                             |
+| Applicant                  | Shenzhen Xiaohu Xingtong Technology Co., Ltd. 🇨🇳              |
+| Granted                    | **2026-07-20**                                                |
+| Frequency ranges           | 2402-2480 MHz, 2412-2462 MHz                                  |
+| Test firm                  | Shenzhen BKC Testing Co., Ltd.                                |
+| Long-term confidentiality  | Yes                                                           |
+| Short-term confidentiality | Yes                                                           |
+| Exhibit rows               | 12                                                            |
+| Filing page                | <https://fccid.io/2BTR9-X4C> — HTTP 200, retrieved 2026-09-11 |
 
 **Withheld:**
 
@@ -122,23 +121,23 @@ Internal **and external** photographs are **withheld until 2027-01-16**.
 
 Retained in this record, at [`artifacts/certification/`](artifacts/certification/README.md):
 
-| File | Bytes | SHA-256 | Exhibit type |
-|---|---:|---|---|
-| [`2BTR9-X4C-antenna-report.pdf`](artifacts/certification/2BTR9-X4C-antenna-report.pdf) | 1,548,468 | `720ce021f0d403a69e7095bb5ef29f39…` | Test Report |
+| File                                                                                   |     Bytes | SHA-256                             | Exhibit type |
+| -------------------------------------------------------------------------------------- | --------: | ----------------------------------- | ------------ |
+| [`2BTR9-X4C-antenna-report.pdf`](artifacts/certification/2BTR9-X4C-antenna-report.pdf) | 1,548,468 | `720ce021f0d403a69e7095bb5ef29f39…` | Test Report  |
 
 ---
 
 ## 4. Other jurisdictions
 
-| Regime | Result |
-|---|---|
-| **FCC (US)** | ✅ **granted** — see §1 |
-| **CE / RED (EU)** | ⚠ No published DoC located; no `xteink.com` certification page exists. CE is self-declared; **there is no database to search** |
-| **CE mark on product** | ⚠ **Not determined** — the `ID Label` exhibits were downloaded but not visually inspected for secondary marks. **Open work** |
-| **UKCA** | ⚠ Not determined; no database exists |
-| **SRRC / CCC (CN)** | ❌ **Not searched** — `wireless.miit.gov.cn` and `srrccn.org` both failed to connect. **Not an absence finding** |
-| **MIC 技適 (JP)** | ⚠ **Not searched** — endpoint reachable, not queried |
-| **ISED (CA)** | ⚠ **Not searched** — `sms-sgs.ic.gc.ca` returned 503 |
+| Regime                 | Result                                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **FCC (US)**           | ✅ **granted** — see §1                                                                                                         |
+| **CE / RED (EU)**      | ⚠ No published DoC located; no `xteink.com` certification page exists. CE is self-declared; **there is no database to search** |
+| **CE mark on product** | ⚠ **Not determined** — the `ID Label` exhibits were downloaded but not visually inspected for secondary marks. **Open work**   |
+| **UKCA**               | ⚠ Not determined; no database exists                                                                                           |
+| **SRRC / CCC (CN)**    | ❌ **Not searched** — `wireless.miit.gov.cn` and `srrccn.org` both failed to connect. **Not an absence finding**                |
+| **MIC 技適 (JP)**      | ⚠ **Not searched** — endpoint reachable, not queried                                                                           |
+| **ISED (CA)**          | ⚠ **Not searched** — `sms-sgs.ic.gc.ca` returned 503                                                                           |
 
 ---
 
@@ -185,15 +184,14 @@ Dated corrections sit beneath them, and every one is listed in
 - **Schematics are permanently withheld** on all five filings, along with block diagrams and
   operational descriptions. **The FCC is not a route to an Xteink schematic.**
 
-
 ## 7. Sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|---|---|
-| XC-1 | FCC ID `2BTR9-X4C` record | US FCC via fccid.io | **primary (regulatory)**, via mirror | regulatory record | <https://fccid.io/2BTR9-X4C> | 2026-09-11 | Grant existence, date, frequencies, exhibit list, embargo dates |
-| XC-2 | FCC grantee index `2BTR9` | US FCC via fccid.io | primary via mirror | regulatory record | <https://fccid.io/2BTR9> | 2026-09-11 | The complete five-device Xteink certification history |
-| XC-3 | Control run | this pass | — | executed probe | `scratch/market-and-certification/logs/fcc-controls.txt` | 2026-09-11 | That the method separates present from absent |
+| ID   | Title                     | Publisher           | Class                                | Medium            | URL                                                      | Retrieved  | Establishes                                                     |
+| ---- | ------------------------- | ------------------- | ------------------------------------ | ----------------- | -------------------------------------------------------- | ---------- | --------------------------------------------------------------- |
+| XC-1 | FCC ID `2BTR9-X4C` record | US FCC via fccid.io | **primary (regulatory)**, via mirror | regulatory record | <https://fccid.io/2BTR9-X4C>                             | 2026-09-11 | Grant existence, date, frequencies, exhibit list, embargo dates |
+| XC-2 | FCC grantee index `2BTR9` | US FCC via fccid.io | primary via mirror                   | regulatory record | <https://fccid.io/2BTR9>                                 | 2026-09-11 | The complete five-device Xteink certification history           |
+| XC-3 | Control run               | this pass           | —                                    | executed probe    | `scratch/market-and-certification/logs/fcc-controls.txt` | 2026-09-11 | That the method separates present from absent                   |
 
 ⚠ `fccid.io` is a **mirror**, not the FCC. The official endpoints (`apps.fcc.gov`, `www.fcc.gov/oet/ea/fccid`) returned **403 to all five user agents tried** on 2026-09-11, so no independent confirmation against the primary host was possible. Exhibit PDFs are served with FCC document IDs and lab letterheads, which is corroborating but not dispositive.
 
-⚠ Deep `fccid.io` paths serve **403 to a Chrome User-Agent** and **200 to `curl/8.5.0`** — an *inverted* block. The honest UA works; the disguised one does not. The **root** `https://fccid.io/` returns 200 to everything, so a reachability probe against the root reports a false success. **Probe a deep path.**
+⚠ Deep `fccid.io` paths serve **403 to a Chrome User-Agent** and **200 to `curl/8.5.0`** — an _inverted_ block. The honest UA works; the disguised one does not. The **root** `https://fccid.io/` returns 200 to everything, so a reachability probe against the root reports a false success. **Probe a deep path.**

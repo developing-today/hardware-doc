@@ -7,35 +7,35 @@
 
 ## Evidence labelling
 
-| Tag | Meaning |
-|---|---|
-| **[DS]** | OV5640 datasheet **version 2.03** — `artifacts/ov5640-datasheet-v2.03.pdf` (symlink into `shared-assets/`) |
-| **[AN]** | *OV5640 Auto Focus Camera Module Application Notes (with DVP Interface)*, document **revision 2.13**, last modified 4 Nov 2011 — `artifacts/ov5640-software-application-notes.pdf` |
-| **[DRV]** | `espressif/esp32-camera` **v2.0.15**, `sensors/ov5640.c`, `driver/include/sensor.h`, `driver/sccb.c` |
-| **[DEV]** | Seeed XIAO ESP32S3 Sense device record and its schematics |
-| **[INF]** | Author inference |
+| Tag       | Meaning                                                                                                                                                                            |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **[DS]**  | OV5640 datasheet **version 2.03** — `artifacts/ov5640-datasheet-v2.03.pdf` (symlink into `shared-assets/`)                                                                         |
+| **[AN]**  | _OV5640 Auto Focus Camera Module Application Notes (with DVP Interface)_, document **revision 2.13**, last modified 4 Nov 2011 — `artifacts/ov5640-software-application-notes.pdf` |
+| **[DRV]** | `espressif/esp32-camera` **v2.0.15**, `sensors/ov5640.c`, `driver/include/sensor.h`, `driver/sccb.c`                                                                               |
+| **[DEV]** | Seeed XIAO ESP32S3 Sense device record and its schematics                                                                                                                          |
+| **[INF]** | Author inference                                                                                                                                                                   |
 
 ---
 
 ## 1. Identity and variants
 
-| Property | Value | Source |
-|---|---|---|
-| Part | **OV5640** | [DS] |
-| Resolution | 2592 × 1944 (**5 MP**) | [DS] |
-| Optical format | **1/4"** | [DS] |
-| Outputs | **8/10-bit DVP** (parallel) **and 2-lane MIPI CSI-2** | [DS] |
-| Control interface | **SCCB** (I²C-like) | [DS] |
-| SCCB 7-bit address | **`0x3C`** (write `0x78`, read `0x79`) | [DRV] `sensor.h`: `OV5640_SCCB_ADDR = 0x3C, // 0x78 >> 1` |
-| Chip ID | **`0x5640`**, read as 16-bit from register **`0x300A`** (high) / `0x300B` (low) | [DRV] `ov5640.c:1079` |
-| On-chip ISP | Yes — AWB, AEC/AGC, defect correction, lens shading, gamma, denoise, scaler | [DS] |
-| Autofocus | **Yes**, via an embedded microcontroller + VCM driver | [AN] §4.10.1 |
-| Datasheet status | **Released PRODUCT SPECIFICATION** (contrast the OV3660's "PRELIMINARY") | [DS] |
-| Lifecycle | Mature/legacy. Circa 2011 silicon, still in volume production through module houses | [INF] |
+| Property           | Value                                                                               | Source                                                    |
+| ------------------ | ----------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Part               | **OV5640**                                                                          | [DS]                                                      |
+| Resolution         | 2592 × 1944 (**5 MP**)                                                              | [DS]                                                      |
+| Optical format     | **1/4"**                                                                            | [DS]                                                      |
+| Outputs            | **8/10-bit DVP** (parallel) **and 2-lane MIPI CSI-2**                               | [DS]                                                      |
+| Control interface  | **SCCB** (I²C-like)                                                                 | [DS]                                                      |
+| SCCB 7-bit address | **`0x3C`** (write `0x78`, read `0x79`)                                              | [DRV] `sensor.h`: `OV5640_SCCB_ADDR = 0x3C, // 0x78 >> 1` |
+| Chip ID            | **`0x5640`**, read as 16-bit from register **`0x300A`** (high) / `0x300B` (low)     | [DRV] `ov5640.c:1079`                                     |
+| On-chip ISP        | Yes — AWB, AEC/AGC, defect correction, lens shading, gamma, denoise, scaler         | [DS]                                                      |
+| Autofocus          | **Yes**, via an embedded microcontroller + VCM driver                               | [AN] §4.10.1                                              |
+| Datasheet status   | **Released PRODUCT SPECIFICATION** (contrast the OV3660's "PRELIMINARY")            | [DS]                                                      |
+| Lifecycle          | Mature/legacy. Circa 2011 silicon, still in volume production through module houses | [INF]                                                     |
 
 > ⚠ **`0x3C` is shared with the OV3660.** Both answer at the same SCCB address, so probing the bus tells you nothing. You **must** read the 16-bit chip ID at `0x300A`. This is exactly what `esp32-camera` does, and it is why its autodetect works.
 
-> ⚠ **Do not confuse OV5640 with OV5647.** The OV5647 is the Raspberry Pi Camera v1 sensor — a different part, MIPI-only, no embedded AF microcontroller. The confusion is widespread; even OmniVision's own AF application note contains the typo, referring to *"the built-in micro-controller of OV5647"* in a document titled for the OV5640 **[AN] §4.10.1**. The Seeed-distributed AF library likewise unpacks to a directory named `OV5647_AF-main` while its contents are entirely OV5640 — see [DEV] `features/camera.md`.
+> ⚠ **Do not confuse OV5640 with OV5647.** The OV5647 is the Raspberry Pi Camera v1 sensor — a different part, MIPI-only, no embedded AF microcontroller. The confusion is widespread; even OmniVision's own AF application note contains the typo, referring to _"the built-in micro-controller of OV5647"_ in a document titled for the OV5640 **[AN] §4.10.1**. The Seeed-distributed AF library likewise unpacks to a directory named `OV5647_AF-main` while its contents are entirely OV5640 — see [DEV] `features/camera.md`.
 
 ---
 
@@ -43,16 +43,16 @@
 
 Sensor-level capability **[DS]**:
 
-| Mode | Resolution | Max frame rate |
-|---|---|---:|
-| QSXGA / full | 2592 × 1944 | **15 fps** |
-| 1080p | 1920 × 1080 | 30 fps |
-| 720p | 1280 × 720 | 60 fps |
-| XGA | 1024 × 768 | 30 fps |
-| VGA | 640 × 480 | 90 fps |
-| QVGA | 320 × 240 | 120 fps |
+| Mode         | Resolution  | Max frame rate |
+| ------------ | ----------- | -------------: |
+| QSXGA / full | 2592 × 1944 |     **15 fps** |
+| 1080p        | 1920 × 1080 |         30 fps |
+| 720p         | 1280 × 720  |         60 fps |
+| XGA          | 1024 × 768  |         30 fps |
+| VGA          | 640 × 480   |         90 fps |
+| QVGA         | 320 × 240   |        120 fps |
 
-These are the *sensor's* numbers over a suitably fast interface. On an ESP32-S3 over 8-bit DVP the ceiling is the parallel bus and the JPEG encoder, not the sensor — see §6.3.
+These are the _sensor's_ numbers over a suitably fast interface. On an ESP32-S3 over 8-bit DVP the ceiling is the parallel bus and the JPEG encoder, not the sensor — see §6.3.
 
 `esp32-camera` exposes the sizes through `framesize_t` **[DRV]** `sensor.h`; the OV5640 supports the whole ladder up to `FRAMESIZE_5MP` (2592×1944), plus `FRAMESIZE_QSXGA` (2560×1920), `FRAMESIZE_WQXGA` (2560×1600), `FRAMESIZE_QHD` (2560×1440) and the portrait variants `FRAMESIZE_P_FHD` (1080×1920) and `FRAMESIZE_P_HD` (720×1280).
 
@@ -64,13 +64,13 @@ These are the *sensor's* numbers over a suitably fast interface. On an ESP32-S3 
 
 The OV5640 die supports both. Which one you get is decided by the camera module's flex and the sensor's `0x300E` / `0x4800` configuration:
 
-| | **DVP (parallel)** | **MIPI CSI-2** |
-|---|---|---|
-| Pins | ~12 (D0–D9, PCLK, HREF, VSYNC) + XCLK + 2 SCCB | 2 data lanes + clock lane, differential |
-| Host support | ESP32/ESP32-S3 LCD_CAM, most MCUs with a camera peripheral | Needs a real CSI-2 receiver — ESP32-P4, i.MX, Rockchip, RPi |
-| Practical ceiling | Limited by PCLK × bus width | Much higher |
-| Cable | Wide, EMI-prone, short | Two differential pairs |
-| On the XIAO Sense | **DVP** | not used |
+|                   | **DVP (parallel)**                                         | **MIPI CSI-2**                                              |
+| ----------------- | ---------------------------------------------------------- | ----------------------------------------------------------- |
+| Pins              | ~12 (D0–D9, PCLK, HREF, VSYNC) + XCLK + 2 SCCB             | 2 data lanes + clock lane, differential                     |
+| Host support      | ESP32/ESP32-S3 LCD_CAM, most MCUs with a camera peripheral | Needs a real CSI-2 receiver — ESP32-P4, i.MX, Rockchip, RPi |
+| Practical ceiling | Limited by PCLK × bus width                                | Much higher                                                 |
+| Cable             | Wide, EMI-prone, short                                     | Two differential pairs                                      |
+| On the XIAO Sense | **DVP**                                                    | not used                                                    |
 
 For ESP32-S3 work, DVP is the only option; `esp32-camera` is a DVP driver.
 
@@ -105,34 +105,34 @@ The OV5640 register map spans roughly `0x3000`–`0x6100` — on the order of **
 
 Functional blocks, by address range **[DS]**:
 
-| Range | Block |
-|---|---|
-| `0x3000`–`0x3052` | System and I/O pad control, clock enables, chip ID, software reset |
-| `0x3100`–`0x31FF` | SCCB control |
-| `0x3200`–`0x32FF` | SRB (auto-focus VCM control) |
-| `0x3400`–`0x3406` | AWB gain manual control |
-| `0x3500`–`0x350D` | AEC/AGC — exposure and gain |
-| `0x3600`–`0x36FF` | Analog / sensor core control (largely undocumented magic numbers) |
-| `0x3700`–`0x37FF` | Timing control |
-| `0x3800`–`0x3821` | **Timing: output window, cropping, binning, mirror/flip** |
-| `0x3A00`–`0x3A25` | AEC/AGC control — banding filter, target luminance |
-| `0x3C00`–`0x3C1E` | 50/60 Hz light-frequency auto-detection |
-| `0x4000`–`0x4033` | BLC (black level calibration) |
-| `0x4300`–`0x430D` | Format control — the output format select |
-| `0x4400`–`0x4407` | JPEG control |
-| `0x4740`–`0x4745` | DVP polarity control |
-| `0x4800`–`0x4837` | MIPI control |
-| `0x5000`–`0x5063` | **ISP top control** — enable/disable each ISP block |
-| `0x5180`–`0x51D0` | AWB |
-| `0x5300`–`0x530F` | CIP (sharpening/denoise) |
-| `0x5380`–`0x538B` | CMX (colour matrix) |
-| `0x5480`–`0x5490` | Gamma |
+| Range             | Block                                                                 |
+| ----------------- | --------------------------------------------------------------------- |
+| `0x3000`–`0x3052` | System and I/O pad control, clock enables, chip ID, software reset    |
+| `0x3100`–`0x31FF` | SCCB control                                                          |
+| `0x3200`–`0x32FF` | SRB (auto-focus VCM control)                                          |
+| `0x3400`–`0x3406` | AWB gain manual control                                               |
+| `0x3500`–`0x350D` | AEC/AGC — exposure and gain                                           |
+| `0x3600`–`0x36FF` | Analog / sensor core control (largely undocumented magic numbers)     |
+| `0x3700`–`0x37FF` | Timing control                                                        |
+| `0x3800`–`0x3821` | **Timing: output window, cropping, binning, mirror/flip**             |
+| `0x3A00`–`0x3A25` | AEC/AGC control — banding filter, target luminance                    |
+| `0x3C00`–`0x3C1E` | 50/60 Hz light-frequency auto-detection                               |
+| `0x4000`–`0x4033` | BLC (black level calibration)                                         |
+| `0x4300`–`0x430D` | Format control — the output format select                             |
+| `0x4400`–`0x4407` | JPEG control                                                          |
+| `0x4740`–`0x4745` | DVP polarity control                                                  |
+| `0x4800`–`0x4837` | MIPI control                                                          |
+| `0x5000`–`0x5063` | **ISP top control** — enable/disable each ISP block                   |
+| `0x5180`–`0x51D0` | AWB                                                                   |
+| `0x5300`–`0x530F` | CIP (sharpening/denoise)                                              |
+| `0x5380`–`0x538B` | CMX (colour matrix)                                                   |
+| `0x5480`–`0x5490` | Gamma                                                                 |
 | `0x5580`–`0x558C` | SDE (special digital effects — brightness, contrast, saturation, hue) |
-| `0x5800`–`0x583D` | LENC (lens shading correction) |
-| `0x5A00`–`0x5A04` | AVG (average window) |
-| `0x5B00`–`0x5B06` | LEC |
+| `0x5800`–`0x583D` | LENC (lens shading correction)                                        |
+| `0x5A00`–`0x5A04` | AVG (average window)                                                  |
+| `0x5B00`–`0x5B06` | LEC                                                                   |
 
-**Why vendor init tables are universal.** The `0x3600`–`0x37FF` analog block is essentially undocumented — the datasheet lists the addresses but not the meaning of most bits. Those registers carry process-dependent bias and timing trims that OmniVision supplies as opaque sequences to module makers. There is no way to derive them. Every working OV5640 driver in existence therefore begins with a several-hundred-entry `{reg, value}` table inherited from an OmniVision reference, and only the registers *after* that table (window, format, ISP enables, AEC targets) are set from documented meanings.
+**Why vendor init tables are universal.** The `0x3600`–`0x37FF` analog block is essentially undocumented — the datasheet lists the addresses but not the meaning of most bits. Those registers carry process-dependent bias and timing trims that OmniVision supplies as opaque sequences to module makers. There is no way to derive them. Every working OV5640 driver in existence therefore begins with a several-hundred-entry `{reg, value}` table inherited from an OmniVision reference, and only the registers _after_ that table (window, format, ISP enables, AEC targets) are set from documented meanings.
 
 Practical consequence: **do not attempt a from-scratch OV5640 bring-up.** Start from `esp32-camera`'s `ov5640_settings.h` (or the Linux `ov5640.c` tables), get a picture, then change documented registers one at a time.
 
@@ -150,10 +150,10 @@ The AF firmware is **not in ROM**. It must be uploaded over SCCB **at every powe
 
 **The command interface [AN] §4.10.2]** — three registers, real values:
 
-| Register | Address | Meaning |
-|---|---|---|
-| **`CMD_MAIN`** | **`0x3022`** | `0x03` trigger single autofocus · `0x06` pause AF (hold current position) · `0x08` release focus (lens to infinity) · `0x12` re-launch focus zones · `0x00` command finished |
-| **`CMD_ACK`** | **`0x3023`** | `0x00` command finished · `0x01` command running |
+| Register        | Address      | Meaning                                                                                                                                                                                                                                                                     |
+| --------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`CMD_MAIN`**  | **`0x3022`** | `0x03` trigger single autofocus · `0x06` pause AF (hold current position) · `0x08` release focus (lens to infinity) · `0x12` re-launch focus zones · `0x00` command finished                                                                                                |
+| **`CMD_ACK`**   | **`0x3023`** | `0x00` command finished · `0x01` command running                                                                                                                                                                                                                            |
 | **`FW_STATUS`** | **`0x3029`** | `0x7F` **S_FIRMWARE** — firmware downloaded but not running (cause 1: MCU off; cause 2: firmware incorrect) · `0x7E` **S_STARTUP** — initialising · `0x70` **S_IDLE** — focus released, lens at furthest position · `0x00` **S_FOCUSING** · `0x10` **S_FOCUSED** — complete |
 
 The MCU auto-clears `CMD_MAIN` on receipt and `CMD_ACK` on completion **[AN]**.
@@ -196,7 +196,7 @@ The MCU auto-clears `CMD_MAIN` on receipt and `CMD_ACK` on completion **[AN]**.
 
 ### 6.1 Driver support
 
-`espressif/esp32-camera` v2.0.15 supports the OV5640 as a first-class sensor **[DRV]**: `sensors/ov5640.c`, `CAMERA_OV5640` in `camera_model_t`, `OV5640_PID = 0x5640`. Enable it in `menuconfig` under *Camera configuration → Support OV5640* (each sensor's init tables cost flash, so they are individually selectable).
+`espressif/esp32-camera` v2.0.15 supports the OV5640 as a first-class sensor **[DRV]**: `sensors/ov5640.c`, `CAMERA_OV5640` in `camera_model_t`, `OV5640_PID = 0x5640`. Enable it in `menuconfig` under _Camera configuration → Support OV5640_ (each sensor's init tables cost flash, so they are individually selectable).
 
 Detection is by 16-bit chip ID at `0x300A` **[DRV]** `ov5640.c:1079–1082` — necessary because of the address clash with the OV3660 (§1).
 
@@ -232,12 +232,12 @@ c.grab_mode      = CAMERA_GRAB_WHEN_EMPTY;
 
 A single uncompressed frame:
 
-| Frame size | Pixels | RGB565 / YUV422 (2 B/px) |
-|---|---:|---:|
-| QVGA 320×240 | 76 800 | 150 KB |
-| VGA 640×480 | 307 200 | 600 KB |
-| UXGA 1600×1200 | 1 920 000 | **3.75 MB** |
-| QSXGA 2592×1944 | 5 038 848 | **9.6 MB** |
+| Frame size      |    Pixels | RGB565 / YUV422 (2 B/px) |
+| --------------- | --------: | -----------------------: |
+| QVGA 320×240    |    76 800 |                   150 KB |
+| VGA 640×480     |   307 200 |                   600 KB |
+| UXGA 1600×1200  | 1 920 000 |              **3.75 MB** |
+| QSXGA 2592×1944 | 5 038 848 |               **9.6 MB** |
 
 The ESP32-S3 has **512 KB of internal SRAM**, not all of it contiguous or available. Therefore:
 
@@ -266,14 +266,14 @@ The 15 fps full-resolution figure in §2 is a sensor number. On an ESP32-S3 over
 
 ## 8. Alternatives
 
-| Part | vs. OV5640 | When |
-|---|---|---|
-| **[OV2640](../ov2640/README.md)** | 2 MP, DVP only, no AF, ~half the power | The default. Good enough for most ESP32 work, much lighter on RAM |
-| **[OV3660](../ov3660/README.md)** | 3 MP, 1/5" (narrower FoV), no AF, same SCCB address | Middle ground; note the preliminary datasheet |
-| **OV5647** | 5 MP, **MIPI only**, no embedded AF MCU | Raspberry Pi ecosystem. **Not** a drop-in |
-| **GC2145** | 2 MP, cheap, supported by `esp32-camera` | Cost-driven |
-| **SC031GS** | VGA **global shutter**, supported by `esp32-camera` | Machine vision, fast motion — where rolling shutter is disqualifying |
-| **IMX219 / IMX477** | Far better sensors, MIPI only | ESP32-P4, Raspberry Pi, real imaging |
+| Part                              | vs. OV5640                                          | When                                                                 |
+| --------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------- |
+| **[OV2640](../ov2640/README.md)** | 2 MP, DVP only, no AF, ~half the power              | The default. Good enough for most ESP32 work, much lighter on RAM    |
+| **[OV3660](../ov3660/README.md)** | 3 MP, 1/5" (narrower FoV), no AF, same SCCB address | Middle ground; note the preliminary datasheet                        |
+| **OV5647**                        | 5 MP, **MIPI only**, no embedded AF MCU             | Raspberry Pi ecosystem. **Not** a drop-in                            |
+| **GC2145**                        | 2 MP, cheap, supported by `esp32-camera`            | Cost-driven                                                          |
+| **SC031GS**                       | VGA **global shutter**, supported by `esp32-camera` | Machine vision, fast motion — where rolling shutter is disqualifying |
+| **IMX219 / IMX477**               | Far better sensors, MIPI only                       | ESP32-P4, Raspberry Pi, real imaging                                 |
 
 **Choose the OV5640 when you specifically need 5 MP stills or autofocus.** For streaming and vision work at VGA/QVGA the OV2640 gives the same result for less power, less RAM and no AF firmware complexity.
 
@@ -299,7 +299,7 @@ The 15 fps full-resolution figure in §2 is a sensor number. On an ESP32-S3 over
 - The exact provenance and module-specificity of the AF blob in the Seeed-distributed library is unverified; whether it is OmniVision's reference image or a module-house variant is unknown.
 - No measured frame rates on ESP32-S3 for this record.
 - The `0x3600`–`0x37FF` analog register meanings remain undocumented by OmniVision; nothing in this record resolves them.
-- [AN] is marked *"Company Confidential / OmniVision Confidential for BYD Only"* on every page. It circulates widely via module vendors, but its redistribution status is **`restricted`/`unknown`** and it is retained here for research use only. Flagged for review.
+- [AN] is marked _"Company Confidential / OmniVision Confidential for BYD Only"_ on every page. It circulates widely via module vendors, but its redistribution status is **`restricted`/`unknown`** and it is retained here for research use only. Flagged for review.
 
 ---
 
@@ -311,8 +311,8 @@ Sourcing note relevant here: **OmniVision publishes essentially nothing publicly
 
 ## Used By
 
-| Device | Role |
-|---|---|
+| Device                                                                                 | Role                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Seeed XIAO ESP32S3 Sense](../../../devices/seeed-studio/xiao-esp32s3-sense/README.md) | Optional 5 MP camera variant on the Sense daughterboard, DVP to the ESP32-S3 LCD_CAM peripheral via the [Hirose DF40C-30DP-0.4V](../../hirose/df40c-30dp-0.4v/README.md) board-to-board connector. `PWDN` and `RESET` unrouted. See [`features/camera.md`](../../../devices/seeed-studio/xiao-esp32s3-sense/features/camera.md), [`sense-daughterboard.md`](../../../devices/seeed-studio/xiao-esp32s3-sense/sense-daughterboard.md), [`pinouts-and-buses.md`](../../../devices/seeed-studio/xiao-esp32s3-sense/pinouts-and-buses.md) |
 
 ## Related pages
@@ -323,12 +323,12 @@ Sourcing note relevant here: **OmniVision publishes essentially nothing publicly
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|---|
-| D1 | OV5640 datasheet | OmniVision | primary (via mirror) | datasheet | <https://cdn.sparkfun.com/datasheets/Sensors/LightImaging/OV5640_datasheet.pdf> | 2026-08-30 | **v2.03**, 179 pp, 1 749 719 B, SHA-256 `0e0b34b9…` | Register block map, resolutions/frame rates, DVP+MIPI, electricals | `artifacts/ov5640-datasheet-v2.03.pdf` → `shared-assets/` |
-| D2 | OV5640 Auto Focus Camera Module Application Notes (with DVP Interface) | OmniVision | primary (via mirror) | application note | <https://www.arducam.com/downloads/modules/OV5640/OV5640_Software_app_note_parallel.pdf> | 2026-08-30 | **rev 2.13**, 4 Nov 2011, 63 pp, 1 909 564 B | **The entire §5 AF protocol** — `CMD_MAIN`/`CMD_ACK`/`FW_STATUS` values, MCU enable bits, sequence | `artifacts/ov5640-software-application-notes.pdf` |
-| D3 | `espressif/esp32-camera` | Espressif | primary | repository | <https://github.com/espressif/esp32-camera> | 2026-08-30 | tag **v2.0.15** | SCCB address, PID, detection method, `framesize_t`, config struct | `/tmp` working copy, not vendored |
-| S1 | XIAO ESP32S3 Sense camera feature guide | this repository | — | internal | — | 2026-08-30 | — | Board wiring, working config, XCLK/LEDC cost, AF library provenance | `devices/seeed-studio/xiao-esp32s3-sense/features/camera.md` |
+| ID  | Title                                                                  | Publisher       | Class                | Medium           | URL                                                                                      | Retrieved  | Version                                             | Establishes                                                                                        | Local path                                                   |
+| --- | ---------------------------------------------------------------------- | --------------- | -------------------- | ---------------- | ---------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| D1  | OV5640 datasheet                                                       | OmniVision      | primary (via mirror) | datasheet        | <https://cdn.sparkfun.com/datasheets/Sensors/LightImaging/OV5640_datasheet.pdf>          | 2026-08-30 | **v2.03**, 179 pp, 1 749 719 B, SHA-256 `0e0b34b9…` | Register block map, resolutions/frame rates, DVP+MIPI, electricals                                 | `artifacts/ov5640-datasheet-v2.03.pdf` → `shared-assets/`    |
+| D2  | OV5640 Auto Focus Camera Module Application Notes (with DVP Interface) | OmniVision      | primary (via mirror) | application note | <https://www.arducam.com/downloads/modules/OV5640/OV5640_Software_app_note_parallel.pdf> | 2026-08-30 | **rev 2.13**, 4 Nov 2011, 63 pp, 1 909 564 B        | **The entire §5 AF protocol** — `CMD_MAIN`/`CMD_ACK`/`FW_STATUS` values, MCU enable bits, sequence | `artifacts/ov5640-software-application-notes.pdf`            |
+| D3  | `espressif/esp32-camera`                                               | Espressif       | primary              | repository       | <https://github.com/espressif/esp32-camera>                                              | 2026-08-30 | tag **v2.0.15**                                     | SCCB address, PID, detection method, `framesize_t`, config struct                                  | `/tmp` working copy, not vendored                            |
+| S1  | XIAO ESP32S3 Sense camera feature guide                                | this repository | —                    | internal         | —                                                                                        | 2026-08-30 | —                                                   | Board wiring, working config, XCLK/LEDC cost, AF library provenance                                | `devices/seeed-studio/xiao-esp32s3-sense/features/camera.md` |
 
 **Acquisition note.** D1 was fetched independently from SparkFun's mirror and proved **byte-identical (SHA-256 `0e0b34b9…`)** to the copy already held in this repository from a different source — an independent confirmation of provenance, and per skill §18 the two are one artifact with two source URLs. It has since been consolidated into `shared-assets/` by the repository's deduplication pass, and the path here is a symlink.
 

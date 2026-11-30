@@ -1,9 +1,7 @@
 {
   "schema_version": "1.0",
   "device": "waveshare/esp32-p4-wifi6-touch-lcd-3.4c",
-  "also_applies_to": [
-    "waveshare/esp32-p4-wifi6-touch-lcd-4c"
-  ],
+  "also_applies_to": ["waveshare/esp32-p4-wifi6-touch-lcd-4c"],
   "generated": "2026-08-26",
   "evidence_status": "Catalogued from source and repository metadata. NONE were built or run - no hardware and no toolchain run in this session. Every build_status is 'not-built-here'.",
   "examples": [
@@ -20,15 +18,10 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C / 4C",
       "hw_revision": "rev1.1",
       "framework": "ESP-IDF",
-      "framework_versions_ci": [
-        "v5.5.5",
-        "v6.0.2"
-      ],
+      "framework_versions_ci": ["v5.5.5", "v6.0.2"],
       "license": "Apache-2.0",
       "license_evidence": "repository LICENSE",
-      "features": [
-        "build-system"
-      ],
+      "features": ["build-system"],
       "dependencies": {},
       "build_status": "not-built-here",
       "test_environment": null,
@@ -49,15 +42,10 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C / 4C",
       "hw_revision": "rev1.1",
       "framework": "ESP-IDF",
-      "framework_versions_ci": [
-        "v5.5.5",
-        "v6.0.2"
-      ],
+      "framework_versions_ci": ["v5.5.5", "v6.0.2"],
       "license": "Apache-2.0",
       "license_evidence": "repository LICENSE",
-      "features": [
-        "serial"
-      ],
+      "features": ["serial"],
       "dependencies": {},
       "build_status": "not-built-here",
       "test_environment": null,
@@ -78,17 +66,10 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C / 4C",
       "hw_revision": "rev1.1",
       "framework": "ESP-IDF",
-      "framework_versions_ci": [
-        "v5.5.5",
-        "v6.0.2"
-      ],
+      "framework_versions_ci": ["v5.5.5", "v6.0.2"],
       "license": "Apache-2.0",
       "license_evidence": "repository LICENSE",
-      "features": [
-        "i2c",
-        "touch",
-        "audio"
-      ],
+      "features": ["i2c", "touch", "audio"],
       "dependencies": {},
       "build_status": "not-built-here",
       "test_environment": null,
@@ -109,16 +90,10 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C / 4C",
       "hw_revision": "rev1.1",
       "framework": "ESP-IDF",
-      "framework_versions_ci": [
-        "v5.5.5",
-        "v6.0.2"
-      ],
+      "framework_versions_ci": ["v5.5.5", "v6.0.2"],
       "license": "Apache-2.0",
       "license_evidence": "repository LICENSE",
-      "features": [
-        "wifi",
-        "esp-hosted"
-      ],
+      "features": ["wifi", "esp-hosted"],
       "dependencies": {
         "esp_wifi_remote": "IDF6: >=1.6,<2.0 | IDF5.5: 0.14.*",
         "esp_hosted": "IDF6: >=2.12,<3.0 | IDF5.5: 1.4.*"
@@ -142,15 +117,10 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C / 4C",
       "hw_revision": "rev1.1",
       "framework": "ESP-IDF",
-      "framework_versions_ci": [
-        "v5.5.5",
-        "v6.0.2"
-      ],
+      "framework_versions_ci": ["v5.5.5", "v6.0.2"],
       "license": "Apache-2.0",
       "license_evidence": "repository LICENSE",
-      "features": [
-        "storage"
-      ],
+      "features": ["storage"],
       "dependencies": {},
       "build_status": "not-built-here",
       "test_environment": null,
@@ -171,15 +141,10 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C / 4C",
       "hw_revision": "rev1.1",
       "framework": "ESP-IDF",
-      "framework_versions_ci": [
-        "v5.5.5",
-        "v6.0.2"
-      ],
+      "framework_versions_ci": ["v5.5.5", "v6.0.2"],
       "license": "Apache-2.0",
       "license_evidence": "repository LICENSE",
-      "features": [
-        "audio-out"
-      ],
+      "features": ["audio-out"],
       "dependencies": {
         "espressif/es8311": "^1.0.0"
       },
@@ -202,15 +167,10 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C / 4C",
       "hw_revision": "rev1.1",
       "framework": "ESP-IDF",
-      "framework_versions_ci": [
-        "v5.5.5",
-        "v6.0.2"
-      ],
+      "framework_versions_ci": ["v5.5.5", "v6.0.2"],
       "license": "Apache-2.0",
       "license_evidence": "repository LICENSE",
-      "features": [
-        "display"
-      ],
+      "features": ["display"],
       "dependencies": {
         "waveshare/esp32_p4_wifi6_touch_lcd_xc": "3.0.1"
       },
@@ -233,17 +193,10 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C / 4C",
       "hw_revision": "rev1.1",
       "framework": "ESP-IDF",
-      "framework_versions_ci": [
-        "v5.5.5",
-        "v6.0.2"
-      ],
+      "framework_versions_ci": ["v5.5.5", "v6.0.2"],
       "license": "Apache-2.0",
       "license_evidence": "repository LICENSE",
-      "features": [
-        "display",
-        "touch",
-        "lvgl"
-      ],
+      "features": ["display", "touch", "lvgl"],
       "dependencies": {
         "waveshare/esp32_p4_wifi6_touch_lcd_xc": "3.0.1",
         "lvgl/lvgl": "^9.*"
@@ -267,17 +220,10 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C / 4C",
       "hw_revision": "rev1.1",
       "framework": "ESP-IDF",
-      "framework_versions_ci": [
-        "v5.5.5",
-        "v6.0.2"
-      ],
+      "framework_versions_ci": ["v5.5.5", "v6.0.2"],
       "license": "Apache-2.0",
       "license_evidence": "repository LICENSE",
-      "features": [
-        "camera",
-        "display",
-        "isp"
-      ],
+      "features": ["camera", "display", "isp"],
       "dependencies": {
         "esp_video": "~2.0"
       },
@@ -300,18 +246,10 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C / 4C",
       "hw_revision": "rev1.1",
       "framework": "ESP-IDF",
-      "framework_versions_ci": [
-        "v5.5.5",
-        "v6.0.2"
-      ],
+      "framework_versions_ci": ["v5.5.5", "v6.0.2"],
       "license": "Apache-2.0",
       "license_evidence": "repository LICENSE",
-      "features": [
-        "storage",
-        "display",
-        "audio-out",
-        "codec"
-      ],
+      "features": ["storage", "display", "audio-out", "codec"],
       "dependencies": {
         "esp_audio_codec": "2.5.0 (2.6+ needs P4 rev>=3.0)"
       },
@@ -334,18 +272,10 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C / 4C",
       "hw_revision": "rev1.1",
       "framework": "ESP-IDF",
-      "framework_versions_ci": [
-        "v5.5.5",
-        "v6.0.2"
-      ],
+      "framework_versions_ci": ["v5.5.5", "v6.0.2"],
       "license": "Apache-2.0",
       "license_evidence": "repository LICENSE",
-      "features": [
-        "display",
-        "touch",
-        "lvgl",
-        "ui"
-      ],
+      "features": ["display", "touch", "lvgl", "ui"],
       "dependencies": {
         "espressif/esp-brookesia": "unpinned"
       },
@@ -368,16 +298,10 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C / 4C",
       "hw_revision": "rev1.1",
       "framework": "ESP-IDF",
-      "framework_versions_ci": [
-        "v5.5.5",
-        "v6.0.2"
-      ],
+      "framework_versions_ci": ["v5.5.5", "v6.0.2"],
       "license": "Apache-2.0",
       "license_evidence": "repository LICENSE",
-      "features": [
-        "usb",
-        "display"
-      ],
+      "features": ["usb", "display"],
       "dependencies": {
         "espressif/tinyusb": "0.17.0~2",
         "espressif/usb_device_uac": "1.2.0"
@@ -401,13 +325,7 @@
       "license": "Apache-2.0",
       "device": "3.4C / 4C",
       "hw_revision": "rev1.1",
-      "features": [
-        "display",
-        "touch",
-        "audio",
-        "ui",
-        "storage"
-      ],
+      "features": ["display", "touch", "audio", "ui", "storage"],
       "build_status": "not-built-here",
       "selection": "catalogued",
       "focus": "Maintained delivery firmware; source of the published factory images",
@@ -425,11 +343,7 @@
       "framework": "Arduino",
       "license": "Apache-2.0",
       "device": "3.4C / 4C",
-      "features": [
-        "display",
-        "touch",
-        "lvgl"
-      ],
+      "features": ["display", "touch", "lvgl"],
       "build_status": "not-built-here",
       "selection": "catalogued",
       "focus": "Arduino sketches plus Waveshare's own 'displays' board library",
@@ -450,11 +364,7 @@
       "framework": "ESP-IDF",
       "license": null,
       "license_evidence": "No LICENSE file found - redistribution status unknown",
-      "features": [
-        "display",
-        "touch",
-        "ui"
-      ],
+      "features": ["display", "touch", "ui"],
       "build_status": "not-built-here",
       "selection": "selected",
       "focus": "A NON-LVGL commercial GUI stack running on this exact board",
@@ -474,10 +384,7 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-3.4C (exact match)",
       "framework": "ESP-IDF",
       "license": "MIT",
-      "features": [
-        "bluetooth",
-        "display"
-      ],
+      "features": ["bluetooth", "display"],
       "build_status": "not-built-here",
       "selection": "catalogued",
       "focus": "BLE integration on the 3.4C",
@@ -495,11 +402,7 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-**4B** - DIFFERENT BOARD",
       "framework": "ESP-IDF",
       "license": null,
-      "features": [
-        "display",
-        "wifi",
-        "ui"
-      ],
+      "features": ["display", "wifi", "ui"],
       "build_status": "not-built-here",
       "selection": "rejected",
       "focus": "Most-starred project in the P4 display family",
@@ -517,10 +420,7 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-**7B** - DIFFERENT BOARD",
       "framework": "ESP-IDF",
       "license": "NOASSERTION",
-      "features": [
-        "display",
-        "lvgl"
-      ],
+      "features": ["display", "lvgl"],
       "build_status": "not-built-here",
       "selection": "rejected",
       "focus": "Self-described production-ready LVGL + ESP-IDF starting point",
@@ -538,11 +438,7 @@
       "device": "ESP32-P4-WIFI6-Touch-LCD-**7B** - DIFFERENT BOARD",
       "framework": "ESP-IDF",
       "license": null,
-      "features": [
-        "display",
-        "wifi",
-        "ui"
-      ],
+      "features": ["display", "wifi", "ui"],
       "build_status": "not-built-here",
       "selection": "rejected",
       "focus": "Home Assistant wall panel",
@@ -560,9 +456,7 @@
       "framework": "ESP-IDF + Arduino",
       "license": null,
       "license_evidence": "NO LICENSE file anywhere in the 5052-file archive",
-      "features": [
-        "all"
-      ],
+      "features": ["all"],
       "build_status": "not-built-here",
       "selection": "superseded",
       "focus": "The vendor ZIP linked from both product wikis",
@@ -609,11 +503,7 @@
       "device": "**3.4C** \u2014 `CONFIG_BSP_LCD_TYPE_800_800_3_4_INCH=y`",
       "framework": "ESP-IDF",
       "license": null,
-      "features": [
-        "display",
-        "ui",
-        "storage"
-      ],
+      "features": ["display", "ui", "storage"],
       "build_status": "not-built-here",
       "selection": "selected",
       "focus": "Most-starred project confirmed on this exact variant",
@@ -632,11 +522,7 @@
       "device": "**4C** \u2014 `CONFIG_BSP_LCD_TYPE_720_720_4_INCH=y`",
       "framework": "ESP-IDF",
       "license": "Apache-2.0",
-      "features": [
-        "display",
-        "storage",
-        "ui"
-      ],
+      "features": ["display", "storage", "ui"],
       "build_status": "not-built-here",
       "selection": "selected",
       "focus": "Largest project verified on the 4C variant",
@@ -655,10 +541,7 @@
       "device": "**3.4C** \u2014 `CONFIG_BSP_LCD_TYPE_800_800_3_4_INCH=y`",
       "framework": "ESP-IDF",
       "license": "NOASSERTION",
-      "features": [
-        "display",
-        "ui"
-      ],
+      "features": ["display", "ui"],
       "build_status": "not-built-here",
       "selection": "selected",
       "focus": "Automotive gauge cluster on the round panel",
@@ -677,11 +560,7 @@
       "device": "ESP32-P4, references the 3.4C macro",
       "framework": "ESP-IDF",
       "license": "NOASSERTION",
-      "features": [
-        "display",
-        "wifi",
-        "ui"
-      ],
+      "features": ["display", "wifi", "ui"],
       "build_status": "not-built-here",
       "selection": "selected",
       "focus": "Runtime-configurable Home Assistant wall panel",
@@ -700,11 +579,7 @@
       "device": "**4C** \u2014 `CONFIG_BSP_LCD_TYPE_720_720_4_INCH=y`",
       "framework": "ESP-IDF",
       "license": "MIT",
-      "features": [
-        "display",
-        "wifi",
-        "ui"
-      ],
+      "features": ["display", "wifi", "ui"],
       "build_status": "not-built-here",
       "selection": "catalogued",
       "focus": "Virtual aircraft radar on the round display",
@@ -723,13 +598,7 @@
       "device": "ESP32-P4, references the XC BSP",
       "framework": "ESP-IDF",
       "license": "MIT",
-      "features": [
-        "display",
-        "audio-out",
-        "audio-in",
-        "wifi",
-        "ui"
-      ],
+      "features": ["display", "audio-out", "audio-in", "wifi", "ui"],
       "build_status": "not-built-here",
       "selection": "catalogued",
       "focus": "Chinese-language conversational desktop companion",
@@ -748,11 +617,7 @@
       "device": "XC \u2014 vendors `examples/touch-lcd-xc/10_mp4_player`",
       "framework": "ESP-IDF",
       "license": "BSD-3-Clause",
-      "features": [
-        "display",
-        "storage",
-        "audio-out"
-      ],
+      "features": ["display", "storage", "audio-out"],
       "build_status": "not-built-here",
       "selection": "catalogued",
       "focus": "Third-party mirror/rework of the XC examples",
@@ -771,14 +636,7 @@
       "device": "**3.4C and 4C** explicitly, via CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_4C / _4C",
       "framework": "ESP-IDF",
       "license": "MIT (repo-level; verify)",
-      "features": [
-        "display",
-        "touch",
-        "audio-in",
-        "audio-out",
-        "wifi",
-        "ui"
-      ],
+      "features": ["display", "touch", "audio-in", "audio-out", "wifi", "ui"],
       "build_status": "not-built-here",
       "selection": "selected",
       "focus": "Chinese AI voice-assistant firmware with first-class board support for nine Waveshare P4 boards",

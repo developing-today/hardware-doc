@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t-display-s3-amoled/artifacts/certification/2ASYE-T-DISPLAY-19-rf-exposure-info.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-s3-amoled/artifacts/certification/2ASYE-T-DISPLAY-19-rf-exposure-info.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 146,095 B (0.14 MiB) |
-| SHA-256 | `0d98c024a6d1a029fc98c09e316d53e30b686a4f688f8732f2d329ad2a165935` |
-| FCC ID | **`2ASYE-T-DISPLAY-19`** |
-| Exhibit type | **RF Exposure Info** |
-| Exhibit title, as filed | RF Exposure Info |
-| FCC document id | 7190712 |
-| Upstream publication date | 2024-03-21 |
-| Grant date | 2024-03-21 |
-| Equipment class | T-Display-S3 AMOLED 1.91, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN) |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t-display-s3-amoled/artifacts/certification/2ASYE-T-DISPLAY-19-rf-exposure-info.pdf`                                                                     |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-s3-amoled/artifacts/certification/2ASYE-T-DISPLAY-19-rf-exposure-info.pdf`                                |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 146,095 B (0.14 MiB)                                                                                                                                                     |
+| SHA-256                   | `0d98c024a6d1a029fc98c09e316d53e30b686a4f688f8732f2d329ad2a165935`                                                                                                       |
+| FCC ID                    | **`2ASYE-T-DISPLAY-19`**                                                                                                                                                 |
+| Exhibit type              | **RF Exposure Info**                                                                                                                                                     |
+| Exhibit title, as filed   | RF Exposure Info                                                                                                                                                         |
+| FCC document id           | 7190712                                                                                                                                                                  |
+| Upstream publication date | 2024-03-21                                                                                                                                                               |
+| Grant date                | 2024-03-21                                                                                                                                                               |
+| Equipment class           | T-Display-S3 AMOLED 1.91, 2402-2480 MHz, 2412-2462 MHz                                                                                                                   |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN)                                                                                                                              |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

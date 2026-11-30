@@ -10,41 +10,41 @@ each contribution labelled by evidence type.
 
 ### Targeting this board specifically
 
-| Project | Repository | Revision | Licence | Build | Board support |
-|---|---|---|---|---|---|
-| **T-Display-K230 BSP + launcher** | `Xinyuan-LilyGO/T-Display-K230` | `bb831ab358b66f5bd9a87ecd7c580fee4537492e` (`main`), 2026-09-03, **v0.2.4** | ⚠ **none declared** | `./scripts/{setup_ubuntu,apply_to_sdk,build_sdcard_image}.sh` | **Complete** — this *is* the board's software |
-| **nRF52840 AT firmware** | `Xinyuan-LilyGO/T-Display-K230-nRF52840` | `4646a728580739d487126f47a521e9b8032b3c2c` (`master`), 2026-08-23 | ⚠ **none declared** | PlatformIO `nordicnrf52` / `nrf52840_dk_adafruit` | Complete; prebuilt UF2 (`r4`, 2026-08-16) and bootloader shipped |
-| **nRF9151 Serial LTE Modem** | `Xinyuan-LilyGO/T-Display-K230-nRF9151` | `ed4ecbe34162dec9b81213a400198125bbd6e36f` (`main`), 2026-08-14 | ⚠ **none declared** | NCS v3.4.0 + `./build_serial_modem.sh` | Complete; source only, no prebuilt |
-| **T-Display-K230_canmv_rt** | `Xinyuan-LilyGO/T-Display-K230_canmv_rt` | `main`, 2026-08-03, **25★** | ⚠ **none declared** | not examined | **Not examined in this pass.** 745 MB repository; the name suggests a CanMV/RT-Smart variant for this board and it has more stars than the main BSP. **A real gap** — see below. |
+| Project                           | Repository                               | Revision                                                                    | Licence              | Build                                                         | Board support                                                                                                                                                                    |
+| --------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **T-Display-K230 BSP + launcher** | `Xinyuan-LilyGO/T-Display-K230`          | `bb831ab358b66f5bd9a87ecd7c580fee4537492e` (`main`), 2026-09-03, **v0.2.4** | ⚠ **none declared** | `./scripts/{setup_ubuntu,apply_to_sdk,build_sdcard_image}.sh` | **Complete** — this _is_ the board's software                                                                                                                                    |
+| **nRF52840 AT firmware**          | `Xinyuan-LilyGO/T-Display-K230-nRF52840` | `4646a728580739d487126f47a521e9b8032b3c2c` (`master`), 2026-08-23           | ⚠ **none declared** | PlatformIO `nordicnrf52` / `nrf52840_dk_adafruit`             | Complete; prebuilt UF2 (`r4`, 2026-08-16) and bootloader shipped                                                                                                                 |
+| **nRF9151 Serial LTE Modem**      | `Xinyuan-LilyGO/T-Display-K230-nRF9151`  | `ed4ecbe34162dec9b81213a400198125bbd6e36f` (`main`), 2026-08-14             | ⚠ **none declared** | NCS v3.4.0 + `./build_serial_modem.sh`                        | Complete; source only, no prebuilt                                                                                                                                               |
+| **T-Display-K230_canmv_rt**       | `Xinyuan-LilyGO/T-Display-K230_canmv_rt` | `main`, 2026-08-03, **25★**                                                 | ⚠ **none declared** | not examined                                                  | **Not examined in this pass.** 745 MB repository; the name suggests a CanMV/RT-Smart variant for this board and it has more stars than the main BSP. **A real gap** — see below. |
 
 > ⚠ **Not one LilyGO repository for this product carries a licence file.** Redistribution status
-> of their source *and* of the prebuilt nRF52840 binaries is **unknown**. Nothing from them has
+> of their source _and_ of the prebuilt nRF52840 binaries is **unknown**. Nothing from them has
 > been copied into this repository.
 
 ### K230 platform software
 
-| Project | Repository | Revision / branch | Licence | Stars | Board support |
-|---|---|---|---|---|---|
-| **k230_linux_sdk** | `kendryte/k230_linux_sdk` | branch **`dev`**; LilyGO pins `22d02c6b6783a57a3aca7eb3160e313e772cb710` | **BSD-2-Clause** | 62 | **The upstream this board builds from.** Linux-only. |
-| **k230_sdk** (dual-OS) | `kendryte/k230_sdk` | `main`, last push 2025-09-12 | BSD-2-Clause | 273 | Targets Canaan EVB/CanMV. **No profile for this board.** RT-Smart on CPU1 + Linux on CPU0. Docker image `ghcr.io/kendryte/k230_sdk`. |
-| **CanMV (MicroPython)** | `kendryte/canmv_k230` | branch **`canmv_k230`**, 2026-09-03 | none declared | 119 | Runs on K230. **No board profile** — display, touch and keyboard would need porting. |
-| **MaixPy** | `sipeed/MaixPy` | `main`, 2026-08-28 | NOASSERTION | 843 | Same situation. Sipeed's Python runtime. |
-| **oreboot** | `oreboot/oreboot` | `main`, 2026-07-13 | **GPL-2.0** | **1795** | **Has K230 support.** Maintainer states it boots Linux from mask ROM over USB in ~3 s. Board-specific status unknown, but this is the most credible recovery lever. |
-| **k230-debian** | `intx82/k230-debian` | branch `6.6`, last push **2024-12-03** | BSD-2-Clause | 1 | Debian rootfs experiment. Low activity; a starting point, not a distribution. |
-| **linux-xuantie-kernel** | `ruyisdk/linux-xuantie-kernel` | `7d4e1f444f461dbe3833bd99a4640e7b6c2cd529` | GPL-2.0 | — | The kernel this board actually runs |
-| **nncase** | Canaan | version must match the SDK | — | — | KPU model compiler |
-| **RT-Thread / RT-Smart** | upstream | — | Apache-2.0 | — | CPU1 OS in the dual-OS SDK; not used by this board's image |
-| **Zephyr** | upstream | — | Apache-2.0 | — | ❌ **No K230 SoC or board support upstream** as of 2026-09-04 |
+| Project                  | Repository                     | Revision / branch                                                        | Licence          | Stars    | Board support                                                                                                                                                       |
+| ------------------------ | ------------------------------ | ------------------------------------------------------------------------ | ---------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **k230_linux_sdk**       | `kendryte/k230_linux_sdk`      | branch **`dev`**; LilyGO pins `22d02c6b6783a57a3aca7eb3160e313e772cb710` | **BSD-2-Clause** | 62       | **The upstream this board builds from.** Linux-only.                                                                                                                |
+| **k230_sdk** (dual-OS)   | `kendryte/k230_sdk`            | `main`, last push 2025-09-12                                             | BSD-2-Clause     | 273      | Targets Canaan EVB/CanMV. **No profile for this board.** RT-Smart on CPU1 + Linux on CPU0. Docker image `ghcr.io/kendryte/k230_sdk`.                                |
+| **CanMV (MicroPython)**  | `kendryte/canmv_k230`          | branch **`canmv_k230`**, 2026-09-03                                      | none declared    | 119      | Runs on K230. **No board profile** — display, touch and keyboard would need porting.                                                                                |
+| **MaixPy**               | `sipeed/MaixPy`                | `main`, 2026-08-28                                                       | NOASSERTION      | 843      | Same situation. Sipeed's Python runtime.                                                                                                                            |
+| **oreboot**              | `oreboot/oreboot`              | `main`, 2026-07-13                                                       | **GPL-2.0**      | **1795** | **Has K230 support.** Maintainer states it boots Linux from mask ROM over USB in ~3 s. Board-specific status unknown, but this is the most credible recovery lever. |
+| **k230-debian**          | `intx82/k230-debian`           | branch `6.6`, last push **2024-12-03**                                   | BSD-2-Clause     | 1        | Debian rootfs experiment. Low activity; a starting point, not a distribution.                                                                                       |
+| **linux-xuantie-kernel** | `ruyisdk/linux-xuantie-kernel` | `7d4e1f444f461dbe3833bd99a4640e7b6c2cd529`                               | GPL-2.0          | —        | The kernel this board actually runs                                                                                                                                 |
+| **nncase**               | Canaan                         | version must match the SDK                                               | —                | —        | KPU model compiler                                                                                                                                                  |
+| **RT-Thread / RT-Smart** | upstream                       | —                                                                        | Apache-2.0       | —        | CPU1 OS in the dual-OS SDK; not used by this board's image                                                                                                          |
+| **Zephyr**               | upstream                       | —                                                                        | Apache-2.0       | —        | ❌ **No K230 SoC or board support upstream** as of 2026-09-04                                                                                                       |
 
 ### Vendored dependencies inside the BSP — identity and delta
 
 Both are properly pinned, which is worth crediting.
 
-| Tree | Upstream pin | Modifications | Reproducible? |
-|---|---|---|---|
-| **LVGL** | commit `59dc7e436ae97a25e32656739ea6a943f9f11b6a` (in the directory name) | **4 patches**, retained beside the pin: `0001` pcpp Python preprocessor fallback · `0002` K230 plane rotation in the DRM backend · `0003` FreeType fixed-colour-bitmap scaling · `0004` K230 staging scanout buffer | **Yes** — upstream commit + patch series |
-| **Nordic Serial LTE Modem** | submodule at `13c80da97fe4d55ecb5a9745834d97be22821307` | **5 patches**: `0001` GNSS NMEA URC + LED · `0002` optional XDFU · `0003` UART diag · `0004` GNSS NMEA URC worker · `0005` LED AT control | **Yes** |
-| Kernel | `linux-xuantie-kernel` @ `7d4e1f44…` | **30+ numbered patches** `0025`–`0064`, plus one **retained `.rejected`** file | **Yes** |
+| Tree                        | Upstream pin                                                              | Modifications                                                                                                                                                                                                       | Reproducible?                            |
+| --------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| **LVGL**                    | commit `59dc7e436ae97a25e32656739ea6a943f9f11b6a` (in the directory name) | **4 patches**, retained beside the pin: `0001` pcpp Python preprocessor fallback · `0002` K230 plane rotation in the DRM backend · `0003` FreeType fixed-colour-bitmap scaling · `0004` K230 staging scanout buffer | **Yes** — upstream commit + patch series |
+| **Nordic Serial LTE Modem** | submodule at `13c80da97fe4d55ecb5a9745834d97be22821307`                   | **5 patches**: `0001` GNSS NMEA URC + LED · `0002` optional XDFU · `0003` UART diag · `0004` GNSS NMEA URC worker · `0005` LED AT control                                                                           | **Yes**                                  |
+| Kernel                      | `linux-xuantie-kernel` @ `7d4e1f44…`                                      | **30+ numbered patches** `0025`–`0064`, plus one **retained `.rejected`** file                                                                                                                                      | **Yes**                                  |
 
 Keeping `linux/rejected/0044-drm-canaan-use-wc-allocation-for-dumb-buffers.rejected` in the tree
 is good practice — it records that write-combine dumb-buffer allocation was attempted and did not
@@ -52,11 +52,11 @@ apply, which saves the next person the experiment.
 
 ### Community projects
 
-| Project | Status | Evidence |
-|---|---|---|
-| **Independent Meshtastic UI** | Announced 2026-06-02, "will publish a repo once complete". **No repository located** as of 2026-09-04. | announced project |
-| `kendryte_boot` | Boot tool by the oreboot maintainer, "on GitHub" per the author | demonstrable project, URL not captured |
-| `Bruce` firmware | A user asked in r/brucefw (2025-10-23) about device support. Bruce is ESP32-only; **not applicable** to a RISC-V board. Recorded as a refuted association. | hearsay, refuted |
+| Project                       | Status                                                                                                                                                     | Evidence                               |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| **Independent Meshtastic UI** | Announced 2026-06-02, "will publish a repo once complete". **No repository located** as of 2026-09-04.                                                     | announced project                      |
+| `kendryte_boot`               | Boot tool by the oreboot maintainer, "on GitHub" per the author                                                                                            | demonstrable project, URL not captured |
+| `Bruce` firmware              | A user asked in r/brucefw (2025-10-23) about device support. Bruce is ESP32-only; **not applicable** to a RISC-V board. Recorded as a refuted association. | hearsay, refuted                       |
 
 ### Gap: `T-Display-K230_canmv_rt`
 
@@ -76,15 +76,15 @@ assertion**.
 
 ### Where the community is
 
-| Venue | Activity | Note |
-|---|---|---|
-| **r/LilyGO** | Active; **LilyGO staff answer as `u/LilyGoXinyuan`**, usually within a day | The de-facto support channel |
-| **r/meshtastic** | The single largest thread about this board (187 pts / 40 comments) | Mesh users found it before RISC-V users did |
-| **r/RISCV** | Discusses the K230 chip and CanMV boards; **has never discussed the LilyGO board** | Notable absence |
-| **CNX-Software** | Covered CanMV-K230 (2023) and BPI-CanMV-K230D-Zero (2024); **never this board** | Site search returned 5 K230 results, none about it |
-| **Hackaday** | **Nothing found** | |
-| GitHub issues | `.github/workflows/issues.yaml` exists in every LilyGO repo; issue traffic not examined | gap |
-| Chinese sources (Bilibili, Zhihu) | **Not searched directly** | Recorded gap |
+| Venue                             | Activity                                                                                | Note                                               |
+| --------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| **r/LilyGO**                      | Active; **LilyGO staff answer as `u/LilyGoXinyuan`**, usually within a day              | The de-facto support channel                       |
+| **r/meshtastic**                  | The single largest thread about this board (187 pts / 40 comments)                      | Mesh users found it before RISC-V users did        |
+| **r/RISCV**                       | Discusses the K230 chip and CanMV boards; **has never discussed the LilyGO board**      | Notable absence                                    |
+| **CNX-Software**                  | Covered CanMV-K230 (2023) and BPI-CanMV-K230D-Zero (2024); **never this board**         | Site search returned 5 K230 results, none about it |
+| **Hackaday**                      | **Nothing found**                                                                       |                                                    |
+| GitHub issues                     | `.github/workflows/issues.yaml` exists in every LilyGO repo; issue traffic not examined | gap                                                |
+| Chinese sources (Bilibili, Zhihu) | **Not searched directly**                                                               | Recorded gap                                       |
 
 ### The anecdotes that matter
 
@@ -132,7 +132,7 @@ recovery lead** in the whole corpus.
 
 Independently corroborates the wiki's undocumented "Cased Version".
 
-**Ethernet — firsthand observation, 2025-07-07, u/Nobodytoyou_**
+**Ethernet — firsthand observation, 2025-07-07, u/Nobodytoyou\_**
 
 > "It's very interesting, though the ethernet port is an odd choice. It just seems too big for
 > this type of device, lol."

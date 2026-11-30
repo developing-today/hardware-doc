@@ -9,7 +9,7 @@
 > not `executed-success`. The failure modes described are well-attested; the
 > exact output on your machine will differ.
 
-Related: [`guides/nixos`](../nixos/README.md) §4 covers how *this project's*
+Related: [`guides/nixos`](../nixos/README.md) §4 covers how _this project's_
 NixOS host is configured. This guide is the general version.
 
 ## The short diagnostic
@@ -28,13 +28,13 @@ and immediately detaching, jump to [ModemManager and brltty](#the-two-processes-
 
 ## Which node you get, and why it matters
 
-| Bridge chip | Kernel driver | Node | Seen on |
-|---|---|---|---|
-| WCH CH340 / CH341 | `ch341` | `/dev/ttyUSB*` | Cheap ESP32/Arduino clones |
-| WCH CH9102 / CH343 | `ch341` (newer kernels) | `/dev/ttyUSB*` | Newer M5Stack, many ESP32-S3 boards |
-| Silicon Labs CP2102 / CP2104 | `cp210x` | `/dev/ttyUSB*` | ESP32 devkits, many vendor boards |
-| FTDI FT232R / FT2232 | `ftdi_sio` | `/dev/ttyUSB*` | Older/professional boards, JTAG adapters |
-| **Native USB (no bridge)** | `cdc_acm` | **`/dev/ttyACM*`** | ESP32-S3, ESP32-C3, ESP32-S2, RP2040 |
+| Bridge chip                  | Kernel driver           | Node               | Seen on                                  |
+| ---------------------------- | ----------------------- | ------------------ | ---------------------------------------- |
+| WCH CH340 / CH341            | `ch341`                 | `/dev/ttyUSB*`     | Cheap ESP32/Arduino clones               |
+| WCH CH9102 / CH343           | `ch341` (newer kernels) | `/dev/ttyUSB*`     | Newer M5Stack, many ESP32-S3 boards      |
+| Silicon Labs CP2102 / CP2104 | `cp210x`                | `/dev/ttyUSB*`     | ESP32 devkits, many vendor boards        |
+| FTDI FT232R / FT2232         | `ftdi_sio`              | `/dev/ttyUSB*`     | Older/professional boards, JTAG adapters |
+| **Native USB (no bridge)**   | `cdc_acm`               | **`/dev/ttyACM*`** | ESP32-S3, ESP32-C3, ESP32-S2, RP2040     |
 
 **The `ttyUSB` vs `ttyACM` split is the single most useful thing to internalise.**
 A board with a USB-serial bridge chip appears as `ttyUSB*`; a board whose MCU
@@ -42,7 +42,7 @@ implements USB itself appears as `ttyACM*`. They behave differently:
 
 - **`ttyUSB*` (bridge)** — the bridge stays enumerated regardless of what the MCU
   does. Reset the MCU and the port persists. DTR/RTS drive the auto-reset circuit.
-- **`ttyACM*` (native USB)** — the USB device *is* the MCU. **Reset it and the
+- **`ttyACM*` (native USB)** — the USB device _is_ the MCU. **Reset it and the
   port vanishes and re-enumerates**, often with a different number. This is
   normal, not a fault, and it is why `esptool` sometimes reports the port
   disappearing mid-operation on an ESP32-S3.
@@ -63,12 +63,12 @@ ls -l /dev/ttyUSB0
 
 **The group differs by distribution, and this is the most common wasted hour:**
 
-| Distribution | Group |
-|---|---|
-| Debian, Ubuntu, Linux Mint, Raspberry Pi OS | `dialout` |
-| Fedora, RHEL | `dialout` |
-| **Arch, Manjaro, EndeavourOS** | **`uucp`** |
-| openSUSE | `dialout` |
+| Distribution                                | Group      |
+| ------------------------------------------- | ---------- |
+| Debian, Ubuntu, Linux Mint, Raspberry Pi OS | `dialout`  |
+| Fedora, RHEL                                | `dialout`  |
+| **Arch, Manjaro, EndeavourOS**              | **`uucp`** |
+| openSUSE                                    | `dialout`  |
 
 Every "add yourself to `dialout`" tutorial is wrong on Arch. Add yourself to the
 group that actually owns the node:
@@ -118,7 +118,7 @@ Reload without rebooting:
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
-Confirm the vendor/product IDs for *your* board rather than trusting the table —
+Confirm the vendor/product IDs for _your_ board rather than trusting the table —
 `lsusb` gives them as `ID vvvv:pppp`.
 
 ### Stable names for multi-board setups
@@ -268,16 +268,16 @@ are all working, and any remaining problem is in the build or the flash command.
 
 ## Failure-mode summary
 
-| Symptom | Most likely cause |
-|---|---|
-| Nothing in `lsusb` | Charge-only cable, dead port, unpowered board |
-| In `lsusb`, no `/dev/tty*` | **brltty** (CH341), or no driver for the bridge |
-| Node appears then vanishes | **ModemManager** probing, or native-USB reset (normal) |
-| `Permission denied` | Wrong group — **`uucp` on Arch**, `dialout` elsewhere; or not re-logged-in |
-| `Device or resource busy` | A serial monitor or another flasher holds the port |
-| Port number changes each replug | No stable symlink — pin by serial or USB path |
-| Works as root only | Group membership not applied to the current session |
-| Flash starts then fails partway | Auto-reset circuit, cable quality, or an underpowered board |
+| Symptom                         | Most likely cause                                                          |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| Nothing in `lsusb`              | Charge-only cable, dead port, unpowered board                              |
+| In `lsusb`, no `/dev/tty*`      | **brltty** (CH341), or no driver for the bridge                            |
+| Node appears then vanishes      | **ModemManager** probing, or native-USB reset (normal)                     |
+| `Permission denied`             | Wrong group — **`uucp` on Arch**, `dialout` elsewhere; or not re-logged-in |
+| `Device or resource busy`       | A serial monitor or another flasher holds the port                         |
+| Port number changes each replug | No stable symlink — pin by serial or USB path                              |
+| Works as root only              | Group membership not applied to the current session                        |
+| Flash starts then fails partway | Auto-reset circuit, cable quality, or an underpowered board                |
 
 ## Evidence boundary
 

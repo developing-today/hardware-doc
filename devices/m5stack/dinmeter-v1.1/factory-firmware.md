@@ -8,13 +8,13 @@ procedure are the same as the DinMeter v1.0's.**
 
 ## What is v1.1-specific
 
-| Item | Status |
-|---|---|
-| Source repository | **`m5stack/M5DinMeter-UserDemo`, unchanged.** Last push 2024-03-04, release `V0.1` — i.e. **22 months before the v1.1 launched**. No v1.1 branch, tag, commit or fork exists |
-| EasyLoader entry | Both product pages list the same "DinMeter User Demo Easyloader" | 
-| Prebuilt binary | **Still no stable download URL.** M5Burner only |
-| Binary hash / build date / partition table | **unknown** for both revisions |
-| Does the v1.0 image run on v1.1? | **Yes** — same target, same pin map, same board enum. The RGB LED will not light (the firmware does not raise GPIO38), but the factory demo's LED behaviour is not documented, so it may never have driven it |
+| Item                                       | Status                                                                                                                                                                                                        |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Source repository                          | **`m5stack/M5DinMeter-UserDemo`, unchanged.** Last push 2024-03-04, release `V0.1` — i.e. **22 months before the v1.1 launched**. No v1.1 branch, tag, commit or fork exists                                  |
+| EasyLoader entry                           | Both product pages list the same "DinMeter User Demo Easyloader"                                                                                                                                              |
+| Prebuilt binary                            | **Still no stable download URL.** M5Burner only                                                                                                                                                               |
+| Binary hash / build date / partition table | **unknown** for both revisions                                                                                                                                                                                |
+| Does the v1.0 image run on v1.1?           | **Yes** — same target, same pin map, same board enum. The RGB LED will not light (the firmware does not raise GPIO38), but the factory demo's LED behaviour is not documented, so it may never have driven it |
 
 **The most informative fact here is the date.** M5Stack shipped DinMeter v1.1 on 2026-01-30 using
 factory-firmware source last touched on 2024-03-04. That is a strong, independent signal that the

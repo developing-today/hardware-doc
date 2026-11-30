@@ -34,7 +34,7 @@ peripherals:
         sclk_io_num: 6
         mosi_io_num: 5
         miso_io_num: -1
-        max_transfer_sz: 6480   # 135 * 24 lines * 2 bytes
+        max_transfer_sz: 6480 # 135 * 24 lines * 2 bytes
 
   # LCD backlight (GPIO9, PWM dimmable)
   - name: ledc_backlight
@@ -91,16 +91,16 @@ peripherals:
       channel_list:
         - channel: 0
           channel_config:
-            edge_gpio_num: 41    # encoder A
-            level_gpio_num: 40   # encoder B
+            edge_gpio_num: 41 # encoder A
+            level_gpio_num: 40 # encoder B
           pos_act: PCNT_CHANNEL_EDGE_ACTION_DECREASE
           neg_act: PCNT_CHANNEL_EDGE_ACTION_INCREASE
           high_act: PCNT_CHANNEL_LEVEL_ACTION_KEEP
           low_act: PCNT_CHANNEL_LEVEL_ACTION_INVERSE
         - channel: 1
           channel_config:
-            edge_gpio_num: 40    # encoder B
-            level_gpio_num: 41   # encoder A
+            edge_gpio_num: 40 # encoder B
+            level_gpio_num: 41 # encoder A
           pos_act: PCNT_CHANNEL_EDGE_ACTION_INCREASE
           neg_act: PCNT_CHANNEL_EDGE_ACTION_DECREASE
           high_act: PCNT_CHANNEL_LEVEL_ACTION_KEEP

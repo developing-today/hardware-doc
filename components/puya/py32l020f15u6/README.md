@@ -9,24 +9,24 @@
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[DS]** | Puya `PY32L020 Datasheet` **V2.0**, 2025-05-20, English — local copy `artifacts/py32l020-datasheet-en-v2.0-m5stack-mirror.pdf` | `not-tested` — vendor document reproduced |
-| **[SCH]** | `PaperMono_SCH_V0.6.2_20260522.pdf`, sheet + designator | `executed-success` for the extraction; `not-tested` electrically |
-| **[INF]** | Inference, flagged as such | `inferred` |
+| Marker    | Meaning                                                                                                                        | Status                                                           |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| **[DS]**  | Puya `PY32L020 Datasheet` **V2.0**, 2025-05-20, English — local copy `artifacts/py32l020-datasheet-en-v2.0-m5stack-mirror.pdf` | `not-tested` — vendor document reproduced                        |
+| **[SCH]** | `PaperMono_SCH_V0.6.2_20260522.pdf`, sheet + designator                                                                        | `executed-success` for the extraction; `not-tested` electrically |
+| **[INF]** | Inference, flagged as such                                                                                                     | `inferred`                                                       |
 
 ---
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part | **`PY32L020F15U6`** | **[SCH]** sheet 1; **[DS]** Table 1-1 |
-| Manufacturer | **Puya Semiconductor (Shanghai) Co., Ltd.** (普冉半导体) | **[DS]** cover |
-| Family | PY32L020 series — the **L = Low Power** branch of Puya's PY32 32-bit MCU line | **[DS]** §7 |
-| Core | **Arm Cortex-M0+**, 32-bit | **[DS]** cover |
-| Datasheet | **V2.0**, released **2025-05-20**, 51 pp | **[DS]** §8 |
-| Datasheet history | V1.0 2023-11-28 (initial) → V1.1 2024-03-08 (adds SOP16, SOP8) → **V2.0 2025-05-20 (major version)** | **[DS]** §8 |
+| Property          | Value                                                                                                | Evidence                              |
+| ----------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Part              | **`PY32L020F15U6`**                                                                                  | **[SCH]** sheet 1; **[DS]** Table 1-1 |
+| Manufacturer      | **Puya Semiconductor (Shanghai) Co., Ltd.** (普冉半导体)                                             | **[DS]** cover                        |
+| Family            | PY32L020 series — the **L = Low Power** branch of Puya's PY32 32-bit MCU line                        | **[DS]** §7                           |
+| Core              | **Arm Cortex-M0+**, 32-bit                                                                           | **[DS]** cover                        |
+| Datasheet         | **V2.0**, released **2025-05-20**, 51 pp                                                             | **[DS]** §8                           |
+| Datasheet history | V1.0 2023-11-28 (initial) → V1.1 2024-03-08 (adds SOP16, SOP8) → **V2.0 2025-05-20 (major version)** | **[DS]** §8                           |
 
 ### 1.1 Decoding the ordering code **[DS §7]**
 
@@ -55,10 +55,10 @@ PY   32    L      020      F1    5     U    6    [xxx]
 
 ## 2. Memory, and why this section exists
 
-| Resource | **PY32L020F15U6** | Evidence |
-|---|---|---|
-| **Flash** | **24 KB** | **[DS]** Table 1-1, column `PY32L020F15U6` |
-| **SRAM** | **3 KB** | **[DS]** Table 1-1 |
+| Resource  | **PY32L020F15U6** | Evidence                                   |
+| --------- | ----------------- | ------------------------------------------ |
+| **Flash** | **24 KB**         | **[DS]** Table 1-1, column `PY32L020F15U6` |
+| **SRAM**  | **3 KB**          | **[DS]** Table 1-1                         |
 
 These two numbers were the specific thing this research pass was asked not to guess, and they are **read directly out of Puya's own device table** — `Table 1-1 PY32L020x6 series product features and peripheral counts`, which lists `PY32L020F15U6` and `PY32L020L15D6` side by side, both at 24 KB flash / 3 KB SRAM. The ordering-code field `5 = 24 KB` (§1.1) corroborates it independently within the same document.
 
@@ -72,44 +72,44 @@ The family's headline "Up to 24 KB Flash / up to 3 KB SRAM" on the datasheet cov
 
 ### Core and clocking
 
-| Item | Value |
-|---|---|
-| Core | Arm 32-bit Cortex-M0+ |
-| Max frequency | **48 MHz** |
-| High-speed internal RC (HSI) | **24 / 48 MHz**, configurable, "high precision" |
-| Low-speed internal RC (LSI) | **32.768 kHz** |
-| Low-speed external crystal (LSE) | 32.768 kHz supported |
-| External clock input | Supported |
+| Item                             | Value                                           |
+| -------------------------------- | ----------------------------------------------- |
+| Core                             | Arm 32-bit Cortex-M0+                           |
+| Max frequency                    | **48 MHz**                                      |
+| High-speed internal RC (HSI)     | **24 / 48 MHz**, configurable, "high precision" |
+| Low-speed internal RC (LSI)      | **32.768 kHz**                                  |
+| Low-speed external crystal (LSE) | 32.768 kHz supported                            |
+| External clock input             | Supported                                       |
 
 ### Power
 
-| Item | Value |
-|---|---|
-| **Operating voltage** | **1.7 – 5.5 V** |
-| Low-power modes | **Sleep / Stop / Deep_stop** |
-| Reset sources | Power-on / power-down reset (POR/PDR), **brown-out reset (BOR)** — BOR threshold selectable by option byte |
-| Operating temperature | −40 to +85 °C (`6`) or −40 to +105 °C (`7`) |
+| Item                  | Value                                                                                                      |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Operating voltage** | **1.7 – 5.5 V**                                                                                            |
+| Low-power modes       | **Sleep / Stop / Deep_stop**                                                                               |
+| Reset sources         | Power-on / power-down reset (POR/PDR), **brown-out reset (BOR)** — BOR threshold selectable by option byte |
+| Operating temperature | −40 to +85 °C (`6`) or −40 to +105 °C (`7`)                                                                |
 
 The 1.7–5.5 V range is the notable one: it means the part can be run directly from a Li-ion cell without a regulator, which is exactly what a power-management coprocessor needs. **[INF]**
 
 ### Peripherals — `PY32L020F15U6` counts **[DS Table 1-1]**
 
-| Peripheral | Count / detail |
-|---|---|
-| **GPIO** | **18**, all usable as external interrupts |
-| **ADC** | 1 × **12-bit**, **8 external + 2 internal** channels. Reference options: embedded **1.5 V / 2.048 V / 2.5 V** or `VCC` |
-| **Comparators** | **2** |
-| Advanced-control timer | 1 × 16-bit (`TIM1`) |
-| General-purpose timer | 1 × 16-bit (`TIM14`) |
-| Low-power timer | 1 × `LPTIM` — **can wake from Stop mode** |
-| Independent watchdog | 1 × `IWDG` |
-| SysTick | 1 |
-| **SPI** | 1 |
-| **I²C** | 1 — Standard (100 kHz) and Fast (400 kHz) modes, 7-bit addressing |
-| **USART** | 1, with **automatic baud-rate detection** |
-| CRC | Hardware **CRC-32** module |
-| Unique ID | Yes |
-| Debug | **SWD** (serial wire debug) |
+| Peripheral             | Count / detail                                                                                                         |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **GPIO**               | **18**, all usable as external interrupts                                                                              |
+| **ADC**                | 1 × **12-bit**, **8 external + 2 internal** channels. Reference options: embedded **1.5 V / 2.048 V / 2.5 V** or `VCC` |
+| **Comparators**        | **2**                                                                                                                  |
+| Advanced-control timer | 1 × 16-bit (`TIM1`)                                                                                                    |
+| General-purpose timer  | 1 × 16-bit (`TIM14`)                                                                                                   |
+| Low-power timer        | 1 × `LPTIM` — **can wake from Stop mode**                                                                              |
+| Independent watchdog   | 1 × `IWDG`                                                                                                             |
+| SysTick                | 1                                                                                                                      |
+| **SPI**                | 1                                                                                                                      |
+| **I²C**                | 1 — Standard (100 kHz) and Fast (400 kHz) modes, 7-bit addressing                                                      |
+| **USART**              | 1, with **automatic baud-rate detection**                                                                              |
+| CRC                    | Hardware **CRC-32** module                                                                                             |
+| Unique ID              | Yes                                                                                                                    |
+| Debug                  | **SWD** (serial wire debug)                                                                                            |
 
 ### Packages **[DS Features, §6]**
 
@@ -119,18 +119,18 @@ QFN20, TSSOP20, SOP16, SOP8, DFN8.
 
 ### QFN20 pinout **[DS Figure 3-1, "QFN20 Pinout1 PY32L020F15U6 (Top view)"]**
 
-| Pin | Name | | Pin | Name |
-|---:|---|---|---:|---|
-| 1 | *(see note)* | | 11 | `PB4` |
-| 2 | `PA6` | | 12 | `PB3` |
-| 3 | `PA7` | | 13 | `PB2` |
-| 4 | `PC0-NRST` | | 14 | `PB1` |
-| 5 | `PC1` | | 15 | `PB0` |
-| 6 | `PB7` | | 16 | `PA0` |
-| 7 | `VSS` | | 17 | `PA1` |
-| 8 | `PB6-SWD` | | 18 | `PA2-SWC` |
-| 9 | `VCC` | | 19 | `PA3` |
-| 10 | `PB5` | | 20 | `PA4` |
+| Pin | Name         |     | Pin | Name      |
+| --: | ------------ | --- | --: | --------- |
+|   1 | _(see note)_ |     |  11 | `PB4`     |
+|   2 | `PA6`        |     |  12 | `PB3`     |
+|   3 | `PA7`        |     |  13 | `PB2`     |
+|   4 | `PC0-NRST`   |     |  14 | `PB1`     |
+|   5 | `PC1`        |     |  15 | `PB0`     |
+|   6 | `PB7`        |     |  16 | `PA0`     |
+|   7 | `VSS`        |     |  17 | `PA1`     |
+|   8 | `PB6-SWD`    |     |  18 | `PA2-SWC` |
+|   9 | `VCC`        |     |  19 | `PA3`     |
+|  10 | `PB5`        |     |  20 | `PA4`     |
 
 > **Pin 1's label was not recovered cleanly** from the datasheet's figure by text extraction; the remaining 19 assignments are contiguous and unambiguous, and `PA5` is the only port pin unaccounted for. It is very likely `PA5`, but that is **[INF]** and is not asserted. Read the figure directly if pin 1 matters to you.
 
@@ -138,13 +138,13 @@ Note `PC0` doubles as `NRST`, and `PB6`/`PA2` carry `SWD`/`SWCLK` — so debug a
 
 ### Family siblings **[DS Tables 1-1, 1-2]**
 
-| Part | Flash | SRAM | GPIO | ADC ch. | Comparators | Package | Temp |
-|---|---:|---:|---:|---|---:|---|---|
-| **`PY32L020F15U6`** | 24 KB | 3 KB | **18** | 8 ext + 2 int | **2** | QFN20 | 85 °C |
-| `PY32L020L15D6` | 24 KB | 3 KB | 7 | 4 ext + 2 int | — | DFN8 | 85 °C |
-| `PY32L020F15P7` | 24 KB | 3 KB | — | — | — | TSSOP20 | 105 °C |
-| `PY32L020W15S7` | 24 KB | 3 KB | — | — | — | SOP16 | 105 °C |
-| `PY32L020L15S7` | 24 KB | 3 KB | — | — | — | SOP8 | 105 °C |
+| Part                | Flash | SRAM |   GPIO | ADC ch.       | Comparators | Package | Temp   |
+| ------------------- | ----: | ---: | -----: | ------------- | ----------: | ------- | ------ |
+| **`PY32L020F15U6`** | 24 KB | 3 KB | **18** | 8 ext + 2 int |       **2** | QFN20   | 85 °C  |
+| `PY32L020L15D6`     | 24 KB | 3 KB |      7 | 4 ext + 2 int |           — | DFN8    | 85 °C  |
+| `PY32L020F15P7`     | 24 KB | 3 KB |      — | —             |           — | TSSOP20 | 105 °C |
+| `PY32L020W15S7`     | 24 KB | 3 KB |      — | —             |           — | SOP16   | 105 °C |
+| `PY32L020L15S7`     | 24 KB | 3 KB |      — | —             |           — | SOP8    | 105 °C |
 
 The `F15U6` is the **largest-GPIO, comparator-bearing** member — which is why it, and not a cheaper sibling, is the one M5Stack ships as a 14-GPIO expander.
 
@@ -158,10 +158,10 @@ The `F15U6` is the **largest-GPIO, comparator-bearing** member — which is why 
 
 **This part appears twice on the board, under two different M5Stack marketing names.** Schematic sheet 1's power/IO map block diagram annotates both custom chips with the silicon part number **[SCH]**:
 
-| Block label on sheet 1 | Annotation | M5Stack name | Designator | I²C address |
-|---|---|---|---|---|
-| `PMIC` | **`PY32L020F15U6`** | **[M5PM1](../../m5stack/m5pm1/README.md)** | `U7` (sheet 2) | `0x6E` |
-| `PYB` | **`PY32L020F15U6_IIC`** | **[M5IOE1](../../m5stack/m5ioe1/README.md)** | `U17` (sheet 4) | `0x4F` |
+| Block label on sheet 1 | Annotation              | M5Stack name                                 | Designator      | I²C address |
+| ---------------------- | ----------------------- | -------------------------------------------- | --------------- | ----------- |
+| `PMIC`                 | **`PY32L020F15U6`**     | **[M5PM1](../../m5stack/m5pm1/README.md)**   | `U7` (sheet 2)  | `0x6E`      |
+| `PYB`                  | **`PY32L020F15U6_IIC`** | **[M5IOE1](../../m5stack/m5ioe1/README.md)** | `U17` (sheet 4) | `0x4F`      |
 
 #### 4.1 The package count corroborates the identification
 
@@ -175,12 +175,12 @@ The M5IOE1's advertised resource set also lines up with the silicon: **14 GPIOs*
 
 This distinction is the whole reason this record exists separately from the M5PM1/M5IOE1 records.
 
-| Behaviour | Where it comes from |
-|---|---|
-| Cortex-M0+ core, 24 KB flash, 3 KB SRAM, 48 MHz, 1.7–5.5 V, QFN20 | **Silicon** — this record |
-| 12-bit ADC, 2 comparators, TIM1/TIM14/LPTIM, SPI/I²C/USART, CRC-32, UID, SWD | **Silicon** — this record |
+| Behaviour                                                                                                                                                                                                                                     | Where it comes from                                                                                                        |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Cortex-M0+ core, 24 KB flash, 3 KB SRAM, 48 MHz, 1.7–5.5 V, QFN20                                                                                                                                                                             | **Silicon** — this record                                                                                                  |
+| 12-bit ADC, 2 comparators, TIM1/TIM14/LPTIM, SPI/I²C/USART, CRC-32, UID, SWD                                                                                                                                                                  | **Silicon** — this record                                                                                                  |
 | I²C addresses `0x6E` and `0x4F`; the `M5PM1_REG_*` / `M5IOE1_REG_*` maps; NeoPixel RAM; 32 B retention RAM; the wake-source state machine; the power-button long/short/double-press logic; `PWM_FREQ` registers; the `AW8737A_PULSE` register | **M5Stack firmware** — see the [M5PM1](../../m5stack/m5pm1/README.md) and [M5IOE1](../../m5stack/m5ioe1/README.md) records |
-| The `PYG`*n* pin naming, and its 1-based-label / 0-based-enum trap | **M5Stack convention**, not Puya's. Puya calls the pins `PA0`–`PB7` |
+| The `PYG`_n_ pin naming, and its 1-based-label / 0-based-enum trap                                                                                                                                                                            | **M5Stack convention**, not Puya's. Puya calls the pins `PA0`–`PB7`                                                        |
 
 > ⚠ **All of the firmware behaviour can change with a firmware revision.** M5Stack ships version registers (`M5PM1_REG_SW_REV` at `0x03`, `M5IOE1_REG_REV` at `0x02`) precisely because it can. The silicon in this record cannot change; the layer above it can.
 
@@ -196,13 +196,13 @@ So although the underlying part is an ordinary, cheap, publicly documented MCU t
 
 Relevant only if you are **using a PY32L020 in your own design**, not if you are talking to an M5PM1.
 
-| Item | Notes |
-|---|---|
-| Vendor SDK | Puya publishes an HAL/LL driver package and CMSIS device headers for the PY32 series |
-| Toolchain | Standard `arm-none-eabi-gcc` targeting Cortex-M0+ (`-mcpu=cortex-m0plus`) |
-| Debug/flash | **SWD**, with common probes (ST-LINK, DAPLink, J-Link). Puya also supports a serial bootloader on some family members |
-| Community | The PY32F0 series has an active open-source community (`IOsetting/py32f0-template` and similar) whose toolchain and linker setup carry over to the PY32L020 with a different device header. **[INF]** — not verified for the L020 specifically |
-| Arm CMSIS-Pack | Availability for PY32L020 was **not** verified this session |
+| Item           | Notes                                                                                                                                                                                                                                          |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vendor SDK     | Puya publishes an HAL/LL driver package and CMSIS device headers for the PY32 series                                                                                                                                                           |
+| Toolchain      | Standard `arm-none-eabi-gcc` targeting Cortex-M0+ (`-mcpu=cortex-m0plus`)                                                                                                                                                                      |
+| Debug/flash    | **SWD**, with common probes (ST-LINK, DAPLink, J-Link). Puya also supports a serial bootloader on some family members                                                                                                                          |
+| Community      | The PY32F0 series has an active open-source community (`IOsetting/py32f0-template` and similar) whose toolchain and linker setup carry over to the PY32L020 with a different device header. **[INF]** — not verified for the L020 specifically |
+| Arm CMSIS-Pack | Availability for PY32L020 was **not** verified this session                                                                                                                                                                                    |
 
 **No driver is needed to use an M5PM1 or M5IOE1** — those speak I²C and have their own libraries. See the linked records.
 
@@ -221,13 +221,13 @@ Relevant only if you are **using a PY32L020 in your own design**, not if you are
 
 ## 7. Alternatives
 
-| Part | vs. PY32L020 | When |
-|---|---|---|
-| Puya **PY32F002 / PY32F003 / PY32F030** | The non-`L` PY32 branch — more flash, less aggressive low power | General-purpose use |
-| ST **STM32L011 / STM32G030** | Very similar class; the PY32 family is widely described as a low-cost STM32-alike | When you want ST's documentation and ecosystem |
-| **[WCH CH32V203](../../wch/ch32v203c8t6/README.md)** | RISC-V, more flash/RAM, USB | Documented in this repository — used as the Tanmatsu's coprocessor in exactly the same architectural role |
-| Nuvoton **N76E003**, Padauk **PMS150** | 8-bit, cheaper | When 24 KB of Cortex-M0+ is overkill |
-| A dedicated PMIC | Purpose-built silicon | When you do not want to write and maintain power-management firmware — see [TI BQ25895](../../texas-instruments/bq25895/README.md) for what a real PMIC's register map looks like |
+| Part                                                 | vs. PY32L020                                                                      | When                                                                                                                                                                              |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Puya **PY32F002 / PY32F003 / PY32F030**              | The non-`L` PY32 branch — more flash, less aggressive low power                   | General-purpose use                                                                                                                                                               |
+| ST **STM32L011 / STM32G030**                         | Very similar class; the PY32 family is widely described as a low-cost STM32-alike | When you want ST's documentation and ecosystem                                                                                                                                    |
+| **[WCH CH32V203](../../wch/ch32v203c8t6/README.md)** | RISC-V, more flash/RAM, USB                                                       | Documented in this repository — used as the Tanmatsu's coprocessor in exactly the same architectural role                                                                         |
+| Nuvoton **N76E003**, Padauk **PMS150**               | 8-bit, cheaper                                                                    | When 24 KB of Cortex-M0+ is overkill                                                                                                                                              |
+| A dedicated PMIC                                     | Purpose-built silicon                                                             | When you do not want to write and maintain power-management firmware — see [TI BQ25895](../../texas-instruments/bq25895/README.md) for what a real PMIC's register map looks like |
 
 **The interesting comparison is the last two rows.** M5Stack's choice — a general-purpose MCU running vendor firmware, presented as a custom part — trades silicon cost and flexibility against documentation quality: every behaviour is a vendor manual away rather than a datasheet away, and every behaviour can change. The Tanmatsu makes the same trade with a CH32V203, and the Waveshare knob board makes it with a second ESP32. It is a common pattern in this repository and worth recognising as one.
 
@@ -267,17 +267,17 @@ Both files were served as `application/pdf` to plain `curl` with a Chrome 131 Us
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|---|
-| D1 | PY32L020 Datasheet (English) | Puya Semiconductor (Shanghai) Co., Ltd. | primary (via vendor-of-board mirror) | datasheet | <https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/PY32L020_Datasheet_EN.pdf> | 2026-09-01 | **V2.0**, 2025-05-20, 51 pp, 2 262 732 B | **24 KB flash / 3 KB SRAM for `PY32L020F15U6`**, ordering-code decode, full peripheral table, QFN20 pinout and dimensions, family comparison, version history | `artifacts/py32l020-datasheet-en-v2.0-m5stack-mirror.pdf` |
-| D2 | PY32L020 数据手册 (Chinese) | Puya | primary (via mirror) | datasheet | <https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/PY32L020_Datasheet_ZH.pdf> | 2026-09-01 | 49 pp, 2 652 633 B | Same content, Chinese; retained because the EN and ZH page counts differ (49 vs 51), so the two are not straight translations of one layout | `artifacts/py32l020-datasheet-zh-m5stack-mirror.pdf` |
-| S1 | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack | primary | schematic | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | V0.6.2, 6 sheets | Sheet 1's `PMIC = PY32L020F15U6` and `PYB = PY32L020F15U6_IIC` annotations; the 21-pad symbols for `U7` and `U17` | `devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
+| ID  | Title                               | Publisher                               | Class                                | Medium    | URL                                                                               | Retrieved  | Version                                  | Establishes                                                                                                                                                   | Local path                                                                        |
+| --- | ----------------------------------- | --------------------------------------- | ------------------------------------ | --------- | --------------------------------------------------------------------------------- | ---------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| D1  | PY32L020 Datasheet (English)        | Puya Semiconductor (Shanghai) Co., Ltd. | primary (via vendor-of-board mirror) | datasheet | <https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/PY32L020_Datasheet_EN.pdf> | 2026-09-01 | **V2.0**, 2025-05-20, 51 pp, 2 262 732 B | **24 KB flash / 3 KB SRAM for `PY32L020F15U6`**, ordering-code decode, full peripheral table, QFN20 pinout and dimensions, family comparison, version history | `artifacts/py32l020-datasheet-en-v2.0-m5stack-mirror.pdf`                         |
+| D2  | PY32L020 数据手册 (Chinese)         | Puya                                    | primary (via mirror)                 | datasheet | <https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/PY32L020_Datasheet_ZH.pdf> | 2026-09-01 | 49 pp, 2 652 633 B                       | Same content, Chinese; retained because the EN and ZH page counts differ (49 vs 51), so the two are not straight translations of one layout                   | `artifacts/py32l020-datasheet-zh-m5stack-mirror.pdf`                              |
+| S1  | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack                                 | primary                              | schematic | <https://docs.m5stack.com/en/core/PaperMono>                                      | 2026-09-01 | V0.6.2, 6 sheets                         | Sheet 1's `PMIC = PY32L020F15U6` and `PYB = PY32L020F15U6_IIC` annotations; the 21-pad symbols for `U7` and `U17`                                             | `devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
 
 **Local artifacts**
 
-| File | Bytes | SHA-256 | Pages |
-|---|---:|---|---:|
-| `artifacts/py32l020-datasheet-en-v2.0-m5stack-mirror.pdf` | 2 262 732 | `b55f52c3c0a73e2d5256f715caf93ef36aca351c66974ed47838ed7a146c972d` | 51 |
-| `artifacts/py32l020-datasheet-zh-m5stack-mirror.pdf` | 2 652 633 | `ddb566b4ab1fec1cc61a5c76668003b089cb37880151a4474b18add2e6b3a5ff` | 49 |
+| File                                                      |     Bytes | SHA-256                                                            | Pages |
+| --------------------------------------------------------- | --------: | ------------------------------------------------------------------ | ----: |
+| `artifacts/py32l020-datasheet-en-v2.0-m5stack-mirror.pdf` | 2 262 732 | `b55f52c3c0a73e2d5256f715caf93ef36aca351c66974ed47838ed7a146c972d` |    51 |
+| `artifacts/py32l020-datasheet-zh-m5stack-mirror.pdf`      | 2 652 633 | `ddb566b4ab1fec1cc61a5c76668003b089cb37880151a4474b18add2e6b3a5ff` |    49 |
 
 **Method note.** Both files validated as `%PDF` with intact text layers. The 24 KB / 3 KB figures in §2 were taken from `Table 1-1` by locating the `PY32L020F15U6` column explicitly, not from the cover's "up to" wording, and cross-checked against the ordering-code field `5 = 24 KB` in §7 of the same document.

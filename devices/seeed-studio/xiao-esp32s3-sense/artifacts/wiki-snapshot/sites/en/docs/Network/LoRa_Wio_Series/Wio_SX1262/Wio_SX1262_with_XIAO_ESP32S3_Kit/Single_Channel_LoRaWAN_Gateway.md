@@ -13,8 +13,8 @@ sidebar_position: 3
 last_update:
   date: 10/09/2024
   author: Evelyn Chen
-createdAt: '2024-10-12'
-updatedAt: '2026-01-07'
+createdAt: "2024-10-12"
+updatedAt: "2026-01-07"
 url: https://wiki.seeedstudio.com/wio_sx1262_xiao_esp32s3_for_single_channel_gateway/
 ---
 
@@ -128,11 +128,11 @@ If not using the complete ESP-IDF environment, can just download the provided bi
 
 **Step2**: Choose bin file and fill in coresponding flash address.
 
-|**Flash Address**|**File**|
-|----|----|
-|0x0|seeed_xiao_esp32s3_devkit_bootloader.bin|
-|0x10000|seeed_xiao_esp32s3_devkit_lorahub.bin|
-|0x8000|seeed_xiao_esp32s3_devkit_partition-table.bin|
+| **Flash Address** | **File**                                      |
+| ----------------- | --------------------------------------------- |
+| 0x0               | seeed_xiao_esp32s3_devkit_bootloader.bin      |
+| 0x10000           | seeed_xiao_esp32s3_devkit_lorahub.bin         |
+| 0x8000            | seeed_xiao_esp32s3_devkit_partition-table.bin |
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/70.png" alt="pir" width={600} height="auto" /></p>
 
@@ -262,7 +262,7 @@ If you want to reset the configuration, the following instruction can help you b
 
 ### Setup environment
 
-This project is based on the Espressif ESP-IDF development, check this [guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html#installation ) to setup the environment.
+This project is based on the Espressif ESP-IDF development, check this [guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html#installation) to setup the environment.
 
 #### Get ESP-IDF
 
@@ -351,15 +351,15 @@ Don't forget to disable the OLED Display.
 
  <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/22.png" alt="pir" width={800} height="auto" /></p>
 
- (3) Set **Wi-Fi Provisionning**:
+(3) Set **Wi-Fi Provisionning**:
 
 - Set the Wi-Fi Provisionning via **SenseCraft APP**:
- `LoRaWAN 1-CH HUB Configuration` → `WiFi Configuration` → `Disable WiFi Provisionning over BLE`
+  `LoRaWAN 1-CH HUB Configuration` → `WiFi Configuration` → `Disable WiFi Provisionning over BLE`
 
 - Set the Wi-Fi Provisionning via **ESP BLE prov**:
- `LoRaWAN 1-CH HUB Configuration` → `WiFi Configuration` → `Enable WiFi Provisionning over BLE`
+`LoRaWAN 1-CH HUB Configuration` → `WiFi Configuration` → `Enable WiFi Provisionning over BLE`
 
-  <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/100.png" alt="pir" width={800} height="auto" /></p>
+ <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/100.png" alt="pir" width={800} height="auto" /></p>
 
 Build the project:
 

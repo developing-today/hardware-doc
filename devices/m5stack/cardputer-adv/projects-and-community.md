@@ -25,13 +25,13 @@ description. The v1.x is where the ecosystem grew up; the ADV is where it lives 
 
 ### 2.1 Bruce — `BruceDevices/firmware`
 
-| | |
-|---|---|
-| URL | `https://github.com/BruceDevices/firmware` (**formerly `pr3y/Bruce`** — the old URL redirects) |
-| HEAD at snapshot | **`1d555e0d5b201cc91ad201ac40c2482ec00d1ac1`**, 2026-08-28 |
-| Stars / licence | ★6 642 · **AGPL-3.0** |
-| Cardputer support | **v1.0, v1.1 and ADV from one build target** |
-| Evidence | build config read at HEAD; `reported-working` by the wider community |
+|                   |                                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------- |
+| URL               | `https://github.com/BruceDevices/firmware` (**formerly `pr3y/Bruce`** — the old URL redirects) |
+| HEAD at snapshot  | **`1d555e0d5b201cc91ad201ac40c2482ec00d1ac1`**, 2026-08-28                                     |
+| Stars / licence   | ★6 642 · **AGPL-3.0**                                                                          |
+| Cardputer support | **v1.0, v1.1 and ADV from one build target**                                                   |
+| Evidence          | build config read at HEAD; `reported-working` by the wider community                           |
 
 Bruce is the most important firmware on this platform and the cleanest demonstration that
 one binary can serve both generations. `boards/m5stack-cardputer/m5stack-cardputer.ini`:
@@ -61,31 +61,31 @@ if (!UseTCA8418) {
 
 **Known issues, from reading the source:**
 
-* Keyboard is **polled, not interrupt-driven** (`TCA8418_REPEAT_START_MS 350`,
+- Keyboard is **polled, not interrupt-driven** (`TCA8418_REPEAT_START_MS 350`,
   `TCA8418_REPEAT_MS 150`, ~100 ms poll). Perceptibly less responsive than the vendor library's
   interrupt path on held keys.
-* Its ES8311 sequences at `interface.cpp:491-527` are copied verbatim from M5Unified,
+- Its ES8311 sequences at `interface.cpp:491-527` are copied verbatim from M5Unified,
   **including the register-`0x01` divergence** between the speaker (`0xB5`) and microphone
   (`0xBA`) paths. See [`features/audio.md`](features/audio.md) §6.1 — the defect has propagated.
-* `-DLITE_VERSION=1` exists specifically "to limit some features to save space for M5Launcher
+- `-DLITE_VERSION=1` exists specifically "to limit some features to save space for M5Launcher
   Compatibility" — the 8 MB flash is a real constraint when chain-loading.
-* Its build config declares CC1101, NRF24, W5500 and LoRa on the shared SPI bus with
+- Its build config declares CC1101, NRF24, W5500 and LoRa on the shared SPI bus with
   `SPI_SS_PIN = GROVE_SCL` (G1) for the v1.x path and dedicated ADV pins otherwise.
 
 Build: `pio run -e m5stack-cardputer` — `not-tested` here.
 
 ### 2.2 Launcher — `bmorcelli/Launcher`
 
-| | |
-|---|---|
-| URL | `https://github.com/bmorcelli/Launcher` (**formerly `bmorcelli/M5Stick-Launcher`**) |
-| HEAD | **`3b91484efc5f1a392fac2c4d6066d8306409c688`**, 2026-09-04 |
-| Stars / licence | ★2 054 · **MIT** |
-| Cardputer support | v1.x and **ADV**, with a dedicated `boards/m5stack-cardputer/CardputerADV.md` |
+|                   |                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| URL               | `https://github.com/bmorcelli/Launcher` (**formerly `bmorcelli/M5Stick-Launcher`**) |
+| HEAD              | **`3b91484efc5f1a392fac2c4d6066d8306409c688`**, 2026-09-04                          |
+| Stars / licence   | ★2 054 · **MIT**                                                                    |
+| Cardputer support | v1.x and **ADV**, with a dedicated `boards/m5stack-cardputer/CardputerADV.md`       |
 
 Widely called **"M5Launcher"** by users; the repository name changed. It is a multi-firmware
 boot menu — you keep several `.bin` images on the SD card and pick one at boot. That makes it
-the de-facto entry point for people who want Bruce *and* Marauder *and* a game.
+the de-facto entry point for people who want Bruce _and_ Marauder _and_ a game.
 
 Its `CardputerADV.md` is a good short account of the port and states plainly:
 
@@ -100,17 +100,17 @@ That confirms the 7 × 8 matrix independently of M5Stack.
 > ⚠ **Documentation error in that file, recorded:** it lists "**0x18**: Likely
 > accelerometer/IMU" and "**0x69**: Likely additional sensor". They are inverted —
 > `0x18` is the ES8311 codec, `0x69` is the BMI270 (the ADV schematic prints
-> *"7-bit Address 69H"* beside the BMI270).
+> _"7-bit Address 69H"_ beside the BMI270).
 
 Companion: `CCP101/cardputer-recoverable-multiboot` (MIT) — "M5Launcher as factory entry,
 combined with OTA application partitions", i.e. a partition scheme that keeps a recovery path.
 
 ### 2.3 Meshtastic — `meshtastic/firmware`
 
-| | |
-|---|---|
-| HEAD | **`be2f68b5af806332c9d877d1643007771bd10c36`**, 2026-09-03 |
-| Stars / licence | ★8 250 · **GPL-3.0** |
+|                   |                                                                     |
+| ----------------- | ------------------------------------------------------------------- |
+| HEAD              | **`be2f68b5af806332c9d877d1643007771bd10c36`**, 2026-09-03          |
+| Stars / licence   | ★8 250 · **GPL-3.0**                                                |
 | Cardputer support | **ADV only** — env `m5stack-cardputer-adv`, `board_level = release` |
 
 `variants/esp32s3/m5stack_cardputer_adv/` is a first-class upstream variant, not a fork. It
@@ -126,24 +126,24 @@ notably `GPS_RX_PIN 15` / `GPS_TX_PIN 13`, `LORA_CS 5`, `LORA_RESET 3`, `LORA_DI
 **There is no `m5stack_cardputer` (non-ADV) variant.** Meshtastic on a v1.x means a third-party
 client, not upstream.
 
-The **Cardputer Mesh Kit (K152)** is an *officially licensed* Meshtastic device with a
-registration flow at `meshtastic-reg.m5stack.com`, and M5Stack states: *"Only devices in the
-Cardputer Mesh Kit set can be registered. Other Cardputer/-Adv devices are not eligible."*
+The **Cardputer Mesh Kit (K152)** is an _officially licensed_ Meshtastic device with a
+registration flow at `meshtastic-reg.m5stack.com`, and M5Stack states: _"Only devices in the
+Cardputer Mesh Kit set can be registered. Other Cardputer/-Adv devices are not eligible."_
 So an ADV + separately-bought Cap LoRa-1262 runs the firmware but cannot claim the badge.
 
 ### 2.4 Meshtastic clients and alternatives
 
-| Project | Stars | Licence | Notes |
-|---|---|---|---|
-| `d4rkmen/plai` | ★175 | GPL-3.0 | *"Standalone Meshtastic node for CardPuter ADV"*. Announced r/CardPuter 2026-02-27 (↑153, 139 comments). u/Big-Bunch2804 (2026-08-05, firsthand): *"tested this on my cardputer adv … it works great! I also ran it yesterday with the lora cap and it automatically detected the lora cap and switched configurations. Did a couple test on LongFast and got acknowledged. Allows use of arrow keys unlike many other meshtastic firmware."* Same user, **2026-08-29**: *"The update today won't allow me to use directional arrows on adv anymore. Still won't save configurations when switching firmware."* |
-| `Stachugit/MeshCore-Cardputer-ADV` | ★134 | MIT | MeshCore, not Meshtastic |
-| `sosprz/meshcore-cardputer-adv` | ★69 | — | MeshCore client |
-| `MultiMote/meshcore-cardputer-adv` | ★18 | MIT | *"Still in development 🚧"* |
-| `ratspeak/rsCardputer` | ★53 | AGPL-3.0 | Reticulum/LXMF for ADV |
-| `nonik0/CardputerLoRaChat` | ★121 | — | |
+| Project                            | Stars | Licence  | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------------------------------- | ----- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `d4rkmen/plai`                     | ★175  | GPL-3.0  | _"Standalone Meshtastic node for CardPuter ADV"_. Announced r/CardPuter 2026-02-27 (↑153, 139 comments). u/Big-Bunch2804 (2026-08-05, firsthand): _"tested this on my cardputer adv … it works great! I also ran it yesterday with the lora cap and it automatically detected the lora cap and switched configurations. Did a couple test on LongFast and got acknowledged. Allows use of arrow keys unlike many other meshtastic firmware."_ Same user, **2026-08-29**: _"The update today won't allow me to use directional arrows on adv anymore. Still won't save configurations when switching firmware."_ |
+| `Stachugit/MeshCore-Cardputer-ADV` | ★134  | MIT      | MeshCore, not Meshtastic                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `sosprz/meshcore-cardputer-adv`    | ★69   | —        | MeshCore client                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `MultiMote/meshcore-cardputer-adv` | ★18   | MIT      | _"Still in development 🚧"_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `ratspeak/rsCardputer`             | ★53   | AGPL-3.0 | Reticulum/LXMF for ADV                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `nonik0/CardputerLoRaChat`         | ★121  | —        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
-The unnamed r/CardPuter post of **2026-08-01** — *"Meshtastic client firmware for the Cardputer
-ADV — full Unicode on 240x135 with no PSRAM, and no phone in the loop"* (↑47, 38 comments) —
+The unnamed r/CardPuter post of **2026-08-01** — _"Meshtastic client firmware for the Cardputer
+ADV — full Unicode on 240x135 with no PSRAM, and no phone in the loop"_ (↑47, 38 comments) —
 contains the best single engineering account of the platform's memory constraint. Quoted in
 [`resources-and-conflicts.md`](resources-and-conflicts.md) §4.
 
@@ -181,8 +181,8 @@ build using **library ≥ 1.1.1** would pick up board autodetect and the TCA8418
 
 ### 2.8 MicroHydra — `echo-lalia/MicroHydra`
 
-★314, **GPL-3.0**, last push 2026-08-21. *"a simple, 'OS-like', MicroPython based app
-switcher"*. The principal MicroPython route onto the platform; companion
+★314, **GPL-3.0**, last push 2026-08-21. _"a simple, 'OS-like', MicroPython based app
+switcher"_. The principal MicroPython route onto the platform; companion
 `echo-lalia/Cardputer-Micropython-Examples` (★49, MIT). ADV support **not confirmed** from the
 metadata available in this pass.
 
@@ -193,22 +193,22 @@ explicit ADV support, cross-device.
 
 ## 3. Emulators, games and "tiny OS"
 
-| Project | Stars | Licence | Target |
-|---|---|---|---|
-| `geo-tp/Cardputer-Game-Station-Emulators` | ★240 | MIT | NES, SNES, GameBoy, GameGear, Master System, Megadrive, NeoGeo |
-| `romalik/m5cardputer_doom` | ★82 | MIT | Doom |
-| `matteofo/gb_cardputer` | ★71 | — | Peanut-GB port |
-| `AndyAiCardputer/zx-spectrum-cardputer-external` / `-ili9341` | ★48 / ★26 | other | ZX Spectrum 48K on **external** ILI9488/ILI9341 via the CAP header |
-| `question-and-answer/cave-mine-cardputer-alpha1` | ★22 | MIT | "true 3D voxel sandbox" for the ADV |
-| `mindovermiles262/tamaputer` | ★25 | — | Tamagotchi, v1.x **and** ADV |
-| `acpayers-alt/raising-hell-cardputer` | ★98 | MIT | virtual pet |
-| `bomberman30/AdvanceOS-for-cardputer` | ★90 | MIT | ADV media playback OS |
-| `engneer-hamachan/area512` | ★50 | MIT | **"Ruby & Python development environment for the 512KB M5Stack Cardputer"** — announced r/CardPuter 2026-07-03 (↑120) |
-| `bryant24hao/ClawPuter` | ★149 | MIT | pixel desktop companion |
-| `technoblogy/ulisp-cardputer` | ★27 | — | uLisp — a self-contained Lisp machine |
-| `Kezii/Rust-M5Stack-Cardputer` | ★69 | GPL-3.0 | **Rust** HAL and examples |
-| `shikarunochi/CardputerSimpleLaucher` | ★61 | MIT | simple launcher |
-| `d4rkmen/M5Apps` | ★90 | MIT | *"Multi-app installer for M5 CardPuter v1.0, v1.1 and ADV"* — explicitly all three |
+| Project                                                       | Stars     | Licence | Target                                                                                                                |
+| ------------------------------------------------------------- | --------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
+| `geo-tp/Cardputer-Game-Station-Emulators`                     | ★240      | MIT     | NES, SNES, GameBoy, GameGear, Master System, Megadrive, NeoGeo                                                        |
+| `romalik/m5cardputer_doom`                                    | ★82       | MIT     | Doom                                                                                                                  |
+| `matteofo/gb_cardputer`                                       | ★71       | —       | Peanut-GB port                                                                                                        |
+| `AndyAiCardputer/zx-spectrum-cardputer-external` / `-ili9341` | ★48 / ★26 | other   | ZX Spectrum 48K on **external** ILI9488/ILI9341 via the CAP header                                                    |
+| `question-and-answer/cave-mine-cardputer-alpha1`              | ★22       | MIT     | "true 3D voxel sandbox" for the ADV                                                                                   |
+| `mindovermiles262/tamaputer`                                  | ★25       | —       | Tamagotchi, v1.x **and** ADV                                                                                          |
+| `acpayers-alt/raising-hell-cardputer`                         | ★98       | MIT     | virtual pet                                                                                                           |
+| `bomberman30/AdvanceOS-for-cardputer`                         | ★90       | MIT     | ADV media playback OS                                                                                                 |
+| `engneer-hamachan/area512`                                    | ★50       | MIT     | **"Ruby & Python development environment for the 512KB M5Stack Cardputer"** — announced r/CardPuter 2026-07-03 (↑120) |
+| `bryant24hao/ClawPuter`                                       | ★149      | MIT     | pixel desktop companion                                                                                               |
+| `technoblogy/ulisp-cardputer`                                 | ★27       | —       | uLisp — a self-contained Lisp machine                                                                                 |
+| `Kezii/Rust-M5Stack-Cardputer`                                | ★69       | GPL-3.0 | **Rust** HAL and examples                                                                                             |
+| `shikarunochi/CardputerSimpleLaucher`                         | ★61       | MIT     | simple launcher                                                                                                       |
+| `d4rkmen/M5Apps`                                              | ★90       | MIT     | _"Multi-app installer for M5 CardPuter v1.0, v1.1 and ADV"_ — explicitly all three                                    |
 
 "Cardputer-Mario"-class platformers were **not** found under that name; the emulator collections
 above are what the community actually uses to run 8/16-bit titles.
@@ -217,25 +217,25 @@ above are what the community actually uses to run 8/16-bit titles.
 
 A whole music scene appeared on the ADV in mid-2026, entirely because of the ES8311 and the jack.
 
-| Project | Stars | Notes |
-|---|---|---|
-| `urtubia/miniacid` | ★105, MIT | *"An Acid style mini groovebox for the M5Stack Cardputer ADV"*. r/CardPuter 2026-07-13 (↑515, 44 comments) and r/synthdiy the same day (↑226): *"A $30 4-track acid groovebox … 303 voices, 808/909"* |
-| `CHARL3X/GLIDE-Synth-Cardputer-ADV` | ★83 | *"a playable instrument with fretless-style glide"*. r/CardPuter 2026-06-28, ↑301 |
-| "BKLVA Pocket DAW" | — | 0.2.20 announced 2026-07-30 (↑135), 0.3.4 on 2026-08-20 (↑100): *"Scenes, song chaining, Drum16, sampling and USB MIDI"*. Repository not located in this pass — **gap** |
-| `AndyAiCardputer/mp3-player-winamp-cardputer-adv` | ★47 | *"with ES8311 audio codec support"* |
-| `halbeshuhn/Cardputer-WebRadio`, `wusiu/WebRadio_WuSiU_Cardputer_Adv`, `cyberwisk/M5Cardputer_WebRadio` | ★16 / ★21 / ★129 | streaming |
-| `sanchitminda/MP3PlayerForM5Cardputer` | ★47, GPL-3.0 | |
-| "EMBER" MP3/FLAC/WAV player | — | r/CardPuter 2026-08-05, ↑47 |
-| `wcheng95/Mini-FT8` | ★76, MIT | **FT8** digital-mode ham radio |
+| Project                                                                                                 | Stars            | Notes                                                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `urtubia/miniacid`                                                                                      | ★105, MIT        | _"An Acid style mini groovebox for the M5Stack Cardputer ADV"_. r/CardPuter 2026-07-13 (↑515, 44 comments) and r/synthdiy the same day (↑226): _"A $30 4-track acid groovebox … 303 voices, 808/909"_ |
+| `CHARL3X/GLIDE-Synth-Cardputer-ADV`                                                                     | ★83              | _"a playable instrument with fretless-style glide"_. r/CardPuter 2026-06-28, ↑301                                                                                                                     |
+| "BKLVA Pocket DAW"                                                                                      | —                | 0.2.20 announced 2026-07-30 (↑135), 0.3.4 on 2026-08-20 (↑100): _"Scenes, song chaining, Drum16, sampling and USB MIDI"_. Repository not located in this pass — **gap**                               |
+| `AndyAiCardputer/mp3-player-winamp-cardputer-adv`                                                       | ★47              | _"with ES8311 audio codec support"_                                                                                                                                                                   |
+| `halbeshuhn/Cardputer-WebRadio`, `wusiu/WebRadio_WuSiU_Cardputer_Adv`, `cyberwisk/M5Cardputer_WebRadio` | ★16 / ★21 / ★129 | streaming                                                                                                                                                                                             |
+| `sanchitminda/MP3PlayerForM5Cardputer`                                                                  | ★47, GPL-3.0     |                                                                                                                                                                                                       |
+| "EMBER" MP3/FLAC/WAV player                                                                             | —                | r/CardPuter 2026-08-05, ↑47                                                                                                                                                                           |
+| `wcheng95/Mini-FT8`                                                                                     | ★76, MIT         | **FT8** digital-mode ham radio                                                                                                                                                                        |
 
 ## 5. AI and LLM
 
-| Project | Notes |
-|---|---|
-| `therezor/cardputer-ai` (★79) | *"Fully offline tiny LLM chatbot on the ESP32-S3 Cardputer ADV — 8M params, Q4"*. r/CardPuter 2026-06-12, ↑165. A genuine curiosity: an 8-million-parameter model on a no-PSRAM part. |
-| `d4rkmen/M5Gemini` (★71), `shaahin/CardputerGPT` (★8), `FelipeLima2/M5CardputerAI` (★29), `vanshksingh/M5Cardputer-Chat-with-Gemini-API` (★58) | cloud-API clients |
-| `dakshaymehta/cardputer-claude-os` (★202, Apache-2.0), `moremas/build-with-claude` (★196) | agent front-ends |
-| `GOROman/LLMCardputer` (★63), `fwz233-RE/M5Claw` (★51) | |
+| Project                                                                                                                                        | Notes                                                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `therezor/cardputer-ai` (★79)                                                                                                                  | _"Fully offline tiny LLM chatbot on the ESP32-S3 Cardputer ADV — 8M params, Q4"_. r/CardPuter 2026-06-12, ↑165. A genuine curiosity: an 8-million-parameter model on a no-PSRAM part. |
+| `d4rkmen/M5Gemini` (★71), `shaahin/CardputerGPT` (★8), `FelipeLima2/M5CardputerAI` (★29), `vanshksingh/M5Cardputer-Chat-with-Gemini-API` (★58) | cloud-API clients                                                                                                                                                                     |
+| `dakshaymehta/cardputer-claude-os` (★202, Apache-2.0), `moremas/build-with-claude` (★196)                                                      | agent front-ends                                                                                                                                                                      |
+| `GOROman/LLMCardputer` (★63), `fwz233-RE/M5Claw` (★51)                                                                                         |                                                                                                                                                                                       |
 
 ## 6. Sensing, radio and instruments
 
@@ -254,15 +254,15 @@ Cardputer ADV", plus the vendor's own `examples/Advanced/SSHClient`).
 
 ## 7. Hardware mods and CAP boards
 
-* `Prokuon/CardputerADV_Cap_TFT-2.8` (★63) and `CardputerADV_Cap_TFT_V2` (★35) — community CAP
+- `Prokuon/CardputerADV_Cap_TFT-2.8` (★63) and `CardputerADV_Cap_TFT_V2` (★35) — community CAP
   display boards. The announcement (r/CardPuter, **2026-06-22**) hit **↑989 with 75 comments**,
   the highest-scoring Cardputer hardware post found.
-* `guicmg/cardputer_adv_external_screen` (★71, MIT) — dual-screen guide.
-* `JosephCGS/Cardputer-ADV-CC1101-NRF24L01-LoRa` (★39) — a DIY multi-radio CAP.
-* `henriquesebastiao/external-cardputer-antenna` (★55, MIT).
-* r/cyberDeck **2026-06-22**: *"Turning my Cardputer ADV into a mini Cyberdeck"* — ↑710.
-* r/CardPuter **2026-07-09**: *"My first cardputer adv mod!"* — ↑213.
-* "Cardputer XL mod with Schematik" — r/M5Stack 2026-08-07.
+- `guicmg/cardputer_adv_external_screen` (★71, MIT) — dual-screen guide.
+- `JosephCGS/Cardputer-ADV-CC1101-NRF24L01-LoRa` (★39) — a DIY multi-radio CAP.
+- `henriquesebastiao/external-cardputer-antenna` (★55, MIT).
+- r/cyberDeck **2026-06-22**: _"Turning my Cardputer ADV into a mini Cyberdeck"_ — ↑710.
+- r/CardPuter **2026-07-09**: _"My first cardputer adv mod!"_ — ↑213.
+- "Cardputer XL mod with Schematik" — r/M5Stack 2026-08-07.
 
 ## 8. Forum and community evidence
 
@@ -272,21 +272,21 @@ r/cyberDeck, r/synthdiy, r/meshtastic and r/flipperzero is common.
 
 Selected dated posts, with evidence type:
 
-| Date | Sub | Post | Type |
-|---|---|---|---|
-| 2025-08-17 | r/CardPuter | Evil-Cardputer v1.4.3 release, ↑330/91 | project announcement |
-| 2026-02-27 | r/CardPuter | Plai first beta, ↑153/**139 comments** | project announcement |
-| 2026-03-11 | r/meshtastic | *"Any reason not to just get a Cardputer with lora cap for 55 bucks total even after ship?"*, 19 comments | purchase-decision thread |
-| 2026-04-13 | r/CardPuter | *"What are some cool things you do with your Cardputer, specifically the ADV one?"* | owner discussion |
-| 2026-05-31 | r/CardPuter | *"Guys I messed up big time"*, ↑39/**74 comments** — buyer torn between ADV and Zero. u/G33K_FISH: *"the ADV and the Zero are different. The Zero will be linux based. You can do things on the Zero you can not do on the ADV and vise versa."* u/Fluid-Fortune-432 (owns two ADVs): *"unless you're good with firmwares or coding your own stuff I'd cancel and wait for the zero."* | firsthand ownership opinion |
-| 2026-06-22 | r/CardPuter | Cap TFT-2.8, **↑989/75** | hardware project |
-| 2026-07-13 | r/CardPuter + r/synthdiy | miniacid groovebox, ↑515 + ↑226 | demonstrated project |
-| 2026-08-01 | r/CardPuter | Meshtastic client, no-PSRAM Unicode font | **engineering account** |
-| 2026-08-05 | r/M5Stack | *"Search for screws and buttons for the Cardputer ADV for repair"* — spares are hard to get; M5Stack sells a mixed M3 pack, buttons are 3D-printed | firsthand ownership problem |
-| 2026-08-09 | r/CardPuter | *"What sd card does everybody use with their cardputer Adv?"* | open question, no vendor guidance |
-| 2026-08-22 | r/M5Stack | *"Cardputer adv black screen only when turning it on"* — two replies, unresolved | **unresolved fault report** |
-| 2026-08-29 | r/CardPuter | Plai regression: arrow keys stopped working on ADV | firsthand regression report |
-| 2026-09-04 | r/M5Stack | *"which one should i get? m5stack cardputer adv or t embed c1101 plus?"* | active comparison shopping |
+| Date       | Sub                      | Post                                                                                                                                                                                                                                                                                                                                                                                   | Type                              |
+| ---------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| 2025-08-17 | r/CardPuter              | Evil-Cardputer v1.4.3 release, ↑330/91                                                                                                                                                                                                                                                                                                                                                 | project announcement              |
+| 2026-02-27 | r/CardPuter              | Plai first beta, ↑153/**139 comments**                                                                                                                                                                                                                                                                                                                                                 | project announcement              |
+| 2026-03-11 | r/meshtastic             | _"Any reason not to just get a Cardputer with lora cap for 55 bucks total even after ship?"_, 19 comments                                                                                                                                                                                                                                                                              | purchase-decision thread          |
+| 2026-04-13 | r/CardPuter              | _"What are some cool things you do with your Cardputer, specifically the ADV one?"_                                                                                                                                                                                                                                                                                                    | owner discussion                  |
+| 2026-05-31 | r/CardPuter              | _"Guys I messed up big time"_, ↑39/**74 comments** — buyer torn between ADV and Zero. u/G33K_FISH: _"the ADV and the Zero are different. The Zero will be linux based. You can do things on the Zero you can not do on the ADV and vise versa."_ u/Fluid-Fortune-432 (owns two ADVs): _"unless you're good with firmwares or coding your own stuff I'd cancel and wait for the zero."_ | firsthand ownership opinion       |
+| 2026-06-22 | r/CardPuter              | Cap TFT-2.8, **↑989/75**                                                                                                                                                                                                                                                                                                                                                               | hardware project                  |
+| 2026-07-13 | r/CardPuter + r/synthdiy | miniacid groovebox, ↑515 + ↑226                                                                                                                                                                                                                                                                                                                                                        | demonstrated project              |
+| 2026-08-01 | r/CardPuter              | Meshtastic client, no-PSRAM Unicode font                                                                                                                                                                                                                                                                                                                                               | **engineering account**           |
+| 2026-08-05 | r/M5Stack                | _"Search for screws and buttons for the Cardputer ADV for repair"_ — spares are hard to get; M5Stack sells a mixed M3 pack, buttons are 3D-printed                                                                                                                                                                                                                                     | firsthand ownership problem       |
+| 2026-08-09 | r/CardPuter              | _"What sd card does everybody use with their cardputer Adv?"_                                                                                                                                                                                                                                                                                                                          | open question, no vendor guidance |
+| 2026-08-22 | r/M5Stack                | _"Cardputer adv black screen only when turning it on"_ — two replies, unresolved                                                                                                                                                                                                                                                                                                       | **unresolved fault report**       |
+| 2026-08-29 | r/CardPuter              | Plai regression: arrow keys stopped working on ADV                                                                                                                                                                                                                                                                                                                                     | firsthand regression report       |
+| 2026-09-04 | r/M5Stack                | _"which one should i get? m5stack cardputer adv or t embed c1101 plus?"_                                                                                                                                                                                                                                                                                                               | active comparison shopping        |
 
 **Prevalence caveat.** These are individual reports from a reviewed sample of ~75 threads
 returned by three Reddit searches on one day. They establish that an experience occurred. They
@@ -303,20 +303,20 @@ this pass — recorded as a gap.
 
 ## 9. Compatibility summary for the ADV
 
-| Firmware | ADV | v1.1 | v1.0 | Basis |
-|---|---|---|---|---|
-| M5Stack `M5Cardputer` ≥ 1.1.1 | ✅ | ✅ | ✅ | autodetect + reader injection |
-| M5Stack factory UserDemo | ✅ (`CardputerADV` branch) | ✅ (`main`) | ✅ | separate branches |
-| Bruce | ✅ runtime-detected | ✅ | ✅ | one build target |
-| Launcher / "M5Launcher" | ✅ documented | ✅ | ✅ | `CardputerADV.md` |
-| Meshtastic upstream | ✅ `m5stack-cardputer-adv` | ❌ no variant | ❌ | variants dir |
-| Plai | ✅ ADV-only | ❌ | ❌ | description |
-| MeshCore ports | ✅ ADV-only | ❌ | ❌ | descriptions |
-| ESP32Marauder | ✅ `_adv` user setup | ✅ | ✅ | code search |
-| Evil-M5Project | ❓ **not established** | ✅ | ✅ | description omits ADV |
-| NEMO | ❓ **inferred only** | ✅ | ✅ | no ADV config; may work via library autodetect |
-| MicroHydra | ❓ not confirmed | ✅ | ✅ | metadata only |
-| Picoware | ✅ named | ❓ | ❓ | description |
-| UiFlow2 | ✅ `/en/uiflow2/cardputer-adv/program` | ✅ `/en/uiflow2/cardputer/program` | ✅ | separate doc paths |
+| Firmware                      | ADV                                    | v1.1                               | v1.0 | Basis                                          |
+| ----------------------------- | -------------------------------------- | ---------------------------------- | ---- | ---------------------------------------------- |
+| M5Stack `M5Cardputer` ≥ 1.1.1 | ✅                                     | ✅                                 | ✅   | autodetect + reader injection                  |
+| M5Stack factory UserDemo      | ✅ (`CardputerADV` branch)             | ✅ (`main`)                        | ✅   | separate branches                              |
+| Bruce                         | ✅ runtime-detected                    | ✅                                 | ✅   | one build target                               |
+| Launcher / "M5Launcher"       | ✅ documented                          | ✅                                 | ✅   | `CardputerADV.md`                              |
+| Meshtastic upstream           | ✅ `m5stack-cardputer-adv`             | ❌ no variant                      | ❌   | variants dir                                   |
+| Plai                          | ✅ ADV-only                            | ❌                                 | ❌   | description                                    |
+| MeshCore ports                | ✅ ADV-only                            | ❌                                 | ❌   | descriptions                                   |
+| ESP32Marauder                 | ✅ `_adv` user setup                   | ✅                                 | ✅   | code search                                    |
+| Evil-M5Project                | ❓ **not established**                 | ✅                                 | ✅   | description omits ADV                          |
+| NEMO                          | ❓ **inferred only**                   | ✅                                 | ✅   | no ADV config; may work via library autodetect |
+| MicroHydra                    | ❓ not confirmed                       | ✅                                 | ✅   | metadata only                                  |
+| Picoware                      | ✅ named                               | ❓                                 | ❓   | description                                    |
+| UiFlow2                       | ✅ `/en/uiflow2/cardputer-adv/program` | ✅ `/en/uiflow2/cardputer/program` | ✅   | separate doc paths                             |
 
 Full status matrix with caveats: [`compatibility-and-status.md`](compatibility-and-status.md).

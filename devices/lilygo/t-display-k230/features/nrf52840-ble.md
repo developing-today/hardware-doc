@@ -1,16 +1,16 @@
 # BLE via the nRF52840 companion
 
-**Question:** *How do I do Bluetooth Low Energy on a board whose SoC has no Bluetooth?*
+**Question:** _How do I do Bluetooth Low Energy on a board whose SoC has no Bluetooth?_
 
-| | |
-|---|---|
+|           |                                                                                   |
+| --------- | --------------------------------------------------------------------------------- |
 | Companion | [Nordic nRF52840](../../../../components/nordic-semiconductor/nrf52840/README.md) |
-| Where | **nRF52840 BLE / audio / sensor base board** (optional expansion) |
-| Link | K230 **UART1** — `GPIO3` TX → `P0.11`, `GPIO4` RX ← `P0.12` |
-| Device | `/dev/ttyS1`, **115200 8N1** |
-| Protocol | LilyGO **AT command set** |
-| Role | **BLE Central** |
-| Evidence | `reported-working` |
+| Where     | **nRF52840 BLE / audio / sensor base board** (optional expansion)                 |
+| Link      | K230 **UART1** — `GPIO3` TX → `P0.11`, `GPIO4` RX ← `P0.12`                       |
+| Device    | `/dev/ttyS1`, **115200 8N1**                                                      |
+| Protocol  | LilyGO **AT command set**                                                         |
+| Role      | **BLE Central**                                                                   |
+| Evidence  | `reported-working`                                                                |
 
 ## Why this exists
 
@@ -48,7 +48,7 @@ Full reference: `docs/AT_COMMANDS.md` in `Xinyuan-LilyGO/T-Display-K230-nRF52840
 > that document — all 37 `+HELP:` strings, verbatim, including the six Meshtastic commands and
 > the `AT+PHY=<AUTO|1M|2M|CODED>` long-range option not listed above. See
 > **[`../artifacts/firmware/nrf52840-coprocessor-firmware.md` §3](../artifacts/firmware/nrf52840-coprocessor-firmware.md#3-the-at-command-set)**.
-> Extraction status `executed-success`; the *behaviour* of each command remains `not-tested`.
+> Extraction status `executed-success`; the _behaviour_ of each command remains `not-tested`.
 >
 > That document also carries the bootloader's flash map, UICR words, SoftDevice identity
 > (S140 v6.1.1 read from the info structure, not the filename) and the UF2 target address —
@@ -89,13 +89,13 @@ See [battery-and-power.md](battery-and-power.md).
 
 ## Limits
 
-| Limit | Value | Class |
-|---|---|---|
-| Role | **Central** as shipped | firmware |
-| Link rate | 115200 8N1 — caps GATT throughput | board/firmware |
-| Peripheral role, mesh, Thread, Zigbee | silicon-capable, **not in the shipped firmware** | firmware |
-| Requires | the nRF52840 base board (separate purchase) | board |
-| Measured BLE range / throughput | **none published** | unmeasured |
+| Limit                                 | Value                                            | Class          |
+| ------------------------------------- | ------------------------------------------------ | -------------- |
+| Role                                  | **Central** as shipped                           | firmware       |
+| Link rate                             | 115200 8N1 — caps GATT throughput                | board/firmware |
+| Peripheral role, mesh, Thread, Zigbee | silicon-capable, **not in the shipped firmware** | firmware       |
+| Requires                              | the nRF52840 base board (separate purchase)      | board          |
+| Measured BLE range / throughput       | **none published**                               | unmeasured     |
 
 ## Pitfalls
 

@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t-display-s3-amoled/artifacts/certification/2ASYE-TDISS3-AMOLED-antenna-specification.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-s3-amoled/artifacts/certification/2ASYE-TDISS3-AMOLED-antenna-specification.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 1,444,723 B (1.38 MiB) |
-| SHA-256 | `ff7b49a25f654d6329c13074335d801eda8e54e90daad4b0bc17ebb40b9a3399` |
-| FCC ID | **`2ASYE-TDISS3-AMOLED`** |
-| Exhibit type | **Test Report** |
-| Exhibit title, as filed | Antenna Specification |
-| FCC document id | 8123274 |
-| Upstream publication date | 2025-03-17 |
-| Grant date | 2025-03-17 |
-| Equipment class | T-Display-S3-AMOLED, 2402-2480 MHz, 2412-2472 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | Bay Area Compliance Laboratories Corp (Shenzhen) |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t-display-s3-amoled/artifacts/certification/2ASYE-TDISS3-AMOLED-antenna-specification.pdf`                                                               |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-s3-amoled/artifacts/certification/2ASYE-TDISS3-AMOLED-antenna-specification.pdf`                          |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 1,444,723 B (1.38 MiB)                                                                                                                                                   |
+| SHA-256                   | `ff7b49a25f654d6329c13074335d801eda8e54e90daad4b0bc17ebb40b9a3399`                                                                                                       |
+| FCC ID                    | **`2ASYE-TDISS3-AMOLED`**                                                                                                                                                |
+| Exhibit type              | **Test Report**                                                                                                                                                          |
+| Exhibit title, as filed   | Antenna Specification                                                                                                                                                    |
+| FCC document id           | 8123274                                                                                                                                                                  |
+| Upstream publication date | 2025-03-17                                                                                                                                                               |
+| Grant date                | 2025-03-17                                                                                                                                                               |
+| Equipment class           | T-Display-S3-AMOLED, 2402-2480 MHz, 2412-2472 MHz                                                                                                                        |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | Bay Area Compliance Laboratories Corp (Shenzhen)                                                                                                                         |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

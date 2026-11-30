@@ -24,14 +24,14 @@ redraw as fast as they do.
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part | **ST7789V** | filename and content of the vendor-mirrored datasheet |
-| Datasheet version | **V1.4** | filename `ST7789V_SPEC_V1.4.pdf`; **the cover page was not independently verified** — see [§5](#5-what-was-not-verified) |
-| Resolution | 240 RGB × 320 | family specification |
-| Local artifact | [`artifacts/st7789v-spec-v1.4-lilygo-mirror.pdf`](artifacts/st7789v-spec-v1.4-lilygo-mirror.pdf) — 3 198 803 B, SHA-256 `94c959b15fea4a8dc9381e4c4fa94e51037a39d990f16803a03c7c2294a9cdde` | fetched 2026-09-07 |
-| Mirror source | `Xinyuan-LilyGO/T-Display-S3` → `datasheet/ST7789V_SPEC_V1.4.pdf` @ commit `ec889e789b3cf093412689a143f7f37b42b56af7` | GitHub raw |
-| Licence | Sitronix copyright; the surrounding repository is MIT, which does not cover the PDF. **Redistribution status: unknown** | — |
+| Property          | Value                                                                                                                                                                                      | Evidence                                                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Part              | **ST7789V**                                                                                                                                                                                | filename and content of the vendor-mirrored datasheet                                                                    |
+| Datasheet version | **V1.4**                                                                                                                                                                                   | filename `ST7789V_SPEC_V1.4.pdf`; **the cover page was not independently verified** — see [§5](#5-what-was-not-verified) |
+| Resolution        | 240 RGB × 320                                                                                                                                                                              | family specification                                                                                                     |
+| Local artifact    | [`artifacts/st7789v-spec-v1.4-lilygo-mirror.pdf`](artifacts/st7789v-spec-v1.4-lilygo-mirror.pdf) — 3 198 803 B, SHA-256 `94c959b15fea4a8dc9381e4c4fa94e51037a39d990f16803a03c7c2294a9cdde` | fetched 2026-09-07                                                                                                       |
+| Mirror source     | `Xinyuan-LilyGO/T-Display-S3` → `datasheet/ST7789V_SPEC_V1.4.pdf` @ commit `ec889e789b3cf093412689a143f7f37b42b56af7`                                                                      | GitHub raw                                                                                                               |
+| Licence           | Sitronix copyright; the surrounding repository is MIT, which does not cover the PDF. **Redistribution status: unknown**                                                                    | —                                                                                                                        |
 
 This is a **vendor mirror**, not Sitronix's own copy. Sitronix does not publish ST77xx
 datasheets on an open portal, so board-vendor mirrors are the normal acquisition route for the
@@ -40,16 +40,16 @@ whole family — a pattern already recorded for the [ST77916](../st77916/README.
 
 ## 2. Interface as used on the T-Display-S3
 
-| Property | Value |
-|---|---|
-| Bus | **8-bit Intel-8080** (`TFT_PARALLEL_8_BIT`) |
-| Signals | `D0..D7`, `WR`, `RD`, `DC`, `CS`, `RST` |
-| Pixel clock, vendor | **16 MHz** |
-| Pixel clock, ESPHome | 10 MHz |
-| Colour depth | RGB565 (16-bit), 2 bus cycles per pixel |
-| Inversion | **on** |
-| Colour order | vendor `TFT_eSPI` setup says **RGB**; ESPHome says **BGR** — an unresolved conflict, see the [device record](../../../devices/lilygo/t-display-s3/gaps-and-conflicts.md#g3--colour-order-rgb-or-bgr) |
-| GRAM offset | **35 columns** — the board's panel is 170 px wide in a 240-wide controller |
+| Property             | Value                                                                                                                                                                                                |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bus                  | **8-bit Intel-8080** (`TFT_PARALLEL_8_BIT`)                                                                                                                                                          |
+| Signals              | `D0..D7`, `WR`, `RD`, `DC`, `CS`, `RST`                                                                                                                                                              |
+| Pixel clock, vendor  | **16 MHz**                                                                                                                                                                                           |
+| Pixel clock, ESPHome | 10 MHz                                                                                                                                                                                               |
+| Colour depth         | RGB565 (16-bit), 2 bus cycles per pixel                                                                                                                                                              |
+| Inversion            | **on**                                                                                                                                                                                               |
+| Colour order         | vendor `TFT_eSPI` setup says **RGB**; ESPHome says **BGR** — an unresolved conflict, see the [device record](../../../devices/lilygo/t-display-s3/gaps-and-conflicts.md#g3--colour-order-rgb-or-bgr) |
+| GRAM offset          | **35 columns** — the board's panel is 170 px wide in a 240-wide controller                                                                                                                           |
 
 **The 35-column offset is the single most consequential integration fact.** It appears as
 `CGRAM_OFFSET` in TFT_eSPI, `offset_width: 35` in ESPHome, and two literal `35`s in the
@@ -58,13 +58,13 @@ the symptom in [LilyGO issue #128](https://github.com/Xinyuan-LilyGO/T-Display-S
 
 ## 3. Software
 
-| Library | Support | Note |
-|---|---|---|
-| `TFT_eSPI` | `ST7789_DRIVER` + `TFT_PARALLEL_8_BIT` | needs `CGRAM_OFFSET`; configuration lives inside the library |
-| `Arduino_GFX` | `Arduino_ST7789` + `Arduino_ESP32LCD8` | offsets are constructor arguments |
-| `LovyanGFX` | `lgfx::Panel_ST7789` + `Bus_Parallel8` | |
-| ESP-IDF | `esp_lcd_new_panel_st7789()` + `esp_lcd_new_panel_io_i80()` | first-party |
-| ESPHome | `mipi_spi` model `T-DISPLAY-S3` | pins and offset built in |
+| Library       | Support                                                     | Note                                                         |
+| ------------- | ----------------------------------------------------------- | ------------------------------------------------------------ |
+| `TFT_eSPI`    | `ST7789_DRIVER` + `TFT_PARALLEL_8_BIT`                      | needs `CGRAM_OFFSET`; configuration lives inside the library |
+| `Arduino_GFX` | `Arduino_ST7789` + `Arduino_ESP32LCD8`                      | offsets are constructor arguments                            |
+| `LovyanGFX`   | `lgfx::Panel_ST7789` + `Bus_Parallel8`                      |                                                              |
+| ESP-IDF       | `esp_lcd_new_panel_st7789()` + `esp_lcd_new_panel_io_i80()` | first-party                                                  |
+| ESPHome       | `mipi_spi` model `T-DISPLAY-S3`                             | pins and offset built in                                     |
 
 Guide: [`guides/hardware/parallel-8080-lcd-buses.md`](../../../guides/hardware/parallel-8080-lcd-buses.md).
 

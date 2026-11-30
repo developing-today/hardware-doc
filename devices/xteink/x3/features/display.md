@@ -3,16 +3,16 @@
 > **792 × 528**, 3.7″, **~257 PPI** — the highest pixel density in the family.
 > Two possible controllers. 2026-09-04.
 
-| Property | Value |
-|---|---|
-| Resolution | **792 × 528** |
-| Diagonal / PPI | 3.7″ / **~257** (√(792²+528²)=951.7 px ÷ 3.7) |
-| Depth | 1 bpp; **4-level AA path exists on the UC8253 only** |
-| Controller | **UC8253** (original) or **UC8279d** (from ~July 2026) |
-| Bus | SPI shared with the SD card — SCLK 8 / MOSI 10 / CS 21 / DC 4 / RST 5 / BUSY 6 |
-| Clock | **20 MHz** — UC8253 and UC8279 datasheet maximum |
+| Property       | Value                                                                          |
+| -------------- | ------------------------------------------------------------------------------ |
+| Resolution     | **792 × 528**                                                                  |
+| Diagonal / PPI | 3.7″ / **~257** (√(792²+528²)=951.7 px ÷ 3.7)                                  |
+| Depth          | 1 bpp; **4-level AA path exists on the UC8253 only**                           |
+| Controller     | **UC8253** (original) or **UC8279d** (from ~July 2026)                         |
+| Bus            | SPI shared with the SD card — SCLK 8 / MOSI 10 / CS 21 / DC 4 / RST 5 / BUSY 6 |
+| Clock          | **20 MHz** — UC8253 and UC8279 datasheet maximum                               |
 
-Vendor claim *"over 250 PPI"* and the arithmetic agree — two independent
+Vendor claim _"over 250 PPI"_ and the arithmetic agree — two independent
 confirmations.
 
 ## Which controller, and how it is chosen
@@ -24,9 +24,10 @@ passes agreeing byte-for-byte**. Anything else conservatively falls back to the
 shipping **UC8253**.
 
 **Two things the SDK admits it does not know** (both marked `Pending`):
+
 1. **What the UC8253 actually answers to `0x70`.** The matcher relies on the
    UC815x-family REV placing the revision in the first byte — that is an
-   assumption about the *other* part.
+   assumption about the _other_ part.
 2. **Whether production MTP programs `CHIP_VER` to something other than `0x03`.**
    The matcher deliberately does not pin the value, having been burnt on the X4
    Pro where a shipping unit returned `CHIP_VER = 0x00`.
@@ -65,7 +66,7 @@ KW mode (`PSR KW/R = 1`): 1 bpp, `DTM1` = OLD plane, `DTM2` = NEW plane,
 differential refresh. Command set: `PSR`/`PON`/`POF`, `DTM1 0x10`, `DSP 0x11`,
 `DRF 0x12`, `DTM2 0x13`, `CDI 0x50`, `TRES 0x61`, `DSLP 0x07`+`0xA5`.
 
-The UC8279 driver uses a *near-identical* command set — which is why the port
+The UC8279 driver uses a _near-identical_ command set — which is why the port
 looks deceptively easy and is not.
 
 ## Factory OTP waveforms

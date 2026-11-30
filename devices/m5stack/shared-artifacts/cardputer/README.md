@@ -6,18 +6,18 @@
 
 ## Where it went
 
-| | |
-|---|---|
-| Was | `scratch/m5stack-cardputer/` |
-| Now | `archive/devices/m5stack/shared-artifacts/cardputer/` |
+|                    |                                                                                                                        |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Was                | `scratch/m5stack-cardputer/`                                                                                           |
+| Now                | `archive/devices/m5stack/shared-artifacts/cardputer/`                                                                  |
 | Destination README | [`devices/m5stack/shared-artifacts/cardputer/README`](../../../../archive/devices/m5stack/shared-artifacts/cardputer/) |
-| Files | 644 |
-| Directories | 187 |
-| Symlinks | 1 |
-| Bytes | 77,228,067 |
-| Tree digest | `1fae34c27b5bf5260e407c0876fd0c4c9aab0ea8860f36eca9d2d03d40f37a2f` |
-| Move method | `mv` only — no copy, no delete, no rename |
-| Verification | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical** |
+| Files              | 644                                                                                                                    |
+| Directories        | 187                                                                                                                    |
+| Symlinks           | 1                                                                                                                      |
+| Bytes              | 77,228,067                                                                                                             |
+| Tree digest        | `1fae34c27b5bf5260e407c0876fd0c4c9aab0ea8860f36eca9d2d03d40f37a2f`                                                     |
+| Move method        | `mv` only — no copy, no delete, no rename                                                                              |
+| Verification       | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical**             |
 
 `archive/` is a tracked symlink to this repository's slice of the sibling `repo-archive`
 checkout. **It is machine-local — a fresh clone will not have it.** The destination README
@@ -28,12 +28,12 @@ one variant — mirroring [`devices/espressif/shared-artifacts/`](../../../espre
 
 Split in the archive into `source-snapshots/` and `research-scratch/`.
 
-| Clone | Upstream | Commit | Note |
-|---|---|---|---|
-| `M5Cardputer` | `m5stack/M5Cardputer` | `f1392858b9994c3547120e602a57d3553d16ab01` | tag `1.2.0` + 2 |
-| `M5Cardputer-UserDemo` | `m5stack/M5Cardputer-UserDemo` | `b549eac0a3c65bc108186c276b8fac0a214aaa4e` | **detached HEAD** |
-| `M5Unified` | `m5stack/M5Unified` | `8530f5377d782e4a25a6c482de2e71c3f75ca8eb` | **shallow**, 599 commits |
-| `M5GFX` | — | — | **symlink** to the papermono canonical clone |
+| Clone                  | Upstream                       | Commit                                     | Note                                         |
+| ---------------------- | ------------------------------ | ------------------------------------------ | -------------------------------------------- |
+| `M5Cardputer`          | `m5stack/M5Cardputer`          | `f1392858b9994c3547120e602a57d3553d16ab01` | tag `1.2.0` + 2                              |
+| `M5Cardputer-UserDemo` | `m5stack/M5Cardputer-UserDemo` | `b549eac0a3c65bc108186c276b8fac0a214aaa4e` | **detached HEAD**                            |
+| `M5Unified`            | `m5stack/M5Unified`            | `8530f5377d782e4a25a6c482de2e71c3f75ca8eb` | **shallow**, 599 commits                     |
+| `M5GFX`                | —                              | —                                          | **symlink** to the papermono canonical clone |
 
 `M5Unified` at this same commit also exists as a **780-commit non-shallow** clone under
 `papermono/artifacts/source-snapshots/`. Both were kept; they are not interchangeable.

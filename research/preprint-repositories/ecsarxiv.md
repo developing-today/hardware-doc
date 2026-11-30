@@ -3,7 +3,7 @@
 - **URL:** https://ecsarxiv.org/ (302 → `https://osf.io/preprints/ecsarxiv/`)
 - **Operator:** **The Electrochemical Society (ECS)**, a non-profit scholarly society
   ("more than 8,000 individual members and 48,000 other constituents"), as part of its
-  *Free the Science* open-access programme (S1). Hosted on the **Center for Open Science's
+  _Free the Science_ open-access programme (S1). Hosted on the **Center for Open Science's
   Open Science Framework (OSF) Preprints** platform (S1, S2). Free to submit, free to read.
 - **Discipline scope:** "a free preprint service for **electrochemistry and solid state
   science and technology**" (S2, provider `description` field). That second half is the part
@@ -31,8 +31,8 @@ For someone building embedded hardware, ECSarXiv matters for one reason: **ECS's
 the chemistry and physics underneath your components**. The Society's divisions include
 Battery, Corrosion, Electrodeposition, Dielectric Science and Technology, Electronics and
 Photonics, Luminescence and Display Materials, and Sensor (S1). Its two flagship journals
-are the *Journal of The Electrochemical Society* and the *ECS Journal of Solid State
-Science and Technology*. ECSarXiv is the preprint front-end to that world: cell ageing,
+are the _Journal of The Electrochemical Society_ and the _ECS Journal of Solid State
+Science and Technology_. ECSarXiv is the preprint front-end to that world: cell ageing,
 impedance spectroscopy, electrodeposition, wafer processing, gas and glucose sensors, MEMS.
 
 It is, however, **tiny** — 323 deposits in eight years (§3). Set your expectations
@@ -70,7 +70,7 @@ the hardware relevance lives. Selected leaves, verbatim (S4):
   `NiMH Batteries`, `Oxides`, `Polymer Fuel Cells`, `Semiconductor and Optical Materials`,
   `Solid Oxide Fuel Cells`
 - under **Electrical and Computer Engineering**: `Electronic and Photonic Devices and
-  Systems`, `Power and Energy`, `Signal Processing`, `Systems and Communications`,
+Systems`, `Power and Energy`, `Signal Processing`, `Systems and Communications`,
   **`VLSI and Circuits, Embedded and Hardware Systems`**
 - under **Energy**: `Electrolyzers`, `Energy Efficient Electronic Devices`, `Fuel Cells`,
   `Solar Cells`
@@ -86,19 +86,19 @@ the hardware relevance lives. Selected leaves, verbatim (S4):
 **Actual subject usage** across all 323 deposits (multi-label; counts are term assignments,
 S3):
 
-| Term | Uses | | Term | Uses |
-|---|---|---|---|---|
-| Engineering | 461 | | Batteries and Energy Storage | 30 |
-| Physical Sciences and Mathematics | 218 | | Other Electrochemical Engineering | 24 |
-| Chemistry | 143 | | Materials Chemistry | 20 |
-| Materials Science and Engineering | 106 | | Mechanical Engineering | 17 |
-| Electrochemical Engineering | 105 | | Electronic Materials and Processing | 13 |
-| Electrochemistry | 56 | | Electrodes / Electrocatalysis / Corrosion | 13 each |
-| Chemical Engineering | 56 | | Nanoscience and Nanotechnology | 12 |
-| Energy | 51 | | Electrolyzers | 10 |
-| Mathematical Modeling | 35 | | Electrical and Electronics | 10 |
-| Physics | 32 | | Sensors / Energy Systems / Fuel Cells | 8 each |
-| Electrical and Computer Engineering | 31 | | Polymer Fuel Cells | 8 |
+| Term                                | Uses |     | Term                                      | Uses    |
+| ----------------------------------- | ---- | --- | ----------------------------------------- | ------- |
+| Engineering                         | 461  |     | Batteries and Energy Storage              | 30      |
+| Physical Sciences and Mathematics   | 218  |     | Other Electrochemical Engineering         | 24      |
+| Chemistry                           | 143  |     | Materials Chemistry                       | 20      |
+| Materials Science and Engineering   | 106  |     | Mechanical Engineering                    | 17      |
+| Electrochemical Engineering         | 105  |     | Electronic Materials and Processing       | 13      |
+| Electrochemistry                    | 56   |     | Electrodes / Electrocatalysis / Corrosion | 13 each |
+| Chemical Engineering                | 56   |     | Nanoscience and Nanotechnology            | 12      |
+| Energy                              | 51   |     | Electrolyzers                             | 10      |
+| Mathematical Modeling               | 35   |     | Electrical and Electronics                | 10      |
+| Physics                             | 32   |     | Sensors / Energy Systems / Fuel Cells     | 8 each  |
+| Electrical and Computer Engineering | 31   |     | Polymer Fuel Cells                        | 8       |
 
 The honest read: batteries, electrochemical engineering and modelling dominate;
 semiconductor-processing terms exist in the taxonomy but are lightly used
@@ -106,12 +106,12 @@ semiconductor-processing terms exist in the taxonomy but are lightly used
 
 ## 3. Size and growth
 
-| Measure | Value | Date | Source |
-|---|---|---|---|
-| OSF JSON:API `links.meta.total` for `filter[provider]=ecsarxiv` | **323** | 2026-09-01 | [API] S3 |
-| Records actually harvested by paging that endpoint | **323** (matches) | 2026-09-01 | [API] S3 |
-| Records carrying a journal DOI in the `doi` field | **25** (7.7%) | 2026-09-01 | [API] S3 |
-| OpenAlex source `ECSarXiv (OSF Preprints)` `works_count` | **17** | 2026-09-01 | [API] S6 |
+| Measure                                                         | Value             | Date       | Source   |
+| --------------------------------------------------------------- | ----------------- | ---------- | -------- |
+| OSF JSON:API `links.meta.total` for `filter[provider]=ecsarxiv` | **323**           | 2026-09-01 | [API] S3 |
+| Records actually harvested by paging that endpoint              | **323** (matches) | 2026-09-01 | [API] S3 |
+| Records carrying a journal DOI in the `doi` field               | **25** (7.7%)     | 2026-09-01 | [API] S3 |
+| OpenAlex source `ECSarXiv (OSF Preprints)` `works_count`        | **17**            | 2026-09-01 | [API] S6 |
 
 The OpenAlex figure (17) conflicts violently with the operator's own registry (323). Record
 both; **use the OSF API number.** As with engrXiv, OpenAlex has essentially not indexed this
@@ -120,8 +120,8 @@ server (S6).
 **Deposits by year of publication** (S3):
 
 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 (to 09-01) |
-|---|---|---|---|---|---|---|---|---|
-| 31 | 66 | 74 | 23 | 42 | 20 | 20 | 20 | 27 |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | --------------- |
+| 31   | 66   | 74   | 23   | 42   | 20   | 20   | 20   | 27              |
 
 This is the shape of a server that launched with society enthusiasm (2018–2020, including
 batches of ECS meeting slide decks — several titles literally begin "(ECS 236th)" or
@@ -202,90 +202,90 @@ Every item below was confirmed present in the 2026-09-01 API harvest, with its O
 
 **Battery modelling and ageing — the strongest cluster on the server:**
 
-- **PyBaMM — *Python Battery Mathematical Modelling*** — `67ckj`, 2020-02-07. The
+- **PyBaMM — _Python Battery Mathematical Modelling_** — `67ckj`, 2020-02-07. The
   announcement of what is now a widely used open-source battery simulation package. If you
   are writing a BMS state estimator, this is the single most directly useful item on
   ECSarXiv.
-- *Nonlinear electrochemical impedance spectroscopy of lithium-ion batteries: Experimental
-  approach, analysis…* — `t635x`, 2018-06-25. This is the item ECS itself designates as its
+- _Nonlinear electrochemical impedance spectroscopy of lithium-ion batteries: Experimental
+  approach, analysis…_ — `t635x`, 2018-06-25. This is the item ECS itself designates as its
   `example` preprint in the provider record (S2).
-- *One law to rule them all: Stretched exponential master curve of capacity fade for Li-ion
-  batteries* — `zxkbu`, 2019-02-14.
-- *Review and performance comparison of mechanical-chemical degradation models for
-  lithium-ion batteries* — `zdwsu`, 2019-05-28.
-- *Lithium Plating Detection Methods in Lithium-ion Batteries* — `bj9gr`, 2020-08-17.
-- *Reversible and Irreversible Expansion of Lithium-ion Batteries Under a Wide Range of
-  Stress Factors* — `f79ey`, 2021-08-24 — directly relevant to pack mechanical design.
-- *Investigation and modeling of cyclic aging using a design of experiment with automotive
-  grade lithium-ion cells* — `vdajp`, 2021-09-22 → `10.1016/j.jpowsour.2021.230952`.
-- *A Composite Single Particle Lithium-ion Battery Model through System Identification* —
-  `ynufg`, 2019-12-03 → `10.1109/TCST.2020.3047776` (*IEEE Trans. Control Systems
-  Technology*) — the clearest preprint→IEEE path on this server.
-- *Battery Lifecycle Framework: A Flexible Repository and Visualization Tool for Battery
-  Data* — `h7c24`, 2021-03-13.
-- *Extending a Multi-physics Li-ion Battery Model from Normal Operation to Short Circuit and
-  Venting* — `j6xmv`, 2024-05-26 — thermal-runaway-adjacent.
-- *Relevance of classical models/approaches for Battery Digital Twins* — `sxtjw`, 2025-07-19.
+- _One law to rule them all: Stretched exponential master curve of capacity fade for Li-ion
+  batteries_ — `zxkbu`, 2019-02-14.
+- _Review and performance comparison of mechanical-chemical degradation models for
+  lithium-ion batteries_ — `zdwsu`, 2019-05-28.
+- _Lithium Plating Detection Methods in Lithium-ion Batteries_ — `bj9gr`, 2020-08-17.
+- _Reversible and Irreversible Expansion of Lithium-ion Batteries Under a Wide Range of
+  Stress Factors_ — `f79ey`, 2021-08-24 — directly relevant to pack mechanical design.
+- _Investigation and modeling of cyclic aging using a design of experiment with automotive
+  grade lithium-ion cells_ — `vdajp`, 2021-09-22 → `10.1016/j.jpowsour.2021.230952`.
+- _A Composite Single Particle Lithium-ion Battery Model through System Identification_ —
+  `ynufg`, 2019-12-03 → `10.1109/TCST.2020.3047776` (_IEEE Trans. Control Systems
+  Technology_) — the clearest preprint→IEEE path on this server.
+- _Battery Lifecycle Framework: A Flexible Repository and Visualization Tool for Battery
+  Data_ — `h7c24`, 2021-03-13.
+- _Extending a Multi-physics Li-ion Battery Model from Normal Operation to Short Circuit and
+  Venting_ — `j6xmv`, 2024-05-26 — thermal-runaway-adjacent.
+- _Relevance of classical models/approaches for Battery Digital Twins_ — `sxtjw`, 2025-07-19.
 
 **Sensors and MEMS:**
 
-- *Distributed Bridge Circuit for High-Temperature Silicon MEMS Pressure Sensors* — `rfwug`,
+- _Distributed Bridge Circuit for High-Temperature Silicon MEMS Pressure Sensors_ — `rfwug`,
   2026-08-06 (revised to `v5`, 2026-08-22). Piezoresistive bridge design — genuinely a
   circuits paper.
-- *Enhancing Potentiometric Response of Electrochemical Sensor Using Modified Ion-Sensitive
-  Transistor* — `7bukj`, 2019-03-15. ISFET work.
-- *Functional Iron Oxide (Fe₂O₃) Nanoparticles Based Gas Sensor Operating at High
-  Temperature* — `s9ykg`, 2019-05-29.
-- *Determination of the working temperature of the MOS sensors used for the detection of
-  ethanol and methanol* — `qmt78`, 2021-06-03. Metal-oxide gas sensor heater calibration.
-- *Facile Sensors for Humidity Measurement of Indoor Environment* — `ruwb6`, 2023-01-31;
-  *Temperature Sensing of Indoor Environment Using Resistive and Capacitive Sensors* —
+- _Enhancing Potentiometric Response of Electrochemical Sensor Using Modified Ion-Sensitive
+  Transistor_ — `7bukj`, 2019-03-15. ISFET work.
+- _Functional Iron Oxide (Fe₂O₃) Nanoparticles Based Gas Sensor Operating at High
+  Temperature_ — `s9ykg`, 2019-05-29.
+- _Determination of the working temperature of the MOS sensors used for the detection of
+  ethanol and methanol_ — `qmt78`, 2021-06-03. Metal-oxide gas sensor heater calibration.
+- _Facile Sensors for Humidity Measurement of Indoor Environment_ — `ruwb6`, 2023-01-31;
+  _Temperature Sensing of Indoor Environment Using Resistive and Capacitive Sensors_ —
   `9teu3`, 2023-02-06.
-- *Cost-effective 316L-based glucose sensor architectures* — `zaygq`, 2025-06-13.
+- _Cost-effective 316L-based glucose sensor architectures_ — `zaygq`, 2025-06-13.
 
 **Semiconductor and interconnect processing:**
 
-- *On the roughness analysis of high-index silicon wafers using KOH-IPA solutions* — `d2a6z`,
+- _On the roughness analysis of high-index silicon wafers using KOH-IPA solutions_ — `d2a6z`,
   2020-08-17. Bulk-micromachining etch chemistry.
-- *Homogeneous backside porosification of standard silicon wafers for post-fab process
-  integration of porous silicon* — `sfyux`, 2025-05-20.
-- *(ECS PRiME 2020) High TEC copper to connect copper bond pads for low temperature wafer
-  bonding* — `ns3kf`, 2020-08-28. 3D-integration / hybrid bonding.
-- *Examination of Reducing Agents Used for Aluminum Electroless Deposition* — `xsuja`,
+- _Homogeneous backside porosification of standard silicon wafers for post-fab process
+  integration of porous silicon_ — `sfyux`, 2025-05-20.
+- _(ECS PRiME 2020) High TEC copper to connect copper bond pads for low temperature wafer
+  bonding_ — `ns3kf`, 2020-08-28. 3D-integration / hybrid bonding.
+- _Examination of Reducing Agents Used for Aluminum Electroless Deposition_ — `xsuja`,
   2020-08-17.
-- *NaCl-Assisted Chemical Vapor Deposition of Monolayer MoS₂: A Review* — `r4hj6`, 2026-05-14.
-- *A study on corrosion resistance of electroplated Gold over Nanocrystalline Ni-W for
-  contact applications* — `s5pgz`, 2019-03-15 — connector/contact plating reliability.
-- *Comparative evaluation of corrosion effects between nanocrystalline silver alloy and
-  traditional gold stack* — `hnpwe`, 2019-03-15.
+- _NaCl-Assisted Chemical Vapor Deposition of Monolayer MoS₂: A Review_ — `r4hj6`, 2026-05-14.
+- _A study on corrosion resistance of electroplated Gold over Nanocrystalline Ni-W for
+  contact applications_ — `s5pgz`, 2019-03-15 — connector/contact plating reliability.
+- _Comparative evaluation of corrosion effects between nanocrystalline silver alloy and
+  traditional gold stack_ — `hnpwe`, 2019-03-15.
 
 **Supercapacitors:**
 
-- *High Energy-Density Supercapacitor, Enabled by Carbon Nanostructures* — `b3ec4`, 2020-08-12.
-- *Electrochemical Study of the Effect of Prussian Blue as a Mediator in a Solid-state
-  Supercapacitor* — `3wnbh`, 2020-08-12.
-- *Simultaneous Electrochemical Exfoliation and Chemical Functionalization of Graphene for
-  Supercapacitor Electrodes* — `ycbj8`, 2020-05-05.
-- *Next Generation Transparent Supercapacitor Materials* (poster) — `pg9y7`, 2019-10-11.
-- *Perovskite and Polymer Composites for High-Performance Supercapacitor Electrodes: A
-  Review* — `wrpt7`, 2025-10-12.
+- _High Energy-Density Supercapacitor, Enabled by Carbon Nanostructures_ — `b3ec4`, 2020-08-12.
+- _Electrochemical Study of the Effect of Prussian Blue as a Mediator in a Solid-state
+  Supercapacitor_ — `3wnbh`, 2020-08-12.
+- _Simultaneous Electrochemical Exfoliation and Chemical Functionalization of Graphene for
+  Supercapacitor Electrodes_ — `ycbj8`, 2020-05-05.
+- _Next Generation Transparent Supercapacitor Materials_ (poster) — `pg9y7`, 2019-10-11.
+- _Perovskite and Polymer Composites for High-Performance Supercapacitor Electrodes: A
+  Review_ — `wrpt7`, 2025-10-12.
 
 **Instrumentation and measurement technique** — the category most likely to save you time:
 
-- *Use and misuse of electrochemical impedance spectroscopy in PEFC research* — `hr6nf`,
+- _Use and misuse of electrochemical impedance spectroscopy in PEFC research_ — `hr6nf`,
   2019-11-05.
-- *Rapid analytical instrumentation for electrochemical impedance spectroscopy measurements*
+- _Rapid analytical instrumentation for electrochemical impedance spectroscopy measurements_
   — `w94xh`, 2019-12-03.
-- *Real-Time Under Load Electrochemical Impedance Spectroscopy (EIS) Analysis and Modeling* —
+- _Real-Time Under Load Electrochemical Impedance Spectroscopy (EIS) Analysis and Modeling_ —
   `chmwk`, 2020-08-12.
-- *Respirometric In-Situ Methods for Real-Time Monitoring of Corrosion Rates*, Parts I and II
+- _Respirometric In-Situ Methods for Real-Time Monitoring of Corrosion Rates_, Parts I and II
   — `t69j3` (2019-11-22 → `10.1149/1945-7111/ab6c61`) and `g3vaz` (2020-12-01).
 
 ## 7. Landmark papers
 
 **ECSarXiv hosts no field-defining papers in software, distributed systems, databases,
 electronics or security.** The closest thing to a landmark artifact is the **PyBaMM**
-announcement (`67ckj`, §6), which is significant as *software* rather than as a paper. Cited
+announcement (`67ckj`, §6), which is significant as _software_ rather than as a paper. Cited
 impact across the server is negligible — ECSarXiv is a small society service, not a priority
 venue. Table deleted.
 
@@ -312,7 +312,7 @@ with "bad range in position" (S3).
 
 **`https://osf.io/preprints/zzzznotreal/` returns HTTP 200 with 4,207 bytes — byte-for-byte
 the same length as the real `https://osf.io/preprints/ecsarxiv/` page** (S5). osf.io is an
-Angular single-page application: *every* path returns the same 200 shell, and the router
+Angular single-page application: _every_ path returns the same 200 shell, and the router
 decides afterwards whether the content exists. The same applies to `https://osf.io/oai` and
 `https://osf.io/oai/?verb=Identify`, which return `Content-Type: text/html` and the SPA
 shell rather than an OAI-PMH response (S5).
@@ -330,7 +330,7 @@ domain, which is a redirect that ECS could retire.
 
 **Crossref** is a viable secondary route for the 25 items with journal DOIs, but ECSarXiv's
 own preprint DOIs are OSF-issued and not consistently exposed in the JSON:API `doi` field
-(that field holds the *journal* DOI). Extracting preprint DOIs requires following each
+(that field holds the _journal_ DOI). Extracting preprint DOIs requires following each
 record's `preprint_doi` relationship — not attempted in this pass, **[NOT-VERIFIED]**.
 
 ## 9. Licensing and reuse
@@ -338,14 +338,14 @@ record's `preprint_doi` relationship — not attempted in this pass, **[NOT-VERI
 Authors choose from the OSF licence list. Distribution across all 323 deposits (S3, licence
 IDs resolved via `https://api.osf.io/v2/licenses/<id>/`):
 
-| Licence | Records |
-|---|---|
-| CC BY 4.0 | 180 |
-| CC BY-NC-ND 4.0 | 56 |
-| GNU LGPL 3.0 | 44 |
-| CC BY-SA 4.0 | 14 |
-| CC0 1.0 | 14 |
-| others (CC BY-NC, MIT, …) | ~15 |
+| Licence                   | Records |
+| ------------------------- | ------- |
+| CC BY 4.0                 | 180     |
+| CC BY-NC-ND 4.0           | 56      |
+| GNU LGPL 3.0              | 44      |
+| CC BY-SA 4.0              | 14      |
+| CC0 1.0                   | 14      |
+| others (CC BY-NC, MIT, …) | ~15     |
 
 Two things worth flagging. **CC BY is a bare majority (56%), not the norm** — 17% is
 CC BY-NC-ND, which forbids derivative works, so you cannot legally re-plot someone's ageing
@@ -362,14 +362,14 @@ of the metadata via the OSF API is unrestricted in practice.
   anything.
 - **Growth has flatlined** at ~20/year since 2021 (§3). A society preprint server with this
   little traffic is a candidate for quiet discontinuation; archive anything you rely on.
-- **It is not a hardware-design venue.** It is a *materials and electrochemistry* venue
+- **It is not a hardware-design venue.** It is a _materials and electrochemistry_ venue
   whose output happens to constrain hardware. You will find why your cell fades, not how to
   lay out the BMS.
 - **osf.io's 200-for-everything behaviour** (§8) has burned automated pipelines before;
   it is the single most important operational fact in this record.
 - **Mixed content types** — slide decks, posters, datasets, software — are policy, not
   accident (§4). Cite accordingly.
-- **The "no previously published articles" rule** (§4) means ECSarXiv is *not* a green-OA
+- **The "no previously published articles" rule** (§4) means ECSarXiv is _not_ a green-OA
   route for already-published ECS papers, unlike engrXiv which explicitly accepts those.
 - **OpenAlex records 17 works against a true 323** (§3).
 - **ECS's launch announcement and the identity of its moderators are not documented here**
@@ -378,14 +378,14 @@ of the metadata via the OSF API is unrestricted in practice.
 ## 11. Sources
 
 - **S1** — `https://www.electrochem.org/ecsarxiv` — ECS's own "About ECSarXiv" page,
-  including *Why another preprint service?*, *Benefits of ECSarXiv*, *Technical areas covered
-  by ECSarXiv* (the 13 Topical Interest Areas), *Posting policy* (quoted verbatim in §4), and
-  *Definition of ECSarXiv preprints*. Also the ECS divisional list. Retrieved 2026-09-01
+  including _Why another preprint service?_, _Benefits of ECSarXiv_, _Technical areas covered
+  by ECSarXiv_ (the 13 Topical Interest Areas), _Posting policy_ (quoted verbatim in §4), and
+  _Definition of ECSarXiv preprints_. Also the ECS divisional list. Retrieved 2026-09-01
   (browser UA required; the site returns full HTML). **[DOC]**
 - **S2** — OSF JSON:API provider record,
   `https://api.osf.io/v2/providers/preprints/ecsarxiv/` — `name: ECSarXiv`;
   `description: "a free preprint service for electrochemistry and solid state science and
-  technology"`; `domain: https://ecsarxiv.org/`; `reviews_workflow: pre-moderation`;
+technology"`; `domain: https://ecsarxiv.org/`; `reviews_workflow: pre-moderation`;
   `allow_submissions: true`; `example: t635x`; `email_support: support+ecsarxiv@osf.io`;
   `advisory_board` empty. Retrieved 2026-09-01. **[API]**
 - **S3** — OSF JSON:API preprint harvest,

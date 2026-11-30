@@ -5,19 +5,19 @@
 
 ## 1. The eleven pins you get
 
-| Silk | Arduino | GPIO | ADC | Default peripheral | Safe as plain GPIO? |
-|---|---|---:|---|---|---|
-| D0 | `D0`/`A0` | 1 | ADC1_CH0 | — | ✅ |
-| D1 | `D1`/`A1` | 2 | ADC1_CH1 | — | ✅ |
-| D2 | `D2`/`A2` | 3 | ADC1_CH2 | — | ⚠ **strapping** (JTAG source select) |
-| D3 | `D3`/`A3` | 4 | ADC1_CH3 | — | ✅ |
-| D4 | `D4`/`A4` | 5 | ADC1_CH4 | I²C **SDA** | ✅ if not using `Wire` |
-| D5 | `D5`/`A5` | 6 | ADC1_CH5 | I²C **SCL** | ✅ if not using `Wire` |
-| D6 | `D6`/`TX` | 43 | — | UART0 TX | ⚠ console by default |
-| D7 | `D7`/`RX` | 44 | — | UART0 RX | ⚠ console by default |
-| D8 | `D8`/`A8` | 7 | ADC1_CH6 | SPI **SCK** | ❌ **microSD** |
-| D9 | `D9`/`A9` | 8 | ADC1_CH7 | SPI **MISO** | ❌ **microSD** |
-| D10 | `D10`/`A10` | 9 | ADC1_CH8 | SPI **MOSI** | ❌ **microSD** |
+| Silk | Arduino     | GPIO | ADC      | Default peripheral | Safe as plain GPIO?                   |
+| ---- | ----------- | ---: | -------- | ------------------ | ------------------------------------- |
+| D0   | `D0`/`A0`   |    1 | ADC1_CH0 | —                  | ✅                                    |
+| D1   | `D1`/`A1`   |    2 | ADC1_CH1 | —                  | ✅                                    |
+| D2   | `D2`/`A2`   |    3 | ADC1_CH2 | —                  | ⚠ **strapping** (JTAG source select) |
+| D3   | `D3`/`A3`   |    4 | ADC1_CH3 | —                  | ✅                                    |
+| D4   | `D4`/`A4`   |    5 | ADC1_CH4 | I²C **SDA**        | ✅ if not using `Wire`                |
+| D5   | `D5`/`A5`   |    6 | ADC1_CH5 | I²C **SCL**        | ✅ if not using `Wire`                |
+| D6   | `D6`/`TX`   |   43 | —        | UART0 TX           | ⚠ console by default                 |
+| D7   | `D7`/`RX`   |   44 | —        | UART0 RX           | ⚠ console by default                 |
+| D8   | `D8`/`A8`   |    7 | ADC1_CH6 | SPI **SCK**        | ❌ **microSD**                        |
+| D9   | `D9`/`A9`   |    8 | ADC1_CH7 | SPI **MISO**       | ❌ **microSD**                        |
+| D10  | `D10`/`A10` |    9 | ADC1_CH8 | SPI **MOSI**       | ❌ **microSD**                        |
 
 Plus `3V3` (output, 600 mA rail), `GND`, and `5V` (`VBUS`, 0 V on battery).
 
@@ -25,13 +25,13 @@ Plus `3V3` (output, 600 mA rail), `GND`, and `5V` (`VBUS`, 0 V on battery).
 
 ## 2. Pins that do not exist for you
 
-| GPIO | Why |
-|---|---|
-| **33–37** | **In-package octal PSRAM.** No-connect on the PCB. Using them corrupts memory rather than erroring |
-| 26–32 | SPI flash / PSRAM interface |
-| 19, 20 | Native USB |
-| 10–18, 21, 38–42, 47, 48 | Consumed by the Sense daughterboard |
-| 45, 46 | Strapping pins, **no-connect** on this board (safely inert) |
+| GPIO                     | Why                                                                                                |
+| ------------------------ | -------------------------------------------------------------------------------------------------- |
+| **33–37**                | **In-package octal PSRAM.** No-connect on the PCB. Using them corrupts memory rather than erroring |
+| 26–32                    | SPI flash / PSRAM interface                                                                        |
+| 19, 20                   | Native USB                                                                                         |
+| 10–18, 21, 38–42, 47, 48 | Consumed by the Sense daughterboard                                                                |
+| 45, 46                   | Strapping pins, **no-connect** on this board (safely inert)                                        |
 
 GPIO33–37 deserve emphasis: configuring them raises **no error**. The failure appears as a cache-access panic or a crash the moment the camera allocates a framebuffer — far from the offending line. See [`../pinouts-and-buses.md` §7.5](../pinouts-and-buses.md#75-gpio33gpio37-do-not-exist-for-you).
 
@@ -64,16 +64,16 @@ ledcWrite(D0, 2048);
 
 `Wire` on **GPIO5 (SDA) / GPIO6 (SCL)**. **No devices are fitted on this bus** — it is genuinely free, and it is the best way to add peripherals given the pin scarcity, since many devices share two pins.
 
-⚠ The camera's SCCB bus is **GPIO39/40**, a *separate* bus. Scanning `Wire` will never find the camera.
+⚠ The camera's SCCB bus is **GPIO39/40**, a _separate_ bus. Scanning `Wire` will never find the camera.
 
 ## 6. Strapping pins
 
-| GPIO | Role | Exposed? | Risk |
-|---|---|---|---|
-| 0 | Boot mode | No (BOOT button) | Low |
-| **3** | JTAG source select | **Yes, as `D2`** | External pull-ups/downs affect debug routing |
-| 45 | VDD_SPI select | **No-connect** | None |
-| 46 | ROM message printing | **No-connect** | None |
+| GPIO  | Role                 | Exposed?         | Risk                                         |
+| ----- | -------------------- | ---------------- | -------------------------------------------- |
+| 0     | Boot mode            | No (BOOT button) | Low                                          |
+| **3** | JTAG source select   | **Yes, as `D2`** | External pull-ups/downs affect debug routing |
+| 45    | VDD_SPI select       | **No-connect**   | None                                         |
+| 46    | ROM message printing | **No-connect**   | None                                         |
 
 Seeed leaving 45/46 unconnected removes two classic ESP32-S3 footguns. Only `D2` needs care — avoid strong external pulls on it if you care about debugging, and prefer `D0`/`D1`/`D3` for anything with a pull-up.
 
@@ -87,5 +87,6 @@ Standard ESP32-S3 figures — **not board-specific measurements**:
 - The user LED (GPIO21) is **active-LOW** — and is also the SD chip-select. See [`microsd.md` §4](microsd.md#4-the-chip-select-collision).
 
 ## 8. Related
+
 - [`../pinouts-and-buses.md`](../pinouts-and-buses.md) · [`../resources-and-conflicts.md`](../resources-and-conflicts.md)
 - [ESP-IDF peripheral capabilities](../../../../guides/espressif/esp-idf-peripheral-capabilities.md) — S3 is `LEDC_LOW_SPEED_MODE` only

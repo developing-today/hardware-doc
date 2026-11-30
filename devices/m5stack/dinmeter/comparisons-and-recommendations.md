@@ -5,7 +5,7 @@ Applies to the DinMeter family (K134 / K134-V11); where the two differ it is not
 
 **Scope discipline.** Nothing below is called "equivalent" unless the interfaces, electrical
 behaviour and software requirements actually align for the stated workload. Where they do not,
-it says *partial substitute* and names what is missing. No benchmark comparison is offered,
+it says _partial substitute_ and names what is missing. No benchmark comparison is offered,
 because **no device in this comparison was benchmarked here** — see
 [`performance.md`](performance.md).
 
@@ -27,33 +27,33 @@ and no competitor in this comparison has either.
 The closest thing to a like-for-like "ESP32 knob" competitor documented in this repository:
 [`devices/waveshare/esp32-s3-knob-touch-lcd-1.8/`](../../waveshare/esp32-s3-knob-touch-lcd-1.8/README.md).
 
-| | **M5Stack DinMeter** (K134-V11) | **Waveshare ESP32-S3-Knob-Touch-LCD-1.8** (31623) |
-|---|---|---|
-| Price (2026-09-04) | **USD 24.50** | see the Waveshare record's market section |
-| Form factor | 53 × 30 × 32 mm rectangular, **1/32 DIN panel cutout 45 × 22.5 mm** | 66 mm diameter × 22 mm, **CNC-machined metal**, desktop puck |
-| Main MCU | ESP32-S3**FN8** — 8 MB flash, **no PSRAM** | ESP32-S3**R8** — **8 MB PSRAM** + 16 MB external W25Q128 flash |
-| Second MCU | none | **ESP32-U4WDH** — a whole second SoC, the board's only source of **Bluetooth Classic (BR/EDR)** |
-| Display | 1.14 in **135 × 240** SPI, ST7789V2/P3 | 1.8 in **360 × 360** round QSPI, ST77916/SH8601 |
-| Touch | **none** | CST816D capacitive |
-| Knob | **detented incremental quadrature encoder + push** | **two** Alps SSCM110100 *directional switches* — not conventional encoders, and each is readable only by its own MCU |
-| Audio out | magnetic buzzer only | PCM5100A stereo DAC → 3.5 mm line out |
-| Audio in | none | PDM microphone |
-| Haptics | none | DRV2605L + LRA |
-| Storage | none | microSD, 4-bit SDMMC |
-| **DC input** | **6 – 36 V** on a screw terminal | **5 V USB only** |
-| Battery | 1S Li-ion socket + TP4057 charger + power-path + boost, latched off at **38.4 µA** | optional 102035 LiPo; charger/power-path **not identified** in that record |
-| RTC | **BM8563, battery-backed, wakes the board from off** | **none** |
-| Expansion | **2 × Grove HY2.0** (I²C + GPIO), 5 V @ 220 mA each | 2 × PH1.27 10-pin headers, **exact pinout not published** |
-| USB | native USB-C on the module | USB-C where **plug orientation selects which MCU you talk to** |
-| Enclosure | plastic | **CNC metal** |
-| ESPHome | **no** | **yes** (that record has a dedicated ESPHome confirmation document) |
-| Community | ~13 GitHub projects, 1 Reddit post | materially larger |
+|                    | **M5Stack DinMeter** (K134-V11)                                                    | **Waveshare ESP32-S3-Knob-Touch-LCD-1.8** (31623)                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Price (2026-09-04) | **USD 24.50**                                                                      | see the Waveshare record's market section                                                                            |
+| Form factor        | 53 × 30 × 32 mm rectangular, **1/32 DIN panel cutout 45 × 22.5 mm**                | 66 mm diameter × 22 mm, **CNC-machined metal**, desktop puck                                                         |
+| Main MCU           | ESP32-S3**FN8** — 8 MB flash, **no PSRAM**                                         | ESP32-S3**R8** — **8 MB PSRAM** + 16 MB external W25Q128 flash                                                       |
+| Second MCU         | none                                                                               | **ESP32-U4WDH** — a whole second SoC, the board's only source of **Bluetooth Classic (BR/EDR)**                      |
+| Display            | 1.14 in **135 × 240** SPI, ST7789V2/P3                                             | 1.8 in **360 × 360** round QSPI, ST77916/SH8601                                                                      |
+| Touch              | **none**                                                                           | CST816D capacitive                                                                                                   |
+| Knob               | **detented incremental quadrature encoder + push**                                 | **two** Alps SSCM110100 _directional switches_ — not conventional encoders, and each is readable only by its own MCU |
+| Audio out          | magnetic buzzer only                                                               | PCM5100A stereo DAC → 3.5 mm line out                                                                                |
+| Audio in           | none                                                                               | PDM microphone                                                                                                       |
+| Haptics            | none                                                                               | DRV2605L + LRA                                                                                                       |
+| Storage            | none                                                                               | microSD, 4-bit SDMMC                                                                                                 |
+| **DC input**       | **6 – 36 V** on a screw terminal                                                   | **5 V USB only**                                                                                                     |
+| Battery            | 1S Li-ion socket + TP4057 charger + power-path + boost, latched off at **38.4 µA** | optional 102035 LiPo; charger/power-path **not identified** in that record                                           |
+| RTC                | **BM8563, battery-backed, wakes the board from off**                               | **none**                                                                                                             |
+| Expansion          | **2 × Grove HY2.0** (I²C + GPIO), 5 V @ 220 mA each                                | 2 × PH1.27 10-pin headers, **exact pinout not published**                                                            |
+| USB                | native USB-C on the module                                                         | USB-C where **plug orientation selects which MCU you talk to**                                                       |
+| Enclosure          | plastic                                                                            | **CNC metal**                                                                                                        |
+| ESPHome            | **no**                                                                             | **yes** (that record has a dedicated ESPHome confirmation document)                                                  |
+| Community          | ~13 GitHub projects, 1 Reddit post                                                 | materially larger                                                                                                    |
 
 ### What that table actually means
 
 **The Waveshare is a better knob. The DinMeter is a better instrument.**
 
-Choose the Waveshare when the device sits on a desk and the *interaction* is the point: 360 × 360
+Choose the Waveshare when the device sits on a desk and the _interaction_ is the point: 360 × 360
 round display, touch, haptics, audio in and out, Bluetooth Classic media control. It has 8 MB of
 PSRAM, so LVGL with a full framebuffer is comfortable. It looks and feels like a product.
 
@@ -77,21 +77,21 @@ v1.1's ST7789P3 has **no published datasheet at all**. Neither vendor is rigorou
 
 The DinMeter's own sibling, and the more instructive comparison — they share a software path.
 
-| | **DinMeter** (K134-V11) | **M5Dial v1.1** (K130-V11) |
-|---|---|---|
-| Price (2026-09-04) | **USD 24.50** | **USD 34.90** |
-| Shape | rectangular, panel-mount | round puck |
-| Display | 1.14 in 135 × 240 | 1.28 in 240 × 240 round |
-| Touch | none | **yes (FT3267)** |
-| Knob | encoder + push | encoder + push |
-| DC input | **6 – 36 V** | 5 V |
-| RTC | BM8563 | BM8563 |
-| Buzzer | yes | yes |
-| Grove ports | PORT.A + PORT.B | PORT.A + PORT.B |
-| Core module | Stamp-S3A | Stamp-S3 family |
-| M5Unified enum | `board_M5DinMeter` | `board_M5Dial` |
+|                    | **DinMeter** (K134-V11)  | **M5Dial v1.1** (K130-V11) |
+| ------------------ | ------------------------ | -------------------------- |
+| Price (2026-09-04) | **USD 24.50**            | **USD 34.90**              |
+| Shape              | rectangular, panel-mount | round puck                 |
+| Display            | 1.14 in 135 × 240        | 1.28 in 240 × 240 round    |
+| Touch              | none                     | **yes (FT3267)**           |
+| Knob               | encoder + push           | encoder + push             |
+| DC input           | **6 – 36 V**             | 5 V                        |
+| RTC                | BM8563                   | BM8563                     |
+| Buzzer             | yes                      | yes                        |
+| Grove ports        | PORT.A + PORT.B          | PORT.A + PORT.B            |
+| Core module        | Stamp-S3A                | Stamp-S3 family            |
+| M5Unified enum     | `board_M5DinMeter`       | `board_M5Dial`             |
 
-**They are the same board in two shells.** M5Unified handles them in the *same switch cases* for
+**They are the same board in two shells.** M5Unified handles them in the _same switch cases_ for
 button reading, buzzer configuration, power hold and I²C
 (`M5Unified.cpp:96, 159, 246, 282, 2398, 2921, 3502`), and the DinMeter's Arduino library is a
 literal copy of the M5Dial's — its header guard is still `#define M5DIAL_H` and its pin macros
@@ -109,17 +109,17 @@ are still named `DIAL_ENCODER_PIN_A/B`.
 
 The honest competitor for most hobby use.
 
-| | **DinMeter** (USD 24.50) | **DIY: ESP32-S3 board + EC11 + 1.14 in ST7789** |
-|---|---|---|
-| Parts cost | 24.50, one SKU | ≈ 6–12 for a generic S3 board + ≈ 1 encoder + ≈ 3–5 display ≈ **10–18** |
-| Time | zero | a weekend, plus a case |
-| 6–36 V input | included | + a 24 V buck module (≈ 1–3) and the board space for it |
-| Li-ion charge + power path + boost + latch | included, and the latch design is genuinely good | + a charger board, and you will not get 38.4 µA standby |
-| RTC + crystal + battery backup | included | + a DS3231/PCF8563 module |
-| Enclosure to a **standard panel cutout** | included | this is the part you cannot buy |
-| Certification / EMC | M5Stack's problem | yours |
-| Software | M5Unified + Espressif board def + vendor examples, all working | you write the board file |
-| Reproducibility across units | one SKU | you own the BOM forever |
+|                                            | **DinMeter** (USD 24.50)                                       | **DIY: ESP32-S3 board + EC11 + 1.14 in ST7789**                         |
+| ------------------------------------------ | -------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Parts cost                                 | 24.50, one SKU                                                 | ≈ 6–12 for a generic S3 board + ≈ 1 encoder + ≈ 3–5 display ≈ **10–18** |
+| Time                                       | zero                                                           | a weekend, plus a case                                                  |
+| 6–36 V input                               | included                                                       | + a 24 V buck module (≈ 1–3) and the board space for it                 |
+| Li-ion charge + power path + boost + latch | included, and the latch design is genuinely good               | + a charger board, and you will not get 38.4 µA standby                 |
+| RTC + crystal + battery backup             | included                                                       | + a DS3231/PCF8563 module                                               |
+| Enclosure to a **standard panel cutout**   | included                                                       | this is the part you cannot buy                                         |
+| Certification / EMC                        | M5Stack's problem                                              | yours                                                                   |
+| Software                                   | M5Unified + Espressif board def + vendor examples, all working | you write the board file                                                |
+| Reproducibility across units               | one SKU                                                        | you own the BOM forever                                                 |
 
 **Build it yourself when** it is a one-off on a bench, cost dominates, or you need something the
 DinMeter cannot do (PSRAM, a bigger screen, more GPIOs, a camera).
@@ -133,15 +133,15 @@ what you are paying for.
 
 ## 5. Alternatives by tier (2026-09-04, global pricing, hobbyist/prosumer)
 
-| Tier | Pick | Why | Watch out for |
-|---|---|---|---|
-| **Cheapest working knob UI** | Generic ESP32-S3 + EC11 + 1.14 in ST7789 | ≈ USD 10–18 | No case, no cutout, no RTC, no wide input |
-| **Panel-mount instrument, 12/24 V** | **DinMeter v1.1**, USD 24.50 | The only product in this list that fits a 1/32 DIN aperture and takes 36 V | No PSRAM, no touch, 0–40 °C, ~8 free GPIOs |
-| **Desktop knob, richest UI** | Waveshace ESP32-S3-Knob-Touch-LCD-1.8 | 360 × 360 round + touch + haptics + audio + PSRAM + Bluetooth Classic | Dual-MCU complexity; USB orientation selects the MCU; 5 V only |
-| **Round M5 knob with touch** | M5Dial v1.1, USD 34.90 | Same software as DinMeter, adds touch and a round 240 × 240 | +USD 10.40, 5 V only, no panel cutout |
-| **Battery-first Stamp project** | Bare **Stamp-S3A**, USD 7.50 | 6.84 µA sleep on `VIN_5V`; you supply the rest | You are designing a board; budget 0.6 A on 3.3 V, not 1 A |
-| **Home Assistant, no code** | Not this device | ESPHome supports neither DinMeter nor M5Dial out of the box | See [`projects-and-community.md`](projects-and-community.md) §1 |
-| **Industrial DIN-rail PLC-ish** | M5Stack StamPLC, USD 42.90 | DIN-*rail* (not panel-cutout), relays, CAN, RS485 | Different problem entirely — rail-mounted controller, not a panel head |
+| Tier                                | Pick                                     | Why                                                                        | Watch out for                                                          |
+| ----------------------------------- | ---------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **Cheapest working knob UI**        | Generic ESP32-S3 + EC11 + 1.14 in ST7789 | ≈ USD 10–18                                                                | No case, no cutout, no RTC, no wide input                              |
+| **Panel-mount instrument, 12/24 V** | **DinMeter v1.1**, USD 24.50             | The only product in this list that fits a 1/32 DIN aperture and takes 36 V | No PSRAM, no touch, 0–40 °C, ~8 free GPIOs                             |
+| **Desktop knob, richest UI**        | Waveshace ESP32-S3-Knob-Touch-LCD-1.8    | 360 × 360 round + touch + haptics + audio + PSRAM + Bluetooth Classic      | Dual-MCU complexity; USB orientation selects the MCU; 5 V only         |
+| **Round M5 knob with touch**        | M5Dial v1.1, USD 34.90                   | Same software as DinMeter, adds touch and a round 240 × 240                | +USD 10.40, 5 V only, no panel cutout                                  |
+| **Battery-first Stamp project**     | Bare **Stamp-S3A**, USD 7.50             | 6.84 µA sleep on `VIN_5V`; you supply the rest                             | You are designing a board; budget 0.6 A on 3.3 V, not 1 A              |
+| **Home Assistant, no code**         | Not this device                          | ESPHome supports neither DinMeter nor M5Dial out of the box                | See [`projects-and-community.md`](projects-and-community.md) §1        |
+| **Industrial DIN-rail PLC-ish**     | M5Stack StamPLC, USD 42.90               | DIN-_rail_ (not panel-cutout), relays, CAN, RS485                          | Different problem entirely — rail-mounted controller, not a panel head |
 
 ---
 
@@ -169,7 +169,7 @@ Mechanical detail: [`features/din-mounting-and-mechanical.md`](features/din-moun
 
 ---
 
-## 7. Who should *not* buy it
+## 7. Who should _not_ buy it
 
 - Anyone who needs **PSRAM** — a large LVGL framebuffer, a camera, a heavy TLS workload. There
   is none, on either revision.

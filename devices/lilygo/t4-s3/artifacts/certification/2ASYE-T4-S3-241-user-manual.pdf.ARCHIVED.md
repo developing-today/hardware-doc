@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t4-s3/artifacts/certification/2ASYE-T4-S3-241-user-manual.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t4-s3/artifacts/certification/2ASYE-T4-S3-241-user-manual.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 1,308,927 B (1.25 MiB) |
-| SHA-256 | `392e0deb78d4e31dbfe2159ccad86d02706b9faf9e0435224c6001e517a6cca0` |
-| FCC ID | **`2ASYE-T4-S3-241`** |
-| Exhibit type | **Users Manual** |
-| Exhibit title, as filed | User Manual |
-| FCC document id | 7140048 |
-| Upstream publication date | 2024-02-27 |
-| Grant date | 2024-02-27 |
-| Equipment class | T4-S3-2.41, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN) |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t4-s3/artifacts/certification/2ASYE-T4-S3-241-user-manual.pdf`                                                                                           |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t4-s3/artifacts/certification/2ASYE-T4-S3-241-user-manual.pdf`                                                      |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 1,308,927 B (1.25 MiB)                                                                                                                                                   |
+| SHA-256                   | `392e0deb78d4e31dbfe2159ccad86d02706b9faf9e0435224c6001e517a6cca0`                                                                                                       |
+| FCC ID                    | **`2ASYE-T4-S3-241`**                                                                                                                                                    |
+| Exhibit type              | **Users Manual**                                                                                                                                                         |
+| Exhibit title, as filed   | User Manual                                                                                                                                                              |
+| FCC document id           | 7140048                                                                                                                                                                  |
+| Upstream publication date | 2024-02-27                                                                                                                                                               |
+| Grant date                | 2024-02-27                                                                                                                                                               |
+| Equipment class           | T4-S3-2.41, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                 |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN)                                                                                                                              |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

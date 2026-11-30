@@ -11,12 +11,12 @@
 ## Availability — it is on sale
 
 **The 4C is a normal, purchasable Waveshare product.** Both variants are sold under **one listing**
-via a *Version Options* selector:
+via a _Version Options_ selector:
 
-| SKU | Variant | Saleable |
-|---|---|---|
-| 31523 | 3.4C — 3.4in, 800 × 800 | yes |
-| **31522** | **4C — 4in, 720 × 720** | **yes** |
+| SKU       | Variant                 | Saleable |
+| --------- | ----------------------- | -------- |
+| 31523     | 3.4C — 3.4in, 800 × 800 | yes      |
+| **31522** | **4C — 4in, 720 × 720** | **yes**  |
 
 Buy it at <https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.4c.htm> and select
 **"4inch Round Touch Display (720 × 720 pixels)"** under Version Options. The listing spans
@@ -63,17 +63,17 @@ apart from the display sentence. Rather than duplicate the table, see the
 
 ### What is actually different
 
-| Parameter | 4C | 3.4C |
-|---|---|---|
-| Panel diagonal | **4.0 in** | 3.4 in |
-| Active area | **720 × 720** | 800 × 800 |
-| Pixel density | **~255 ppi** (derived) | ~333 ppi (derived) |
-| JD9365 init reg `0x40` | **`0x04`** | `0x00` |
-| Controller, lanes, lane rate, porches | JD9365, 2 lane, 1500 Mbps, pw20/bp20/fp40 · pw4/bp12/fp24 | **identical** |
+| Parameter                             | 4C                                                        | 3.4C               |
+| ------------------------------------- | --------------------------------------------------------- | ------------------ |
+| Panel diagonal                        | **4.0 in**                                                | 3.4 in             |
+| Active area                           | **720 × 720**                                             | 800 × 800          |
+| Pixel density                         | **~255 ppi** (derived)                                    | ~333 ppi (derived) |
+| JD9365 init reg `0x40`                | **`0x04`**                                                | `0x00`             |
+| Controller, lanes, lane rate, porches | JD9365, 2 lane, 1500 Mbps, pw20/bp20/fp40 · pw4/bp12/fp24 | **identical**      |
 
 Pixel densities are **derived arithmetic**, not vendor figures: 720 ÷ (4.0 in) and 800 ÷ (3.4 in)
 along the diameter. They are included because they capture the real trade-off the user asked
-about — the 4C is the *larger, coarser* panel. Content designed pixel-exact for one will not
+about — the 4C is the _larger, coarser_ panel. Content designed pixel-exact for one will not
 transfer to the other.
 
 Everything else — porches, lane rate, reset and backlight GPIOs, I²C, I²S, amplifier enable — is
@@ -104,15 +104,15 @@ That default is a genuine trap for 4C owners: a stock build silently targets the
 
 All feature guides are shared with the 3.4C, since the hardware is otherwise identical:
 
-| Task | Guide |
-|---|---|
-| Drive the round display | [`features/display.md`](./features/display.md) |
-| Read touch input | [3.4C `features/touch.md`](../esp32-p4-wifi6-touch-lcd-3.4c/features/touch.md) |
-| Wi-Fi 6 / Bluetooth | [3.4C `features/wifi-and-bluetooth.md`](../esp32-p4-wifi6-touch-lcd-3.4c/features/wifi-and-bluetooth.md) |
-| Audio | [3.4C `features/audio.md`](../esp32-p4-wifi6-touch-lcd-3.4c/features/audio.md) |
-| Camera | [3.4C `features/camera.md`](../esp32-p4-wifi6-touch-lcd-3.4c/features/camera.md) |
-| microSD | [3.4C `features/storage.md`](../esp32-p4-wifi6-touch-lcd-3.4c/features/storage.md) |
-| Build and flash | [3.4C `development.md`](../esp32-p4-wifi6-touch-lcd-3.4c/development.md) |
+| Task                    | Guide                                                                                                    |
+| ----------------------- | -------------------------------------------------------------------------------------------------------- |
+| Drive the round display | [`features/display.md`](./features/display.md)                                                           |
+| Read touch input        | [3.4C `features/touch.md`](../esp32-p4-wifi6-touch-lcd-3.4c/features/touch.md)                           |
+| Wi-Fi 6 / Bluetooth     | [3.4C `features/wifi-and-bluetooth.md`](../esp32-p4-wifi6-touch-lcd-3.4c/features/wifi-and-bluetooth.md) |
+| Audio                   | [3.4C `features/audio.md`](../esp32-p4-wifi6-touch-lcd-3.4c/features/audio.md)                           |
+| Camera                  | [3.4C `features/camera.md`](../esp32-p4-wifi6-touch-lcd-3.4c/features/camera.md)                         |
+| microSD                 | [3.4C `features/storage.md`](../esp32-p4-wifi6-touch-lcd-3.4c/features/storage.md)                       |
+| Build and flash         | [3.4C `development.md`](../esp32-p4-wifi6-touch-lcd-3.4c/development.md)                                 |
 
 Only [`features/display.md`](./features/display.md) is maintained separately here, because the
 display is the only hardware difference.

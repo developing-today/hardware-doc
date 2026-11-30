@@ -2,13 +2,13 @@
 
 - **URL:** https://engrxiv.org/ (OAI base `https://engrxiv.org/oai`)
 - **Operator:** **Open Engineering Inc.** ("openENGR"), a US 501(c)(3) non-profit, which
-  also operates *The Journal of Open Engineering* (S1, S7). Directed since launch by
+  also operates _The Journal of Open Engineering_ (S1, S7). Directed since launch by
   **Devin R. Berg**, professor of mechanical engineering, University of Wisconsin–Stout
   (S1). Funded by the "Engineering Archive Membership Circle" — institutional/library
   subscriptions at **$500/year** (S3).
-- **Discipline scope:** *as advertised* — the broad spectrum of engineering disciplines
+- **Discipline scope:** _as advertised_ — the broad spectrum of engineering disciplines
   (civil, mechanical, electrical, aerospace, materials, chemical, engineering education).
-  *As actually used* — mechanical/civil/structural and applied-ML-in-engineering dominate;
+  _As actually used_ — mechanical/civil/structural and applied-ML-in-engineering dominate;
   electrical/electronic content exists but is thin (§2, §6).
 - **Launched:** **July 2016** (beta) (S1); earliest deposit dated **2016-07-27** (S5).
   **Status:** active.
@@ -29,7 +29,7 @@ indicate endorsement of content on engrXiv by Cornell University or arXiv" (S1).
 
 **The migration off OSF is confirmed and dated.** engrXiv originally ran on the Center for
 Open Science's OSF Preprints platform (its legacy DOIs still read
-`10.31224/osf.io/xjpcm`). The OSF provider record for `engrxiv` is *still live* and its
+`10.31224/osf.io/xjpcm`). The OSF provider record for `engrxiv` is _still live_ and its
 description field now reads, verbatim:
 
 > "The Engineering Archive will be closed to new preprint submissions temporarily and moved
@@ -40,11 +40,11 @@ OAI-PMH `earliestDatestamp` of **2022-01-21T14:36:57Z** (S5) — the moment the 
 corpus was written into the new database. The current site runs **Open Preprint Systems
 3.3.0.13** (from the `<meta name="generator">` tag, S2). The old OSF landing page
 `https://osf.io/preprints/engrxiv/` still returns HTTP 200 but is a redirect target of the
-`engrxiv.org` domain only in the API sense — the *domain* `engrxiv.org` now serves OPS
+`engrxiv.org` domain only in the API sense — the _domain_ `engrxiv.org` now serves OPS
 directly, not OSF (S2, S6).
 
 **Reason for the move: [NOT-VERIFIED] in the operator's own words.** I could not retrieve a
-statement from engrXiv explaining *why* they left OSF. The engrXiv blog index (S3) lists
+statement from engrXiv explaining _why_ they left OSF. The engrXiv blog index (S3) lists
 posts from 2024–2025 only; older posts announcing the move were not reachable in this pass.
 What is verifiable is that they moved to software they control (PKP OPS is open source and
 self-hostable) and away from a platform whose preprint service COS has since de-emphasised
@@ -61,21 +61,21 @@ OAI-PMH `ListSets` exposes exactly two sets — `engrxiv` (Engineering Archive) 
 enumerate. Authors "select their own categories from our subject taxonomy" and moderators
 check the choice is "plausible" (S1), but the taxonomy is not exposed via OAI.
 
-What *is* exposed is free-text `dc:subject` keywords. Harvesting all 5,871 records
+What _is_ exposed is free-text `dc:subject` keywords. Harvesting all 5,871 records
 (2026-09-01, S5), the most common author keywords are:
 
-| Keyword | Records | | Keyword | Records |
-|---|---|---|---|---|
-| machine learning | 211 | | sustainability | 35 |
-| deep learning | 97 | | uncertainty quantification | 35 |
-| artificial intelligence | 82 | | finite element analysis | 34 |
-| additive manufacturing | 81 | | reinforcement learning | 32 |
-| optimization | 53 | | internet of things | 32 |
-| 3D printing | 50 | | structural health monitoring | 32 |
-| simulation | 44 | | civil engineering | 31 |
-| CFD | 42 | | mechanical engineering | 30 |
-| renewable energy | 41 | | aerodynamics | 30 |
-| robotics | 39 | | biomechanics | 29 |
+| Keyword                 | Records |     | Keyword                      | Records |
+| ----------------------- | ------- | --- | ---------------------------- | ------- |
+| machine learning        | 211     |     | sustainability               | 35      |
+| deep learning           | 97      |     | uncertainty quantification   | 35      |
+| artificial intelligence | 82      |     | finite element analysis      | 34      |
+| additive manufacturing  | 81      |     | reinforcement learning       | 32      |
+| optimization            | 53      |     | internet of things           | 32      |
+| 3D printing             | 50      |     | structural health monitoring | 32      |
+| simulation              | 44      |     | civil engineering            | 31      |
+| CFD                     | 42      |     | mechanical engineering       | 30      |
+| renewable energy        | 41      |     | aerodynamics                 | 30      |
+| robotics                | 39      |     | biomechanics                 | 29      |
 
 **What the scope explicitly excludes** is as informative as what it includes. The stated
 moderation policy rejects (S1):
@@ -91,46 +91,46 @@ place by policy, not just by accident.
 
 ## 3. Size and growth
 
-| Measure | Value | Date | Source |
-|---|---|---|---|
-| OAI-PMH `completeListSize` (all records, live server) | **5,871** | 2026-09-01 | [API] S5 |
-| Crossref `prefixes/10.31224/works` total | 5,857 | 2026-09-01 | [API] S8 |
-| Preprints remaining on the legacy OSF provider | 2,033 | 2026-09-01 | [API] S6 |
-| OpenAlex source `EngrXiv (OSF Preprints)` `works_count` | **28** | 2026-09-01 | [API] S9 |
+| Measure                                                 | Value     | Date       | Source   |
+| ------------------------------------------------------- | --------- | ---------- | -------- |
+| OAI-PMH `completeListSize` (all records, live server)   | **5,871** | 2026-09-01 | [API] S5 |
+| Crossref `prefixes/10.31224/works` total                | 5,857     | 2026-09-01 | [API] S8 |
+| Preprints remaining on the legacy OSF provider          | 2,033     | 2026-09-01 | [API] S6 |
+| OpenAlex source `EngrXiv (OSF Preprints)` `works_count` | **28**    | 2026-09-01 | [API] S9 |
 
 **Record the conflicts rather than resolving them.**
 
-- *5,871 vs 5,857*: the Crossref `/prefixes/` endpoint filters by DOI-**owner** prefix, and
+- _5,871 vs 5,857_: the Crossref `/prefixes/` endpoint filters by DOI-**owner** prefix, and
   it returned some records with `10.31235/...` (SocArXiv) DOIs — both prefixes belong to
   Crossref member 15934, Center for Open Science (S8). Every one of the 5,871 identifiers in
   the OAI dump does start with `10.31224` (S5), so **5,871 is the number to use** and the
   Crossref prefix figure should not be quoted for engrXiv.
-- *2,033 on OSF*: this is the legacy corpus that COS still serves. It matches the pre-2022
+- _2,033 on OSF_: this is the legacy corpus that COS still serves. It matches the pre-2022
   OAI records almost exactly (2016–2021 sums to 2,063, S5) [INF]. Content was **copied**,
   not moved — both copies exist, with the same DOIs.
-- *OpenAlex 28*: OpenAlex's `EngrXiv (OSF Preprints)` source
+- _OpenAlex 28_: OpenAlex's `EngrXiv (OSF Preprints)` source
   (`https://openalex.org/S4306401210`) records 28 works. That is a catastrophic
   under-count, presumably because OpenAlex still models engrXiv as an OSF sub-provider and
   never picked up the OPS instance (S9). **Do not use OpenAlex to size or search engrXiv.**
 
 **Deposits by year** (from `dc:date` in the OAI harvest, S5):
 
-| 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 (to 09-01) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 38 | 112 | 227 | 409 | 657 | 620 | 447 | 497 | 635 | 1,151 | 1,078 |
+| 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025  | 2026 (to 09-01) |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ----- | --------------- |
+| 38   | 112  | 227  | 409  | 657  | 620  | 447  | 497  | 635  | 1,151 | 1,078           |
 
 **DOI syntax splits the corpus cleanly**: 2,111 records carry legacy
 `10.31224/osf.io/XXXXX` DOIs and 3,760 carry OPS-era `10.31224/NNNN` DOIs (S5). Both
 resolve (§8).
 
-**Scale check against arXiv.** engrXiv's *entire lifetime output* is 5,871 items. arXiv's
+**Scale check against arXiv.** engrXiv's _entire lifetime output_ is 5,871 items. arXiv's
 electrical-engineering-and-systems-science categories alone, queried the same day (S10):
 
-| arXiv category | Items |
-|---|---|
+| arXiv category                  | Items  |
+| ------------------------------- | ------ |
 | `eess.SY` (Systems and Control) | 47,937 |
-| `eess.SP` (Signal Processing) | 41,815 |
-| `cs.AR` (Hardware Architecture) | 8,932 |
+| `eess.SP` (Signal Processing)   | 41,815 |
+| `cs.AR` (Hardware Architecture) | 8,932  |
 
 **engrXiv is roughly one eighth the size of `eess.SY` alone, and smaller than `cs.AR`.**
 Be blunt about this: for electrical, electronic, signal-processing, control or
@@ -162,7 +162,7 @@ publishes a detailed, honest policy (S1, S4). Quoting the substance:
 
 engrXiv publishes a detailed **AI Policy** (S11) that is worth reading in full if you care
 about preprint hygiene anywhere. Acceptable LLM use: translation, literature search and
-idea organisation *with human supervision*, copy-editing, machine-assisted data analysis,
+idea organisation _with human supervision_, copy-editing, machine-assisted data analysis,
 dictation — all of which **must be disclosed**. Unacceptable: verbatim generated text, fake
 data, LLMs as co-authors or as "interviewees", fabricated information to mislead
 moderators, and "entire papers produced by AI generation with no human-generated components
@@ -173,10 +173,10 @@ including bullet-point lists and numbered paragraphs" (S11).
 
 **And they publish the consequences.** From the operator's own blog (S3):
 
-- 2025-08-26, *The challenge of AI slop for preprint servers*: submissions grew "from an
+- 2025-08-26, _The challenge of AI slop for preprint servers_: submissions grew "from an
   average of 60 submissions per month to closer to 200"; often from "so-called 'independent
   researchers' with no institutional affiliation… They may or may not be real people."
-- 2025-12-31, *Wrap of 2025*: posted preprints rose "to nearly 1200, up from about 640 in
+- 2025-12-31, _Wrap of 2025_: posted preprints rose "to nearly 1200, up from about 640 in
   2024"; "this has resulted in **roughly half of submissions being declined** as the
   moderation team has had to become more aggressive."
 
@@ -206,7 +206,7 @@ no scientometric study measuring engrXiv's publication rate.
    deposits from 2019.
 2. **No withdrawal.** Bad or plagiarised work stays up.
 3. **Author-chosen categories** with only a plausibility check.
-4. **Citation gaming** — the operator names this as the *historic* spam motive: "attempts
+4. **Citation gaming** — the operator names this as the _historic_ spam motive: "attempts
    to artificially exploit Google Scholar indexing to make one's academic profile look more
    prestigious than is deserved" (S3).
 
@@ -219,29 +219,29 @@ failure mode engrXiv's own policy tells you to look for.
 ## 6. What you actually find there — examples
 
 Titles verified present in the 2026-09-01 OAI harvest, with their DOIs (S5). This is a
-deliberately hardware-leaning selection; it is *not* representative of the corpus, which is
+deliberately hardware-leaning selection; it is _not_ representative of the corpus, which is
 mostly mechanical/civil.
 
-- *A Review of Tunable Inductors for Power Electronics: Techniques and Applications*,
+- _A Review of Tunable Inductors for Power Electronics: Techniques and Applications_,
   2024-06-30 — `10.31224/3786`
-- *Power Circuit AI: Designing Power Electronic Circuits for Motor Drives with Generative
-  Artificial Intelligence*, 2026-04-02 — `10.31224/6706`
-- *A Power and Area Efficient CMOS Bandgap Reference Circuit with an Integrated
-  Voltage-Reference Branch*, 2019-08-08 — `10.31224/osf.io/4x9g8`
-- *EMF Inspector: An Open-Source Physics-Based Electromagnetic Interference Estimation Tool
-  for KiCad*, 2026-06-01 — `10.31224/7226` — a genuinely useful open-hardware EDA artifact
-- *Dry Film Photoresist Application to a Printed Circuit Board (PCB) Using a Maskless
-  Photolithography Process*, 2020-07-28 — `10.31224/osf.io/27f49`
-- *Backscatter Ex-Nihilo: Single-component, Fully-passive Backscattering for
-  Microcontrollers*, 2020-10-09 — `10.31224/osf.io/p57sr`
-- *Modelling Gene-Protein-Reaction Associations on an FPGA*, 2019-06-03 —
+- _Power Circuit AI: Designing Power Electronic Circuits for Motor Drives with Generative
+  Artificial Intelligence_, 2026-04-02 — `10.31224/6706`
+- _A Power and Area Efficient CMOS Bandgap Reference Circuit with an Integrated
+  Voltage-Reference Branch_, 2019-08-08 — `10.31224/osf.io/4x9g8`
+- _EMF Inspector: An Open-Source Physics-Based Electromagnetic Interference Estimation Tool
+  for KiCad_, 2026-06-01 — `10.31224/7226` — a genuinely useful open-hardware EDA artifact
+- _Dry Film Photoresist Application to a Printed Circuit Board (PCB) Using a Maskless
+  Photolithography Process_, 2020-07-28 — `10.31224/osf.io/27f49`
+- _Backscatter Ex-Nihilo: Single-component, Fully-passive Backscattering for
+  Microcontrollers_, 2020-10-09 — `10.31224/osf.io/p57sr`
+- _Modelling Gene-Protein-Reaction Associations on an FPGA_, 2019-06-03 —
   `10.31224/osf.io/u48bc`
-- *Study of FPGA logic reconfiguration during operation*, 2022-10-20 — `10.31224/2632`
-- *Reinforcement Learning based Intelligent Semiconductor Manufacturing Applied to Laser
-  Annealing*, 2022-07-05 — `10.31224/2449`
-- *Understanding Stability of Low-Inertia Systems*, 2019-02-18 — `10.31224/osf.io/jwzrq` —
+- _Study of FPGA logic reconfiguration during operation_, 2022-10-20 — `10.31224/2632`
+- _Reinforcement Learning based Intelligent Semiconductor Manufacturing Applied to Laser
+  Annealing_, 2022-07-05 — `10.31224/2449`
+- _Understanding Stability of Low-Inertia Systems_, 2019-02-18 — `10.31224/osf.io/jwzrq` —
   grid-stability work, one of the more-cited electrical items (19 Crossref citations, S8)
-- *Fracture Toughness of Li\_xSi Alloys in Lithium Ion Battery*, 2019-04-15 —
+- _Fracture Toughness of Li_xSi Alloys in Lithium Ion Battery_, 2019-04-15 —
   `10.31224/osf.io/zqadm`
 
 **Hardware-adjacent keyword frequencies across all 5,871 titles** (S5), which is the
@@ -283,27 +283,27 @@ under a minute. Note the `dc:title` elements carry an `xml:lang` attribute — n
 
 **HTTP probes and the negative control** (2026-09-01, S2):
 
-| Path | Code | Bytes |
-|---|---|---|
-| `/` | 200 | 22,323 |
-| `/about` | 200 | 17,815 |
-| `/about/submissions` | 200 | 10,579 |
-| `/preprints` | 200 | 42,575 |
-| `/ai-policy` | 200 | 11,954 |
-| `/oai?verb=Identify` | 200 | 1,887 |
+| Path                                                         | Code    | Bytes  |
+| ------------------------------------------------------------ | ------- | ------ |
+| `/`                                                          | 200     | 22,323 |
+| `/about`                                                     | 200     | 17,815 |
+| `/about/submissions`                                         | 200     | 10,579 |
+| `/preprints`                                                 | 200     | 42,575 |
+| `/ai-policy`                                                 | 200     | 11,954 |
+| `/oai?verb=Identify`                                         | 200     | 1,887  |
 | **`/definitely-not-a-real-page-zzz9999`** (negative control) | **404** | **22** |
-| `/index/preprints` (plausible-looking but wrong) | 404 | 22 |
+| `/index/preprints` (plausible-looking but wrong)             | 404     | 22     |
 
 A 22-byte 404 body is unmistakable, so on this host HTTP status is trustworthy — unlike
 osf.io (see the ECSarXiv record) or techrxiv.org.
 
 **DOI resolution, both syntaxes, plus negative control** (S12):
 
-| Probe | Result |
-|---|---|
+| Probe                                            | Result                                                        |
+| ------------------------------------------------ | ------------------------------------------------------------- |
 | `https://doi.org/10.31224/osf.io/xjpcm` (legacy) | 302 → `https://engrxiv.org/index.php/engrxiv/preprint/view/1` |
-| `https://doi.org/10.31224/3786` (OPS-era) | 302 → `https://engrxiv.org/preprint/view/3786/version/5229` |
-| **`https://doi.org/10.31224/9999999999`** | **404** |
+| `https://doi.org/10.31224/3786` (OPS-era)        | 302 → `https://engrxiv.org/preprint/view/3786/version/5229`   |
+| **`https://doi.org/10.31224/9999999999`**        | **404**                                                       |
 
 Legacy OSF-issued DOIs survived the migration and now point at the OPS instance — a clean
 result, and better than most platform migrations manage.
@@ -319,14 +319,14 @@ show `publisher: Center for Open Science`, `member: 15934`, `group-title: engrXi
 Authors choose. Licence URLs recorded in Crossref for a 3,000-record sample of prefix
 `10.31224` (2026-09-01, S8):
 
-| Licence | Records in sample |
-|---|---|
-| CC BY 4.0 (two URL spellings combined) | 2,023 |
-| *(no licence recorded)* | 633 |
-| CC0 1.0 | 212 |
-| CC BY-NC 4.0 | 114 |
-| CC BY-NC-ND 4.0 | 11 |
-| CC BY-NC-SA 4.0 | 3 |
+| Licence                                | Records in sample |
+| -------------------------------------- | ----------------- |
+| CC BY 4.0 (two URL spellings combined) | 2,023             |
+| _(no licence recorded)_                | 633               |
+| CC0 1.0                                | 212               |
+| CC BY-NC 4.0                           | 114               |
+| CC BY-NC-ND 4.0                        | 11                |
+| CC BY-NC-SA 4.0                        | 3                 |
 
 ≈67% CC BY, but note that **21% of records carry no licence statement at all** [INF] — for
 those, you have no reuse permission beyond fair dealing, whatever the site's general tone.
@@ -363,9 +363,9 @@ endpoint is explicitly there for harvesting.
   `/about/editorialTeam`, `/preprints`, `/search/search`, `/ai-policy`, `/announcement`,
   `/index/preprints`, `/oai?verb=Identify`, and the negative control
   `/definitely-not-a-real-page-zzz9999`. Includes the `<meta name="generator"
-  content="Open Preprint Systems 3.3.0.13">` tag. Retrieved 2026-09-01. **[WEB]**
-- **S3** — `https://blog.engrxiv.org/` — posts *Wrap of 2025* (2025-12-31) and *The
-  challenge of AI slop for preprint servers* (2025-08-26). Retrieved 2026-09-01. **[DOC]** —
+content="Open Preprint Systems 3.3.0.13">` tag. Retrieved 2026-09-01. **[WEB]**
+- **S3** — `https://blog.engrxiv.org/` — posts _Wrap of 2025_ (2025-12-31) and _The
+  challenge of AI slop for preprint servers_ (2025-08-26). Retrieved 2026-09-01. **[DOC]** —
   supports the submission-rate figures, the ~50% decline rate, the $500 Membership Circle,
   and the citation-gaming remark.
 - **S4** — `https://engrxiv.org/about/submissions` (Submission Preparation Checklist,

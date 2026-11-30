@@ -33,12 +33,12 @@ Holding it is cheap and removes the question.
 
 ## Wake sources
 
-| Source | Pin | Works |
-|---|---|---|
-| `ext0` / `ext1` | GPIO0 (BOOT), GPIO14 | yes, both are RTC-capable |
-| Timer | — | yes |
-| Touch IRQ | GPIO16 | RTC-capable, **but** the controller is on the gated rail, so it cannot signal if you dropped `V3V` |
-| ULP | — | supported; `examples/ULP_ADC` and `examples/ULP_Count` exist in the repo and note they need *"arduino_esp32 version: 3.0.0-rc3"* — i.e. **a core newer than the 2.0.14 the rest of the repo pins**. That is an internal contradiction in LilyGO's own repo, recorded here |
+| Source          | Pin                  | Works                                                                                                                                                                                                                                                                     |
+| --------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ext0` / `ext1` | GPIO0 (BOOT), GPIO14 | yes, both are RTC-capable                                                                                                                                                                                                                                                 |
+| Timer           | —                    | yes                                                                                                                                                                                                                                                                       |
+| Touch IRQ       | GPIO16               | RTC-capable, **but** the controller is on the gated rail, so it cannot signal if you dropped `V3V`                                                                                                                                                                        |
+| ULP             | —                    | supported; `examples/ULP_ADC` and `examples/ULP_Count` exist in the repo and note they need _"arduino_esp32 version: 3.0.0-rc3"_ — i.e. **a core newer than the 2.0.14 the rest of the repo pins**. That is an internal contradiction in LilyGO's own repo, recorded here |
 
 ## The pins that go high in sleep
 
@@ -66,11 +66,11 @@ it is exactly what was not established. See
 
 ## Numbers we have, and their provenance
 
-| Figure | Board | Source | Applies here? |
-|---|---|---|---|
-| ~230 µA deep sleep, external GPIO0 wake | T-Display-S3 **AMOLED** | `LilyGo-AMOLED-Series/README.MD` @ `6d1dc00`, vendor table | **No.** Different display, different regulators, different charger. Quoted only for order of magnitude |
-| ~1.1 mA deep sleep, timer wake | T-Display AMOLED **Lite** | same table | No |
-| 90–230+ mA active at 240 MHz with Wi-Fi | AMOLED boards | same table | Roughly, since the SoC dominates |
+| Figure                                  | Board                     | Source                                                     | Applies here?                                                                                          |
+| --------------------------------------- | ------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| ~230 µA deep sleep, external GPIO0 wake | T-Display-S3 **AMOLED**   | `LilyGo-AMOLED-Series/README.MD` @ `6d1dc00`, vendor table | **No.** Different display, different regulators, different charger. Quoted only for order of magnitude |
+| ~1.1 mA deep sleep, timer wake          | T-Display AMOLED **Lite** | same table                                                 | No                                                                                                     |
+| 90–230+ mA active at 240 MHz with Wi-Fi | AMOLED boards             | same table                                                 | Roughly, since the SoC dominates                                                                       |
 
 **LilyGO publishes no deep-sleep figure for the base T-Display-S3.** Anyone quoting one is
 quoting a different board.

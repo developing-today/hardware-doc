@@ -10,13 +10,13 @@ Generated **2026-08-24** with [`../tools/diff_vendored_lib.py`](../../../../../t
 
 ## Findings
 
-| Vendored copy | Upstream | Files differing | Verdict | Patch |
-|---|---|---:|---|---|
-| `XIAO-ESP32S3-Geolocation/libraries/QuickDebug-master.zip` | [gmag11/QuickDebug](https://github.com/gmag11/QuickDebug) | 0 | **Identical to upstream master** | [`QuickDebug.patch`](QuickDebug.patch) |
-| `.../TJpg_Decoder-master.zip` | [Bodmer/TJpg_Decoder](https://github.com/Bodmer/TJpg_Decoder) | 3 | **Older upstream release, not a fork** | [`TJpg_Decoder.patch`](TJpg_Decoder.patch) |
-| `.../WifiLocation-master.zip` | [gmag11/WifiLocation](https://github.com/gmag11/WifiLocation) | 2 | **Older upstream release, not a fork — but functionally broken today** | [`WifiLocation.patch`](WifiLocation.patch) |
+| Vendored copy                                              | Upstream                                                      | Files differing | Verdict                                                                | Patch                                      |
+| ---------------------------------------------------------- | ------------------------------------------------------------- | --------------: | ---------------------------------------------------------------------- | ------------------------------------------ |
+| `XIAO-ESP32S3-Geolocation/libraries/QuickDebug-master.zip` | [gmag11/QuickDebug](https://github.com/gmag11/QuickDebug)     |               0 | **Identical to upstream master**                                       | [`QuickDebug.patch`](QuickDebug.patch)     |
+| `.../TJpg_Decoder-master.zip`                              | [Bodmer/TJpg_Decoder](https://github.com/Bodmer/TJpg_Decoder) |               3 | **Older upstream release, not a fork**                                 | [`TJpg_Decoder.patch`](TJpg_Decoder.patch) |
+| `.../WifiLocation-master.zip`                              | [gmag11/WifiLocation](https://github.com/gmag11/WifiLocation) |               2 | **Older upstream release, not a fork — but functionally broken today** | [`WifiLocation.patch`](WifiLocation.patch) |
 
-**None of the three is a patched fork.** All are plain upstream snapshots. That is the good outcome: nothing unique is at risk, and each could in principle be replaced by a package-manager dependency. They are nonetheless **retained in place** — together they are only ~352 KB, and reproducing an exact *historical* `master` snapshot (as opposed to a tagged release) is not straightforward, so keeping the bytes costs little and removes a reproducibility risk.
+**None of the three is a patched fork.** All are plain upstream snapshots. That is the good outcome: nothing unique is at risk, and each could in principle be replaced by a package-manager dependency. They are nonetheless **retained in place** — together they are only ~352 KB, and reproducing an exact _historical_ `master` snapshot (as opposed to a tagged release) is not straightforward, so keeping the bytes costs little and removes a reproducibility risk.
 
 ## What the diffs actually say
 
@@ -56,7 +56,7 @@ The vendored version embeds the **Baltimore CyberTrust Root**, whose certificate
 
 Consequence: **the vendored copy's HTTPS request to the geolocation endpoint fails certificate validation as of 2025-05-12 and will not recover.** Any build of the `XIAO-ESP32S3-Geolocation` example using the bundled library will report a TLS handshake failure rather than a location fix, and the symptom looks like a network or API-key problem rather than an expired trust anchor.
 
-**Fix:** replace the bundled `WifiLocation-master.zip` with current upstream, or apply the certificate hunk from [`WifiLocation.patch`](WifiLocation.patch) in reverse (the patch is oriented upstream → vendored, so applying it *forward* to the vendored tree brings it up to date):
+**Fix:** replace the bundled `WifiLocation-master.zip` with current upstream, or apply the certificate hunk from [`WifiLocation.patch`](WifiLocation.patch) in reverse (the patch is oriented upstream → vendored, so applying it _forward_ to the vendored tree brings it up to date):
 
 ```bash
 cd examples/selected/XIAO-ESP32S3-Geolocation/libraries
@@ -72,9 +72,9 @@ This is a good illustration of why vendored dependencies get audited rather than
 
 Because upstream `master` moves, the comparison above would not be reproducible from URLs alone. The exact upstream trees used are retained, pinned by commit:
 
-| File | Upstream @ commit |
-|---|---|
-| [`QuickDebug-upstream-4f4156c3.zip`](../../artifacts/upstream-libs/QuickDebug-upstream-4f4156c3.zip) | `gmag11/QuickDebug` @ `4f4156c3` |
+| File                                                                                                     | Upstream @ commit                  |
+| -------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| [`QuickDebug-upstream-4f4156c3.zip`](../../artifacts/upstream-libs/QuickDebug-upstream-4f4156c3.zip)     | `gmag11/QuickDebug` @ `4f4156c3`   |
 | [`TJpg_Decoder-upstream-71bfc260.zip`](../../artifacts/upstream-libs/TJpg_Decoder-upstream-71bfc260.zip) | `Bodmer/TJpg_Decoder` @ `71bfc260` |
 | [`WifiLocation-upstream-21c4ce7b.zip`](../../artifacts/upstream-libs/WifiLocation-upstream-21c4ce7b.zip) | `gmag11/WifiLocation` @ `21c4ce7b` |
 
@@ -107,13 +107,13 @@ Exit status is `0` when identical to upstream and `1` when it differs, so it is 
 
 Not every project vendors its dependencies; most pin them instead, which is preferable and needs no delta tracking:
 
-| Project | Mechanism | Pinning quality |
-|---|---|---|
-| `XIAO_Webcam` | ESP-IDF component manager, [`main/idf_component.yml`](../selected/XIAO_Webcam/main/idf_component.yml) | Weak — `espressif/usb_device_uvc: "=*"` and `esp32-camera: "=*"` accept any version |
-| `XIAO-ESP32S3-Sense_Retro_Camera` | PlatformIO `lib_deps` | Mixed — `ESPAsyncWebServer @ ^3.6.0` and `AsyncTCP @ ^3.3.2` are pinned; `LovyanGFX`, `esp32-camera`, `QRCode` float |
-| `Seeed_Arduino_SSCMA` | Arduino `library.properties` / `library.json` | Library itself, no vendored deps |
-| `esp32-birdnet-mic` | PlatformIO, plus a vendored **`esp-web-tools` 10.4.0** under `web-flasher/vendor/` | The vendored web tooling is a released, version-stamped distribution with its own `LICENSE` — archived with the rest of `web-flasher/`, see [`selected/esp32-birdnet-mic/web-flasher.ARCHIVED.md`](../selected/esp32-birdnet-mic/web-flasher.ARCHIVED.md) |
-| `XIAO-ESP32S3-Geolocation` | **Vendored zips** — the subject of this document | Frozen snapshots, no version metadata beyond `library.properties` |
+| Project                           | Mechanism                                                                                             | Pinning quality                                                                                                                                                                                                                                           |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `XIAO_Webcam`                     | ESP-IDF component manager, [`main/idf_component.yml`](../selected/XIAO_Webcam/main/idf_component.yml) | Weak — `espressif/usb_device_uvc: "=*"` and `esp32-camera: "=*"` accept any version                                                                                                                                                                       |
+| `XIAO-ESP32S3-Sense_Retro_Camera` | PlatformIO `lib_deps`                                                                                 | Mixed — `ESPAsyncWebServer @ ^3.6.0` and `AsyncTCP @ ^3.3.2` are pinned; `LovyanGFX`, `esp32-camera`, `QRCode` float                                                                                                                                      |
+| `Seeed_Arduino_SSCMA`             | Arduino `library.properties` / `library.json`                                                         | Library itself, no vendored deps                                                                                                                                                                                                                          |
+| `esp32-birdnet-mic`               | PlatformIO, plus a vendored **`esp-web-tools` 10.4.0** under `web-flasher/vendor/`                    | The vendored web tooling is a released, version-stamped distribution with its own `LICENSE` — archived with the rest of `web-flasher/`, see [`selected/esp32-birdnet-mic/web-flasher.ARCHIVED.md`](../selected/esp32-birdnet-mic/web-flasher.ARCHIVED.md) |
+| `XIAO-ESP32S3-Geolocation`        | **Vendored zips** — the subject of this document                                                      | Frozen snapshots, no version metadata beyond `library.properties`                                                                                                                                                                                         |
 
 The `"=*"` pins in `XIAO_Webcam` are worth flagging: that project builds against whatever `esp32-camera` the component registry serves on the day you build, which for a camera driver with an active API is a real reproducibility problem. If you build it, pin the versions yourself and record them.
 

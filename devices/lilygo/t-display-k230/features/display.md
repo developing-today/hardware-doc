@@ -1,17 +1,17 @@
 # Display — 4.1″ AMOLED, 568 × 1232
 
-**Question:** *How do I draw on the screen, control brightness, and stop the boot logo from
-fighting the kernel?*
+**Question:** _How do I draw on the screen, control brightness, and stop the boot logo from
+fighting the kernel?_
 
-| | |
-|---|---|
-| Panel driver IC | [Raydium RM69A10](../../../../components/raydium/rm69a10/README.md) |
-| SoC path | [K230](../../../../components/canaan/k230/README.md) **MIPI DSI**, 2-lane, video mode, **burst** |
-| Resolution | RGB **568 × 1232**, 4.1 inch |
-| Control pins | `GPIO22` reset · `GPIO25` enable |
-| Backlight | **DSI command**, not PWM |
-| Applicable revision | all SKUs `K256*`, `K277` |
-| Evidence | `reported-working` — LilyGO BSP; **not** hardware-verified here |
+|                     |                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------ |
+| Panel driver IC     | [Raydium RM69A10](../../../../components/raydium/rm69a10/README.md)                              |
+| SoC path            | [K230](../../../../components/canaan/k230/README.md) **MIPI DSI**, 2-lane, video mode, **burst** |
+| Resolution          | RGB **568 × 1232**, 4.1 inch                                                                     |
+| Control pins        | `GPIO22` reset · `GPIO25` enable                                                                 |
+| Backlight           | **DSI command**, not PWM                                                                         |
+| Applicable revision | all SKUs `K256*`, `K277`                                                                         |
+| Evidence            | `reported-working` — LilyGO BSP; **not** hardware-verified here                                  |
 
 ## Hardware path
 
@@ -36,7 +36,7 @@ four LilyGO patches, two of which are display-related:
 The panel is already up when Linux hands off to userspace. To draw:
 
 1. Open the DRM device and pick the connector the RM69A10 is on.
-2. **Use RGB565.** LilyGO: *"The validated LVGL path uses RGB565 for stable refresh."* XRGB8888
+2. **Use RGB565.** LilyGO: _"The validated LVGL path uses RGB565 for stable refresh."_ XRGB8888
    works (added by `0026-drm-canaan-vo-add-xrgb8888-format.patch`) but is not the validated path.
 3. For rotation, use the **GDMA** engine rather than CPU rotation —
    `0035-gdma-xrgb8888-rotation.patch` and the LVGL plane-rotation patch exist for exactly this.
@@ -52,13 +52,13 @@ inconsequential — unlike on an MCU-class part.
 
 ## Alternatives and decision table
 
-| Approach | When |
-|---|---|
-| **LVGL over DRM** (LilyGO's) | Default. Widgets, fonts, input integration all done. |
-| Raw DRM/KMS + your own drawing | You want full control or a different UI toolkit. |
-| Framebuffer (`/dev/fb0`) | `DRM_FBDEV_EMULATION`, `FB` and `FRAMEBUFFER_CONSOLE` are all enabled, so a legacy fbdev app works. Simplest, slowest. |
-| Console on the panel | `getty-tty1-rm69a10` in the rootfs overlay puts a login shell on the AMOLED with the `TER16x32` font. Genuinely useful for bring-up. |
-| **HDMI via LT9611** | Diagnostics only; requires the `-hdmi` device tree and gives up the AMOLED. |
+| Approach                       | When                                                                                                                                 |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **LVGL over DRM** (LilyGO's)   | Default. Widgets, fonts, input integration all done.                                                                                 |
+| Raw DRM/KMS + your own drawing | You want full control or a different UI toolkit.                                                                                     |
+| Framebuffer (`/dev/fb0`)       | `DRM_FBDEV_EMULATION`, `FB` and `FRAMEBUFFER_CONSOLE` are all enabled, so a legacy fbdev app works. Simplest, slowest.               |
+| Console on the panel           | `getty-tty1-rm69a10` in the rootfs overlay puts a login shell on the AMOLED with the `TER16x32` font. Genuinely useful for bring-up. |
+| **HDMI via LT9611**            | Diagnostics only; requires the `-hdmi` device tree and gives up the AMOLED.                                                          |
 
 ## Initialisation, teardown, handoff
 
@@ -77,15 +77,15 @@ it the panel does not come up reliably.
 
 ## Limits
 
-| Limit | Value | Class |
-|---|---|---|
-| DSI output count | **1** | silicon |
-| Max DSI resolution | 2 MP @ 60 fps | silicon |
-| Panel | 568 × 1232 fixed | board |
-| Validated colour format | RGB565 | framework/board (LilyGO's word) |
-| Refresh rate | not published | **unknown** |
-| Brightness range/steps | not published | **unknown** |
-| Measured frame rate | none published | **unmeasured** |
+| Limit                   | Value            | Class                           |
+| ----------------------- | ---------------- | ------------------------------- |
+| DSI output count        | **1**            | silicon                         |
+| Max DSI resolution      | 2 MP @ 60 fps    | silicon                         |
+| Panel                   | 568 × 1232 fixed | board                           |
+| Validated colour format | RGB565           | framework/board (LilyGO's word) |
+| Refresh rate            | not published    | **unknown**                     |
+| Brightness range/steps  | not published    | **unknown**                     |
+| Measured frame rate     | none published   | **unmeasured**                  |
 
 ## Pitfalls
 

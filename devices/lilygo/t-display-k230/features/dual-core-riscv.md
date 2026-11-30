@@ -1,16 +1,16 @@
 # The two RISC-V cores, RVV, and what "small core" means
 
-**Question:** *There are two cores with different capabilities — which is which, which one runs
-my code, and how do I use the vector unit?*
+**Question:** _There are two cores with different capabilities — which is which, which one runs
+my code, and how do I use the vector unit?_
 
-| | CPU 1 — "big core" | CPU 0 — "little/small core" |
-|---|---|---|
-| Clock | **1.6 GHz** | **800 MHz** |
-| ISA | RV64 + **RVV 1.0**, 128-bit VPU | **RV64GCB** — no vector |
-| L2 | 256 KB | 128 KB |
-| L1 | 32 KB I + 32 KB D | 32 KB I + 32 KB D |
-| MMU / FPU / PLIC (208 sources) / JTAG | yes | yes |
-| Canaan's intended OS | **RTOS** (RT-Smart) | **Linux** |
+|                                       | CPU 1 — "big core"              | CPU 0 — "little/small core" |
+| ------------------------------------- | ------------------------------- | --------------------------- |
+| Clock                                 | **1.6 GHz**                     | **800 MHz**                 |
+| ISA                                   | RV64 + **RVV 1.0**, 128-bit VPU | **RV64GCB** — no vector     |
+| L2                                    | 256 KB                          | 128 KB                      |
+| L1                                    | 32 KB I + 32 KB D               | 32 KB I + 32 KB D           |
+| MMU / FPU / PLIC (208 sources) / JTAG | yes                             | yes                         |
+| Canaan's intended OS                  | **RTOS** (RT-Smart)             | **Linux**                   |
 
 Both are **XuanTie C908** cores. Evidence: Canaan K230 datasheet and brief datasheet.
 
@@ -32,7 +32,7 @@ dual-OS SDK **two different operating systems** with an explicit IPC API
 (`K230_Inter_Processer_Communication_API_Reference`) and a `sharefs` mechanism. You do not
 schedule a Linux thread onto CPU1.
 
-## On *this board*, specifically
+## On _this board_, specifically
 
 LilyGO builds from **`kendryte/k230_linux_sdk`**, which is the **Linux-only** SDK. So the dual-OS
 arrangement above is not what this board ships. What exactly runs on CPU1 in the Linux-only
@@ -72,13 +72,13 @@ voltage — this is the PMIC's job, and the PMIC on this board is
 
 ## Limits
 
-| Limit | Value | Class |
-|---|---|---|
-| Vector length | 128-bit | silicon |
-| RVV version implemented | 1.0 | silicon |
-| RVV version the shipped toolchain targets | **0.10-compatible** | toolchain |
-| Cores | 2, no third | silicon |
-| CoreMark on this board | **built into the image, never published** | unmeasured |
+| Limit                                     | Value                                     | Class      |
+| ----------------------------------------- | ----------------------------------------- | ---------- |
+| Vector length                             | 128-bit                                   | silicon    |
+| RVV version implemented                   | 1.0                                       | silicon    |
+| RVV version the shipped toolchain targets | **0.10-compatible**                       | toolchain  |
+| Cores                                     | 2, no third                               | silicon    |
+| CoreMark on this board                    | **built into the image, never published** | unmeasured |
 
 ## Pitfalls
 

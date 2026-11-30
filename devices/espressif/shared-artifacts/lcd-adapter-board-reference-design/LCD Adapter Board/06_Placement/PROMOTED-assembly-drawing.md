@@ -3,26 +3,26 @@
 This file was **moved up** within this repository on **2026-08-24**. It was not archived and not
 deleted; it is still here, one directory tree higher and under a discoverable name.
 
-| Field | Value |
-|---|---|
-| Original relative path | `devices/espressif/shared-artifacts/lcd-adapter-board-reference-design/LCD Adapter Board/06_Placement/Assemble_ESP32-P4_HMI_SubBoard_V1.2_20240527.pdf` |
-| Moved to | `devices/espressif/shared-artifacts/lcd-subboard-assembly-drawing.pdf` |
-| Relative link | [`../../../lcd-subboard-assembly-drawing.pdf`](../../../lcd-subboard-assembly-drawing.pdf) |
-| What it is | The **assembly drawing** for the ESP32-P4 **HMI (LCD) adapter sub-board** — component outlines, reference designators and orientation marks for top and bottom, as used by the assembly house |
-| SHA-256 | `721e1b04cc39082b95a871fc669b331ed020d67f2e383609ac34f352ec822906` |
-| Size | **85,267 bytes** |
-| Version | Board revision **V1.2** |
-| Release / build date | **2024-05-27** (filename); ZIP member mtime `2024-05-28 01:30` |
-| Author / vendor | Espressif Systems |
-| License | **None stated.** Redistribution status `unknown` |
-| Upstream repo / commit | Not applicable — published only inside a ZIP on `dl.espressif.com` |
+| Field                  | Value                                                                                                                                                                                         |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original relative path | `devices/espressif/shared-artifacts/lcd-adapter-board-reference-design/LCD Adapter Board/06_Placement/Assemble_ESP32-P4_HMI_SubBoard_V1.2_20240527.pdf`                                       |
+| Moved to               | `devices/espressif/shared-artifacts/lcd-subboard-assembly-drawing.pdf`                                                                                                                        |
+| Relative link          | [`../../../lcd-subboard-assembly-drawing.pdf`](../../../lcd-subboard-assembly-drawing.pdf)                                                                                                    |
+| What it is             | The **assembly drawing** for the ESP32-P4 **HMI (LCD) adapter sub-board** — component outlines, reference designators and orientation marks for top and bottom, as used by the assembly house |
+| SHA-256                | `721e1b04cc39082b95a871fc669b331ed020d67f2e383609ac34f352ec822906`                                                                                                                            |
+| Size                   | **85,267 bytes**                                                                                                                                                                              |
+| Version                | Board revision **V1.2**                                                                                                                                                                       |
+| Release / build date   | **2024-05-27** (filename); ZIP member mtime `2024-05-28 01:30`                                                                                                                                |
+| Author / vendor        | Espressif Systems                                                                                                                                                                             |
+| License                | **None stated.** Redistribution status `unknown`                                                                                                                                              |
+| Upstream repo / commit | Not applicable — published only inside a ZIP on `dl.espressif.com`                                                                                                                            |
 
 ## Why it was promoted
 
 **Espressif does not publish this file standalone.** The HMI sub-board schematic and PCB-layout
 PDFs have their own `dl.espressif.com/dl/schematics/…` URLs and are already mirrored at the top
 of `shared-artifacts/` as `lcd-subboard-schematics.pdf` and `lcd-subboard-pcb-layout.pdf`. The
-assembly drawing has no such URL — it exists *only* inside
+assembly drawing has no such URL — it exists _only_ inside
 `lcd-adapter-board-reference-design.zip`. Left here it was effectively invisible: five directory
 levels deep, inside a tree that had never been extracted until 2026-08-24.
 

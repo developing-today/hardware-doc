@@ -18,8 +18,21 @@
       "release_or_tag": null,
       "device_revision": "ESP32S3_X4_CLA (revision string ESP32S3_X4R2_CLA)",
       "toolchain": "PlatformIO + Arduino-ESP32; exact version not pinned in the sample ini",
-      "features_exercised": ["display SSD1677/UC8179/UC8279", "SDMMC", "BM8563 RTC", "CW2017 gauge", "QMI8658 IMU", "7 discrete buttons", "deep sleep"],
-      "dependencies": ["FREEINK_DRIVER_SSD1677", "FREEINK_DRIVER_UC8179", "FREEINK_DRIVER_UC8279_X4", "USE_BLOCK_DEVICE_INTERFACE=1"],
+      "features_exercised": [
+        "display SSD1677/UC8179/UC8279",
+        "SDMMC",
+        "BM8563 RTC",
+        "CW2017 gauge",
+        "QMI8658 IMU",
+        "7 discrete buttons",
+        "deep sleep"
+      ],
+      "dependencies": [
+        "FREEINK_DRIVER_SSD1677",
+        "FREEINK_DRIVER_UC8179",
+        "FREEINK_DRIVER_UC8279_X4",
+        "USE_BLOCK_DEVICE_INTERFACE=1"
+      ],
       "license": "MIT",
       "license_evidence": "repository LICENSE",
       "build_status": "not-tested",
@@ -42,7 +55,14 @@
       "release_or_tag": null,
       "device_revision": "X4 Classic / X4 v2",
       "toolchain": "ESP-IDF, CMakePresets.json in repo",
-      "features_exercised": ["display", "8 buttons", "CW2017", "SDMMC", "BLE keyboard", "dual-OTA partition table"],
+      "features_exercised": [
+        "display",
+        "8 buttons",
+        "CW2017",
+        "SDMMC",
+        "BLE keyboard",
+        "dual-OTA partition table"
+      ],
       "dependencies": ["esp-idf", "LVGL", "vendored FastEPD"],
       "license": "MIT",
       "license_evidence": "repository LICENSE",
@@ -65,7 +85,13 @@
       "last_activity": "2026-09-11",
       "device_revision": "X4 Classic",
       "toolchain": "PlatformIO",
-      "features_exercised": ["display", "buttons", "SDMMC", "sleep screen", "OTA"],
+      "features_exercised": [
+        "display",
+        "buttons",
+        "SDMMC",
+        "sleep screen",
+        "OTA"
+      ],
       "license": "see upstream",
       "license_evidence": "not re-verified this pass",
       "build_status": "not-tested",

@@ -12,8 +12,8 @@ slug: /xiao_esp32s3_sense_filesystem
 last_update:
   date: 08/06/2026
   author: Priyanshu Roy
-createdAt: '2022-11-15'
-updatedAt: '2026-08-06'
+createdAt: "2022-11-15"
+updatedAt: "2026-08-06"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_sense_filesystem/
 ---
 

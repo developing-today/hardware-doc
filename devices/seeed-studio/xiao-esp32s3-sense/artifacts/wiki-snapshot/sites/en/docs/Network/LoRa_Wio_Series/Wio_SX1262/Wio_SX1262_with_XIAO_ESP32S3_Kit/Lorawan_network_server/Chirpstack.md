@@ -7,8 +7,8 @@ sidebar_position: 2
 last_update:
   date: 10/17/2024
   author: Evelyn Chen
-createdAt: '2024-10-17'
-updatedAt: '2025-09-04'
+createdAt: "2024-10-17"
+updatedAt: "2025-09-04"
 url: https://wiki.seeedstudio.com/wio_sx1262_xiao_esp32s3_LNS_Chirpstack/
 ---
 
@@ -37,6 +37,7 @@ You should see the ChirpStack login page.
 ## Add Device Profile
 
 Add device profiles under Tenant:
+
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/45.png" alt="pir" width={600} height="auto" /></p>
 
 ## Add LaRaWAN Gateway

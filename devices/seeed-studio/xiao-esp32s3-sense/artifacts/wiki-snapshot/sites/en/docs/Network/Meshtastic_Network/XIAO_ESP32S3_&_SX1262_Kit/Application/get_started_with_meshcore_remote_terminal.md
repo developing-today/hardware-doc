@@ -14,10 +14,11 @@ sidebar_position: 4
 last_update:
   date: 4/20/2026
   author: Michelle Huang
-createdAt: '2026-04-20'
-updatedAt: '2026-07-31'
+createdAt: "2026-04-20"
+updatedAt: "2026-07-31"
 url: https://wiki.seeedstudio.com/get_started_with_meshcore_remote_terminal/
 ---
+
 This wiki will introduce [Remote Terminal for MeshCore](https://github.com/jkingsman/Remote-Terminal-for-MeshCore) (RemoteTerm) to provide an interface for [MeshCore](https://meshcore.io/) devices to transmit messages. This tutorial provides a fundamental setup for running RemoteTerm on a Raspberry Pi using the [Seeed XIAO ESP32S3 & SX1262 Kit](https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html) as a companion radio and [Raspberry Pi Zero 2W](https://www.seeedstudio.com/Raspberry-Pi-Zero-2-W-p-5197.html) for a compact, all-in-one MeshCore solution for power users!
 
 ## Introduction for RemoteTerm
@@ -67,7 +68,7 @@ Beside the main hardware, here are the neccessary accessories:
 - 16GB or larger MicroSD card
 - USB Micro to USB-C cable (to connect the radio)
 - USB Micro to USB-A or USB-C (to power the Raspberry Pi)
--  Reliable power source for the Raspberry Pi (5V 2.5A recommended)
+- Reliable power source for the Raspberry Pi (5V 2.5A recommended)
 
 ### Radio Setup
 
@@ -78,7 +79,7 @@ Beside the main hardware, here are the neccessary accessories:
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/Firmware.png" style={{width:900, height:'auto'}}/></div>
 
 :::tip
- This tutorial instructs you to set up a serial companion. TCP and Bluetooth companions are supported by RemoteTerm, but are slightly more complicated to set up.
+This tutorial instructs you to set up a serial companion. TCP and Bluetooth companions are supported by RemoteTerm, but are slightly more complicated to set up.
 :::
 
 ### Pi Setup
@@ -90,10 +91,12 @@ Beside the main hardware, here are the neccessary accessories:
 
 :::warning
 ensuring the ESP32 LoRa Mesh node is connected to the `USB`, not the `POWER` port
+
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/USB.png" style={{width:900, height:'auto'}}/></div>
 :::
 
 A complete installation (with right angle adapter) may look like this:
+
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/HardwareInstallation.png" style={{width:500, height:'auto'}}/></div>
 
 - Connect power to the Pi `POWER` port
@@ -104,26 +107,28 @@ A complete installation (with right angle adapter) may look like this:
 - Open an SSH session to the Raspberry Pi
 - Validate that the radio appears. `find /dev/serial/by-id -maxdepth 1 -type l -print | sort` should show a listing like `/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_XX:XX:XX:XX:XX:XX-if00`
 - Update and upgrade
-    ```bash
-    sudo apt update                        # update package repositories
-    sudo apt upgrade -y                    # upgrade packages
-    sudo apt-get install -y git            # install git
-    curl -fsSL https://get.docker.com | sh # install docker
-    ```
+  ```bash
+  sudo apt update                        # update package repositories
+  sudo apt upgrade -y                    # upgrade packages
+  sudo apt-get install -y git            # install git
+  curl -fsSL https://get.docker.com | sh # install docker
+  ```
 - Clone & Launch
-    ```bash
-    git clone https://github.com/jkingsman/Remote-Terminal-for-MeshCore.git
-    cd Remote-Terminal-for-MeshCore/
 
-    # configure the docker setup
-    ./scripts/setup/install_docker.sh
-    ```
+  ```bash
+  git clone https://github.com/jkingsman/Remote-Terminal-for-MeshCore.git
+  cd Remote-Terminal-for-MeshCore/
+
+  # configure the docker setup
+  ./scripts/setup/install_docker.sh
+  ```
 
 #### Configuration Option Walkthrough
 
 The [README](https://github.com/jkingsman/Remote-Terminal-for-MeshCore/blob/main/README.md) and [blog](https://jacksbrain.com/2026/04/meshcore-management-remoteterm-seeed-xiao-esp32s2-sx1262/) provide more detailed setup instructions
 
 ### Booting the Server
+
 #### Configuration
 
 After you've configured your dockerfile via the setup script, run
@@ -167,7 +172,8 @@ This is optional and recommended only for radios that will be used away from you
   # grab the UUID of the Hotspot connection
   sudo nmcli connection modify <hotspot UUID> connection.autoconnect yes connection.autoconnect-priority 100
   ```
-:::
+
+  :::
 
 ## Getting Started with RemoteTerm
 
@@ -179,14 +185,14 @@ The main RemoteTerm screen shows a list of known channels, repeaters, and room s
 
 Above the contact list are a set of tools:
 
-|General Item          |Function|
-|---------------|-------------------------|
-|Packet Feed   |A display of raw, incoming packets as they arrive|
-|Node Map      |Visualize node location|
-|Mesh Visualizer|A customizable 3D representation of nodes and traffic in real-time|
-|Trace          |Run multi-hop traces between repeaters for signal strength information|
-|Message Search |Search channel and message history for words or phrases|
-|Channel Finder |Channel finder findS channel names for heard-but-not decrypted packets|
+| General Item    | Function                                                               |
+| --------------- | ---------------------------------------------------------------------- |
+| Packet Feed     | A display of raw, incoming packets as they arrive                      |
+| Node Map        | Visualize node location                                                |
+| Mesh Visualizer | A customizable 3D representation of nodes and traffic in real-time     |
+| Trace           | Run multi-hop traces between repeaters for signal strength information |
+| Message Search  | Search channel and message history for words or phrases                |
+| Channel Finder  | Channel finder findS channel names for heard-but-not decrypted packets |
 
 ### Messaging (Chanels)
 
@@ -200,14 +206,14 @@ When a channel is selected, the screen will look something like this:
 
 In the status bar:
 
-|Icon|Function|
-|---------------|---------------|
-|<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/bell.png" style={{width:50, height:'auto'}}/></div>|Configures notifications, either as desktop notifications (which require the browser to be open) or Web Push (which can deliver even when the browser is closed). These require a trusted HTTPS context (the snakeoil certificates available from the installer may or may not be sufficient to allow notifications, depending on your operating system and browser)|
-|<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/earth.png" style={{width:50, height:'auto'}}/></div>|Enables regional routing overrides, which limit the radio's regional scope when it sends messages only in this channel. Users with corresponding or different region settings will be able to see or auto-ignore your messages, respectively|
-|<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/chevrons-left-right.png" style={{width:50, height:'auto'}}/></div>|Allows for per-channel hop width overrides separate from your radio default|
-|<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/star.png" style={{width:50, height:'auto'}}/></div>|Adds or removes a channel to your favorites|
-|<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/trash-2.png" style={{width:50, height:'auto'}}/></div>|Deletes the channel, but retains historical messages if you choose to add it back later|
-|Room Key|Provides the MeshCore key for the given room|
+| Icon                                                                                                                                                                               | Function                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/bell.png" style={{width:50, height:'auto'}}/></div>                | Configures notifications, either as desktop notifications (which require the browser to be open) or Web Push (which can deliver even when the browser is closed). These require a trusted HTTPS context (the snakeoil certificates available from the installer may or may not be sufficient to allow notifications, depending on your operating system and browser) |
+| <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/earth.png" style={{width:50, height:'auto'}}/></div>               | Enables regional routing overrides, which limit the radio's regional scope when it sends messages only in this channel. Users with corresponding or different region settings will be able to see or auto-ignore your messages, respectively                                                                                                                         |
+| <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/chevrons-left-right.png" style={{width:50, height:'auto'}}/></div> | Allows for per-channel hop width overrides separate from your radio default                                                                                                                                                                                                                                                                                          |
+| <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/star.png" style={{width:50, height:'auto'}}/></div>                | Adds or removes a channel to your favorites                                                                                                                                                                                                                                                                                                                          |
+| <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/trash-2.png" style={{width:50, height:'auto'}}/></div>             | Deletes the channel, but retains historical messages if you choose to add it back later                                                                                                                                                                                                                                                                              |
+| Room Key                                                                                                                                                                           | Provides the MeshCore key for the given room                                                                                                                                                                                                                                                                                                                         |
 
 In the upper left corner is the channel name with an info icon; you can click this to see information about the channel, like how active it is, who is sending messages, and its key (which you can also see by clicking the "Show key" text in the top status bar):
 
@@ -217,14 +223,14 @@ In the upper left corner is the channel name with an info icon; you can click th
 
 Sending direct messages works similarly to channel messages, with a few different options.
 
-|Icon|Function|
-|---------------|---------------|
-|<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/route.png" style={{width:50, height:'auto'}}/></div>|Sends a routed probe to the contact to discover a more ideal routing path for messages to follow|
-|<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/trace.png" style={{width:50, height:'auto'}}/></div>|Sends a direct trace to the contact, with remote and local SNR data|
-|<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/bell.png" style={{width:50, height:'auto'}}/></div>|Configures notifications, either as desktop notifications (which require the browser to be open) or Web Push (which can deliver even when the browser is closed). These require a trusted HTTPS context (the snakeoil certificates available from the installer may or may not be sufficient to allow notifications, depending on your operating system and browser)|
-|<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/star.png" style={{width:50, height:'auto'}}/></div>|Adds or removes a contact to your favorites|
-|<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/trash-2.png" style={{width:50, height:'auto'}}/></div>|Deletes the covnersation, but retains historical messages if you choose to add it back later|
-|Contact Key|Provides the MeshCore key for the given contact and information about when they were last heard (advert, message, etc.), and the method (direct, or what path the packet took)|
+| Icon                                                                                                                                                                   | Function                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/route.png" style={{width:50, height:'auto'}}/></div>   | Sends a routed probe to the contact to discover a more ideal routing path for messages to follow                                                                                                                                                                                                                                                                     |
+| <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/trace.png" style={{width:50, height:'auto'}}/></div>   | Sends a direct trace to the contact, with remote and local SNR data                                                                                                                                                                                                                                                                                                  |
+| <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/bell.png" style={{width:50, height:'auto'}}/></div>    | Configures notifications, either as desktop notifications (which require the browser to be open) or Web Push (which can deliver even when the browser is closed). These require a trusted HTTPS context (the snakeoil certificates available from the installer may or may not be sufficient to allow notifications, depending on your operating system and browser) |
+| <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/star.png" style={{width:50, height:'auto'}}/></div>    | Adds or removes a contact to your favorites                                                                                                                                                                                                                                                                                                                          |
+| <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/trash-2.png" style={{width:50, height:'auto'}}/></div> | Deletes the covnersation, but retains historical messages if you choose to add it back later                                                                                                                                                                                                                                                                         |
+| Contact Key                                                                                                                                                            | Provides the MeshCore key for the given contact and information about when they were last heard (advert, message, etc.), and the method (direct, or what path the packet took)                                                                                                                                                                                       |
 
 Similarly to channels, you can click the info icon or the name in the top bar of a selected contact to see analytics for the contact
 
@@ -243,12 +249,12 @@ RemoteTerm shines in providing rich integrations for automated systems. Integrat
 
 ### Set Up for Community Mesh Mapping
 
-Showing MeshCore nodes location, messages flowing patterns and connectivity breakdowns, etc. — can be helpful to the community in buiding the MeshCore network. To provide this debug view, community aggregators ingest a feed of raw packets from *observers*.
+Showing MeshCore nodes location, messages flowing patterns and connectivity breakdowns, etc. — can be helpful to the community in buiding the MeshCore network. To provide this debug view, community aggregators ingest a feed of raw packets from _observers_.
 
 RemoteTerm makes it easy to use the same radio you use to send and receive messages to contribute to these community mapping and visibility efforts as an observer node.
 
 :::warning
-MeshCore does *not* allow for messages to enter the mesh via MQTT nodes; the community observability efforts are read-only.
+MeshCore does _not_ allow for messages to enter the mesh via MQTT nodes; the community observability efforts are read-only.
 :::
 
 There are many community observer platforms, but [LetsMesh](https://analyzer.letsmesh.net/) is one of the more popular, and that's what we'll set up.
@@ -263,12 +269,13 @@ There are many community observer platforms, but [LetsMesh](https://analyzer.let
 6. Click "Save as Enabled".
 
 You should see a green dot and a "Connected" status; a healthy integration should look like this:
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/healthy_integration.png" style={{width:900, height:'auto'}}/></div>
 
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/healthy_integration.png" style={{width:900, height:'auto'}}/></div>
 
 If you instead see an amber dot, click the "ⓘ" symbol by the Edit button to see the error.
 
 Now, navigate to this [link](https://analyzer.letsmesh.net/my-nodes). Within about 15 minutes, you should see your radio appear green there, and your own telemetry and packets being forwarded to LetsMesh!
+
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/healthy_letsmesh.png" style={{width:400, height:'auto'}}/></div>
 
 ### Bot
@@ -276,7 +283,7 @@ Now, navigate to this [link](https://analyzer.letsmesh.net/my-nodes). Within abo
 RemoteTerm provides an interface to program your own bots. Bots consist of simple Python code that is run whenever a message is received from a contact or channel.
 
 :::warning
-Bots generate automated traffic in response to other messages. This means it is *your* responsibility to ensure that bots are carefully written to prevent flooding the mesh or infinitely looping.
+Bots generate automated traffic in response to other messages. This means it is _your_ responsibility to ensure that bots are carefully written to prevent flooding the mesh or infinitely looping.
 :::
 
 #### Set Up a Simple Dice Rolling Bot
@@ -320,6 +327,7 @@ def bot(**kwargs) -> str | list[str] | None:
 6. Click "Save as Enabled".
 
 Using another radio, navigate to the **#bot** room and request a dice roll (e.g. "3d6"). The output should look something like this:
+
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/dice_bot_in_action.png" style={{width:900, height:'auto'}}/></div>
 
 If you don't see the response as expected, you can check the server logs from your Docker container to see if there is an error reported when the Python code is executed.
@@ -364,6 +372,7 @@ def bot(**kwargs) -> str | list[str] | None:
 ### Forward MeshCore Channel Messages to Discord
 
 [Apprise](https://appriseit.com/) is a flexible notification service supported by RemoteTerm. Apprise lets you choose one or many of hundreds of notification services to send channel or direct messages to, from Discord to Telegram to SMS, email, and much more.
+
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/Aprise.png" style={{width:900, height:'auto'}}/></div>
 
 As an example, we'll use Apprise to forward all messages in a particular MeshCore channel to Discord via RemoteTerm.
@@ -384,6 +393,7 @@ As an example, we'll use Apprise to forward all messages in a particular MeshCor
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/discord_configured.png" style={{width:900, height:'auto'}}/></div>
 
 Once enabled, you should see messages begin to flow! If you have trouble or don't see messages you expect, check the server logs for any reported errors, or try enabling all channels to ensure that at least the RemoteTerm ↔ Discord linkage is working.
+
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/discord_integration_working.png" style={{width:900, height:'auto'}}/></div>
 
 ### Integrate RemoteTerm with Home Assistant
@@ -391,10 +401,12 @@ Once enabled, you should see messages begin to flow! If you have trouble or don'
 [Home Assistant](https://www.home-assistant.io/) provides a framework for simple-to-use, powerful home automation. RemoteTerm offers integration with Home Assistant via the built-in MQTT integration. With this integration, you can trigger automations based on messages, monitor repeaters and local radio telemetry, and track contacts via GPS in their advertisements.
 
 In order to take advantage of repeater telemetry tracking, you will need to enroll the desired repeaters in automatic telemetry fetch. Once enrolled, RemoteTerm will request telemetry at a configurable interval, retaining historical values and making up-to-date values visible in Home Assistant.
+
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/enrolled_repeater.png" style={{width:900, height:'auto'}}/></div>
 
 :::tip
 Automated repeater telemetry fetch has a customizable interval; you may choose a frequency ranging from once hourly to once daily, with the restriction that automated fetches may not exceed 24 in one 24-hour period.
+
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/repeatertelemetryintervalcustomization.png" style={{width:900, height:'auto'}}/></div>
 
 :::
@@ -410,22 +422,24 @@ Once you have configured your tracked repeaters as desired and MQTT Discovery is
 7. Choose the message scope for triggers within Home Assistant.
 8. Click "Save as Enabled".
 
- Note that the RemoteTerm integration config screen provides the exact created topics/entities in the dropdowns "What gets created in Home Assistant" and "Published Topic Summary".
+Note that the RemoteTerm integration config screen provides the exact created topics/entities in the dropdowns "What gets created in Home Assistant" and "Published Topic Summary".
 
 :::warning
 Tracked contacts and repeaters will create entities in Home Assistant; you may wish to limit your selection to only the contacts you care about to avoid cluttering Home Assistant.
 
-Message events do *not* create entities and are only used for triggers; there is generally no concern with allowing all messages to flow to Home Assistant.
+Message events do _not_ create entities and are only used for triggers; there is generally no concern with allowing all messages to flow to Home Assistant.
 :::
 
-
 To view the new entities, log in to your Home Assistant web interface. Click Settings, then Devices & Services, then MQTT. You should see your tracked entities displayed.
+
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/example_ha_device_list.png" style={{width:900, height:'auto'}}/></div>
 
 Click on them to view their available metrics. For repeaters, the most recently available non-stale metrics will be displayed; if you have only recently enabled automated telemetry fetch, you may need to wait up to eight hours for all repeater and radio telemetry fields to populate within Home Assistant.
+
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/example.png" style={{width:900, height:'auto'}}/></div>
 
 For additional configuration guidance, review [README_HA.md](https://github.com/jkingsman/Remote-Terminal-for-MeshCore/blob/main/README_HA.md) in the RemoteTerm repository. For example, following the instructions in "[Full monitoring dashboard with message feed](https://github.com/jkingsman/Remote-Terminal-for-MeshCore/blob/main/README_HA.md#full-monitoring-dashboard-with-message-feed)" will provide a dashboard like this:
+
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/remoteterminal/example_ha_dashboard.png" style={{width:900, height:'auto'}}/></div>
 
 ## Next Steps

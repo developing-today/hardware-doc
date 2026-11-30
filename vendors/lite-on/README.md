@@ -19,22 +19,22 @@ Its relevance to boards of the kind this repository documents is the **optoelect
 LEDs, infrared emitters and detectors, optocouplers, and — the parts you are most likely to be
 chasing — the **`LTR-` series ambient light and proximity sensors**.
 
-Lite-On is a *component* vendor here. (The group also makes power supplies, optical drives and
+Lite-On is a _component_ vendor here. (The group also makes power supplies, optical drives and
 mechanical assemblies, none of which are in scope.)
 
 ---
 
 ## 2. Product lines
 
-| Prefix | What it is |
-|---|---|
-| **`LTR-3xx`** | Ambient light sensors — `LTR-303ALS-01`, `LTR-329ALS`, `LTR-390UV` |
-| **`LTR-5xx` / `LTR-55x`** | Proximity + ALS combos |
-| **`LTV-` / `LTV-8xx`** | Optocouplers / photocouplers |
-| **`LTST-`** | Chip LEDs (SMD indicator LEDs) |
-| **`LTE-` / `LTR-` IR** | IR emitters and photodetectors |
+| Prefix                    | What it is                                                         |
+| ------------------------- | ------------------------------------------------------------------ |
+| **`LTR-3xx`**             | Ambient light sensors — `LTR-303ALS-01`, `LTR-329ALS`, `LTR-390UV` |
+| **`LTR-5xx` / `LTR-55x`** | Proximity + ALS combos                                             |
+| **`LTV-` / `LTV-8xx`**    | Optocouplers / photocouplers                                       |
+| **`LTST-`**               | Chip LEDs (SMD indicator LEDs)                                     |
+| **`LTE-` / `LTR-` IR**    | IR emitters and photodetectors                                     |
 
-**How they fit together:** Lite-On is an *optoelectronics* house — everything is light in or light
+**How they fit together:** Lite-On is an _optoelectronics_ house — everything is light in or light
 out. The `LTR-390UV` (ALS + UV) and `LTR-329ALS` in particular are widely used on hobbyist
 environmental boards, and the `LTST-` chip LEDs are the generic indicator LEDs on a great many
 designs, usually specified by colour and package rather than by part number.
@@ -75,13 +75,13 @@ The useful rule is the **prefix**: `LTR` = sensor/receiver, `LTV` = optocoupler,
 
 Given §9, the vendor is **not** the recommended starting point.
 
-| Rank | Source | Notes |
-|---|---|---|
-| 1 | **Linux kernel** | `drivers/iio/light/ltr501.c`, `ltrf216a.c` and device-tree bindings. In-tree and maintained |
-| 2 | **Mouser / Digi-Key product pages** | These distributors host manufacturer datasheet PDFs on their own CDNs. Note both **block scripted access** (403) per the repository's [crawler table](../../ai-crawler-site-access-table.md#electronics-distributors--parts-catalogues) — Mouser's Search API is the intended path |
-| 3 | **LCSC mirror** | `https://datasheet.lcsc.com/lcsc/...` — the [MEMSensing pattern](../memsensing/README.md#5-documentation-where-it-actually-comes-from). **Recommended first attempt**, since LCSC is scriptable |
-| 4 | **`web.archive.org`** | Given the site is unreachable, an archived capture of `optoelectronics.liteon.com` is a realistic route. Worth a `https://web.archive.org/web/*/optoelectronics.liteon.com/*` query |
-| 5 | Lite-On direct | ❌ Unreachable in this pass (S1–S4) |
+| Rank | Source                              | Notes                                                                                                                                                                                                                                                                              |
+| ---- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | **Linux kernel**                    | `drivers/iio/light/ltr501.c`, `ltrf216a.c` and device-tree bindings. In-tree and maintained                                                                                                                                                                                        |
+| 2    | **Mouser / Digi-Key product pages** | These distributors host manufacturer datasheet PDFs on their own CDNs. Note both **block scripted access** (403) per the repository's [crawler table](../../ai-crawler-site-access-table.md#electronics-distributors--parts-catalogues) — Mouser's Search API is the intended path |
+| 3    | **LCSC mirror**                     | `https://datasheet.lcsc.com/lcsc/...` — the [MEMSensing pattern](../memsensing/README.md#5-documentation-where-it-actually-comes-from). **Recommended first attempt**, since LCSC is scriptable                                                                                    |
+| 4    | **`web.archive.org`**               | Given the site is unreachable, an archived capture of `optoelectronics.liteon.com` is a realistic route. Worth a `https://web.archive.org/web/*/optoelectronics.liteon.com/*` query                                                                                                |
+| 5    | Lite-On direct                      | ❌ Unreachable in this pass (S1–S4)                                                                                                                                                                                                                                                |
 
 ### Historical URL shape
 
@@ -94,11 +94,11 @@ as a shape to try against an archive, not as a working pattern.
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
+| Channel           | Availability                                              |
+| ----------------- | --------------------------------------------------------- |
 | Mouser / Digi-Key | ✅ Well catalogued (but see §5 rank 2 on scripted access) |
-| LCSC | ✅ Good, especially `LTST-` LEDs |
-| AliExpress | ✅ As modules |
+| LCSC              | ✅ Good, especially `LTST-` LEDs                          |
+| AliExpress        | ✅ As modules                                             |
 
 **[unverified]** — not probed.
 
@@ -126,8 +126,8 @@ as a shape to try against an archive, not as a working pattern.
 **No README record yet — but we hold an LTR-553ALS-01 datasheet**, which is fortunate given that
 every Lite-On host was unreachable (§9).
 
-| Part | Artifact | Bytes | Record |
-|---|---|---|---|
+| Part                                                 | Artifact                                                                                                                                                 | Bytes   | Record         |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------- |
 | **LTR-553ALS-01** (ambient light + proximity sensor) | [`components/lite-on/ltr-553als-01/artifacts/ltr-553als-01-datasheet.pdf`](../../components/lite-on/ltr-553als-01/artifacts/ltr-553als-01-datasheet.pdf) | 741,439 | ❌ **missing** |
 
 **This is the practical answer to §7's warning.** We could not reach the vendor, and we have the
@@ -139,17 +139,16 @@ document anyway — because it was bundled downstream. Note the part is an **ALS
 **The LTR-553ALS-01 is not fitted on the knob board.** See
 [vendored-deps § Datasheet disposition](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/vendored-deps/README.md#datasheet-disposition).
 
-Writing the `components/lite-on/ltr-553als-01/README.md` record is **outstanding work**.
----
+## Writing the `components/lite-on/ltr-553als-01/README.md` record is **outstanding work**.
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | **Negative probe** — main site | probe | https://www.liteon.com/ and https://www.liteon.com/en-us | 2026-08-24 | **Connection failure**, no HTTP status returned |
-| S2 | **Negative probe** — optoelectronics subdomain | probe | https://optoelectronics.liteon.com/ and `/en-global` | 2026-08-24 | **Connection failure**, no HTTP status |
-| S3 | **Negative probe** — guessed datasheet path | probe | https://optoelectronics.liteon.com/upload/download/DS86-2015-0004/LTR-303ALS-01_DS_V1.pdf | 2026-08-24 | **Connection failure** |
-| S4 | Hyphenated domain | probe | https://www.lite-on.com/ | 2026-08-24 | Resolved but returned an **empty body** and no usable title |
+| ID  | Title                                          | Class | URL                                                                                       | Retrieved  | Establishes                                                 |
+| --- | ---------------------------------------------- | ----- | ----------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------- |
+| S1  | **Negative probe** — main site                 | probe | https://www.liteon.com/ and https://www.liteon.com/en-us                                  | 2026-08-24 | **Connection failure**, no HTTP status returned             |
+| S2  | **Negative probe** — optoelectronics subdomain | probe | https://optoelectronics.liteon.com/ and `/en-global`                                      | 2026-08-24 | **Connection failure**, no HTTP status                      |
+| S3  | **Negative probe** — guessed datasheet path    | probe | https://optoelectronics.liteon.com/upload/download/DS86-2015-0004/LTR-303ALS-01_DS_V1.pdf | 2026-08-24 | **Connection failure**                                      |
+| S4  | Hyphenated domain                              | probe | https://www.lite-on.com/                                                                  | 2026-08-24 | Resolved but returned an **empty body** and no usable title |
 
 > **Evidence boundary.** S1–S4 are **negative probes performed 2026-08-24 with a Chrome
 > User-Agent**; **UA rotation was not attempted** against these hosts, so the failures are not

@@ -7,8 +7,8 @@ sidebar_position: 3
 last_update:
   date: 11/21/2024
   author: Evelyn Chen
-createdAt: '2024-11-28'
-updatedAt: '2025-09-10'
+createdAt: "2024-11-28"
+updatedAt: "2025-09-10"
 url: https://wiki.seeedstudio.com/wio_sx1262_and_xiao_esp32s3_kit_with_3dprinted_enclosure_introduction_and_assembly_guide/
 ---
 
@@ -22,7 +22,7 @@ url: https://wiki.seeedstudio.com/wio_sx1262_and_xiao_esp32s3_kit_with_3dprinted
 
 ## Introduction
 
-This device is based on XIAO ESP32S3 and Wio-SX1262 LoRa module. Coupled with an exquisite 3D - printed casing, it is equipped with an 868 - 915MHZ wide frequency range and  2dBi gain external antenna. It can support 2.5km single channel lorawan gateway and meshtastic communication. Through the GPIO port, it can be paired with GNSS modules and other additional modules.
+This device is based on XIAO ESP32S3 and Wio-SX1262 LoRa module. Coupled with an exquisite 3D - printed casing, it is equipped with an 868 - 915MHZ wide frequency range and 2dBi gain external antenna. It can support 2.5km single channel lorawan gateway and meshtastic communication. Through the GPIO port, it can be paired with GNSS modules and other additional modules.
 
 ## Features
 
@@ -35,25 +35,25 @@ This device is based on XIAO ESP32S3 and Wio-SX1262 LoRa module. Coupled with an
 
 ## Specification
 
-| Feature | Details |
-| ---- | ---- |
-| Processor | ESP32-S3R8, Xtensa LX7 dual-core, 32-bit processor running up to 240 MHz |
-| Memory | On-chip 8M PSRAM & 8MB Flash |
-| Wireless | Complete 2.4GHz Wi-Fi subsystem<br/>BLE: Bluetooth 5.0, Bluetooth mesh,<br/>LoRa: Single Channel Gateway |
-| Interface | 1x UART, 1x IIC, 1x IIS, 1x SPI, 11x GPIOs (PWM), 9x ADC, 1x User LED, 1x Charge LED<br/>1x Reset button, 1x Boot button |
-| Power | Input voltage (Type-C): 5V<br/>Input voltage (BAT): 4.2V<br/>Charging battery current: 100mA |
-| Operating Temperature | -40 ~ 65°C |
-| **Antenna** |
-| Type | SMA to I-PEX External Antenna |
-| Max Gain | 2 dBi |
-| Dimension | 13.0x195mm |
-| Installation | Install on the outside of the enclosure |
-| Distance | 2.5km in open environment |
-| Application | Suitable for most scenarios, designed for indoor and outdoor |
-| **Mechanical** |
-| Dimension | 22x23x57mm |
-| Material | ABS |
-| Weight | 37.1g |
+| Feature               | Details                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Processor             | ESP32-S3R8, Xtensa LX7 dual-core, 32-bit processor running up to 240 MHz                                                 |
+| Memory                | On-chip 8M PSRAM & 8MB Flash                                                                                             |
+| Wireless              | Complete 2.4GHz Wi-Fi subsystem<br/>BLE: Bluetooth 5.0, Bluetooth mesh,<br/>LoRa: Single Channel Gateway                 |
+| Interface             | 1x UART, 1x IIC, 1x IIS, 1x SPI, 11x GPIOs (PWM), 9x ADC, 1x User LED, 1x Charge LED<br/>1x Reset button, 1x Boot button |
+| Power                 | Input voltage (Type-C): 5V<br/>Input voltage (BAT): 4.2V<br/>Charging battery current: 100mA                             |
+| Operating Temperature | -40 ~ 65°C                                                                                                               |
+| **Antenna**           |
+| Type                  | SMA to I-PEX External Antenna                                                                                            |
+| Max Gain              | 2 dBi                                                                                                                    |
+| Dimension             | 13.0x195mm                                                                                                               |
+| Installation          | Install on the outside of the enclosure                                                                                  |
+| Distance              | 2.5km in open environment                                                                                                |
+| Application           | Suitable for most scenarios, designed for indoor and outdoor                                                             |
+| **Mechanical**        |
+| Dimension             | 22x23x57mm                                                                                                               |
+| Material              | ABS                                                                                                                      |
+| Weight                | 37.1g                                                                                                                    |
 
 ## Hardware Overview
 
@@ -86,10 +86,10 @@ This device is based on XIAO ESP32S3 and Wio-SX1262 LoRa module. Coupled with an
 
 ### Part List
 
-| Item | Quantity |
-| ---- | ---- |
-| XIAO ESP32S3 & Wio-SX1262 Kit with 3D case | x1 |
-| 20cm USB type C cable | x1 |
+| Item                                       | Quantity |
+| ------------------------------------------ | -------- |
+| XIAO ESP32S3 & Wio-SX1262 Kit with 3D case | x1       |
+| 20cm USB type C cable                      | x1       |
 
 ### Recommended accessories
 

@@ -18,11 +18,11 @@ any small preprint server, including the ones that look healthy today.
 
 Three outcomes, three mechanisms, all verifiable in 2026:
 
-| | Mechanism | Outcome 2026 |
-|---|---|---|
-| **CogPrints** | founder/host wound it down; university took custody | **Frozen but preserved.** Content survives as an explicitly "permanently archived" static copy at a different hostname. The original HTTPS URL is **broken**, and the failure looks like the site is dead |
-| **E-LIS** | distributed volunteer editorial board, institutional host, no single founder | **Alive and depositing.** 27,455 records, 882 with 2026 datestamps |
-| **LISSA** | community announced a migration and never executed it | **Stranded.** Announced departure from COS "at the end of December 2020"; six years later it is still on COS, its own website has not been updated since 2020, and COS has closed it to submissions |
+|               | Mechanism                                                                    | Outcome 2026                                                                                                                                                                                              |
+| ------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **CogPrints** | founder/host wound it down; university took custody                          | **Frozen but preserved.** Content survives as an explicitly "permanently archived" static copy at a different hostname. The original HTTPS URL is **broken**, and the failure looks like the site is dead |
+| **E-LIS**     | distributed volunteer editorial board, institutional host, no single founder | **Alive and depositing.** 27,455 records, 882 with 2026 datestamps                                                                                                                                        |
+| **LISSA**     | community announced a migration and never executed it                        | **Stranded.** Announced departure from COS "at the end of December 2020"; six years later it is still on COS, its own website has not been updated since 2020, and COS has closed it to submissions       |
 
 The generalisable lesson is in the middle column, not the right one. **A repository's
 survival tracks whether its labour is distributed, not whether its content is valuable.**
@@ -79,7 +79,7 @@ one in which every university runs its own repository and a harvester federates 
 which is, incidentally, the same model [RePEc](repec-and-econstor.md) adopted in 1997 and
 never abandoned.
 
-## 1.2 The software-history detail — CogPrints *became* EPrints
+## 1.2 The software-history detail — CogPrints _became_ EPrints
 
 This is the part worth stating properly, and it is better than "EPrints came out of
 Southampton".
@@ -112,11 +112,11 @@ reproduced and diagnosed here.**
 
 **What is actually happening** (all probes 2026-09-01, S2) [WEB]:
 
-| Probe | Result |
-|---|---|
-| `https://cogprints.org/` | **curl exit 60** — `SSL: no alternative certificate subject name matches target hostname 'cogprints.org'`. No HTTP status is ever returned |
-| — certificate served | `subject: CN=web-archive.southampton.ac.uk`, `issuer: C=US, O=Let's Encrypt, CN=YR1`, `subjectAltName does not match hostname cogprints.org` |
-| `http://cogprints.org/` | **HTTP 200**, 7,419 bytes, after redirect to `https://web-archive.southampton.ac.uk/cogprints.org/` |
+| Probe                    | Result                                                                                                                                       |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `https://cogprints.org/` | **curl exit 60** — `SSL: no alternative certificate subject name matches target hostname 'cogprints.org'`. No HTTP status is ever returned   |
+| — certificate served     | `subject: CN=web-archive.southampton.ac.uk`, `issuer: C=US, O=Let's Encrypt, CN=YR1`, `subjectAltName does not match hostname cogprints.org` |
+| `http://cogprints.org/`  | **HTTP 200**, 7,419 bytes, after redirect to `https://web-archive.southampton.ac.uk/cogprints.org/`                                          |
 
 **Diagnosis:** the `cogprints.org` DNS record now points at Southampton's web-archive host,
 but **no certificate was issued for the `cogprints.org` name**. Southampton preserved the
@@ -148,14 +148,14 @@ challenge page** headed "Ensuring the security of your connection … the admini
 this website has set up Anubis to protect the server against the scourge of AI companies
 aggressively scraping websites" (S2) [WEB]:
 
-| Path | Result |
-|---|---|
-| `/cogprints.org/` (index) | 200, 7,419 B |
-| `/cogprints.org/information.html` | **401**, 4,397 B (Anubis) |
-| `/cogprints.org/view/subjects.html` | **401** |
-| `/cogprints.org/view/subjects/comp.html` | **401** |
-| `/cogprints.org/cgi/oai2?verb=Identify` | **401** |
-| **Negative control** `/cogprints.org/definitely-not-real-xyzzy.html` | **401** — *identical to a real page* |
+| Path                                                                 | Result                               |
+| -------------------------------------------------------------------- | ------------------------------------ |
+| `/cogprints.org/` (index)                                            | 200, 7,419 B                         |
+| `/cogprints.org/information.html`                                    | **401**, 4,397 B (Anubis)            |
+| `/cogprints.org/view/subjects.html`                                  | **401**                              |
+| `/cogprints.org/view/subjects/comp.html`                             | **401**                              |
+| `/cogprints.org/cgi/oai2?verb=Identify`                              | **401**                              |
+| **Negative control** `/cogprints.org/definitely-not-real-xyzzy.html` | **401** — _identical to a real page_ |
 
 Note the negative control: on this host **a 401 tells you nothing about whether the
 document exists.** The user-agent ladder in [AGENTS.md](../../AGENTS.md) is the wrong
@@ -185,7 +185,7 @@ I could not confirm are actually there would violate this collection's evidence 
 # 2. E-LIS — E-prints in Library and Information Science
 
 - **URL:** https://eprints.rclis.org/ · OAI-PMH https://eprints.rclis.org/cgi/oai2
-- **Operator:** **E-LIS Governance** and **CIEPI**; *hosted* by the **Library System (CAB)
+- **Operator:** **E-LIS Governance** and **CIEPI**; _hosted_ by the **Library System (CAB)
   of the University of Naples Federico II** (S3) [DOC]. Run by "a team of volunteer editors
   that support 22 languages" (S3) [DOC], with a named Administrative Board, Executive Board
   and per-country Editorial Board. Pro-bono legal support from D&P Studio Legale, Milan
@@ -208,7 +208,7 @@ this record for a reason that is visible in its governance page rather than its 
 with an institutional host that supplies servers and a legal firm that supplies advice for
 free. Nobody's retirement can end it.
 
-Its self-description is unusually reflective about *why* librarians in particular built one:
+Its self-description is unusually reflective about _why_ librarians in particular built one:
 "Because librarians are so involved in open access advocacy, e-LIS is a key to encourage
 open access for all repositories, by giving librarians the experience they need to speak
 with confidence when talking with researchers … and the experience to provide the best
@@ -234,23 +234,23 @@ All from the OAI-PMH interface, `completeListSize` in the `resumptionToken`, ret
   `Submitted`, `In Press`) with the full JITA subject hierarchy.
 
 **Activity, by records with a datestamp in each window** (S4) [API] — note these count
-*modifications*, so they overstate new deposits, but they do establish the repository is
+_modifications_, so they overstate new deposits, but they do establish the repository is
 being worked on:
 
-| Window | Records |
-|---|---|
+| Window                  | Records |
+| ----------------------- | ------- |
 | 2026-01-01 → 2026-09-01 | **882** |
-| 2025 | 736 |
-| 2024 | 571 |
-| 2023 | 955 |
+| 2025                    | 736     |
+| 2024                    | 571     |
+| 2023                    | 955     |
 
 **27,455 against Wikipedia's ">10,000"** (S7) — the bucket is right but low. Wikipedia's
-E-LIS *article* says "Over 12,000 papers have been archived to date", sourced to a 2011
+E-LIS _article_ says "Over 12,000 papers have been archived to date", sourced to a 2011
 retrieval (S8) [LIT] — a stale figure that has more than doubled since.
 
 ## 2.3 Screening — a real editorial board with a real queue
 
-E-LIS is moderated, and its policy is specific (S9, *e-LIS Policies*) [DOC]:
+E-LIS is moderated, and its policy is specific (S9, _e-LIS Policies_) [DOC]:
 
 > "Submitted documents will be placed into the **submission buffer**, where they may be
 > approved by the e-LIS Editorial Board, rejected, or returned to the author for
@@ -289,30 +289,30 @@ cataloguers.
 E-LIS's JITA scheme has a **whole computing class, `L. Information technology and library
 technology`, with 21 subclasses**. Counts by OAI set, 2026-09-01 (S4) [API]:
 
-| JITA code | Subject | Records |
-|---|---|---|
-| **L.** | **Information technology and library technology (whole class)** | **4,998** |
-| LC | Internet, including WWW | 1,154 |
-| LJ | Software | 500 |
-| LS | **Search engines** | 465 |
-| LZ | None of these, but in this section | 404 |
-| LQ | Library automation systems | 395 |
-| LR | OPAC systems | 260 |
-| LB | **Computer networking** | 258 |
-| LN | **Data base management systems** | 212 |
-| LK | **Software methodologies and engineering** | 191 |
-| LM | **Automatic text retrieval** | 167 |
-| LA | Telecommunications | 156 |
-| LL | Automated language processing | 155 |
-| LP | Intelligent agents | 130 |
-| LH | **Computer and network security** | 92 |
-| LD | Computers | 90 |
-| LT | Mobile devices | 64 |
-| LI | Authentication, and access control | 47 |
-| LF | Digital cameras | 18 |
-| LO | Object-oriented DBMS | 13 |
-| LE | Scanners | 12 |
-| LG | Photocopiers | 9 |
+| JITA code | Subject                                                         | Records   |
+| --------- | --------------------------------------------------------------- | --------- |
+| **L.**    | **Information technology and library technology (whole class)** | **4,998** |
+| LC        | Internet, including WWW                                         | 1,154     |
+| LJ        | Software                                                        | 500       |
+| LS        | **Search engines**                                              | 465       |
+| LZ        | None of these, but in this section                              | 404       |
+| LQ        | Library automation systems                                      | 395       |
+| LR        | OPAC systems                                                    | 260       |
+| LB        | **Computer networking**                                         | 258       |
+| LN        | **Data base management systems**                                | 212       |
+| LK        | **Software methodologies and engineering**                      | 191       |
+| LM        | **Automatic text retrieval**                                    | 167       |
+| LA        | Telecommunications                                              | 156       |
+| LL        | Automated language processing                                   | 155       |
+| LP        | Intelligent agents                                              | 130       |
+| LH        | **Computer and network security**                               | 92        |
+| LD        | Computers                                                       | 90        |
+| LT        | Mobile devices                                                  | 64        |
+| LI        | Authentication, and access control                              | 47        |
+| LF        | Digital cameras                                                 | 18        |
+| LO        | Object-oriented DBMS                                            | 13        |
+| LE        | Scanners                                                        | 12        |
+| LG        | Photocopiers                                                    | 9         |
 
 **4,998 records — 18.2% of the whole repository — are classified as information
 technology** [INF, from S4]. That is a far higher computing share than
@@ -333,7 +333,7 @@ The genuinely useful areas for this knowledge base, in order:
 4. **Bibliometrics** — the LIS side of citation analysis, which is the field that produces
    the studies other records in this collection cite as [LIT].
 5. `LK. Software methodologies and engineering` (191) and `LH. Computer and network
-   security` (92) — small, and mostly library-systems-flavoured.
+security` (92) — small, and mostly library-systems-flavoured.
 
 The subject vocabulary is dated in an endearing way — `LG. Photocopiers` (9 records),
 `LE. Scanners` (12), `LF. Digital cameras` (18) — which is itself a reminder that the
@@ -350,7 +350,7 @@ RSS/Atom feeds (S3) [WEB]. This is what a well-behaved repository looks like, an
 sharp contrast with [SSRN](ssrn.md), which offers none of it.
 
 **Negative control** (S4) [API]: `verb=ListIdentifiers&metadataPrefix=oai_dc&set=notarealsetxyzzy`
-returns **HTTP 500 Internal Server Error**, 539 bytes — *not* an OAI `<error>` element. That
+returns **HTTP 500 Internal Server Error**, 539 bytes — _not_ an OAI `<error>` element. That
 is a bug rather than protocol-conformant behaviour, but it is at least unmistakably
 distinguishable from a valid response. Contrast [EconStor](repec-and-econstor.md), which
 returns HTTP 200 with `<error code="noRecordsMatch">` for the same mistake.
@@ -407,8 +407,8 @@ across the OSF provider population.
 
 ## 3.2 What actually happened — the stranding, verified
 
-**2020-11-30.** The LISSA Steering Committee published *"LISSA is migrating off COS
-infrastructure"* (S10) [DOC]:
+**2020-11-30.** The LISSA Steering Committee published _"LISSA is migrating off COS
+infrastructure"_ (S10) [DOC]:
 
 > "The Library & Information Science Scholarly Archive (LISSA) will **transition away from
 > being hosted by the Center for Open Science (COS) at the end of December 2020**. Materials
@@ -447,11 +447,11 @@ flipped some time between August and December 2025, i.e. **COS closed LISSA roug
 years after LISSA announced it was leaving, and did so from the other side.** I could find
 no COS or LISSA announcement of that closure and its date is **[NOT-VERIFIED]**.
 
-**Content drift.** The ten most recent LISSA records include *"Baptism Without a Pool:
-Collaborative Information Behavior Among Storefront Church…"*, *"Browsing the Spirit:
-Applying Library Browsing Theory to Storefront Church…"*, *"No Longer Divided: Merging Mega
-and Storefront Churches…"* and *"Preserving the Narrative: What Storefront Churches Lose
-When Overshadowed…"* (S11) [API] — six of the last ten records are one author's series on
+**Content drift.** The ten most recent LISSA records include _"Baptism Without a Pool:
+Collaborative Information Behavior Among Storefront Church…"_, _"Browsing the Spirit:
+Applying Library Browsing Theory to Storefront Church…"_, _"No Longer Divided: Merging Mega
+and Storefront Churches…"_ and _"Preserving the Narrative: What Storefront Churches Lose
+When Overshadowed…"_ (S11) [API] — six of the last ten records are one author's series on
 storefront churches. **This is what an unattended post-moderated repository looks like near
 the end**: a single depositor becomes most of the recent corpus, and nobody is checking
 scope. It is a useful, concrete diagnostic to know about.
@@ -497,7 +497,7 @@ the live servers around it.
    (S6, S7, S8).
 6. **Post-moderation degrades silently.** LISSA's recent corpus is dominated by one
    depositor on a single topic (§3.2). Where a repository's `reviews_workflow` is
-   `post-moderation` or unset, check *who deposited the recent records* before trusting the
+   `post-moderation` or unset, check _who deposited the recent records_ before trusting the
    collection's stated scope.
 7. **Survival correlates with distributed labour, not with content quality.** E-LIS survives
    on volunteer editors across 22 languages plus a university host; CogPrints and LISSA both
@@ -538,28 +538,28 @@ the live servers around it.
   `https://web.archive.org/cdx/search/cdx?url=cogprints.org&output=json&…`. Retrieved
   2026-09-01. Supports: first capture 2004-12-09, last capture 2026-08-31, last HTTP 200 at
   the root 2024-08-03, first 301 2020-05-10, 301-only from late 2024 onward. (The Wayback
-  *replay* service `web.archive.org/web/…` returned HTTP 429 throughout this session and
+  _replay_ service `web.archive.org/web/…` returned HTTP 429 throughout this session and
   could not be used.)
-- **S6** — Wikipedia, *CogPrints*, wikitext via
+- **S6** — Wikipedia, _CogPrints_, wikitext via
   `https://en.wikipedia.org/w/index.php?title=CogPrints&action=raw`. Retrieved 2026-09-01.
   Supports: launch 1997, moderation by Stevan Harnad, "As of 2025, it contains over 4,000
   freely downloadable articles", early OAI compliance, the conversion of its software into
   EPrints by Rob Tansley (later a DSpace contributor), current EPrints maintenance by
   Christopher Gutteridge, and the analysis of the shift from centralised subject archives to
   institutional repositories. [LIT]
-- **S7** — Wikipedia, *List of preprint repositories*, wikitext via
+- **S7** — Wikipedia, _List of preprint repositories_, wikitext via
   `https://en.wikipedia.org/w/index.php?title=List_of_preprint_repositories&action=raw`.
   Retrieved 2026-09-01. Supports: the CogPrints row (Multidisciplinary; "Psychology,
   Neuroscience, Linguistics, Computer Science, Philosophy, and Biology"; ">1,000"; span
   1997–2017; University of Southampton), the E-LIS row (Library science; "Eprints in Library
   and Information Science"; ">10,000"; 2003; E-LIS Governance & CIEPI), and the LISSA row
   (Library science; ">100"; 2018; Center for Open Science).
-- **S8** — Wikipedia, *E-LIS*, wikitext via
+- **S8** — Wikipedia, _E-LIS_, wikitext via
   `https://en.wikipedia.org/w/index.php?title=E-LIS&action=raw`. Retrieved 2026-09-01.
   Supports: launch date January 2003, "22 languages", ownership by E-LIS Governance and
   CIEPI, and the stale "Over 12,000 papers have been archived to date" claim sourced to a
   2011-08-02 retrieval. [LIT]
-- **S9** — *e-LIS Policies: Check before submitting your papers*,
+- **S9** — _e-LIS Policies: Check before submitting your papers_,
   `https://eprints.rclis.org/policies.html`. Retrieved 2026-09-01, HTTP 200, 21,453 bytes.
   Supports: the submission policy, the submission-buffer/manual-review process, the two
   business day turnaround, the accepted document types, the all-languages/English-abstract

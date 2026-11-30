@@ -8,7 +8,7 @@
 > archive copy is retained and marked superseded.
 
 Copy this structure. Written for `doc/hardware/research/preprint-repositories/` — which is this
-directory, so the relative link in *Evidence discipline* below resolves from here.
+directory, so the relative link in _Evidence discipline_ below resolves from here.
 Working date for this pass: **2026-09-01**.
 
 ## Evidence discipline — read before writing anything
@@ -19,14 +19,14 @@ This repository's house rule is that **an unsourced number is worse than no numb
   - **[API]** — machine-readable API response you actually retrieved (best)
   - **[WEB]** — live web page you actually loaded
   - **[DOC]** — the operator's own published policy/about/FAQ document
-  - **[LIT]** — scholarly literature *about* the repository (scientometrics, editorials)
+  - **[LIT]** — scholarly literature _about_ the repository (scientometrics, editorials)
   - **[COM]** — press, blog, community report
   - **[INF]** — your inference from the above, marked as such
   - **[NOT-VERIFIED]** — could not confirm; say so explicitly
 - **Never invent a count, a date, a rank or a paper.** If you cannot verify a submission
   count, write `not verified` and explain what you tried.
 - **Every landmark paper must carry a stable identifier** (arXiv ID, IACR ePrint number,
-  DOI, handle) **and a URL**, and you must state whether the preprint *preceded* a
+  DOI, handle) **and a URL**, and you must state whether the preprint _preceded_ a
   venue/journal publication or merely mirrors it. If you cannot confirm the preprint
   actually appeared on that server, do not list it.
 - **Record conflicts rather than resolving them by preference.** Wikipedia's size buckets
@@ -58,8 +58,8 @@ with their codes (e.g. `cs.DC`, `eess.SP`). For others, one short paragraph.
 
 ## 3. Size and growth
 
-Real numbers, each with a source and a retrieval date. Distinguish *total deposits* from
-*preprints*, and from *records that are actually full text*. Note whether published
+Real numbers, each with a source and a retrieval date. Distinguish _total deposits_ from
+_preprints_, and from _records that are actually full text_. Note whether published
 versions stay or are replaced.
 
 ## 4. Screening and moderation — what gets in
@@ -71,7 +71,8 @@ operator's own policy document.
 ## 5. Reliability — what you can and cannot trust
 
 The section the reader came for. Be concrete and be honest:
-- What a deposit here *does* guarantee (a timestamp, a DOI, a plagiarism scan, nothing).
+
+- What a deposit here _does_ guarantee (a timestamp, a DOI, a plagiarism scan, nothing).
 - Typical eventual-publication rate, if measured in the literature.
 - Known failure modes: withdrawn papers, fringe content, paper mills, citation gaming.
 - How to sanity-check an individual paper from this server.

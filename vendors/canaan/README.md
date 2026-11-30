@@ -12,14 +12,14 @@ repository**, not as PDFs behind a portal. Everything below is live-verified on 
 
 ## 1. Which host serves what
 
-| Host | Serves | Stability |
-|---|---|---|
-| `github.com/kendryte/k230_docs` | **The canonical documentation.** Markdown sources, images, and binary EDA artifacts | High — commit-pinnable |
-| `raw.githubusercontent.com/kendryte/k230_docs/main/…` | Raw file fetch | High, but `main` moves |
-| `www.kendryte.com/k230/<lang>/<branch>/…` | Rendered HTML build of the same repository | Medium — URL shape encodes a branch name |
-| `developer.canaan-creative.com` | Developer community; **prebuilt SDK images** under *K230 → Images*; `/resource` index | Medium — SPA-ish, requires navigation |
-| `canaan-creative.com` | Corporate site | Marketing only |
-| `salesAI@canaan-creative.com` | The **only** sales channel printed in the datasheet | — |
+| Host                                                  | Serves                                                                                | Stability                                |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `github.com/kendryte/k230_docs`                       | **The canonical documentation.** Markdown sources, images, and binary EDA artifacts   | High — commit-pinnable                   |
+| `raw.githubusercontent.com/kendryte/k230_docs/main/…` | Raw file fetch                                                                        | High, but `main` moves                   |
+| `www.kendryte.com/k230/<lang>/<branch>/…`             | Rendered HTML build of the same repository                                            | Medium — URL shape encodes a branch name |
+| `developer.canaan-creative.com`                       | Developer community; **prebuilt SDK images** under _K230 → Images_; `/resource` index | Medium — SPA-ish, requires navigation    |
+| `canaan-creative.com`                                 | Corporate site                                                                        | Marketing only                           |
+| `salesAI@canaan-creative.com`                         | The **only** sales channel printed in the datasheet                                   | —                                        |
 
 Prefer the repository. It is the source the rendered site is built from, it can be pinned to a
 commit, and it contains files the rendered site does not expose.
@@ -57,13 +57,13 @@ rotating User-Agents — no User-Agent helps, because `api.github.com` limits pe
 
 Verified 2026-09-04 at commit `f8e30213963e0ed5cf995c3cd4701218a45e4793`:
 
-| | `en/00_hardware/` | `zh/00_hardware/` |
-|---|---|---|
-| Datasheet Markdown | yes | yes |
-| Hardware design guide | yes | yes |
-| **Board schematics (PDF)** | **none** | `K230-DEMO-BOARD-SCH.pdf`, `K230-SIP-EVB-…pdf`, `CanMV-K230-V1.0_2023-09-15.pdf` |
-| **OrCAD `.DSN` sources** | **none** | three, 1.7–1.85 MB each |
-| **Gerber / PCB / DXF / SMT / BOM** | **none** | full sets for LP3, LP4 and K230D SiP EVB |
+|                                    | `en/00_hardware/` | `zh/00_hardware/`                                                                |
+| ---------------------------------- | ----------------- | -------------------------------------------------------------------------------- |
+| Datasheet Markdown                 | yes               | yes                                                                              |
+| Hardware design guide              | yes               | yes                                                                              |
+| **Board schematics (PDF)**         | **none**          | `K230-DEMO-BOARD-SCH.pdf`, `K230-SIP-EVB-…pdf`, `CanMV-K230-V1.0_2023-09-15.pdf` |
+| **OrCAD `.DSN` sources**           | **none**          | three, 1.7–1.85 MB each                                                          |
+| **Gerber / PCB / DXF / SMT / BOM** | **none**          | full sets for LP3, LP4 and K230D SiP EVB                                         |
 
 An agent that searches only `en/` will report "Canaan publishes no schematics". That conclusion
 is wrong, and it is an easy mistake because the two trees have parallel directory names. **Always
@@ -75,23 +75,23 @@ list `zh/` as well**, even when you cannot read the prose. Enumerated inventory 
 Tick these off before declaring a sourcing pass complete. Status column is for **K230 as of
 2026-09-04**.
 
-| Class | Expected path | K230 status |
-|---|---|---|
-| Full datasheet | `en/00_hardware/K230_datasheet.md` | ✅ V1.0, 2023-07-06 |
-| Brief datasheet | `en/K230_brief_datasheet.md` | ✅ (note: **not** under `00_hardware/`) |
-| Hardware design guide | `en/00_hardware/K230_Hardware_Design_Guide.md` | ✅ |
-| **Pinout / ball map** | `《K230_PINOUT_V1.0_20230524》` | ❌ **cited by the datasheet, not published** |
-| **Errata** | — | ❌ **none published** |
-| Reference-board resource guide | `en/00_hardware/K230_DEMO_BOARD_Resource_Usage_Instructions.md` | ✅ |
-| SDK user manual | `en/01_software/board/K230_SDK_User_Manual.md` | ✅ |
-| Per-subsystem API references | `en/01_software/board/mpp/*` | ✅ — Audio, DMA, DPU, FFT, GPU, VICAP, video codec, video output, system control, non-AI 2D |
-| Driver API references | `en/01_software/board/osdrv/*` | ✅ — big-core and little-core driver APIs, DRM, PMU |
-| Boot / flashing tool guide | `en/01_software/pc/burntool/K230_SDK_Burntool_User_Guide.md` | ✅ |
-| ISP tuning | `en/01_software/pc/ISP_tuning/*` | ✅ |
-| nncase / AI toolchain | `en/01_software/board/ai/K230_nncase_Development_Guide.md` | ✅ |
-| nncase↔SDK version table | `en/03_other/K230_SDK_nncase_version_correspondence.md` | ✅ — **read this before compiling any model** |
-| Release notes | `en/03_other/K230_SDK_Release_Notes.md` | ✅ |
-| FAQ set | `en/03_other/K230_FAQ.md`, `K230_SDK_FAQ_C.md`, … | ✅ |
+| Class                          | Expected path                                                   | K230 status                                                                                 |
+| ------------------------------ | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Full datasheet                 | `en/00_hardware/K230_datasheet.md`                              | ✅ V1.0, 2023-07-06                                                                         |
+| Brief datasheet                | `en/K230_brief_datasheet.md`                                    | ✅ (note: **not** under `00_hardware/`)                                                     |
+| Hardware design guide          | `en/00_hardware/K230_Hardware_Design_Guide.md`                  | ✅                                                                                          |
+| **Pinout / ball map**          | `《K230_PINOUT_V1.0_20230524》`                                 | ❌ **cited by the datasheet, not published**                                                |
+| **Errata**                     | —                                                               | ❌ **none published**                                                                       |
+| Reference-board resource guide | `en/00_hardware/K230_DEMO_BOARD_Resource_Usage_Instructions.md` | ✅                                                                                          |
+| SDK user manual                | `en/01_software/board/K230_SDK_User_Manual.md`                  | ✅                                                                                          |
+| Per-subsystem API references   | `en/01_software/board/mpp/*`                                    | ✅ — Audio, DMA, DPU, FFT, GPU, VICAP, video codec, video output, system control, non-AI 2D |
+| Driver API references          | `en/01_software/board/osdrv/*`                                  | ✅ — big-core and little-core driver APIs, DRM, PMU                                         |
+| Boot / flashing tool guide     | `en/01_software/pc/burntool/K230_SDK_Burntool_User_Guide.md`    | ✅                                                                                          |
+| ISP tuning                     | `en/01_software/pc/ISP_tuning/*`                                | ✅                                                                                          |
+| nncase / AI toolchain          | `en/01_software/board/ai/K230_nncase_Development_Guide.md`      | ✅                                                                                          |
+| nncase↔SDK version table      | `en/03_other/K230_SDK_nncase_version_correspondence.md`         | ✅ — **read this before compiling any model**                                               |
+| Release notes                  | `en/03_other/K230_SDK_Release_Notes.md`                         | ✅                                                                                          |
+| FAQ set                        | `en/03_other/K230_FAQ.md`, `K230_SDK_FAQ_C.md`, …               | ✅                                                                                          |
 
 Two of those are the ones to remember: **no pinout document and no errata document**. Both are
 absences confirmed by full recursive listing, not by a failed search.
@@ -111,12 +111,12 @@ conflict; do not pick a side.** Retained copies in this repository are held **un
 
 ## 6. Repositories worth knowing
 
-| Repository | Branch | Licence | Purpose |
-|---|---|---|---|
-| `kendryte/k230_docs` | `main` | BSD-2-Clause | Documentation (above) |
-| `kendryte/k230_sdk` | `main` | BSD-2-Clause | Original dual-OS SDK (RT-Smart on CPU1 + Linux on CPU0). Docker image `ghcr.io/kendryte/k230_sdk`. Last push 2025-09-12. |
-| `kendryte/k230_linux_sdk` | **`dev`** | BSD-2-Clause | **Linux-only** SDK, actively maintained. Note the default branch is `dev`, not `main` — a `main` clone gets nothing. |
-| `kendryte/canmv_k230` | `canmv_k230` | none declared | MicroPython. **Default branch is `canmv_k230`**, another non-obvious name. |
+| Repository                | Branch       | Licence       | Purpose                                                                                                                  |
+| ------------------------- | ------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `kendryte/k230_docs`      | `main`       | BSD-2-Clause  | Documentation (above)                                                                                                    |
+| `kendryte/k230_sdk`       | `main`       | BSD-2-Clause  | Original dual-OS SDK (RT-Smart on CPU1 + Linux on CPU0). Docker image `ghcr.io/kendryte/k230_sdk`. Last push 2025-09-12. |
+| `kendryte/k230_linux_sdk` | **`dev`**    | BSD-2-Clause  | **Linux-only** SDK, actively maintained. Note the default branch is `dev`, not `main` — a `main` clone gets nothing.     |
+| `kendryte/canmv_k230`     | `canmv_k230` | none declared | MicroPython. **Default branch is `canmv_k230`**, another non-obvious name.                                               |
 
 **Non-default branch names are this vendor's recurring trap.** Three of four repositories use a
 default branch that is neither `main` nor `master`. Always read `.default_branch` from the API
@@ -124,7 +124,7 @@ rather than assuming.
 
 ## 7. Getting prebuilt images
 
-`developer.canaan-creative.com` → *K230* → *Images*. LilyGO's wiki cites the same path
+`developer.canaan-creative.com` → _K230_ → _Images_. LilyGO's wiki cites the same path
 (`https://developer.canaan-creative.com/resource`). This is the route for a factory-style
 recovery image when you do not want to build the SDK. Not retrieved in this pass; access
 behaviour and whether a login is required are **unverified**.

@@ -5,14 +5,14 @@
 > [`../extracted/xiao-esp32s3-plus-v1.1-kicad/`](../extracted/xiao-esp32s3-plus-v1.1-kicad/) —
 > only the redundant ZIP wrapper was archived.
 
-| Field | Value |
-|---|---|
-| Original path | `artifacts/kicad/xiao-esp32s3-plus-v1.1-kicad.zip` |
-| **SHA-256** | `8a90aa5990a835e97bc1e74afdd36f6a84dc32ad2eee2c423a6818157e1e65cd` |
-| **Size** | 678 481 bytes |
+| Field                         | Value                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| Original path                 | `artifacts/kicad/xiao-esp32s3-plus-v1.1-kicad.zip`                        |
+| **SHA-256**                   | `8a90aa5990a835e97bc1e74afdd36f6a84dc32ad2eee2c423a6818157e1e65cd`        |
+| **Size**                      | 678 481 bytes                                                             |
 | Root directory inside the ZIP | `202004052_XIAO ESP32S3 Plus_v1.1_KiCad` (vendor part number `202004052`) |
-| Retrieved | 2026-08-24 |
-| Archive path | `archive/devices/seeed-studio/xiao-esp32s3-sense/artifacts/kicad/` |
+| Retrieved                     | 2026-08-24                                                                |
+| Archive path                  | `archive/devices/seeed-studio/xiao-esp32s3-sense/artifacts/kicad/`        |
 
 Full details, alongside the three schematic ZIPs archived at the same time, are in
 [`../schematics/ARCHIVED-SCHEMATIC-ZIPS.md`](../schematics/ARCHIVED-SCHEMATIC-ZIPS.md).
@@ -35,7 +35,7 @@ from `files.seeedstudio.com` and carries the vendor download URLs verbatim in Ma
   `main` 404s and `master` is a near-empty tree)
 - This device's page in that repo: <https://raw.githubusercontent.com/Seeed-Studio/wiki-documents/docusaurus-version/sites/en/docs/Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_ESP32S3/XIAO_ESP32S3_Getting_Started.md>
 
-If a `files.seeedstudio.com` link 404s, read the *Resources* section there rather than assuming
+If a `files.seeedstudio.com` link 404s, read the _Resources_ section there rather than assuming
 the artifact is gone: the filenames carry date suffixes that drift. **Match by SHA-256.**
 
 ## Reacquisition

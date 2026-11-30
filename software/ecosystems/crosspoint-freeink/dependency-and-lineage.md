@@ -11,11 +11,11 @@ e-reader.
 ## The answer
 
 **Yes — `crosspoint-reader` genuinely depends on `freeink-sdk` today. The dependency is
-real, load-bearing, and pinned. But the prior assumption's *implied history* is wrong in
+real, load-bearing, and pinned. But the prior assumption's _implied history_ is wrong in
 two ways:**
 
 1. **FreeInk SDK is not an independent upstream that CrossPoint adopted.** It is a
-   June-2026 re-architecture of the SDK CrossPoint was *already* using
+   June-2026 re-architecture of the SDK CrossPoint was _already_ using
    (`open-x4-epaper/community-sdk`), created by a CrossPoint co-maintainer, and adopted
    by CrossPoint three weeks later. CrossPoint is the SDK's anchor consumer, not a
    downstream discoverer.
@@ -26,7 +26,7 @@ The fork claim in the assumption is correct: **CrossInk is a direct fork of
 crosspoint-reader** (`uxjulia/CrossInk`, GitHub API `fork: true`,
 `parent: crosspoint-reader/crosspoint-reader`).
 
-**Direction:** `crosspoint-reader` → *depends on* → `freeink-sdk`. Not the reverse.
+**Direction:** `crosspoint-reader` → _depends on_ → `freeink-sdk`. Not the reverse.
 `freeink-sdk` has **no** build-time or runtime dependency on crosspoint-reader
 (`freeink-sdk/README.md:53-54`: "It is **not a fork** and has no build-time or runtime
 dependency on the upstream repository").
@@ -82,7 +82,7 @@ This is display, input, storage, battery, power, frontlight, RTC, IMU, USB-MSC, 
 networking, UI and icons — **the entire hardware layer**. CrossPoint cannot build without
 it.
 
-Further, the device-selection macros in every build env are *SDK* macros, not CrossPoint
+Further, the device-selection macros in every build env are _SDK_ macros, not CrossPoint
 macros — `platformio.ini:163-164, 254, 280, 357`:
 
 ```
@@ -105,13 +105,13 @@ and the firmware build outcome is recorded there too.
 
 ## Evidence 3 — the real chronology (refutes the "FreeInk came first" reading)
 
-| Date | Event | Source |
-|---|---|---|
-| 2025-12-02 | `open-x4-epaper/community-sdk` created by **Dave Allie** | first commit `fd8b341` "Initial community-sdk structure" |
-| 2025-12-03 | `crosspoint-reader` public release by **Dave Allie**, submodule = `open-x4-sdk` | `.gitmodules` @ `2ccdbeec` "Public release" |
-| 2026-05-06 | CrossPoint repoints submodule to its **own fork** `crosspoint-reader/community-sdk` | `4ea938b7` "chore: Update SDK to fork in CrossPoint org (#1836)", Zach Nelson |
-| **2026-06-02/03** | **`Free-Ink/freeink-sdk` created by Justin Mitchell** | `8dff913` "Initial commit"; `2bb2043` "Rebuild as FreeInk SDK" |
-| 2026-06-27 | CrossPoint migrates submodule to `freeink-sdk` | `ebebc6f2` "chore: migrate from open-x4-sdk to freeink-sdk (#2449)" |
+| Date              | Event                                                                               | Source                                                                        |
+| ----------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| 2025-12-02        | `open-x4-epaper/community-sdk` created by **Dave Allie**                            | first commit `fd8b341` "Initial community-sdk structure"                      |
+| 2025-12-03        | `crosspoint-reader` public release by **Dave Allie**, submodule = `open-x4-sdk`     | `.gitmodules` @ `2ccdbeec` "Public release"                                   |
+| 2026-05-06        | CrossPoint repoints submodule to its **own fork** `crosspoint-reader/community-sdk` | `4ea938b7` "chore: Update SDK to fork in CrossPoint org (#1836)", Zach Nelson |
+| **2026-06-02/03** | **`Free-Ink/freeink-sdk` created by Justin Mitchell**                               | `8dff913` "Initial commit"; `2bb2043` "Rebuild as FreeInk SDK"                |
+| 2026-06-27        | CrossPoint migrates submodule to `freeink-sdk`                                      | `ebebc6f2` "chore: migrate from open-x4-sdk to freeink-sdk (#2449)"           |
 
 `crosspoint-reader` predates `freeink-sdk` by **six months**. The GitHub API confirms
 creation dates: `crosspoint-reader` `2025-12-03T11:01:12Z`, `freeink-sdk`
@@ -183,12 +183,12 @@ was already on — further evidence of continuity rather than adoption of a fore
 GitHub labels `crosspoint-reader` as **C**. The source says otherwise (`tokei`,
 `executed-success`, excluding `.git` and the submodule):
 
-| Language | Files | Code lines |
-|---|---|---|
-| C Header | 294 | 169,708 |
-| **C++** | **177** | **46,774** |
-| C | 10 | 17,858 |
-| Python | 26 | 7,934 |
+| Language | Files   | Code lines |
+| -------- | ------- | ---------- |
+| C Header | 294     | 169,708    |
+| **C++**  | **177** | **46,774** |
+| C        | 10      | 17,858     |
+| Python   | 26      | 7,934      |
 
 The `C Header` mass is **generated data tables**, not C code — e.g.
 `lib/Epub/Epub/hyphenation/generated/hyph-de.trie.h` (12,908 lines) and ~40 font tables
@@ -206,14 +206,14 @@ the source.
 
 ## Secondary relationships (verified)
 
-| Repo | Relationship | Evidence |
-|---|---|---|
-| **`uxjulia/CrossInk`** | Hard fork of `crosspoint-reader`. Carries the same `freeink-sdk` submodule, but pinned to a **different, older** SDK commit `1ff02026` (vs CrossPoint's `68425f8e`) → the fork has diverged on SDK version. | GitHub API `fork:true, parent:crosspoint-reader/crosspoint-reader`; `CrossInk/.gitmodules`; `git ls-tree HEAD freeink-sdk` |
-| **`crosspoint-reader/community-sdk`** | The *old* SDK, now vestigial. A fork of `open-x4-epaper/community-sdk`, last pushed 2026-06-24, 5★. Superseded by the FreeInk migration three days later. | GitHub API `fork:true, parent:open-x4-epaper/community-sdk`; HEAD `198ad267` |
-| **`Free-Ink/freeink-reader`** | Reference/demo consumer of the SDK by its own author. 4★, 52 KB, one C++ file of 2,766 lines. Not a product. | `freeink-reader/.gitmodules`; `tokei` |
-| **`MagicCube/free-ink-on-paper-mono`** | Independent third-party FreeInk consumer on M5Stack PaperMono. **Not** affiliated with CrossPoint. Uses 10 SDK libs; **patches the SDK** (`patches/freeink-paper-mono-window-refresh.patch`). | `free-ink-on-paper-mono/platformio.ini:47-57` |
-| **`mohitagw15856/Inkkit`** | Self-declared "shared device-layer HAL for freeink-sdk". **Adoption is zero** — grep for `inkkit` across `crosspoint-reader/{src,lib,platformio.ini}` and `freeink-sdk/{libs,README.md}` returns nothing. 1★, 9 commits, 3 authors (one of which is "Claude"). It is a personal wrapper for the author's own two apps, not an ecosystem component. | `git log --format=%an`; grep (`executed-success`) |
-| **`ideo2004-afk/crosspoint-reader-lua`** | A CrossPoint fork **still on the pre-FreeInk `open-x4-sdk`** (`.gitmodules` → `open-x4-epaper/community-sdk`). Its submodule pin `a75faa88` is **dangling** — `git submodule update` fails with `upload-pack: not our ref`. Last pushed 2026-04-03; branch `crosspoint-flow`. Stale. | `crosspoint-reader-lua/.gitmodules`; submodule init failure (`executed-success`) |
+| Repo                                     | Relationship                                                                                                                                                                                                                                                                                                                                       | Evidence                                                                                                                   |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **`uxjulia/CrossInk`**                   | Hard fork of `crosspoint-reader`. Carries the same `freeink-sdk` submodule, but pinned to a **different, older** SDK commit `1ff02026` (vs CrossPoint's `68425f8e`) → the fork has diverged on SDK version.                                                                                                                                        | GitHub API `fork:true, parent:crosspoint-reader/crosspoint-reader`; `CrossInk/.gitmodules`; `git ls-tree HEAD freeink-sdk` |
+| **`crosspoint-reader/community-sdk`**    | The _old_ SDK, now vestigial. A fork of `open-x4-epaper/community-sdk`, last pushed 2026-06-24, 5★. Superseded by the FreeInk migration three days later.                                                                                                                                                                                          | GitHub API `fork:true, parent:open-x4-epaper/community-sdk`; HEAD `198ad267`                                               |
+| **`Free-Ink/freeink-reader`**            | Reference/demo consumer of the SDK by its own author. 4★, 52 KB, one C++ file of 2,766 lines. Not a product.                                                                                                                                                                                                                                       | `freeink-reader/.gitmodules`; `tokei`                                                                                      |
+| **`MagicCube/free-ink-on-paper-mono`**   | Independent third-party FreeInk consumer on M5Stack PaperMono. **Not** affiliated with CrossPoint. Uses 10 SDK libs; **patches the SDK** (`patches/freeink-paper-mono-window-refresh.patch`).                                                                                                                                                      | `free-ink-on-paper-mono/platformio.ini:47-57`                                                                              |
+| **`mohitagw15856/Inkkit`**               | Self-declared "shared device-layer HAL for freeink-sdk". **Adoption is zero** — grep for `inkkit` across `crosspoint-reader/{src,lib,platformio.ini}` and `freeink-sdk/{libs,README.md}` returns nothing. 1★, 9 commits, 3 authors (one of which is "Claude"). It is a personal wrapper for the author's own two apps, not an ecosystem component. | `git log --format=%an`; grep (`executed-success`)                                                                          |
+| **`ideo2004-afk/crosspoint-reader-lua`** | A CrossPoint fork **still on the pre-FreeInk `open-x4-sdk`** (`.gitmodules` → `open-x4-epaper/community-sdk`). Its submodule pin `a75faa88` is **dangling** — `git submodule update` fails with `upload-pack: not our ref`. Last pushed 2026-04-03; branch `crosspoint-flow`. Stale.                                                               | `crosspoint-reader-lua/.gitmodules`; submodule init failure (`executed-success`)                                           |
 
 ### Note on `crosspoint-reader-lua` and the "scripting" hint
 
@@ -235,11 +235,11 @@ only.
 ## What to correct in the knowledge base
 
 - ❌ "freeink is used by crosspoint-reader, which is forked by crossplay/crossink" —
-  half right. The fork half is correct. The dependency half is correct *as a present-tense
-  fact* but wrong if it implies FreeInk is a pre-existing external upstream.
-- ✅ Replace with: *CrossPoint Reader (Dec 2025) and its SDK were created together by the
+  half right. The fork half is correct. The dependency half is correct _as a present-tense
+  fact_ but wrong if it implies FreeInk is a pre-existing external upstream.
+- ✅ Replace with: _CrossPoint Reader (Dec 2025) and its SDK were created together by the
   same author. The SDK was re-architected and rebranded as FreeInk SDK in June 2026 by a
   CrossPoint co-maintainer; CrossPoint adopted it three weeks later and remains its anchor
-  consumer. CrossInk and crossplay are forks of CrossPoint and inherit the SDK submodule.*
+  consumer. CrossInk and crossplay are forks of CrossPoint and inherit the SDK submodule._
 - ❌ "CrossPoint is C, FreeInk SDK is C++" — both are C++20. The C label is Linguist
   miscounting generated font/hyphenation tables.

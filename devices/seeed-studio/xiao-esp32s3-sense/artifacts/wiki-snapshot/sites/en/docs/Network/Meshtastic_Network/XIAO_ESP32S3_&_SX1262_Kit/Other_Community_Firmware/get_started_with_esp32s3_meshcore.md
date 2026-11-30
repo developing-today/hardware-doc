@@ -11,8 +11,8 @@ sidebar_position: 3
 last_update:
   date: 4/20/2026
   author: Michelle Huang
-createdAt: '2026-04-20'
-updatedAt: '2026-07-31'
+createdAt: "2026-04-20"
+updatedAt: "2026-07-31"
 url: https://wiki.seeedstudio.com/get_started_with_esp32s3_meshcore/
 ---
 
@@ -46,7 +46,6 @@ Choose `Repeater`. If you want to flash other firmware, please [click here](http
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/ESP32S3/RepeaterFirmware.png" alt="pir" width={800} height="auto" /></p>
 
-
 Select the firmware version.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/ESP32S3/FirmwareVersion.png" alt="pir" width={600} height="auto" /></p>
@@ -69,7 +68,7 @@ Click the `Reset(R)` button to reboot the device.
 
 ### Connected to SX-1262
 
-The SX-1262 can be connected to the Xiao ESP32-S3 via the B2B interface. The SX-1262 uses SPI to  communicate with Xiao ESP32-S3.
+The SX-1262 can be connected to the Xiao ESP32-S3 via the B2B interface. The SX-1262 uses SPI to communicate with Xiao ESP32-S3.
 
 The following diagram shows the B2B pin mapping between XIAO ESP32S3 and Wio-SX1262.
 
@@ -172,11 +171,11 @@ Change the LoRa region and save setting. Then the device will automatically Rebo
 
 **Region List**
 
-|**Region Code**|**Description**|**Frequency Range (MHz)**|**Duty Cycle (%)**|**Power Limit (dBm)**|
-| :-: | :-: | :-: | :-: | :-: |
-|UNSET|Unset|N/A|N/A|N/A|
-|US|United States|902.0 - 928.0|100|30|
-|EU_868|European Union 868MHz|869.4 - 869.65|10|27|
+| **Region Code** |    **Description**    | **Frequency Range (MHz)** | **Duty Cycle (%)** | **Power Limit (dBm)** |
+| :-------------: | :-------------------: | :-----------------------: | :----------------: | :-------------------: |
+|      UNSET      |         Unset         |            N/A            |        N/A         |          N/A          |
+|       US        |     United States     |       902.0 - 928.0       |        100         |          30           |
+|     EU_868      | European Union 868MHz |      869.4 - 869.65       |         10         |          27           |
 
 :::info
 **EU_868** has to adhere to an hourly duty cycle limitation of 10%, calculated every minute on a rolling 1-hour basis. Your device will stop transmitting if you reach it, until it is allowed again.
@@ -369,6 +368,7 @@ Xiao_S3_WIO_companion_radio_ble-v1.15.0-dee3e26-merged.bin
 To fix this issue, erase the device and flash the merged firmware version again.
 
 ## Resource
+
 - **[PDF]**[The Schematic Diagram of the SX1262 compatible with Xiao ESP32-S3](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Schematic_Diagram_Wio-SX1262_for_XIAO.pdf)
 - **[PDF]**[Wio-SX1262 Module Datasheet](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_Module_Datasheet.pdf)
 - **[RAR]**[Wio-SX1262 for XlAO 3D file](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_for_XIAO_3D_file.rar)
@@ -382,6 +382,7 @@ To fix this issue, erase the device and flash the merged firmware version again.
 - **[XLSX]** [Seeed Studio XIAO ESP32S3 pinout sheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx)
 - 🔗 **[Kicad]** [Seeed Studio XIAO ESP32S3 FootPrint](https://github.com/Seeed-Studio/OPL_Kicad_Library/tree/master/Seeed%20Studio%20XIAO%20Series%20Library)
 - [Casing 3D file](https://www.thingiverse.com/thing:6888371)
+
 ## Course Resources
 
 <div align="middle"><img width="400" src="https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/cover.jpg" /></div>

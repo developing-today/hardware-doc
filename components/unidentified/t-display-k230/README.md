@@ -29,7 +29,7 @@ The K230 has an on-die codec with 2 DAC channels, but a codec cannot drive a spe
 A separate amplifier must exist on the main board or in the case assembly.
 
 **Not known:** part number. The only amplifier named anywhere in LilyGO's sources is the
-**MAX98357A on the nRF52840 base board**, which is a *different* board.
+**MAX98357A on the nRF52840 base board**, which is a _different_ board.
 
 **What would resolve it:** PCB photograph, or an `aplay -l` / ALSA control dump from a running
 cased unit.
@@ -37,7 +37,7 @@ cased unit.
 ## U3 — Microphone
 
 **Known:** a microphone is listed on the wiki and the launcher has `ui_mic_spectrum.c` and a
-Xiaozhi wake-word path that "owns the microphone". The K230 supports up to 8 PDM DMICs *and* 2
+Xiaozhi wake-word path that "owns the microphone". The K230 supports up to 8 PDM DMICs _and_ 2
 analogue ADC channels, so either type is possible.
 
 **Not known:** PDM or analogue, part number, count.

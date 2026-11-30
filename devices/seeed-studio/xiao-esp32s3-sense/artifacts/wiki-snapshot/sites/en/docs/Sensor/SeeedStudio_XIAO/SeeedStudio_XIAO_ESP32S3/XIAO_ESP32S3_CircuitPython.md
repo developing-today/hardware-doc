@@ -6,8 +6,8 @@ slug: /xiao_esp32s3_project_circuitpython
 last_update:
   date: 08/18/2024
   author: Isaac, Djair Guilherme
-createdAt: '2023-08-10'
-updatedAt: '2025-09-02'
+createdAt: "2023-08-10"
+updatedAt: "2025-09-02"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_project_circuitpython/
 ---
 
@@ -116,7 +116,7 @@ The specific method is:
 <div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/S3-CIRCUITPY/07.png" /></div>
 
 3. Select the CircuitPython family as "ESP32-S3" and Select the icon with the three horizontal lines next to the install button, to include the Firmware you downloaded.
-Eg. (seeed_xiao_esp32s3_911.bin or seeed_xiao_esp32s3_920.bin)
+   Eg. (seeed_xiao_esp32s3_911.bin or seeed_xiao_esp32s3_920.bin)
 
 <div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/S3-CIRCUITPY/08.png" /></div>
 
@@ -177,7 +177,7 @@ display.show()
 
 <div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/S3-CIRCUITPY/13.jpg" /></div>
 
-## XIAO ESP32S3 Sense with  Using XIAO Round Display with Sense Camera
+## XIAO ESP32S3 Sense with Using XIAO Round Display with Sense Camera
 
 ### Hardware Preparation
 

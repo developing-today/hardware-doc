@@ -17,32 +17,32 @@ verification.
 
 ## Hardware
 
-| Component   | Spec                                          |
-|-------------|-----------------------------------------------|
-| MCU         | ESP32-S3-WROOM-2 (N16R8, 240 MHz, 16MB/8MB)   |
-| Display     | 1.8" round, 360×360, capacitive touch (CST816)|
-| Encoder     | Rotary knob (GPIO 7/8)                        |
-| Audio       | PCM5100A DAC → 3.5mm jack                     |
-| Microphone  | PDM on GPIO 45/46                             |
-| Haptics     | DRV2605 LRA (I²C 0x5A)                        |
-| Battery     | 800 mAh LiPo (3.7V)                           |
+| Component  | Spec                                           |
+| ---------- | ---------------------------------------------- |
+| MCU        | ESP32-S3-WROOM-2 (N16R8, 240 MHz, 16MB/8MB)    |
+| Display    | 1.8" round, 360×360, capacitive touch (CST816) |
+| Encoder    | Rotary knob (GPIO 7/8)                         |
+| Audio      | PCM5100A DAC → 3.5mm jack                      |
+| Microphone | PDM on GPIO 45/46                              |
+| Haptics    | DRV2605 LRA (I²C 0x5A)                         |
+| Battery    | 800 mAh LiPo (3.7V)                            |
 
 ## Verified pin map
 
-| Function              | Pin / Address       | Notes                              |
-|-----------------------|---------------------|------------------------------------|
-| I²C SDA               | GPIO 11             |                                    |
-| I²C SCL               | GPIO 12             |                                    |
-| Touch CST816          | I²C 0x15            | reg 0x00, 12-bit coordinates       |
-| Vibration DRV2605     | I²C 0x5A            | **LRA motor!** Library 5, reg 0x1D=0xA8 |
-| Display backlight     | GPIO 47             |                                    |
-| Encoder A             | GPIO 8              |                                    |
-| Encoder B             | GPIO 7              | encoder has no push button         |
-| Battery ADC           | GPIO 1              | factor ×2, full ≈ 4.3V             |
-| PCM5100A enable       | GPIO 0              | (not an encoder button!)           |
-| I²S BCLK / WS / DOUT  | GPIO 39 / 40 / 41   | audio DAC → 3.5mm jack             |
-| PDM mic CLK / DATA    | GPIO 45 / 46        |                                    |
-| Display QSPI          | CS=14, PCLK=13, D0–3=15–18, RST=21 |                       |
+| Function             | Pin / Address                      | Notes                                   |
+| -------------------- | ---------------------------------- | --------------------------------------- |
+| I²C SDA              | GPIO 11                            |                                         |
+| I²C SCL              | GPIO 12                            |                                         |
+| Touch CST816         | I²C 0x15                           | reg 0x00, 12-bit coordinates            |
+| Vibration DRV2605    | I²C 0x5A                           | **LRA motor!** Library 5, reg 0x1D=0xA8 |
+| Display backlight    | GPIO 47                            |                                         |
+| Encoder A            | GPIO 8                             |                                         |
+| Encoder B            | GPIO 7                             | encoder has no push button              |
+| Battery ADC          | GPIO 1                             | factor ×2, full ≈ 4.3V                  |
+| PCM5100A enable      | GPIO 0                             | (not an encoder button!)                |
+| I²S BCLK / WS / DOUT | GPIO 39 / 40 / 41                  | audio DAC → 3.5mm jack                  |
+| PDM mic CLK / DATA   | GPIO 45 / 46                       |                                         |
+| Display QSPI         | CS=14, PCLK=13, D0–3=15–18, RST=21 |                                         |
 
 ## Build / Flash
 
@@ -68,25 +68,25 @@ PlatformIO Stable only ships Arduino-ESP32 2.0.17, which is too old for
 
 ### 2. Custom board JSON for N16R8 PSRAM
 
-`board = esp32-s3-devkitc-1` defaults to N8 *without* PSRAM. The settings in
+`board = esp32-s3-devkitc-1` defaults to N8 _without_ PSRAM. The settings in
 `platformio.ini` are overruled by the board JSON, so you need a custom one.
 See `boards/waveshare_knob_18.json` — key fields: `psram_type: opi`,
 `memory_type: qio_opi`, `BOARD_HAS_PSRAM`.
 
 ### 3. ⚠️ USB-C plug orientation matters
 
-The board has *one* USB-C port, but behind it sits a **CH334 USB hub** with
+The board has _one_ USB-C port, but behind it sits a **CH334 USB hub** with
 two devices:
 
-| Device                    | What                          | macOS port            |
-|---------------------------|-------------------------------|-----------------------|
-| CH343 UART bridge         | companion chip (ESP32-U4WDH)  | `/dev/cu.usbserial-*` |
-| Native ESP32-S3 USB-OTG   | our target MCU                | `/dev/cu.usbmodem*`   |
+| Device                  | What                         | macOS port            |
+| ----------------------- | ---------------------------- | --------------------- |
+| CH343 UART bridge       | companion chip (ESP32-U4WDH) | `/dev/cu.usbserial-*` |
+| Native ESP32-S3 USB-OTG | our target MCU               | `/dev/cu.usbmodem*`   |
 
 **Which one is active depends on the plug orientation.**
 
 - Wrong way → only `usbserial-*` shows up, esptool says
-  *"This chip is ESP32, not ESP32-S3"* (it's talking to the companion chip
+  _"This chip is ESP32, not ESP32-S3"_ (it's talking to the companion chip
   via UART bridge!)
 - Right way → `usbmodem` appears, everything works
 
@@ -96,7 +96,7 @@ touch your config.**
 ### 4. `printf` vs `Serial.printf` with USB-CDC
 
 With `USB_CDC_ON_BOOT=1`, `Serial` becomes USB-CDC, but plain `printf()`
-does *not* — it's the ESP-IDF C library and still writes to UART0. Symptom:
+does _not_ — it's the ESP-IDF C library and still writes to UART0. Symptom:
 serial monitor connects, says "Connected!", then silence.
 
 One-line fix in `setup()`:
@@ -118,17 +118,17 @@ That reroutes every `printf` byte to USB-CDC.
 
 ## Tested
 
-| Test                   | Result                                          |
-|------------------------|-------------------------------------------------|
-| I²C scan               | finds CST816 (0x15) + DRV2605 (0x5A) ✅          |
-| Battery ADC            | reads ~4.3V healthy ✅                           |
-| Backlight (GPIO 47)    | blinks 3× ✅                                     |
-| DRV2605 LRA            | strong-click + 1s full amplitude ✅              |
-| Encoder (GPIO 7+8)     | reacts to rotation ✅                            |
-| Touch CST816           | reacts to taps ✅                                |
-| WiFi scan              | lists nearby networks ✅                         |
-| PCM5100A audio DAC     | plays 440 Hz sine via I²S ✅                     |
-| PDM microphone         | reads peak / RMS samples ✅                      |
+| Test                | Result                                  |
+| ------------------- | --------------------------------------- |
+| I²C scan            | finds CST816 (0x15) + DRV2605 (0x5A) ✅ |
+| Battery ADC         | reads ~4.3V healthy ✅                  |
+| Backlight (GPIO 47) | blinks 3× ✅                            |
+| DRV2605 LRA         | strong-click + 1s full amplitude ✅     |
+| Encoder (GPIO 7+8)  | reacts to rotation ✅                   |
+| Touch CST816        | reacts to taps ✅                       |
+| WiFi scan           | lists nearby networks ✅                |
+| PCM5100A audio DAC  | plays 440 Hz sine via I²S ✅            |
+| PDM microphone      | reads peak / RMS samples ✅             |
 
 ## License
 

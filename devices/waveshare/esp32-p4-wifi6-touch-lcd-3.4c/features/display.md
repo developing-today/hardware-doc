@@ -20,21 +20,21 @@ ESP32-P4  --MIPI-DSI 2 lane @1500 Mbps-->  JD9365  -->  3.4in 800x800 round IPS
    +-- GPIO26 backlight (ACTIVE LOW)
 ```
 
-| Resource | Value | Evidence |
-|---|---|---|
-| Controller | JD9365 | `06_displaypanel_3.4inch/main/test_esp_lcd_jd9365.c` |
-| Interface | MIPI-DSI, **2 lanes** | `JD9365_PANEL_BUS_DSI_2CH_CONFIG()` |
-| Lane bit rate | **1500 Mbps** | `displays_config.h` `lane_bit_rate` |
-| Active area | **800 × 800** | `TEST_LCD_H_RES` / `TEST_LCD_V_RES` |
-| Colour depth | 24 bpp | `TEST_LCD_BIT_PER_PIXEL` |
-| hsync pw / bp / fp | 20 / 20 / 40 | `video_timing` |
-| vsync pw / bp / fp | 4 / 12 / 24 | `video_timing` |
-| Reset | **GPIO27** | `TEST_PIN_NUM_LCD_RST`, `displays_config.h` `lcd_rst` |
+| Resource             | Value                      | Evidence                                                                   |
+| -------------------- | -------------------------- | -------------------------------------------------------------------------- |
+| Controller           | JD9365                     | `06_displaypanel_3.4inch/main/test_esp_lcd_jd9365.c`                       |
+| Interface            | MIPI-DSI, **2 lanes**      | `JD9365_PANEL_BUS_DSI_2CH_CONFIG()`                                        |
+| Lane bit rate        | **1500 Mbps**              | `displays_config.h` `lane_bit_rate`                                        |
+| Active area          | **800 × 800**              | `TEST_LCD_H_RES` / `TEST_LCD_V_RES`                                        |
+| Colour depth         | 24 bpp                     | `TEST_LCD_BIT_PER_PIXEL`                                                   |
+| hsync pw / bp / fp   | 20 / 20 / 40               | `video_timing`                                                             |
+| vsync pw / bp / fp   | 4 / 12 / 24                | `video_timing`                                                             |
+| Reset                | **GPIO27**                 | `TEST_PIN_NUM_LCD_RST`, `displays_config.h` `lcd_rst`                      |
 | Backlight brightness | **GPIO26**, **active low** | `TEST_PIN_NUM_BK_LIGHT`, `TEST_LCD_BK_LIGHT_ON_LEVEL (0)`; schematic `R65` |
-| Backlight **enable** | **GPIO33** (`BL_EN`) | Schematic `R61` — **no demo drives this** |
+| Backlight **enable** | **GPIO33** (`BL_EN`)       | Schematic `R61` — **no demo drives this**                                  |
 
 The backlight polarity is the single most common way to think a board is dead. `BK_LIGHT_ON_LEVEL`
-is **0**, so driving the pin high turns the backlight *off*. A board that boots and renders
+is **0**, so driving the pin high turns the backlight _off_. A board that boots and renders
 correctly but looks black is usually this, not a DSI fault.
 
 > **Using the BSP? Polarity is handled for you.** `bsp_display_brightness_set(0..100)` is
@@ -59,7 +59,7 @@ Pin an explicit version in your own project rather than copying `"*"`.
 # idf_component.yml
 dependencies:
   idf: "^5.0"
-  espressif/esp_lcd_jd9365: "*"   # pin this in real projects
+  espressif/esp_lcd_jd9365: "*" # pin this in real projects
 ```
 
 Sequence, from Waveshare's demo:
@@ -135,12 +135,12 @@ limitation.
 
 ## Resource conflicts
 
-| Resource | Shared with | Note |
-|---|---|---|
-| GPIO26, GPIO27, GPIO33 | Nothing else known | Display-exclusive |
-| MIPI-DSI PHY | Nothing else | Dedicated |
-| PSRAM bandwidth | Camera, LVGL buffers | 800 × 800 × 3 B ≈ **1.92 MB** per full frame |
-| I²C GPIO7/8 | **Touch, ES8311, ES7210** | Not a display pin, but touch shares it — see [`touch.md`](./touch.md) |
+| Resource               | Shared with               | Note                                                                  |
+| ---------------------- | ------------------------- | --------------------------------------------------------------------- |
+| GPIO26, GPIO27, GPIO33 | Nothing else known        | Display-exclusive                                                     |
+| MIPI-DSI PHY           | Nothing else              | Dedicated                                                             |
+| PSRAM bandwidth        | Camera, LVGL buffers      | 800 × 800 × 3 B ≈ **1.92 MB** per full frame                          |
+| I²C GPIO7/8            | **Touch, ES8311, ES7210** | Not a display pin, but touch shares it — see [`touch.md`](./touch.md) |
 
 The frame-buffer figure matters. A single 24 bpp 800 × 800 buffer is ~1.92 MB; double buffering is
 ~3.84 MB. The board has 32 MB of PSRAM so capacity is not the constraint — **bandwidth** is,
@@ -151,13 +151,13 @@ bound in principle. No throughput number exists in this record because none was 
 
 ## Limits
 
-| Limit | Value | Kind |
-|---|---|---|
-| DSI lanes | 2 | Board (FPC wiring) |
-| Lane rate | 1500 Mbps | Vendor-configured |
-| Active area | 800 × 800 | Panel |
-| Colour depth in demo | 24 bpp | Vendor-configured |
-| Refresh rate | **Unknown** | Not stated by vendor; not derived here |
+| Limit                | Value       | Kind                                   |
+| -------------------- | ----------- | -------------------------------------- |
+| DSI lanes            | 2           | Board (FPC wiring)                     |
+| Lane rate            | 1500 Mbps   | Vendor-configured                      |
+| Active area          | 800 × 800   | Panel                                  |
+| Colour depth in demo | 24 bpp      | Vendor-configured                      |
+| Refresh rate         | **Unknown** | Not stated by vendor; not derived here |
 
 Refresh rate is deliberately absent. It could be computed from the pixel clock and porches, but
 the demo's `prefer_speed` (80 MHz) and the DPI clock are not unambiguously the same quantity, and

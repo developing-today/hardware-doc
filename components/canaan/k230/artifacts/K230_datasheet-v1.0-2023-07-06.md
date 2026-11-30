@@ -45,10 +45,10 @@ The main people to whom this document (this guide) applies:
 
 ### Revision history
 
-| Version Number | Modified by    | Revision Date | Revision Notes                                                                    |
-| -------------- | -------------- | ------------- | --------------------------------------------------------------------------------- |
-| V1.0           | Ruizheng Li,Heng Wen | 2023-7-6     | Revised version |
-|                |                |              |           |
+| Version Number | Modified by          | Revision Date | Revision Notes  |
+| -------------- | -------------------- | ------------- | --------------- |
+| V1.0           | Ruizheng Li,Heng Wen | 2023-7-6      | Revised version |
+|                |                      |               |                 |
 
 <div style="page-break-after:always"></div>
 
@@ -128,12 +128,14 @@ K230 can be used in various smart hardware products, such as smart door locks, h
   - Max Burst length can be set to 8 or 4 for non-24bit width pixel, and 12 for 24bit pixel
 
 - Non AI 2D
+
   - Support OSD mode
   - Support CSC mode
   - Support draw border mode
   - Support corp operation
 
 - Independent AI 2D Engine
+
   - Affine/Crop/Resize/Padding/Shift
   - Resize
   - Crop
@@ -142,6 +144,7 @@ K230 can be used in various smart hardware products, such as smart door locks, h
   - Pad
     - Support four edge parts to complement constant pads, the pad value can be specified, and the maximum number of pads on a single side is 1023
   - CSC
+
     - Both input and output images support the following formats
     - YUV420_NV12
     - YUV420_NV12
@@ -152,7 +155,7 @@ K230 can be used in various smart hardware products, such as smart door locks, h
 
   - Shift
 
-    - RAW16 input   -> shift to RAW8 output
+    - RAW16 input -> shift to RAW8 output
 
   - Support CPU to read internal registers
 
@@ -231,6 +234,7 @@ K230 can be used in various smart hardware products, such as smart door locks, h
   - Direct override programming available for all VREF, ODT, drive strength, and timing delays to facilitate debug and characterization
 
 - SRAM
+
   - SRAM：2MB (shared sram)+2MB (default for KPU)
   - The shared 2MB sram provides access to CPU/KPU/decompression and other modules
   - The shared 2MB sram has two independent 128bit AXI4 Slave buses. Burst supports incremental, fixed, and wrap. The maximum burst length is 16. Exclusive transmission is not supported. The maximum outstanding read and write are 16 respectively
@@ -461,13 +465,14 @@ K230 can be used in various smart hardware products, such as smart door locks, h
 - Support dither function
 
   **Note**
+
 - When not using scaling, it is recommended to use layer1 (supports rotation but not scaling)/layer2 (does not support rotation and scaling)/layer3 (does not support rotation and scaling). The video layer can only use three layers
 - When scaling is necessary and layer0 is required, the maximum frame rate at 1080p is 20fps, and 30 frames can be supported at 720p
 
 #### video codec
 
-  **video encoding**
-  General encoding features
+**video encoding**
+General encoding features
 
 - Maximum encoding performance up to 8MP@20fps
 - Stride support.
@@ -614,7 +619,7 @@ JPEG decoding features
   - Rotation any angle, Mirroring, FP24 coordinate precision, no precision difference in any degree rotation
   - 2.5D Perspective Correct Projections
   - Configurable Coordinate Systems and Transformations (3x3 matrix)
-  - Scissoring and viewport clipping,  Mage Interpolation, Paint
+  - Scissoring and viewport clipping, Mage Interpolation, Paint
   - Odd/even and non-zero fill rules
 - Support draw engine
   - Pixel / Line drawing with any degree
@@ -625,7 +630,7 @@ JPEG decoding features
 - Support following Color Formats
   - 32-bit RGBA8888 / BGRA8888 / ABGR8888
   - 16-bit RGBA5551 / RGB565
-  - 8-bit Α8 / L8 / RGB332,  4-bit A4 / L4 & 2-bit A2 / L2 & 1-bit A1 / L1
+  - 8-bit Α8 / L8 / RGB332, 4-bit A4 / L4 & 2-bit A2 / L2 & 1-bit A1 / L1
   - 1/2/4/8-bit index format
 - Support Antialiasing
   - 16x MSAA(4x4), no quality difference betwwen horizon and vertical direction
@@ -667,6 +672,7 @@ K230 audio supports the following features:
 #### peripheral
 
 - UART
+
   - Support 5 UART interface
   - 9-bit serial data support
   - False start bit detection
@@ -687,6 +693,7 @@ K230 audio supports the following features:
   - Separate system resets for each clock domain to prevent metastability
 
 - I2C
+
   - Support 5 I2C interface
   - Two-wire I2C serial interface–consists of a serial data line (SDA) and a serial clock (SCL)
   - Three speeds:
@@ -719,12 +726,13 @@ K230 audio supports the following features:
   - Support output burr elimination
 
 - GPIO (multiplexed with function pins):
+
   - 64 x GPIO + 8 x PMU GPIO
   - 50 x GPIO + 6 x PMU GPIO(SIP)
   - Separate data registers and data direction registers for each signal
   - Configurable hardware and software control for each signal, or for each bit of each signal Separate auxiliary data input, data output, and data control for each I/O in Hardware Control mode. As output, each GPIO can be set to 0 or 1 separately.
   - Independently controllable signal bits
-  - Configurable interrupt mode for GPIO group0 and GPIO group1. As input, each GPIO pin can act as an interrupt source.  IO both edge interrupts.
+  - Configurable interrupt mode for GPIO group0 and GPIO group1. As input, each GPIO pin can act as an interrupt source. IO both edge interrupts.
   - Configurable debounce logic with an external slow clock to debounce interrupts
   - Option to generate single or multiple interrupts
   - Configurable reset values on output signals
@@ -745,6 +753,7 @@ K230 audio supports the following features:
   - Not support ADP/HNP/SRP/Battery Charger
 
 - SD/EMMC
+
   - Support 2 SDxC: SD3.01, eMMC 5.0
   - The eMMC/SD/SDIO controller features as below.
 
@@ -800,11 +809,13 @@ K230 audio supports the following features:
 
 - Support PUF / OTP / TRNG
 - Support following symmetric algorithm
+
   - AES128/192/256
   - CMAC128/192/256
   - SM4-128
 
 - Support following asymmetric algorithm
+
   - RSA-1024/2048/3072/4096
   - RSA encrypt/decrypt/signature/verify
   - ECC-163/233/283/409/571/192/224/256/384/521
@@ -813,11 +824,13 @@ K230 audio supports the following features:
   - SM2 encrypt/decrypt/signature/verify
 
 - Support following hash algorithm
+
   - HMAC
   - SHA224/256/384/512, SHA_512/224, SHA_512/256
   - SM3
 
 - TRNG
+
   - 160Mbps@20Mhz
   - Stabilization time minimum than 50us
 
@@ -900,7 +913,7 @@ This part please refer to《K230_PINOUT_V1.0_20230524》document.
 <div align=center>Table 3-1-1 Absolute Max Rating</div>
 
 |              | Power Parameter | Min  | Max             | Units |
-| ------------ |:--------------- | ---- | --------------- | ----- |
+| ------------ | :-------------- | ---- | --------------- | ----- |
 | PMU          | AVDD1P8_RTC     | -0.1 | 1.98            | V     |
 | PMU          | AVDD1P8_LDO     | -0.1 | 1.98            | V     |
 | CORE         | VDD0P8_CORE     | -0.1 | 0.88            | V     |
@@ -933,7 +946,7 @@ This part please refer to《K230_PINOUT_V1.0_20230524》document.
 <div align=center>Table 3-2-1 Recommended operating conditions for power supplies</div>
 
 | Module       | Parameter       | Min             | Typical      | Max             | Units |
-| ------------ |:--------------- | --------------- | ------------ | --------------- | ----- |
+| ------------ | :-------------- | --------------- | ------------ | --------------- | ----- |
 | PMU          | AVDD1P8_RTC     | 1.674           | 1.8          | 1.98            | V     |
 | PMU          | AVDD1P8_LDO     | 1.674           | 1.8          | 1.98            | V     |
 | CORE         | VDD0P8_CORE     | 0.72            | 0.8          | 0.88            | V     |
@@ -989,14 +1002,14 @@ This part please refer to《K230_PINOUT_V1.0_20230524》document.
 | ------------------------------------------------- | ------ | ---- | --------- | ------- | --------- |
 | Vref input leakage current                        | IIZ    | uA   |           |         | 50        |
 | BP_DAT input leakage current                      | IIZ    | uA   |           |         | 50        |
-| Input high voltage for BP_DAT*                    | VIH-DC | V    | Vref+0.02 |         |           |
-| Input low voltage for BP_DAT*                     | VIL-DC | V    |           |         | Vref-0.02 |
+| Input high voltage for BP_DAT\*                   | VIH-DC | V    | Vref+0.02 |         |           |
+| Input low voltage for BP_DAT\*                    | VIL-DC | V    |           |         | Vref-0.02 |
 | Differential input voltage for abs(DQS_t – DQS_c) | VID-DC | V    | 0.1       |         |           |
 |                                                   |        |      |           |         |           |
-| Note：                                             |        |      |           |         |           |
+| Note：                                            |        |      |           |         |           |
 
-1. BP_DAT *represent the DDR_DQ* Pins
-1. BP_A *represent the DDR_CA* Pins
+1. BP_DAT _represent the DDR_DQ_ Pins
+1. BP_A _represent the DDR_CA_ Pins
 
 <div align=center>Table 3-3-4 common AC input conditions </div>
 
@@ -1006,7 +1019,7 @@ This part please refer to《K230_PINOUT_V1.0_20230524》document.
 | Input capacitance DQS         | CpadDQS | pF   | 1.44    | 1.56    | 1.66    |
 | Input capacitance,address/cmd | CpadAC  | pF   | 1.71    | 1.81    | 1.94    |
 |                               |         |      |         |         |         |
-| Note：                         |         |      |         |         |         |
+| Note：                        |         |      |         |         |         |
 
 1. This is specified at the top level of the DBYTE and ACX4 blocks. It does not include any customer-supplied routing between these blocks and the C4 bump.
 1. Effective parallel capacitance when ODT of 60ohm is enabled。
@@ -1039,23 +1052,23 @@ Note：
 | Reference voltage                                 | Vref       | V    |                              | Variable |         |
 | DC reference voltage error                        | VrefDC-err | VDDQ | -0.75%                       |          | 0.75%   |
 | On-die termination (ODT) programmable resistances | RTT        | ohm  | open, 240,120, 80, 60,48, 40 |          |         |
-| ODT low-level (0.5*VDDQ) largesignal resistance   | RODT-L/RTT |      | 0.9                          | 1.0      | 1.1     |
-| ODT mid-level (0.8*VDDQ) largesignal resistance   | RODT-M/RTT |      | 0.8                          |          | 1.05    |
-| ODT high-level (1.1*VDDQ) largesignal resistance  | RODT-H/RTT |      | 0.75                         |          | 1.05    |
+| ODT low-level (0.5\*VDDQ) largesignal resistance  | RODT-L/RTT |      | 0.9                          | 1.0      | 1.1     |
+| ODT mid-level (0.8\*VDDQ) largesignal resistance  | RODT-M/RTT |      | 0.8                          |          | 1.05    |
+| ODT high-level (1.1\*VDDQ) largesignal resistance | RODT-H/RTT |      | 0.75                         |          | 1.05    |
 
 <div align=center>Table 3-3-7 LPDDR3 AC input conditions </div>
 
-| Parameter                                            | Symbol        | Unit | Minimum      | Typical | Maximum      |
-| ---------------------------------------------------- | ------------- | ---- | ------------ | ------- | ------------ |
-| Reference voltage                                    | VrefAC-err    | VDDQ | -0.25%       |         | 0.25%        |
-| Low-speed Input high voltage for BP_DAT (logic 1)    | VIH-ACLS      | V    | Vref + 0.070 |         | VDDQ +0.15   |
-| Low-speed Input low voltage for BP_DAT (logic 0)     | VIL-ACLS      | V    | -0.15        |         | Vref - 0.070 |
-| High-speed input high voltage for BP_DAT (logic 1)   | VIH-ACHS      | V    | Vref + 0.070 |         | Vref + 0.440 |
-| High-speed input low voltage for BP_DAT (logic 0)    | VIL-ACHS      | V    | Vref - 0.440 |         | Vref - 0.070 |
-| ODT low-level (0.5*VDDQ) smallsignal resistance      | RODTss-M /RTT |      | 0.95         |         | 1.75         |
-| ODT mid-level (0.8*VDDQ) smallsignal resistance      | RODTss-M /RTT |      | 0.85         |         | 1.05         |
-| ODT high-level (1.1*VDDQ) smallsignal resistance     | RODTss-H /RTT |      | 0.75         |         | 1.05         |
-| Input crossing voltage for differential signals DQS* | VIX           | mV   | VDQSavg-75   | VDQSavg | VDQSavg +75  |
+| Parameter                                             | Symbol        | Unit | Minimum      | Typical | Maximum      |
+| ----------------------------------------------------- | ------------- | ---- | ------------ | ------- | ------------ |
+| Reference voltage                                     | VrefAC-err    | VDDQ | -0.25%       |         | 0.25%        |
+| Low-speed Input high voltage for BP_DAT (logic 1)     | VIH-ACLS      | V    | Vref + 0.070 |         | VDDQ +0.15   |
+| Low-speed Input low voltage for BP_DAT (logic 0)      | VIL-ACLS      | V    | -0.15        |         | Vref - 0.070 |
+| High-speed input high voltage for BP_DAT (logic 1)    | VIH-ACHS      | V    | Vref + 0.070 |         | Vref + 0.440 |
+| High-speed input low voltage for BP_DAT (logic 0)     | VIL-ACHS      | V    | Vref - 0.440 |         | Vref - 0.070 |
+| ODT low-level (0.5\*VDDQ) smallsignal resistance      | RODTss-M /RTT |      | 0.95         |         | 1.75         |
+| ODT mid-level (0.8\*VDDQ) smallsignal resistance      | RODTss-M /RTT |      | 0.85         |         | 1.05         |
+| ODT high-level (1.1\*VDDQ) smallsignal resistance     | RODTss-H /RTT |      | 0.75         |         | 1.05         |
+| Input crossing voltage for differential signals DQS\* | VIX           | mV   | VDQSavg-75   | VDQSavg | VDQSavg +75  |
 
 <div align=center>Table 3-3-8 LPDDR4 DC input conditions </div>
 
@@ -1064,21 +1077,21 @@ Note：
 | Reference voltage                                 | Vref       | V    |                              | Variable |         |
 | DC reference voltage error                        | VrefDC-err | VDDQ | -0.75%                       |          | 0.75%   |
 | On-die termination (ODT) programmable resistances | RTT        | ohm  | open, 240,120, 80, 60,48, 40 |          |         |
-| ODT mid-level (0.25*VDDQ) largesignal resistance  | RODT-M/RTT |      | 0.8                          |          | 1.1     |
-| ODT high-level (0.5*VDDQ) largesignal resistance  | RODT-H/RTT |      | 0.9                          | 1.0      | 1.1     |
+| ODT mid-level (0.25\*VDDQ) largesignal resistance | RODT-M/RTT |      | 0.8                          |          | 1.1     |
+| ODT high-level (0.5\*VDDQ) largesignal resistance | RODT-H/RTT |      | 0.9                          | 1.0      | 1.1     |
 
 <div align=center>Table 3-3-9 LPDDR4 AC input conditions </div>
 
-| Parameter                                            | Symbol        | Unit | Minimum      | Typical | Maximum      |
-| ---------------------------------------------------- | ------------- | ---- | ------------ | ------- | ------------ |
-| Reference voltage                                    | VrefAC-err    | VDDQ | -0.25%       |         | 0.25%        |
-| Low-speed Input high voltage for BP_DAT (logic 1)    | VIH-ACLS      | V    | Vref + 0.070 |         | VDDQ +0.15   |
-| Low-speed Input low voltage for BP_DAT (logic 0)     | VIL-ACLS      | V    | -0.15        |         | Vref - 0.070 |
-| High-speed input high voltage for BP_DAT (logic 1)   | VIH-ACHS      | V    | Vref + 0.070 |         | Vref + 0.440 |
-| High-speed input low voltage for BP_DAT (logic 0)    | VIL-ACHS      | V    | Vref - 0.440 |         | Vref - 0.070 |
-| ODT mid-level (0.25*VDDQ) smallsignal resistance     | RODTss-M /RTT |      | 0.9          |         | 1.1          |
-| ODT high-level (0.5*VDDQ) smallsignal resistance     | RODTss-H /RTT |      | 0.95         |         | 1.75         |
-| Input crossing voltage for differential signals DQS* | VIX           | mV   | VDQSavg-75   | VDQSavg | VDQSavg +75  |
+| Parameter                                             | Symbol        | Unit | Minimum      | Typical | Maximum      |
+| ----------------------------------------------------- | ------------- | ---- | ------------ | ------- | ------------ |
+| Reference voltage                                     | VrefAC-err    | VDDQ | -0.25%       |         | 0.25%        |
+| Low-speed Input high voltage for BP_DAT (logic 1)     | VIH-ACLS      | V    | Vref + 0.070 |         | VDDQ +0.15   |
+| Low-speed Input low voltage for BP_DAT (logic 0)      | VIL-ACLS      | V    | -0.15        |         | Vref - 0.070 |
+| High-speed input high voltage for BP_DAT (logic 1)    | VIH-ACHS      | V    | Vref + 0.070 |         | Vref + 0.440 |
+| High-speed input low voltage for BP_DAT (logic 0)     | VIL-ACHS      | V    | Vref - 0.440 |         | Vref - 0.070 |
+| ODT mid-level (0.25\*VDDQ) smallsignal resistance     | RODTss-M /RTT |      | 0.9          |         | 1.1          |
+| ODT high-level (0.5\*VDDQ) smallsignal resistance     | RODTss-H /RTT |      | 0.95         |         | 1.75         |
+| Input crossing voltage for differential signals DQS\* | VIX           | mV   | VDQSavg-75   | VDQSavg | VDQSavg +75  |
 
 #### Electrical Characteristics for MIPI DSI
 
@@ -1147,14 +1160,14 @@ Note：
 
 <div align=center>Table 3-3-17 Input DC Specifications</div>
 
-| Symbol                             | Parameter                                | Minimum | Typical | Maximum | Unit | Notes                                                                                                                                                                                                                                             |
-| ---------------------------------- | ---------------------------------------- | ------- | ------- | ------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Apply to CLKP/N and DATAP/N Inputs |                                          |         |         |         |      |                                                                                                                                                                                                                                                   |
-| VPIN                               | Pin signal voltage range                 | -50     |         | 1350    | mV   |                                                                                                                                                                                                                                                   |
-| ILEAK                              | Pin leakage current                      | -10     |         | 10      | µA   | VGNDSH(min) ≤ VPIN ≤ VGNDSH(max) + VOH(absmax) Lane module in LP receive mode                                                                                                                                                                     |
-| VGNDSH                             | Ground shift                             | -50     |         | 50      | mV   |                                                                                                                                                                                                                                                   |
-| VPIN(absmax)                       | Maximum transient output voltage level   | -0.15   |         | 1.45    | V    |                                                                                                                                                                                                                                                   |
-| VPIN(absmax)                       | Maximum transient time above VOH(absmax) |         |         | 20      | ns   | The voltage overshoot and undershoot beyond the VPIN is only allowed during a single 20ns window after any LP-0 to LP-1  transition or vice versa. For all other situations the voltage overshoot and undershoot must stay within the VPIN range. |
+| Symbol                             | Parameter                                | Minimum | Typical | Maximum | Unit | Notes                                                                                                                                                                                                                                            |
+| ---------------------------------- | ---------------------------------------- | ------- | ------- | ------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Apply to CLKP/N and DATAP/N Inputs |                                          |         |         |         |      |                                                                                                                                                                                                                                                  |
+| VPIN                               | Pin signal voltage range                 | -50     |         | 1350    | mV   |                                                                                                                                                                                                                                                  |
+| ILEAK                              | Pin leakage current                      | -10     |         | 10      | µA   | VGNDSH(min) ≤ VPIN ≤ VGNDSH(max) + VOH(absmax) Lane module in LP receive mode                                                                                                                                                                    |
+| VGNDSH                             | Ground shift                             | -50     |         | 50      | mV   |                                                                                                                                                                                                                                                  |
+| VPIN(absmax)                       | Maximum transient output voltage level   | -0.15   |         | 1.45    | V    |                                                                                                                                                                                                                                                  |
+| VPIN(absmax)                       | Maximum transient time above VOH(absmax) |         |         | 20      | ns   | The voltage overshoot and undershoot beyond the VPIN is only allowed during a single 20ns window after any LP-0 to LP-1 transition or vice versa. For all other situations the voltage overshoot and undershoot must stay within the VPIN range. |
 
 <div align=center>Table 3-3-18 HS Line Receiver DC Specifications</div>
 
@@ -1244,11 +1257,11 @@ Note：
 
 <div align=center>Table 3-3-23 SD/eMMC electrical specifications</div>
 
-| Parameter                    | Test conditions | Min          | Max           | Units |
-| ---------------------------- | --------------- | ------------ | ------------- | ----- |
-| MMC0_* signals               | Relative to VSS | -0.3         | 3.63          | V     |
-| Input High Voltage(ViH)      | Relative to VSS | 1.68         | -             | V     |
-| Input Low Voltage(ViL)       | Relative to VSS | -            | 0.9           | V     |
-| VOH                          | Relative to VSS | 0.75*VDDIO33 | -             | V     |
-| VOL                          | Relative to VSS | -            | 0.125*VDDIO33 | V     |
-| Operating temprature rang TJ | -               | -40          | 125           | C     |
+| Parameter                    | Test conditions | Min           | Max            | Units |
+| ---------------------------- | --------------- | ------------- | -------------- | ----- |
+| MMC0\_\* signals             | Relative to VSS | -0.3          | 3.63           | V     |
+| Input High Voltage(ViH)      | Relative to VSS | 1.68          | -              | V     |
+| Input Low Voltage(ViL)       | Relative to VSS | -             | 0.9            | V     |
+| VOH                          | Relative to VSS | 0.75\*VDDIO33 | -              | V     |
+| VOL                          | Relative to VSS | -             | 0.125\*VDDIO33 | V     |
+| Operating temprature rang TJ | -               | -40           | 125            | C     |

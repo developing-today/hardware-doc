@@ -14,13 +14,13 @@
 
 ## 1. Identity
 
-| Property | Value |
-|---|---|
-| Part | **CHSC5816** |
-| Datasheet | `chsc5816-datasheet-v1-20221114-zh.pdf`, Chinese, dated **2022-11-14** — acquired by an earlier pass; provenance URL not recorded at the time |
-| Interface | I²C |
-| Address | **not verified here** |
-| Manufacturer | the filename and LilyGO's link both point at `lewisxhe/SensorLib`, whose copy is named *"CHSC5816触控芯片使用说明V1-20221114"*. The maker is not stated on any source read by this pass |
+| Property     | Value                                                                                                                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Part         | **CHSC5816**                                                                                                                                                                            |
+| Datasheet    | `chsc5816-datasheet-v1-20221114-zh.pdf`, Chinese, dated **2022-11-14** — acquired by an earlier pass; provenance URL not recorded at the time                                           |
+| Interface    | I²C                                                                                                                                                                                     |
+| Address      | **not verified here**                                                                                                                                                                   |
+| Manufacturer | the filename and LilyGO's link both point at `lewisxhe/SensorLib`, whose copy is named _"CHSC5816触控芯片使用说明V1-20221114"_. The maker is not stated on any source read by this pass |
 
 **Acquisition route for a fresh copy:** LilyGO links it from
 `github.com/lewisxhe/SensorLib/blob/master/datasheet/` — the same third-party library
@@ -29,6 +29,7 @@ repository it uses for the Hynitron CST parts. Pin that to a commit if you re-fe
 ## 2. Used By
 
 ### LilyGO T-Display AMOLED Lite (1.47″)
+
 → [`devices/lilygo/t-display-amoled-lite`](../../../devices/lilygo/t-display-amoled-lite/README.md)
 
 Touch controller of the 194 × 368 AMOLED panel. `TOUCH_IRQ` **GPIO13**, `TOUCH_RST` **GPIO14**,

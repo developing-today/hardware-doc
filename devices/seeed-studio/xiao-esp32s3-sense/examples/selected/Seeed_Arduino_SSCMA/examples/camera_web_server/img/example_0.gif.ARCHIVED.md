@@ -7,30 +7,30 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `examples/selected/Seeed_Arduino_SSCMA/examples/camera_web_server/img/example_0.gif` |
-| Archived to | `archive/devices/seeed-studio/xiao-esp32s3-sense/examples/selected/Seeed_Arduino_SSCMA/examples/camera_web_server/img/example_0.gif` |
-| Type | file |
-| Size | 3,797,725 B (3.62 MiB) |
-| SHA-256 | `2a19f1b672b6ee57939e66c6d08b5cfc8fdbcb3d722b7906b6617b1a5ce612f2` |
-| Last modified (mtime) | 2025-06-06 03:26:45Z |
-| Upstream repository | Seeed-Studio/Seeed_Arduino_SSCMA |
-| Commit | `65a1b2061e80f1bd3814f688451a66646782fe1f` |
-| Author / committer | LynnL4 <51182126+LynnL4@users.noreply.github.com> |
-| Commit date | 2025-06-06T03:26:45Z |
-| License | MIT |
-| Path within upstream repo | `examples/camera_web_server/img/example_0.gif` |
+| Field                     | Value                                                                                                                                |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `examples/selected/Seeed_Arduino_SSCMA/examples/camera_web_server/img/example_0.gif`                                                 |
+| Archived to               | `archive/devices/seeed-studio/xiao-esp32s3-sense/examples/selected/Seeed_Arduino_SSCMA/examples/camera_web_server/img/example_0.gif` |
+| Type                      | file                                                                                                                                 |
+| Size                      | 3,797,725 B (3.62 MiB)                                                                                                               |
+| SHA-256                   | `2a19f1b672b6ee57939e66c6d08b5cfc8fdbcb3d722b7906b6617b1a5ce612f2`                                                                   |
+| Last modified (mtime)     | 2025-06-06 03:26:45Z                                                                                                                 |
+| Upstream repository       | Seeed-Studio/Seeed_Arduino_SSCMA                                                                                                     |
+| Commit                    | `65a1b2061e80f1bd3814f688451a66646782fe1f`                                                                                           |
+| Author / committer        | LynnL4 <51182126+LynnL4@users.noreply.github.com>                                                                                    |
+| Commit date               | 2025-06-06T03:26:45Z                                                                                                                 |
+| License                   | MIT                                                                                                                                  |
+| Path within upstream repo | `examples/camera_web_server/img/example_0.gif`                                                                                       |
 
 ## Derived from a common base
 
 This material is **not standalone**. It is part of a snapshot of [`Seeed-Studio/Seeed_Arduino_SSCMA`](https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA) taken at a single pinned commit; re-acquiring it means fetching that commit, not hunting the file individually.
 
-| Field | Value |
-| --- | --- |
-| Base repository | [`Seeed-Studio/Seeed_Arduino_SSCMA`](https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA) |
-| Base commit | [`65a1b2061e80f1bd3814f688451a66646782fe1f`](https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA/tree/65a1b2061e80f1bd3814f688451a66646782fe1f) |
-| Tree at that commit | <https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA/tree/65a1b2061e80f1bd3814f688451a66646782fe1f> |
+| Field               | Value                                                                                                                                           |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Base repository     | [`Seeed-Studio/Seeed_Arduino_SSCMA`](https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA)                                                       |
+| Base commit         | [`65a1b2061e80f1bd3814f688451a66646782fe1f`](https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA/tree/65a1b2061e80f1bd3814f688451a66646782fe1f) |
+| Tree at that commit | <https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA/tree/65a1b2061e80f1bd3814f688451a66646782fe1f>                                             |
 
 ```bash
 git clone https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA
@@ -59,7 +59,6 @@ Independent recovery URLs, most reliable first:
 - additional mirror:
   <https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA>
 
-
 Restore from the local archive:
 
 ```bash
@@ -77,4 +76,3 @@ echo "2a19f1b672b6ee57939e66c6d08b5cfc8fdbcb3d722b7906b6617b1a5ce612f2  example_
 If every URL above is dead, try the Wayback Machine:
 
     https://web.archive.org/web/2/https://raw.githubusercontent.com/Seeed-Studio/Seeed_Arduino_SSCMA/65a1b2061e80f1bd3814f688451a66646782fe1f/examples/camera_web_server/img/example_0.gif
-

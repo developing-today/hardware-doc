@@ -4,31 +4,31 @@ ESP32-C3, 16 MB flash, **no PSRAM**. Snapshot **2026-09-04**.
 
 ## GPIO allocation
 
-| GPIO | Owner | Exclusive? |
-|---:|---|---|
-| **0** | **I²C SCL** — *and* `batteryAdc` in the profile | ❌ **contested** |
-| 1 | Button ladder group 1 (ADC1_CH1) | shared ADC1 timing |
-| 2 | Button ladder group 2 (ADC1_CH2) | shared ADC1 timing |
-| 3 | Power button | ✅ |
-| 4 | EPD DC | ✅ |
-| 5 | EPD RST | ✅ |
-| 6 | EPD BUSY | ✅ |
-| 7 | SD MISO | ✅ |
-| **8** | **SPI SCLK** | ❌ display + SD |
-| **10** | **SPI MOSI / SDA** | ❌ display + SD; also released to input for the controller-ID read |
-| 12 | SD CS | ✅ |
-| **13** | **SD power enable, active-HIGH** | ✅ |
-| **20** | **I²C SDA** — *and* `usbDetect` in the profile | ❌ **contested** |
-| 21 | EPD CS | ✅ |
+|   GPIO | Owner                                           | Exclusive?                                                         |
+| -----: | ----------------------------------------------- | ------------------------------------------------------------------ |
+|  **0** | **I²C SCL** — _and_ `batteryAdc` in the profile | ❌ **contested**                                                   |
+|      1 | Button ladder group 1 (ADC1_CH1)                | shared ADC1 timing                                                 |
+|      2 | Button ladder group 2 (ADC1_CH2)                | shared ADC1 timing                                                 |
+|      3 | Power button                                    | ✅                                                                 |
+|      4 | EPD DC                                          | ✅                                                                 |
+|      5 | EPD RST                                         | ✅                                                                 |
+|      6 | EPD BUSY                                        | ✅                                                                 |
+|      7 | SD MISO                                         | ✅                                                                 |
+|  **8** | **SPI SCLK**                                    | ❌ display + SD                                                    |
+| **10** | **SPI MOSI / SDA**                              | ❌ display + SD; also released to input for the controller-ID read |
+|     12 | SD CS                                           | ✅                                                                 |
+| **13** | **SD power enable, active-HIGH**                | ✅                                                                 |
+| **20** | **I²C SDA** — _and_ `usbDetect` in the profile  | ❌ **contested**                                                   |
+|     21 | EPD CS                                          | ✅                                                                 |
 
 **No free GPIOs identified.**
 
 ## Two dual-assignments the SDK does not resolve
 
-| Pin | Assignment A | Assignment B |
-|---:|---|---|
-| **0** | `batteryAdc = 0` (ADC1_CH0, ÷2 divider) | `X3_I2C_SCL = 0` |
-| **20** | `usbDetect = 20` | `X3_I2C_SDA = 20` |
+|    Pin | Assignment A                            | Assignment B      |
+| -----: | --------------------------------------- | ----------------- |
+|  **0** | `batteryAdc = 0` (ADC1_CH0, ÷2 divider) | `X3_I2C_SCL = 0`  |
+| **20** | `usbDetect = 20`                        | `X3_I2C_SDA = 20` |
 
 Same SDK, same commit `2400379`. **Both pairs cannot be live.**
 
@@ -55,11 +55,11 @@ and release any retained GPIO hold on RST first.
 Three devices, one Arduino `Wire` controller (single-bus SoC, so `i2cBus` is
 ignored):
 
-| Address | Device | Consequence of a stalled bus |
-|---|---|---|
-| 0x55 | [BQ27220](../../../components/texas-instruments/bq27220/README.md) gauge | battery reading lost |
-| 0x68 | [DS-series RTC](../../../components/unidentified/xteink-x3-x4/rtc-ds-series/README.md) | clock lost |
-| 0x6B | [QMI8658](../../../components/qst/qmi8658a/README.md) IMU | motion page-turn lost |
+| Address | Device                                                                                 | Consequence of a stalled bus |
+| ------- | -------------------------------------------------------------------------------------- | ---------------------------- |
+| 0x55    | [BQ27220](../../../components/texas-instruments/bq27220/README.md) gauge               | battery reading lost         |
+| 0x68    | [DS-series RTC](../../../components/unidentified/xteink-x3-x4/rtc-ds-series/README.md) | clock lost                   |
+| 0x6B    | [QMI8658](../../../components/qst/qmi8658a/README.md) IMU                              | motion page-turn lost        |
 
 **And board identification lost** — `XteinkDetect` uses exactly these three to
 decide X3-vs-X4 at boot. A wedged I²C bus does not merely disable three sensors;
@@ -73,19 +73,19 @@ cross-group chords work.
 
 ## Power domains
 
-| Domain | Control | Note |
-|---|---|---|
-| **SD card** | **GPIO13, active-HIGH** | `setup()`: HIGH. Every deep sleep: LOW. **Omit the LOW and the card drains the battery through sleep** |
-| Display | controller internal booster | No external PMIC |
-| Battery charge | TP4056-class IC, **no host status GPIO declared** | Drives a red charge LED directly |
+| Domain         | Control                                           | Note                                                                                                   |
+| -------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| **SD card**    | **GPIO13, active-HIGH**                           | `setup()`: HIGH. Every deep sleep: LOW. **Omit the LOW and the card drains the battery through sleep** |
+| Display        | controller internal booster                       | No external PMIC                                                                                       |
+| Battery charge | TP4056-class IC, **no host status GPIO declared** | Drives a red charge LED directly                                                                       |
 
 ### GPIO13 means three different things across the family
 
-| Device | GPIO13 |
-|---|---|
-| **X3** | **SD power enable, active-HIGH** |
-| [X4](../x4/resources-and-conflicts.md) | **Battery MOSFET latch — LOW powers the device off** |
-| X4 Pro / X4 Classic | unused (SD enables are GPIO5 / GPIO6, **active-LOW**) |
+| Device                                 | GPIO13                                                |
+| -------------------------------------- | ----------------------------------------------------- |
+| **X3**                                 | **SD power enable, active-HIGH**                      |
+| [X4](../x4/resources-and-conflicts.md) | **Battery MOSFET latch — LOW powers the device off**  |
+| X4 Pro / X4 Classic                    | unused (SD enables are GPIO5 / GPIO6, **active-LOW**) |
 
 **Porting sleep code from an X4 to an X3 would drive GPIO13 LOW to "power off" and
 instead merely cut the SD card. Porting the other way would cut power mid-write.**
@@ -108,10 +108,10 @@ until new banks are tuned. See [`features/display.md`](features/display.md).
 
 ## Realistic concurrent-use scenarios
 
-| Scenario | Assessment | Status |
-|---|---|---|
-| Page turn while streaming from SD | **Serialised** — one SPI bus | Not benchmarked |
-| Motion page-turn (IMU polling) + display refresh | IMU has **no interrupt**, so it must be polled during refresh | Not benchmarked |
-| Wi-Fi + display refresh | Memory pressure likely; no PSRAM | **OTA is known to fail** |
-| Deep sleep with card inserted | **Works — if firmware declares GPIO13** | Never measured |
-| I²C poll + SPI transfer | Independent buses; no conflict expected | Untested |
+| Scenario                                         | Assessment                                                    | Status                   |
+| ------------------------------------------------ | ------------------------------------------------------------- | ------------------------ |
+| Page turn while streaming from SD                | **Serialised** — one SPI bus                                  | Not benchmarked          |
+| Motion page-turn (IMU polling) + display refresh | IMU has **no interrupt**, so it must be polled during refresh | Not benchmarked          |
+| Wi-Fi + display refresh                          | Memory pressure likely; no PSRAM                              | **OTA is known to fail** |
+| Deep sleep with card inserted                    | **Works — if firmware declares GPIO13**                       | Never measured           |
+| I²C poll + SPI transfer                          | Independent buses; no conflict expected                       | Untested                 |

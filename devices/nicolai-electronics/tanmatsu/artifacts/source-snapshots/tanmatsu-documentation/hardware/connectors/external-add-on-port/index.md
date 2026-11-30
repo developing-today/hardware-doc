@@ -11,7 +11,7 @@ The external expansion port (CATT, for "Connect All The Things") on Tanmatsu has
 ## Pinout
 
 |               | Pin 1     | Pin 2 | Pin 3   | Pin 4   | Pin 5   | Pin 6   | Pin 7   |
-|---------------|-----------|-------|---------|---------|---------|---------|---------|
+| ------------- | --------- | ----- | ------- | ------- | ------- | ------- | ------- |
 | CATT          | +3.3v out | GND   | I2C SDA | I2C SCL | IO 1    | IO 2    | IO 3    |
 | PMOD          | -         | -     | "7": D4 | "1": D0 | "8": D5 | "2": D1 | "9": D6 |
 | SAO           | +3.3v out | GND   | I2C SDA | I2C SCL | IO 1    | IO 2    | -       |
@@ -20,14 +20,13 @@ The external expansion port (CATT, for "Connect All The Things") on Tanmatsu has
 | ESP32-P4 GPIO | -         | -     | 12      | 13      | 15      | 34      | 4       |
 
 |               | Pin 8   | Pin 9    | Pin 10  | Pin 11 | Pin 12 | Pin 13   | Pin 14    |
-|---------------|---------|----------|---------|--------|--------|----------|-----------|
+| ------------- | ------- | -------- | ------- | ------ | ------ | -------- | --------- |
 | CATT          | IO 4    | IO 5     | IO 6    | GND    | GND    | P4 reset | +3.3v out |
 | PMOD          | "3": D5 | "10": D7 | "4": D3 | GND    | GND    | "+3.3v"  | +3.3v out |
 | SAO           | -       | -        | -       | -      | -      | -        | -         |
 | JTAG          | MTDO    | MTCK     | MTDI    | GND    | GND    | P4 reset | +3.3v out |
 | JTAG adapter  | MTDO    | MTCK     | MTDI    | GND    | GND    | P4 reset | +3.3v out |
 | ESP32-P4 GPIO | 5       | 2        | 3       | -      | -      | -        | -         |
-
 
 <br />
 

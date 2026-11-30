@@ -19,20 +19,20 @@ stable vendor CDN.
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repository path | `components/zhongkewei/at6668/artifacts/CASIC_Multi-mode_Satellite_Navigation_Receiver_Protocol_Specification.pdf` |
-| Archived to | `archive/components/zhongkewei/at6668/artifacts/CASIC_Multi-mode_Satellite_Navigation_Receiver_Protocol_Specification.pdf` |
-| Type | file, PDF (`%PDF-1.7`, magic verified) |
-| Size | **2 899 191 B (2.76 MiB)** |
-| SHA-256 | `61e2567dcf04b0d8e4d5ec6c9c841f8ac0caa846f5b54645a64b7704d800fe04` |
-| Retrieved | **2026-09-04**, HTTP 200 |
-| Document version / date | **unknown** — no version string in the filename, and the file's contents were **not read** by the pass that fetched it |
-| Language | **unknown** (CASIC material commonly circulates in Chinese; an English rendering of the title is used by M5Stack) |
-| Publisher | CASIC (China Aerospace Science and Industry Corporation), mirrored by M5Stack |
-| Licence | **unknown.** No licence statement accompanies M5Stack's document mirrors |
-| Redistribution status | **unknown** |
-| Disposition | **archived** (local-cache equivalent); not tracked in this repository |
+| Field                    | Value                                                                                                                      |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Original repository path | `components/zhongkewei/at6668/artifacts/CASIC_Multi-mode_Satellite_Navigation_Receiver_Protocol_Specification.pdf`         |
+| Archived to              | `archive/components/zhongkewei/at6668/artifacts/CASIC_Multi-mode_Satellite_Navigation_Receiver_Protocol_Specification.pdf` |
+| Type                     | file, PDF (`%PDF-1.7`, magic verified)                                                                                     |
+| Size                     | **2 899 191 B (2.76 MiB)**                                                                                                 |
+| SHA-256                  | `61e2567dcf04b0d8e4d5ec6c9c841f8ac0caa846f5b54645a64b7704d800fe04`                                                         |
+| Retrieved                | **2026-09-04**, HTTP 200                                                                                                   |
+| Document version / date  | **unknown** — no version string in the filename, and the file's contents were **not read** by the pass that fetched it     |
+| Language                 | **unknown** (CASIC material commonly circulates in Chinese; an English rendering of the title is used by M5Stack)          |
+| Publisher                | CASIC (China Aerospace Science and Industry Corporation), mirrored by M5Stack                                              |
+| Licence                  | **unknown.** No licence statement accompanies M5Stack's document mirrors                                                   |
+| Redistribution status    | **unknown**                                                                                                                |
+| Disposition              | **archived** (local-cache equivalent); not tracked in this repository                                                      |
 
 ## How to get it back
 

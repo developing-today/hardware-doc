@@ -7,7 +7,7 @@
   (same family; this module fits the **FN8**: 8 MB in-package flash, **no PSRAM**).
 - **Retrieved:** 2026-09-04
 
-> **The one-line answer.** Same SoC, same flash, same *no* PSRAM, same 23 GPIOs, same 2.54/1.27
+> **The one-line answer.** Same SoC, same flash, same _no_ PSRAM, same 23 GPIOs, same 2.54/1.27
 > pitch, same USB-C, same WS2812B-2020, same button. What changed: **the switching regulator was
 > replaced**, **the antenna match was rebuilt**, and **the RGB LED lost its always-on supply** —
 > it now hangs off the switched backlight rail and needs **GPIO38 driven high** before it will
@@ -17,13 +17,13 @@
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[SCH-A]** | `Sch_StampS3_v0.3.3-StampS3A.pdf`, Altium marker layer parsed, cited by designator | `executed-success` extraction |
-| **[SCH-3]** | `Sch_M5StampS3_v0.2.pdf` (the Stamp-S3), same method | `executed-success` |
-| **[DOC]** | <https://docs.m5stack.com/en/core/Stamp-S3A> and the DinMeter v1.1 page, 2026-09-04 | `not-tested` |
-| **[SRC]** | Source at a cited `file:line` | `executed-success` read |
-| **[INF]** | Inference | `inferred` |
+| Marker      | Meaning                                                                             | Status                        |
+| ----------- | ----------------------------------------------------------------------------------- | ----------------------------- |
+| **[SCH-A]** | `Sch_StampS3_v0.3.3-StampS3A.pdf`, Altium marker layer parsed, cited by designator  | `executed-success` extraction |
+| **[SCH-3]** | `Sch_M5StampS3_v0.2.pdf` (the Stamp-S3), same method                                | `executed-success`            |
+| **[DOC]**   | <https://docs.m5stack.com/en/core/Stamp-S3A> and the DinMeter v1.1 page, 2026-09-04 | `not-tested`                  |
+| **[SRC]**   | Source at a cited `file:line`                                                       | `executed-success` read       |
+| **[INF]**   | Inference                                                                           | `inferred`                    |
 
 **No Stamp-S3A hardware was in hand.** Nothing here is measured.
 
@@ -31,13 +31,13 @@
 
 ## 1. Identity, and the name
 
-| Property | Value | Evidence |
-|---|---|---|
-| Marketed name | **Stamp-S3A** | **[DOC]** |
-| SKU | **`S007-V033`** | **[DOC]** page header |
-| Documentation | <https://docs.m5stack.com/en/core/Stamp-S3A> (HTTP 200) | **[DOC]** |
-| Published schematic filename | **`Sch_StampS3_v0.3.3.pdf`** | **[SCH-A]** URL |
-| M5_Hardware product directory | `Products/S007-V033_Stamp-S3A/` | **[SRC]** |
+| Property                      | Value                                                   | Evidence              |
+| ----------------------------- | ------------------------------------------------------- | --------------------- |
+| Marketed name                 | **Stamp-S3A**                                           | **[DOC]**             |
+| SKU                           | **`S007-V033`**                                         | **[DOC]** page header |
+| Documentation                 | <https://docs.m5stack.com/en/core/Stamp-S3A> (HTTP 200) | **[DOC]**             |
+| Published schematic filename  | **`Sch_StampS3_v0.3.3.pdf`**                            | **[SCH-A]** URL       |
+| M5_Hardware product directory | `Products/S007-V033_Stamp-S3A/`                         | **[SRC]**             |
 
 Three independent naming signals — SKU suffix `-V033`, schematic filename `v0.3.3`, and the
 directory name — all say the same thing: **the "A" is a marketing label for board revision
@@ -55,10 +55,10 @@ incremental board-level fixes rather than a redesign.
 
 The Stamp-S3A page carries a two-row "Product Comparison" table and nothing else: **[DOC]**
 
-| Item | Stamp-S3A | Stamp-S3 |
-|---|---|---|
+| Item                  | Stamp-S3A                                                                 | Stamp-S3                              |
+| --------------------- | ------------------------------------------------------------------------- | ------------------------------------- |
 | RGB LED control logic | "RGB LED power is multiplexed with the reserved screen FPC bus backlight" | "Powered as soon as power is applied" |
-| Antenna design | "Optimized antenna design with better signal reception" | "Conventional antenna design" |
+| Antenna design        | "Optimized antenna design with better signal reception"                   | "Conventional antenna design"         |
 
 The DinMeter v1.1 page restates the first one in actionable form: **[DOC]**
 
@@ -71,28 +71,28 @@ The DinMeter v1.1 page restates the first one in actionable form: **[DOC]**
 Designator diff, from a full `CO`-marker census of both sheets plus visible designator text
 (retained at [`artifacts/stamp-s3-vs-s3a-designator-diff.txt`](artifacts/stamp-s3-vs-s3a-designator-diff.txt)):
 
-| | Designators |
-|---|---|
-| **Removed** in v0.3.3 | `D6`, `JP1`, `JP4`, **`M2`**, `R3`, `R6`, `R17` |
-| **Added** in v0.3.3 | `C15`, `C16`, `C18`, `C19`, `C20`, `C24`, `C25`, **`L4`**, `L6`, `L7`, **`U4`** |
-| Common (48) | `ANT1`, `C1`–`C14`, `C17`, `C21`–`C23`, `C26`, `D1`–`D4`, `D14`, `F1`, `J1`–`J3`, `JP2`, `JP3`, `L1`–`L3`, `L5`, `M1`, `PHD1`, `R1`, `R2`, `R4`, `R5`, `R7`, `R16`, `S1`, `U1`–`U3`, `X1` |
+|                       | Designators                                                                                                                                                                               |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Removed** in v0.3.3 | `D6`, `JP1`, `JP4`, **`M2`**, `R3`, `R6`, `R17`                                                                                                                                           |
+| **Added** in v0.3.3   | `C15`, `C16`, `C18`, `C19`, `C20`, `C24`, `C25`, **`L4`**, `L6`, `L7`, **`U4`**                                                                                                           |
+| Common (48)           | `ANT1`, `C1`–`C14`, `C17`, `C21`–`C23`, `C26`, `D1`–`D4`, `D14`, `F1`, `J1`–`J3`, `JP2`, `JP3`, `L1`–`L3`, `L5`, `M1`, `PHD1`, `R1`, `R2`, `R4`, `R5`, `R7`, `R16`, `S1`, `U1`–`U3`, `X1` |
 
 Four changes fall out of that, in descending order of consequence.
 
 ---
 
-## 3. Change 1 — the RGB LED is no longer always powered *(firmware-visible)*
+## 3. Change 1 — the RGB LED is no longer always powered _(firmware-visible)_
 
 `U2` is the load switch that gates the rear LCD-FPC backlight rail. Its enable is `DISP_BL` =
 **ESP32-S3 GPIO38** (`U1` pad 43) on **both** revisions. **[SCH-3]** **[SCH-A]**
 
-| | Stamp-S3 v0.2 | Stamp-S3A v0.3.3 |
-|---|---|---|
-| `U2` part | **`SGM2578`** (alt value text `WS4622C-4/TR`) | **`AW35122FDR`** |
-| `U2` `EN` | `DISP_BL` (GPIO38) | `DISP_BL` (GPIO38) |
-| `U2` `VOUT` net | FPC backlight only | **`BL_3V3`** |
-| `U3` (WS2812B-2020) `VDD` | **`VDD_3V3`** — always on | **`BL_3V3`** — switched |
-| `U3` `DI` | `SK_DIN` ← GPIO21 | `SK_DIN` ← GPIO21 |
+|                           | Stamp-S3 v0.2                                 | Stamp-S3A v0.3.3        |
+| ------------------------- | --------------------------------------------- | ----------------------- |
+| `U2` part                 | **`SGM2578`** (alt value text `WS4622C-4/TR`) | **`AW35122FDR`**        |
+| `U2` `EN`                 | `DISP_BL` (GPIO38)                            | `DISP_BL` (GPIO38)      |
+| `U2` `VOUT` net           | FPC backlight only                            | **`BL_3V3`**            |
+| `U3` (WS2812B-2020) `VDD` | **`VDD_3V3`** — always on                     | **`BL_3V3`** — switched |
+| `U3` `DI`                 | `SK_DIN` ← GPIO21                             | `SK_DIN` ← GPIO21       |
 
 **[SCH-3]** `U2`@(509.5,69.7) value `SGM2578`@(520.5,121.4) + `WS4622C-4/TR`@(528.4,128.6);
 `U3` `VDD` net `VDD_3V3`@(607.1,125.0).
@@ -132,14 +132,14 @@ schematic and the vendor text; the settle delay is prudence, not a documented re
 
 ## 4. Change 2 — the antenna front end was rebuilt
 
-| | Stamp-S3 v0.2 | Stamp-S3A v0.3.3 |
-|---|---|---|
-| `ANT1` part text | **`PROANT440`** | **none printed** |
+|                                             | Stamp-S3 v0.2                         | Stamp-S3A v0.3.3                                                                                         |
+| ------------------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ANT1` part text                            | **`PROANT440`**                       | **none printed**                                                                                         |
 | Match elements between `ANT1` and `ESP_LNA` | `L1` 2.2 nH, `C1` 2.2 pF, `C2` 2.0 pF | `L6` (0 R), `C19`, `C20` (**NC**), `L1` 2.7 nH, `C2` 2.2 pF, `C1` 1.8 pF, values `4.3 nH` / `0R` present |
-| Extra network on `ESP_EN` / `U1` pad 4 | none | `L7` 0 R + `C24` (3 pF) |
-| `C9` (crystal network) | 10 pF | 12 pF |
-| `C8` | 100 nF/25 V | 3 pF/25 V |
-| `L2` adjacent values | `12 pF`, `2 nH` | `2 nH` |
+| Extra network on `ESP_EN` / `U1` pad 4      | none                                  | `L7` 0 R + `C24` (3 pF)                                                                                  |
+| `C9` (crystal network)                      | 10 pF                                 | 12 pF                                                                                                    |
+| `C8`                                        | 100 nF/25 V                           | 3 pF/25 V                                                                                                |
+| `L2` adjacent values                        | `12 pF`, `2 nH`                       | `2 nH`                                                                                                   |
 
 **[SCH-3]** / **[SCH-A]**, from the value text nearest each `CO` marker.
 
@@ -147,7 +147,7 @@ Two honest caveats:
 
 1. **Value-to-designator association is nearest-neighbour**, and the antenna corner is dense.
    `C19 ≈ 4.3 nH` is physically odd for a capacitor and probably belongs to `L6`; treat the
-   individual antenna values as indicative, and the *topology* change (3 elements → 6, plus a
+   individual antenna values as indicative, and the _topology_ change (3 elements → 6, plus a
    filter on `ESP_EN`) as solid.
 2. **`PROANT440` does not appear anywhere on the v0.3.3 sheet** (searched in both single and
    double-struck glyph forms; zero hits). Either the antenna part changed, or the value text was
@@ -158,17 +158,17 @@ The vendor's claim is qualitative — "better signal reception" — with **no me
 
 ---
 
-## 5. Change 3 — the DC-DC was replaced *(and the datasheet page is stale)*
+## 5. Change 3 — the DC-DC was replaced _(and the datasheet page is stale)_
 
-| | Stamp-S3 v0.2 | Stamp-S3A v0.3.3 |
-|---|---|---|
-| Designator | `M2` | `U4` |
-| Part | **`MUN3CAD01-SC`** (µPOL module, 1 A, integrated inductor, 2.9 × 2.3 × 1.05 mm) | **not printed on the sheet** |
-| Pins | 6: `EN`, `GND`, `VIN`, `GND`, `FB`, `VOUT` | 8 balls: `A1 SW`, `A2 VIN`, `B1 EN`, `B2 GND`, `C1 VSEL1`, `C2 VOS`, `D1 VSEL2`, `D2 VSEL3` |
-| Annotation | — | **`IOUT: 0~0.6A`** |
-| External inductor | none | **`L4` = `MWTC201608S2R2`** (2.2 µH, 2016 metric / 0806) |
-| Output set by | `R6` 100 kΩ / `R17` 22.1 kΩ feedback divider | **pin-strapped** `VSEL1/2/3` (no divider — `R6`/`R17` deleted) |
-| Support passives | `C21`, `C22` 10 µF | `C15` 1 nF, `C16` 10 µF, `C18` 100 nF, `C21`/`C22`/`C25` 10 µF |
+|                   | Stamp-S3 v0.2                                                                   | Stamp-S3A v0.3.3                                                                            |
+| ----------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Designator        | `M2`                                                                            | `U4`                                                                                        |
+| Part              | **`MUN3CAD01-SC`** (µPOL module, 1 A, integrated inductor, 2.9 × 2.3 × 1.05 mm) | **not printed on the sheet**                                                                |
+| Pins              | 6: `EN`, `GND`, `VIN`, `GND`, `FB`, `VOUT`                                      | 8 balls: `A1 SW`, `A2 VIN`, `B1 EN`, `B2 GND`, `C1 VSEL1`, `C2 VOS`, `D1 VSEL2`, `D2 VSEL3` |
+| Annotation        | —                                                                               | **`IOUT: 0~0.6A`**                                                                          |
+| External inductor | none                                                                            | **`L4` = `MWTC201608S2R2`** (2.2 µH, 2016 metric / 0806)                                    |
+| Output set by     | `R6` 100 kΩ / `R17` 22.1 kΩ feedback divider                                    | **pin-strapped** `VSEL1/2/3` (no divider — `R6`/`R17` deleted)                              |
+| Support passives  | `C21`, `C22` 10 µF                                                              | `C15` 1 nF, `C16` 10 µF, `C18` 100 nF, `C21`/`C22`/`C25` 10 µF                              |
 
 **[SCH-3]** `M2`@(207,476.7), `MUN3CAD01-SC`@(228.7,513.7).
 **[SCH-A]** `U4`@(185,465.7), ball labels at (174.1,474.2)…(218.8,535.3), `IOUT: 0~0.6A`@(209.4,452.6),
@@ -178,10 +178,10 @@ The vendor's claim is qualitative — "better signal reception" — with **no me
 >
 > The Stamp-S3A specification table gives **`DC-DC: MUN3CAD01-SC`** and links its datasheet at
 > `https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/Stamp/S007%20StampS3/MUN3CAD01-SC.pdf`
-> — the *same* path the Stamp-S3 page uses (note the `S007 StampS3` directory). **[DOC]**
+> — the _same_ path the Stamp-S3 page uses (note the `S007 StampS3` directory). **[DOC]**
 >
 > The string `MUN3CAD01` **does not occur anywhere** in `Sch_StampS3_v0.3.3.pdf`. The part it
-> names is a µPOL module with an *integrated* inductor and an `FB` pin; the v0.3.3 design fits a
+> names is a µPOL module with an _integrated_ inductor and an `FB` pin; the v0.3.3 design fits a
 > part with an external 2.2 µH inductor and three `VSEL` strapping balls. These are not the same
 > device.
 >
@@ -194,13 +194,13 @@ The vendor's claim is qualitative — "better signal reception" — with **no me
 
 ## 6. Change 4 — `ESP_EN` and GPIO2 support parts
 
-| | v0.2 | v0.3.3 |
-|---|---|---|
-| `D6` 1N4148WT on `ESP_EN` | present | **removed** |
-| `R7` 10 kΩ, `R16` 100 kΩ, `C23` 1 µF on `ESP_EN` | present | present |
-| `L7` 0 R + `C24` on `ESP_EN` | — | **added** |
-| `R3` 10 kΩ/1 % on GPIO2 | present | **removed** |
-| `JP1`, `JP4` | present | **removed** |
+|                                                  | v0.2    | v0.3.3      |
+| ------------------------------------------------ | ------- | ----------- |
+| `D6` 1N4148WT on `ESP_EN`                        | present | **removed** |
+| `R7` 10 kΩ, `R16` 100 kΩ, `C23` 1 µF on `ESP_EN` | present | present     |
+| `L7` 0 R + `C24` on `ESP_EN`                     | —       | **added**   |
+| `R3` 10 kΩ/1 % on GPIO2                          | present | **removed** |
+| `JP1`, `JP4`                                     | present | **removed** |
 
 **[SCH-3]** **[SCH-A]** Effect not analysed; recorded for completeness.
 
@@ -211,12 +211,12 @@ The vendor's claim is qualitative — "better signal reception" — with **no me
 `J1` (12-pin) and `J3` (8-pin) rear LCD headers carry the **same nets in the same physical
 order** on both revisions, but the **pin numbers run in opposite directions**:
 
-| | v0.2 | v0.3.3 |
-|---|---|---|
-| `J1` pin carrying `VIN_5V` | **1** | **12** |
-| `J1` pin carrying `DISP_CS` | **12** | **1** |
-| `J3` pin carrying `DISP_CS` | **8** | **1** |
-| `J3` pin carrying GPIO2 node | **1** | **8** |
+|                              | v0.2   | v0.3.3 |
+| ---------------------------- | ------ | ------ |
+| `J1` pin carrying `VIN_5V`   | **1**  | **12** |
+| `J1` pin carrying `DISP_CS`  | **12** | **1**  |
+| `J3` pin carrying `DISP_CS`  | **8**  | **1**  |
+| `J3` pin carrying GPIO2 node | **1**  | **8**  |
 
 **[SCH-3]** / **[SCH-A]** from `PIJ10x` / `PIJ30x` markers.
 
@@ -239,14 +239,14 @@ its own `FPC1`, not through the Stamp's rear header.
 
 ## 7. Mechanical
 
-| Property | Stamp-S3 | Stamp-S3A | Evidence |
-|---|---|---|---|
-| Product size | 24.0 × 18.0 × 4.7 mm | **26.0 × 18.0 × 4.7 mm** | **[DOC]** both pages |
-| Weight | 3.0 g | 2.9 g | **[DOC]** |
-| Package size | 138.0 × 93.0 × 10.5 mm | 138.0 × 93.0 × 10.5 mm | **[DOC]** |
-| Published STL | `Stamp-S3.stl` | `Stamp-S3A.stl` | **[SRC]** |
-| STL SHA-256 | `f72c1af2d42930fc57a3db1bd3282568a3952095f77539016a12437d59d7df5d` | **identical** | **[SRC]** |
-| Published KiCad footprint | `Stamp-S3-SMD` / `-DIP` / `_PIN1.27_Socket` / `_PIN2.54_DIP` | **none** | **[SRC]** |
+| Property                  | Stamp-S3                                                           | Stamp-S3A                | Evidence             |
+| ------------------------- | ------------------------------------------------------------------ | ------------------------ | -------------------- |
+| Product size              | 24.0 × 18.0 × 4.7 mm                                               | **26.0 × 18.0 × 4.7 mm** | **[DOC]** both pages |
+| Weight                    | 3.0 g                                                              | 2.9 g                    | **[DOC]**            |
+| Package size              | 138.0 × 93.0 × 10.5 mm                                             | 138.0 × 93.0 × 10.5 mm   | **[DOC]**            |
+| Published STL             | `Stamp-S3.stl`                                                     | `Stamp-S3A.stl`          | **[SRC]**            |
+| STL SHA-256               | `f72c1af2d42930fc57a3db1bd3282568a3952095f77539016a12437d59d7df5d` | **identical**            | **[SRC]**            |
+| Published KiCad footprint | `Stamp-S3-SMD` / `-DIP` / `_PIN1.27_Socket` / `_PIN2.54_DIP`       | **none**                 | **[SRC]**            |
 
 > ### ⚠ Conflict: 24 mm vs 26 mm
 >
@@ -266,12 +266,12 @@ Dimension drawing: [`artifacts/STAMP-S3A-dimensions.pdf`](artifacts/STAMP-S3A-di
 
 ## 8. Power — the headline improvement
 
-| Mode | Supply | Stamp-S3 | Stamp-S3A | Change |
-|---|---|---|---|---|
-| Sleep | USB Type-C | 400.67 µA | **88.82 µA** | **−78 %** |
-| Sleep | `VIN_5V` | 310.89 µA | **6.84 µA** | **−98 %** (≈ 45×) |
-| Standby | USB Type-C | 33.04 mA | **25.54 mA** | −23 % |
-| Standby | `VIN_5V` | 33.56 mA | **25.53 mA** | −24 % |
+| Mode    | Supply     | Stamp-S3  | Stamp-S3A    | Change            |
+| ------- | ---------- | --------- | ------------ | ----------------- |
+| Sleep   | USB Type-C | 400.67 µA | **88.82 µA** | **−78 %**         |
+| Sleep   | `VIN_5V`   | 310.89 µA | **6.84 µA**  | **−98 %** (≈ 45×) |
+| Standby | USB Type-C | 33.04 mA  | **25.54 mA** | −23 %             |
+| Standby | `VIN_5V`   | 33.56 mA  | **25.53 mA** | −24 %             |
 
 **[DOC]** both product pages. **Vendor figures, no stated method** — no clock configuration, no
 radio state, no peripheral state, no instrument, no sample count. They are quoted to two decimal
@@ -288,27 +288,27 @@ the S3A for a battery product.
 
 ---
 
-## 9. What did *not* change
+## 9. What did _not_ change
 
 Stated positively so the absence is a finding, not an omission:
 
-| Property | Both revisions | Evidence |
-|---|---|---|
-| SoC | ESP32-S3FN8, Xtensa LX7 dual-core @ 240 MHz | **[DOC]** both; **[SCH]** `U1` symbol on both |
-| Flash | 8 MB in-package | **[DOC]** |
-| **PSRAM** | **none, on either** | **[DOC]** — no PSRAM row on either page; `FN8` has none |
-| Broken-out GPIOs | 23 — G0, G1–G15, G39–G44, G46 — **identical list** | **[DOC]** both pages |
-| Internal GPIO21 | WS2812B-2020 data | **[SCH]** both, `U1` pad 27 |
-| Internal GPIO33–38 | rear FPC `DISP_RST/RS/MOSI/SCK/CS/BL` | **[SCH]** both, `U1` pads 38–43 |
-| USB | native USB-C, `J2`, `R1`/`R2` 5.1 kΩ CC | **[SCH]** both |
-| RGB LED part | WS2812B-2020 ×1 | **[DOC]** both |
-| User button | ×1 on GPIO0 | **[DOC]** both |
-| Crystal | `X1` + `L3` 10 nH | **[SCH]** both |
-| IO pitch | 2.54 mm and 1.27 mm | **[DOC]** both |
-| LCD FPC pitch | 0.5 mm, 12 P or 8 P | **[DOC]** both |
-| Operating temp | 0 – 40 °C | **[DOC]** both |
-| Download mode | hold `G0` while applying power | **[DOC]** both |
-| Price | USD 7.50 (S3A, 2026-09-04) | **[DOC]** shop |
+| Property           | Both revisions                                     | Evidence                                                |
+| ------------------ | -------------------------------------------------- | ------------------------------------------------------- |
+| SoC                | ESP32-S3FN8, Xtensa LX7 dual-core @ 240 MHz        | **[DOC]** both; **[SCH]** `U1` symbol on both           |
+| Flash              | 8 MB in-package                                    | **[DOC]**                                               |
+| **PSRAM**          | **none, on either**                                | **[DOC]** — no PSRAM row on either page; `FN8` has none |
+| Broken-out GPIOs   | 23 — G0, G1–G15, G39–G44, G46 — **identical list** | **[DOC]** both pages                                    |
+| Internal GPIO21    | WS2812B-2020 data                                  | **[SCH]** both, `U1` pad 27                             |
+| Internal GPIO33–38 | rear FPC `DISP_RST/RS/MOSI/SCK/CS/BL`              | **[SCH]** both, `U1` pads 38–43                         |
+| USB                | native USB-C, `J2`, `R1`/`R2` 5.1 kΩ CC            | **[SCH]** both                                          |
+| RGB LED part       | WS2812B-2020 ×1                                    | **[DOC]** both                                          |
+| User button        | ×1 on GPIO0                                        | **[DOC]** both                                          |
+| Crystal            | `X1` + `L3` 10 nH                                  | **[SCH]** both                                          |
+| IO pitch           | 2.54 mm and 1.27 mm                                | **[DOC]** both                                          |
+| LCD FPC pitch      | 0.5 mm, 12 P or 8 P                                | **[DOC]** both                                          |
+| Operating temp     | 0 – 40 °C                                          | **[DOC]** both                                          |
+| Download mode      | hold `G0` while applying power                     | **[DOC]** both                                          |
+| Price              | USD 7.50 (S3A, 2026-09-04)                         | **[DOC]** shop                                          |
 
 ---
 
@@ -316,16 +316,16 @@ Stated positively so the absence is a finding, not an omission:
 
 **Yes, with exactly one exception.**
 
-| Aspect | Verdict | Basis |
-|---|---|---|
-| Toolchain / target | Identical (`esp32s3`, no PSRAM) | **[DOC]** |
-| Pin assignments for user IO | Identical | **[DOC]** |
-| M5Unified board enum | **Unchanged** — there is **no `board_M5StampS3A`** in M5Unified master `8530f537…` (2026-09-04). An S3A enumerates as `board_M5StampS3` | **[SRC]** grep of `src/` |
-| DinMeter board enum | `board_M5DinMeter` for both v1.0 and v1.1 — M5Unified has no v1.1 variant | **[SRC]** |
-| Display, encoder, RTC, buzzer, I²C, power-hold | Identical | **[SRC]** **[SCH]** |
-| **RGB LED** | **Breaks.** Needs `GPIO38 = HIGH` first on S3A | **[DOC]** **[SCH-A]** |
-| Boot / download procedure | Identical | **[DOC]** |
-| Antenna / RF behaviour | Different silicon-external network; no API impact | **[SCH]** |
+| Aspect                                         | Verdict                                                                                                                                 | Basis                    |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| Toolchain / target                             | Identical (`esp32s3`, no PSRAM)                                                                                                         | **[DOC]**                |
+| Pin assignments for user IO                    | Identical                                                                                                                               | **[DOC]**                |
+| M5Unified board enum                           | **Unchanged** — there is **no `board_M5StampS3A`** in M5Unified master `8530f537…` (2026-09-04). An S3A enumerates as `board_M5StampS3` | **[SRC]** grep of `src/` |
+| DinMeter board enum                            | `board_M5DinMeter` for both v1.0 and v1.1 — M5Unified has no v1.1 variant                                                               | **[SRC]**                |
+| Display, encoder, RTC, buzzer, I²C, power-hold | Identical                                                                                                                               | **[SRC]** **[SCH]**      |
+| **RGB LED**                                    | **Breaks.** Needs `GPIO38 = HIGH` first on S3A                                                                                          | **[DOC]** **[SCH-A]**    |
+| Boot / download procedure                      | Identical                                                                                                                               | **[DOC]**                |
+| Antenna / RF behaviour                         | Different silicon-external network; no API impact                                                                                       | **[SCH]**                |
 
 So: recompile nothing, change nothing — unless you use the RGB LED.
 
@@ -333,22 +333,22 @@ So: recompile nothing, change nothing — unless you use the RGB LED.
 
 ## 11. Artifacts
 
-| File | Size | SHA-256 (16) | What it is | Licence | Redistribution | Disposition |
-|---|---:|---|---|---|---|---|
-| [`artifacts/Sch_StampS3_v0.3.3-StampS3A.pdf`](artifacts/Sch_StampS3_v0.3.3-StampS3A.pdf) | 369 766 | `2f9610aecc5a5d2e` | **Primary evidence.** Board rev v0.3.3 schematic. Renamed from upstream `Sch_StampS3_v0.3.3.pdf` to record that it is the S3A's | unknown | unknown | repository |
-| [`artifacts/Sch_StampS3_v0.3.3-StampS3A.plaintext-layout.txt`](artifacts/Sch_StampS3_v0.3.3-StampS3A.plaintext-layout.txt) | 7 830 | `0dddf2cc41d9f6e2` | derived: sheet text as rows | derived | — | repository |
-| [`artifacts/Sch_StampS3_v0.3.3-StampS3A.parsed.txt`](artifacts/Sch_StampS3_v0.3.3-StampS3A.parsed.txt) | 18 737 | `5b7a5aca979ae264` | derived: **the full Altium marker-layer census** behind **[SCH-M]** — 59 `CO` designators, 243 `PI` pin instances, 50 `NL` net labels with coordinates. Promoted from scratch 2026-09-20; previously only the *diff* was retained, so the census this record cites could not be re-read without re-running the parser | derived | — | repository |
-| [`artifacts/stamp-s3-vs-s3a-designator-diff.txt`](artifacts/stamp-s3-vs-s3a-designator-diff.txt) | 716 | `8278f9ab8975d7c5` | derived: the census diff behind §2.2 | derived | — | repository |
-| [`artifacts/STAMP-S3A-dimensions.pdf`](artifacts/STAMP-S3A-dimensions.pdf) | 95 380 | `27ba520610b03e41` | mechanical drawing | unknown | unknown | repository |
-| [`artifacts/Stamp-S3A.stl`](artifacts/Stamp-S3A.stl) | 158 484 | `f72c1af2d42930fc` | mechanical model — **byte-identical to `Stamp-S3.stl`** | unknown | unknown | repository |
-| [`artifacts/S007-V033_PinMap_01.jpg`](artifacts/S007-V033_PinMap_01.jpg) | 693 286 | `979f3572d60fd9ef` | official pin-map diagram | unknown | unknown | repository |
+| File                                                                                                                       |    Size | SHA-256 (16)       | What it is                                                                                                                                                                                                                                                                                                            | Licence | Redistribution | Disposition |
+| -------------------------------------------------------------------------------------------------------------------------- | ------: | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------- | ----------- |
+| [`artifacts/Sch_StampS3_v0.3.3-StampS3A.pdf`](artifacts/Sch_StampS3_v0.3.3-StampS3A.pdf)                                   | 369 766 | `2f9610aecc5a5d2e` | **Primary evidence.** Board rev v0.3.3 schematic. Renamed from upstream `Sch_StampS3_v0.3.3.pdf` to record that it is the S3A's                                                                                                                                                                                       | unknown | unknown        | repository  |
+| [`artifacts/Sch_StampS3_v0.3.3-StampS3A.plaintext-layout.txt`](artifacts/Sch_StampS3_v0.3.3-StampS3A.plaintext-layout.txt) |   7 830 | `0dddf2cc41d9f6e2` | derived: sheet text as rows                                                                                                                                                                                                                                                                                           | derived | —              | repository  |
+| [`artifacts/Sch_StampS3_v0.3.3-StampS3A.parsed.txt`](artifacts/Sch_StampS3_v0.3.3-StampS3A.parsed.txt)                     |  18 737 | `5b7a5aca979ae264` | derived: **the full Altium marker-layer census** behind **[SCH-M]** — 59 `CO` designators, 243 `PI` pin instances, 50 `NL` net labels with coordinates. Promoted from scratch 2026-09-20; previously only the _diff_ was retained, so the census this record cites could not be re-read without re-running the parser | derived | —              | repository  |
+| [`artifacts/stamp-s3-vs-s3a-designator-diff.txt`](artifacts/stamp-s3-vs-s3a-designator-diff.txt)                           |     716 | `8278f9ab8975d7c5` | derived: the census diff behind §2.2                                                                                                                                                                                                                                                                                  | derived | —              | repository  |
+| [`artifacts/STAMP-S3A-dimensions.pdf`](artifacts/STAMP-S3A-dimensions.pdf)                                                 |  95 380 | `27ba520610b03e41` | mechanical drawing                                                                                                                                                                                                                                                                                                    | unknown | unknown        | repository  |
+| [`artifacts/Stamp-S3A.stl`](artifacts/Stamp-S3A.stl)                                                                       | 158 484 | `f72c1af2d42930fc` | mechanical model — **byte-identical to `Stamp-S3.stl`**                                                                                                                                                                                                                                                               | unknown | unknown        | repository  |
+| [`artifacts/S007-V033_PinMap_01.jpg`](artifacts/S007-V033_PinMap_01.jpg)                                                   | 693 286 | `979f3572d60fd9ef` | official pin-map diagram                                                                                                                                                                                                                                                                                              | unknown | unknown        | repository  |
 
 Upstream URLs and retrieval dates: [`devices/m5stack/dinmeter/sources.md`](../../../devices/m5stack/dinmeter/sources.md)
 (rows S-14 … S-20). `Stamp-S3A.stl` was fetched from `m5stack/M5_Hardware` at commit
 `a240115c94b19ecf647f229c47fa9a8ce46ccdc4`.
 
 **Deliberate duplication:** `Stamp-S3.stl` and `Stamp-S3A.stl` have the same SHA-256 and are both
-retained, one under each component. That is intentional — the *fact* that M5Stack publishes the
+retained, one under each component. That is intentional — the _fact_ that M5Stack publishes the
 same bytes under two product names is the finding, and deduplicating would erase it. Roughly
 158 KB of redundancy, accepted.
 
@@ -356,7 +356,7 @@ same bytes under two product names is the finding, and deduplicating would erase
 
 - [`components/awinic/aw35122`](../../awinic/aw35122/README.md) — `U2` on this module
 - [`components/sgmicro/sgm2578`](../../sgmicro/sgm2578/README.md) — `U2` on the Stamp-S3
-- [`components/murata/mun3cad01-sc`](../../murata/mun3cad01-sc/README.md) — `M2` on the Stamp-S3, *not* fitted here
+- [`components/murata/mun3cad01-sc`](../../murata/mun3cad01-sc/README.md) — `M2` on the Stamp-S3, _not_ fitted here
 - [`components/unidentified/m5stack-stamp-s3a/dcdc-u4`](../../unidentified/m5stack-stamp-s3a/dcdc-u4/README.md) — `U4`, this module's actual regulator
 - [`components/espressif/esp32-s3r8`](../../espressif/esp32-s3r8/README.md) — the SoC family
 
@@ -369,7 +369,7 @@ same bytes under two product names is the finding, and deduplicating would erase
 Fitted as **`M1`** on a carrier whose published schematic and STL are byte-identical to the
 v1.0 board's. The GPIO map is unchanged from v1.0 in every respect — display, encoder, RTC,
 buzzer, button, power hold, Grove ports. **[DOC]** The substitution of this module for the
-Stamp-S3 *is* the v1.1 revision.
+Stamp-S3 _is_ the v1.1 revision.
 
 The one behavioural consequence on this carrier: the Stamp's RGB LED (GPIO21) now requires
 **GPIO38 high** first. GPIO38 is not otherwise used on the DinMeter, so there is no conflict —
@@ -386,16 +386,16 @@ Pin` (7.50). **[DOC]**
 
 ### Devices carrying this module
 
-| Device | Record | Notes |
-|---|---|---|
-| **Cardputer ADV** (`K132-Adv`) | [`devices/m5stack/cardputer-adv`](../../../devices/m5stack/cardputer-adv/README.md) | mainboard redesigned around the module's freed pins: TCA8418 keyboard on I²C, CAP expansion header |
-| **Cardputer v1.1** (`K132-V11`) | [`devices/m5stack/cardputer-v1.1`](../../../devices/m5stack/cardputer-v1.1/README.md) | **module-only refresh** of the v1.0 — the two mainboard schematics are byte-identical, SHA-256 `6016c1fe…` |
-| **Cardputer Mesh Kit** (`K152`) | [`devices/m5stack/cardputer-mesh-kit`](../../../devices/m5stack/cardputer-mesh-kit/README.md) | ADV + Cap LoRa-1262 bundle |
-| Cardputer Accessory Kit v1.1 | — | sold as a spare: Stamp-S3A + display, $9.95 at 2026-09-04 |
+| Device                          | Record                                                                                        | Notes                                                                                                      |
+| ------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Cardputer ADV** (`K132-Adv`)  | [`devices/m5stack/cardputer-adv`](../../../devices/m5stack/cardputer-adv/README.md)           | mainboard redesigned around the module's freed pins: TCA8418 keyboard on I²C, CAP expansion header         |
+| **Cardputer v1.1** (`K132-V11`) | [`devices/m5stack/cardputer-v1.1`](../../../devices/m5stack/cardputer-v1.1/README.md)         | **module-only refresh** of the v1.0 — the two mainboard schematics are byte-identical, SHA-256 `6016c1fe…` |
+| **Cardputer Mesh Kit** (`K152`) | [`devices/m5stack/cardputer-mesh-kit`](../../../devices/m5stack/cardputer-mesh-kit/README.md) | ADV + Cap LoRa-1262 bundle                                                                                 |
+| Cardputer Accessory Kit v1.1    | —                                                                                             | sold as a spare: Stamp-S3A + display, $9.95 at 2026-09-04                                                  |
 
 **How software tells this module's boards apart from Stamp-S3 boards:** it does not — M5GFX
-discriminates on the *mainboard*, by driving G9/G8/G6/G5 as input-pulldown and testing whether
+discriminates on the _mainboard_, by driving G9/G8/G6/G5 as input-pulldown and testing whether
 G8 and G9 still read high (the ADV's internal-I²C pull-ups). See
 [`devices/m5stack/cardputer-adv/README.md` § Board autodetect](../../../devices/m5stack/cardputer-adv/README.md).
 
-*Added 2026-09-07 from `archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md` §3.9.*
+_Added 2026-09-07 from `archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md` §3.9._

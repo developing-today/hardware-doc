@@ -3,7 +3,7 @@
 - **URL:** https://hal.science/ · API `https://api.archives-ouvertes.fr/search/`
 - **Operator:** Centre pour la communication scientifique directe (CCSD), a CNRS service unit
   (CNRS / INRIA / Université de Lyon). Funded as French public research infrastructure. (S1)
-- **Discipline scope:** all disciplines — *as actually used*, dominated by SHS (humanities and
+- **Discipline scope:** all disciplines — _as actually used_, dominated by SHS (humanities and
   social sciences) and life sciences by volume, but with a large and internationally important
   computer-science and engineering core (S2)
 - **Launched:** see §3 — the "2001" date is **contested**; CCSD's own page attributes 2001 to
@@ -16,14 +16,14 @@
 ## 1. What it is
 
 HAL is France's **national open archive**. It is not a preprint server in the arXiv sense and
-reading it as one will mislead you. HAL is a deposit-and-dissemination platform for the *whole*
+reading it as one will mislead you. HAL is a deposit-and-dissemination platform for the _whole_
 output of French public research: journal articles (usually author-accepted manuscripts),
 conference papers, book chapters, monographs, theses, habilitations, technical/research reports,
 patents, software, images and video. A large fraction of its records are **bibliographic notices
 with no file attached at all** (§3).
 
 For an anglophone engineer the important consequence is this: **a great deal of foundational
-French computer-science work was published as an INRIA *research report* and deposited in HAL,
+French computer-science work was published as an INRIA _research report_ and deposited in HAL,
 and never went to arXiv.** If you search only arXiv you will miss it. The INRIA research-report
 series (`RR-NNNN`, `RT-NNNN`) is the closest French equivalent to a preprint series, and it is
 archived in HAL with stable identifiers and full text.
@@ -36,50 +36,50 @@ record as the one on `hal.science`, with the same identifier. (S1, S5)
 ## 2. Scope and subject taxonomy
 
 HAL's domain codes are exposed in the API as `domainAllCode_s`. **Note the schema trap:** the
-field is `domainAllCode_s`, *not* `domain_s`; querying `domain_s:info` returns
+field is `domainAllCode_s`, _not_ `domain_s`; querying `domain_s:info` returns
 `numFound: 0` and will silently give you a wrong answer (verified 2026-09-01, [API]).
 
 Top-level domains, whole archive, 2026-09-01 [API] (S2):
 
-| Code | Domain | Records |
-|---|---|---|
-| `shs` | Humanities & social sciences | 483,057 |
-| `sdv` | Life sciences | 420,391 |
-| `sde` | Environmental sciences | 152,084 |
-| `info` | **Computer science** | **125,067** |
-| `spi` | **Engineering sciences** | **120,084** |
-| `chim` | Chemistry | 93,930 |
-| `phys` | Physics | 84,694 |
-| `math` | Mathematics | 53,470 |
+| Code   | Domain                       | Records     |
+| ------ | ---------------------------- | ----------- |
+| `shs`  | Humanities & social sciences | 483,057     |
+| `sdv`  | Life sciences                | 420,391     |
+| `sde`  | Environmental sciences       | 152,084     |
+| `info` | **Computer science**         | **125,067** |
+| `spi`  | **Engineering sciences**     | **120,084** |
+| `chim` | Chemistry                    | 93,930      |
+| `phys` | Physics                      | 84,694      |
+| `math` | Mathematics                  | 53,470      |
 
 **Caveat, and it is a large one:** these facet counts sum to roughly 1.5M against a total of
 4,648,085 records. The majority of HAL records carry **no domain code at all**. Domain-filtered
-counts are therefore *lower bounds*, not shares. [API] [INF]
+counts are therefore _lower bounds_, not shares. [API] [INF]
 
 Computing subdomains (`info.*`), 2026-09-01 [API] (S2) — the ones a systems/electronics reader
 cares about:
 
-| Code | Area | Records |
-|---|---|---|
-| `info.info-ai` | Artificial intelligence | 42,722 |
-| `info.info-im` | Medical imaging | 41,425 |
-| `info.info-mo` | Modelling & simulation | 28,635 |
-| `info.info-ts` | Signal & image processing | 27,860 |
-| `info.info-ni` | Networking & internet architecture | 26,054 |
-| `info.info-oh` | Other computer science | 19,048 |
-| `info.info-lg` | Machine learning | 15,198 |
-| `info.info-ro` | Robotics | 13,517 |
+| Code               | Area                                          | Records    |
+| ------------------ | --------------------------------------------- | ---------- |
+| `info.info-ai`     | Artificial intelligence                       | 42,722     |
+| `info.info-im`     | Medical imaging                               | 41,425     |
+| `info.info-mo`     | Modelling & simulation                        | 28,635     |
+| `info.info-ts`     | Signal & image processing                     | 27,860     |
+| `info.info-ni`     | Networking & internet architecture            | 26,054     |
+| `info.info-oh`     | Other computer science                        | 19,048     |
+| `info.info-lg`     | Machine learning                              | 15,198     |
+| `info.info-ro`     | Robotics                                      | 13,517     |
 | **`info.info-dc`** | **Distributed, parallel & cluster computing** | **13,058** |
-| `info.info-hc` | Human–computer interaction | 12,930 |
-| `info.info-cr` | Cryptography & security | 11,969 |
-| `info.info-se` | Software engineering | 11,145 |
-| `info.info-au` | Automatic control | 10,858 |
-| `info.info-rb` | Robotics (alt.) | 10,348 |
-| `info.info-lo` | Logic in computer science | 8,380 |
-| `info.info-db` | Databases | 8,098 |
-| `info.info-es` | Embedded systems | 7,528 |
-| `info.info-ar` | Hardware architecture | 5,554 |
-| `info.info-pl` | Programming languages | 5,281 |
+| `info.info-hc`     | Human–computer interaction                    | 12,930     |
+| `info.info-cr`     | Cryptography & security                       | 11,969     |
+| `info.info-se`     | Software engineering                          | 11,145     |
+| `info.info-au`     | Automatic control                             | 10,858     |
+| `info.info-rb`     | Robotics (alt.)                               | 10,348     |
+| `info.info-lo`     | Logic in computer science                     | 8,380      |
+| `info.info-db`     | Databases                                     | 8,098      |
+| `info.info-es`     | Embedded systems                              | 7,528      |
+| `info.info-ar`     | Hardware architecture                         | 5,554      |
+| `info.info-pl`     | Programming languages                         | 5,281      |
 
 Engineering subdomains (`spi.*`) relevant to electronics, 2026-09-01 [API] (S2):
 `spi.signal` 37,799 · `spi.mat` 36,710 · `spi.nano` 31,954 · `spi.auto` 31,875 ·
@@ -95,21 +95,21 @@ All figures retrieved **2026-09-01** from the Solr-style search API, `rows=0`, r
 
 Document-type breakdown (`docType_s` facet), top of list [API]:
 
-| Type | Meaning | Count |
-|---|---|---|
-| `ART` | Journal article | 2,237,436 |
-| `COMM` | Conference paper | 1,056,763 |
-| `COUV` | Book chapter | 410,247 |
-| `THESE` | Doctoral thesis | 188,835 |
-| `OUV` | Book | 125,591 |
-| `MEM` | Student dissertation | 96,645 |
-| `UNDEFINED` | — | 93,551 |
-| `POSTER` | Poster | 82,398 |
-| `OTHER` | Other | 80,914 |
-| **`REPORT`** | **Research/technical report** | **80,046** |
-| `HDR` | Habilitation | 10,356 |
-| `PATENT` | Patent / software registration | 8,742 |
-| `SOFTWARE` | Software | 2,119 |
+| Type         | Meaning                        | Count      |
+| ------------ | ------------------------------ | ---------- |
+| `ART`        | Journal article                | 2,237,436  |
+| `COMM`       | Conference paper               | 1,056,763  |
+| `COUV`       | Book chapter                   | 410,247    |
+| `THESE`      | Doctoral thesis                | 188,835    |
+| `OUV`        | Book                           | 125,591    |
+| `MEM`        | Student dissertation           | 96,645     |
+| `UNDEFINED`  | —                              | 93,551     |
+| `POSTER`     | Poster                         | 82,398     |
+| `OTHER`      | Other                          | 80,914     |
+| **`REPORT`** | **Research/technical report**  | **80,046** |
+| `HDR`        | Habilitation                   | 10,356     |
+| `PATENT`     | Patent / software registration | 8,742      |
+| `SOFTWARE`   | Software                       | 2,119      |
 
 (The facet sums to 4,648,030 against `numFound` 4,648,085 — a 55-record discrepancy, i.e. a
 handful of records carry no `docType_s`. [API] [INF])
@@ -117,11 +117,11 @@ handful of records carry no `docType_s`. [API] [INF])
 **Full text vs. notice** — the single most important number in this record
 (`submitType_s` facet) [API]:
 
-| `submitType_s` | Count | Share |
-|---|---|---|
+| `submitType_s`                        | Count     | Share  |
+| ------------------------------------- | --------- | ------ |
 | `notice` (metadata only, **no file**) | 2,827,378 | ~60.8% |
-| `file` (full text deposited) | 1,788,688 | ~38.5% |
-| `annex` | 32,019 | ~0.7% |
+| `file` (full text deposited)          | 1,788,688 | ~38.5% |
+| `annex`                               | 32,019    | ~0.7%  |
 
 **Roughly three fifths of HAL is a bibliographic catalogue, not a document archive.** Within
 computer science the ratio is better but still only about half: `domainAllCode_s:info AND
@@ -131,7 +131,7 @@ Computer-science cross-cuts, 2026-09-01 [API]:
 `info AND COMM` = 71,428 · `info AND THESE` = 2,958 · `info AND REPORT` = 2,927 ·
 `info AND SOFTWARE` = 479.
 
-Language mix (`language_s` facet) [API] — note English *outnumbers* French:
+Language mix (`language_s` facet) [API] — note English _outnumbers_ French:
 `en` 2,696,159 · `fr` 1,791,359 · `und` 73,958 · `es` 31,864 · `it` 18,475 · `de` 12,080 ·
 `pt` 9,597 · `ru` 2,518.
 
@@ -170,7 +170,7 @@ matching and portal administrators "patrol" their portal's deposits (S5) [DOC]. 
 researchers generally; an author who defended a thesis at any university may deposit to HAL theses
 (S3) [DOC].
 
-**A claim I could not confirm:** that deposit in HAL is *mandatory* for French public research.
+**A claim I could not confirm:** that deposit in HAL is _mandatory_ for French public research.
 Institutional and funder mandates of varying force are widely described, but I did not locate a
 primary CCSD or ministerial document establishing a general legal deposit obligation in this pass.
 **[NOT-VERIFIED]** — treat "mandatory-ish" as folklore until sourced.
@@ -189,12 +189,12 @@ What a HAL deposit **does** guarantee:
 What it **does not** guarantee:
 
 - **Nothing about correctness.** No peer review, no scientific-scope screen on merit.
-- **Nothing about whether it is a preprint.** A HAL record is more often a *postprint* — the
+- **Nothing about whether it is a preprint.** A HAL record is more often a _postprint_ — the
   accepted manuscript of an already-published paper. `ART` (2.2M) dwarfs `REPORT` (80k). If you
   need to know whether the HAL copy preceded the journal, you must check the record's version
   dates and the `citationRef_s` field yourself.
 - **Nothing about full text existing.** ~61% of records are notices (§3). A `hal-` identifier in a
-  citation is *not* a promise that you can read the paper.
+  citation is _not_ a promise that you can read the paper.
 
 How to sanity-check a single HAL record: hit
 `https://api.archives-ouvertes.fr/search/?q=halId_s:<id>&fl=*&wt=json` and read `submitType_s`
@@ -205,20 +205,20 @@ follows the pattern `https://<portal>.hal.science/<halId>/document`.
 ## 6. What you actually find there — examples
 
 - **INRIA research reports** — the real prize. `RR-`/`RT-` numbered technical reports, full text,
-  often the *first* public form of work that later appeared at a conference. Example:
-  `inria-00069994`, *The Coq Proof Assistant, Reference Manual, Version 5.10*, RT-0177, INRIA,
+  often the _first_ public form of work that later appeared at a conference. Example:
+  `inria-00069994`, _The Coq Proof Assistant, Reference Manual, Version 5.10_, RT-0177, INRIA,
   **1995** (S7) [API].
 - **Theses** via `theses.hal.science` (formerly TEL): 188,835 `THESE` records archive-wide, 2,958
   in computer science [API].
 - **Software and formal-methods artefacts**, including software registered through the French IDDN
-  scheme and filed under `docType_s:PATENT` — e.g. `hal-03136256`, *Why3 version 1.0*, IDDN
+  scheme and filed under `docType_s:PATENT` — e.g. `hal-03136256`, _Why3 version 1.0_, IDDN
   reference `IDDN.FR.001.420003.000.S.P.2019.000.20600` (S7) [API]. This is a HAL-specific quirk
   worth knowing: **software registrations show up as `PATENT`, not `SOFTWARE`.**
 - **CEA-Leti / CEA work** under the `cea-` prefix (19,582 records) — e.g. `cea-05312386`,
-  *Typestates specification and verification in Frama-C*, FormaliSE 2025 (S7) [API].
+  _Typestates specification and verification in Frama-C_, FormaliSE 2025 (S7) [API].
 - **LIRMM** robotics and microelectronics under `lirmm-` (8,984 records) — e.g. `lirmm-00798676`,
-  Mansard, Khatib & Kheddar, *A unified approach to integrate unilateral constraints in the stack
-  of tasks*, IEEE Transactions on Robotics, 2009 (S7) [API].
+  Mansard, Khatib & Kheddar, _A unified approach to integrate unilateral constraints in the stack
+  of tasks_, IEEE Transactions on Robotics, 2009 (S7) [API].
 - **LAAS-CNRS humanoid robotics** — the "Stack of Tasks" line, e.g. `hal-00600959` and
   `hal-00738243`, both IEEE-RAS Humanoids papers (2011, 2012) (S7) [API].
 
@@ -228,26 +228,26 @@ Every row below was confirmed by direct API lookup on **2026-09-01** (S7) [API].
 is answered conservatively; where I could not establish deposit-versus-publication ordering from
 the API fields available, I say so rather than guess.
 
-| Paper | Identifier | Year | Why it matters | Preprint first? |
-|---|---|---|---|---|
-| Shapiro, Preguiça, Baquero, Zawirski, *A comprehensive study of Convergent and Commutative Replicated Data Types* | `inria-00555588` v1 · [link](https://inria.hal.science/inria-00555588v1) | 2011 | **The** CRDT reference text. INRIA Research Report **RR-7506**, 50 pp. Foundation of every modern eventually-consistent store, Automerge/Yjs, collaborative editors | Yes — research report, `docType_s:REPORT`; predates the Oct 2011 SSS paper [INF] |
-| Shapiro, Preguiça, Baquero, Zawirski, *Conflict-free Replicated Data Types* | `inria-00609399` v2 · [link](https://inria.hal.science/inria-00609399v2) | 2011 | INRIA **RR-7687**, 18 pp. The condensed statement of the CRDT result | Yes — report form [INF] |
-| Shapiro, Preguiça, Baquero, Zawirski, *Conflict-free Replicated Data Types* (SSS 2011) | `hal-00932836` v1 · [link](https://inria.hal.science/hal-00932836v1) | 2011 | The peer-reviewed SSS 2011 (Grenoble) paper — the canonical citation | No — this is the conference version; deposit date not verified [NOT-VERIFIED] |
-| Preguiça, Baquero, Shapiro, *Conflict-free Replicated Data Types (CRDTs)* | `hal-01793586` v1 | 2019 | Encyclopedia of Big Data Technologies entry; the readable modern summary | No — book chapter |
-| Leroy, *Formal verification of a realistic compiler* | `inria-00415861` v1 · [link](https://inria.hal.science/inria-00415861v1) | 2009 | **CompCert.** CACM 52(7):107–115. Proof that an optimising C compiler can be machine-verified | No — `ART`, mirrors CACM [INF] |
-| Leroy, *A formally verified compiler back-end* | `inria-00360768` v3 | 2009 | The full CompCert back-end paper, J. Automated Reasoning 43(4):363–446 | No — `ART`; 3 versions on HAL |
-| Cornes, Courant, Filliâtre, Huet, Manoury et al., *The Coq Proof Assistant, Reference Manual, Version 5.10* | `inria-00069994` v1 | **1995** | Primary-source Coq documentation, INRIA **RT-0177**. Underpins CompCert, Iris, seL4-adjacent work | Yes — INRIA report, no journal version |
-| Barras, Boutin, Cornes, Courant, Filliâtre et al., *The Coq Proof Assistant Reference Manual: Version 6.1* | `inria-00069968` v1 | 1997 | INRIA **RT-0203**; the Coq 6.x lineage | Yes — INRIA report |
-| Pedregosa, Varoquaux, Gramfort, Michel, Thirion et al., *Scikit-learn: Machine Learning in Python* | `hal-00650905` v2 · [link](https://inria.hal.science/hal-00650905) | 2011 | JMLR. One of the most-cited software papers in existence; INRIA Parietal origin | No — `ART`, mirrors JMLR [INF] |
-| Duprat, Moya Lamiel, Kirchner, Correnson, Delmas, *Spreading Static Analysis with Frama-C in Industrial Contexts* | `hal-01260276` v1 | 2016 | ERTS 2016. Frama-C in real embedded/avionics practice | No — conference paper |
-| Patte, Prevosto, *Typestates specification and verification in Frama-C* | `cea-05312386` v1 | 2025 | Current CEA formal-methods work; shows the `cea-` portal is live | No — FormaliSE 2025 |
-| Filliâtre, Paskevich, Melquiond, Marché, Bobot, *Why3 version 1.0* | `hal-03136256` v1 | 2018 | Deductive program verification platform, filed as an IDDN software registration | n/a — software registration |
-| Mansard, Khatib, Kheddar, *A unified approach to integrate unilateral constraints in the stack of tasks* | `lirmm-00798676` v1 | 2009 | IEEE Trans. Robotics. Whole-body control; ancestor of modern ROS-adjacent task-priority stacks | No — `ART` |
-| Ramos Ponce, Saab, Hak, Mansard, *Dynamic Motion Capture and Edition using a Stack of Tasks* | `hal-00600959` v1 | 2011 | IEEE-RAS Humanoids 2011, LAAS-CNRS | No — conference paper |
+| Paper                                                                                                             | Identifier                                                               | Year     | Why it matters                                                                                                                                                      | Preprint first?                                                                  |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Shapiro, Preguiça, Baquero, Zawirski, _A comprehensive study of Convergent and Commutative Replicated Data Types_ | `inria-00555588` v1 · [link](https://inria.hal.science/inria-00555588v1) | 2011     | **The** CRDT reference text. INRIA Research Report **RR-7506**, 50 pp. Foundation of every modern eventually-consistent store, Automerge/Yjs, collaborative editors | Yes — research report, `docType_s:REPORT`; predates the Oct 2011 SSS paper [INF] |
+| Shapiro, Preguiça, Baquero, Zawirski, _Conflict-free Replicated Data Types_                                       | `inria-00609399` v2 · [link](https://inria.hal.science/inria-00609399v2) | 2011     | INRIA **RR-7687**, 18 pp. The condensed statement of the CRDT result                                                                                                | Yes — report form [INF]                                                          |
+| Shapiro, Preguiça, Baquero, Zawirski, _Conflict-free Replicated Data Types_ (SSS 2011)                            | `hal-00932836` v1 · [link](https://inria.hal.science/hal-00932836v1)     | 2011     | The peer-reviewed SSS 2011 (Grenoble) paper — the canonical citation                                                                                                | No — this is the conference version; deposit date not verified [NOT-VERIFIED]    |
+| Preguiça, Baquero, Shapiro, _Conflict-free Replicated Data Types (CRDTs)_                                         | `hal-01793586` v1                                                        | 2019     | Encyclopedia of Big Data Technologies entry; the readable modern summary                                                                                            | No — book chapter                                                                |
+| Leroy, _Formal verification of a realistic compiler_                                                              | `inria-00415861` v1 · [link](https://inria.hal.science/inria-00415861v1) | 2009     | **CompCert.** CACM 52(7):107–115. Proof that an optimising C compiler can be machine-verified                                                                       | No — `ART`, mirrors CACM [INF]                                                   |
+| Leroy, _A formally verified compiler back-end_                                                                    | `inria-00360768` v3                                                      | 2009     | The full CompCert back-end paper, J. Automated Reasoning 43(4):363–446                                                                                              | No — `ART`; 3 versions on HAL                                                    |
+| Cornes, Courant, Filliâtre, Huet, Manoury et al., _The Coq Proof Assistant, Reference Manual, Version 5.10_       | `inria-00069994` v1                                                      | **1995** | Primary-source Coq documentation, INRIA **RT-0177**. Underpins CompCert, Iris, seL4-adjacent work                                                                   | Yes — INRIA report, no journal version                                           |
+| Barras, Boutin, Cornes, Courant, Filliâtre et al., _The Coq Proof Assistant Reference Manual: Version 6.1_        | `inria-00069968` v1                                                      | 1997     | INRIA **RT-0203**; the Coq 6.x lineage                                                                                                                              | Yes — INRIA report                                                               |
+| Pedregosa, Varoquaux, Gramfort, Michel, Thirion et al., _Scikit-learn: Machine Learning in Python_                | `hal-00650905` v2 · [link](https://inria.hal.science/hal-00650905)       | 2011     | JMLR. One of the most-cited software papers in existence; INRIA Parietal origin                                                                                     | No — `ART`, mirrors JMLR [INF]                                                   |
+| Duprat, Moya Lamiel, Kirchner, Correnson, Delmas, _Spreading Static Analysis with Frama-C in Industrial Contexts_ | `hal-01260276` v1                                                        | 2016     | ERTS 2016. Frama-C in real embedded/avionics practice                                                                                                               | No — conference paper                                                            |
+| Patte, Prevosto, _Typestates specification and verification in Frama-C_                                           | `cea-05312386` v1                                                        | 2025     | Current CEA formal-methods work; shows the `cea-` portal is live                                                                                                    | No — FormaliSE 2025                                                              |
+| Filliâtre, Paskevich, Melquiond, Marché, Bobot, _Why3 version 1.0_                                                | `hal-03136256` v1                                                        | 2018     | Deductive program verification platform, filed as an IDDN software registration                                                                                     | n/a — software registration                                                      |
+| Mansard, Khatib, Kheddar, _A unified approach to integrate unilateral constraints in the stack of tasks_          | `lirmm-00798676` v1                                                      | 2009     | IEEE Trans. Robotics. Whole-body control; ancestor of modern ROS-adjacent task-priority stacks                                                                      | No — `ART`                                                                       |
+| Ramos Ponce, Saab, Hak, Mansard, _Dynamic Motion Capture and Edition using a Stack of Tasks_                      | `hal-00600959` v1                                                        | 2011     | IEEE-RAS Humanoids 2011, LAAS-CNRS                                                                                                                                  | No — conference paper                                                            |
 
 **Searched for and NOT found**, recorded so the next reader does not repeat the work:
 `title_t:"Pinocchio"` restricted to `domainAllCode_s:info` returned `numFound: 0` on 2026-09-01
-[API]. The LAAS *Pinocchio* rigid-body-dynamics library may be in HAL under a different title
+[API]. The LAAS _Pinocchio_ rigid-body-dynamics library may be in HAL under a different title
 form; **not verified** here — do not cite it from this record.
 
 ## 8. Access, APIs and bulk retrieval
@@ -266,7 +266,7 @@ on `*.hal.science` or `*.archives-ouvertes.fr`.** [API] [WEB]
   `xml-tei` (S4) [API]. The TEI format is unusually rich for a repository and is the one to use
   for structured harvesting.
 - **SWORD deposit:** documented at `https://api.archives-ouvertes.fr/docs/sword` (HTTP 200,
-  31,139 B, title "Import SWORD") (S8) [WEB]. Endpoint *documentation* verified to exist; I did
+  31,139 B, title "Import SWORD") (S8) [WEB]. Endpoint _documentation_ verified to exist; I did
   not attempt an authenticated deposit. Behaviour **[NOT-VERIFIED]**.
 - **X2HAL** bulk import from BibTeX is documented (S5) [DOC].
 - **TripleStore / SPARQL** is listed in CCSD's documentation navigation (S5) [DOC]; endpoint not
@@ -278,23 +278,23 @@ the document type is arXiv-compatible ("all HAL types except: patent, thesis, HD
 map, audio"); no arXiv identifier already in the metadata for a v1. The submission must have an
 English abstract, a chosen domain that is an **arXiv sub**domain (a root domain is rejected), each
 file < 3 MB and ≤ 10 MB total, and LaTeX sources (plus `.bbl`) if the PDF was LaTeX-generated.
-And critically: *"The transfer is carried out when the deposit is put online in HAL. The repository
-is then moderated by the teams of arXiv before it is put online on the archive."*
+And critically: _"The transfer is carried out when the deposit is put online in HAL. The repository
+is then moderated by the teams of arXiv before it is put online on the archive."_
 **The reverse direction (arXiv → HAL as an automatic bridge) was not confirmed.** HAL records
-*store* arXiv identifiers (S10), and X2HAL imports bibliographic data, but I found no documented
+_store_ arXiv identifiers (S10), and X2HAL imports bibliographic data, but I found no documented
 automatic arXiv-to-HAL push. **[NOT-VERIFIED]**
 
 **Negative controls** (all 2026-09-01) — these matter because HTTP 200 proves nothing:
 
-| Probe | Result | Reading |
-|---|---|---|
-| `q=halId_s:hal-99999999` | `numFound: 0` | API does not invent hits |
-| `q=domainAllCode_s:zzzz` | `numFound: 0` | Bogus facet value returns empty, not everything |
-| `q=domain_s:info` (**wrong field**) | `numFound: 0` | Silent wrong answer — the schema trap of §2 |
-| `https://hal.science/hal-99999999` | HTTP **404** (47,875 B) | Bogus record 404s properly |
-| `https://hal.science/inria-00555588` | HTTP **200** (91,062 B) | Real record resolves |
-| `https://inria.hal.science/inria-00609399v9` | HTTP **404** | Bogus *version* 404s |
-| `https://inria.hal.science/inria-00555588v1/file/RR-7506.pdf` | HTTP **404** | **Guessed** PDF filenames fail — use `fileMain_s` from the API, not a constructed path |
+| Probe                                                         | Result                  | Reading                                                                                |
+| ------------------------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------- |
+| `q=halId_s:hal-99999999`                                      | `numFound: 0`           | API does not invent hits                                                               |
+| `q=domainAllCode_s:zzzz`                                      | `numFound: 0`           | Bogus facet value returns empty, not everything                                        |
+| `q=domain_s:info` (**wrong field**)                           | `numFound: 0`           | Silent wrong answer — the schema trap of §2                                            |
+| `https://hal.science/hal-99999999`                            | HTTP **404** (47,875 B) | Bogus record 404s properly                                                             |
+| `https://hal.science/inria-00555588`                          | HTTP **200** (91,062 B) | Real record resolves                                                                   |
+| `https://inria.hal.science/inria-00609399v9`                  | HTTP **404**            | Bogus _version_ 404s                                                                   |
+| `https://inria.hal.science/inria-00555588v1/file/RR-7506.pdf` | HTTP **404**            | **Guessed** PDF filenames fail — use `fileMain_s` from the API, not a constructed path |
 
 Identifier-prefix census via `halId_s:<prefix>*` wildcard, 2026-09-01 [API] (S2):
 `hal-` 3,621,611 · `tel-` 193,911 · `in2p3-` 47,493 · `medihal-` 42,038 · **`inria-` 29,882** ·
@@ -377,7 +377,7 @@ Identifier-prefix census via `halId_s:<prefix>*` wildcard, 2026-09-01 [API] (S2)
   (HTTP 200, 57,398 B). Deposit/licence text from
   `https://documentation.hal.science/deposer/`. Sitemap (217 URLs) used to locate pages.
   **Retrieval note:** `doc.archives-ouvertes.fr` is a stale host — most paths return HTTP 404 with
-  the notice *"La documentation HAL a fait peau neuve en migrant vers un nouveau site."* Use
+  the notice _"La documentation HAL a fait peau neuve en migrant vers un nouveau site."_ Use
   `documentation.hal.science`.
 - **S6** — Live URL probes on `hal.science` / `inria.hal.science` / `tel.archives-ouvertes.fr` ·
   2026-09-01. Version and negative-control results in §5, §8, §9.

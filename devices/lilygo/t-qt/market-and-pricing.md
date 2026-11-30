@@ -19,23 +19,23 @@ Single request to the vendor's Shopify catalogue endpoint, `https://www.lilygo.c
 
 ### Observations
 
-| Product (store title) | Published | Variant | SKU | Price | In stock |
-|---|---|---|---|---|---|
-| T-QT Pro | 2022-09-21 | ESP32-S3FN4R2 [H579] | `H579` | **USD 9.05** | ✅ yes |
-| T-QT Pro | 2022-09-21 | S3FN4R2 Solder PIN [H590] | `H590` | **USD 9.48** | ✅ yes |
-| T-QT Pro | 2022-09-21 | S3FN4R2 With Shell [K192] | `K192` | **USD 11.50** | ✅ yes |
-| T-QT Pro | 2022-09-21 | ESP32-S3FN8 Solder Pin [H628] | `H628` | **USD 10.35** | ✅ yes |
-| T-QT Pro | 2022-09-21 | ESP32-S3FN8 Not Solder Pin [H588] | `H588` | **USD 10.05** | ✅ yes |
-| T-QT Pro | 2022-09-21 | S3N8 With Shell [K191] | `K191` | **USD 11.88** | ✅ yes |
-| T-QT Pro | 2022-09-21 | Only Shell [L926] | `L926` | **USD 2.00** | ✅ yes |
-| T-QT C6 | 2024-06-13 | China [For Worldwide] / T-QT C6 With Ring [H714-01] | `H714-01` | **USD 21.47** | ✅ yes |
-| T-QT C6 | 2024-06-13 | China [For Worldwide] / T-QT C6 [H714] | `H714` | **USD 13.25** | ✅ yes |
-| T-QT C6 | 2024-06-13 | China [For Worldwide] / T-QT C6 With Ring (Non-Soldered ) [H714-02] | `H714-02` | **USD 21.47** | ✅ yes |
-| T-QT C6 | 2024-06-13 | Germany [ For Europe only] / T-QT C6 [H714] | `H714DE` | **USD 18.23** | ✅ yes |
+| Product (store title) | Published  | Variant                                                             | SKU       | Price         | In stock |
+| --------------------- | ---------- | ------------------------------------------------------------------- | --------- | ------------- | -------- |
+| T-QT Pro              | 2022-09-21 | ESP32-S3FN4R2 [H579]                                                | `H579`    | **USD 9.05**  | ✅ yes   |
+| T-QT Pro              | 2022-09-21 | S3FN4R2 Solder PIN [H590]                                           | `H590`    | **USD 9.48**  | ✅ yes   |
+| T-QT Pro              | 2022-09-21 | S3FN4R2 With Shell [K192]                                           | `K192`    | **USD 11.50** | ✅ yes   |
+| T-QT Pro              | 2022-09-21 | ESP32-S3FN8 Solder Pin [H628]                                       | `H628`    | **USD 10.35** | ✅ yes   |
+| T-QT Pro              | 2022-09-21 | ESP32-S3FN8 Not Solder Pin [H588]                                   | `H588`    | **USD 10.05** | ✅ yes   |
+| T-QT Pro              | 2022-09-21 | S3N8 With Shell [K191]                                              | `K191`    | **USD 11.88** | ✅ yes   |
+| T-QT Pro              | 2022-09-21 | Only Shell [L926]                                                   | `L926`    | **USD 2.00**  | ✅ yes   |
+| T-QT C6               | 2024-06-13 | China [For Worldwide] / T-QT C6 With Ring [H714-01]                 | `H714-01` | **USD 21.47** | ✅ yes   |
+| T-QT C6               | 2024-06-13 | China [For Worldwide] / T-QT C6 [H714]                              | `H714`    | **USD 13.25** | ✅ yes   |
+| T-QT C6               | 2024-06-13 | China [For Worldwide] / T-QT C6 With Ring (Non-Soldered ) [H714-02] | `H714-02` | **USD 21.47** | ✅ yes   |
+| T-QT C6               | 2024-06-13 | Germany [ For Europe only] / T-QT C6 [H714]                         | `H714DE`  | **USD 18.23** | ✅ yes   |
 
-Citation form required by [`guides/markets/vendor-comparison.md`](../../../guides/markets/vendor-comparison.md) § *A note on prices*, for the first row:
+Citation form required by [`guides/markets/vendor-comparison.md`](../../../guides/markets/vendor-comparison.md) § _A note on prices_, for the first row:
 
-> *USD 9.05, 1 unit, retrieved 2026-09-11, `https://www.lilygo.cc/products/t-qt-pro`, ships from Shenzhen, CN*
+> _USD 9.05, 1 unit, retrieved 2026-09-11, `https://www.lilygo.cc/products/t-qt-pro`, ships from Shenzhen, CN_
 
 ### Normalisation and caveats
 
@@ -45,19 +45,18 @@ Citation form required by [`guides/markets/vendor-comparison.md`](../../../guide
 
 The task asked for AliExpress, Amazon/eBay, Taobao/JD and used/refurbished sampling. **None was obtained.** Measured 2026-09-11 from this host:
 
-| Channel | Result |
-|---|---|
-| AliExpress search | HTTP 200 but **bot-wall page** |
-| `m5stack.aliexpress.com` | HTTP 200 but **bot-wall page** |
-| eBay search | **HTTP 403** |
-| Amazon search | HTTP 200, **zero prices in the HTML** (JS shell) |
-| Taobao search | HTTP 200, **34 KB SPA shell**, no listings |
-| JD search | HTTP 200, **2.7 KB shell**, no listings |
-| Used / refurbished | **not attempted** — every marketplace above was already blocked |
+| Channel                  | Result                                                          |
+| ------------------------ | --------------------------------------------------------------- |
+| AliExpress search        | HTTP 200 but **bot-wall page**                                  |
+| `m5stack.aliexpress.com` | HTTP 200 but **bot-wall page**                                  |
+| eBay search              | **HTTP 403**                                                    |
+| Amazon search            | HTTP 200, **zero prices in the HTML** (JS shell)                |
+| Taobao search            | HTTP 200, **34 KB SPA shell**, no listings                      |
+| JD search                | HTTP 200, **2.7 KB shell**, no listings                         |
+| Used / refurbished       | **not attempted** — every marketplace above was already blocked |
 
-**No marketplace, clone or used-market price is reported, because none was observed.** A 200 response containing no prices is a failure, not a datum. This leaves the sweep's gap *partially* open: official-store pricing is now dated and complete; **street, clone and used pricing remain unsampled.**
+**No marketplace, clone or used-market price is reported, because none was observed.** A 200 response containing no prices is a failure, not a datum. This leaves the sweep's gap _partially_ open: official-store pricing is now dated and complete; **street, clone and used pricing remain unsampled.**
 
 ### Sample size
 
 Inspected catalogue: **664 products** (`shop.m5stack.com`), **214** (`www.lilygo.cc`), **25** (`xteink.com`), enumerated in full on 2026-09-11. Statements of the form "no such product exists" above are against that complete enumeration, not against a search-result page.
-

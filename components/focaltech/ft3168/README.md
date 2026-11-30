@@ -11,20 +11,20 @@ board in both of its display-controller variants.
 
 ## 1. Identity and artifact
 
-| Property | Value |
-|---|---|
-| Part | **FT3168** |
-| Local artifact | [`artifacts/ft3168-datasheet-lilygo-mirror.pdf`](artifacts/ft3168-datasheet-lilygo-mirror.pdf) — 926 072 B, SHA-256 `b8c6079df7e94a539629f6dfaf2686899a29b030d15a76f4a5983dcf84f8685b` |
+| Property                                 | Value                                                                                                                                                                                                                                                                                               |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Part                                     | **FT3168**                                                                                                                                                                                                                                                                                          |
+| Local artifact                           | [`artifacts/ft3168-datasheet-lilygo-mirror.pdf`](artifacts/ft3168-datasheet-lilygo-mirror.pdf) — 926 072 B, SHA-256 `b8c6079df7e94a539629f6dfaf2686899a29b030d15a76f4a5983dcf84f8685b`                                                                                                              |
 | Mirror sources — **two, identical size** | `Xinyuan-LilyGO/T-Display-S3-AMOLED-1.64` → `information/FT3168.pdf` @ `e236a4dfb3295c473d8ac7c240cbea93313707c0` · `Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75` → same path @ `87aabe888eea6a7c0f95ce1991ca75fa98c2a172`. One copy retained; the second URL is recorded rather than stored twice |
-| Licence | FocalTech copyright. The two mirroring repositories are **GPL-3.0** and **MIT** respectively; neither covers the PDF. **Redistribution status: unknown** |
+| Licence                                  | FocalTech copyright. The two mirroring repositories are **GPL-3.0** and **MIT** respectively; neither covers the PDF. **Redistribution status: unknown**                                                                                                                                            |
 
 ## 2. Board usage
 
-| Board | Build symbol | Display partner | I²C |
-|---|---|---|---|
-| [1.64″ AMOLED](../../../devices/lilygo/t-display-s3-amoled-1-64/README.md) | — | [CO5300/ICNA3311](../../chipone/co5300/README.md) | pins **not published** for this board |
-| [1.43″ AMOLED](../../../devices/lilygo/t-display-s3-amoled-1-43-1-75/README.md) | `DO0143FMST10` | [CO5300](../../chipone/co5300/README.md) | SDA **GPIO7** / SCL **GPIO6**, `TP_INT` **GPIO9** |
-| [1.43″ AMOLED](../../../devices/lilygo/t-display-s3-amoled-1-43-1-75/README.md) | `DO0143FAT01` | [SH8601](../../shenghe-microelectronics/sh8601z/README.md) | as above |
+| Board                                                                           | Build symbol   | Display partner                                            | I²C                                               |
+| ------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------- | ------------------------------------------------- |
+| [1.64″ AMOLED](../../../devices/lilygo/t-display-s3-amoled-1-64/README.md)      | —              | [CO5300/ICNA3311](../../chipone/co5300/README.md)          | pins **not published** for this board             |
+| [1.43″ AMOLED](../../../devices/lilygo/t-display-s3-amoled-1-43-1-75/README.md) | `DO0143FMST10` | [CO5300](../../chipone/co5300/README.md)                   | SDA **GPIO7** / SCL **GPIO6**, `TP_INT` **GPIO9** |
+| [1.43″ AMOLED](../../../devices/lilygo/t-display-s3-amoled-1-43-1-75/README.md) | `DO0143FAT01`  | [SH8601](../../shenghe-microelectronics/sh8601z/README.md) | as above                                          |
 
 The **1.75″** board in the same family uses a **Hynitron CST9217** instead — so the touch
 controller varies with the panel, not with the product name.

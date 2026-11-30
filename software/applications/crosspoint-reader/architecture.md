@@ -41,14 +41,14 @@ Source of the layering: `docs/contributing/architecture.md:10-23` —
 
 **Size** (`tokei`, excluding `.git` and the submodule, `executed-success`):
 
-| Language | Files | Code |
-|---|---|---|
-| C Header | 294 | 169,708 (mostly generated font/hyphenation tables) |
-| C++ | 177 | 46,774 |
-| C | 10 | 17,858 |
-| Python | 26 | 7,934 (build scripts) |
-| YAML | 34 | 14,277 (30+ i18n translation files) |
-| **Total** | **620** | **264,683** |
+| Language  | Files   | Code                                               |
+| --------- | ------- | -------------------------------------------------- |
+| C Header  | 294     | 169,708 (mostly generated font/hyphenation tables) |
+| C++       | 177     | 46,774                                             |
+| C         | 10      | 17,858                                             |
+| Python    | 26      | 7,934 (build scripts)                              |
+| YAML      | 34      | 14,277 (30+ i18n translation files)                |
+| **Total** | **620** | **264,683**                                        |
 
 Hand-written application C++ is ~47 k lines; the rest is generated data and vendored code.
 
@@ -66,6 +66,7 @@ display + fonts → route to Home or resume Reader
 (flow documented at `docs/contributing/architecture.md:27-46`).
 
 `src/main.cpp:569` `loop()` per-iteration work:
+
 1. `mappedInputManager.update()` (`:575`)
 2. exclusive-storage short circuit while USB-MSC has handed the SD card to a host
    (`:577-591`) — no sleep/screenshot/navigation while the filesystem is detached
@@ -82,8 +83,8 @@ xTaskCreatePinnedToCore(&renderTaskTrampoline, "ActivityManagerRender",
                         renderTaskCore);    // core 1 when configNUM_CORES > 1, else 0
 ```
 
-Comment (`:44`): *"Keep long renders/cover decodes off CPU 0's idle watchdog when
-available."* On the single-core ESP32-C3 it is pinned to core 0; on dual-core S3 it moves to
+Comment (`:44`): _"Keep long renders/cover decodes off CPU 0's idle watchdog when
+available."_ On the single-core ESP32-C3 it is pinned to core 0; on dual-core S3 it moves to
 core 1. Rendering is serialised by `renderingMutex` (`ActivityManager.h:71`,
 `ActivityManager.cpp:403-421`).
 
@@ -208,7 +209,7 @@ CrossPoint predates FreeInkUI and does **not** use it for its own screens: it dr
 `src/activities/UiListActivity.{h,cpp}`, `UiTabListActivity.{h,cpp}`,
 `src/components/` (theming, `OptionPopup.h`, etc.).
 
-`FreeInkUI` *is* in `lib_deps` (`platformio.ini:96`) but the SDK migration PR `ebebc6f2`
+`FreeInkUI` _is_ in `lib_deps` (`platformio.ini:96`) but the SDK migration PR `ebebc6f2`
 states plainly:
 
 > right now the freeinkui and icons libraries are in the platform.io file but as they are
@@ -243,14 +244,14 @@ into `I18nKeys.h` / `I18nStrings.{h,cpp}` (`architecture.md:187-191`).
 
 **Toolchain** (`executed-success`):
 
-| Component | Version |
-|---|---|
-| PlatformIO Core | 6.1.19 |
-| Platform | pioarduino `platform-espressif32` **55.03.37** (`platformio.ini:10`) |
-| Framework | Arduino (Arduino-ESP32 3.3.x / ESP-IDF 5.5.x per `freeink-sdk/platformio.sample.ini:14`) |
-| Compiler | `xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20251107) 14.2.0` |
-| esptool | v5.3.1 |
-| C++ standard | `-std=gnu++2a` (C++20), `-fno-exceptions` (`platformio.ini:35,62,64-66`) |
+| Component       | Version                                                                                  |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| PlatformIO Core | 6.1.19                                                                                   |
+| Platform        | pioarduino `platform-espressif32` **55.03.37** (`platformio.ini:10`)                     |
+| Framework       | Arduino (Arduino-ESP32 3.3.x / ESP-IDF 5.5.x per `freeink-sdk/platformio.sample.ini:14`) |
+| Compiler        | `xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20251107) 14.2.0`                           |
+| esptool         | v5.3.1                                                                                   |
+| C++ standard    | `-std=gnu++2a` (C++20), `-fno-exceptions` (`platformio.ini:35,62,64-66`)                 |
 
 **Build executed** (`executed-success`):
 
@@ -263,15 +264,15 @@ papermono      SUCCESS   00:04:47.763
 
 Result (`.pio/build/papermono/firmware.bin` = **5,364,128 bytes**):
 
-| Metric | Value |
-|---|---|
-| Flash | 5,363,622 / 6,553,600 B — **81.8 %** |
-| RAM (`.bss`+`.data`) | 106,028 / 327,680 B — 32.4 % |
-| DIRAM total | 172,914 / 341,760 B — 50.6 % |
-| **IRAM** | 16,384 / 16,384 B — **100.0 %** (`.text` 15,356 + `.vectors` 1,028) |
-| RTC SLOW | 5,524 / 7,680 B — 71.9 % (`.rtc_noinit`) |
-| Flash Code `.text` | 1,906,640 B |
-| Flash Data `.rodata` | 3,327,668 B |
+| Metric               | Value                                                               |
+| -------------------- | ------------------------------------------------------------------- |
+| Flash                | 5,363,622 / 6,553,600 B — **81.8 %**                                |
+| RAM (`.bss`+`.data`) | 106,028 / 327,680 B — 32.4 %                                        |
+| DIRAM total          | 172,914 / 341,760 B — 50.6 %                                        |
+| **IRAM**             | 16,384 / 16,384 B — **100.0 %** (`.text` 15,356 + `.vectors` 1,028) |
+| RTC SLOW             | 5,524 / 7,680 B — 71.9 % (`.rtc_noinit`)                            |
+| Flash Code `.text`   | 1,906,640 B                                                         |
+| Flash Data `.rodata` | 3,327,668 B                                                         |
 
 Two things stand out and are worth flagging as risk: **flash is 81.8 % full** and **IRAM is
 completely exhausted**. `.rodata` at 3.3 MB — larger than the code — is the generated font
@@ -306,14 +307,14 @@ GoogleTest v1.17.0 via `FetchContent` (`test/CMakeLists.txt:14-18`), C++20
 
 **Flash / partition layout** (`partitions.csv`) — 16 MB:
 
-| Name | Type | Offset | Size |
-|---|---|---|---|
-| nvs | data/nvs | 0x9000 | 0x5000 |
-| otadata | data/ota | 0xe000 | 0x2000 |
-| **app0** | app/ota_0 | 0x10000 | 0x640000 (6.5 MB) |
-| **app1** | app/ota_1 | 0x650000 | 0x640000 (6.5 MB) |
-| spiffs | data/spiffs | 0xc90000 | 0x360000 |
-| coredump | data/coredump | 0xFF0000 | 0x10000 |
+| Name     | Type          | Offset   | Size              |
+| -------- | ------------- | -------- | ----------------- |
+| nvs      | data/nvs      | 0x9000   | 0x5000            |
+| otadata  | data/ota      | 0xe000   | 0x2000            |
+| **app0** | app/ota_0     | 0x10000  | 0x640000 (6.5 MB) |
+| **app1** | app/ota_1     | 0x650000 | 0x640000 (6.5 MB) |
+| spiffs   | data/spiffs   | 0xc90000 | 0x360000          |
+| coredump | data/coredump | 0xFF0000 | 0x10000           |
 
 Dual-OTA slots ⇒ a failed update can roll back.
 
@@ -335,14 +336,14 @@ the host's PlatformIO 6.1.19.
 
 **Fetched by PlatformIO, pinned** (`platformio.ini:98-103`):
 
-| Library | Pin |
-|---|---|
-| `bblanchon/ArduinoJson` | `7.4.2` |
-| `ricmoo/QRCode` | `0.0.1` |
-| `bitbank2/PNGdec` | `1.1.6` |
-| `bitbank2/JPEGDEC` | git `#86282979224c8a32fd51e091ed5a35b0c699a52b` |
-| `links2004/WebSockets` | `2.7.3` |
-| `wolfssl/Arduino-wolfSSL` | `5.7.2` |
+| Library                   | Pin                                             |
+| ------------------------- | ----------------------------------------------- |
+| `bblanchon/ArduinoJson`   | `7.4.2`                                         |
+| `ricmoo/QRCode`           | `0.0.1`                                         |
+| `bitbank2/PNGdec`         | `1.1.6`                                         |
+| `bitbank2/JPEGDEC`        | git `#86282979224c8a32fd51e091ed5a35b0c699a52b` |
+| `links2004/WebSockets`    | `2.7.3`                                         |
+| `wolfssl/Arduino-wolfSSL` | `5.7.2`                                         |
 
 Plus the 14 `symlink://freeink-sdk/...` libraries (see [dependency and lineage](../../ecosystems/crosspoint-freeink/dependency-and-lineage.md) §2).
 `lib_ignore = BLE` (`:105-106`).
@@ -358,21 +359,21 @@ leaves.
 
 Device selection is entirely via SDK compile-time flags. Envs in `platformio.ini`:
 
-| Env(s) | Device | MCU | Flag |
-|---|---|---|---|
-| `default`, `gh_release`, `gh_release_rc`, `slim` | Xteink X4 **and** X3 (one binary, runtime-detected) | ESP32-C3 | `FREEINK_DEVICE_X4=1 FREEINK_DEVICE_X3=1` |
-| `sticky`, `sticky-gh_release`, `sticky-gh_release_rc` | Seeed Sticky, 3.97" 800×480 SSD1677 + GT911 | ESP32-S3 | `FREEINK_DEVICE_STICKY=1` |
-| `x4pro`, `x4pro-gh_release`, `x4pro-gh_release_rc` | Xteink X4 Pro | ESP32-S3 | `FREEINK_DEVICE_X4PRO=1` |
-| `x4c`, `x4c-gh_release` | Xteink X4 Classic | ESP32-S3 | `FREEINK_DEVICE_X4CLASSIC=1` |
-| `papermono`, `papermono-gh_release`, `papermono-gh_release_rc` | **M5Stack Paper Mono** | ESP32-S3 | `FREEINK_DEVICE_PAPERMONO=1` |
+| Env(s)                                                         | Device                                              | MCU      | Flag                                      |
+| -------------------------------------------------------------- | --------------------------------------------------- | -------- | ----------------------------------------- |
+| `default`, `gh_release`, `gh_release_rc`, `slim`               | Xteink X4 **and** X3 (one binary, runtime-detected) | ESP32-C3 | `FREEINK_DEVICE_X4=1 FREEINK_DEVICE_X3=1` |
+| `sticky`, `sticky-gh_release`, `sticky-gh_release_rc`          | Seeed Sticky, 3.97" 800×480 SSD1677 + GT911         | ESP32-S3 | `FREEINK_DEVICE_STICKY=1`                 |
+| `x4pro`, `x4pro-gh_release`, `x4pro-gh_release_rc`             | Xteink X4 Pro                                       | ESP32-S3 | `FREEINK_DEVICE_X4PRO=1`                  |
+| `x4c`, `x4c-gh_release`                                        | Xteink X4 Classic                                   | ESP32-S3 | `FREEINK_DEVICE_X4CLASSIC=1`              |
+| `papermono`, `papermono-gh_release`, `papermono-gh_release_rc` | **M5Stack Paper Mono**                              | ESP32-S3 | `FREEINK_DEVICE_PAPERMONO=1`              |
 
 **M5Stack PaperMono is already a first-class, CI-built, released target** — see
 [porting a device](../../ecosystems/crosspoint-freeink/porting-a-device.md). It is in the CI matrix
 (`.github/workflows/ci.yml:84-90`) and shipped in release `1.6.0rc` as
 `papermono-1.6.0_beta_RC03.bin` (5,293,984 bytes).
 
-**Conflict recorded:** `docs/contributing/architecture.md:3` still says *"CrossPoint is
-firmware for the Xteink X4 … targeting the ESP32-C3 microcontroller."* That is stale — the
+**Conflict recorded:** `docs/contributing/architecture.md:3` still says _"CrossPoint is
+firmware for the Xteink X4 … targeting the ESP32-C3 microcontroller."_ That is stale — the
 SDK supports 15 devices across C3/C61/S3/ESP32 and CrossPoint ships five device families.
 `SCOPE.md:3,9` and `ROADMAP.md:28-43` reflect the current multi-device reality.
 
@@ -387,7 +388,7 @@ SDK supports 15 devices across C3/C61/S3/ESP32 and CrossPoint ships five device 
   2026-07-15 → 2026-09-01, i.e. ~200 commits in 7 weeks.
 - **Governance is documented**: `GOVERNANCE.md` — "community-driven", "do-ocracy with
   guidance", public-by-default decisions, moderation contact `@daveallie`. Scope is
-  actively enforced: `SCOPE.md:30-37` lists *Temporarily Closed Areas* and
+  actively enforced: `SCOPE.md:30-37` lists _Temporarily Closed Areas_ and
   `ROADMAP.md:23-24` says "'But it was on the old roadmap' is not a valid argument for
   accepting a PR."
 - **Branch strategy**: `develop` is default and the integration branch; `master` exists;

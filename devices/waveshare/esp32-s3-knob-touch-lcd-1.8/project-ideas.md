@@ -12,13 +12,13 @@ Implementation patterns for everything below live in [techniques.md](techniques.
 
 Read these first. Nearly every verdict on this page reduces to one of them.
 
-| # | Constraint | Consequence | Documented in |
-|---|---|---|---|
-| **C1** | **Inter-MCU UART bandwidth.** Two wires, no flow control, baud *unknown* and capped by the ESP32's ~5 Mbaud ceiling | Nothing resembling bulk data — least of all video — crosses between the two chips | [dual-mcu-architecture.md §2.3](dual-mcu-architecture.md#23-bandwidth--what-this-link-can-and-cannot-carry) |
-| **C2** | **The S3 has no Classic Bluetooth.** Wi-Fi + BLE only; Classic BT lives on the U4WDH | Any A2DP/HFP/Classic-BT feature requires the second MCU and the link in C1 | [classic-bluetooth.md](classic-bluetooth.md) |
-| **C3** | **The U4WDH has no OTA partition layout.** It updates only over USB-C serial | No field updates for the secondary MCU. A shipped product needs physical access | [dual-mcu-architecture.md §5](dual-mcu-architecture.md#5-ota-the-s3-can-the-u4wdh-cannot) |
-| **C4** | **The secondary MCU idles at ~50 mA** and cannot be powered down by the S3 | It dominates battery life. Unused, it is pure drain | [examples/catalog.md §1.2](examples/catalog.md) |
-| **C5** | **The display is S3-exclusive.** The U4WDH has no path to the panel | The chip that owns Classic BT cannot draw anything | [pinouts-and-buses.md](pinouts-and-buses.md#L147) |
+| #      | Constraint                                                                                                          | Consequence                                                                       | Documented in                                                                                               |
+| ------ | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **C1** | **Inter-MCU UART bandwidth.** Two wires, no flow control, baud _unknown_ and capped by the ESP32's ~5 Mbaud ceiling | Nothing resembling bulk data — least of all video — crosses between the two chips | [dual-mcu-architecture.md §2.3](dual-mcu-architecture.md#23-bandwidth--what-this-link-can-and-cannot-carry) |
+| **C2** | **The S3 has no Classic Bluetooth.** Wi-Fi + BLE only; Classic BT lives on the U4WDH                                | Any A2DP/HFP/Classic-BT feature requires the second MCU and the link in C1        | [classic-bluetooth.md](classic-bluetooth.md)                                                                |
+| **C3** | **The U4WDH has no OTA partition layout.** It updates only over USB-C serial                                        | No field updates for the secondary MCU. A shipped product needs physical access   | [dual-mcu-architecture.md §5](dual-mcu-architecture.md#5-ota-the-s3-can-the-u4wdh-cannot)                   |
+| **C4** | **The secondary MCU idles at ~50 mA** and cannot be powered down by the S3                                          | It dominates battery life. Unused, it is pure drain                               | [examples/catalog.md §1.2](examples/catalog.md)                                                             |
+| **C5** | **The display is S3-exclusive.** The U4WDH has no path to the panel                                                 | The chip that owns Classic BT cannot draw anything                                | [pinouts-and-buses.md](pinouts-and-buses.md#L147)                                                           |
 
 Two lesser constraints recur often enough to name: **C6 — 8.3 filenames only** (`CONFIG_FATFS_LFN_NONE`) and **C7 — no card-detect line**. Both in [techniques.md §6.2](techniques.md#62-the-three-constraints-that-shape-sd-code-on-this-board).
 
@@ -73,7 +73,7 @@ MTG life counters, pomodoro timers, dice. Two independent community implementati
 
 **Watch:** fix the haptics first — stock code drives the LRA from an ERM waveform library and never calibrates ([techniques.md §4.1](techniques.md#41-two-separate-defects-in-the-vendor-path)).
 
-### 1.5 Long-life battery device — *if* you sleep the secondary MCU
+### 1.5 Long-life battery device — _if_ you sleep the secondary MCU
 
 Any of the above, on battery, becomes viable once you flash the U4WDH a deep-sleep image: **~50 mA → ~10 µA**, a 5,000x cut ([C4](examples/catalog.md)).
 
@@ -85,7 +85,7 @@ Any of the above, on battery, becomes viable once you flash the U4WDH a deep-sle
 
 A BLE volume knob, presenter clicker or macro dial.
 
-**Why it fits:** BLE *is* on the S3, alongside the display. No link traffic, no C2 problem.
+**Why it fits:** BLE _is_ on the S3, alongside the display. No link traffic, no C2 problem.
 
 **Watch:** BLE HID is not the same as Classic BT HID. Some older hosts (and many car heads) accept only Classic — that lands you in §2.1.
 
@@ -97,11 +97,12 @@ A BLE volume knob, presenter clicker or macro dial.
 
 The obvious flagship project, and the one the board's own factory firmware implements. It is hard for a compounding set of reasons.
 
-**The constraint stack:** Classic BT is U4WDH-only (C2), the display is S3-only (C5), so **every piece of now-playing metadata must cross the link** (C1) — and the audio path additionally requires *both* chips to cooperate, since the S3 owns the mux select and the U4WDH owns `XSMT` mute ([techniques.md §5.1](techniques.md#51-the-arbitration-you-cannot-avoid)).
+**The constraint stack:** Classic BT is U4WDH-only (C2), the display is S3-only (C5), so **every piece of now-playing metadata must cross the link** (C1) — and the audio path additionally requires _both_ chips to cooperate, since the S3 owns the mux select and the U4WDH owns `XSMT` mute ([techniques.md §5.1](techniques.md#51-the-arbitration-you-cannot-avoid)).
 
 **What makes it tractable:** metadata is small. Track title, artist, elapsed seconds and volume are tens of bytes at a few Hz — comfortably within C1. The factory firmware's pull-based `"Need packet:%d"` framing exists to do exactly this ([dual-mcu-architecture.md §2.4](dual-mcu-architecture.md#24-the-protocol--what-is-known-and-what-is-not)).
 
 **What makes it hard:**
+
 - **The link baud is unknown.** Measure it with a logic analyser before writing a line of protocol code. Do not assume 115200 ([techniques.md §7.2](techniques.md#72-the-link-itself)).
 - **The protocol is only partly reverse-engineered.**
 - **You likely need custom firmware on both chips**, and the U4WDH side has no public source and no OTA (C3).
@@ -119,7 +120,7 @@ Scrubbing a timeline, tuning a radio dial, anything wanting hundreds of counts/s
 
 ### 2.3 High-framerate full-screen animation
 
-**Constraint:** not the link (all local) but memory and bus. QSPI at 40 MHz, two 25.9 KB DMA buffers in *internal* RAM, and the mandatory 2-pixel area rounding ([techniques.md §1.2](techniques.md#12-the-2-pixel-rounding-constraint--the-non-obvious-one)).
+**Constraint:** not the link (all local) but memory and bus. QSPI at 40 MHz, two 25.9 KB DMA buffers in _internal_ RAM, and the mandatory 2-pixel area rounding ([techniques.md §1.2](techniques.md#12-the-2-pixel-rounding-constraint--the-non-obvious-one)).
 
 **Why it's hard:** a full 259 KB frame over 40 MHz QSPI has a hard floor around 52 ms of pure bus time before any rendering — so full-screen redraw caps out near 19 fps. Partial redraws are much faster; design the UI so most frames touch a small dirty region.
 
@@ -175,7 +176,7 @@ Scrubbing a timeline, tuning a radio dial, anything wanting hundreds of counts/s
 
 **Constraint:** C4. It is permanently powered from `3V3` with no GPIO-controllable enable.
 
-> The *only* lever is firmware — flash it a deep-sleep image (§1.5). There is no hardware kill switch, and no amount of S3-side code will find one.
+> The _only_ lever is firmware — flash it a deep-sleep image (§1.5). There is no hardware kill switch, and no amount of S3-side code will find one.
 
 ### 3.6 True AMOLED per-pixel-brightness effects
 
@@ -198,7 +199,7 @@ Do you need Classic Bluetooth (A2DP / HFP / Classic HID)?
            └─ Bulk data across the link?              -> Redesign. (§3.1)
 ```
 
-**The one-sentence version:** *keep data on the chip that owns the peripheral, and let the inter-MCU link carry only control.*
+**The one-sentence version:** _keep data on the chip that owns the peripheral, and let the inter-MCU link carry only control._
 
 ---
 

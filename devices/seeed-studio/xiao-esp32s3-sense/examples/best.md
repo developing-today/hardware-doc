@@ -11,23 +11,23 @@ None of these were built or flashed in this pass — no hardware was available. 
 
 ## Start here, by goal
 
-| If you want to… | Use | Why |
-|---|---|---|
-| Get a picture out of the board at all | [`SeeedStudio-XIAO-ESP32S3-Sense-camera`](#1-seeedstudio-xiao-esp32s3-sense-camera) | Vendor-engineer maintained, and the **only** source with separate Arduino 2.x and 3.x variants |
-| Camera **and** microphone at the same time | [`Xiao_Sense_CameraWebServer_Audio`](#3-xiao_sense_camerawebserver_audio) | The one project that solves the hard resource-sharing problem |
-| A USB webcam (no Wi-Fi) | [`XIAO_Webcam`](#4-xiao_webcam) | Uses native USB UVC — a capability almost nobody exploits |
-| Serious continuous audio capture | [`esp32-birdnet-mic`](#2-esp32-birdnet-mic) | Production-grade PDM→RTSP, actively maintained, multi-target |
-| Home Assistant integration | [`xiao-esp32s3-sense-ha-cam`](#5-xiao-esp32s3-sense-ha-cam) | Tiny, ESPHome-native, deliberately minimal |
-| On-device vision ML | [`Seeed_Arduino_SSCMA`](#6-seeed_arduino_sscma) / [`on-device-vision-ai`](#7-on-device-vision-ai) | Vendor ML stack, and a full documented pipeline |
-| A complete product-shaped build | [`XIAO-ESP32S3-Sense_Retro_Camera`](#8-xiao-esp32s3-sense_retro_camera) | Camera + TFT + SD + enclosure, pinned dependencies |
-| MicroPython | [`Seeed-Studio-XIAO-ESP32S3-GPIOViewer`](#9-gpio-viewer-micropython) | Rare working MicroPython project for this board |
-| To learn the whole board | `Mjrovai/XIAO-ESP32S3-Sense` (metadata-only) | Best *teaching* resource; see note on why it is not vendored |
+| If you want to…                            | Use                                                                                               | Why                                                                                            |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Get a picture out of the board at all      | [`SeeedStudio-XIAO-ESP32S3-Sense-camera`](#1-seeedstudio-xiao-esp32s3-sense-camera)               | Vendor-engineer maintained, and the **only** source with separate Arduino 2.x and 3.x variants |
+| Camera **and** microphone at the same time | [`Xiao_Sense_CameraWebServer_Audio`](#3-xiao_sense_camerawebserver_audio)                         | The one project that solves the hard resource-sharing problem                                  |
+| A USB webcam (no Wi-Fi)                    | [`XIAO_Webcam`](#4-xiao_webcam)                                                                   | Uses native USB UVC — a capability almost nobody exploits                                      |
+| Serious continuous audio capture           | [`esp32-birdnet-mic`](#2-esp32-birdnet-mic)                                                       | Production-grade PDM→RTSP, actively maintained, multi-target                                   |
+| Home Assistant integration                 | [`xiao-esp32s3-sense-ha-cam`](#5-xiao-esp32s3-sense-ha-cam)                                       | Tiny, ESPHome-native, deliberately minimal                                                     |
+| On-device vision ML                        | [`Seeed_Arduino_SSCMA`](#6-seeed_arduino_sscma) / [`on-device-vision-ai`](#7-on-device-vision-ai) | Vendor ML stack, and a full documented pipeline                                                |
+| A complete product-shaped build            | [`XIAO-ESP32S3-Sense_Retro_Camera`](#8-xiao-esp32s3-sense_retro_camera)                           | Camera + TFT + SD + enclosure, pinned dependencies                                             |
+| MicroPython                                | [`Seeed-Studio-XIAO-ESP32S3-GPIOViewer`](#9-gpio-viewer-micropython)                              | Rare working MicroPython project for this board                                                |
+| To learn the whole board                   | `Mjrovai/XIAO-ESP32S3-Sense` (metadata-only)                                                      | Best _teaching_ resource; see note on why it is not vendored                                   |
 
 ---
 
 ## 1. `SeeedStudio-XIAO-ESP32S3-Sense-camera`
 
-**[limengdu/SeeedStudio-XIAO-ESP32S3-Sense-camera](https://github.com/limengdu/SeeedStudio-XIAO-ESP32S3-Sense-camera)** · 331★ · **MIT** · commit `bb67cd0a` (2026-06-17) · author *Citric Li* (Seeed) · **vendored**, 3.5 MB
+**[limengdu/SeeedStudio-XIAO-ESP32S3-Sense-camera](https://github.com/limengdu/SeeedStudio-XIAO-ESP32S3-Sense-camera)** · 331★ · **MIT** · commit `bb67cd0a` (2026-06-17) · author _Citric Li_ (Seeed) · **vendored**, 3.5 MB
 
 The reference implementation, maintained by a Seeed engineer. Contains `take_photos`, `record_video`, `round_display_take_picture`, and — the reason it matters — **`CameraWebServer_for_esp-arduino_2.0.x` and `CameraWebServer_for_esp-arduino_3.0.x` as separate trees**.
 
@@ -43,7 +43,7 @@ The reference implementation, maintained by a Seeed engineer. Contains `take_pho
 
 A PDM-microphone → **RTSP** streamer feeding BirdNET-Go/BirdNET-Pi. The most professionally engineered audio project for this board: OTA updates, a web configuration UI, a browser flasher, and builds for ESP32-S3 / C3 / C5 / C6.
 
-**What it teaches that nothing else does:** how to run the PDM microphone *continuously* without dropouts while the Wi-Fi stack is active. That is a genuinely hard problem on this part — I²S PDM RX, DMA buffer sizing, and Wi-Fi's own DMA appetite all contend, and this codebase has evidently been tuned against real failures.
+**What it teaches that nothing else does:** how to run the PDM microphone _continuously_ without dropouts while the Wi-Fi stack is active. That is a genuinely hard problem on this part — I²S PDM RX, DMA buffer sizing, and Wi-Fi's own DMA appetite all contend, and this codebase has evidently been tuned against real failures.
 
 - **Actively maintained** — releases through v1.22, dated weeks before this snapshot. The best signal of ongoing viability in the whole catalogue.
 - **Note:** the prebuilt firmware images (68 MB) and screenshots were archived out; see [`selected/esp32-birdnet-mic/web-flasher.ARCHIVED.md`](selected/esp32-birdnet-mic/web-flasher.ARCHIVED.md). **All source is retained.**
@@ -71,7 +71,7 @@ This is the example that addresses the board's defining constraint. The camera o
 
 An **ESP-IDF** project that makes the board enumerate as a **standard USB UVC webcam**. Plug it into a PC and it appears in any video application — no Wi-Fi, no app, no streaming protocol.
 
-Low star count, high value. This exploits the ESP32-S3's native USB peripheral, which on this board is wired straight to the USB-C connector with no bridge chip ([`pinouts-and-buses.md` §6](../pinouts-and-buses.md#6-usb-boot-and-reset)). Almost every other project treats USB purely as a serial/flashing port and ignores that the silicon can be a USB *device* of arbitrary class.
+Low star count, high value. This exploits the ESP32-S3's native USB peripheral, which on this board is wired straight to the USB-C connector with no bridge chip ([`pinouts-and-buses.md` §6](../pinouts-and-buses.md#6-usb-boot-and-reset)). Almost every other project treats USB purely as a serial/flashing port and ignores that the silicon can be a USB _device_ of arbitrary class.
 
 - **Also the cleanest pure ESP-IDF example** in the catalogue — useful if you want the component-manager workflow rather than Arduino.
 - **⚠ Weak dependency pinning:** `main/idf_component.yml` requests `esp32-camera: "=*"` and `espressif/usb_device_uvc: "=*"` — any version. Pin these yourself before relying on a reproducible build.
@@ -83,7 +83,7 @@ Low star count, high value. This exploits the ESP32-S3's native USB peripheral, 
 
 A deliberately **minimal and reproducible** ESPHome configuration for Home Assistant. 52 KB total — essentially a YAML file and a README.
 
-Included precisely *because* it is small. ESPHome hides the entire pin-assignment problem behind a board definition, so this is the shortest path from unboxing to a working camera entity. It is also the best demonstration that for many use cases you should not be writing C at all.
+Included precisely _because_ it is small. ESPHome hides the entire pin-assignment problem behind a board definition, so this is the shortest path from unboxing to a working camera entity. It is also the best demonstration that for many use cases you should not be writing C at all.
 
 - Very recent (2026-08-07), so it reflects current ESPHome.
 - **Covers:** ESPHome, camera, Home Assistant integration.
@@ -102,7 +102,7 @@ Seeed's official **SSCMA** (Seeed SenseCraft Model Assistant) Arduino library �
 
 **[webmcu-ai/on-device-vision-ai](https://github.com/webmcu-ai/on-device-vision-ai)** · 14★ · **MIT** · commit `8a8d92ef` (2026-04-28) · **vendored**, source retained
 
-A complete documented ML pipeline for the "XIAO ML kit" — capture, train, deploy, run. Author *Jeremy Ellis*, a long-standing TinyML educator.
+A complete documented ML pipeline for the "XIAO ML kit" — capture, train, deploy, run. Author _Jeremy Ellis_, a long-standing TinyML educator.
 
 Value is in the **write-up**, not just the code: it covers the parts people get stuck on (dataset capture on-device, quantisation, deployment) rather than just shipping a finished model.
 
@@ -134,17 +134,17 @@ Included because MicroPython support on this board is genuinely patchy — the c
 
 ## Deliberately not vendored
 
-| Project | Stars | Reason |
-|---|---:|---|
-| `Mjrovai/XIAO-ESP32S3-Sense` | 322 | **93 MB** — dominated by Jupyter notebooks, datasets and model binaries. Apache-2.0, so redistribution would be fine; excluded purely on size. It is the **best learning resource for the board** and worth cloning yourself: `git clone https://github.com/Mjrovai/XIAO-ESP32S3-Sense && git -C XIAO-ESP32S3-Sense checkout 770dfef0` |
-| `Seeed-Studio/edgelab-example-esp32` | 35 | 29 MB, Apache-2.0. Superseded by SSCMA (example 6) for most purposes |
-| `Xiao_Sense_CameraWebServer_Audio` | 34 | **No licence** — see example 3 |
-| `Xiao-Sense_Assist_ESPHome` | 15 | **No licence.** ESPHome voice-assistant configs; overlaps example 5 |
-| `limengdu/XIAO-ESP32S3Sense-Speech2ChatGPT` | 47 | **No licence**, 11 MB. Mic + SD + Wi-Fi + UI integration — technically interesting, legally unclear |
-| `2b-t/esp32s3-microros` | 10 | **No licence.** micro-ROS camera streaming; niche but a genuinely distinct approach |
-| `trzy/esp32s3-wifi-speed-test` | 2 | **No licence.** Tiny but valuable — it is the only Wi-Fi throughput benchmark found for this board. Fetch it if you need real numbers |
-| `wrsturgeon/xiao-esp32s3-sense` | 3 | **No licence.** Rust (`esp-hal`) support crate — the only Rust option located |
-| `Mi-Bee-Studio/seeed-esp32s3-cam` | 6 | `NOASSERTION` licence — GitHub could not identify the terms |
+| Project                                     | Stars | Reason                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------- | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Mjrovai/XIAO-ESP32S3-Sense`                |   322 | **93 MB** — dominated by Jupyter notebooks, datasets and model binaries. Apache-2.0, so redistribution would be fine; excluded purely on size. It is the **best learning resource for the board** and worth cloning yourself: `git clone https://github.com/Mjrovai/XIAO-ESP32S3-Sense && git -C XIAO-ESP32S3-Sense checkout 770dfef0` |
+| `Seeed-Studio/edgelab-example-esp32`        |    35 | 29 MB, Apache-2.0. Superseded by SSCMA (example 6) for most purposes                                                                                                                                                                                                                                                                   |
+| `Xiao_Sense_CameraWebServer_Audio`          |    34 | **No licence** — see example 3                                                                                                                                                                                                                                                                                                         |
+| `Xiao-Sense_Assist_ESPHome`                 |    15 | **No licence.** ESPHome voice-assistant configs; overlaps example 5                                                                                                                                                                                                                                                                    |
+| `limengdu/XIAO-ESP32S3Sense-Speech2ChatGPT` |    47 | **No licence**, 11 MB. Mic + SD + Wi-Fi + UI integration — technically interesting, legally unclear                                                                                                                                                                                                                                    |
+| `2b-t/esp32s3-microros`                     |    10 | **No licence.** micro-ROS camera streaming; niche but a genuinely distinct approach                                                                                                                                                                                                                                                    |
+| `trzy/esp32s3-wifi-speed-test`              |     2 | **No licence.** Tiny but valuable — it is the only Wi-Fi throughput benchmark found for this board. Fetch it if you need real numbers                                                                                                                                                                                                  |
+| `wrsturgeon/xiao-esp32s3-sense`             |     3 | **No licence.** Rust (`esp-hal`) support crate — the only Rust option located                                                                                                                                                                                                                                                          |
+| `Mi-Bee-Studio/seeed-esp32s3-cam`           |     6 | `NOASSERTION` licence — GitHub could not identify the terms                                                                                                                                                                                                                                                                            |
 
 **Pattern worth noting:** the majority of the most technically interesting XIAO ESP32S3 Sense projects **carry no licence at all**. That is normal for hobby embedded code but it means a research tree like this one can preserve only their URLs and commit hashes, not their bytes. All are recorded with pinned commits in [`catalog.json`](catalog.json) so they remain retrievable as long as the repositories exist.
 
@@ -152,24 +152,24 @@ Included because MicroPython support on this board is genuinely patchy — the c
 
 ## Feature coverage across the selected set
 
-| Feature | Covered by | Gap? |
-|---|---|---|
-| Camera — still capture | 1, 4, 7, 8 | — |
-| Camera — MJPEG stream | 1, 5, 8 | — |
-| Camera — USB UVC | 4 | — |
-| PDM microphone | 2 | Only one vendored project; audio is under-covered |
-| **Camera + mic together** | 3 *(metadata-only)* | **Gap — no vendored example** |
-| microSD | 1, 8 | — |
-| Wi-Fi / HTTP | 1, 2, 5, 8 | — |
-| **BLE** | — | **Gap — no selected example uses BLE** |
-| USB device classes | 4 | — |
-| On-device ML | 6, 7 | — |
-| Display (SPI TFT) | 8 | — |
-| ESPHome | 5 | — |
-| MicroPython | 9 | — |
-| ESP-IDF (native) | 4 | — |
-| **Battery / power management** | — | **Gap — consistent with there being no battery ADC** |
-| **Deep sleep** | — | **Gap** |
+| Feature                        | Covered by          | Gap?                                                 |
+| ------------------------------ | ------------------- | ---------------------------------------------------- |
+| Camera — still capture         | 1, 4, 7, 8          | —                                                    |
+| Camera — MJPEG stream          | 1, 5, 8             | —                                                    |
+| Camera — USB UVC               | 4                   | —                                                    |
+| PDM microphone                 | 2                   | Only one vendored project; audio is under-covered    |
+| **Camera + mic together**      | 3 _(metadata-only)_ | **Gap — no vendored example**                        |
+| microSD                        | 1, 8                | —                                                    |
+| Wi-Fi / HTTP                   | 1, 2, 5, 8          | —                                                    |
+| **BLE**                        | —                   | **Gap — no selected example uses BLE**               |
+| USB device classes             | 4                   | —                                                    |
+| On-device ML                   | 6, 7                | —                                                    |
+| Display (SPI TFT)              | 8                   | —                                                    |
+| ESPHome                        | 5                   | —                                                    |
+| MicroPython                    | 9                   | —                                                    |
+| ESP-IDF (native)               | 4                   | —                                                    |
+| **Battery / power management** | —                   | **Gap — consistent with there being no battery ADC** |
+| **Deep sleep**                 | —                   | **Gap**                                              |
 
 Three real gaps: **BLE**, **power management/deep sleep**, and a **vendored** camera+microphone example. The BLE and power gaps are not accidents of my sampling — they reflect what the community actually builds with this board, which is overwhelmingly Wi-Fi cameras. If your application is a battery-powered BLE sensor, there is much less prior art than the board's popularity suggests.
 

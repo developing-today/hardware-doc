@@ -17,22 +17,22 @@
 
 `CARD1` is a 10-pin socket symbol. Every pin is accounted for:
 
-| Socket pin | Name | Net | → ESP32-S3 GPIO | Pull-up |
-|---:|---|---|---:|---|
-| 1 | `DAT2` | `SDMMC_D2` | **42** | `R10` 10 kΩ → 3V3 |
-| 2 | `CD/DAT3` | `SDMMC_D3` | **2** | `R49` 10 kΩ → 3V3 |
-| 3 | `CMD` | `SDMMC_CMD` | **3** | `R48` 10 kΩ → 3V3 |
-| 4 | `VDD` | **3V3** | — | `C21` 100 nF decoupling |
-| 5 | `CLK` | `SDMMC_SCK` | **4** | **none — correct** |
-| 6 | `VSS` | GND | — | |
-| 7 | `DAT0` | `SDMMC_D0` | **5** | `R47` 10 kΩ → 3V3 |
-| 8 | `DAT1` | `SDMMC_D1` | **6** | `R46` 10 kΩ → 3V3 |
-| 9 | **`SWITCH`** | — | — | **NOT CONNECTED** |
-| 10 | `SHELL` | GND | — | Shield to ground |
+| Socket pin | Name         | Net         | → ESP32-S3 GPIO | Pull-up                 |
+| ---------: | ------------ | ----------- | --------------: | ----------------------- |
+|          1 | `DAT2`       | `SDMMC_D2`  |          **42** | `R10` 10 kΩ → 3V3       |
+|          2 | `CD/DAT3`    | `SDMMC_D3`  |           **2** | `R49` 10 kΩ → 3V3       |
+|          3 | `CMD`        | `SDMMC_CMD` |           **3** | `R48` 10 kΩ → 3V3       |
+|          4 | `VDD`        | **3V3**     |               — | `C21` 100 nF decoupling |
+|          5 | `CLK`        | `SDMMC_SCK` |           **4** | **none — correct**      |
+|          6 | `VSS`        | GND         |               — |                         |
+|          7 | `DAT0`       | `SDMMC_D0`  |           **5** | `R47` 10 kΩ → 3V3       |
+|          8 | `DAT1`       | `SDMMC_D1`  |           **6** | `R46` 10 kΩ → 3V3       |
+|          9 | **`SWITCH`** | —           |               — | **NOT CONNECTED**       |
+|         10 | `SHELL`      | GND         |               — | Shield to ground        |
 
 Three observations, in order of importance:
 
-**1. All five pull-ups are present, and none is on `CLK`.** This is exactly right. Espressif's *SD Pull-up Requirements* document specifies 10 kΩ pull-ups on `CMD` and `DAT0`–`DAT3`, and explicitly **not** on `CLK` **[DOC]**. Many hobby boards get this wrong in one direction or the other. This one does not.
+**1. All five pull-ups are present, and none is on `CLK`.** This is exactly right. Espressif's _SD Pull-up Requirements_ document specifies 10 kΩ pull-ups on `CMD` and `DAT0`–`DAT3`, and explicitly **not** on `CLK` **[DOC]**. Many hobby boards get this wrong in one direction or the other. This one does not.
 
 **2. Pin 9, the card-detect switch, is not connected.** There is **no card-detect signal on this board**. Software cannot tell whether a card is inserted except by attempting a transaction. §5.2.
 
@@ -58,7 +58,7 @@ The trade-off **[INF]**: GPIO-matrix routing adds propagation delay compared wit
 
 The `sdkconfig` also reports `CONFIG_SOC_SDMMC_NUM_SLOTS=2` and `CONFIG_SOC_SDMMC_DELAY_PHASE_NUM=4` **[SRC]** — two host slots and four selectable clock delay phases, the latter being the tuning knob if you do hit timing trouble.
 
-## 2. Bus width, speed modes and what is *not* available
+## 2. Bus width, speed modes and what is _not_ available
 
 ### 2.1 4-bit mode
 
@@ -68,12 +68,12 @@ You can drop to 1-bit (`width = 1`) if you need `D1`/`D2`/`D3` for something els
 
 ### 2.2 Speed modes
 
-| Mode | Clock | Signalling | Available here? |
-|---|---:|---|---|
-| Default Speed (DS) | 20 MHz | 3.3 V | ✅ `SDMMC_FREQ_DEFAULT` |
-| **High Speed (HS)** | **40 MHz** | 3.3 V | ✅ **`SDMMC_FREQ_HIGHSPEED`, what the demo uses** |
-| SDR12 / SDR25 / **SDR50** / SDR104 | up to 208 MHz | **1.8 V** | ❌ |
-| DDR50 | 50 MHz | **1.8 V** | ❌ |
+| Mode                               |         Clock | Signalling | Available here?                                   |
+| ---------------------------------- | ------------: | ---------- | ------------------------------------------------- |
+| Default Speed (DS)                 |        20 MHz | 3.3 V      | ✅ `SDMMC_FREQ_DEFAULT`                           |
+| **High Speed (HS)**                |    **40 MHz** | 3.3 V      | ✅ **`SDMMC_FREQ_HIGHSPEED`, what the demo uses** |
+| SDR12 / SDR25 / **SDR50** / SDR104 | up to 208 MHz | **1.8 V**  | ❌                                                |
+| DDR50                              |        50 MHz | **1.8 V**  | ❌                                                |
 
 **All UHS-I modes are unavailable on this board**, and this is a hardware fact, not a driver limitation. UHS-I requires the host to switch the bus to **1.8 V signalling**, and this board has:
 
@@ -83,7 +83,7 @@ You can drop to 1-bit (`width = 1`) if you need `D1`/`D2`/`D3` for something els
 
 So the ceiling is **High Speed, 40 MHz, 4-bit**. Theoretical bus bandwidth is `40 MHz × 4 bits = 20 MB/s`; realistic sustained throughput after protocol and FATFS overhead is meaningfully lower, and is usually limited by the card's own controller rather than the bus.
 
-**Practical consequence:** buying a fast UHS-I or V30 card for this board buys you nothing over a decent Class 10. Card *quality* still matters — random-write latency varies enormously between cards — but the headline speed rating does not.
+**Practical consequence:** buying a fast UHS-I or V30 card for this board buys you nothing over a decent Class 10. Card _quality_ still matters — random-write latency varies enormously between cards — but the headline speed rating does not.
 
 ## 3. What the vendor demo does **[SRC]**
 
@@ -165,19 +165,19 @@ Component config → FAT Filesystem support → OEM Code Page
 
 The `sdkconfig` sets `CONFIG_FATFS_SECTOR_4096=y` **[SRC]**, while the mount config passes `.allocation_unit_size = 512` **[SRC]**.
 
-`allocation_unit_size` is only consulted when ESP-IDF *formats* a card, and `format_if_mount_failed` is `false`, so in the shipped demo this mismatch is inert. But **if you enable `format_if_mount_failed`, this combination is inconsistent** and you should set `allocation_unit_size` to `4096` (or to `16 * 1024`, which ESP-IDF's own examples use for better throughput) to match the compiled sector size.
+`allocation_unit_size` is only consulted when ESP-IDF _formats_ a card, and `format_if_mount_failed` is `false`, so in the shipped demo this mismatch is inert. But **if you enable `format_if_mount_failed`, this combination is inconsistent** and you should set `allocation_unit_size` to `4096` (or to `16 * 1024`, which ESP-IDF's own examples use for better throughput) to match the compiled sector size.
 
 Related: `CONFIG_FATFS_ALLOC_PREFER_EXTRAM=y` **[SRC]** puts FATFS buffers in PSRAM. Good on a board with 8 MB of it — but it means FATFS buffers are in a slower memory and are not DMA-capable, which the driver handles by bouncing. Fine; just be aware if you are profiling.
 
 Other relevant settings in the shipped `sdkconfig` **[SRC]**:
 
-| Setting | Value | Meaning |
-|---|---|---|
-| `CONFIG_FATFS_VOLUME_COUNT` | 2 | Two mount points possible (SD + a flash FAT partition) |
-| `CONFIG_FATFS_FS_LOCK` | 0 | **No file-lock table.** Concurrent access to the same file from two tasks is unprotected |
-| `CONFIG_FATFS_TIMEOUT_MS` | 10000 | 10 s FS mutex timeout |
-| `CONFIG_FATFS_PER_FILE_CACHE` | y | A sector cache per open file — costs RAM, helps sequential I/O |
-| `CONFIG_FATFS_LINK_LOCK` | y | |
+| Setting                       | Value | Meaning                                                                                  |
+| ----------------------------- | ----- | ---------------------------------------------------------------------------------------- |
+| `CONFIG_FATFS_VOLUME_COUNT`   | 2     | Two mount points possible (SD + a flash FAT partition)                                   |
+| `CONFIG_FATFS_FS_LOCK`        | 0     | **No file-lock table.** Concurrent access to the same file from two tasks is unprotected |
+| `CONFIG_FATFS_TIMEOUT_MS`     | 10000 | 10 s FS mutex timeout                                                                    |
+| `CONFIG_FATFS_PER_FILE_CACHE` | y     | A sector cache per open file — costs RAM, helps sequential I/O                           |
+| `CONFIG_FATFS_LINK_LOCK`      | y     |                                                                                          |
 
 Note `FATFS_FS_LOCK = 0` in particular: if two FreeRTOS tasks touch the same file, **you must provide your own mutex.**
 
@@ -193,7 +193,7 @@ Socket pin 9 (`SWITCH`) is unconnected **[SCH]**. Consequences:
 
 - **You cannot detect insertion or removal.** No interrupt, no polling target.
 - **Hot-swap is unsupported.** Removing a card while mounted will corrupt whatever was in flight and leave the VFS with a stale handle.
-- Detecting a card requires *attempting* `esp_vfs_fat_sdmmc_mount()`, which takes hundreds of milliseconds and prints errors on failure.
+- Detecting a card requires _attempting_ `esp_vfs_fat_sdmmc_mount()`, which takes hundreds of milliseconds and prints errors on failure.
 
 **Recommended pattern:** mount once at boot; if it fails, mark storage unavailable and expose a "retry" action in the UI rather than polling. If you must poll, `sdmmc_get_status(card)` is a cheap liveness check on an already-mounted card — the vendor demo uses it before each file operation **[SRC]**, which is a reasonable idiom.
 
@@ -213,11 +213,11 @@ SD write bursts draw **100–200 mA [INF]**, card-dependent, and they are bursty
 
 The vendor demos build against **ESP-IDF 5.3.2** **[SRC, `sdkconfig` header line]**. The relevant APIs are stable across 5.x:
 
-| Header | Purpose |
-|---|---|
+| Header                | Purpose                                                                       |
+| --------------------- | ----------------------------------------------------------------------------- |
 | `driver/sdmmc_host.h` | `SDMMC_HOST_DEFAULT()`, `SDMMC_SLOT_CONFIG_DEFAULT()`, the slot/pin structure |
-| `sdmmc_cmd.h` | `sdmmc_card_print_info()`, `sdmmc_get_status()`, raw block I/O |
-| `esp_vfs_fat.h` | `esp_vfs_fat_sdmmc_mount()`, `esp_vfs_fat_sdmmc_unmount()` |
+| `sdmmc_cmd.h`         | `sdmmc_card_print_info()`, `sdmmc_get_status()`, raw block I/O                |
+| `esp_vfs_fat.h`       | `esp_vfs_fat_sdmmc_mount()`, `esp_vfs_fat_sdmmc_unmount()`                    |
 
 A more defensive version of the vendor's init:
 
@@ -295,15 +295,15 @@ void setup() {
 
 ### 6.3 Card compatibility
 
-| Card type | Works? | Note |
-|---|---|---|
-| SDSC (≤ 2 GB), FAT16 | ✅ | |
-| SDHC (4–32 GB), FAT32 | ✅ | **The sweet spot.** Retail formatting is FAT32 |
-| SDXC (≥ 64 GB), **exFAT as shipped** | ❌ | **Must be reformatted to FAT32.** §4.1 |
-| SDXC (≥ 64 GB), reformatted FAT32 | ✅ | Works, but you gain nothing over 32 GB |
-| UHS-I / UHS-II speed classes | ✅ but **derated** | Falls back to 3.3 V High Speed. §2.2 |
-| Cards with a partition table vs superfloppy | Both usually fine | ESP-IDF handles both. If one fails, try the other layout |
-| microSD-to-SD adapters | n/a | Socket is microSD |
+| Card type                                   | Works?             | Note                                                     |
+| ------------------------------------------- | ------------------ | -------------------------------------------------------- |
+| SDSC (≤ 2 GB), FAT16                        | ✅                 |                                                          |
+| SDHC (4–32 GB), FAT32                       | ✅                 | **The sweet spot.** Retail formatting is FAT32           |
+| SDXC (≥ 64 GB), **exFAT as shipped**        | ❌                 | **Must be reformatted to FAT32.** §4.1                   |
+| SDXC (≥ 64 GB), reformatted FAT32           | ✅                 | Works, but you gain nothing over 32 GB                   |
+| UHS-I / UHS-II speed classes                | ✅ but **derated** | Falls back to 3.3 V High Speed. §2.2                     |
+| Cards with a partition table vs superfloppy | Both usually fine  | ESP-IDF handles both. If one fails, try the other layout |
+| microSD-to-SD adapters                      | n/a                | Socket is microSD                                        |
 
 Cheap counterfeit cards are the single most common cause of unexplained SD trouble. `sdmmc_card_print_info()` prints the reported capacity; compare it against reality with a full-card write-read test before trusting a card.
 
@@ -321,29 +321,29 @@ Cheap counterfeit cards are the single most common cause of unexplained SD troub
 
 ## 8. Open questions
 
-| Question | Status |
-|---|---|
-| Socket manufacturer and exact part | **Unknown.** `TF-018` is a generic designation used by many Chinese connector vendors, not a traceable part number |
-| Whether the socket is push-push or push-pull | **[INF]** almost certainly push-push, the near-universal choice for microSD, but not documented |
-| Measured sustained read/write throughput | **Unknown.** Not published, not measured here |
-| Measured peak current during write | **Unknown.** §5.4 uses a generic 100–200 mA estimate |
-| Whether the factory S3 firmware uses the SD card at all | **Not established** from the retained material |
+| Question                                                | Status                                                                                                             |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Socket manufacturer and exact part                      | **Unknown.** `TF-018` is a generic designation used by many Chinese connector vendors, not a traceable part number |
+| Whether the socket is push-push or push-pull            | **[INF]** almost certainly push-push, the near-universal choice for microSD, but not documented                    |
+| Measured sustained read/write throughput                | **Unknown.** Not published, not measured here                                                                      |
+| Measured peak current during write                      | **Unknown.** §5.4 uses a generic 100–200 mA estimate                                                               |
+| Whether the factory S3 firmware uses the SD card at all | **Not established** from the retained material                                                                     |
 
 ## Used By
 
 - [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) — `CARD1`, ESP32-S3 SDMMC 4-bit on GPIO2/3/4/5/6/42
 
-### LilyGO T-Display K230 / Kit — [`devices/lilygo/t-display-k230`](../../../devices/lilygo/t-display-k230/README.md) · *added 2026-09-07*
+### LilyGO T-Display K230 / Kit — [`devices/lilygo/t-display-k230`](../../../devices/lilygo/t-display-k230/README.md) · _added 2026-09-07_
 
 K230 **MMC1**: `CMD` `GPIO54`, `CLK` `GPIO55`, `D0`–`D3` `GPIO56`–`GPIO59`, 4-bit.
 
-**The card is the boot medium *and* the root filesystem** — there is no on-board storage the
+**The card is the boot medium _and_ the root filesystem** — there is no on-board storage the
 system boots from, so card quality is system reliability and removal while running pulls the
 rootfs. BSP v0.2.4 added an SD-expansion step for cards larger than the flashed image; before
 that the extra space was unused. Changing the boot medium away from SD is the board's **one
 confirmed bricking path**.
 
-*Source: `archive/devices/lilygo/t-display-k230/artifacts/research-scratch/index-fragments.md` §F4.*
+_Source: `archive/devices/lilygo/t-display-k230/artifacts/research-scratch/index-fragments.md` §F4._
 
 ## Related pages
 
@@ -354,15 +354,15 @@ confirmed bricking path**.
 
 ## Authoritative sources
 
-| Title | URL | Retrieved | Local artifact |
-|---|---|---:|---|
-| Board schematic sheet 4 — `CARD1` `TF-018`, pull-ups `R10`/`R46`–`R49`, `C21`, unconnected `SWITCH` | — | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/4_OTHER.png` |
-| Board schematic sheet 2 — `SDMMC_*` nets aliased to GPIO2/3/4/5/6/42 | — | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png` |
-| Waveshare demo `02_SD_Card` (Arduino) — `sd_card_bsp.cpp` | — | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/examples/02_SD_Card/` |
-| Waveshare demo `02_SD_Card` (ESP-IDF) — including the `sdkconfig` that sets `FATFS_LFN_NONE` and `FATFS_SECTOR_4096` | — | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/ESP-IDF/02_SD_Card/` |
-| ESP-IDF v5.3.2 — SDMMC Host Driver | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/sdmmc_host.html | 2026-08-23 | closest archived PDF: `../../espressif/esp32-s3r8/artifacts/esp-idf-programming-guide-v5.2.5-esp32s3.pdf` |
-| ESP-IDF v5.3.2 — **SD Pull-up Requirements** (source of the "no pull-up on CLK" rule) | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/sd_pullup_requirements.html | 2026-08-23 | same archived PDF |
-| ESP-IDF v5.3.2 — FAT Filesystem Support (`FATFS_LFN_*`, `FATFS_SECTOR_*`, `FATFS_FS_LOCK`) | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/storage/fatfs.html | 2026-08-23 | same archived PDF |
-| arduino-esp32 — `SD_MMC` with `setPins()` (requires ≥ 2.0.7) | https://github.com/espressif/arduino-esp32/tree/master/libraries/SD_MMC | 2026-08-23 | — |
-| ESP32-S3 Technical Reference Manual (SDMMC host chapter) | https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf | 2026-08-21 | `../../espressif/esp32-s3r8/artifacts/esp32-s3-technical-reference-manual.pdf` |
-| Waveshare wiki | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8 | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-wiki-current.html` |
+| Title                                                                                                                | URL                                                                                                                 |  Retrieved | Local artifact                                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------: | ------------------------------------------------------------------------------------------------------------------------------ |
+| Board schematic sheet 4 — `CARD1` `TF-018`, pull-ups `R10`/`R46`–`R49`, `C21`, unconnected `SWITCH`                  | —                                                                                                                   | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/4_OTHER.png` |
+| Board schematic sheet 2 — `SDMMC_*` nets aliased to GPIO2/3/4/5/6/42                                                 | —                                                                                                                   | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png`                                                         |
+| Waveshare demo `02_SD_Card` (Arduino) — `sd_card_bsp.cpp`                                                            | —                                                                                                                   | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/examples/02_SD_Card/`                                             |
+| Waveshare demo `02_SD_Card` (ESP-IDF) — including the `sdkconfig` that sets `FATFS_LFN_NONE` and `FATFS_SECTOR_4096` | —                                                                                                                   | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/ESP-IDF/02_SD_Card/`                                                      |
+| ESP-IDF v5.3.2 — SDMMC Host Driver                                                                                   | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/sdmmc_host.html             | 2026-08-23 | closest archived PDF: `../../espressif/esp32-s3r8/artifacts/esp-idf-programming-guide-v5.2.5-esp32s3.pdf`                      |
+| ESP-IDF v5.3.2 — **SD Pull-up Requirements** (source of the "no pull-up on CLK" rule)                                | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/sd_pullup_requirements.html | 2026-08-23 | same archived PDF                                                                                                              |
+| ESP-IDF v5.3.2 — FAT Filesystem Support (`FATFS_LFN_*`, `FATFS_SECTOR_*`, `FATFS_FS_LOCK`)                           | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/storage/fatfs.html                      | 2026-08-23 | same archived PDF                                                                                                              |
+| arduino-esp32 — `SD_MMC` with `setPins()` (requires ≥ 2.0.7)                                                         | https://github.com/espressif/arduino-esp32/tree/master/libraries/SD_MMC                                             | 2026-08-23 | —                                                                                                                              |
+| ESP32-S3 Technical Reference Manual (SDMMC host chapter)                                                             | https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf              | 2026-08-21 | `../../espressif/esp32-s3r8/artifacts/esp32-s3-technical-reference-manual.pdf`                                                 |
+| Waveshare wiki                                                                                                       | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8                                                          | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-wiki-current.html`                                                                   |

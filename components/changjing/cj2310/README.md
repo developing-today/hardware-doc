@@ -8,43 +8,43 @@
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[DS]** | Jiangsu Changjing `CJ2310` datasheet, local copy `artifacts/cj2310-changjing-lcsc-mirror.pdf` | `not-tested` |
-| **[CAT]** | LCSC / JLCPCB catalogue entry `C75882`, retrieved 2026-09-01 | `not-tested` |
-| **[SCH-V]** | Read off sheet 4 rendered to PNG at 200 dpi | `executed-success` for the reading |
-| **[MAN]** | DKE **EPD Module User Manual** §7.4, held under the [panel record](../../dke/depg0397bbs770f3/README.md) | `not-tested` |
-| **[INF]** | Inference, flagged as such | `inferred` |
+| Marker      | Meaning                                                                                                  | Status                             |
+| ----------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| **[DS]**    | Jiangsu Changjing `CJ2310` datasheet, local copy `artifacts/cj2310-changjing-lcsc-mirror.pdf`            | `not-tested`                       |
+| **[CAT]**   | LCSC / JLCPCB catalogue entry `C75882`, retrieved 2026-09-01                                             | `not-tested`                       |
+| **[SCH-V]** | Read off sheet 4 rendered to PNG at 200 dpi                                                              | `executed-success` for the reading |
+| **[MAN]**   | DKE **EPD Module User Manual** §7.4, held under the [panel record](../../dke/depg0397bbs770f3/README.md) | `not-tested`                       |
+| **[INF]**   | Inference, flagged as such                                                                               | `inferred`                         |
 
 ---
 
 ## 1. Identity and ratings **[DS]**
 
-| Property | Value |
-|---|---|
-| Part | **`CJ2310`** |
-| Manufacturer | **Jiangsu Changjiang Electronics Technology Co., Ltd.** (江苏长电科技) |
-| LCSC part | `C75882` **[CAT]** |
-| Function | **N-channel** enhancement MOSFET, trench |
-| Package | **SOT-23** |
-| **V<sub>(BR)DSS</sub>** | **60 V** |
-| I<sub>D</sub> continuous | **3 A** |
-| R<sub>DS(on)</sub> | **105 mΩ @ 10 V**, **125 mΩ @ 4.5 V** |
-| P<sub>D</sub> | 350 mW **[CAT]** |
-| C<sub>iss</sub> / C<sub>rss</sub> | 247 pF / 19.5 pF **[CAT]** |
-| Q<sub>g</sub> | 6 nC @ 10 V **[CAT]** |
-| V<sub>DS(on)</sub> | 500 mV **[CAT]** |
-| Operating range | −40 °C to +150 °C **[CAT]** |
-| Vendor description | *"uses advanced trench technology to provide excellent R<sub>DS(ON)</sub>, low gate charge and operation with gate voltage as low as **2.5 V**. Suitable for use as a battery protection or in other switching application"* |
-| Vendor applications | *"Battery switch; DC/DC converter"* |
+| Property                          | Value                                                                                                                                                                                                                        |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Part                              | **`CJ2310`**                                                                                                                                                                                                                 |
+| Manufacturer                      | **Jiangsu Changjiang Electronics Technology Co., Ltd.** (江苏长电科技)                                                                                                                                                       |
+| LCSC part                         | `C75882` **[CAT]**                                                                                                                                                                                                           |
+| Function                          | **N-channel** enhancement MOSFET, trench                                                                                                                                                                                     |
+| Package                           | **SOT-23**                                                                                                                                                                                                                   |
+| **V<sub>(BR)DSS</sub>**           | **60 V**                                                                                                                                                                                                                     |
+| I<sub>D</sub> continuous          | **3 A**                                                                                                                                                                                                                      |
+| R<sub>DS(on)</sub>                | **105 mΩ @ 10 V**, **125 mΩ @ 4.5 V**                                                                                                                                                                                        |
+| P<sub>D</sub>                     | 350 mW **[CAT]**                                                                                                                                                                                                             |
+| C<sub>iss</sub> / C<sub>rss</sub> | 247 pF / 19.5 pF **[CAT]**                                                                                                                                                                                                   |
+| Q<sub>g</sub>                     | 6 nC @ 10 V **[CAT]**                                                                                                                                                                                                        |
+| V<sub>DS(on)</sub>                | 500 mV **[CAT]**                                                                                                                                                                                                             |
+| Operating range                   | −40 °C to +150 °C **[CAT]**                                                                                                                                                                                                  |
+| Vendor description                | _"uses advanced trench technology to provide excellent R<sub>DS(ON)</sub>, low gate charge and operation with gate voltage as low as **2.5 V**. Suitable for use as a battery protection or in other switching application"_ |
+| Vendor applications               | _"Battery switch; DC/DC converter"_                                                                                                                                                                                          |
 
 ### 1.1 Pinout **[DS]**
 
-| Pin | Function |
-|---:|---|
-| **1** | **GATE** |
+|   Pin | Function   |
+| ----: | ---------- |
+| **1** | **GATE**   |
 | **2** | **SOURCE** |
-| **3** | **DRAIN** |
+| **3** | **DRAIN**  |
 
 Same order as the board's SOT-523 Shikues parts, which makes the schematic
 consistent to read across sheets.
@@ -102,11 +102,11 @@ EPD_3V3_L3 ──[ L8  33 µH ]───┬─────▶|─── D4 ─�
                           └── J5.3  RESE   (current sense, back to the panel)
 ```
 
-| `Q4` terminal | Net | Note |
-|---|---|---|
-| pin 1 **GATE** | **`GDR`** = `J5`.2 | driven **by the panel**, not by the ESP32 |
-| pin 2 **SOURCE** | `RESE` = `J5`.3, and **`R59` = 1.2 Ω** to GND | the current-sense node |
-| pin 3 **DRAIN** | the switch node: `L8` and `D4`'s anode | |
+| `Q4` terminal    | Net                                           | Note                                      |
+| ---------------- | --------------------------------------------- | ----------------------------------------- |
+| pin 1 **GATE**   | **`GDR`** = `J5`.2                            | driven **by the panel**, not by the ESP32 |
+| pin 2 **SOURCE** | `RESE` = `J5`.3, and **`R59` = 1.2 Ω** to GND | the current-sense node                    |
+| pin 3 **DRAIN**  | the switch node: `L8` and `D4`'s anode        |                                           |
 
 **How it works.** The SSD1677 asserts `GDR`, `Q4` turns on, current ramps in
 `L8` and develops a voltage across `R59`; the panel watches that voltage on
@@ -127,7 +127,7 @@ independent confirmation that this reading of the topology is right.
    busy.
 2. **`R59` = 1.2 Ω sets the peak current, and it sits in series with a
    connector.** The sense loop runs mainboard → `J5`.3 → panel and back. Contact
-   resistance in the FPC joint adds to `R59`, *lowering* the peak current the
+   resistance in the FPC joint adds to `R59`, _lowering_ the peak current the
    panel thinks it has reached. A partially seated flex therefore produces weak
    bias rails and **display artefacts**, not a clean failure. **[INF]** This is
    worth trying before debugging waveform LUTs.
@@ -137,12 +137,12 @@ independent confirmation that this reading of the topology is right.
 
 ### 3.2 Operating conditions
 
-| Parameter | Rating | On this board | Margin |
-|---|---|---|---|
-| V<sub>DS</sub> | **60 V** | switch node swings to `PREVGH` + V<sub>F</sub> | see below |
-| V<sub>GS</sub> | ±20 V (typical for the class; **not transcribed from [DS]**) | `GDR` from a 3.3 V-class panel driver | comfortable |
-| I<sub>D</sub> | 3 A | inductor peak set by `R59` | comfortable |
-| R<sub>DS(on)</sub> | 125 mΩ @ 4.5 V | in series with `R59` = 1.2 Ω in the sense path | **~10 % of the sense resistance** |
+| Parameter          | Rating                                                       | On this board                                  | Margin                            |
+| ------------------ | ------------------------------------------------------------ | ---------------------------------------------- | --------------------------------- |
+| V<sub>DS</sub>     | **60 V**                                                     | switch node swings to `PREVGH` + V<sub>F</sub> | see below                         |
+| V<sub>GS</sub>     | ±20 V (typical for the class; **not transcribed from [DS]**) | `GDR` from a 3.3 V-class panel driver          | comfortable                       |
+| I<sub>D</sub>      | 3 A                                                          | inductor peak set by `R59`                     | comfortable                       |
+| R<sub>DS(on)</sub> | 125 mΩ @ 4.5 V                                               | in series with `R59` = 1.2 Ω in the sense path | **~10 % of the sense resistance** |
 
 **On V<sub>DS</sub>:** the SSD1677's `VGH` is typically around **+22 V** and
 `VGL` around **−20 V** for this panel class. The drain therefore swings to
@@ -168,11 +168,11 @@ drive, which the vendor states works down to **2.5 V**), R<sub>DS(on)</sub>
 ≲ 150 mΩ so the sense-path contribution does not shift, SOT-23, **pin 1 = G,
 2 = S, 3 = D**.
 
-| Alternative | Note |
-|---|---|
-| Diodes **DMN6075S**, Vishay **Si2306BDS**, AOS **AO3402** | 60 V-class SOT-23 N-channel |
-| **`2N7002`** | ⚠ **60 V but only ~115 mA** — nowhere near enough, and a classic substitution error |
-| [AOS **AO3400A**](../../alpha-and-omega-semiconductor/ao3400a/README.md) | ⚠ **30 V only.** Documented in this repo, and **not** a substitute here |
+| Alternative                                                              | Note                                                                                 |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Diodes **DMN6075S**, Vishay **Si2306BDS**, AOS **AO3402**                | 60 V-class SOT-23 N-channel                                                          |
+| **`2N7002`**                                                             | ⚠ **60 V but only ~115 mA** — nowhere near enough, and a classic substitution error |
+| [AOS **AO3400A**](../../alpha-and-omega-semiconductor/ao3400a/README.md) | ⚠ **30 V only.** Documented in this repo, and **not** a substitute here             |
 
 **Match R<sub>DS(on)</sub> as well as voltage**, because it is 10 % of the
 current-sense resistance (§3.2) — a much lower-R<sub>DS(on)</sub> part shifts the
@@ -246,18 +246,18 @@ search both spellings. This belongs in
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|
-| D1 | `CJ2310` SOT-23 Plastic-Encapsulate MOSFETs | Jiangsu Changjiang Electronics (via LCSC CDN) | primary, via distributor mirror | <https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1810010214_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--CJ2310_C75882.pdf> | 2026-09-01 | undated, 5 pp | **60 V**, 3 A, 105/125 mΩ, **pin 1 = G / 2 = S / 3 = D**, the 2.5 V gate-drive claim | `artifacts/cj2310-changjing-lcsc-mirror.pdf` |
-| C1 | LCSC entry `C75882` | LCSC / JLCPCB | distributor | JLCPCB SMT parts API, keyword `CJ2310` | 2026-09-01 | — | manufacturer; 350 mW; 247 pF/19.5 pF; 6 nC; −40…+150 °C; the (broken) `www.lcsc.com` URL | — |
-| S1 | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack | primary | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | V0.6.2, 6 sheets | `Q4` = `CJ2310`; the whole §3 topology; `L8`, `R58`, `R59`, `C67`, `C72`, `C73`, `D4`–`D6`; the `J5`.2/.3 connections | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
-| M1 | EPD Module User Manual §7.4 *Typical application circuit* | DKE | primary | see the [panel record](../../dke/depg0397bbs770f3/README.md#12-authoritative-sources) | 2026-09-01 | 30 pp | independent confirmation of the §3 topology | `../../dke/depg0397bbs770f3/artifacts/depg0397bbs770f3-epd-module-user-manual.pdf` |
+| ID  | Title                                                     | Publisher                                     | Class                           | URL                                                                                                                                  | Retrieved  | Version          | Establishes                                                                                                           | Local path                                                                                 |
+| --- | --------------------------------------------------------- | --------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ---------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| D1  | `CJ2310` SOT-23 Plastic-Encapsulate MOSFETs               | Jiangsu Changjiang Electronics (via LCSC CDN) | primary, via distributor mirror | <https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1810010214_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--CJ2310_C75882.pdf> | 2026-09-01 | undated, 5 pp    | **60 V**, 3 A, 105/125 mΩ, **pin 1 = G / 2 = S / 3 = D**, the 2.5 V gate-drive claim                                  | `artifacts/cj2310-changjing-lcsc-mirror.pdf`                                               |
+| C1  | LCSC entry `C75882`                                       | LCSC / JLCPCB                                 | distributor                     | JLCPCB SMT parts API, keyword `CJ2310`                                                                                               | 2026-09-01 | —                | manufacturer; 350 mW; 247 pF/19.5 pF; 6 nC; −40…+150 °C; the (broken) `www.lcsc.com` URL                              | —                                                                                          |
+| S1  | `PaperMono_SCH_V0.6.2_20260522.pdf`                       | M5Stack                                       | primary                         | <https://docs.m5stack.com/en/core/PaperMono>                                                                                         | 2026-09-01 | V0.6.2, 6 sheets | `Q4` = `CJ2310`; the whole §3 topology; `L8`, `R58`, `R59`, `C67`, `C72`, `C73`, `D4`–`D6`; the `J5`.2/.3 connections | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
+| M1  | EPD Module User Manual §7.4 _Typical application circuit_ | DKE                                           | primary                         | see the [panel record](../../dke/depg0397bbs770f3/README.md#12-authoritative-sources)                                                | 2026-09-01 | 30 pp            | independent confirmation of the §3 topology                                                                           | `../../dke/depg0397bbs770f3/artifacts/depg0397bbs770f3-epd-module-user-manual.pdf`         |
 
 **Local artifacts**
 
-| File | Bytes | SHA-256 | Pages |
-|---|---:|---|---:|
-| `artifacts/cj2310-changjing-lcsc-mirror.pdf` | 1 218 917 | `8095c146e18963bbe745b141c23716030c3caf7ab08f149070b07c666130deb8` | 5 |
+| File                                         |     Bytes | SHA-256                                                            | Pages |
+| -------------------------------------------- | --------: | ------------------------------------------------------------------ | ----: |
+| `artifacts/cj2310-changjing-lcsc-mirror.pdf` | 1 218 917 | `8095c146e18963bbe745b141c23716030c3caf7ab08f149070b07c666130deb8` |     5 |
 
 **Method note.** D1 validated as `%PDF` (`executed-success`) with an intact text
 layer. §3 was read from a 200 dpi render of sheet 4; the text layer in that region

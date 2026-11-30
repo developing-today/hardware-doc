@@ -12,39 +12,39 @@ The gate driver on the optional **7-inch 1024 × 600 MIPI-DSI panel** sold with 
 
 ## Evidence labelling
 
-| Marker | Meaning |
-|---|---|
+| Marker    | Meaning                                                                |
+| --------- | ---------------------------------------------------------------------- |
 | **[DOC]** | Stated in `artifacts/ek73217bcga-datasheet.pdf` (Rev. 1.0, 2017/07/28) |
-| **[VEN]** | Stated by Espressif in board documentation |
-| **[INF]** | Inference |
+| **[VEN]** | Stated by Espressif in board documentation                             |
+| **[INF]** | Inference                                                              |
 
 ---
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Manufacturer | **Fitipower Integrated Technology Inc.** | **[DOC]** cover |
-| Part | **`EK73217BCGA`** | **[DOC]** cover |
-| Function | *"1200/1152/1080/960-Output TFT LCD Gate Driver"* | **[DOC]** cover, §1 |
-| Description | 2-level output gate driver for driving the gate electrodes of a TFT LCD panel | **[DOC]** §1 |
-| Revision | **Rev. 1.0, 2017/07/28** | **[DOC]** page footer |
-| Package | **COG**, die 23 650 µm × 670 µm, output bump pitch 18 µm | **[DOC]** §2 |
-| Document length | 26 pages | **[DOC]** |
-| Reference designator | On the **panel assembly**; not published | **[INF]** |
-| ⚠ Marking verified? | **No.** COG die bonded to the glass | **[VEN]** |
+| Property             | Value                                                                         | Evidence              |
+| -------------------- | ----------------------------------------------------------------------------- | --------------------- |
+| Manufacturer         | **Fitipower Integrated Technology Inc.**                                      | **[DOC]** cover       |
+| Part                 | **`EK73217BCGA`**                                                             | **[DOC]** cover       |
+| Function             | _"1200/1152/1080/960-Output TFT LCD Gate Driver"_                             | **[DOC]** cover, §1   |
+| Description          | 2-level output gate driver for driving the gate electrodes of a TFT LCD panel | **[DOC]** §1          |
+| Revision             | **Rev. 1.0, 2017/07/28**                                                      | **[DOC]** page footer |
+| Package              | **COG**, die 23 650 µm × 670 µm, output bump pitch 18 µm                      | **[DOC]** §2          |
+| Document length      | 26 pages                                                                      | **[DOC]**             |
+| Reference designator | On the **panel assembly**; not published                                      | **[INF]**             |
+| ⚠ Marking verified? | **No.** COG die bonded to the glass                                           | **[VEN]**             |
 
 ### 1.1 Features **[DOC]** §2
 
-| Property | Value |
-|---|---|
-| Outputs | **1200 / 1152 / 1080 / 960**, selectable, **plus 2 dummy outputs fixed to `VGL`** |
-| Output type | **2-level** (gate-high / gate-low). Not 3-level |
-| Max output driving voltage | **+40 V** |
-| Logic supply `VCC` | **1.7 – 2.5 V** |
-| Shift direction | **Bi-directional** data shift |
-| Max operating frequency | **200 kHz** |
-| Process | High-voltage CMOS |
+| Property                   | Value                                                                             |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| Outputs                    | **1200 / 1152 / 1080 / 960**, selectable, **plus 2 dummy outputs fixed to `VGL`** |
+| Output type                | **2-level** (gate-high / gate-low). Not 3-level                                   |
+| Max output driving voltage | **+40 V**                                                                         |
+| Logic supply `VCC`         | **1.7 – 2.5 V**                                                                   |
+| Shift direction            | **Bi-directional** data shift                                                     |
+| Max operating frequency    | **200 kHz**                                                                       |
+| Process                    | High-voltage CMOS                                                                 |
 
 ### 1.2 Document structure **[DOC]**
 
@@ -58,10 +58,10 @@ The gate driver on the optional **7-inch 1024 × 600 MIPI-DSI panel** sold with 
 
 An active-matrix TFT panel needs two drive axes:
 
-| Axis | Driven by | On this panel |
-|---|---|---|
-| **Columns** (source / data lines) | Source driver — carries pixel values | **[EK79007AD](../ek79007ad/README.md)**, 1536 outputs, plus the TCON and the MIPI-DSI receiver |
-| **Rows** (gate / scan lines) | Gate driver — switches one row of TFTs on at a time | **EK73217BCGA**, up to 1200 outputs at up to +40 V |
+| Axis                              | Driven by                                           | On this panel                                                                                  |
+| --------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **Columns** (source / data lines) | Source driver — carries pixel values                | **[EK79007AD](../ek79007ad/README.md)**, 1536 outputs, plus the TCON and the MIPI-DSI receiver |
+| **Rows** (gate / scan lines)      | Gate driver — switches one row of TFTs on at a time | **EK73217BCGA**, up to 1200 outputs at up to +40 V                                             |
 
 Single-chip controllers such as [JD9365](../../jadard/jd9365/README.md), [ILI9881C](../../ilitek/ili9881c/README.md) and [ST7789VW](../../sitronix/st7789vw/README.md) integrate **both** functions plus power generation into one die, which is why they need no companion part. This 7-inch panel instead splits the job, which is common for larger glass where the gate-line count and drive voltage exceed what a single integrated part conveniently provides.
 
@@ -89,13 +89,13 @@ This is the only part of this record that affects whether the display works.
 
 **[DOC]** §5 documents:
 
-| Topic | Section |
-|---|---|
-| Device operation | §5.1 |
-| Device power supply | §5.2 |
-| **Power ON/OFF sequence** | §5.3 |
-| **Start pulse LIMITATION** | §5.4 |
-| Output sequence and frame control | §5.5 |
+| Topic                             | Section |
+| --------------------------------- | ------- |
+| Device operation                  | §5.1    |
+| Device power supply               | §5.2    |
+| **Power ON/OFF sequence**         | §5.3    |
+| **Start pulse LIMITATION**        | §5.4    |
+| Output sequence and frame control | §5.5    |
 
 Two of these deserve emphasis:
 
@@ -108,12 +108,12 @@ Two of these deserve emphasis:
 
 **[INF]** from the part's function, offered as a diagnostic aid rather than a documented failure list:
 
-| Symptom | More likely |
-|---|---|
-| Whole panel dark, backlight on | Source driver / TCON / DSI link |
-| Correct image but **horizontal bands or missing rows** | **Gate driver** or its supply |
-| Image present but rows scan in the wrong direction | Gate driver **shift direction** (the part is bi-directional) |
-| Colour or gamma wrong | Source driver / TCON |
+| Symptom                                                | More likely                                                  |
+| ------------------------------------------------------ | ------------------------------------------------------------ |
+| Whole panel dark, backlight on                         | Source driver / TCON / DSI link                              |
+| Correct image but **horizontal bands or missing rows** | **Gate driver** or its supply                                |
+| Image present but rows scan in the wrong direction     | Gate driver **shift direction** (the part is bi-directional) |
+| Colour or gamma wrong                                  | Source driver / TCON                                         |
 
 ---
 
@@ -127,23 +127,23 @@ For the panel as a whole, use **`espressif/esp_lcd_ek79007`** — see the [EK790
 
 ## 6. Alternatives and compatibility
 
-| Part | Relationship | Compatible? |
-|---|---|---|
-| **[EK79007AD](../ek79007ad/README.md)** | The companion **source** driver + TCON | ✅ **Designed to pair.** Not a substitute |
-| Other 2-level gate drivers with matching output count, voltage and pitch | Functional equivalents | ⚠ Possible in principle, but gate drivers are selected by **bump pitch and die geometry** as much as by electrical spec — this is a COG part bonded to specific glass. Not a field-serviceable choice |
-| **EK7616** | The datasheet template's origin part | ❌ Different part; the shared `Title` field is an artefact |
-| GIP / gate-in-panel designs | The integrated alternative — gate drive fabricated **into the panel** rather than as a separate chip | ❌ Architectural alternative, not a substitute. The [JD9365](../../jadard/jd9365/README.md)'s large page-2 register block is GIP configuration, which is exactly the function this discrete chip performs |
+| Part                                                                     | Relationship                                                                                         | Compatible?                                                                                                                                                                                               |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **[EK79007AD](../ek79007ad/README.md)**                                  | The companion **source** driver + TCON                                                               | ✅ **Designed to pair.** Not a substitute                                                                                                                                                                 |
+| Other 2-level gate drivers with matching output count, voltage and pitch | Functional equivalents                                                                               | ⚠ Possible in principle, but gate drivers are selected by **bump pitch and die geometry** as much as by electrical spec — this is a COG part bonded to specific glass. Not a field-serviceable choice    |
+| **EK7616**                                                               | The datasheet template's origin part                                                                 | ❌ Different part; the shared `Title` field is an artefact                                                                                                                                                |
+| GIP / gate-in-panel designs                                              | The integrated alternative — gate drive fabricated **into the panel** rather than as a separate chip | ❌ Architectural alternative, not a substitute. The [JD9365](../../jadard/jd9365/README.md)'s large page-2 register block is GIP configuration, which is exactly the function this discrete chip performs |
 
 ---
 
 ## 7. Open questions
 
-| Question | Status |
-|---|---|
-| Which output configuration (1200/1152/1080/960) this panel uses | **Open.** §3 argues 1200; unconfirmed |
-| Reference designator on the panel assembly | **Open.** Not published |
-| Whether more than one of these is fitted (cascade) | **Open.** The EK79007AD supports cascade; whether the gate side is cascaded here is unknown |
-| Lifecycle status | **Open.** Rev 1.0 dates from 2017; no PCN or EOL notice found |
+| Question                                                        | Status                                                                                      |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Which output configuration (1200/1152/1080/960) this panel uses | **Open.** §3 argues 1200; unconfirmed                                                       |
+| Reference designator on the panel assembly                      | **Open.** Not published                                                                     |
+| Whether more than one of these is fitted (cascade)              | **Open.** The EK79007AD supports cascade; whether the gate side is cascaded here is unknown |
+| Lifecycle status                                                | **Open.** Rev 1.0 dates from 2017; no PCN or EOL notice found                               |
 
 ---
 
@@ -168,8 +168,8 @@ For the panel as a whole, use **`espressif/esp_lcd_ek79007`** — see the [EK790
 
 ## Local artifacts
 
-| File | Bytes | SHA-256 | What it is |
-|---|---:|---|---|
+| File                                  |     Bytes | SHA-256                                                            | What it is                                            |
+| ------------------------------------- | --------: | ------------------------------------------------------------------ | ----------------------------------------------------- |
 | `artifacts/ek73217bcga-datasheet.pdf` | 1 571 109 | `bd4ec28f5b11ab95536da6cf6162af18ff8d1ec34fa19379444eb5c0e8f7763a` | **EK73217BCGA datasheet Rev. 1.0, 2017/07/28**, 26 pp |
 
 Third-party (Fitipower) copyright, mirrored by Espressif with **no stated licence** — redistribution status **`unknown`**, disposition `repository` pending review.
@@ -178,7 +178,7 @@ Third-party (Fitipower) copyright, mirrored by Espressif with **no stated licenc
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Published | Establishes |
-|---|---|---|---|---|---|---|---|---|
-| G-1 | EK73217BCGA datasheet Rev. 1.0 | Fitipower, mirrored by Espressif | authorized mirror | datasheet | <https://dl.espressif.com/dl/schematics/display_driver_chip_EK73217BCGA_datasheet.pdf> | 2026-08-30 | 2017-07-28 | §1, §1.1, §1.2, §4 |
-| G-2 | ESP32-P4X-Function-EV-Board record | this repository | primary | board doc | [device record](../../../devices/espressif/esp32-p4x-function-ev-board/README.md) | 2026-08-30 | — | §3 fitted status |
+| ID  | Title                              | Publisher                        | Class             | Medium    | URL                                                                                    | Retrieved  | Published  | Establishes        |
+| --- | ---------------------------------- | -------------------------------- | ----------------- | --------- | -------------------------------------------------------------------------------------- | ---------- | ---------- | ------------------ |
+| G-1 | EK73217BCGA datasheet Rev. 1.0     | Fitipower, mirrored by Espressif | authorized mirror | datasheet | <https://dl.espressif.com/dl/schematics/display_driver_chip_EK73217BCGA_datasheet.pdf> | 2026-08-30 | 2017-07-28 | §1, §1.1, §1.2, §4 |
+| G-2 | ESP32-P4X-Function-EV-Board record | this repository                  | primary           | board doc | [device record](../../../devices/espressif/esp32-p4x-function-ev-board/README.md)      | 2026-08-30 | —          | §3 fitted status   |

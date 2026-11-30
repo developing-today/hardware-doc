@@ -3,24 +3,24 @@
 STEP (AP214) solid model of the M5Stack **Stamp-S3** module, published by M5Stack in the
 `m5stack/M5_Hardware` KiCad library so the module can be placed in a host-board 3D view.
 
-| Field | Value |
-|---|---|
-| Original repository path | `components/m5stack/stamp-s3/artifacts/Stamp-S3.step` |
-| Archived to | `archive/components/m5stack/stamp-s3/artifacts/Stamp-S3.step` |
-| SHA-256 | `7f29337cdac90c80400897f52795ed0709548d4e74dc4436efb3e4f3873d2ebf` |
-| Byte size | 2 904 597 |
-| Media type | ISO 10303-21 STEP text file |
-| Retrieved | 2026-09-04 |
-| Upstream repository | <https://github.com/m5stack/M5_Hardware> |
-| Path in repository | `KiCad/3D/M5Stack.3dshapes/Stamp-S3.step` |
-| Repository HEAD when fetched | `a240115c94b19ecf647f229c47fa9a8ce46ccdc4` (authored 2026-08-17T07:36:01Z) |
-| Release/tag | none — the repository publishes no releases |
-| Licence | **unknown** — `m5stack/M5_Hardware` carries no `LICENSE` file (checked 2026-09-04) |
-| Redistribution status | `unknown` |
-| Disposition | `repository` → archived for size |
-| Why moved | Size, and it is **derived**: a mechanical export of a board M5Stack also ships as `Stamp-S3.stl` (158 484 bytes, retained in-repo beside this placeholder) and as a dimension drawing. The STL is sufficient for enclosure clearance work; the STEP matters only for parametric CAD. |
-| Reproducible? | Yes — re-fetchable byte-for-byte from a pinned commit (below) |
-| Reacquisition | `automatic` |
+| Field                        | Value                                                                                                                                                                                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repository path     | `components/m5stack/stamp-s3/artifacts/Stamp-S3.step`                                                                                                                                                                                                                                |
+| Archived to                  | `archive/components/m5stack/stamp-s3/artifacts/Stamp-S3.step`                                                                                                                                                                                                                        |
+| SHA-256                      | `7f29337cdac90c80400897f52795ed0709548d4e74dc4436efb3e4f3873d2ebf`                                                                                                                                                                                                                   |
+| Byte size                    | 2 904 597                                                                                                                                                                                                                                                                            |
+| Media type                   | ISO 10303-21 STEP text file                                                                                                                                                                                                                                                          |
+| Retrieved                    | 2026-09-04                                                                                                                                                                                                                                                                           |
+| Upstream repository          | <https://github.com/m5stack/M5_Hardware>                                                                                                                                                                                                                                             |
+| Path in repository           | `KiCad/3D/M5Stack.3dshapes/Stamp-S3.step`                                                                                                                                                                                                                                            |
+| Repository HEAD when fetched | `a240115c94b19ecf647f229c47fa9a8ce46ccdc4` (authored 2026-08-17T07:36:01Z)                                                                                                                                                                                                           |
+| Release/tag                  | none — the repository publishes no releases                                                                                                                                                                                                                                          |
+| Licence                      | **unknown** — `m5stack/M5_Hardware` carries no `LICENSE` file (checked 2026-09-04)                                                                                                                                                                                                   |
+| Redistribution status        | `unknown`                                                                                                                                                                                                                                                                            |
+| Disposition                  | `repository` → archived for size                                                                                                                                                                                                                                                     |
+| Why moved                    | Size, and it is **derived**: a mechanical export of a board M5Stack also ships as `Stamp-S3.stl` (158 484 bytes, retained in-repo beside this placeholder) and as a dimension drawing. The STL is sufficient for enclosure clearance work; the STEP matters only for parametric CAD. |
+| Reproducible?                | Yes — re-fetchable byte-for-byte from a pinned commit (below)                                                                                                                                                                                                                        |
+| Reacquisition                | `automatic`                                                                                                                                                                                                                                                                          |
 
 ## Reacquisition
 

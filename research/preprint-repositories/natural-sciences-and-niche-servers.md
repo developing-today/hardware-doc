@@ -8,6 +8,7 @@
 > sciences. Almost none carry electronics, software or systems content, so — as instructed —
 > they are covered compactly and the weight is carried by the **measured status table**
 > plus the durability evidence. Two entries get more room:
+>
 > - **[FocUS Archive](#10-focus-archive)** — focused-ultrasound therapy: the only entry in
 >   this file with genuine **hardware** content (phased-array transducers, drive
 >   electronics, MR-guided targeting).
@@ -38,27 +39,27 @@ WhatsApp/2.23.20.0 → ChatGPT-User/1.0 → ClaudeBot/1.0.
 
 ## 1. Status and size table
 
-| Server | URL probed 2026-09-02 | Operator | Launched | Status 2026-09-02 | Records | Source of count |
-|---|---|---|---|---|---|---|
-| **EarthArXiv** | `eartharxiv.org` | **California Digital Library**, on **Janeway 1.8.0** — moved off OSF | 2017 | **ALIVE**, submissions open | **7,525** live | operator's own listing [WEB] |
-| ↳ legacy on OSF | `osf.io/preprints/eartharxiv` | COS | 2017 | **FROZEN**, submissions off, content retained | **1,649** | OSF API [API] |
-| ↳ Crossref | prefix `10.31223` (CDL) | — | — | — | **8,171** | Crossref [API] |
-| **ESS Open Archive** (ex-**ESSOAr**) | `essopenarchive.org` (`essoar.org` redirects here) | **AGU + Wiley**, on **Authorea** infrastructure | 2018 | **ALIVE** — but **HTTP 403 on all five UAs** | **≈23,000–27,000** (estimate, see §4) | Crossref [API] + [INF] |
-| **EcoEvoRxiv** | `ecoevorxiv.org` | **California Digital Library**, Janeway — moved off OSF | 2018 | **ALIVE**, submissions open | **3,604** live | operator's own listing [WEB] |
-| ↳ legacy on OSF | `osf.io/preprints/ecoevorxiv` | COS | 2018 | **FROZEN**, submissions off | **909** | OSF API [API] |
-| **PaleorXiv** | `paleorxiv.org` → `osf.io/preprints/paleorxiv` | COS | 2017 | **ALIVE — submissions OPEN.** *Not frozen; see §6* | **282** | OSF API [API] |
-| **MarXiv** | `osf.io/preprints/marxiv` | COS | 2017–2020 | **CLOSED**, content retained | **454** | OSF API [API] |
-| ↳ own domain | `marxiv.org` | — | — | **DEAD** — TCP connection refused, port 443 | — | probe [WEB] |
-| **NutriXiv** | `osf.io/preprints/nutrixiv` | COS | 2018 | **CLOSED**, content retained | **85** | OSF API [API] |
-| ↳ own domain | `nutrixiv.org` | — | — | **DEAD** — DNS NXDOMAIN, all five UAs | — | probe [WEB] |
-| **SportRxiv** | `sportrxiv.org` | **STORK** (Society for Transparency, Openness and Replication in Kinesiology); DOIs registered via **University of Ottawa Library** | 2017 | **ALIVE** on **Open Preprint Systems 3.3.0.22** | **761** | OAI `completeListSize` [API] |
-| ↳ legacy on OSF | `osf.io/preprints/sportrxiv` | COS | 2017 | **CLOSED 2021-08-27**, content retained | **377** | OSF API [API] [DOC] |
-| **FocUS Archive** | `osf.io/preprints/focusarchive` | **Focused Ultrasound Foundation** | 2018 | **ALIVE**, submissions open, pre-moderation | **84** | OSF API [API] |
-| **Eyexiv** | `eyexiv.org`, `.com`, `.net`, `.io` | International Virtual Ophthalmic Research Center (S3) | 2022 (S3) | **DEAD or NEVER-RESOLVING** — DNS NXDOMAIN on every domain tried, all five UAs; **not an OSF provider** | **[NOT-VERIFIED]** | — |
-| **mp_arc** | `web.ma.utexas.edu/mp_arc/` | **UT Austin** (with Università Roma Tre, Universitat de Barcelona) (S3) | **July 1991** | **FROZEN Dec 2023 — fully served, full text intact** | **6,152** | counted from operator's year indices [API] |
-| **Frenxiv** | `osf.io/preprints/frenxiv` | COS | 2018–2022 | **CLOSED**, content retained | **128** | OSF API [API] |
-| ↳ own domain | `frenxiv.org` | — | 2018 | **ZOMBIE** — HTTP 200, but frozen at Oct 2020 with a stale maintenance banner | not verified | probe [WEB] |
-| **WikiJournal Preprints** | `en.wikiversity.org/wiki/WikiJournal_Preprints` | **WikiJournal User Group** on Wikiversity (**MediaWiki**) | 2017 (S3) | **ALIVE** | **421 pages** under the `WikiJournal Preprints/` prefix | MediaWiki API [API] |
+| Server                               | URL probed 2026-09-02                              | Operator                                                                                                                            | Launched      | Status 2026-09-02                                                                                       | Records                                                 | Source of count                            |
+| ------------------------------------ | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------ |
+| **EarthArXiv**                       | `eartharxiv.org`                                   | **California Digital Library**, on **Janeway 1.8.0** — moved off OSF                                                                | 2017          | **ALIVE**, submissions open                                                                             | **7,525** live                                          | operator's own listing [WEB]               |
+| ↳ legacy on OSF                      | `osf.io/preprints/eartharxiv`                      | COS                                                                                                                                 | 2017          | **FROZEN**, submissions off, content retained                                                           | **1,649**                                               | OSF API [API]                              |
+| ↳ Crossref                           | prefix `10.31223` (CDL)                            | —                                                                                                                                   | —             | —                                                                                                       | **8,171**                                               | Crossref [API]                             |
+| **ESS Open Archive** (ex-**ESSOAr**) | `essopenarchive.org` (`essoar.org` redirects here) | **AGU + Wiley**, on **Authorea** infrastructure                                                                                     | 2018          | **ALIVE** — but **HTTP 403 on all five UAs**                                                            | **≈23,000–27,000** (estimate, see §4)                   | Crossref [API] + [INF]                     |
+| **EcoEvoRxiv**                       | `ecoevorxiv.org`                                   | **California Digital Library**, Janeway — moved off OSF                                                                             | 2018          | **ALIVE**, submissions open                                                                             | **3,604** live                                          | operator's own listing [WEB]               |
+| ↳ legacy on OSF                      | `osf.io/preprints/ecoevorxiv`                      | COS                                                                                                                                 | 2018          | **FROZEN**, submissions off                                                                             | **909**                                                 | OSF API [API]                              |
+| **PaleorXiv**                        | `paleorxiv.org` → `osf.io/preprints/paleorxiv`     | COS                                                                                                                                 | 2017          | **ALIVE — submissions OPEN.** _Not frozen; see §6_                                                      | **282**                                                 | OSF API [API]                              |
+| **MarXiv**                           | `osf.io/preprints/marxiv`                          | COS                                                                                                                                 | 2017–2020     | **CLOSED**, content retained                                                                            | **454**                                                 | OSF API [API]                              |
+| ↳ own domain                         | `marxiv.org`                                       | —                                                                                                                                   | —             | **DEAD** — TCP connection refused, port 443                                                             | —                                                       | probe [WEB]                                |
+| **NutriXiv**                         | `osf.io/preprints/nutrixiv`                        | COS                                                                                                                                 | 2018          | **CLOSED**, content retained                                                                            | **85**                                                  | OSF API [API]                              |
+| ↳ own domain                         | `nutrixiv.org`                                     | —                                                                                                                                   | —             | **DEAD** — DNS NXDOMAIN, all five UAs                                                                   | —                                                       | probe [WEB]                                |
+| **SportRxiv**                        | `sportrxiv.org`                                    | **STORK** (Society for Transparency, Openness and Replication in Kinesiology); DOIs registered via **University of Ottawa Library** | 2017          | **ALIVE** on **Open Preprint Systems 3.3.0.22**                                                         | **761**                                                 | OAI `completeListSize` [API]               |
+| ↳ legacy on OSF                      | `osf.io/preprints/sportrxiv`                       | COS                                                                                                                                 | 2017          | **CLOSED 2021-08-27**, content retained                                                                 | **377**                                                 | OSF API [API] [DOC]                        |
+| **FocUS Archive**                    | `osf.io/preprints/focusarchive`                    | **Focused Ultrasound Foundation**                                                                                                   | 2018          | **ALIVE**, submissions open, pre-moderation                                                             | **84**                                                  | OSF API [API]                              |
+| **Eyexiv**                           | `eyexiv.org`, `.com`, `.net`, `.io`                | International Virtual Ophthalmic Research Center (S3)                                                                               | 2022 (S3)     | **DEAD or NEVER-RESOLVING** — DNS NXDOMAIN on every domain tried, all five UAs; **not an OSF provider** | **[NOT-VERIFIED]**                                      | —                                          |
+| **mp_arc**                           | `web.ma.utexas.edu/mp_arc/`                        | **UT Austin** (with Università Roma Tre, Universitat de Barcelona) (S3)                                                             | **July 1991** | **FROZEN Dec 2023 — fully served, full text intact**                                                    | **6,152**                                               | counted from operator's year indices [API] |
+| **Frenxiv**                          | `osf.io/preprints/frenxiv`                         | COS                                                                                                                                 | 2018–2022     | **CLOSED**, content retained                                                                            | **128**                                                 | OSF API [API]                              |
+| ↳ own domain                         | `frenxiv.org`                                      | —                                                                                                                                   | 2018          | **ZOMBIE** — HTTP 200, but frozen at Oct 2020 with a stale maintenance banner                           | not verified                                            | probe [WEB]                                |
+| **WikiJournal Preprints**            | `en.wikiversity.org/wiki/WikiJournal_Preprints`    | **WikiJournal User Group** on Wikiversity (**MediaWiki**)                                                                           | 2017 (S3)     | **ALIVE**                                                                                               | **421 pages** under the `WikiJournal Preprints/` prefix | MediaWiki API [API]                        |
 
 **Conflicts recorded, not resolved.** Wikipedia's buckets (S3) give mp_arc `>10,000` against
 my measured **6,152**; EarthArXiv `>1,000` against **7,525**; ESSOAr `>1,000`; SportRxiv,
@@ -69,10 +70,10 @@ measured figure is stated with its method and Wikipedia's bucket is recorded alo
 
 **(a) "Moved off OSF" is now the dominant life-cycle event, and it works.** EarthArXiv and
 EcoEvoRxiv both migrated to **Janeway at the California Digital Library**, and both did it
-*correctly*: the OSF record still exists, the vanity domain resolves to the new host, and the
+_correctly_: the OSF record still exists, the vanity domain resolves to the new host, and the
 operator's own OSF description explains the move and promises DOI redirection. EarthArXiv's:
-*"EarthArXiv.org is now hosted by the California Digital Library (CDL). The EarthArXiv.org
-URL now redirects to the CDL Janeway platform. **All article DOIs will redirect to CDL**"*
+_"EarthArXiv.org is now hosted by the California Digital Library (CDL). The EarthArXiv.org
+URL now redirects to the CDL Janeway platform. **All article DOIs will redirect to CDL**"_
 (S2) [DOC]. EcoEvoRxiv's is near-identical. **This is the reference example of a
 well-executed repository migration** — contrast the vanity-domain losses documented in
 [social-sciences-and-humanities.md](social-sciences-and-humanities.md) and
@@ -106,7 +107,7 @@ The migration is verifiable from the machine interface rather than from press re
 `repositoryName: EarthArXiv`, `adminEmail: no-reply@escholarship.org`, `earliestDatestamp:
 2017-10-23T14:36:42Z`, and a `toolkit` block naming **Janeway 1.8.0**, Birkbeck, and
 `http://janeway.systems/` (S4) [API]. The `escholarship.org` admin address and the site
-footer — *"Powered by the California Digital Library and Janeway"* — establish the host [WEB].
+footer — _"Powered by the California Digital Library and Janeway"_ — establish the host [WEB].
 The earliestDatestamp independently confirms the 2017 launch.
 
 **Counts, three of them, all different and all defensible:** 7,525 on the live site,
@@ -116,8 +117,8 @@ Crossref prefix `10.31223` (which mixes native `10.31223/X5…` DOIs with migrat
 withdrawn and superseded deposits.
 
 **Computing content: negligible**, though remote-sensing, geospatial ML and
-methane-detection work appears — the live front page on 2026-09-02 led with *"Intelligent
-National Map: A Vision for Distributed and Agentic Geospatial Intelligence"* and satellite
+methane-detection work appears — the live front page on 2026-09-02 led with _"Intelligent
+National Map: A Vision for Distributed and Agentic Geospatial Intelligence"_ and satellite
 methane quantification [WEB].
 
 ## 4. ESS Open Archive (formerly ESSOAr)
@@ -125,7 +126,7 @@ methane quantification [WEB].
 - `essopenarchive.org` · **American Geophysical Union + Wiley** · 2018 · **ALIVE** ·
   **≈23,000–27,000 records (estimate)** [API] [INF]
 
-Earth and space science preprints *and conference posters* — the poster mandate is unusual
+Earth and space science preprints _and conference posters_ — the poster mandate is unusual
 and makes it the main durable home for AGU meeting material.
 
 **It runs on Authorea infrastructure**, and Authorea is Wiley-owned. A sibling record covers
@@ -162,9 +163,9 @@ count. **[NOT-VERIFIED]:** the operator's own published total.
   **3,604 preprints** [WEB]
 
 Ecology, evolution and conservation. Same story as EarthArXiv and executed the same way: the
-OSF description reads *"Submissions are currently suspended. EcoEvoRXiv.org is moving to the
+OSF description reads _"Submissions are currently suspended. EcoEvoRXiv.org is moving to the
 Janeway platform hosted by the California Digital Library (CDL) … All article DOIs will
-redirect"* (S2) [DOC]. Live site: 3,604; frozen OSF provider: 909; CDL Crossref prefix
+redirect"_ (S2) [DOC]. Live site: 3,604; frozen OSF provider: 909; CDL Crossref prefix
 `10.32942`: 3,675 (S5) [API]. The near-agreement between the live count and the Crossref
 count (a 2% gap) is a good sign — the migration carried the DOIs across.
 
@@ -177,9 +178,9 @@ count (a 2% gap) is a good sign — the migration carried the DOIs across.
 
 **Correction to the working assumption.** PaleorXiv was expected to be frozen. It is not:
 the OSF provider record on 2026-09-02 reports `allow_submissions: true` and
-`reviews_workflow: pre-moderation`, with the plain description *"A preprint archive for
-Paleontology"* — **no closure notice** (S2) [API] [DOC]. Compare the four servers in this
-file that *do* carry one (MarXiv, NutriXiv, SportRxiv, Frenxiv); the text is boilerplate and
+`reviews_workflow: pre-moderation`, with the plain description _"A preprint archive for
+Paleontology"_ — **no closure notice** (S2) [API] [DOC]. Compare the four servers in this
+file that _do_ carry one (MarXiv, NutriXiv, SportRxiv, Frenxiv); the text is boilerplate and
 its absence is meaningful. `paleorxiv.org` redirects correctly to OSF.
 
 It is small and slow-moving, but open. **Computing content: none.**
@@ -189,8 +190,8 @@ It is small and slow-moving, but open. **Computing content: none.**
 - `osf.io/preprints/marxiv` · COS · **2017–2020, CLOSED** · **454 preprints retained** [API]
 
 Ocean and marine-climate science. The operator's closure notice is unusually explicit about
-preservation: *"Submissions for Marxiv are now closed. **Existing preprints will be
-maintained by COS as part of the long-term data preservation plan.**"* (S2) [DOC] — and the
+preservation: _"Submissions for Marxiv are now closed. **Existing preprints will be
+maintained by COS as part of the long-term data preservation plan.**"_ (S2) [DOC] — and the
 API confirms all 454 are still served, six years on.
 
 `marxiv.org` **refuses TCP connections on port 443** under all five user-agents [WEB]. This
@@ -203,9 +204,9 @@ misleading is served. Cite the OSF DOI. See
 - `osf.io/preprints/nutrixiv` · COS · 2018 · **CLOSED** · **85 preprints retained** [API]
 
 Nutritional sciences, and the smallest server documented in this directory. Standard COS
-closure notice: *"NutriXiv is no longer able to accept new submissions. Existing content in
+closure notice: _"NutriXiv is no longer able to accept new submissions. Existing content in
 this repository will remain accessible as part of COS's ongoing commitment to Open
-Science."* (S2) [DOC]. `nutrixiv.org` is **DNS NXDOMAIN** on all five UAs [WEB].
+Science."_ (S2) [DOC]. `nutrixiv.org` is **DNS NXDOMAIN** on all five UAs [WEB].
 
 Worth one line of reflection: 85 records is below the threshold at which a repository is
 doing anything a general server would not do better. The COS closure programme was, in
@@ -219,9 +220,9 @@ substance, a rational consolidation.
 Sport, exercise, performance and health research, and the one server here that migrated
 **off OSF onto self-hosted PKP software** and made it work.
 
-- **Exact migration date, first-party.** The frozen OSF provider says: *"SportRxiv is no
+- **Exact migration date, first-party.** The frozen OSF provider says: _"SportRxiv is no
   longer accepting submissions as of **8/27/2021**, and all new submissions can be posted to
-  the new platform SportRxiv OPS (sportrxiv.org)"* (S2) [DOC]. 377 legacy records remain on
+  the new platform SportRxiv OPS (sportrxiv.org)"_ (S2) [DOC]. 377 legacy records remain on
   OSF.
 - **Software and size.** The front page declares `generator: Open Preprint Systems 3.3.0.22`
   (PKP's preprint variant of OJS). OAI-PMH at `sportrxiv.org/index.php/server/oai` reports
@@ -233,13 +234,13 @@ Sport, exercise, performance and health research, and the one server here that m
   `Submitted 2026-09-01 · Posted 2026-09-01`, DOIs `10.51224/SportRxiv.1053` and `.1052`
   [WEB] — same-day posting on the day of this survey.
 - **DOI ownership is a small puzzle worth recording.** Prefix `10.51224` is registered to
-  *"Society for Transparency, Openness, and Replication in Kinesiology"* and holds **779**
+  _"Society for Transparency, Openness, and Replication in Kinesiology"_ and holds **779**
   works, but sampled records report `publisher: University of Ottawa Library` with DOIs in
   the older `10.51224/srxiv.NNN` form, while the live site mints `10.51224/SportRxiv.NNNN`
   (S5) [API]. Two DOI generations under one prefix, with library hosting behind it. **The
   exact hosting arrangement with uOttawa Library: [NOT-VERIFIED].**
 
-**Computing content: none.** But as a *systems* case study SportRxiv is the positive control
+**Computing content: none.** But as a _systems_ case study SportRxiv is the positive control
 for §2(b): a small community that moved to its own infrastructure, kept the DOIs, kept the
 old records readable, ran OAI-PMH, and is still posting five years later.
 
@@ -255,17 +256,17 @@ thermometry for closed-loop targeting, cavitation-detection receivers, and — t
 systems reader will recognise — hard real-time control loops with patient-safety interlocks.
 Papers here are as likely to be about array calibration and beamforming as about biology.
 
-The provider is unusually well-specified for its size. The OSF description reads: *"Focus
+The provider is unusually well-specified for its size. The OSF description reads: _"Focus
 Archive is an OSF-hosted preprint space for rapid sharing of reports, data, notes, and
-methods from **Focused Ultrasound Foundation (FUSF) funded projects**"*, and links a
-first-party policy document, *Focus Archive Publication Policies 2025*, at
+methods from **Focused Ultrasound Foundation (FUSF) funded projects**"_, and links a
+first-party policy document, _Focus Archive Publication Policies 2025_, at
 `https://cdn.fusfoundation.org/2025/11/20165255/Focus-Archive-Publication-Policies-2025.pdf`;
 the advisory board is named as **Frederic Padilla** and **Joe Killroy** (S2) [DOC].
 
 **Read the scope restriction carefully before citing.** This is a **funder's** archive for
 **its own grantees' outputs**, including "reports, data, notes, and methods" — i.e. grey
 literature, not just preprints. A deposit here is evidence that FUSF funded the work and a
-moderator passed it; it is not evidence of peer review, and the corpus is *not* a
+moderator passed it; it is not evidence of peer review, and the corpus is _not_ a
 representative sample of the focused-ultrasound literature. At 84 records it is browsable in
 full, which is the right way to use it.
 
@@ -277,9 +278,9 @@ operator's own metadata but did not retrieve and read the document.
 - `eyexiv.org` / `.com` / `.net` / `.io` · **all DNS NXDOMAIN** on all five UAs, 2026-09-02 ·
   **status: unreachable** · **count [NOT-VERIFIED]**
 
-Vision science — ophthalmology, optometry. Wikipedia describes it as *"The Eye Open
+Vision science — ophthalmology, optometry. Wikipedia describes it as _"The Eye Open
 Repository, Preprints founded by Dr. F. Heidary for ophthalmology, optometry, and vision
-science"*, bucket `>100`, launched **2022**, operator **International Virtual Ophthalmic
+science"_, bucket `>100`, launched **2022**, operator **International Virtual Ophthalmic
 Research Center** (S3) [COM].
 
 **Everything I could probe failed.** Four TLDs, five user-agents each: NXDOMAIN throughout.
@@ -304,11 +305,11 @@ was in **July 1991**.
 
 **Its own front page states the fate, unambiguously** (retrieved 2026-09-02) (S7) [DOC]:
 
-> *"mp_arc is an electronic archive for research papers in Mathematical Physics and related
+> _"mp_arc is an electronic archive for research papers in Mathematical Physics and related
 > areas. It **accepted and posted preprints from July 1991 until December 2023**. Those
 > preprints will **stay posted here indefinitely**. But no new submissions will be
 > processed. At this point in time, there are enough alternative ways to disseminate
-> preprints."*
+> preprints."_
 
 That is the healthiest shutdown notice in this entire directory: a stated span, a stated
 preservation commitment, and a stated reason. Compare the servers that simply stopped
@@ -316,15 +317,15 @@ answering.
 
 **Is the content still served? Yes — verified end to end.**
 
-| Probe (2026-09-02) | Result |
-|---|---|
-| `web.ma.utexas.edu/mp_arc/` | HTTP 200, `Server: Apache/2.4.58 (Ubuntu)` — a **current, maintained** OS release [API] |
-| Year index `index-91.html` … `index-23.html` | all 200; **33 index files, 1991–2023** [API] |
-| Record CGI `mp_arc-bin/mpa?yn=91-1` | 200 — Koch & Wittwer, *"On the Renormalization Group Transformation for Scalar Hierarchical Models"*, Jul 10 1991 [API] |
-| Oldest full text `mp_arc/c/91/91-1.ps.gz` | **200, 120,018 bytes, `application/postscript`.** `file` reports *gzip compressed data, last modified **Sat Apr 26 1997**, original size 426,991* [API] |
-| Newest full text `mp_arc/c/23/23-1.pdf` | **200, 351,086 bytes, valid PDF 1.5, 6 pages** [API] |
-| **Negative control** `mp_arc-bin/mpa?yn=99-99999` | HTTP **200** but 174 bytes: *"Found no abstract for 99-99999."* — a 200 does **not** mean a record exists |
-| **Negative control** `mp_arc/index-77.html` | HTTP **404**, 280 bytes — static paths do 404 correctly |
+| Probe (2026-09-02)                                | Result                                                                                                                                                  |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `web.ma.utexas.edu/mp_arc/`                       | HTTP 200, `Server: Apache/2.4.58 (Ubuntu)` — a **current, maintained** OS release [API]                                                                 |
+| Year index `index-91.html` … `index-23.html`      | all 200; **33 index files, 1991–2023** [API]                                                                                                            |
+| Record CGI `mp_arc-bin/mpa?yn=91-1`               | 200 — Koch & Wittwer, _"On the Renormalization Group Transformation for Scalar Hierarchical Models"_, Jul 10 1991 [API]                                 |
+| Oldest full text `mp_arc/c/91/91-1.ps.gz`         | **200, 120,018 bytes, `application/postscript`.** `file` reports _gzip compressed data, last modified **Sat Apr 26 1997**, original size 426,991_ [API] |
+| Newest full text `mp_arc/c/23/23-1.pdf`           | **200, 351,086 bytes, valid PDF 1.5, 6 pages** [API]                                                                                                    |
+| **Negative control** `mp_arc-bin/mpa?yn=99-99999` | HTTP **200** but 174 bytes: _"Found no abstract for 99-99999."_ — a 200 does **not** mean a record exists                                               |
+| **Negative control** `mp_arc/index-77.html`       | HTTP **404**, 280 bytes — static paths do 404 correctly                                                                                                 |
 
 **The gzip mtime is the detail to take away.** The bytes of mp_arc's first paper were last
 written in **April 1997** and are still being served, unaltered, in **2026** — 29 years of
@@ -361,24 +362,24 @@ university department, not a contract with Portico or CLOCKSS.
 - `frenxiv.org` · **ZOMBIE — HTTP 200, frozen at October 2020**
 
 The French multidisciplinary server, founded by Khaled Moustafa. Closed on OSF with the
-standard notice: *"Frenxiv is no longer able to accept new submissions. Existing content in
+standard notice: _"Frenxiv is no longer able to accept new submissions. Existing content in
 this repository will remain accessible as part of COS's ongoing commitment to Open
-Science."* (S2) [DOC].
+Science."_ (S2) [DOC].
 
 **The interesting artefact is the second, non-OSF instance.** `frenxiv.org` returns HTTP 200
-with a 44,186-byte page titled *"Frenxiv Papers"*, with working navigation, a subject
+with a 44,186-byte page titled _"Frenxiv Papers"_, with working navigation, a subject
 browse, and a steering committee listing Björn Brembs, Sophien Kamoun, Mario Pagliaro and
 others. It looks alive. It is not:
 
-- It displays a stuck banner reading *"Notice: The site will undergo maintenance between
+- It displays a stuck banner reading _"Notice: The site will undergo maintenance between
   **Oct 28, 2020** 9:19 AM and Oct 28, 2020 9:19 AM (+0000 UTC). Thank you for your
-  patience."* — a zero-length maintenance window from six years ago, still rendering [WEB].
-- The footer reads *"Copyright © **2011-2020**"* [WEB].
+  patience."_ — a zero-length maintenance window from six years ago, still rendering [WEB].
+- The footer reads _"Copyright © **2011-2020**"_ [WEB].
 
 **This is the most deceptive failure state observed in this survey**: a fully-rendering,
 professional-looking repository front end that has been frozen for six years and gives a
 casual reader no reason to doubt it. A dead site that refuses connections (MarXiv) is
-*safer* than one that renders. **Check the copyright year and the newest item date before
+_safer_ than one that renders. **Check the copyright year and the newest item date before
 trusting any small repository's front page.**
 
 ## 14. WikiJournal Preprints
@@ -390,11 +391,11 @@ The structurally strangest entry in this directory: preprints as **MediaWiki pag
 English Wikiversity, not as PDFs in a repository. Each submission is a wiki page under
 `WikiJournal Preprints/<Title>`, edited, versioned and discussed with the same machinery as
 a Wikipedia article, then routed through public peer review into one of the WikiJournals
-(*Medicine*, *Science*, *Humanities*, *PPB*).
+(_Medicine_, _Science_, _Humanities_, _PPB_).
 
-The self-description on 2026-09-02: *"WikiJournal is an emerging publishing house
+The self-description on 2026-09-02: _"WikiJournal is an emerging publishing house
 specialized in running **open-access, free-to-publish, Wikipedia-integrated** academic
-journals"*, with the banner *"Open access • Publication charge free • Public peer review"*
+journals"_, with the banner _"Open access • Publication charge free • Public peer review"_
 (S8) [WEB].
 
 **The Wikipedia-integration angle is the point.** The model is that a reviewed WikiJournal
@@ -405,7 +406,7 @@ literature ignores Wikipedia.
 
 **Count method:** `https://en.wikiversity.org/w/api.php?action=query&list=allpages&
 apprefix=WikiJournal_Preprints/&aplimit=500&format=json` returned **421 pages** with no
-continuation token (S8) [API]. This counts *pages*, including drafts and a
+continuation token (S8) [API]. This counts _pages_, including drafts and a
 `preload draft` template — treat it as an upper bound on genuine submissions.
 
 **Durability profile — quietly excellent.** WikiJournal Preprints inherits **Wikimedia
@@ -437,15 +438,15 @@ multidisciplinary (the 421 pages include mathematics, physics and phonology titl
 
 ## 16. Access, APIs and bulk retrieval — summary
 
-| Server | Machine interface | Works from scripts? |
-|---|---|---|
-| OSF-hosted (PaleorXiv, MarXiv, NutriXiv, FocUS, Frenxiv, legacy EarthArXiv/EcoEvoRxiv/SportRxiv) | `api.osf.io/v2/` JSON:API | **Yes**, no key. URL-encode `filter%5Bprovider%5D=` |
-| EarthArXiv, EcoEvoRxiv | **OAI-PMH** at `/api/oai` (Janeway 1.8.0) | **Yes**, plain `curl` |
-| SportRxiv | **OAI-PMH** at `/index.php/server/oai` (OPS 3.3.0.22), gives `completeListSize` | **Yes**, plain `curl` |
-| ESS Open Archive | none reachable — site 403s on all five UAs | **No.** Use **Crossref** (`prefix:10.22541`, `prefix:10.1002`) |
-| mp_arc | none — but fully predictable static paths | **Yes**, trivially |
-| WikiJournal Preprints | **MediaWiki API** `en.wikiversity.org/w/api.php` + Wikimedia dumps | **Yes**, excellent |
-| Eyexiv | — | **No** — does not resolve |
+| Server                                                                                           | Machine interface                                                               | Works from scripts?                                            |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| OSF-hosted (PaleorXiv, MarXiv, NutriXiv, FocUS, Frenxiv, legacy EarthArXiv/EcoEvoRxiv/SportRxiv) | `api.osf.io/v2/` JSON:API                                                       | **Yes**, no key. URL-encode `filter%5Bprovider%5D=`            |
+| EarthArXiv, EcoEvoRxiv                                                                           | **OAI-PMH** at `/api/oai` (Janeway 1.8.0)                                       | **Yes**, plain `curl`                                          |
+| SportRxiv                                                                                        | **OAI-PMH** at `/index.php/server/oai` (OPS 3.3.0.22), gives `completeListSize` | **Yes**, plain `curl`                                          |
+| ESS Open Archive                                                                                 | none reachable — site 403s on all five UAs                                      | **No.** Use **Crossref** (`prefix:10.22541`, `prefix:10.1002`) |
+| mp_arc                                                                                           | none — but fully predictable static paths                                       | **Yes**, trivially                                             |
+| WikiJournal Preprints                                                                            | **MediaWiki API** `en.wikiversity.org/w/api.php` + Wikimedia dumps              | **Yes**, excellent                                             |
+| Eyexiv                                                                                           | —                                                                               | **No** — does not resolve                                      |
 
 **Negative controls used:** `osf.io/preprints/eyexiv/` → HTTP 200 / 4,207 B for a
 non-existent provider; `filter[provider]=bogusprovider12345` → `total: 0`;
@@ -463,7 +464,7 @@ non-existent provider; `filter[provider]=bogusprovider12345` → `total: 0`;
   count, and the verbatim closure/migration notices for MarXiv, NutriXiv, Frenxiv,
   SportRxiv, EarthArXiv, EcoEvoRxiv, plus the FocUS Archive description, policy-PDF URL and
   advisory board. [API] [DOC]
-- **S3** — Wikipedia, *List of preprint repositories*.
+- **S3** — Wikipedia, _List of preprint repositories_.
   `https://en.wikipedia.org/wiki/List_of_preprint_repositories` · retrieved 2026-09-02 ·
   launch years, operators, size buckets. Used only where no first-party source existed, and
   always flagged. [COM]

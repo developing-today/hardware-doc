@@ -10,20 +10,20 @@ covers the five v1.1-specific images and one acquisition finding worth recording
 
 ## What is retained
 
-| # | File | Source | Format |
-|---|---|---|---|
-| 1 | `img-dff307df-….webp` | `static-cdn.m5stack.com` — the **only** image the v1.1 documentation page references that the v1.0 page does not | WebP |
-| 2–5 | `shop-{1,4,6,9}_….jpg` | `cdn.shopify.com`, from the v1.1 shop listing | **JPEG** |
+| #   | File                   | Source                                                                                                           | Format   |
+| --- | ---------------------- | ---------------------------------------------------------------------------------------------------------------- | -------- |
+| 1   | `img-dff307df-….webp`  | `static-cdn.m5stack.com` — the **only** image the v1.1 documentation page references that the v1.0 page does not | WebP     |
+| 2–5 | `shop-{1,4,6,9}_….jpg` | `cdn.shopify.com`, from the v1.1 shop listing                                                                    | **JPEG** |
 
-| Field | Value |
-|---|---|
-| Creator / rightsholder | **M5Stack Technology Co., Ltd** — corporate product photography, no individual credited |
-| Retrieved | 2026-09-04, all HTTP 200 |
-| Published/updated | **unknown** — no `Last-Modified` in the captured responses |
-| Licence | **unknown.** No statement on either page; footer asserts `Copyright © M5Stack Technology Co., Ltd. All rights reserved.` |
-| Redistribution status | `unknown` |
-| Disposition | `repository`, **unstaged pending user review** |
-| Modifications to bytes | **none** |
+| Field                  | Value                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Creator / rightsholder | **M5Stack Technology Co., Ltd** — corporate product photography, no individual credited                                   |
+| Retrieved              | 2026-09-04, all HTTP 200                                                                                                  |
+| Published/updated      | **unknown** — no `Last-Modified` in the captured responses                                                                |
+| Licence                | **unknown.** No statement on either page; footer asserts `Copyright © M5Stack Technology Co., Ltd. All rights reserved.` |
+| Redistribution status  | `unknown`                                                                                                                 |
+| Disposition            | `repository`, **unstaged pending user review**                                                                            |
+| Modifications to bytes | **none**                                                                                                                  |
 
 ## ⚠ Acquisition finding: Shopify serves JPEG under `.webp` URLs
 
@@ -40,8 +40,8 @@ The magic-byte check caught it. The files were **renamed locally to `.jpg`** so 
 matches the content; the bytes are unmodified and the canonical URL is recorded exactly as
 served, with a `format_mismatch_note` on each manifest record.
 
-This is precisely the failure the research method warns about — *never save a file under an
-extension that misdescribes its content* — and it is worth knowing for any future M5Stack (or
+This is precisely the failure the research method warns about — _never save a file under an
+extension that misdescribes its content_ — and it is worth knowing for any future M5Stack (or
 Shopify) image acquisition: **validate by magic bytes, not by URL suffix.** Recorded in
 [`../../../vendors/m5stack/README.md`](../../../vendors/m5stack/README.md) as a durable vendor
 trap.
@@ -60,25 +60,25 @@ record.
 
 Searched and **not found**:
 
-| Wanted | Found |
-|---|---|
-| A v1.1 PCB photograph | **none** |
-| A v1.1 teardown at any stage | **none** |
-| A **side-by-side v1.0 / v1.1 comparison** photograph | **none** |
+| Wanted                                                          | Found    |
+| --------------------------------------------------------------- | -------- |
+| A v1.1 PCB photograph                                           | **none** |
+| A v1.1 teardown at any stage                                    | **none** |
+| A **side-by-side v1.0 / v1.1 comparison** photograph            | **none** |
 | A photograph showing a Stamp-S3A soldered to a DinMeter carrier | **none** |
-| A readable shot of the Stamp-S3A's `U4` marking | **none** |
+| A readable shot of the Stamp-S3A's `U4` marking                 | **none** |
 
 That last one matters: a photograph of `U4`'s top marking is one of only two realistic ways to
 identify the Stamp-S3A's regulator
 ([`components/unidentified/m5stack-stamp-s3a/dcdc-u4`](../../../components/unidentified/m5stack-stamp-s3a/dcdc-u4/README.md)),
 and a v1.0/v1.1 board comparison is the **only** way to test whether the carrier really is
-unchanged — the published assets being byte-identical proves only that the *documentation* is
+unchanged — the published assets being byte-identical proves only that the _documentation_ is
 ([`gaps-and-conflicts.md`](gaps-and-conflicts.md) V2).
 
 ## Related images held elsewhere
 
-| Image | Where | Note |
-|---|---|---|
+| Image                                                             | Where                                                                                                                | Note                                                                                                                                 |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Stamp-S3A official pin map (`S007-V033_PinMap_01.jpg`, 693 286 B) | [`components/m5stack/stamp-s3a/artifacts/`](../../../components/m5stack/stamp-s3a/artifacts/S007-V033_PinMap_01.jpg) | **Not OCR'd.** Reading it would settle the rear-FPC numbering question in [`stamp-s3-to-s3a-delta.md` §6b](stamp-s3-to-s3a-delta.md) |
-| Stamp-S3 official pin map (`S007_PinMap_01.jpg`) | [`components/m5stack/stamp-s3/artifacts/`](../../../components/m5stack/stamp-s3/artifacts/S007_PinMap_01.jpg) | the comparison baseline |
-| 10 × DinMeter product photography | [`../dinmeter/media/`](../dinmeter/media/) | applies to both revisions |
+| Stamp-S3 official pin map (`S007_PinMap_01.jpg`)                  | [`components/m5stack/stamp-s3/artifacts/`](../../../components/m5stack/stamp-s3/artifacts/S007_PinMap_01.jpg)        | the comparison baseline                                                                                                              |
+| 10 × DinMeter product photography                                 | [`../dinmeter/media/`](../dinmeter/media/)                                                                           | applies to both revisions                                                                                                            |

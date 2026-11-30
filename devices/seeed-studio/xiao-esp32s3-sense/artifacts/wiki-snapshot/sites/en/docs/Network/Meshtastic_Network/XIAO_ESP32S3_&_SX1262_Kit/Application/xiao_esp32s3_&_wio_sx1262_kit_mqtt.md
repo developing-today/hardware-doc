@@ -8,8 +8,8 @@ sidebar_position: 1
 last_update:
   date: 3/4/2026
   author: Michelle Huang
-createdAt: '2026-02-28'
-updatedAt: '2026-07-31'
+createdAt: "2026-02-28"
+updatedAt: "2026-07-31"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_&_wio_sx1262_kit_mqtt/
 ---
 
@@ -63,7 +63,7 @@ If you want to connect the battery for XIAO, we recommend you to purchase qualif
 
 ### Connected to SX-1262
 
-The SX-1262 can be connected to the Xiao ESP32-S3 via the B2B interface. The SX-1262 uses SPI to  communicate with Xiao ESP32-S3.
+The SX-1262 can be connected to the Xiao ESP32-S3 via the B2B interface. The SX-1262 uses SPI to communicate with Xiao ESP32-S3.
 :::warning
 The compatible SX-1262 can only be bought within the kit.
 :::
@@ -108,6 +108,7 @@ open the Meshtastic Android app and connect to your device via Bluetooth. The de
 <TabItem value="pypi" label="Android">
 
 **1. LoRa Configuration**
+
 - change the region from UNSET to your country/region (e.g., EU868 for Europe, US for USA, etc.).
 - Choose `OK to MQTT`
 - Click Send
@@ -126,14 +127,12 @@ open the Meshtastic Android app and connect to your device via Bluetooth. The de
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MQTTSetting.jpg" style={{width:350, height:'auto'}}/></div>
 
-
 **3. Chanel Configuration**
 
 - open `Uplink enabled` and `Downlink enabled` for your primary chanel
 - Click Send
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/UPLINKDOWNLINK.jpg" style={{width:350, height:'auto'}}/></div>
-
 
 **4. Network Configuration**
 
@@ -156,6 +155,7 @@ Now your device can not be connected via Bluetooth. But you can connect via Netw
 <TabItem value="sou" label="IOS">
 
 **1. LoRa Configuration**
+
 - change the region from UNSET to your country/region (e.g., EU868 for Europe, US for USA, etc.).
 - Choose `OK to MQTT`
 - Click Send
@@ -174,14 +174,12 @@ Now your device can not be connected via Bluetooth. But you can connect via Netw
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/IOSMQTTSetting.png" style={{width:350, height:'auto'}}/></div>
 
-
 **3. Chanel Configuration**
 
 - open `Uplink enabled` and `Downlink enabled` for your primary chanel
 - Click Send
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/IOSMQTTChanel.png" style={{width:350, height:'auto'}}/></div>
-
 
 **4. Network Configuration**
 

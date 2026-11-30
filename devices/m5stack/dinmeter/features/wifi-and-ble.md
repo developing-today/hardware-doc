@@ -9,21 +9,21 @@
 
 ## What the radio is
 
-| Property | Value | Evidence |
-|---|---|---|
-| SoC | ESP32-S3FN8 | vendor spec row |
-| Wi-Fi | **2.4 GHz 802.11 b/g/n only** — no 5 GHz, no Wi-Fi 6 | vendor spec row + ESP32-S3 datasheet |
-| Bluetooth | **BLE 5 only.** The ESP32-S3 has **no Bluetooth Classic (BR/EDR)** — silicon-level, unfixable in software | ESP32-S3 datasheet |
-| Antenna | on the **Stamp module**, "2.4 GHz 3D antenna", `ANT1` | Stamp product pages |
-| Antenna part | Stamp-S3: `PROANT440`. **Stamp-S3A: no part text on the schematic** | schematics |
-| External antenna connector | **none** | no connector designator on either sheet |
+| Property                   | Value                                                                                                     | Evidence                                |
+| -------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| SoC                        | ESP32-S3FN8                                                                                               | vendor spec row                         |
+| Wi-Fi                      | **2.4 GHz 802.11 b/g/n only** — no 5 GHz, no Wi-Fi 6                                                      | vendor spec row + ESP32-S3 datasheet    |
+| Bluetooth                  | **BLE 5 only.** The ESP32-S3 has **no Bluetooth Classic (BR/EDR)** — silicon-level, unfixable in software | ESP32-S3 datasheet                      |
+| Antenna                    | on the **Stamp module**, "2.4 GHz 3D antenna", `ANT1`                                                     | Stamp product pages                     |
+| Antenna part               | Stamp-S3: `PROANT440`. **Stamp-S3A: no part text on the schematic**                                       | schematics                              |
+| External antenna connector | **none**                                                                                                  | no connector designator on either sheet |
 
-**No A2DP, no HFP, no SPP, no Bluetooth media keys.** If you wanted a Bluetooth *audio* knob,
+**No A2DP, no HFP, no SPP, no Bluetooth media keys.** If you wanted a Bluetooth _audio_ knob,
 this is the wrong device — see
 [`../comparisons-and-recommendations.md`](../comparisons-and-recommendations.md) §2, where the
 Waveshare knob solves it by soldering a second SoC onto the board.
 
-BLE HID *is* possible and is what `tarmn3/m5dinmeter-ble-volume-knob` does.
+BLE HID _is_ possible and is what `tarmn3/m5dinmeter-ble-volume-knob` does.
 
 ## Arduino
 
@@ -41,6 +41,7 @@ void setup() {
     DinMeter.Display.print("Connected.");
 }
 ```
+
 Pattern taken from `M5DinMeter/examples/Basic/rtc/rtc.ino`, which is also the NTP example — see
 [`rtc-and-timekeeping.md`](rtc-and-timekeeping.md).
 
@@ -63,12 +64,12 @@ either product page; `FN8` has none in package; Bruce/Launcher explicitly does
 
 So you are sharing the ESP32-S3's internal SRAM between:
 
-| Consumer | Rough cost |
-|---|---|
-| Wi-Fi stack + lwIP | tens of KB, more with many sockets |
-| TLS session (mbedTLS) | **~20–50 KB per connection**, dominated by the record buffers |
-| BLE (NimBLE) | ~30–40 KB |
-| A full 135 × 240 × 16 bpp framebuffer | **64 800 B** |
+| Consumer                              | Rough cost                                                    |
+| ------------------------------------- | ------------------------------------------------------------- |
+| Wi-Fi stack + lwIP                    | tens of KB, more with many sockets                            |
+| TLS session (mbedTLS)                 | **~20–50 KB per connection**, dominated by the record buffers |
+| BLE (NimBLE)                          | ~30–40 KB                                                     |
+| A full 135 × 240 × 16 bpp framebuffer | **64 800 B**                                                  |
 
 Running Wi-Fi + TLS + BLE + a full-screen sprite simultaneously is where a PSRAM-less S3 gets
 uncomfortable. The mitigations are the usual ones: band buffers instead of a full framebuffer
@@ -87,10 +88,10 @@ cost of throughput and latency on both. Nothing about the DinMeter changes this.
 
 The DinMeter is designed to be **installed inside a metal panel or cabinet**, with only its
 53 × 30 mm face exposed through a 45 × 22.5 mm aperture. The antenna is on the Stamp module,
-*behind* the panel.
+_behind_ the panel.
 
 That is a materially worse RF environment than a desktop puck, and it is the one place where
-the Stamp-S3A's rebuilt antenna match might matter. M5Stack claims *"better signal reception"*
+the Stamp-S3A's rebuilt antenna match might matter. M5Stack claims _"better signal reception"_
 for the S3A with **no figure and no method**. Nothing here corroborates or refutes it.
 
 **If you are deploying into a steel cabinet, budget for testing the link margin.** There is no

@@ -4,28 +4,28 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original path | `scratch/market-and-certification/shopify/` |
-| Archived to | `archive/guides/markets/artifacts/vendor-product-catalogues-2026-09-11/` |
-| Size | **11,051,031 bytes** (10.5 MiB) |
-| File count | **6** |
-| Tree digest | `3b092fdc53abdae70fd71b155f5ac8b7f923ea7ddb02d43682145648ef296b54` |
-| Captured | **2026-09-11** |
+| Field         | Value                                                                    |
+| ------------- | ------------------------------------------------------------------------ |
+| Original path | `scratch/market-and-certification/shopify/`                              |
+| Archived to   | `archive/guides/markets/artifacts/vendor-product-catalogues-2026-09-11/` |
+| Size          | **11,051,031 bytes** (10.5 MiB)                                          |
+| File count    | **6**                                                                    |
+| Tree digest   | `3b092fdc53abdae70fd71b155f5ac8b7f923ea7ddb02d43682145648ef296b54`       |
+| Captured      | **2026-09-11**                                                           |
 
 Raw Shopify `/products.json` dumps plus the `extract.py` that read them:
 
-| File | Vendor | Products |
-|---|---|---:|
-| `shop.m5stack.com-products-p1..p3.json` | M5Stack | 664 |
-| `www.lilygo.cc-products-p1.json` | LilyGO | 214 |
-| `xteink.com-products-p1.json` | Xteink | 25 |
+| File                                    | Vendor  | Products |
+| --------------------------------------- | ------- | -------: |
+| `shop.m5stack.com-products-p1..p3.json` | M5Stack |      664 |
+| `www.lilygo.cc-products-p1.json`        | LilyGO  |      214 |
+| `xteink.com-products-p1.json`           | Xteink  |       25 |
 
 Directory index: [`archive/guides/markets/artifacts/README.md`](../../archive/guides/markets/artifacts/README.md).
 
 ## Why these were kept rather than treated as regenerable
 
-**`/products.json` has no historical endpoint.** It returns the catalogue *as of the request*. The
+**`/products.json` has no historical endpoint.** It returns the catalogue _as of the request_. The
 prices, `updated_at` timestamps, variant lists, stock flags — and the products that were listed on
 2026-09-11 and are not listed now — exist only in these six files.
 
@@ -40,11 +40,11 @@ They are the evidence behind:
 
 No marketplace, clone or used-market observation was obtainable from the host that ran this pass:
 
-| Attempted | Result |
-|---|---|
-| AliExpress, eBay, `m5stack.aliexpress.com` | bot wall or 403 |
-| Amazon search | HTTP 200 with **zero prices in the HTML** — a JS shell. A 200 is not a success |
-| Taobao, JD search | HTTP 200, SPA shell, 2.7–34 KB |
+| Attempted                                  | Result                                                                         |
+| ------------------------------------------ | ------------------------------------------------------------------------------ |
+| AliExpress, eBay, `m5stack.aliexpress.com` | bot wall or 403                                                                |
+| Amazon search                              | HTTP 200 with **zero prices in the HTML** — a JS shell. A 200 is not a success |
+| Taobao, JD search                          | HTTP 200, SPA shell, 2.7–34 KB                                                 |
 
 So pricing sourced from here is **official-store pricing only**. As of 2026-09-20, marketplace,
 clone and used-market pricing for these devices is not sourced from anywhere — see

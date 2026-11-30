@@ -20,14 +20,14 @@ rather than a search failure.** On 2026-09-04 a GitHub repository search
 ~200 inspected results returned **exactly one** relevant post — M5Stack's own launch
 announcement, with one comment; and **ESPHome, Tasmota and Meshtastic each returned zero**
 code-search hits. M5Stack's own forum could **not** be enumerated (its search API returns HTTP
-401 and its HTML search page is a JavaScript shell), so it is a *blocked* source rather than an
+401 and its HTML search page is a JavaScript shell), so it is a _blocked_ source rather than an
 empty one, and it is the largest single gap in this record.
 
 ## The three things worth knowing
 
 1. **`bmorcelli/Launcher` (★2054, MIT) is the only substantial third-party firmware.** The
    DinMeter is a first-class board target in its release CI and ships as
-   `Launcher-m5stack-dinmeter.bin` via M5Burner. Its board file is also an *independent*
+   `Launcher-m5stack-dinmeter.bin` via M5Burner. Its board file is also an _independent_
    corroboration of the display pins, the GRAM offsets, the battery-divider ratio and the
    absence of PSRAM — from an author with no reason to copy M5Stack's table wrongly.
 2. **The projects that exist are single-purpose instruments** — a ceramic-kiln PID controller, a
@@ -39,7 +39,7 @@ empty one, and it is the largest single gap in this record.
 
 ## Prevalence caveat
 
-"Almost no community" describes *public, indexed* activity on GitHub and Reddit on 2026-09-04.
+"Almost no community" describes _public, indexed_ activity on GitHub and Reddit on 2026-09-04.
 The vendor forum was inaccessible, and Chinese-language platforms (Bilibili, CSDN, Taobao Q&A)
 and video sources were **declared exclusions** and not searched. Do not read this as "nobody uses
 it" — read it as "there is no public scene to lean on when you get stuck."

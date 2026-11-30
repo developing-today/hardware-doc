@@ -6,19 +6,19 @@
 
 ## What was archived
 
-| File | Bytes (ZIP) | SHA-256 (of the ZIP) |
-|---|---:|---|
-| `xiao-esp32s3-sense-firmware-20240814.zip` | 9 520 580 | `d587641766c5e6f9f923eb689f532ab0b9626ee2ccbffaad472f9bdff7f1b001` |
-| `xiao-esp32s3-sense-firmware-legacy.zip` | 9 516 661 | `588fc34927522df30f6e54bbbc9f603834a90c4e8f8aaf255ee94b6cb4c1dd07` |
-| `xiao-esp32s3-firmware-20240814.zip` | 8 219 852 | `7e4cc51fca6e5b16393e3bc6ed9d929b8c7e36c8a3107b4750d7991312f3fd68` |
-| `xiao-esp32s3-firmware-legacy.zip` | 8 217 189 | `0383237f78e873dc7d7cd5d5ea559805ea3269b82ec2d62c9874526cf555ceda` |
+| File                                       | Bytes (ZIP) | SHA-256 (of the ZIP)                                               |
+| ------------------------------------------ | ----------: | ------------------------------------------------------------------ |
+| `xiao-esp32s3-sense-firmware-20240814.zip` |   9 520 580 | `d587641766c5e6f9f923eb689f532ab0b9626ee2ccbffaad472f9bdff7f1b001` |
+| `xiao-esp32s3-sense-firmware-legacy.zip`   |   9 516 661 | `588fc34927522df30f6e54bbbc9f603834a90c4e8f8aaf255ee94b6cb4c1dd07` |
+| `xiao-esp32s3-firmware-20240814.zip`       |   8 219 852 | `7e4cc51fca6e5b16393e3bc6ed9d929b8c7e36c8a3107b4750d7991312f3fd68` |
+| `xiao-esp32s3-firmware-legacy.zip`         |   8 217 189 | `0383237f78e873dc7d7cd5d5ea559805ea3269b82ec2d62c9874526cf555ceda` |
 
 Archive path: `archive/devices/seeed-studio/xiao-esp32s3-sense/artifacts/firmware/`
 
-> **The four ZIPs are four distinct files.** Note this does *not* contradict the finding below
-> that the 20240814 and legacy *binaries* are identical: the ZIP wrappers differ in the flasher
+> **The four ZIPs are four distinct files.** Note this does _not_ contradict the finding below
+> that the 20240814 and legacy _binaries_ are identical: the ZIP wrappers differ in the flasher
 > scripts and archive metadata around them, so the container hashes differ while the payload
-> does not. Verify a re-fetch against the ZIP hash; verify the *firmware* claim against the
+> does not. Verify a re-fetch against the ZIP hash; verify the _firmware_ claim against the
 > extracted `.bin` files.
 
 ## Reacquisition
@@ -31,14 +31,14 @@ curl -fsSL "$B/XIAO-ESP32S3-firmware-20240814.zip"       -o xiao-esp32s3-firmwar
 curl -fsSL "$B/XIAO-ESP32S3-firmware.zip"                -o xiao-esp32s3-firmware-legacy.zip
 ```
 
-Retrieved 2026-08-24. Linked from the wiki's *Resources → Factory Firmware* section.
+Retrieved 2026-08-24. Linked from the wiki's _Resources → Factory Firmware_ section.
 
 ## Independent sources
 
 Every `curl` above resolves to `files.seeedstudio.com`, so the commands are one hostname's
 lifetime from useless. Two independent ways to rediscover the links:
 
-- **Seeed wiki page** (separate host, *Resources → Factory Firmware*):  
+- **Seeed wiki page** (separate host, _Resources → Factory Firmware_):  
   <https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/>
 - **Wiki source on GitHub** — different infrastructure, and the markdown carries the download
   URLs verbatim, so they survive changes to the rendered wiki:  
@@ -47,7 +47,7 @@ lifetime from useless. Two independent ways to rediscover the links:
 
 > **Filenames carry date suffixes that drift.** The sibling schematic and 3D-model records cite
 > `..._260226.zip` where the wiki snapshot references `..._230327.zip` for the same designs. If a
-> firmware URL 404s, list the *Resources* section rather than assuming the artifact is gone, and
+> firmware URL 404s, list the _Resources_ section rather than assuming the artifact is gone, and
 > **match by SHA-256, not by filename** — the four hashes above are the identity, the names are not.
 
 ## What was extracted before archiving

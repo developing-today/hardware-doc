@@ -6,14 +6,14 @@
 
 ## Frameworks at a glance
 
-| Framework | Minimum for ADV | Board target | Notes |
-|---|---|---|---|
-| **Arduino** | `M5Cardputer` **1.1.1** + `M5Unified` + `M5GFX` + `IRremote` | `esp32-s3-devkitc-1` (vendor) or `m5stack-cardputer` | autodetect does the rest |
-| **PlatformIO** | `platform = espressif32@6.7.0` | as above | vendor profile below |
-| **ESP-IDF** | **5.4.2** (from the factory firmware's `sdkconfig.defaults` header) | `esp32s3` | factory firmware is IDF, not Arduino |
-| **UiFlow2** | live service | `cardputer-adv` | `/en/uiflow2/cardputer-adv/program` — a **different** path from the v1.x's `/uiflow2/cardputer/` |
-| **MicroPython** | via UiFlow2 firmware, or MicroHydra | — | see below |
-| **Rust** | `Kezii/Rust-M5Stack-Cardputer` (GPL-3.0) | — | community HAL |
+| Framework       | Minimum for ADV                                                     | Board target                                         | Notes                                                                                            |
+| --------------- | ------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Arduino**     | `M5Cardputer` **1.1.1** + `M5Unified` + `M5GFX` + `IRremote`        | `esp32-s3-devkitc-1` (vendor) or `m5stack-cardputer` | autodetect does the rest                                                                         |
+| **PlatformIO**  | `platform = espressif32@6.7.0`                                      | as above                                             | vendor profile below                                                                             |
+| **ESP-IDF**     | **5.4.2** (from the factory firmware's `sdkconfig.defaults` header) | `esp32s3`                                            | factory firmware is IDF, not Arduino                                                             |
+| **UiFlow2**     | live service                                                        | `cardputer-adv`                                      | `/en/uiflow2/cardputer-adv/program` — a **different** path from the v1.x's `/uiflow2/cardputer/` |
+| **MicroPython** | via UiFlow2 firmware, or MicroHydra                                 | —                                                    | see below                                                                                        |
+| **Rust**        | `Kezii/Rust-M5Stack-Cardputer` (GPL-3.0)                            | —                                                    | community HAL                                                                                    |
 
 ## 1. Arduino / PlatformIO
 
@@ -37,13 +37,13 @@ lib_deps =
 
 Notes, from reading the library at `f1392858`:
 
-* `library.json` declares `"version": "1.1.1"` and dependencies `M5Unified`, `M5GFX`,
+- `library.json` declares `"version": "1.1.1"` and dependencies `M5Unified`, `M5GFX`,
   `arduino-irremote/IRremote`. `library.properties` additionally lists `LibSSH-ESP32` —
   **the two dependency lists disagree**; the Arduino IDE will try to pull LibSSH, PlatformIO
   will not. Harmless but confusing.
-* `5604284` (2026-07-20) exists solely to "specify IRremote owner to resolve PlatformIO
+- `5604284` (2026-07-20) exists solely to "specify IRremote owner to resolve PlatformIO
   ambiguous package warning" — if you pin an older library you will see that warning.
-* `board = esp32-s3-devkitc-1` is a **generic** target. It works because M5GFX detects the board
+- `board = esp32-s3-devkitc-1` is a **generic** target. It works because M5GFX detects the board
   at runtime. Bruce and Launcher instead use `board = m5stack-cardputer` with their own
   `pins_arduino.h`; Meshtastic uses `board = m5stack-stamps3`.
 
@@ -77,13 +77,13 @@ pio device monitor -b 115200
 M5Stack **does not vendor its dependencies.** `repos.json` + `fetch_repos.py` clone five
 repositories at pinned refs:
 
-| Repo | Pinned ref |
-|---|---|
-| `m5stack/M5GFX` | branch **`0.2.15`** |
-| `m5stack/M5Unified` | branch **`0.2.10`** |
-| `Forairaaaaa/mooncake` | `v2.2.0` |
-| `Forairaaaaa/mooncake_log` | `v1.3.0` |
-| `Forairaaaaa/smooth_ui_toolkit` | `v2.4.0` |
+| Repo                            | Pinned ref          |
+| ------------------------------- | ------------------- |
+| `m5stack/M5GFX`                 | branch **`0.2.15`** |
+| `m5stack/M5Unified`             | branch **`0.2.10`** |
+| `Forairaaaaa/mooncake`          | `v2.2.0`            |
+| `Forairaaaaa/mooncake_log`      | `v1.3.0`            |
+| `Forairaaaaa/smooth_ui_toolkit` | `v2.4.0`            |
 
 ⚠ **Those pins are older than the current library heads** (`M5GFX` is at `d91077b9`,
 `M5Unified` at `8530f537` as of 2026-08-27). The shipped factory firmware is therefore **not
@@ -129,8 +129,8 @@ UiFlow2 pages "empty of substance"; expect the same). Recorded as a gap.
 
 No official standalone MicroPython port page for the Cardputer was found. Two routes:
 
-* **UiFlow2 firmware** is MicroPython underneath; `uiflow2.m5stack.com` and M5Burner deliver it.
-* **MicroHydra** (`echo-lalia/MicroHydra`, GPL-3.0, ★314) is a MicroPython "OS-like" app
+- **UiFlow2 firmware** is MicroPython underneath; `uiflow2.m5stack.com` and M5Burner deliver it.
+- **MicroHydra** (`echo-lalia/MicroHydra`, GPL-3.0, ★314) is a MicroPython "OS-like" app
   switcher, with `echo-lalia/Cardputer-Micropython-Examples` (MIT, ★49) as a starting point.
   ADV support **not confirmed**.
 
@@ -161,25 +161,25 @@ applied to the published partition table, not a procedure anyone has run here.
 
 ## 6. Bricking and hazard notes
 
-* **No UART bridge.** If your firmware never brings up USB CDC, you lose the serial port. USB
+- **No UART bridge.** If your firmware never brings up USB CDC, you lose the serial port. USB
   Serial/JTAG remains, and download mode always works — so the device is very hard to brick, but
-  easy to make *look* bricked.
-* **Charging needs the switch ON.** A flat battery plus a switch left OFF looks like a dead
+  easy to make _look_ bricked.
+- **Charging needs the switch ON.** A flat battery plus a switch left OFF looks like a dead
   device.
-* **G3 is both the CAP `RESET` line and an ESP32-S3 JTAG-source strap.** Holding it at a defined
+- **G3 is both the CAP `RESET` line and an ESP32-S3 JTAG-source strap.** Holding it at a defined
   level through reset changes strapping.
-* **Keep a recovery path.** The factory partition table has a **single `factory` app and no OTA
+- **Keep a recovery path.** The factory partition table has a **single `factory` app and no OTA
   slots**, so a bad flash means re-flashing over USB. `CCP101/cardputer-recoverable-multiboot`
   is the community answer: M5Launcher in `factory`, applications in OTA slots.
-* **NVS layouts differ between firmwares.** Switching firmware commonly loses settings; reported
+- **NVS layouts differ between firmwares.** Switching firmware commonly loses settings; reported
   for Plai on 2026-08-29.
 
 ## 7. Debugging
 
-| Tool | Availability |
-|---|---|
-| USB Serial/JTAG console | native, always available |
-| **JTAG** | the ESP32-S3's built-in USB-JTAG works over the same port; the MTDI/MTDO/MTCK/MTMS pins (G41/G40/G39/G42) are all consumed by audio and SD, so external JTAG is impractical |
-| `CORE_DEBUG_LEVEL=5` | in the vendor profile; very verbose — reduce it for real work |
-| M5GFX autodetect log | `[Autodetect] board_M5CardputerADV` — **your first diagnostic** |
-| I²C scan | expect exactly `0x18`, `0x34`, `0x69` on G8/G9 |
+| Tool                    | Availability                                                                                                                                                                |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| USB Serial/JTAG console | native, always available                                                                                                                                                    |
+| **JTAG**                | the ESP32-S3's built-in USB-JTAG works over the same port; the MTDI/MTDO/MTCK/MTMS pins (G41/G40/G39/G42) are all consumed by audio and SD, so external JTAG is impractical |
+| `CORE_DEBUG_LEVEL=5`    | in the vendor profile; very verbose — reduce it for real work                                                                                                               |
+| M5GFX autodetect log    | `[Autodetect] board_M5CardputerADV` — **your first diagnostic**                                                                                                             |
+| I²C scan                | expect exactly `0x18`, `0x34`, `0x69` on G8/G9                                                                                                                              |

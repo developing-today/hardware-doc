@@ -2,17 +2,18 @@
 
 This repository contains the design files for the 3D printed mechanical parts for the Tanmatsu.
 
-These consist of the following: 
-  * Case
-  * Spacer 
-  * Speaker adapter 
+These consist of the following:
+
+- Case
+- Spacer
+- Speaker adapter
 
 All parts are integrated in the FreeCAD design file. Also a separate
 STEP file each part, so people can print these directly from this
 repository.
 
-In order to add the bolts to the design, install the 'Fasteners' workbench 
-via the add-on manager. 
+In order to add the bolts to the design, install the 'Fasteners' workbench
+via the add-on manager.
 
 # Which revision do I need?
 
@@ -28,32 +29,32 @@ manufacturing problem.
 
 # Getting Tanmatsu STEP files.
 
-Clone the repositories for both the Tanmatsu mainboard and a frontpanel. 
+Clone the repositories for both the Tanmatsu mainboard and a frontpanel.
 
- * Open the design wiht KiCAD.
- * Open the PCB editor.
- * Select Export -> "STEP / GLB/, etc."
- * Select STEP as format. 
- * Use the default settings
- * Press Export. 
- * Now import the STEP files in the FreeCAD file. Make sure to disable the
-   'Linkgroup' setting while importing. Otherwise deleting the PCB will become
-   very tiresome. 
- * Place them in the correct location by selecting the corresponding PCB and:
-    * Tanmatsu PCB: set Data -> Placement -> Position -> z = -1.55 mm
-    * Frontpanel PCB: set Data -> Placement -> Position -> z = 2.40 mm
+- Open the design wiht KiCAD.
+- Open the PCB editor.
+- Select Export -> "STEP / GLB/, etc."
+- Select STEP as format.
+- Use the default settings
+- Press Export.
+- Now import the STEP files in the FreeCAD file. Make sure to disable the
+  'Linkgroup' setting while importing. Otherwise deleting the PCB will become
+  very tiresome.
+- Place them in the correct location by selecting the corresponding PCB and:
+  - Tanmatsu PCB: set Data -> Placement -> Position -> z = -1.55 mm
+  - Frontpanel PCB: set Data -> Placement -> Position -> z = 2.40 mm
 
 # Generating output files
 
 Generating the output files from FreeCAD happens via a bash script command line
 form. With FreeCAD close and from the repository root directory execute
-`./tools/export_manufacturing_files.sh`. The resulting STEP and AMF files will 
-appear in the `./release/` directory with the correct names. 
+`./tools/export_manufacturing_files.sh`. The resulting STEP and AMF files will
+appear in the `./release/` directory with the correct names.
 
 The 'tools' directory has a simple FreeCAD file available for testing purposes.
 Exporting everything while debugging Python scripts get boring real fast.
 
-Note: The script does produce some errors from the Fasteners Workbench. 
+Note: The script does produce some errors from the Fasteners Workbench.
 See this issue: https://github.com/shaise/FreeCAD_FastenersWB/issues/454
 
 # License

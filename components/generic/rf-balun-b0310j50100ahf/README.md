@@ -9,12 +9,12 @@
 
 ## 1. What is actually established
 
-| Property | Value | Evidence |
-|---|---|---|
-| Schematic comment | **`B0310J50100AHF`** | Cap CC1101 schematic V0.3, `B1`, sheet 3 |
-| Pin names as drawn | `Unbalanced` (1), `GND` (2), **`Balanced`** (3), **`Balanced`** (4), `DNC` (5), `NC` (6) | schematic |
-| Function on the board | Converts the **CC1101's differential `RF_P`/`RF_N` port** to the single-ended path feeding the band-select switches and the SMA connector | schematic topology |
-| Associated network | `C42` 100 pF (RF_N series), `C46` 100 pF (RF_P series), `C43` 0.6 pF (differential), `L4` 3.3 nH, `L5` 6.8 nH ±5 %, `R5` 0 Ω, `C44` **DNP**, `C45`, `C47` 100 pF | schematic |
+| Property              | Value                                                                                                                                                            | Evidence                                 |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Schematic comment     | **`B0310J50100AHF`**                                                                                                                                             | Cap CC1101 schematic V0.3, `B1`, sheet 3 |
+| Pin names as drawn    | `Unbalanced` (1), `GND` (2), **`Balanced`** (3), **`Balanced`** (4), `DNC` (5), `NC` (6)                                                                         | schematic                                |
+| Function on the board | Converts the **CC1101's differential `RF_P`/`RF_N` port** to the single-ended path feeding the band-select switches and the SMA connector                        | schematic topology                       |
+| Associated network    | `C42` 100 pF (RF_N series), `C46` 100 pF (RF_P series), `C43` 0.6 pF (differential), `L4` 3.3 nH, `L5` 6.8 nH ±5 %, `R5` 0 Ω, `C44` **DNP**, `C45`, `C47` 100 pF | schematic                                |
 
 ## 2. ⚠ Inference about the part number — **not verified**
 
@@ -25,9 +25,9 @@ The pattern `B<four digits><letter>J50100AHF` matches the naming convention used
 - `50100` encodes the **impedance transformation, 50 Ω unbalanced ↔ 100 Ω balanced**.
 
 Under that reading, `0310` would mean **0.3 – 1.0 GHz** — which would exactly suit a board
-that must cover **315, 433, 868 and 915 MHz** through one balun and then switch the *matching*
+that must cover **315, 433, 868 and 915 MHz** through one balun and then switch the _matching_
 per band. The design's shape corroborates the reading: you would not fit three narrowband
-matching paths behind a *narrowband* balun.
+matching paths behind a _narrowband_ balun.
 
 **This is `inferred` and unconfirmed.** No datasheet was located; the manufacturer was not
 identified; the six-pin footprint was not cross-checked against any published package. If a
@@ -62,16 +62,16 @@ or matching it uses is invisible from outside.
 
 ## 5. Gaps
 
-| # | Gap |
-|---|---|
-| 1 | **Manufacturer unidentified.** The Anaren/TTM reading in §2 is a pattern match, nothing more |
-| 2 | **No datasheet.** Insertion loss, amplitude/phase balance, power handling and the real frequency range are all unknown |
-| 3 | The `DNC` (5) and `NC` (6) pins' treatment on this board was not traced |
-| 4 | Whether `C44` being **DNP** implies a tuning option or a depopulated alternative topology is unknown |
+| #   | Gap                                                                                                                    |
+| --- | ---------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Manufacturer unidentified.** The Anaren/TTM reading in §2 is a pattern match, nothing more                           |
+| 2   | **No datasheet.** Insertion loss, amplitude/phase balance, power handling and the real frequency range are all unknown |
+| 3   | The `DNC` (5) and `NC` (6) pins' treatment on this board was not traced                                                |
+| 4   | Whether `C44` being **DNP** implies a tuning option or a depopulated alternative topology is unknown                   |
 
 ## 6. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| BA-1 | Cap CC1101 schematic V0.3 | primary | [`devices/m5stack/cap-cc1101/artifacts/schematic/`](../../../devices/m5stack/cap-cc1101/artifacts/schematic/) | 2026-09-04 | The part number, pin names, and the surrounding network |
-| BA-2 | Cap CC1101 documentation | primary | `https://docs.m5stack.com/en/cap/Cap_CC1101` | 2026-09-04 | "multi-band RF matching circuits multiplex the 315/433/868/915 MHz bands to one RP-SMA antenna interface" — the design intent the balun serves |
+| ID   | Title                     | Class   | URL                                                                                                           | Retrieved  | Establishes                                                                                                                                    |
+| ---- | ------------------------- | ------- | ------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| BA-1 | Cap CC1101 schematic V0.3 | primary | [`devices/m5stack/cap-cc1101/artifacts/schematic/`](../../../devices/m5stack/cap-cc1101/artifacts/schematic/) | 2026-09-04 | The part number, pin names, and the surrounding network                                                                                        |
+| BA-2 | Cap CC1101 documentation  | primary | `https://docs.m5stack.com/en/cap/Cap_CC1101`                                                                  | 2026-09-04 | "multi-band RF matching circuits multiplex the 315/433/868/915 MHz bands to one RP-SMA antenna interface" — the design intent the balun serves |

@@ -1,15 +1,15 @@
 # microSD — storage and the boot medium
 
-**Question:** *How do I use the SD card, and why does it matter more than usual?*
+**Question:** _How do I use the SD card, and why does it matter more than usual?_
 
-| | |
-|---|---|
-| Controller | K230 **MMC1** |
-| Pins | CMD `GPIO54`, CLK `GPIO55`, D0–D3 `GPIO56`–`GPIO59` |
-| Role | **Boot medium *and* main storage** |
-| SoC capability | SD 3.01 / eMMC 5.0, 4- or 8-bit, HS200/HS400 | 
-| Component | [generic/micro-sd-sdmmc](../../../../components/generic/micro-sd-sdmmc/README.md) |
-| Evidence | `reported-working` |
+|                |                                                                                   |
+| -------------- | --------------------------------------------------------------------------------- |
+| Controller     | K230 **MMC1**                                                                     |
+| Pins           | CMD `GPIO54`, CLK `GPIO55`, D0–D3 `GPIO56`–`GPIO59`                               |
+| Role           | **Boot medium _and_ main storage**                                                |
+| SoC capability | SD 3.01 / eMMC 5.0, 4- or 8-bit, HS200/HS400                                      |
+| Component      | [generic/micro-sd-sdmmc](../../../../components/generic/micro-sd-sdmmc/README.md) |
+| Evidence       | `reported-working`                                                                |
 
 ## The card is the system
 
@@ -37,25 +37,25 @@ image" — `k230_storage_expand.sh` in the launcher, exposed in Settings.
 
 ## Getting files on and off
 
-| Route | Notes |
-|---|---|
-| **MTP over USB** | `S41adb_mtp` init script; launcher has an MTP page with its own layout work in v0.2.3/v0.2.4 |
-| **USB mass storage gadget** | `k230-usb-storage-gadget` + `/etc/default/k230_usb_storage`; `USB_CONFIGFS_MASS_STORAGE=y` |
-| **SSH / scp** | Once networked. `deploy_launcher.sh` uses it. |
-| Card reader | Offline. |
+| Route                       | Notes                                                                                        |
+| --------------------------- | -------------------------------------------------------------------------------------------- |
+| **MTP over USB**            | `S41adb_mtp` init script; launcher has an MTP page with its own layout work in v0.2.3/v0.2.4 |
+| **USB mass storage gadget** | `k230-usb-storage-gadget` + `/etc/default/k230_usb_storage`; `USB_CONFIGFS_MASS_STORAGE=y`   |
+| **SSH / scp**               | Once networked. `deploy_launcher.sh` uses it.                                                |
+| Card reader                 | Offline.                                                                                     |
 
 User content LilyGO deliberately does **not** ship: **NES ROMs**, **offline map tiles**, media.
 Copy them to the card yourself.
 
 ## Limits
 
-| Limit | Value | Class |
-|---|---|---|
-| Bus | 4-bit as wired | board |
-| SoC max mode | SD 3.01 | silicon |
-| Card size | expandable since v0.2.4 | framework |
-| Measured throughput | **none published** | unmeasured |
-| Hot-swap | not supported — it is the rootfs | board |
+| Limit               | Value                            | Class      |
+| ------------------- | -------------------------------- | ---------- |
+| Bus                 | 4-bit as wired                   | board      |
+| SoC max mode        | SD 3.01                          | silicon    |
+| Card size           | expandable since v0.2.4          | framework  |
+| Measured throughput | **none published**               | unmeasured |
+| Hot-swap            | not supported — it is the rootfs | board      |
 
 ## Pitfalls
 

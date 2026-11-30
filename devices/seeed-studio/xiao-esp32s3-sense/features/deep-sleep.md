@@ -7,15 +7,15 @@
 
 Seeed publishes **three contradictory** deep-sleep figures (33.51 µA, 3 mA, 26.5 mA). Owner measurements show that **once the camera has been initialised, none of them is reachable**.
 
-| Condition | Measured | Source |
-|---|---:|---|
-| Camera + SD fitted, **never initialised** | ~2.8 mA | `StuartsProjects` |
-| **After taking a picture and saving to SD** | **~90 mA** | two reporters |
-| ESPHome, camera *not* configured | ~140 µA | `JaBa` |
-| ESPHome, camera configured | ~90 mA | `JaBa` |
-| Light sleep, board + camera + SD | ~4 mA | `StuartsProjects` |
-| Light sleep, bare XIAO (no daughterboard) | ~3 mA | `StuartsProjects` |
-| **Best achieved** (OV3660 + standby trick) | **<1 mA** | `jksemple` |
+| Condition                                   |   Measured | Source            |
+| ------------------------------------------- | ---------: | ----------------- |
+| Camera + SD fitted, **never initialised**   |    ~2.8 mA | `StuartsProjects` |
+| **After taking a picture and saving to SD** | **~90 mA** | two reporters     |
+| ESPHome, camera _not_ configured            |    ~140 µA | `JaBa`            |
+| ESPHome, camera configured                  |     ~90 mA | `JaBa`            |
+| Light sleep, board + camera + SD            |      ~4 mA | `StuartsProjects` |
+| Light sleep, bare XIAO (no daughterboard)   |      ~3 mA | `StuartsProjects` |
+| **Best achieved** (OV3660 + standby trick)  |  **<1 mA** | `jksemple`        |
 
 **The gap between the wiki's 33.51 µA and a real ~90 mA is roughly 2,700×.** If you sized a battery from the datasheet figure, your device will last about a thousandth as long as you expected.
 
@@ -51,11 +51,11 @@ void enterDeepSleep(uint64_t seconds) {
 
 Measured effect, same sketch and board, by sensor:
 
-| Sensor | Plain deep sleep | **+ standby register** | Improvement |
-|---|---:|---:|---|
-| OV2640 | 22.3 mA | 22.3 mA | **none — does not work** |
-| **OV3660** | 37.8 mA | **1.45 mA** | **~26×** |
-| OV5640 | 104 mA | *(reported, value truncated)* | — |
+| Sensor     | Plain deep sleep |        **+ standby register** | Improvement              |
+| ---------- | ---------------: | ----------------------------: | ------------------------ |
+| OV2640     |          22.3 mA |                       22.3 mA | **none — does not work** |
+| **OV3660** |          37.8 mA |                   **1.45 mA** | **~26×**                 |
+| OV5640     |           104 mA | _(reported, value truncated)_ | —                        |
 
 Active-mode draw also drops from ~135 mA to ~50 mA when standby is asserted.
 
@@ -83,13 +83,13 @@ That is consistent with the [daughterboard schematic](../sense-daughterboard.md#
 
 Ordered by effort:
 
-| Approach | Result | Effort |
-|---|---|---|
-| **Use an OV3660 + the standby register** | ~1–1.45 mA | Software only |
-| **Detach the daughterboard** when not needed | 14 µA (bare board figure) | Mechanical |
-| Cut JP1/JP2 to remove the microphone | Small saving; frees GPIO41/42 | [Soldering, boards must be separated](../sense-daughterboard.md#2a-physical-layout-from-the-brd) |
-| **External MOSFET / load switch on the daughterboard supply** | Approaches bare-board figures | Hardware modification |
-| **Use a different board** | µA-class | See below |
+| Approach                                                      | Result                        | Effort                                                                                           |
+| ------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Use an OV3660 + the standby register**                      | ~1–1.45 mA                    | Software only                                                                                    |
+| **Detach the daughterboard** when not needed                  | 14 µA (bare board figure)     | Mechanical                                                                                       |
+| Cut JP1/JP2 to remove the microphone                          | Small saving; frees GPIO41/42 | [Soldering, boards must be separated](../sense-daughterboard.md#2a-physical-layout-from-the-brd) |
+| **External MOSFET / load switch on the daughterboard supply** | Approaches bare-board figures | Hardware modification                                                                            |
+| **Use a different board**                                     | µA-class                      | See below                                                                                        |
 
 One forum user concluded the same thing after exhausting the software options:
 
@@ -102,12 +102,12 @@ One forum user concluded the same thing after exhausting the software options:
 
 Recomputed from **measured** figures rather than the vendor's. 3.7 V cell, ignoring self-discharge and converter efficiency.
 
-| Cell | @ 1.45 mA (OV3660 + standby) | @ 90 mA (no standby) | @ 14 µA (bare board, no daughterboard) |
-|---|---|---|---|
-| 250 mAh | ~7 days | ~2.8 h | ~2 years |
-| 500 mAh | ~14 days | ~5.5 h | ~4 years |
-| 1000 mAh | ~29 days | ~11 h | ~8 years |
-| 2000 mAh | ~57 days | ~22 h | ~16 years |
+| Cell     | @ 1.45 mA (OV3660 + standby) | @ 90 mA (no standby) | @ 14 µA (bare board, no daughterboard) |
+| -------- | ---------------------------- | -------------------- | -------------------------------------- |
+| 250 mAh  | ~7 days                      | ~2.8 h               | ~2 years                               |
+| 500 mAh  | ~14 days                     | ~5.5 h               | ~4 years                               |
+| 1000 mAh | ~29 days                     | ~11 h                | ~8 years                               |
+| 2000 mAh | ~57 days                     | ~22 h                | ~16 years                              |
 
 Duty-cycled capture designs land between columns and are dominated by **how long the camera is powered per wake** — including sensor start-up and auto-exposure settling, which happen on every wake because deep sleep resets the SoC.
 
@@ -135,6 +135,7 @@ Seeed staff responded in that thread that the wiki figures illustrate the relati
 **Verify on your own hardware before committing to a battery design.** This is the single most important thing to measure on this board — see [`../performance.md` §8](../performance.md#8-what-to-benchmark-first).
 
 ## 9. Related
+
 - [`battery-and-power.md`](battery-and-power.md) — charging, rails, vendor figures
 - [`camera.md`](camera.md) — the `PWDN`/`RESET` limitation
 - [`../sense-daughterboard.md`](../sense-daughterboard.md) — why the residual current exists

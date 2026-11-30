@@ -49,25 +49,25 @@ counts below are the site's own per-category counters, read from
 `https://optimization-online.org/categories/` on **2026-09-01** (S3). Because items carry up
 to three, the column sums well above the 9,843 total.
 
-| Top-level category (count) | Sub-categories (counts) |
-|---|---|
-| **Nonlinear Optimization** (2,554) | Constrained Nonlinear Optimization (799), Unconstrained (392), Quadratic Programming (309), Systems governed by Differential Equations (135), Nonlinear Systems and Least-Squares (117), Bound-constrained (97) |
-| **Convex and Nonsmooth Optimization** (2,177) | Convex Optimization (1,073), Nonsmooth Optimization (684), Generalized Convexity/Monoticity (63) |
-| **Integer Programming** (2,088) | (Mixed) Integer Linear Programming (766), (Mixed) Integer Nonlinear Programming (588), Cutting Plane Approaches (306), 0-1 Programming (303) |
-| **Applications – OR and Management Sciences** (1,797) | Transportation (368), Scheduling (243), Finance and Economics (196), Production and Logistics (184), **Telecommunications (112)**, Supply Chain Management (98), Airline Optimization (35), Yield Management (20), Marketing (14) |
-| **Linear, Cone and Semidefinite Programming** (1,616) | Semi-definite Programming (658), Linear Programming (340), Second-Order Cone Programming (117), Cone Programming (39) |
-| **Combinatorial Optimization** (1,412) | Branch and Cut Algorithms (232), Polyhedra (227), Approximation Algorithms (181), Meta Heuristics (172), Graphs and Matroids (160) |
-| **Applications – Science and Engineering** (1,350) | Statistics (188), Data-Mining (160), **Control Applications (156)**, Biomedical (106), **Energy (93)**, Facility Planning and Design (89), Basic Sciences (86), Optimization of Systems modeled by PDEs (71), Mechanical Engineering (46), Multidisciplinary Design Optimization (35), Chemical Engineering (33), Civil and Environmental Engineering (30), **VLSI layout (13)** |
-| **Stochastic Programming** (1,137) | — |
-| **Other Topics** (832) | Multi-Criteria Optimization (300), Dynamic Programming (212), Game Theory (172), Optimization of Simulated Systems (51) |
-| **Global Optimization** (768) | Global Optimization Theory (237), Applications (124), Stochastic Approaches (77) |
-| **Robust Optimization** (729) | — |
-| **Optimization Software and Modeling Systems** (435) | **Parallel Algorithms (137)**, **Optimization Software Benchmark (71)**, **Optimization Software Design Principles (44)**, **Modeling Languages and Systems (39)**, **Problem Solving Environments (22)** |
-| **Network Optimization** (320) | — |
-| **Complementarity and Variational Inequalities** (297) | — |
-| **Optimization in Data Science** (160) | Data Science Algorithms (43), Data Science Applications (14), Data Science Theory (12) |
-| **Infinite Dimensional Optimization** (167) | Semi-infinite Programming (66), Distributed Control (11) |
-| **Bilevel Optimization** (47) | — |
+| Top-level category (count)                             | Sub-categories (counts)                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Nonlinear Optimization** (2,554)                     | Constrained Nonlinear Optimization (799), Unconstrained (392), Quadratic Programming (309), Systems governed by Differential Equations (135), Nonlinear Systems and Least-Squares (117), Bound-constrained (97)                                                                                                                                                                  |
+| **Convex and Nonsmooth Optimization** (2,177)          | Convex Optimization (1,073), Nonsmooth Optimization (684), Generalized Convexity/Monoticity (63)                                                                                                                                                                                                                                                                                 |
+| **Integer Programming** (2,088)                        | (Mixed) Integer Linear Programming (766), (Mixed) Integer Nonlinear Programming (588), Cutting Plane Approaches (306), 0-1 Programming (303)                                                                                                                                                                                                                                     |
+| **Applications – OR and Management Sciences** (1,797)  | Transportation (368), Scheduling (243), Finance and Economics (196), Production and Logistics (184), **Telecommunications (112)**, Supply Chain Management (98), Airline Optimization (35), Yield Management (20), Marketing (14)                                                                                                                                                |
+| **Linear, Cone and Semidefinite Programming** (1,616)  | Semi-definite Programming (658), Linear Programming (340), Second-Order Cone Programming (117), Cone Programming (39)                                                                                                                                                                                                                                                            |
+| **Combinatorial Optimization** (1,412)                 | Branch and Cut Algorithms (232), Polyhedra (227), Approximation Algorithms (181), Meta Heuristics (172), Graphs and Matroids (160)                                                                                                                                                                                                                                               |
+| **Applications – Science and Engineering** (1,350)     | Statistics (188), Data-Mining (160), **Control Applications (156)**, Biomedical (106), **Energy (93)**, Facility Planning and Design (89), Basic Sciences (86), Optimization of Systems modeled by PDEs (71), Mechanical Engineering (46), Multidisciplinary Design Optimization (35), Chemical Engineering (33), Civil and Environmental Engineering (30), **VLSI layout (13)** |
+| **Stochastic Programming** (1,137)                     | —                                                                                                                                                                                                                                                                                                                                                                                |
+| **Other Topics** (832)                                 | Multi-Criteria Optimization (300), Dynamic Programming (212), Game Theory (172), Optimization of Simulated Systems (51)                                                                                                                                                                                                                                                          |
+| **Global Optimization** (768)                          | Global Optimization Theory (237), Applications (124), Stochastic Approaches (77)                                                                                                                                                                                                                                                                                                 |
+| **Robust Optimization** (729)                          | —                                                                                                                                                                                                                                                                                                                                                                                |
+| **Optimization Software and Modeling Systems** (435)   | **Parallel Algorithms (137)**, **Optimization Software Benchmark (71)**, **Optimization Software Design Principles (44)**, **Modeling Languages and Systems (39)**, **Problem Solving Environments (22)**                                                                                                                                                                        |
+| **Network Optimization** (320)                         | —                                                                                                                                                                                                                                                                                                                                                                                |
+| **Complementarity and Variational Inequalities** (297) | —                                                                                                                                                                                                                                                                                                                                                                                |
+| **Optimization in Data Science** (160)                 | Data Science Algorithms (43), Data Science Applications (14), Data Science Theory (12)                                                                                                                                                                                                                                                                                           |
+| **Infinite Dimensional Optimization** (167)            | Semi-infinite Programming (66), Distributed Control (11)                                                                                                                                                                                                                                                                                                                         |
+| **Bilevel Optimization** (47)                          | —                                                                                                                                                                                                                                                                                                                                                                                |
 
 Free-text **tags** exist alongside categories; the front page surfaces a tag cloud including
 `branch-and-bound`, `branch-and-cut`, `column-generation`, `cutting-planes`,
@@ -87,14 +87,14 @@ arXiv:
   mixed-integer linear programs", conflict analysis, symmetry handling — the kind of detail
   that only appears in the release report. **IPOPT**'s definitive implementation paper is
   here (§7). `PaPILO: A Parallel Presolving Library for Integer and Linear Optimization with
-  Multiprecision Support` (2023-08-04) is here.
+Multiprecision Support` (2023-08-04) is here.
 - **ILP/MILP formulations.** `Integer Programming` (2,088) plus `(Mixed) Integer Linear
-  Programming` (766) is where you find formulations for the problems that show up as
+Programming` (766) is where you find formulations for the problems that show up as
   scheduling, placement, partitioning and register allocation.
 - **Compiler and EDA-adjacent work.** The `VLSI layout` sub-category is small (13) but
   real, and includes both classic and current work — `Global Routing in VLSI Design:
-  Algorithms, Theory, and Computational Practice` (2010) and `Sequential Nonlinear-Programming
-  Approach to Thermal-Aware VLSI Floorplanning using Multi-boundary Shapes` (2026-04-01) (§7).
+Algorithms, Theory, and Computational Practice` (2010) and `Sequential Nonlinear-Programming
+Approach to Thermal-Aware VLSI Floorplanning using Multi-boundary Shapes` (2026-04-01) (§7).
 - **Scheduling and routing.** `Scheduling` (243), `Transportation` (368),
   `Production and Logistics` (184), `Network Optimization` (320).
 - **Benchmarks and reproducibility.** `Optimization Software Benchmark` (71) — this is where
@@ -105,11 +105,11 @@ arXiv:
 - **QUBO / quantum annealing.** The most-used practical tutorial on encoding constrained
   problems as QUBO — the format D-Wave and Ising-machine hardware consume — is here (§7).
 
-## 4. Screening and moderation — there *is* an editorial check, and it is documented
+## 4. Screening and moderation — there _is_ an editorial check, and it is documented
 
 Unlike arXiv (endorsement-based) or engrXiv (volunteer pre-moderation), Optimization Online
 runs a **coordinator-based editorial screen**, and unusually it publishes both the
-submitter-facing policy *and* the internal instructions given to coordinators.
+submitter-facing policy _and_ the internal instructions given to coordinators.
 
 **Submitter-facing policy** (S5, verbatim):
 
@@ -162,13 +162,13 @@ you need a DOI for an optimization preprint, the author has to post to arXiv as 
 
 **Relationship to arXiv `math.OC` — overlap is large and deliberate.** Scale first (S6, S4):
 
-| Archive | Items | Date |
-|---|---|---|
-| arXiv `math.OC` | **63,892** | 2026-09-01 |
-| Optimization Online | **9,843** | 2026-09-01 |
+| Archive             | Items      | Date       |
+| ------------------- | ---------- | ---------- |
+| arXiv `math.OC`     | **63,892** | 2026-09-01 |
+| Optimization Online | **9,843**  | 2026-09-01 |
 
 arXiv `math.OC` is 6.5× larger. So why do authors use Optimization Online at all, and often
-*both*?
+_both_?
 
 - **Audience targeting.** Optimization Online's monthly digest goes to the optimization
   community specifically (S1, S2). arXiv `math.OC` is a firehose shared with control theory,
@@ -185,7 +185,7 @@ arXiv `math.OC` is 6.5× larger. So why do authors use Optimization Online at al
 - **The crank filter** (§4) — a real, if modest, quality signal that arXiv `math.OC` does
   not provide.
 
-Authors who want both the DOI-less community channel *and* arXiv's indexing and permanence
+Authors who want both the DOI-less community channel _and_ arXiv's indexing and permanence
 simply post twice. **The fraction that do is [NOT-VERIFIED]** — no cross-matching study was
 run in this pass, and Optimization Online exposes no arXiv-ID field to match on.
 
@@ -203,9 +203,9 @@ attached (some records have no "View PDF" link at all — the Julia record is on
 
 ## 6. Size and growth
 
-| Measure | Value | Date | Source |
-|---|---|---|---|
-| WordPress REST API `X-WP-Total` header on `/wp/v2/posts` | **9,843** | 2026-09-01 | [API] S4 |
+| Measure                                                   | Value     | Date       | Source   |
+| --------------------------------------------------------- | --------- | ---------- | -------- |
+| WordPress REST API `X-WP-Total` header on `/wp/v2/posts`  | **9,843** | 2026-09-01 | [API] S4 |
 | Sum of the site's own month-archive counters (314 months) | **9,843** | 2026-09-01 | [WEB] S1 |
 
 **Two independent counters agree exactly.** That is the strongest size evidence in this
@@ -214,17 +214,17 @@ archive widget were computed by different code paths and returned the same numbe
 
 **Eprints by year** (from the month-archive counters, S1):
 
-| Year | N | | Year | N | | Year | N |
-|---|---|---|---|---|---|---|---|
-| 2000 | 34 | | 2009 | 312 | | 2018 | 561 |
-| 2001 | 167 | | 2010 | 340 | | 2019 | 497 |
-| 2002 | 165 | | 2011 | 415 | | 2020 | **601** |
-| 2003 | 200 | | 2012 | 393 | | 2021 | 535 |
-| 2004 | 219 | | 2013 | 435 | | 2022 | 400 |
-| 2005 | 220 | | 2014 | 491 | | 2023 | 370 |
-| 2006 | 238 | | 2015 | 515 | | 2024 | 379 |
-| 2007 | 284 | | 2016 | 484 | | 2025 | 410 |
-| 2008 | 296 | | 2017 | 557 | | 2026 (to 09-01) | 325 |
+| Year | N   |     | Year | N   |     | Year            | N       |
+| ---- | --- | --- | ---- | --- | --- | --------------- | ------- |
+| 2000 | 34  |     | 2009 | 312 |     | 2018            | 561     |
+| 2001 | 167 |     | 2010 | 340 |     | 2019            | 497     |
+| 2002 | 165 |     | 2011 | 415 |     | 2020            | **601** |
+| 2003 | 200 |     | 2012 | 393 |     | 2021            | 535     |
+| 2004 | 219 |     | 2013 | 435 |     | 2022            | 400     |
+| 2005 | 220 |     | 2014 | 491 |     | 2023            | 370     |
+| 2006 | 238 |     | 2015 | 515 |     | 2024            | 379     |
+| 2007 | 284 |     | 2016 | 484 |     | 2025            | 410     |
+| 2008 | 296 |     | 2017 | 557 |     | 2026 (to 09-01) | 325     |
 
 The shape is a 20-year climb peaking in 2020 (601), a dip to 370 in 2023, and a partial
 recovery. 2026 at 325 by 1 September annualises to ~490 [INF] — the highest since 2019.
@@ -237,23 +237,23 @@ held [INF].
 All verified live on 2026-09-01 (S4). "Preprint first?" is judged from the record's own
 `Published:` date versus the journal version's year.
 
-| Eprint | URL | Published | Why it matters | Preprint first? |
-|---|---|---|---|---|
-| Wächter & Biegler, *On the Implementation of an Interior-Point Filter Line-Search Algorithm for Large-Scale Nonlinear Programming* | https://optimization-online.org/2004/03/836/ | 2004-03-15 (updated 2022-08-04) | **The IPOPT paper.** The definitive description of the algorithm behind the open-source IPOPT solver, benchmarked on 954 CUTEr problems. One of the most-cited papers in nonlinear optimization. `Citation:` "IBM Research Report RC 23149" | **Yes** — posted March 2004; the journal version is *Math. Program.* 106(1), 2006 |
-| Dunning & Lubin, *Computing in Operations Research using Julia* | https://optimization-online.org/2013/05/3883/ | 2013-05-19 (updated 2015-03-18) | The paper that established Julia as a viable language for mathematical optimization; the direct ancestor of **JuMP**. Explicitly about JIT compilation and cross-language benchmarks | **Yes** — `Citation:` "Published in INFORMS Journal on Computing: 10.1287/ijoc.2014.0623" (2015) |
-| Du, Glover & Kochenberger, *A Tutorial on Formulating and Using QUBO Models* | https://optimization-online.org/2019/01/7014/ | 2019-01-05 (updated 2019-06-14) | The standard practical reference for encoding constrained combinatorial problems as QUBO — the input format for D-Wave quantum annealers and neuromorphic Ising hardware. Tags: `quantum computing`, `quadratic binary programming` | **Yes** — widely circulated from this posting |
-| Hojny, Besançon, Bestuzheva et al., *The SCIP Optimization Suite 10.0* | https://optimization-online.org/2025/11/the-scip-optimization-suite-10-0/ | 2025-11-24 | Release report for the leading open-source MILP/MINLP/CIP solver; 28 authors. Includes exact rational MILP solving, implied-integrality presolve, flower-inequality separation | **Yes** — this *is* the report; SCIP release reports are canonically published here |
-| Bestuzheva et al., *The SCIP Optimization Suite 9.0* | https://optimization-online.org/2024/02/the-scip-optimization-suite-9-0/ | 2024-02-26 | Previous SCIP release report | Yes |
-| *PaPILO: A Parallel Presolving Library for Integer and Linear Optimization with Multiprecision Support* | https://optimization-online.org/2023/08/papilo-a-parallel-presolving-library-for-integer-and-linear-optimization-with-multiprecision-support/ | 2023-08-04 | The presolver used by SCIP; parallel + multiprecision | Yes |
-| Deza, Terlaky, Vannelli, Dickson & Zhang, *Global Routing in VLSI Design: Algorithms, Theory, and Computational Practice* | https://optimization-online.org/2010/12/2852/ | 2010-12-14 | Polynomial-time approximation algorithm for VLSI global routing from an IP formulation, with serial and parallel implementations, on standard benchmarks. Categories: Integer Programming, **VLSI layout** | Yes |
-| Morton, *Sequential Nonlinear-Programming Approach to Thermal-Aware VLSI Floorplanning using Multi-boundary Shapes* | https://optimization-online.org/2026/04/sequential-nonlinear-programming-approach-to-thermal-aware-vlsi-floorplanning-using-multi-boundary-shapes/ | 2026-04-01 | Current EDA-adjacent work: thermal-aware soft-macro floorplanning with IO-block placement | Yes |
-| *Optimization as an Internet Resource* | https://optimization-online.org/2000/08/190/ | 2000-08-08 | **The oldest eprint on the server** — the Optimization Technology Center's own manifesto, and a nice historical marker | Yes |
+| Eprint                                                                                                                             | URL                                                                                                                                                | Published                       | Why it matters                                                                                                                                                                                                                              | Preprint first?                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Wächter & Biegler, _On the Implementation of an Interior-Point Filter Line-Search Algorithm for Large-Scale Nonlinear Programming_ | https://optimization-online.org/2004/03/836/                                                                                                       | 2004-03-15 (updated 2022-08-04) | **The IPOPT paper.** The definitive description of the algorithm behind the open-source IPOPT solver, benchmarked on 954 CUTEr problems. One of the most-cited papers in nonlinear optimization. `Citation:` "IBM Research Report RC 23149" | **Yes** — posted March 2004; the journal version is _Math. Program._ 106(1), 2006                |
+| Dunning & Lubin, _Computing in Operations Research using Julia_                                                                    | https://optimization-online.org/2013/05/3883/                                                                                                      | 2013-05-19 (updated 2015-03-18) | The paper that established Julia as a viable language for mathematical optimization; the direct ancestor of **JuMP**. Explicitly about JIT compilation and cross-language benchmarks                                                        | **Yes** — `Citation:` "Published in INFORMS Journal on Computing: 10.1287/ijoc.2014.0623" (2015) |
+| Du, Glover & Kochenberger, _A Tutorial on Formulating and Using QUBO Models_                                                       | https://optimization-online.org/2019/01/7014/                                                                                                      | 2019-01-05 (updated 2019-06-14) | The standard practical reference for encoding constrained combinatorial problems as QUBO — the input format for D-Wave quantum annealers and neuromorphic Ising hardware. Tags: `quantum computing`, `quadratic binary programming`         | **Yes** — widely circulated from this posting                                                    |
+| Hojny, Besançon, Bestuzheva et al., _The SCIP Optimization Suite 10.0_                                                             | https://optimization-online.org/2025/11/the-scip-optimization-suite-10-0/                                                                          | 2025-11-24                      | Release report for the leading open-source MILP/MINLP/CIP solver; 28 authors. Includes exact rational MILP solving, implied-integrality presolve, flower-inequality separation                                                              | **Yes** — this _is_ the report; SCIP release reports are canonically published here              |
+| Bestuzheva et al., _The SCIP Optimization Suite 9.0_                                                                               | https://optimization-online.org/2024/02/the-scip-optimization-suite-9-0/                                                                           | 2024-02-26                      | Previous SCIP release report                                                                                                                                                                                                                | Yes                                                                                              |
+| _PaPILO: A Parallel Presolving Library for Integer and Linear Optimization with Multiprecision Support_                            | https://optimization-online.org/2023/08/papilo-a-parallel-presolving-library-for-integer-and-linear-optimization-with-multiprecision-support/      | 2023-08-04                      | The presolver used by SCIP; parallel + multiprecision                                                                                                                                                                                       | Yes                                                                                              |
+| Deza, Terlaky, Vannelli, Dickson & Zhang, _Global Routing in VLSI Design: Algorithms, Theory, and Computational Practice_          | https://optimization-online.org/2010/12/2852/                                                                                                      | 2010-12-14                      | Polynomial-time approximation algorithm for VLSI global routing from an IP formulation, with serial and parallel implementations, on standard benchmarks. Categories: Integer Programming, **VLSI layout**                                  | Yes                                                                                              |
+| Morton, _Sequential Nonlinear-Programming Approach to Thermal-Aware VLSI Floorplanning using Multi-boundary Shapes_                | https://optimization-online.org/2026/04/sequential-nonlinear-programming-approach-to-thermal-aware-vlsi-floorplanning-using-multi-boundary-shapes/ | 2026-04-01                      | Current EDA-adjacent work: thermal-aware soft-macro floorplanning with IO-block placement                                                                                                                                                   | Yes                                                                                              |
+| _Optimization as an Internet Resource_                                                                                             | https://optimization-online.org/2000/08/190/                                                                                                       | 2000-08-08                      | **The oldest eprint on the server** — the Optimization Technology Center's own manifesto, and a nice historical marker                                                                                                                      | Yes                                                                                              |
 
-Two more worth knowing about, verified present (S4): *Template-based Minor Embedding for
-Adiabatic Quantum Optimization* (2019-10-09,
+Two more worth knowing about, verified present (S4): _Template-based Minor Embedding for
+Adiabatic Quantum Optimization_ (2019-10-09,
 https://optimization-online.org/2019/10/7418/), which is about mapping problems onto D-Wave
-Chimera/Pegasus hardware graphs; and *Smoothie: Mixing the strongest MIP solvers to solve
-hard MIP instances on supercomputers* (2025-10-27) for HPC-scale solver portfolios.
+Chimera/Pegasus hardware graphs; and _Smoothie: Mixing the strongest MIP solvers to solve
+hard MIP instances on supercomputers_ (2025-10-27) for HPC-scale solver portfolios.
 
 ## 8. Access, APIs, bulk retrieval — and URL durability
 
@@ -281,30 +281,30 @@ This is the question this knowledge base cares about, and the answer is **good**
 pre-2022 site used `DB_HTML/YYYY/MM/ID.html` for abstracts and `DB_FILE/YYYY/MM/ID.pdf` for
 full text. Probed 2026-09-01 (S7):
 
-| Old-style URL | Result | Final location |
-|---|---|---|
-| `http://www.optimization-online.org/DB_HTML/2005/03/1078.html` | 301 → … → **200** (3 hops) | `https://optimization-online.org/2005/03/1078/` |
-| `http://www.optimization-online.org/DB_HTML/2004/03/836.html` (IPOPT) | 301 → … → **200** (3 hops) | `https://optimization-online.org/2004/03/836/` |
-| `http://www.optimization-online.org/DB_HTML/2001/12/420.html` | 301 → … → **200** | `https://optimization-online.org/2001/12/420/` |
-| `http://www.optimization-online.org/DB_FILE/2004/03/836.pdf` | 301 → … → **200** (3 hops) | `https://optimization-online.org/2004/03/836/` — **the landing page, not the PDF** |
-| `https://optimization-online.org/?p=9506` (short URL) | **301** (1 hop) | `https://optimization-online.org/2004/03/836/` |
+| Old-style URL                                                         | Result                     | Final location                                                                     |
+| --------------------------------------------------------------------- | -------------------------- | ---------------------------------------------------------------------------------- |
+| `http://www.optimization-online.org/DB_HTML/2005/03/1078.html`        | 301 → … → **200** (3 hops) | `https://optimization-online.org/2005/03/1078/`                                    |
+| `http://www.optimization-online.org/DB_HTML/2004/03/836.html` (IPOPT) | 301 → … → **200** (3 hops) | `https://optimization-online.org/2004/03/836/`                                     |
+| `http://www.optimization-online.org/DB_HTML/2001/12/420.html`         | 301 → … → **200**          | `https://optimization-online.org/2001/12/420/`                                     |
+| `http://www.optimization-online.org/DB_FILE/2004/03/836.pdf`          | 301 → … → **200** (3 hops) | `https://optimization-online.org/2004/03/836/` — **the landing page, not the PDF** |
+| `https://optimization-online.org/?p=9506` (short URL)                 | **301** (1 hop)            | `https://optimization-online.org/2004/03/836/`                                     |
 
 **Verdict:** old abstract URLs from 2001, 2004 and 2005 all still resolve to the correct
 current record, including the `http://` and `www.` forms. That is 20+ year link stability
 across a full platform change — better than most publishers manage. **One caveat:** old
-direct-PDF links (`DB_FILE/.../ID.pdf`) redirect to the *landing page*, not to a PDF. Any
+direct-PDF links (`DB_FILE/.../ID.pdf`) redirect to the _landing page_, not to a PDF. Any
 crawler that stored `DB_FILE` URLs and expects `application/pdf` will now receive HTML with
 a 200 status. Current PDFs live at `https://optimization-online.org/wp-content/uploads/YYYY/MM/ID.pdf`.
 
 ### Negative controls — three of them
 
-| Probe | Result |
-|---|---|
-| `https://optimization-online.org/this-page-does-not-exist-zzz9999/` | **404**, 93,532 bytes |
-| `http://www.optimization-online.org/DB_HTML/1999/99/999999.html` (bogus old-style) | **404**, 93,528 bytes — *no* redirect issued |
-| `http://www.optimization-online.org/DB_HTML/2000/09/1.html` (plausible but non-existent old ID) | **404** after 2 redirect hops |
-| `https://optimization-online.org/wp-content/uploads/2004/03/999999.pdf` (bogus PDF) | **404**, 93,551 bytes |
-| *Control:* `https://optimization-online.org/wp-content/uploads/2004/03/836.pdf` (real PDF) | **200**, **333,438 bytes**, `Content-Type: application/pdf` |
+| Probe                                                                                           | Result                                                      |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `https://optimization-online.org/this-page-does-not-exist-zzz9999/`                             | **404**, 93,532 bytes                                       |
+| `http://www.optimization-online.org/DB_HTML/1999/99/999999.html` (bogus old-style)              | **404**, 93,528 bytes — _no_ redirect issued                |
+| `http://www.optimization-online.org/DB_HTML/2000/09/1.html` (plausible but non-existent old ID) | **404** after 2 redirect hops                               |
+| `https://optimization-online.org/wp-content/uploads/2004/03/999999.pdf` (bogus PDF)             | **404**, 93,551 bytes                                       |
+| _Control:_ `https://optimization-online.org/wp-content/uploads/2004/03/836.pdf` (real PDF)      | **200**, **333,438 bytes**, `Content-Type: application/pdf` |
 
 So the redirect layer is **selective** — it rewrites only IDs that exist, and returns a real
 404 otherwise. And a 404 body here is ~93 KB of themed error page, so **content-length is
@@ -320,7 +320,7 @@ licence. The copyright terms are (S5, verbatim):
 > obtained…; and (ii) **other users of Optimization Online are granted permission to download
 > the paper for personal use.**"
 
-"Download for personal use" is the *entire* grant. That means: **no redistribution, no
+"Download for personal use" is the _entire_ grant. That means: **no redistribution, no
 inclusion in a derived corpus, no text-and-data-mining of the full text under an open
 licence.** Metadata harvesting via the WordPress API is a different matter and is not
 restricted by robots.txt, but the PDFs themselves are all-rights-reserved-with-a-reading-
@@ -336,7 +336,7 @@ the coordinators, sponsors and hosts (S5).
   structural weakness. Cite the dated permalink (`/YYYY/MM/ID/`), which is what the redirect
   layer preserves; the `?p=NNNNN` short URL also works but is opaque.
 - **Full text is expected to be withdrawn after journal publication** (§4). The archive is
-  explicitly *not* a permanent open-access record; treat it as a preprint announcement
+  explicitly _not_ a permanent open-access record; treat it as a preprint announcement
   service. Archive PDFs you depend on.
 - **The restrictive licence** (§9) is the strictest in this collection and is easy to miss
   because the site otherwise feels like an open repository.
@@ -357,15 +357,15 @@ the coordinators, sponsors and hosts (S5).
 ## 11. Sources
 
 - **S1** — `https://optimization-online.org/about/` — coordinator roster (Principal, Deputy
-  and 17 Area Coordinators with their areas), the *Development* section (conceived in 2000 by
+  and 17 Area Coordinators with their areas), the _Development_ section (conceived in 2000 by
   Goux, Mehrotra and Wright at the Optimization Technology Center, Argonne/Northwestern;
-  Wright as lead moderator and digest mailer 2000–2021; Wächter current lead), *Support*
-  (Mathematical Optimization Society + Wisconsin Institute for Discovery), *Hosting*
-  (Discovery Building), and *Special Credits* ("the new WordPress-based site that went live
+  Wright as lead moderator and digest mailer 2000–2021; Wächter current lead), _Support_
+  (Mathematical Optimization Society + Wisconsin Institute for Discovery), _Hosting_
+  (Discovery Building), and _Special Credits_ ("the new WordPress-based site that went live
   in 2022"). The page also carries the full month-archive widget used for the per-year
   table. Retrieved 2026-09-01. **[DOC]**
 - **S2** — `https://optimization-online.org/` — front page; `<meta name="generator"
-  content="WordPress 6.5.10">`; GeneratePress theme; tag cloud; link to the announcement
+content="WordPress 6.5.10">`; GeneratePress theme; tag cloud; link to the announcement
   list `https://groups.google.com/a/g-groups.wisc.edu/g/optimization-online/`. Retrieved
   2026-09-01. **[WEB]**
 - **S3** — `https://optimization-online.org/categories/` (the full two-level taxonomy with
@@ -381,7 +381,7 @@ the coordinators, sponsors and hosts (S5).
   `2026/04/sequential-nonlinear-programming-approach-to-thermal-aware-vlsi-floorplanning-using-multi-boundary-shapes/`
   for their `Published:`/`Updated:`/`Categories`/`Citation`/`Short URL` fields. Retrieved
   2026-09-01. **[API]/[WEB]**
-- **S5** — `https://optimization-online.org/submit/` — the *Moderation* and *Copyright*
+- **S5** — `https://optimization-online.org/submit/` — the _Moderation_ and _Copyright_
   sections quoted verbatim in §4 and §9. Retrieved 2026-09-01. **[DOC]**
 - **S6** — arXiv API,
   `https://export.arxiv.org/api/query?search_query=cat:math.OC&start=0&max_results=1`,

@@ -4,7 +4,7 @@ Preamble
 
 Through this CERN Open Hardware Licence ("CERN OHL") version 1.2, CERN
 wishes to provide a tool to foster collaboration and sharing among
-hardware designers.  The CERN OHL is copyright CERN. Anyone is welcome
+hardware designers. The CERN OHL is copyright CERN. Anyone is welcome
 to use the CERN OHL, in unmodified form only, for the distribution of
 their own Open Hardware designs. Any other right is reserved. Release
 of hardware designs under the CERN OHL does not constitute an
@@ -15,27 +15,27 @@ involvement by CERN in the development of such designs.
 
 In this Licence, the following terms have the following meanings:
 
-“Licence” means this CERN OHL.
+ï¿½Licenceï¿½ means this CERN OHL.
 
-“Documentation” means schematic diagrams, designs, circuit or circuit
+ï¿½Documentationï¿½ means schematic diagrams, designs, circuit or circuit
 board layouts, mechanical drawings, flow charts and descriptive text,
 and other explanatory material that is explicitly stated as being made
 available under the conditions of this Licence. The Documentation may
 be in any medium, including but not limited to computer files and
 representations on paper, film, or any other media.
 
-“Documentation Location” means a location where the Licensor has
+ï¿½Documentation Locationï¿½ means a location where the Licensor has
 placed Documentation, and which he believes will be publicly
 accessible for at least three years from the first communication to
 the public or distribution of Documentation.
 
-“Product” means either an entire, or any part of a, device built using
+ï¿½Productï¿½ means either an entire, or any part of a, device built using
 the Documentation or the modified Documentation.
 
-“Licensee” means any natural or legal person exercising rights under
+ï¿½Licenseeï¿½ means any natural or legal person exercising rights under
 this Licence.
 
-“Licensor” means any natural or legal person that creates or modifies
+ï¿½Licensorï¿½ means any natural or legal person that creates or modifies
 Documentation and subsequently communicates to the public and/ or
 distributes the resulting Documentation under the terms and conditions
 of this Licence.
@@ -65,7 +65,7 @@ to this Licence. The use of such software, firmware, or code is
 otherwise subject to the applicable licence terms and conditions.
 
 3. Copying, modification, communication to the public and distribution
-of the Documentation
+   of the Documentation
 
 3.1. The Licensee shall keep intact all copyright and trademarks
 notices, all notices referring to Documentation Location, and all
@@ -134,7 +134,7 @@ dates of production of Products the Licensee has (had) manufactured
 
 5. Warranty and liability
 
-5.1. DISCLAIMER – The Documentation and any modified Documentation are
+5.1. DISCLAIMER ï¿½ The Documentation and any modified Documentation are
 provided "as is" and any express or implied warranties, including, but
 not limited to, implied warranties of merchantability, of satisfactory
 quality, non-infringement of third party rights, and fitness for a
@@ -149,7 +149,7 @@ essential part of this Licence and a condition for the grant of any
 rights granted under this Licence. The Licensee warrants that it does
 not act in a consumer capacity.
 
-5.2. LIMITATION OF LIABILITY – The Licensor shall have no liability
+5.2. LIMITATION OF LIABILITY ï¿½ The Licensor shall have no liability
 for direct, indirect, special, incidental, consequential, exemplary,
 punitive or other damages of any character including, without
 limitation, procurement of substitute goods or services, loss of use,

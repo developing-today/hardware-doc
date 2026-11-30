@@ -29,13 +29,13 @@ ESP32-S3 ──SPI3_HOST──▶ Stamp-LoRa-1262 (U14, 13-pin) ──▶ FPC an
                    ▲ VIN_3V3   ◀── 3V3_L2_LoRa (SSP7615-33DFR U9), enabled by M5PM1 G2
 ```
 
-| Element | Part | Record |
-|---|---|---|
-| Module | M5Stack `Stamp-LoRa-1262-mini`, designator `U14` | [`components/m5stack/stamp-lora-1262`](../../../../components/m5stack/stamp-lora-1262/README.md) |
-| Radio | Semtech **SX1262** | (module-internal) |
-| Rail enable | **M5PM1 `G2`** (`PYG2_LoRa_EN`) | [`components/m5stack/m5pm1`](../../../../components/m5stack/m5pm1/README.md) |
-| Reset / antenna switch | M5IOE1 `IO10` / `IO2` | [`components/m5stack/m5ioe1`](../../../../components/m5stack/m5ioe1/README.md) |
-| Antenna | built-in FPC | vendor spec; no part identified |
+| Element                | Part                                             | Record                                                                                           |
+| ---------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Module                 | M5Stack `Stamp-LoRa-1262-mini`, designator `U14` | [`components/m5stack/stamp-lora-1262`](../../../../components/m5stack/stamp-lora-1262/README.md) |
+| Radio                  | Semtech **SX1262**                               | (module-internal)                                                                                |
+| Rail enable            | **M5PM1 `G2`** (`PYG2_LoRa_EN`)                  | [`components/m5stack/m5pm1`](../../../../components/m5stack/m5pm1/README.md)                     |
+| Reset / antenna switch | M5IOE1 `IO10` / `IO2`                            | [`components/m5stack/m5ioe1`](../../../../components/m5stack/m5ioe1/README.md)                   |
+| Antenna                | built-in FPC                                     | vendor spec; no part identified                                                                  |
 
 > **Bus naming.** The schematic net names say `SPI1` (`G38_SPI1_MOSI` etc.), but the
 > firmware opens **`SPI3_HOST`** (`hal_lora.cpp:22`). Both are correct in their own
@@ -45,12 +45,12 @@ ESP32-S3 ──SPI3_HOST──▶ Stamp-LoRa-1262 (U14, 13-pin) ──▶ FPC an
 
 ## 2. Prerequisites and exact versions
 
-| Item | Value | Note |
-|---|---|---|
-| **RadioLib** | **7.2.1**, commit `b91c6af112e423dcb14529ade5827802a14e1015` | What the factory firmware pins |
-| RadioLib in the published PlatformIO snippet | **unpinned** — `https://github.com/jgromes/RadioLib` | ⚠ pulls `master`, not 7.2.1 |
-| M5PM1 / M5IOE1 | 1.0.7 / 1.0.9 | Needed for the rail and reset |
-| ESP-IDF | 5.5.1 | |
+| Item                                         | Value                                                        | Note                           |
+| -------------------------------------------- | ------------------------------------------------------------ | ------------------------------ |
+| **RadioLib**                                 | **7.2.1**, commit `b91c6af112e423dcb14529ade5827802a14e1015` | What the factory firmware pins |
+| RadioLib in the published PlatformIO snippet | **unpinned** — `https://github.com/jgromes/RadioLib`         | ⚠ pulls `master`, not 7.2.1   |
+| M5PM1 / M5IOE1                               | 1.0.7 / 1.0.9                                                | Needed for the rail and reset  |
+| ESP-IDF                                      | 5.5.1                                                        |                                |
 
 > The vendor's own build **patches RadioLib to remove `idf_component.yml`** so it builds
 > as a plain component rather than a managed one. If you are reproducing factory
@@ -64,15 +64,15 @@ implements a `RadioLibHal` over ESP-IDF SPI/GPIO and hands six pin numbers to Ra
 
 ## 3. Resources consumed
 
-| Resource | Value |
-|---|---|
-| ESP32-S3 GPIO | **six**: GPIO38, 39, 40, 41 (SPI), GPIO21 (`BUSY`), GPIO5 (`DIO1`) |
-| SPI host | **`SPI3_HOST`**, **8 MHz** (`LORA_SPI_FREQ_HZ = 8000000`) |
-| Series resistor | 22 Ω on SCK (`R34`) |
-| Expander pins | `IO10` reset, `IO2` antenna switch |
-| M5PM1 pin | `G2`, rail enable |
-| Rail | `3V3_L2_LoRa`, an SSP7615-33DFR LDO rated 400 mA |
-| Interrupt | GPIO5, `GPIO_INTR_POSEDGE` in the vendor's RadioLibHal |
+| Resource        | Value                                                              |
+| --------------- | ------------------------------------------------------------------ |
+| ESP32-S3 GPIO   | **six**: GPIO38, 39, 40, 41 (SPI), GPIO21 (`BUSY`), GPIO5 (`DIO1`) |
+| SPI host        | **`SPI3_HOST`**, **8 MHz** (`LORA_SPI_FREQ_HZ = 8000000`)          |
+| Series resistor | 22 Ω on SCK (`R34`)                                                |
+| Expander pins   | `IO10` reset, `IO2` antenna switch                                 |
+| M5PM1 pin       | `G2`, rail enable                                                  |
+| Rail            | `3V3_L2_LoRa`, an SSP7615-33DFR LDO rated 400 mA                   |
+| Interrupt       | GPIO5, `GPIO_INTR_POSEDGE` in the vendor's RadioLibHal             |
 
 ## 4. Bring-up order matters
 
@@ -93,20 +93,20 @@ I²C bus.
 
 `hal_lora.cpp:32–43` and `:333–344`. `executed-success` on the read; `not-tested`.
 
-| Parameter | Value |
-|---|---|
-| Frequency | **868.0 MHz** |
-| Bandwidth | **62.5 kHz** |
-| Spreading factor | **12** |
-| Coding rate | **8** (4/8) |
-| Sync word | **`0x34`** |
-| TX power | **22 dBm** |
-| Preamble | 10 symbols |
-| **TCXO voltage** | **3.0 V** |
-| Regulator | **LDO** (`useRegulatorLDO = true`) |
-| Current limit | **140 mA** |
-| Max packet | 255 bytes |
-| `setDio2AsRfSwitch` | **true** |
+| Parameter           | Value                              |
+| ------------------- | ---------------------------------- |
+| Frequency           | **868.0 MHz**                      |
+| Bandwidth           | **62.5 kHz**                       |
+| Spreading factor    | **12**                             |
+| Coding rate         | **8** (4/8)                        |
+| Sync word           | **`0x34`**                         |
+| TX power            | **22 dBm**                         |
+| Preamble            | 10 symbols                         |
+| **TCXO voltage**    | **3.0 V**                          |
+| Regulator           | **LDO** (`useRegulatorLDO = true`) |
+| Current limit       | **140 mA**                         |
+| Max packet          | 255 bytes                          |
+| `setDio2AsRfSwitch` | **true**                           |
 
 ```cpp
 radio.begin(868.0f, 62.5f, 12, 8, 0x34, 22, 10, 3.0f, true);
@@ -126,7 +126,7 @@ radio.startReceive();
 > exactly the mistake the module record warns about.
 >
 > `setDio2AsRfSwitch(true)` likewise says `DIO2` drives an internal RF switch. That is
-> *not* the same signal as `SX_ANT_SW` on M5IOE1 `IO2`, whose semantics remain
+> _not_ the same signal as `SX_ANT_SW` on M5IOE1 `IO2`, whose semantics remain
 > undocumented (module record G4) — the firmware sets it HIGH once and never touches it
 > again.
 
@@ -156,18 +156,18 @@ an expander pin. You must do it yourself (§4).
 
 **This section is short because the evidence is thin, not because the topic is minor.**
 
-| Question | Answer |
-|---|---|
-| Band the SKU claims | **868 MHz – 923 MHz**, one wideband range |
-| **Band actually certified (US)** | **903.0 – 914.9 MHz** — FCC ID `2AN3WM5PAPERMONO`, granted 2026-08-12 |
-| **Certified conducted power (US)** | **11.5 dBm** declared tune-up; 11.24 / 11.20 / 11.18 dBm measured peak on low/mid/high |
-| **Antenna gain** | **−5.0 dBi @ 910 MHz**, 15.9 % total efficiency (`RSY-E8131`, 52 × 7.7 mm FPC) |
-| Regional variants | **None.** One SKU, one default variant, both products |
-| What the firmware uses | **868.0 MHz**, hard-coded — the EU band |
-| Regional band plan support | **Not documented anywhere.** No LoRaWAN region table, no channel plan, no duty-cycle handling in any vendor code |
-| Certification | **Corrected 2026-09-20 — it is certified.** M5Stack publishes nothing (`/en/certification` really does return zero matches), but **FCC ID `2AN3WM5PAPERMONO`** was granted 2026-08-12 and the exhibits are public. A Japanese MIC number `Ⓡ 211-260514` appears on the label artwork, **unverified**. **No CE DoC, IC, RCM, UKCA or SRRC record located.** [`certification.md`](../certification.md) |
-| **Duty cycle** | **Not stated anywhere in the fetched exhibits.** The SAR report gives a duty cycle only for 802.11b. If your region imposes a sub-GHz duty-cycle limit, this filing will not tell you what M5Stack assumed |
-| Module datasheet | **Does not exist in any form located.** M5Stack's datasheet list links the *Semtech chip* datasheet, not a module document |
+| Question                           | Answer                                                                                                                                                                                                                                                                                                                                                                                               |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Band the SKU claims                | **868 MHz – 923 MHz**, one wideband range                                                                                                                                                                                                                                                                                                                                                            |
+| **Band actually certified (US)**   | **903.0 – 914.9 MHz** — FCC ID `2AN3WM5PAPERMONO`, granted 2026-08-12                                                                                                                                                                                                                                                                                                                                |
+| **Certified conducted power (US)** | **11.5 dBm** declared tune-up; 11.24 / 11.20 / 11.18 dBm measured peak on low/mid/high                                                                                                                                                                                                                                                                                                               |
+| **Antenna gain**                   | **−5.0 dBi @ 910 MHz**, 15.9 % total efficiency (`RSY-E8131`, 52 × 7.7 mm FPC)                                                                                                                                                                                                                                                                                                                       |
+| Regional variants                  | **None.** One SKU, one default variant, both products                                                                                                                                                                                                                                                                                                                                                |
+| What the firmware uses             | **868.0 MHz**, hard-coded — the EU band                                                                                                                                                                                                                                                                                                                                                              |
+| Regional band plan support         | **Not documented anywhere.** No LoRaWAN region table, no channel plan, no duty-cycle handling in any vendor code                                                                                                                                                                                                                                                                                     |
+| Certification                      | **Corrected 2026-09-20 — it is certified.** M5Stack publishes nothing (`/en/certification` really does return zero matches), but **FCC ID `2AN3WM5PAPERMONO`** was granted 2026-08-12 and the exhibits are public. A Japanese MIC number `Ⓡ 211-260514` appears on the label artwork, **unverified**. **No CE DoC, IC, RCM, UKCA or SRRC record located.** [`certification.md`](../certification.md) |
+| **Duty cycle**                     | **Not stated anywhere in the fetched exhibits.** The SAR report gives a duty cycle only for 802.11b. If your region imposes a sub-GHz duty-cycle limit, this filing will not tell you what M5Stack assumed                                                                                                                                                                                           |
+| Module datasheet                   | **Does not exist in any form located.** M5Stack's datasheet list links the _Semtech chip_ datasheet, not a module document                                                                                                                                                                                                                                                                           |
 
 **Revised 2026-09-20.** RF output power at the connector and antenna gain are no
 longer unknown — the FCC filing gives both, and neither is flattering:
@@ -199,39 +199,39 @@ on it.
 
 ## 8. Limits
 
-| Class | Limit |
-|---|---|
-| **Silicon (SX1262)** | 255-byte packets; TCXO configuration must match the module or the radio fails silently after apparently initialising |
-| **Board** | **LoRa is not fitted on the PaperMono-Lite.** The entire USD 10 price delta is NFC + LoRa |
-| **Board** | Reset and antenna switch behind I²C — **no I²C, no LoRa reset** |
-| **Board** | Rail enable behind the M5PM1 — **no I²C, no LoRa power** |
-| **Board** | Module pins 11–13 carry pad markers but **no printed name, no net label and no drawn no-connect glyph**. Recorded as *unlabelled*, which is not the same as *proven no-connect* |
-| **Framework** | RadioLib unpinned in the published config vs 7.2.1 pinned in the firmware |
-| **Observed** | **Nothing.** No range, throughput, sensitivity or current measurement exists from anyone |
+| Class                | Limit                                                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Silicon (SX1262)** | 255-byte packets; TCXO configuration must match the module or the radio fails silently after apparently initialising                                                            |
+| **Board**            | **LoRa is not fitted on the PaperMono-Lite.** The entire USD 10 price delta is NFC + LoRa                                                                                       |
+| **Board**            | Reset and antenna switch behind I²C — **no I²C, no LoRa reset**                                                                                                                 |
+| **Board**            | Rail enable behind the M5PM1 — **no I²C, no LoRa power**                                                                                                                        |
+| **Board**            | Module pins 11–13 carry pad markers but **no printed name, no net label and no drawn no-connect glyph**. Recorded as _unlabelled_, which is not the same as _proven no-connect_ |
+| **Framework**        | RadioLib unpinned in the published config vs 7.2.1 pinned in the firmware                                                                                                       |
+| **Observed**         | **Nothing.** No range, throughput, sensitivity or current measurement exists from anyone                                                                                        |
 
 ## 9. Conflicts and simultaneous use
 
-| Combination | Verdict | Mechanism |
-|---|---|---|
-| **LoRa + [Wi-Fi](wifi-and-bluetooth.md)** | ✅ **they do not share a radio** | LoRa is **sub-GHz, 868–923 MHz**, on a separate SX1262 with its own FPC antenna. Wi-Fi/BLE is **2.4 GHz** inside the ESP32-S3. Different bands, different antennas, different peripherals (`SPI3_HOST` vs the internal radio). There is no coexistence scheduling to do. What they *do* share is CPU time and the battery |
-| LoRa + [display](epaper-display.md) | ✅ | Separate SPI hosts — `SPI3_HOST` vs `SPI2_HOST` |
-| LoRa + [microSD](microsd.md) | ✅ | SD is SDMMC, not SPI |
-| LoRa + [NFC](nfc.md) | ✅ RF-wise | 13.56 MHz vs sub-GHz. Both need the shared I²C bus for their enables |
-| LoRa TX + [battery](battery-and-charging.md) | ⚠ unquantified | 22 dBm on a 400 mA LDO with a 140 mA current limit set in software. No measurement exists |
-| LoRa + [sleep](power-and-sleep.md) | ⚠ | Sheet 1 lists LoRa as an **L2 wake source**, but **no vendor firmware exercises that path**. Untested |
-| LoRa + expander interrupts on `IO2`/`IO3` | ❌ | Documented M5IOE1 interrupt exclusion pair — LoRa antenna switch vs e-paper rail |
-| LoRa + expander interrupts on `IO10`/`IO14` | ❌ | Same — LoRa reset vs microSD power |
+| Combination                                  | Verdict                          | Mechanism                                                                                                                                                                                                                                                                                                                 |
+| -------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **LoRa + [Wi-Fi](wifi-and-bluetooth.md)**    | ✅ **they do not share a radio** | LoRa is **sub-GHz, 868–923 MHz**, on a separate SX1262 with its own FPC antenna. Wi-Fi/BLE is **2.4 GHz** inside the ESP32-S3. Different bands, different antennas, different peripherals (`SPI3_HOST` vs the internal radio). There is no coexistence scheduling to do. What they _do_ share is CPU time and the battery |
+| LoRa + [display](epaper-display.md)          | ✅                               | Separate SPI hosts — `SPI3_HOST` vs `SPI2_HOST`                                                                                                                                                                                                                                                                           |
+| LoRa + [microSD](microsd.md)                 | ✅                               | SD is SDMMC, not SPI                                                                                                                                                                                                                                                                                                      |
+| LoRa + [NFC](nfc.md)                         | ✅ RF-wise                       | 13.56 MHz vs sub-GHz. Both need the shared I²C bus for their enables                                                                                                                                                                                                                                                      |
+| LoRa TX + [battery](battery-and-charging.md) | ⚠ unquantified                  | 22 dBm on a 400 mA LDO with a 140 mA current limit set in software. No measurement exists                                                                                                                                                                                                                                 |
+| LoRa + [sleep](power-and-sleep.md)           | ⚠                               | Sheet 1 lists LoRa as an **L2 wake source**, but **no vendor firmware exercises that path**. Untested                                                                                                                                                                                                                     |
+| LoRa + expander interrupts on `IO2`/`IO3`    | ❌                               | Documented M5IOE1 interrupt exclusion pair — LoRa antenna switch vs e-paper rail                                                                                                                                                                                                                                          |
+| LoRa + expander interrupts on `IO10`/`IO14`  | ❌                               | Same — LoRa reset vs microSD power                                                                                                                                                                                                                                                                                        |
 
 ## 10. Debugging
 
-| Symptom | Cause |
-|---|---|
-| `begin()` returns an error | Rail not enabled (M5PM1 `G2`); or reset never released (M5IOE1 `IO10`); or the bring-up order was wrong (§4) |
-| Initialises, then never transmits or receives | **The classic TCXO mismatch.** Use `tcxoVoltage = 3.0f` as the firmware does; do not "simplify" it to 0 |
-| No interrupt on RX | GPIO5 `DIO1`; the vendor HAL registers `GPIO_INTR_POSEDGE` and skips registration entirely if the GPIO ISR service is not installed |
-| Works, but glacially | SF12 / BW 62.5 kHz is the vendor default (§5). Change it deliberately |
-| Different behaviour from the factory demo | The published PlatformIO snippet pulls RadioLib `master`, not 7.2.1 |
-| Radio disappears after a sleep cycle | The rail is M5PM1-owned; re-run the whole bring-up |
+| Symptom                                       | Cause                                                                                                                               |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `begin()` returns an error                    | Rail not enabled (M5PM1 `G2`); or reset never released (M5IOE1 `IO10`); or the bring-up order was wrong (§4)                        |
+| Initialises, then never transmits or receives | **The classic TCXO mismatch.** Use `tcxoVoltage = 3.0f` as the firmware does; do not "simplify" it to 0                             |
+| No interrupt on RX                            | GPIO5 `DIO1`; the vendor HAL registers `GPIO_INTR_POSEDGE` and skips registration entirely if the GPIO ISR service is not installed |
+| Works, but glacially                          | SF12 / BW 62.5 kHz is the vendor default (§5). Change it deliberately                                                               |
+| Different behaviour from the factory demo     | The published PlatformIO snippet pulls RadioLib `master`, not 7.2.1                                                                 |
+| Radio disappears after a sleep cycle          | The rail is M5PM1-owned; re-run the whole bring-up                                                                                  |
 
 ## 11. Unresolved questions
 
@@ -242,32 +242,31 @@ on it.
 - **No regional band plan, no certification, no module datasheet** (§7).
 - Whether LoRa genuinely works as an L2 wake source.
 
-
 ## 12. Software that actually exists — added 2026-09-11
 
 Prior sweeps recorded **"zero LoRa implementations found"**. That was a
 search-term artifact: searching `papermono` rather than `lora` surfaces three
 working radios immediately.
 
-| Project | Stack | What it does |
-|---|---|---|
-| **`m5stack/M5PaperMono-UserDemo`** @ `c109910` | ESP-IDF + **RadioLib** | The factory demo. Full TX/RX app in `main/apps/app_lora/`; HAL in `main/hal/hal_lora.cpp` |
-| **`canardleteer/papermono-rs`** @ `67ee512` | Rust / Embassy, bare-metal SX1262 | Behind `--features c153`. Includes a **104-slot US915 channel energy sweeper** and a packet sniffer |
-| **`osprey74/Nostos`** @ `56acd5e` | Rust | **Receives Meshtastic traffic** — on-air header parse, AES-CTR decrypt, Position protobuf decode |
+| Project                                        | Stack                             | What it does                                                                                        |
+| ---------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **`m5stack/M5PaperMono-UserDemo`** @ `c109910` | ESP-IDF + **RadioLib**            | The factory demo. Full TX/RX app in `main/apps/app_lora/`; HAL in `main/hal/hal_lora.cpp`           |
+| **`canardleteer/papermono-rs`** @ `67ee512`    | Rust / Embassy, bare-metal SX1262 | Behind `--features c153`. Includes a **104-slot US915 channel energy sweeper** and a packet sniffer |
+| **`osprey74/Nostos`** @ `56acd5e`              | Rust                              | **Receives Meshtastic traffic** — on-air header parse, AES-CTR decrypt, Position protobuf decode    |
 
 ### `Nostos` is the most interesting of the three
 
-`crates/nostos-meshtastic` implements a *custom* Meshtastic receiver — it is not
+`crates/nostos-meshtastic` implements a _custom_ Meshtastic receiver — it is not
 Meshtastic firmware. Its radio config differs from the vendor's in every
 parameter:
 
-| | Factory demo | Nostos (Meshtastic RX) |
-|---|---|---|
-| Frequency | 868.0 MHz | **923.000 MHz** |
-| Bandwidth | 62.5 kHz | **125 kHz** |
-| Spreading factor | SF12 | **SF9** |
-| Coding rate | 4/8 | **4/5** |
-| Sync word | `0x34` | **`0x3A`** |
+|                  | Factory demo | Nostos (Meshtastic RX) |
+| ---------------- | ------------ | ---------------------- |
+| Frequency        | 868.0 MHz    | **923.000 MHz**        |
+| Bandwidth        | 62.5 kHz     | **125 kHz**            |
+| Spreading factor | SF12         | **SF9**                |
+| Coding rate      | 4/8          | **4/5**                |
+| Sync word        | `0x34`       | **`0x3A`**             |
 
 That is a second, independently-chosen configuration on this exact hardware —
 useful as a cross-check that the bring-up sequence in §4 is not vendor-specific
@@ -276,11 +275,11 @@ folklore.
 ### Meshtastic upstream does **not** support this device
 
 `meshtastic/firmware` has **no PaperMono or M5Paper variant** (code search for
-`papermono` in that repo: 0 results). M5Stack devices that *are* supported
+`papermono` in that repo: 0 results). M5Stack devices that _are_ supported
 include **`m5stack_coreink`** — an ESP32 e-paper device — plus `m5stack_core`,
 `cores3`, `cardputer_adv`, `unitc6l` and `stamp-c3`. The single `m5paper` hit is
 a URL in a comment in `variants/esp32/m5stack_coreink/variant.h:96`, pointing at
-the *old* M5Paper schematic.
+the _old_ M5Paper schematic.
 
 **Porting is feasible but not trivial.** Every pin is known and the SX1262 is a
 first-class Meshtastic radio — but `SX_NRST`, `SX_ANT_SW` and the rail enable all
@@ -289,7 +288,7 @@ GPIOs. That indirection, not the radio, is the work.
 
 ### Partial answer to the `SX_ANT_SW` question (§11)
 
-Still not *documented* anywhere, but the vendor HAL's own comment names the
+Still not _documented_ anywhere, but the vendor HAL's own comment names the
 intent — `hal_lora.cpp:299-313` drives it HIGH during bring-up with the comment
 **"engage FPC antenna"**:
 
@@ -310,13 +309,13 @@ reset LOW → ant-sw HIGH → rail HIGH → **15 ms settle** → reset HIGH →
 
 ## Applicability
 
-| Field | Value |
-|---|---|
-| Hardware revision | **V0.6.2**, **SKU C153 only**. ❌ Not fitted on C153-LITE |
-| Framework range | RadioLib **7.2.1** (pinned) · ESP-IDF 5.5.1 · M5PM1 1.0.7 · M5IOE1 1.0.9 |
-| Evidence | Pin map: **schematic + firmware, cross-confirmed**. Radio parameters: **read from vendor source** at cited `file:line`, `executed-success`. TCXO: **`inferred`** from the firmware. Regional/regulatory: **verified negative** |
-| Confidence | High on wiring and the vendor's radio config; **none on RF performance or legality in any region** |
-| Last verified | **2026-09-01** |
+| Field             | Value                                                                                                                                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Hardware revision | **V0.6.2**, **SKU C153 only**. ❌ Not fitted on C153-LITE                                                                                                                                                                      |
+| Framework range   | RadioLib **7.2.1** (pinned) · ESP-IDF 5.5.1 · M5PM1 1.0.7 · M5IOE1 1.0.9                                                                                                                                                       |
+| Evidence          | Pin map: **schematic + firmware, cross-confirmed**. Radio parameters: **read from vendor source** at cited `file:line`, `executed-success`. TCXO: **`inferred`** from the firmware. Regional/regulatory: **verified negative** |
+| Confidence        | High on wiring and the vendor's radio config; **none on RF performance or legality in any region**                                                                                                                             |
+| Last verified     | **2026-09-01**                                                                                                                                                                                                                 |
 
 ## Related
 

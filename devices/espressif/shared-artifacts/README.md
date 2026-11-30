@@ -16,8 +16,8 @@ Retrieved **2026-08-21**. Every PDF validated by `%PDF` magic; every ZIP validat
 
 ### Applies to all five ESP32-P4 boards
 
-| File | Bytes | SHA-256 | Source URL |
-|---|---:|---|---|
+| File                                                                                                      |      Bytes | SHA-256                                                            | Source URL                                                                                            |
+| --------------------------------------------------------------------------------------------------------- | ---------: | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
 | ~~`esp-dev-kits-en-master-esp32p4.pdf`~~ **archived 2026-08-24** — [record](ARCHIVED-FRAMEWORK-GUIDES.md) | 30 482 003 | `04d75d2acda82c8f5136bfed4d1732e7e4bd095437e2ecacce271374d8f8538c` | https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp-dev-kits-en-master-esp32p4.pdf |
 
 This is the `esp-docs` PDF build of the entire `esp-dev-kits` project rendered for the `esp32p4` target — i.e. **the offline user guide for every P4 board in one file**, current and EOL. It is the single most useful artifact in this directory. Because it is a `master` build it carries no cover version number; it is pinned by SHA-256 and retrieval date instead.
@@ -31,22 +31,21 @@ This is the `esp-docs` PDF build of the entire `esp-dev-kits` project rendered f
 > [`DRIVER-DATASHEETS-MOVED.md`](DRIVER-DATASHEETS-MOVED.md) for the rationale and the boundary
 > this directory now applies.
 
-
-| File | Bytes | SHA-256 | Source URL |
-|---|---:|---|---|
-| `1.0K-GT-15PB-fpc-connector-specification.pdf` | 1 257 112 | `9cbe18e256bdab92010f96bf35da06e882e84d5f45e82b4fd8df5121b3298aba` | `https://dl.espressif.com/dl/schematics/1.0K-GT-15PB_specification.pdf` |
-| `camera-module-datasheet.pdf` | 2 810 779 | `34c6b337b0b2d555c2c8a412196c0eb93924fa9189f0d9e925fed4644d1922cc` | `https://dl.espressif.com/dl/schematics/camera_datasheet.pdf` |
-| `display-datasheet.pdf` | 897 664 | `f426dba146929c85441ac68720126e2c8a29d9bde58a66b72e3b5aa23d20c9de` | `https://dl.espressif.com/dl/schematics/display_datasheet.pdf` |
-| `ek73217bcga-datasheet.pdf` **→ [moved to `components/fitipower/ek73217bcga/`](../../../components/fitipower/ek73217bcga/artifacts/ek73217bcga-datasheet.pdf)** | 1 571 109 | `bd4ec28f5b11ab95536da6cf6162af18ff8d1ec34fa19379444eb5c0e8f7763a` | `https://dl.espressif.com/dl/schematics/display_driver_chip_EK73217BCGA_datasheet.pdf` |
-| `ek79007ad-datasheet.pdf` **→ [moved to `components/fitipower/ek79007ad/`](../../../components/fitipower/ek79007ad/artifacts/ek79007ad-datasheet.pdf)** | 3 723 767 | `2dbab767e040959f1c7ce1ae3af4e65c888e04d88b066bcb1f3bddee6c8287a4` | `https://dl.espressif.com/dl/schematics/display_driver_chip_EK79007AD_datasheet.pdf` |
-| `lcd-subboard-schematics.pdf` | 328 112 | `cbb6a53dc20a68748784b5bf3548801710f925bd69dbdb75510a9a46d6d0007a` | `https://dl.espressif.com/dl/schematics/esp32-p4-function-ev-board-lcd-subboard-schematics.pdf` |
-| `lcd-subboard-pcb-layout.pdf` | 384 111 | `6f1c9a3570205d42bb117a7a3eb930a97646e44d346a244a02eff2c885d69774` | `https://dl.espressif.com/dl/schematics/esp32-p4-function-ev-board-lcd-subboard-pcb-layout.pdf` |
-| `camera-subboard-schematics.pdf` | 332 122 | `dcb30637c379e9fde13dfadefe1b143902fd6ec53383e562ddbab33b271dbe37` | `https://dl.espressif.com/dl/schematics/esp32-p4-function-ev-board-camera-subboard-schematics.pdf` |
-| `camera-subboard-pcb-layout.pdf` | 140 496 | `791c0922cc94891d12a965dcd9c866c3fc663b8d216f6019d9e6ab6873561127` | `https://dl.espressif.com/dl/schematics/esp32-p4-function-ev-board-camera-subboard-pcb-layout.pdf` |
-| `lcd-subboard-assembly-drawing.pdf` | 85 267 | `721e1b04cc39082b95a871fc669b331ed020d67f2e383609ac34f352ec822906` | **No standalone URL** — extracted from `lcd-adapter-board-reference-design.zip` on 2026-08-24 |
-| `camera-subboard-assembly-drawing.pdf` | 20 334 | `c527fae12051dadcfa7aefd35bbabd668302e7e262dd30712c389c68d1e46376` | **No standalone URL** — extracted from `camera-adapter-board-reference-design.zip` on 2026-08-24 |
-| `lcd-adapter-board-reference-design.zip` | 1 276 237 | `231e1ff2f9373de5b9924eaaab00801ad777fb483945629f160423c3752693ed` | `https://dl.espressif.com/schematics/LCDAdapterBoardReferenceDesign.zip` |
-| `camera-adapter-board-reference-design.zip` | 1 349 188 | `2ab4b8ad20b60817ddd1e8d72de0680f841c9bc0d452b82d9d93aa82c9b8e529` | `https://dl.espressif.com/schematics/CameraAdapterBoardReferenceDesign.zip` |
+| File                                                                                                                                                            |     Bytes | SHA-256                                                            | Source URL                                                                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------: | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `1.0K-GT-15PB-fpc-connector-specification.pdf`                                                                                                                  | 1 257 112 | `9cbe18e256bdab92010f96bf35da06e882e84d5f45e82b4fd8df5121b3298aba` | `https://dl.espressif.com/dl/schematics/1.0K-GT-15PB_specification.pdf`                            |
+| `camera-module-datasheet.pdf`                                                                                                                                   | 2 810 779 | `34c6b337b0b2d555c2c8a412196c0eb93924fa9189f0d9e925fed4644d1922cc` | `https://dl.espressif.com/dl/schematics/camera_datasheet.pdf`                                      |
+| `display-datasheet.pdf`                                                                                                                                         |   897 664 | `f426dba146929c85441ac68720126e2c8a29d9bde58a66b72e3b5aa23d20c9de` | `https://dl.espressif.com/dl/schematics/display_datasheet.pdf`                                     |
+| `ek73217bcga-datasheet.pdf` **→ [moved to `components/fitipower/ek73217bcga/`](../../../components/fitipower/ek73217bcga/artifacts/ek73217bcga-datasheet.pdf)** | 1 571 109 | `bd4ec28f5b11ab95536da6cf6162af18ff8d1ec34fa19379444eb5c0e8f7763a` | `https://dl.espressif.com/dl/schematics/display_driver_chip_EK73217BCGA_datasheet.pdf`             |
+| `ek79007ad-datasheet.pdf` **→ [moved to `components/fitipower/ek79007ad/`](../../../components/fitipower/ek79007ad/artifacts/ek79007ad-datasheet.pdf)**         | 3 723 767 | `2dbab767e040959f1c7ce1ae3af4e65c888e04d88b066bcb1f3bddee6c8287a4` | `https://dl.espressif.com/dl/schematics/display_driver_chip_EK79007AD_datasheet.pdf`               |
+| `lcd-subboard-schematics.pdf`                                                                                                                                   |   328 112 | `cbb6a53dc20a68748784b5bf3548801710f925bd69dbdb75510a9a46d6d0007a` | `https://dl.espressif.com/dl/schematics/esp32-p4-function-ev-board-lcd-subboard-schematics.pdf`    |
+| `lcd-subboard-pcb-layout.pdf`                                                                                                                                   |   384 111 | `6f1c9a3570205d42bb117a7a3eb930a97646e44d346a244a02eff2c885d69774` | `https://dl.espressif.com/dl/schematics/esp32-p4-function-ev-board-lcd-subboard-pcb-layout.pdf`    |
+| `camera-subboard-schematics.pdf`                                                                                                                                |   332 122 | `dcb30637c379e9fde13dfadefe1b143902fd6ec53383e562ddbab33b271dbe37` | `https://dl.espressif.com/dl/schematics/esp32-p4-function-ev-board-camera-subboard-schematics.pdf` |
+| `camera-subboard-pcb-layout.pdf`                                                                                                                                |   140 496 | `791c0922cc94891d12a965dcd9c866c3fc663b8d216f6019d9e6ab6873561127` | `https://dl.espressif.com/dl/schematics/esp32-p4-function-ev-board-camera-subboard-pcb-layout.pdf` |
+| `lcd-subboard-assembly-drawing.pdf`                                                                                                                             |    85 267 | `721e1b04cc39082b95a871fc669b331ed020d67f2e383609ac34f352ec822906` | **No standalone URL** — extracted from `lcd-adapter-board-reference-design.zip` on 2026-08-24      |
+| `camera-subboard-assembly-drawing.pdf`                                                                                                                          |    20 334 | `c527fae12051dadcfa7aefd35bbabd668302e7e262dd30712c389c68d1e46376` | **No standalone URL** — extracted from `camera-adapter-board-reference-design.zip` on 2026-08-24   |
+| `lcd-adapter-board-reference-design.zip`                                                                                                                        | 1 276 237 | `231e1ff2f9373de5b9924eaaab00801ad777fb483945629f160423c3752693ed` | `https://dl.espressif.com/schematics/LCDAdapterBoardReferenceDesign.zip`                           |
+| `camera-adapter-board-reference-design.zip`                                                                                                                     | 1 349 188 | `2ab4b8ad20b60817ddd1e8d72de0680f841c9bc0d452b82d9d93aa82c9b8e529` | `https://dl.espressif.com/schematics/CameraAdapterBoardReferenceDesign.zip`                        |
 
 The two **assembly drawings** are the only files here that Espressif does not publish as
 standalone downloads. They were promoted out of the adapter-board ZIPs so they are discoverable;
@@ -82,7 +81,7 @@ The camera adapter ZIP has the identical structure. Both ship **editable EDA sou
 Two caveats. The schematic (V1.3, 2024-07-09) is a later revision than the PCB (V1.2, 2024-05-27), the same mismatch pattern seen on the [ESP32-P4-EYE](../esp32-p4-eye/README.md#2-a-versioning-wrinkle-worth-noticing). And several member paths contain non-ASCII (Chinese) directory names; they are preserved as supplied rather than renamed, since renaming inside an archive would break its integrity hash.
 
 > **Both caveats were confirmed and sharpened by the 2026-08-24 extraction.** The version skew is
-> worse than "schematic vs PCB": *every* manufacturing output — Gerbers, drill, placement,
+> worse than "schematic vs PCB": _every_ manufacturing output — Gerbers, drill, placement,
 > assembly drawing and fabrication notes — is V1.2, and only the schematic is V1.3. Separately,
 > the Chinese directory name `04_PCB 加工说明` is stored as **unflagged UTF-8**, so the usual
 > CP437→GBK repair produces mojibake; decode the raw bytes as UTF-8 instead. Both are documented
@@ -90,12 +89,12 @@ Two caveats. The schematic (V1.3, 2024-07-09) is a later revision than the PCB (
 
 ### Applies to the EYE family (P4X-EYE and the EOL P4-EYE)
 
-| File | Bytes | SHA-256 | Source URL |
-|---|---:|---|---|
-| `ov2710-camera-module-datasheet.pdf` | 159 720 | `d34890622db7f06324242329e6b5193597c0088ffe9a2765194166ae3b201912` | `https://dl.espressif.com/AE/esp-dev-kits/ov2710pbv1.1web.pdf` |
-| `hdf2710-47-mipi-camera-module-spec.pdf` | 246 656 | `050c43a50e45e77436dc99486098614f4ee04511c3586d702cab28b506868ecc` | `https://dl.espressif.com/AE/esp-dev-kits/HDF2710-47-MIPI-V2.0.pdf` |
-| `st7789vw-datasheet.pdf` **→ [moved to `components/sitronix/st7789vw/`](../../../components/sitronix/st7789vw/artifacts/st7789vw-datasheet.pdf)** | 3 135 599 | `1f9e956057e3909c0714bdab9e682205e03cf52adefd5b4a01093fa3167d398b` | `https://dl.espressif.com/AE/esp-dev-kits/ST7789VW芯片手册.pdf` |
-| `zjy154kc-if17-lcd-module-spec.pdf` | 1 290 995 | `c323a0f082bea4a99431be5d54f2f3305d7489432e18c97d25aa23627bf3bfc5` | `https://dl.espressif.com/AE/esp-dev-kits/胶铁一体ZJY154KC-IF17.pdf` |
+| File                                                                                                                                              |     Bytes | SHA-256                                                            | Source URL                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | --------: | ------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| `ov2710-camera-module-datasheet.pdf`                                                                                                              |   159 720 | `d34890622db7f06324242329e6b5193597c0088ffe9a2765194166ae3b201912` | `https://dl.espressif.com/AE/esp-dev-kits/ov2710pbv1.1web.pdf`       |
+| `hdf2710-47-mipi-camera-module-spec.pdf`                                                                                                          |   246 656 | `050c43a50e45e77436dc99486098614f4ee04511c3586d702cab28b506868ecc` | `https://dl.espressif.com/AE/esp-dev-kits/HDF2710-47-MIPI-V2.0.pdf`  |
+| `st7789vw-datasheet.pdf` **→ [moved to `components/sitronix/st7789vw/`](../../../components/sitronix/st7789vw/artifacts/st7789vw-datasheet.pdf)** | 3 135 599 | `1f9e956057e3909c0714bdab9e682205e03cf52adefd5b4a01093fa3167d398b` | `https://dl.espressif.com/AE/esp-dev-kits/ST7789VW芯片手册.pdf`      |
+| `zjy154kc-if17-lcd-module-spec.pdf`                                                                                                               | 1 290 995 | `c323a0f082bea4a99431be5d54f2f3305d7489432e18c97d25aa23627bf3bfc5` | `https://dl.espressif.com/AE/esp-dev-kits/胶铁一体ZJY154KC-IF17.pdf` |
 
 **Renames recorded.** The last two upstream filenames are Chinese and must be percent-encoded in the request (`ST7789VW%E8%8A%AF%E7%89%87%E6%89%8B%E5%86%8C.pdf`, `%E8%83%B6%E9%93%81%E4%B8%80%E4%BD%93ZJY154KC-IF17.pdf`). They were renamed to portable ASCII on retrieval per the repository's filename policy. The first two were renamed only for descriptiveness. `ST7789VW芯片手册` means "ST7789VW chip manual"; `胶铁一体` means "adhesive-and-metal integrated", describing the display module's bonding construction.
 
@@ -105,10 +104,10 @@ Note the **third `dl.espressif.com` path prefix**: `/AE/esp-dev-kits/`, distinct
 
 ## Rights and disposition
 
-| Group | Copyright | Redistribution status | Disposition |
-|---|---|---|---|
-| `esp-dev-kits` PDF, sub-board schematics/layouts, adapter reference designs | Espressif Systems | **unknown** — freely published, no explicit licence | `repository` |
-| Camera, display, display-driver and FPC-connector datasheets | **Third-party** manufacturers (OmniVision, EK/Fitipower, panel and connector vendors); mirrored by Espressif with no stated licence | **unknown** | `repository` |
+| Group                                                                       | Copyright                                                                                                                           | Redistribution status                               | Disposition  |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------ |
+| `esp-dev-kits` PDF, sub-board schematics/layouts, adapter reference designs | Espressif Systems                                                                                                                   | **unknown** — freely published, no explicit licence | `repository` |
+| Camera, display, display-driver and FPC-connector datasheets                | **Third-party** manufacturers (OmniVision, EK/Fitipower, panel and connector vendors); mirrored by Espressif with no stated licence | **unknown**                                         | `repository` |
 
 None of these files carries an explicit grant of redistribution rights. They are retained for internal engineering reference and should not be republished. This mirrors the position already recorded for Waveshare-mirrored third-party datasheets in [`component-download-failures.txt`](../../../component-download-failures.txt).
 
@@ -116,13 +115,13 @@ None of these files carries an explicit grant of redistribution rights. They are
 
 ## Which board uses what
 
-| File group | [P4X-Function-EV](../esp32-p4x-function-ev-board/README.md) | [P4X-C5-Function-EV](../esp32-p4x-c5-function-ev-board/README.md) | [P4X-EYE](../esp32-p4x-eye/README.md) | [P4-Function-EV (EOL)](../esp32-p4-function-ev-board/README.md) | [P4-EYE (EOL)](../esp32-p4-eye/README.md) |
-|---|:-:|:-:|:-:|:-:|:-:|
-| `esp-dev-kits` PDF | ✓ | ✓ | ✓ | ✓ | ✓ |
-| FPC / panel / camera / driver datasheets | ✓ | ✓ | — | ✓ | — |
-| LCD & camera sub-board PDFs | ✓ | ✓ | — | ✓ | — |
-| Adapter-board reference-design ZIPs | ✓ | ✓ | — | ✓ | — |
-| OV2710 / HDF2710 / ST7789VW / ZJY154KC | — | — | ✓ | — | ✓ |
+| File group                               | [P4X-Function-EV](../esp32-p4x-function-ev-board/README.md) | [P4X-C5-Function-EV](../esp32-p4x-c5-function-ev-board/README.md) | [P4X-EYE](../esp32-p4x-eye/README.md) | [P4-Function-EV (EOL)](../esp32-p4-function-ev-board/README.md) | [P4-EYE (EOL)](../esp32-p4-eye/README.md) |
+| ---------------------------------------- | :---------------------------------------------------------: | :---------------------------------------------------------------: | :-----------------------------------: | :-------------------------------------------------------------: | :---------------------------------------: |
+| `esp-dev-kits` PDF                       |                              ✓                              |                                 ✓                                 |                   ✓                   |                                ✓                                |                     ✓                     |
+| FPC / panel / camera / driver datasheets |                              ✓                              |                                 ✓                                 |                   —                   |                                ✓                                |                     —                     |
+| LCD & camera sub-board PDFs              |                              ✓                              |                                 ✓                                 |                   —                   |                                ✓                                |                     —                     |
+| Adapter-board reference-design ZIPs      |                              ✓                              |                                 ✓                                 |                   —                   |                                ✓                                |                     —                     |
+| OV2710 / HDF2710 / ST7789VW / ZJY154KC   |                              —                              |                                 —                                 |                   ✓                   |                                —                                |                     ✓                     |
 
 ---
 

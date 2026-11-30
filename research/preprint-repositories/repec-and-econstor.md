@@ -24,11 +24,11 @@ indexes. Reading either alone produces a wrong mental model.
   [index](README.md#evidence-and-method).
 
 > **Relevance warning, stated up front.** A hardware or software engineer will almost never
-> need either of these. EconStor's entire *Data processing / Computer science* holding is
+> need either of these. EconStor's entire _Data processing / Computer science_ holding is
 > **36 records** out of 320,533 (§5.2) [API]. They are in this collection because Wikipedia
 > lists them as preprint repositories, because RePEc is the best working example of an
 > architecture (federated metadata, no central store) that the rest of scholarly publishing
-> never adopted, and because the *econ.\** / `cs.GT` overlap with arXiv is real if narrow
+> never adopted, and because the \*econ.\*\* / `cs.GT` overlap with arXiv is real if narrow
 > (§6).
 
 ---
@@ -56,7 +56,7 @@ This has three consequences that matter:
 1. **No single point of failure for content, but no guarantee of it either.** If a
    department reorganises its website, its RePEc links rot and RePEc cannot fix them —
    it never had the file.
-2. **"RePEc has N papers" is a federation-wide count of *metadata records*, not of
+2. **"RePEc has N papers" is a federation-wide count of _metadata records_, not of
    documents held.** See §3.
 3. **RePEc long predates and structurally out-performs OAI-PMH for its purpose.** ReDIF
    dates from 1997; it is a domain-specific format with entity types RePEc actually needs
@@ -65,20 +65,20 @@ This has three consequences that matter:
 
 ### 1.1 The architecture — who does what
 
-| Component | Role | Where it runs |
-|---|---|---|
-| **RePEc** (`repec.org`) | the initiative, protocols, the data itself | Kit Baum (Boston College) is "proprietor of the repec.org domain" (S5) [DOC] |
-| **ReDIF / Guildford Protocol** | the metadata format and the archive-discovery convention | specs at `ideas.repec.org/p/rpc/rdfdoc/` (S1) |
-| **IDEAS** (`ideas.repec.org`) | the largest front end; browse, search, rankings, author profiles | run by **Christian Zimmermann** (S2, S5) |
-| **EconPapers** (`econpapers.repec.org`) | the second front end, same data, different UI | hosted by the **School of Business at Örebro University**, Sweden; run by Sune Karlsson (S3, S5) [WEB] |
-| **NEP** (`nep.repec.org`) | *New Economics Papers* — human-edited email/RSS current-awareness reports by field | Thomas Krichel maintains the software; Marco Novarese directs it (S5) |
-| **RAS / RePEc Author Service** (`authors.repec.org`) | author registration and profile linking | Krichel/Zimmermann (S5) |
-| **EDIRC** (`edirc.repec.org`) | directory of economics institutions | Zimmermann; started 1996-03-07 with 350 entries (S6) |
-| **CitEc** (`citec.repec.org`) | citation extraction and analysis | José Manuel Barrueco Cruz, University of Valencia (S5) |
-| **LogEc** (`logec.repec.org`) | download/access statistics | Sune Karlsson (S5) |
-| **MPRA** (`mpra.ub.uni-muenchen.de`) | Munich Personal RePEc Archive — the deposit-of-last-resort for authors whose institution has no archive | University of Munich library (S1, S5) |
-| **CollEc**, **RePEc Genealogy**, **RePEc Biblio**, **EconAcademics**, **SocioRePEc** | co-authorship centrality, academic family tree, curated bibliography, blog aggregator, PDF annotation | various (S1) |
-| **RePEc Plagiarism Committee** (`plagiarism.repec.org`) | publishes adjudicated plagiarism cases | volunteer committee (S7) |
+| Component                                                                            | Role                                                                                                    | Where it runs                                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| **RePEc** (`repec.org`)                                                              | the initiative, protocols, the data itself                                                              | Kit Baum (Boston College) is "proprietor of the repec.org domain" (S5) [DOC]                           |
+| **ReDIF / Guildford Protocol**                                                       | the metadata format and the archive-discovery convention                                                | specs at `ideas.repec.org/p/rpc/rdfdoc/` (S1)                                                          |
+| **IDEAS** (`ideas.repec.org`)                                                        | the largest front end; browse, search, rankings, author profiles                                        | run by **Christian Zimmermann** (S2, S5)                                                               |
+| **EconPapers** (`econpapers.repec.org`)                                              | the second front end, same data, different UI                                                           | hosted by the **School of Business at Örebro University**, Sweden; run by Sune Karlsson (S3, S5) [WEB] |
+| **NEP** (`nep.repec.org`)                                                            | _New Economics Papers_ — human-edited email/RSS current-awareness reports by field                      | Thomas Krichel maintains the software; Marco Novarese directs it (S5)                                  |
+| **RAS / RePEc Author Service** (`authors.repec.org`)                                 | author registration and profile linking                                                                 | Krichel/Zimmermann (S5)                                                                                |
+| **EDIRC** (`edirc.repec.org`)                                                        | directory of economics institutions                                                                     | Zimmermann; started 1996-03-07 with 350 entries (S6)                                                   |
+| **CitEc** (`citec.repec.org`)                                                        | citation extraction and analysis                                                                        | José Manuel Barrueco Cruz, University of Valencia (S5)                                                 |
+| **LogEc** (`logec.repec.org`)                                                        | download/access statistics                                                                              | Sune Karlsson (S5)                                                                                     |
+| **MPRA** (`mpra.ub.uni-muenchen.de`)                                                 | Munich Personal RePEc Archive — the deposit-of-last-resort for authors whose institution has no archive | University of Munich library (S1, S5)                                                                  |
+| **CollEc**, **RePEc Genealogy**, **RePEc Biblio**, **EconAcademics**, **SocioRePEc** | co-authorship centrality, academic family tree, curated bibliography, blog aggregator, PDF annotation   | various (S1)                                                                                           |
+| **RePEc Plagiarism Committee** (`plagiarism.repec.org`)                              | publishes adjudicated plagiarism cases                                                                  | volunteer committee (S7)                                                                               |
 
 ### 1.2 The Federal Reserve Bank of St. Louis relationship — precisely stated
 
@@ -120,14 +120,14 @@ document.
 `https://econpapers.repec.org/`, retrieved 2026-09-01; the page footer reads "Page updated
 2026-09-02" (S3) [WEB]:
 
-| Item type | Count | of which downloadable | in |
-|---|---|---|---|
-| Working Papers | **1,316,031** | 1,111,325 | 5,915 series |
-| Journal Articles | **3,759,295** | 3,681,849 | 4,681 journals |
-| Software Items | **6,039** | 6,025 | 37 series |
-| Books | **69,352** | 33,618 | 680 series |
-| Chapters | **338,841** | 104,243 | 365 series |
-| **Total searchable** | **5,489,558** | **4,937,060 available online** | |
+| Item type            | Count         | of which downloadable          | in             |
+| -------------------- | ------------- | ------------------------------ | -------------- |
+| Working Papers       | **1,316,031** | 1,111,325                      | 5,915 series   |
+| Journal Articles     | **3,759,295** | 3,681,849                      | 4,681 journals |
+| Software Items       | **6,039**     | 6,025                          | 37 series      |
+| Books                | **69,352**    | 33,618                         | 680 series     |
+| Chapters             | **338,841**   | 104,243                        | 365 series     |
+| **Total searchable** | **5,489,558** | **4,937,060 available online** |                |
 
 Plus "74,118 Authors and 14,568 individuals have registered in the RePEc Author Service".
 
@@ -135,14 +135,14 @@ Plus "74,118 Authors and 14,568 individuals have registered in the RePEc Author 
 
 `https://ideas.repec.org/stats.html`, retrieved 2026-09-01 (S2) [WEB]:
 
-| | Journals & series | Items | of which online | JEL coded | with abstracts | with references | with citations |
-|---|---|---|---|---|---|---|---|
-| Working papers | 5,906 | **1,325,878** | 1,121,021 | 572,853 | 1,115,887 | 640,349 | 643,859 |
-| Articles | 4,658 | 3,770,404 | 3,692,447 | 580,423 | 3,085,554 | 1,572,075 | 1,721,335 |
-| Software components | 37 | 6,039 | 6,025 | 964 | 5,927 | 0 | 336 |
-| Books | 657 | 70,609 | 34,438 | 11,950 | 39,507 | 6,697 | 26,110 |
-| Chapters | 360 | 332,227 | 97,814 | 30,433 | 308,419 | 14,915 | 46,741 |
-| **Total** | **11,618** | **5,505,157** | **4,951,745** | 1,196,623 | 4,555,294 | 2,234,036 | 2,438,381 |
+|                     | Journals & series | Items         | of which online | JEL coded | with abstracts | with references | with citations |
+| ------------------- | ----------------- | ------------- | --------------- | --------- | -------------- | --------------- | -------------- |
+| Working papers      | 5,906             | **1,325,878** | 1,121,021       | 572,853   | 1,115,887      | 640,349         | 643,859        |
+| Articles            | 4,658             | 3,770,404     | 3,692,447       | 580,423   | 3,085,554      | 1,572,075       | 1,721,335      |
+| Software components | 37                | 6,039         | 6,025           | 964       | 5,927          | 0               | 336            |
+| Books               | 657               | 70,609        | 34,438          | 11,950    | 39,507         | 6,697           | 26,110         |
+| Chapters            | 360               | 332,227       | 97,814          | 30,433    | 308,419        | 14,915          | 46,741         |
+| **Total**           | **11,618**        | **5,505,157** | **4,951,745**   | 1,196,623 | 4,555,294      | 2,234,036       | 2,438,381      |
 
 Also: **15,803 economics institutions** in EDIRC, **73,978 registered authors** (who have
 authored 2,351,877 indexed items), and **101,367 NEP reports in 106 fields**.
@@ -164,11 +164,11 @@ Wikipedia gives RePEc ">1,000,000" (S11). **The number is defensible only if you
 working papers specifically**, which is 1,316,031 (S3) or 1,325,878 (S2). As a total it is
 off by a factor of five: the federation indexes **5.49–5.51 million items**.
 
-More importantly, the figure is the wrong *kind* of number. Of that 5.5 million, **3.77
+More importantly, the figure is the wrong _kind_ of number. Of that 5.5 million, **3.77
 million are journal articles** — not preprints, not working papers, and mostly not open.
 Only **1,111,325 working papers are downloadable** (S3). Listing RePEc in a table of
 "preprint repositories" alongside arXiv invites the reader to compare 5.5 M against arXiv's
-holdings, which is meaningless: RePEc is an *index*, and most of what it indexes is the
+holdings, which is meaningless: RePEc is an _index_, and most of what it indexes is the
 published literature. The comparable number is the downloadable-working-paper count, and
 even that lives on 2,400 other people's servers.
 
@@ -177,24 +177,24 @@ even that lives on 2,400 other people's servers.
 All figures from EconStor's OAI-PMH interface, `completeListSize` in the `resumptionToken`,
 retrieved **2026-09-01** (S9) [API]:
 
-| Set | Records |
-|---|---|
-| **All records** (`ListIdentifiers`, `oai_dc`) | **320,533** |
-| `doc-type:workingPaper` | **166,147** |
-| `doc-type:article` | 103,777 |
-| `doc-type:report` | 28,252 |
-| `doc-type:conferenceObject` | 12,976 |
-| `doc-type:book` | 3,707 |
-| `doc-type:doctoralThesis` | 675 |
-| `doc-type:preprint` | **661** |
-| `ddc:330` (Economics) | 275,034 |
-| `ddc:000` (Generalities, Science) | 864 |
-| `ddc:600` (Technology / Applied sciences) | **43** |
-| `ddc:004` (Data processing / Computer science) | **36** |
+| Set                                            | Records     |
+| ---------------------------------------------- | ----------- |
+| **All records** (`ListIdentifiers`, `oai_dc`)  | **320,533** |
+| `doc-type:workingPaper`                        | **166,147** |
+| `doc-type:article`                             | 103,777     |
+| `doc-type:report`                              | 28,252      |
+| `doc-type:conferenceObject`                    | 12,976      |
+| `doc-type:book`                                | 3,707       |
+| `doc-type:doctoralThesis`                      | 675         |
+| `doc-type:preprint`                            | **661**     |
+| `ddc:330` (Economics)                          | 275,034     |
+| `ddc:000` (Generalities, Science)              | 864         |
+| `ddc:600` (Technology / Applied sciences)      | **43**      |
+| `ddc:004` (Data processing / Computer science) | **36**      |
 
 **320,533 against Wikipedia's ">100,000" (S11)** — the bucket is right but three times too
 coarse. Note that **"working paper" (166,147) and "preprint" (661) are different doc-types
-in EconStor's own taxonomy**: in economics the working paper *is* the preprint, and the
+in EconStor's own taxonomy**: in economics the working paper _is_ the preprint, and the
 `preprint` set is a rounding error. Wikipedia's description — "A subject based repository
 with a high share of working papers (preprints)" (S11) — is accurate, and the parenthesis
 is doing exactly the right work.
@@ -215,7 +215,7 @@ who treats "unreviewed" as "unvetted", has the wrong model of the field.
 
 **What actually gates content:**
 
-- **RePEc:** the *archive* gates, not RePEc. Anyone can create a RePEc archive, but in
+- **RePEc:** the _archive_ gates, not RePEc. Anyone can create a RePEc archive, but in
   practice archives are run by institutions — departments, central banks, publishers — that
   have their own series editors. RePEc checks metadata syntax, not content. **Any
   reliability signal you get from RePEc comes from the series, not from RePEc.**
@@ -264,13 +264,13 @@ number of listed offenders is [NOT-VERIFIED]**.)
 
 Be honest: **this is thin, and the numbers are unforgiving.**
 
-- EconStor's whole *Data processing / Computer science* class is **36 records**; *Technology
-  (Applied sciences)* is **43** (S9) [API]. To make the point concretely, those 36 records
-  include *"Die geschichtliche Entwicklung des V-Modells"* (the historical development of
-  the V-Model), *"Learning to play Sokoban from videos"*, *"ChatGPT — A critical view"*,
-  *"Machine learning in demand planning: Cross-industry overview"* and *"The BabelNEG System
+- EconStor's whole _Data processing / Computer science_ class is **36 records**; _Technology
+  (Applied sciences)_ is **43** (S9) [API]. To make the point concretely, those 36 records
+  include _"Die geschichtliche Entwicklung des V-Modells"_ (the historical development of
+  the V-Model), _"Learning to play Sokoban from videos"_, _"ChatGPT — A critical view"_,
+  _"Machine learning in demand planning: Cross-industry overview"_ and _"The BabelNEG System
   — A Protocol-generic Infrastructure for Electronic SLA Negotiations in the Internet of
-  Services"* (S9) [API]. Genuinely computing, genuinely obscure, and thirty-six of them.
+  Services"_ (S9) [API]. Genuinely computing, genuinely obscure, and thirty-six of them.
 - RePEc's **6,039 software components in 37 series** (S2, S3) are almost entirely **Stata,
   MATLAB, Gauss and R code for econometrics** — the largest such archive is maintained by
   Kit Baum, who "proposed the inclusion of software components in RePEc" and "often
@@ -286,15 +286,15 @@ The interesting economics for a systems person is classified by **JEL code**, an
 you browse by it at `https://ideas.repec.org/j/<CODE>.html`. The relevant codes, all
 confirmed live 2026-09-01 (S8) [WEB]:
 
-| JEL code | Title | Why you might care |
-|---|---|---|
-| **L86** | Information and Internet Services; **Computer Software** | economics of software, platforms, open source |
-| **L63** | **Microelectronics; Computers; Communications Equipment** | semiconductor industry economics, Moore's-law productivity studies |
-| **D82** | Asymmetric and Private Information; **Mechanism Design** | auction and market design — the direct overlap with `cs.GT` |
-| **C63** | **Computational Techniques** | numerical methods, simulation |
-| **C45** | **Neural Networks and Related Topics** | ML in econometrics |
-| **C81** | Methodology for Collecting, Estimating, and Organizing Microeconomic Data | data infrastructure |
-| **O33** | Technological Change: Choices and Consequences; Diffusion Processes | technology adoption |
+| JEL code | Title                                                                     | Why you might care                                                 |
+| -------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **L86**  | Information and Internet Services; **Computer Software**                  | economics of software, platforms, open source                      |
+| **L63**  | **Microelectronics; Computers; Communications Equipment**                 | semiconductor industry economics, Moore's-law productivity studies |
+| **D82**  | Asymmetric and Private Information; **Mechanism Design**                  | auction and market design — the direct overlap with `cs.GT`        |
+| **C63**  | **Computational Techniques**                                              | numerical methods, simulation                                      |
+| **C45**  | **Neural Networks and Related Topics**                                    | ML in econometrics                                                 |
+| **C81**  | Methodology for Collecting, Estimating, and Organizing Microeconomic Data | data infrastructure                                                |
+| **O33**  | Technological Change: Choices and Consequences; Diffusion Processes       | technology adoption                                                |
 
 **Per-code item counts: [NOT-VERIFIED].** The IDEAS JEL browse pages paginate at 200 items
 and expose no total; I did not enumerate them.
@@ -304,7 +304,7 @@ and `econ.GN` (general economics) exist since 2017 and overlap RePEc's `C` and `
 directly; `cs.GT` (computer science and game theory) overlaps `D82` almost exactly, with
 mechanism-design and auction papers routinely appearing in both literatures. **If a
 mechanism-design or market-design result matters to you, it is more likely to be on arXiv
-`cs.GT` than reachable through RePEc**, and RePEc will index the *published* version
+`cs.GT` than reachable through RePEc**, and RePEc will index the _published_ version
 afterwards. See [arxiv.md](arxiv.md).
 
 **Blunt summary: a hardware or software engineer will essentially never need RePEc or
@@ -318,7 +318,7 @@ Everything else in these systems is somebody else's field.
 ### 7.1 RePEc — the standard method, and the discouraged one
 
 RePEc's own guidance is explicit and worth quoting because it is the opposite of what most
-repositories say (S4, *"RePEc: getting the metadata"*) [DOC]:
+repositories say (S4, _"RePEc: getting the metadata"_) [DOC]:
 
 > "**We want to discourage you strongly to scrape the data from the websites.** This puts
 > unnecessary strain on our servers, and we have repeatedly noticed misconfigured scraping
@@ -354,19 +354,19 @@ CitEc has its own separate API.
 **Reachability probes, 2026-09-01** (S8) [WEB] — all with a browser User-Agent; no UA
 fallback was needed for any RePEc host:
 
-| URL | Result |
-|---|---|
-| `http://repec.org/` | 200, 14,991 B |
-| `https://ideas.repec.org/` | 200, 29,872 B |
-| `https://econpapers.repec.org/` | 200, 6,790 B |
-| `http://nep.repec.org/` | 200 → `https://nep.repec.org/`, 284,295 B |
-| `https://authors.repec.org/` | 200, 5,247 B |
-| `http://logec.repec.org/` | 200 → https, 6,337 B |
-| `https://edirc.repec.org/` | 200, 13,672 B |
-| `https://ideas.repec.org/stats.html` | 200, 19,453 B |
-| **Negative control** `https://ideas.repec.org/j/notarealcode999.html` | **404**, 17,657 B |
-| **Negative control** `http://repec.org/aboutrepec.html` (invented) | **404**, 408 B |
-| `http://repec.org/docs/` (directory listing) | **403** — indexing disabled, as expected |
+| URL                                                                   | Result                                    |
+| --------------------------------------------------------------------- | ----------------------------------------- |
+| `http://repec.org/`                                                   | 200, 14,991 B                             |
+| `https://ideas.repec.org/`                                            | 200, 29,872 B                             |
+| `https://econpapers.repec.org/`                                       | 200, 6,790 B                              |
+| `http://nep.repec.org/`                                               | 200 → `https://nep.repec.org/`, 284,295 B |
+| `https://authors.repec.org/`                                          | 200, 5,247 B                              |
+| `http://logec.repec.org/`                                             | 200 → https, 6,337 B                      |
+| `https://edirc.repec.org/`                                            | 200, 13,672 B                             |
+| `https://ideas.repec.org/stats.html`                                  | 200, 19,453 B                             |
+| **Negative control** `https://ideas.repec.org/j/notarealcode999.html` | **404**, 17,657 B                         |
+| **Negative control** `http://repec.org/aboutrepec.html` (invented)    | **404**, 408 B                            |
+| `http://repec.org/docs/` (directory listing)                          | **403** — indexing disabled, as expected  |
 
 Both negative controls return genuine 404s. **RePEc's front ends 404 honestly**, unlike
 [OSF](osf-preprints.md) (200 + SPA shell) and [SSRN](ssrn.md) (200 + "Page Cannot be Found").
@@ -412,8 +412,8 @@ verb=ListRecords     → oai_dc records with dc:rights
 ```
 
 **That combination is the finding.** ZBW's position is coherent and worth understanding: the
-*metadata* is deliberately, unconditionally open through the standard protocol (and is CC0,
-§8); the *website* is defended because bulk HTML scraping is expensive and unnecessary when a
+_metadata_ is deliberately, unconditionally open through the standard protocol (and is CC0,
+§8); the _website_ is defended because bulk HTML scraping is expensive and unnecessary when a
 harvesting protocol exists. **If you want EconStor data, use OAI-PMH. That is what it is
 for, and using it is the polite path, not a workaround.**
 
@@ -507,18 +507,18 @@ CC0 metadata licence does not make the documents CC0.
   (1,316,031 working papers in 5,915 series; 3,759,295 articles; 6,039 software items;
   69,352 books; 338,841 chapters; 5,489,558 total) and EconPapers' hosting by the School of
   Business at Örebro University.
-- **S4** — *"RePEc: getting the metadata"*, `https://ideas.repec.org/getdata.html`.
+- **S4** — _"RePEc: getting the metadata"_, `https://ideas.repec.org/getdata.html`.
   Retrieved 2026-09-01, HTTP 200, 23,050 bytes. Supports: the anti-scraping request, the
   `RePEc:all` archive and `remi`/`ReDIF-perl` tooling, the ReDIF/AMF/OAI-PMH/rsync bulk
   formats, the "OAI/PMH (sometimes flaky)" characterisation, the `RePEc:per` person archive,
   the email-address policy, and the non-commercial-use condition.
-- **S5** — *"The RePEc team"*, `https://ideas.repec.org/team.html`. Retrieved 2026-09-01,
+- **S5** — _"The RePEc team"_, `https://ideas.repec.org/team.html`. Retrieved 2026-09-01,
   HTTP 200, 26,356 bytes. Supports: Christian Zimmermann as Assistant Vice President at the
   Federal Reserve Bank of St. Louis and head of IDEAS/EDIRC/Genealogy/Biblio; Kit Baum as
   proprietor of repec.org and originator of RePEc software components; Sune Karlsson running
   EconPapers, LogEc and SWoPEc; Thomas Krichel as founder and maintainer of NEP and the
   Author Service; José Manuel Barrueco Cruz and CitEc; MPRA at the University of Munich.
-- **S6** — *"RePEc history"*, `https://ideas.repec.org/history.html`. Retrieved 2026-09-01,
+- **S6** — _"RePEc history"_, `https://ideas.repec.org/history.html`. Retrieved 2026-09-01,
   HTTP 200, 25,671 bytes. Supports: NetEc on gopher, February 1993, by Thomas Krichel at the
   University of Surrey; NetEc's move to the web in 1994; the Guildford meeting of
   1997-05-12 and the named participants; LSE FMG as first archive (1997-05-27); IDEAS launch
@@ -539,16 +539,16 @@ CC0 metadata licence does not make the documents CC0.
   the `10419/…` handle namespace, the CC0 metadata licence, the per-record `dc:rights`
   variety, the sample `ddc:004` titles, the `noRecordsMatch` negative control, and the Anubis
   proof-of-work block page with its verbatim justification.
-- **S10** — *"RePEc API"*, `https://ideas.repec.org/api.html`. Retrieved 2026-09-01, HTTP
+- **S10** — _"RePEc API"_, `https://ideas.repec.org/api.html`. Retrieved 2026-09-01, HTTP
   200, 21,999 bytes. Supports: the API's application-gated status, the information required
   of applicants, the JSON delivery, the absence of a search function, the named example
   functions, and the throttling reservation.
-- **S11** — Wikipedia, *List of preprint repositories*, wikitext via
+- **S11** — Wikipedia, _List of preprint repositories_, wikitext via
   `https://en.wikipedia.org/w/index.php?title=List_of_preprint_repositories&action=raw`.
   Retrieved 2026-09-01. Supports: the RePEc row (Economics, ">1,000,000", 1997, Federal
   Reserve Bank of St. Louis) and the EconStor row ("Economics and Business Studies", "A
   subject based repository with a high share of working papers (preprints)", ">100,000",
   2009, ZBW).
-- **S12** — *"Use of RePEc data"*, `http://repec.org/docs/RePEcDataUse.html`, dated
+- **S12** — _"Use of RePEc data"_, `http://repec.org/docs/RePEcDataUse.html`, dated
   12 October 2017. Retrieved 2026-09-01, HTTP 200, 1,067 bytes. Supports: the metadata reuse
   policy in full.

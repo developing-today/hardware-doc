@@ -2,26 +2,26 @@
 
 > **650 mAh**, a real TI fuel gauge, and pogo-pin charging. 2026-09-04.
 
-| Item | Value | Evidence |
-|---|---|---|
-| Battery | **650 mAh**, glued to the back cover, **connectorised** | **[TD]** photos 3 and 4 |
-| Fuel gauge | **TI BQ27220** @ I²C **0x55** | **[SDK]**, **[CN]** BOM |
-| Charger IC | **TP4056-class** | **[CN]** BOM — *"类似TP4056的电池管理芯片"* |
-| Charge connector | **Magnetic pogo pins**; magnets glued to the back cover | **[TD]** photo 3, **[VENDOR]** |
-| SD power rail | **GPIO13, active-HIGH** | **[SDK]**, confirmed by factory-firmware RE |
-| Device mass | **55 g** | **[VENDOR]** |
+| Item             | Value                                                   | Evidence                                    |
+| ---------------- | ------------------------------------------------------- | ------------------------------------------- |
+| Battery          | **650 mAh**, glued to the back cover, **connectorised** | **[TD]** photos 3 and 4                     |
+| Fuel gauge       | **TI BQ27220** @ I²C **0x55**                           | **[SDK]**, **[CN]** BOM                     |
+| Charger IC       | **TP4056-class**                                        | **[CN]** BOM — _"类似TP4056的电池管理芯片"_ |
+| Charge connector | **Magnetic pogo pins**; magnets glued to the back cover | **[TD]** photo 3, **[VENDOR]**              |
+| SD power rail    | **GPIO13, active-HIGH**                                 | **[SDK]**, confirmed by factory-firmware RE |
+| Device mass      | **55 g**                                                | **[VENDOR]**                                |
 
 ## The BQ27220 — a real gauge, unlike its siblings
 
 The X3 has the best battery instrumentation in the family:
 
-| Device | Battery sensing |
-|---|---|
-| **X3** | **BQ27220** — TI impedance-track gas gauge, no profile upload needed |
-| X4 | **Bare ADC** on GPIO0 with a ÷2 divider |
+| Device       | Battery sensing                                                      |
+| ------------ | -------------------------------------------------------------------- |
+| **X3**       | **BQ27220** — TI impedance-track gas gauge, no profile upload needed |
+| X4           | **Bare ADC** on GPIO0 with a ÷2 divider                              |
 | X4 Pro / X4C | CW2017 — needs an 80-byte BATINFO profile uploaded or it reports 0 % |
 
-`GaugeType::Bq27220`: *"TI command registers, **no profile upload**"*. That makes
+`GaugeType::Bq27220`: _"TI command registers, **no profile upload**"_. That makes
 it the least fragile of the three. `XteinkDetect` reads SoC from register `0x2C`
 and voltage from `0x08`.
 
@@ -59,7 +59,7 @@ Magnetic Pogo Pin Charging Cable **$4.99**; Magnetic Charging Adapter **$5.99**.
 ## The unmeasured measurement
 
 The teardown author's stated purpose was to attach a **Nordic Power Profiler
-Kit II** *"to see if I can make any power optimizations to crosspoint firmware"*.
+Kit II** _"to see if I can make any power optimizations to crosspoint firmware"_.
 
 **No results were ever posted.** This is the closest anyone has come to measuring
 power on any Xteink device, and it produced nothing. Runtime, sleep current and

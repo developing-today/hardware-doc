@@ -22,31 +22,31 @@ powered, flashed or probed. Every build, flash, pinout and behavioural claim is 
 `executed-success` **on-device** claims across all seven sessions is **zero**, and each session
 states this in its own words.
 
-What *was* executed locally: HTTP retrieval, checksum and magic-byte validation, PDF text
+What _was_ executed locally: HTTP retrieval, checksum and magic-byte validation, PDF text
 extraction, repository cloning and log/tree inspection via the GitHub API, and the link and
 deletion audits below.
 
 ## 2. Scope delivered
 
-| | Count |
-|---|---|
-| Device records created | **38** across 3 new manufacturer trees (`xteink/` 6, `lilygo/` 16, `m5stack/` 16 — of which 2 pre-existed) |
-| Authored Markdown files added (excl. `artifacts/`, excl. `scratch/`) | **469** |
-| Component records in the library after the sweep | **201** |
-| Vendor sourcing guides after the sweep | **37**, incl. new `canaan/`, `lilygo/`, `semtech/` |
-| Cross-cutting guides added | **6** — [LoRa radio generations](guides/hardware/lora-radio-generations.md), [parallel 8080 LCD buses](guides/hardware/parallel-8080-lcd-buses.md), [RISC-V and vendor-SDK toolchains on NixOS](guides/nixos/riscv-and-vendor-sdk-toolchains.md), [adding LoRa/NFC/sidelight to e-ink firmware](guides/hardware/adding-lora-nfc-and-sidelight-to-eink-firmware.md), [SoC choice for battery e-ink devices](guides/hardware/soc-choice-for-battery-eink-devices.md), [handheld and e-ink device landscape](guides/markets/handheld-and-eink-device-landscape-2026-09.md) |
-| Binary artifacts retained under `artifacts/` | **161** |
+|                                                                      | Count                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Device records created                                               | **38** across 3 new manufacturer trees (`xteink/` 6, `lilygo/` 16, `m5stack/` 16 — of which 2 pre-existed)                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Authored Markdown files added (excl. `artifacts/`, excl. `scratch/`) | **469**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Component records in the library after the sweep                     | **201**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Vendor sourcing guides after the sweep                               | **37**, incl. new `canaan/`, `lilygo/`, `semtech/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Cross-cutting guides added                                           | **6** — [LoRa radio generations](guides/hardware/lora-radio-generations.md), [parallel 8080 LCD buses](guides/hardware/parallel-8080-lcd-buses.md), [RISC-V and vendor-SDK toolchains on NixOS](guides/nixos/riscv-and-vendor-sdk-toolchains.md), [adding LoRa/NFC/sidelight to e-ink firmware](guides/hardware/adding-lora-nfc-and-sidelight-to-eink-firmware.md), [SoC choice for battery e-ink devices](guides/hardware/soc-choice-for-battery-eink-devices.md), [handheld and e-ink device landscape](guides/markets/handheld-and-eink-device-landscape-2026-09.md) |
+| Binary artifacts retained under `artifacts/`                         | **161**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 ## 3. Machine-checked results
 
-| Check | Method | Result |
-|---|---|---|
-| Relative-link integrity | Every inline Markdown link in every authored `.md` outside `artifacts/`, `archive/` and `scratch/`, fenced code blocks stripped, anchors ignored, percent-decoded | **10 387 links checked · 1 broken** |
-| The one broken link | `devices/seeed-studio/xiao-esp32s3-sense/examples/selected/XIAO_Webcam/README.md → docs/xiao-esp32s3-sense.jpg?raw=true` | **Pre-existing and out of scope** — vendored upstream README, preserved as supplied. The root [`README.md`](README.md) already states bundled upstream Markdown is not claimed to be link-clean. Not introduced by this sweep and deliberately not "fixed", since editing it would diverge the vendored copy from upstream |
-| Artifact type validation | Magic bytes compared against extension for every typed artifact added in the sweep (`%PDF`, `PK`, `\x89PNG`, `\xff\xd8\xff`, `RIFF`, `\x1f\x8b`) | **61 typed artifacts · 0 mismatches** — no HTML error page saved under a document extension |
-| Device-record orphans | Every `devices/<vendor>/<board>/` directory grepped for an inbound link from [`devices/README.md`](devices/README.md) | **0 orphans.** One was found and fixed: `nicolai-electronics/tanmatsu`, orphaned since the 2026-08-24 pass — see §5 |
-| Deletion audit on shared files | `git diff -- <file> \| grep -c '^-[^-]'` for all 25 shared files touched by the merge and cross-link passes | **0 deletions on every file** |
-| Git state | `git rev-parse HEAD` before and after | **`4aa02e1030b3b0861e6fc34f23fa2113ec80d324`, unchanged.** 91 pre-existing staged paths from a concurrent session left intact; nothing added, committed, stashed or reset |
+| Check                          | Method                                                                                                                                                            | Result                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Relative-link integrity        | Every inline Markdown link in every authored `.md` outside `artifacts/`, `archive/` and `scratch/`, fenced code blocks stripped, anchors ignored, percent-decoded | **10 387 links checked · 1 broken**                                                                                                                                                                                                                                                                                        |
+| The one broken link            | `devices/seeed-studio/xiao-esp32s3-sense/examples/selected/XIAO_Webcam/README.md → docs/xiao-esp32s3-sense.jpg?raw=true`                                          | **Pre-existing and out of scope** — vendored upstream README, preserved as supplied. The root [`README.md`](README.md) already states bundled upstream Markdown is not claimed to be link-clean. Not introduced by this sweep and deliberately not "fixed", since editing it would diverge the vendored copy from upstream |
+| Artifact type validation       | Magic bytes compared against extension for every typed artifact added in the sweep (`%PDF`, `PK`, `\x89PNG`, `\xff\xd8\xff`, `RIFF`, `\x1f\x8b`)                  | **61 typed artifacts · 0 mismatches** — no HTML error page saved under a document extension                                                                                                                                                                                                                                |
+| Device-record orphans          | Every `devices/<vendor>/<board>/` directory grepped for an inbound link from [`devices/README.md`](devices/README.md)                                             | **0 orphans.** One was found and fixed: `nicolai-electronics/tanmatsu`, orphaned since the 2026-08-24 pass — see §5                                                                                                                                                                                                        |
+| Deletion audit on shared files | `git diff -- <file> \| grep -c '^-[^-]'` for all 25 shared files touched by the merge and cross-link passes                                                       | **0 deletions on every file**                                                                                                                                                                                                                                                                                              |
+| Git state                      | `git rev-parse HEAD` before and after                                                                                                                             | **`4aa02e1030b3b0861e6fc34f23fa2113ec80d324`, unchanged.** 91 pre-existing staged paths from a concurrent session left intact; nothing added, committed, stashed or reset                                                                                                                                                  |
 
 ## 4. Concurrency discipline
 
@@ -92,9 +92,10 @@ remains the authority on its own contents.
 
 ---
 
-*Compiled 2026-09-07. Method: [`.agents/skills/hardware-device-research/SKILL.md`](.agents/skills/hardware-device-research/SKILL.md).*
+_Compiled 2026-09-07. Method: [`.agents/skills/hardware-device-research/SKILL.md`](.agents/skills/hardware-device-research/SKILL.md)._
 
 ---
+
 ---
 
 # Round two — 2026-09-11
@@ -125,16 +126,16 @@ The round-two merge, its deferrals and its corrections:
 grantee code **`2BTR9`**, registered 2025-12-21, holding **five granted Original Equipment
 authorisations** — one for every ESP32-based device in the tree:
 
-| FCC ID | Granted | Device |
-|---|---|---|
-| `2BTR9-X4L` | **2026-08-13** | XTEINK X4 Light — **never announced** |
-| `2BTR9-X4C` | 2026-07-20 | XTEINK X4 Classic |
-| `2BTR9-X4PRO` | 2026-06-16 | XTEINK X4 Pro |
-| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4 |
-| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3 |
+| FCC ID           | Granted        | Device                                |
+| ---------------- | -------------- | ------------------------------------- |
+| `2BTR9-X4L`      | **2026-08-13** | XTEINK X4 Light — **never announced** |
+| `2BTR9-X4C`      | 2026-07-20     | XTEINK X4 Classic                     |
+| `2BTR9-X4PRO`    | 2026-06-16     | XTEINK X4 Pro                         |
+| `2BTR9-XTEINKX4` | 2026-01-05     | XTEINK X4                             |
+| `2BTR9-XTEINKX3` | 2025-12-26     | XTEINK X3                             |
 
-**The error was a category error**, and it is worth naming precisely: the pass confused *"no mark
-visible in a product photograph"* with *"no grant exists"*. Only the first was ever tested.
+**The error was a category error**, and it is worth naming precisely: the pass confused _"no mark
+visible in a product photograph"_ with _"no grant exists"_. Only the first was ever tested.
 
 - ✅ **Survives:** no FCC ID was legible on the exteriors photographed. Not re-tested.
 - ❌ **Refuted:** any reading that these devices are uncertified or unauthorised for the US.
@@ -147,7 +148,7 @@ with a screen. **Likely, and not verified.**
 `2ZZZZNOSUCHGRANTEE` → **404**. The grantee was **enumerated in full** (`2BTR9` → exactly five
 IDs), so the absence of an S4 or Nano grant is an absence against a complete listing.
 
-**Transferable lesson:** round one searched by *product name*. Xteink files under model codes a
+**Transferable lesson:** round one searched by _product name_. Xteink files under model codes a
 name search never reaches. **Enumerate the vendor's FCC grantee code** and you get its complete
 certified product list, including unannounced devices. Written up in
 [`guides/research/finding-certification-records.md`](guides/research/finding-certification-records.md).
@@ -161,7 +162,7 @@ Corrections are appended beneath the stale claim in **13 Xteink records** and in
 **X4 Classic**, marketed **"XTEINK X4 Classic (X4 V2)"**, listed **2026-09-06** at **USD 79**
 (95 with base). It **replaced the X4**, whose product record **and all four dedicated
 accessories** are now gone from the catalogue — on 2026-09-04 the accessories were still listed
-but sold out, which was an end-of-life *signature*; a week later it is a completed withdrawal.
+but sold out, which was an end-of-life _signature_; a week later it is a completed withdrawal.
 
 Two independent sessions enumerated `xteink.com/products.json` on 2026-09-11 (25 products) and
 returned identical figures. The FCC succession corroborates the replacement. The stale rows in
@@ -173,11 +174,11 @@ returned identical figures. The FCC succession corroborates the replacement. The
 Never announced, listed, priced or reviewed. No `x4-light` collection handle exists, so unlike the
 X4 Classic there is **no pre-launch signal** in the storefront either.
 
-⚠ Its SoC, panel, feature set and price are **all unknown**. *"Light"* is a marketing word the
+⚠ Its SoC, panel, feature set and price are **all unknown**. _"Light"_ is a marketing word the
 filing does not define. Internal photographs unlock **2027-02-09**; external photographs are
 already public and held in the record.
 
-This directly qualifies round one's *"Models that do not exist"* finding. That finding was correct
+This directly qualifies round one's _"Models that do not exist"_ finding. That finding was correct
 about `X4 Plus / Air / Pro Max` and remains correct. It was **not** correct that the family was
 closed — and it could not have known, because it had no grantee code to enumerate.
 
@@ -213,12 +214,12 @@ rounds.
 
 ## R5. Unidentified parts — three resolved or advanced, none deleted
 
-| Record | Outcome |
-|---|---|
-| `unidentified/m5stack-stamp-s3a/dcdc-u4` | ✅ **Resolved — `JW5712`.** Confirmed independently by two round-two sessions. Retained for linkage, not retired |
+| Record                                              | Outcome                                                                                                                                                  |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unidentified/m5stack-stamp-s3a/dcdc-u4`            | ✅ **Resolved — `JW5712`.** Confirmed independently by two round-two sessions. Retained for linkage, not retired                                         |
 | `unidentified/lilygo-t-display-s3-family/axpm65611` | ⚠ **Function established** — AMOLED bipolar display-bias supply, 12-pin — **identity still unknown**. No real record is possible without a manufacturer |
-| `unidentified/m5stack-dinmeter/rotary-encoder` | Topology established: 5-terminal, A/COM/B + switch. Identity unknown |
-| `unidentified/m5stack-dinmeter/buzzer` | Topology established: magnetic, AC-coupled drive. Identity unknown |
+| `unidentified/m5stack-dinmeter/rotary-encoder`      | Topology established: 5-terminal, A/COM/B + switch. Identity unknown                                                                                     |
+| `unidentified/m5stack-dinmeter/buzzer`              | Topology established: magnetic, AC-coupled drive. Identity unknown                                                                                       |
 
 `JW5712` is now known to be fitted on **three** M5Stack boards. ⚠ Its only datasheet is a **raster
 scan** — 0 extractable words — so it cannot be text-searched.
@@ -231,12 +232,12 @@ they are the stable landing place for a search on the unknown string.
 Round one left **174 exhibit PDFs from 26 filings** in `scratch/`, outside the repository **with
 no placeholders**, which the method forbids for anything useful. Round two applied the rules.
 
-| | Files | Size |
-|---|---:|---:|
-| **Retained in the repository** — internal photographs and ID-label exhibits, ≤ 4 MiB each | **59** | **57.80 MiB** (60.61 MB) |
-| **Archived**, each with a self-sufficient placeholder at its former repo path | **106** | **130.59 MiB** (136.93 MB) |
-| **Parked** — PaperMono, live session | 11 | 10.27 MiB |
-| Not copied — byte-identical to bytes already present | 5 | — |
+|                                                                                           |   Files |                       Size |
+| ----------------------------------------------------------------------------------------- | ------: | -------------------------: |
+| **Retained in the repository** — internal photographs and ID-label exhibits, ≤ 4 MiB each |  **59** |   **57.80 MiB** (60.61 MB) |
+| **Archived**, each with a self-sufficient placeholder at its former repo path             | **106** | **130.59 MiB** (136.93 MB) |
+| **Parked** — PaperMono, live session                                                      |      11 |                  10.27 MiB |
+| Not copied — byte-identical to bytes already present                                      |       5 |                          — |
 
 Internal photographs were prioritised because for several of these boards they are the **only
 public internal imagery that exists**, and `2BTR9-XTEINKX4`'s are the **first public teardown of
@@ -252,23 +253,23 @@ Every figure below was measured on **2026-09-11** by
 [`research/passes/index-merge/verify-round2.py`](research/passes/index-merge/verify-round2.py). Round one's
 numbers are **not** reused.
 
-| Check | Round one (2026-09-07) | **Round two (2026-09-11)** |
-|---|---|---|
-| Relative links checked / broken | 10 387 / **1** | **10 970 / 1** |
-| Typed artifacts / magic-byte mismatches | 61 / **0** | **1 219 / 3** |
-| Device records / orphans | 38 created / **0** | **60 / 0** |
-| Component records | 201 | **194** *(counted at `components/<mfr>/<part>/README.md`; round one's figure used a different rule)* |
-| Vendor guides | 37 | **38** — new [`vendors/xteink/`](vendors/xteink/README.md) |
-| Authored `.md` (excl. `artifacts/`, `archive/`, `scratch/`) | 469 *added* | **958** *total* |
-| Binary artifacts under `artifacts/` | 161 *added* | **2 380** *total* |
-| Archive placeholders / incomplete | not measured | **155 / 2** |
-| `certification-and-compliance.md` records | 0 | **32** |
-| `schematic-netlist.md` records | 0 | **5** |
-| Deletions on any file edited by the merge | **0** | **0** |
-| `HEAD` | `4aa02e10…` | **`4aa02e10…`, unchanged** — 91 staged paths intact |
+| Check                                                       | Round one (2026-09-07) | **Round two (2026-09-11)**                                                                           |
+| ----------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| Relative links checked / broken                             | 10 387 / **1**         | **10 970 / 1**                                                                                       |
+| Typed artifacts / magic-byte mismatches                     | 61 / **0**             | **1 219 / 3**                                                                                        |
+| Device records / orphans                                    | 38 created / **0**     | **60 / 0**                                                                                           |
+| Component records                                           | 201                    | **194** _(counted at `components/<mfr>/<part>/README.md`; round one's figure used a different rule)_ |
+| Vendor guides                                               | 37                     | **38** — new [`vendors/xteink/`](vendors/xteink/README.md)                                           |
+| Authored `.md` (excl. `artifacts/`, `archive/`, `scratch/`) | 469 _added_            | **958** _total_                                                                                      |
+| Binary artifacts under `artifacts/`                         | 161 _added_            | **2 380** _total_                                                                                    |
+| Archive placeholders / incomplete                           | not measured           | **155 / 2**                                                                                          |
+| `certification-and-compliance.md` records                   | 0                      | **32**                                                                                               |
+| `schematic-netlist.md` records                              | 0                      | **5**                                                                                                |
+| Deletions on any file edited by the merge                   | **0**                  | **0**                                                                                                |
+| `HEAD`                                                      | `4aa02e10…`            | **`4aa02e10…`, unchanged** — 91 staged paths intact                                                  |
 
-**The three new deltas are scope, not regression.** Round one validated only the artifacts *it
-added* and counted only the links it could reach; round two checked the whole tree.
+**The three new deltas are scope, not regression.** Round one validated only the artifacts _it
+added_ and counted only the links it could reach; round two checked the whole tree.
 
 - **The one broken link is the same one round one reported** — the vendored upstream
   `XIAO_Webcam/README.md → docs/…jpg?raw=true`, preserved as supplied and deliberately not
@@ -313,4 +314,4 @@ added* and counted only the links it could reach; round two checked the whole tr
 
 ---
 
-*Round two compiled 2026-09-11. Method: [`.agents/skills/hardware-device-research/SKILL.md`](.agents/skills/hardware-device-research/SKILL.md).*
+_Round two compiled 2026-09-11. Method: [`.agents/skills/hardware-device-research/SKILL.md`](.agents/skills/hardware-device-research/SKILL.md)._

@@ -8,8 +8,8 @@ slug: /xiao_esp32s3_with_micropython
 last_update:
   date: 08/14/2024
   author: Evelyn Chen
-createdAt: '2024-08-14'
-updatedAt: '2025-09-11'
+createdAt: "2024-08-14"
+updatedAt: "2025-09-11"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_with_micropython/
 ---
 
@@ -25,7 +25,7 @@ url: https://wiki.seeedstudio.com/xiao_esp32s3_with_micropython/
 
 If you haven't already installed esptool.py, you can do so using pip on your pc:
 
-``` linux
+```linux
 pip install esptool
 ```
 
@@ -49,13 +49,13 @@ Find out all serial devices on your pc.
 
 - Linux
 
-On Linux, you can use the *dmesg* command to view connected devices:
+On Linux, you can use the _dmesg_ command to view connected devices:
 
 ```Linux
 dmesg | grep tty
 ```
 
-Alternatively, you can list serial devices using *ls*:
+Alternatively, you can list serial devices using _ls_:
 
 ```
 ls /dev/ttyS* /dev/ttyUSB*
@@ -64,17 +64,19 @@ ls /dev/ttyS* /dev/ttyUSB*
 - Window
 
 On Windows, you can locate the usb to serial port address by opening the device manager.
+
 <div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/esp32c3_circuitpython/2.png" /></div>
 
 - macOS
 
-On macOS, you can list available serial ports using the *ls* command:
+On macOS, you can list available serial ports using the _ls_ command:
 
 ```
 ls /dev/cu*
 ```
 
 This will show all serial port devices.
+
 <div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/esp32c3_circuitpython/1.png" /></div>
 
 :::tip
@@ -92,7 +94,7 @@ Find the process ID(PID) from the output and kill the procee:
 kill -9 <PID>
 ```
 
-Replace *PID* with the actual process ID found.
+Replace _PID_ with the actual process ID found.
 
 #### Erase flash
 
@@ -134,6 +136,7 @@ thonny
 ```
 
 Go to Run-->Configure Interpreter, and ensure that the Interpreter tab in the Thonny options looks as shown below, select "CircuitPython (generic)" and port:
+
 <div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/esp32c3_micropython/4.png" /></div>
 
 Click "OK" on the dialog and you should be presented with the Micropython shell at the bottom of the thonny window as shown in the figure below.
@@ -151,6 +154,7 @@ Congratulations on successfully setting up MicroPython on your XIAO ESP32S3 with
 ### 2. Arduino Lab for MicroPython
 
 Download Arduino lab for MicroPython and connect the device to your pc.
+
 <div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/esp32c3_micropython/7.png" /></div>
 
 Code like this:
@@ -175,15 +179,15 @@ while True:
 ### 3. Pymakr on Visual Studio Code
 
 - Install Pymakr
-Follow the [installation instructions](https://randomnerdtutorials.com/micropython-esp32-esp8266-vs-code-pymakr/) to install Pymakr.
+  Follow the [installation instructions](https://randomnerdtutorials.com/micropython-esp32-esp8266-vs-code-pymakr/) to install Pymakr.
 - Connect Your XIAO ESP32S3 to your computer.
 
 <div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/esp32s3_micropython/8.png" /></div>
 
 - Create a New Project
-Open VS Code and create a new project for your microcontroller.
+  Open VS Code and create a new project for your microcontroller.
 - Add a New Python File
-Create a new Python file within your project.
+  Create a new Python file within your project.
 - Upload Script to MCU and Compile the Script
 
 <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/esp32c3_micropython/10.png" /></div>
@@ -210,11 +214,12 @@ For more knowledge about [micropython libraries](https://docs.micropython.org/en
 ### General board control
 
 The MicroPython REPL(*R*ead-*E*val-*P*rint-*L*oop) is on UART0 (GPIO1=TX, GPIO3=RX) at baudrate 115200. Tab-completion is useful to find out what methods an object has. Paste mode (ctrl-E) is useful to paste a large slab of Python code into the REPL.
-Can use the *dir()* function in MicroPython(similar in Python) to list the attributes and methods of an object.
-For example, enter *dir(machine)* to shell:
+Can use the _dir()_ function in MicroPython(similar in Python) to list the attributes and methods of an object.
+For example, enter _dir(machine)_ to shell:
+
 <div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/esp32s3_micropython/11.png" /></div>
 
-The *machine* module:
+The _machine_ module:
 
 ```python
 import machine
@@ -223,7 +228,7 @@ machine.freq(160000000) # set the CPU frequency to 160 MHz
 #frequency must be 20MHz, 40MHz, 80Mhz, 160MHz or 240MHz
 ```
 
-The *esp* module:
+The _esp_ module:
 
 ```python
 import esp
@@ -239,7 +244,7 @@ esp.flash_write(byte_offset, buffer)
 esp.flash_read(byte_offset, buffer)
 ```
 
-The *esp32* module:
+The _esp32_ module:
 ESP32C3, ESP32S2, and ESP32S3 have an internal temperature sensor available and returns the temperature in Celsius:
 
 ```python
@@ -249,7 +254,7 @@ esp32.mcu_temperature() # read the internal temperature of the MCU, in Celsius
 
 ### Network-WLAN
 
-The *Network* module:
+The _Network_ module:
 More information refer to [here](https://docs.micropython.org/en/latest/library/network.WLAN.html).
 
 ```python
@@ -286,7 +291,7 @@ def do_connect():
 
 ### Delay and timing
 
-The *time* module:
+The _time_ module:
 
 ```python
 import time
@@ -317,7 +322,7 @@ Virtual timers are not currently supported on this port.
 
 ### Pins and GPIO
 
-The *machine.Pin* class:
+The _machine.Pin_ class:
 
 ```python
 from machine import Pin
@@ -340,7 +345,7 @@ Available Pins are from the following ranges (inclusive): 1,2,3,4,5,6,7,8,9,43,4
 
 ### UART(serial bus)
 
-The *machine.UART* class:
+The _machine.UART_ class:
 
 ```python
 from machine import UART
@@ -353,14 +358,14 @@ uart1.read(5)         # read up to 5 bytes
 The ESP32C3 have one hardware UART. the pins listed below:
 
 | UART | Pin |
-|------|-----|
+| ---- | --- |
 | TX   | 43  |
 | RX   | 44  |
 
 ### PWM(pulse width modulation)
 
 PWM can be enabled on all output-enabled pins. The base frequency can range from 1Hz to 40MHz but there is a tradeoff; as the base frequency increases the duty resolution decreases.
-The *machine.PWM* class:
+The _machine.PWM_ class:
 
 ```python
 from machine import Pin, PWM
@@ -387,7 +392,7 @@ print(pwm3)                               # view PWM settings
 ### ADC(analog to digital conversion)
 
 On XIAO ESP32S3, ADC functionality is available on pins 1,2,3,4,5,6,7,8,9.
-The *machine.ADC* class:
+The _machine.ADC_ class:
 
 ```python
 from machine import ADC
@@ -401,7 +406,7 @@ val = adc.read_uv()   # read an analog value in microvolts
 
 #### Software SPI bus
 
-Software SPI (using bit-banging) works on all pins, and is accessed via the *machine.SoftSPI* class:
+Software SPI (using bit-banging) works on all pins, and is accessed via the _machine.SoftSPI_ class:
 
 ```python
 from machine import Pin, SoftSPI
@@ -439,16 +444,16 @@ hspi = SPI(1, 10000000, sck=Pin(7), mosi=Pin(9), miso=Pin(8))
 ```
 
 | SPI  | Pin |
-|------|-----|
+| ---- | --- |
 | SCK  | D7  |
-| MOSI | D9 |
+| MOSI | D9  |
 | MISO | D8  |
 
 ### I2C
 
 #### Software I2C bus
 
-Software I2C (using bit-banging) works on all output-capable pins, and is accessed via the *machine.SoftI2C* class:
+Software I2C (using bit-banging) works on all output-capable pins, and is accessed via the _machine.SoftI2C_ class:
 
 ```python
 from machine import Pin, SoftI2C
@@ -466,7 +471,7 @@ i2c.writeto(0x3a, buf)  # write the given buffer to the peripheral
 
 #### Hardware I2C bus
 
-The driver is accessed via the *machine.I2C* class and has the same methods as software I2C above:
+The driver is accessed via the _machine.I2C_ class and has the same methods as software I2C above:
 
 ```python
 from machine import Pin, I2C
@@ -475,7 +480,7 @@ i2c = I2C(0, scl=Pin(6), sda=Pin(5), freq=400000)
 
 ### Expension Board Base for XIAO
 
-*Prerequisites*:
+_Prerequisites_:
 
 <table align="center">
   <tbody><tr>
@@ -542,6 +547,7 @@ while True:
 
 Plug in your XIAO ESP32S3, open Thonny and click right bottom to configure interpreter
 Select interpreter- Micropython (ESP32) and **Port >>> Click OK**
+
 <div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/esp32s3_micropython/14.png" /></div>
 
 If everything goes well, you will see the output in the shell

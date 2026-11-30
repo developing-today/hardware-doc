@@ -28,6 +28,7 @@ UA_WA='WhatsApp/2.23.20.0'
 curl -sS -A "$UA_CHROME" https://www.semtech.com/sitemap-products.xml \
   | grep -oE '<loc>[^<]+</loc>' | sed 's/<[^>]*>//g' | grep -Ei 'lora|lr[0-9]{4}|sx1[0-9]{3}'
 ```
+
 `executed-success` — **the step that found the `lora-plus` family.** Without it the LR2021 is
 invisible from every rendered index page.
 
@@ -36,6 +37,7 @@ invisible from every rendered index page.
 curl -sS -A "$UA_CHROME" 'https://www.semtech.com/products/wireless-rf/lora-plus/lr2021' \
   | grep -oE '<a[^>]+href="https://semtech\.my\.salesforce\.com/sfc/p/[^"]+"[^>]*>[^<]*</a>'
 ```
+
 `executed-success` — 21 links for the LR2021.
 
 ```bash
@@ -52,6 +54,7 @@ json.dump(cat, open('semtech-doc-portal.json','w'), indent=1)
 print(len(cat), 'entries')                          # 1984
 PY
 ```
+
 `executed-success`. ⚠ **`json.loads()` on a regex capture fails** with
 `JSONDecodeError: Extra data: line 1 column 690785` — there is JavaScript after the object. Use
 `raw_decode`. Prerequisite: none. Generates `semtech-doc-portal.json` (~700 KB).
@@ -67,6 +70,7 @@ probe() {  # probe <UA> <label> <url>
   printf ' magic=%s\n' "$(head -c 5 /tmp/pb.bin | tr -d '\n\r' | tr -c '[:print:]' '.')"
 }
 ```
+
 `executed-success`. **The `magic=` column is the point** — three separate Semtech-adjacent paths
 return HTTP 200 with HTML for a document request, so the status code proves nothing.
 
@@ -84,6 +88,7 @@ probe "$UA_CHROME" 'legacy bogus'  'https://www.semtech.com/uploads/documents/DO
 probe "$UA_CHROME" 'sfc valid' 'https://semtech.my.salesforce.com/sfc/p/E0000000JelG/a/RQ00000EZ5fu/L1sOvqDN_QMyCWYAAychIL5ygPsQw1AEq7xzcvpGNZg'  # 200 1359
 probe "$UA_CHROME" 'sfc bogus' 'https://semtech.my.salesforce.com/sfc/p/E0000000JelG/a/RQ00000EZ5fu/THIS_TOKEN_DOES_NOT_EXIST_0000000000000000000'  # 200 1363
 ```
+
 All `executed-success` (as probes).
 
 ```bash
@@ -94,6 +99,7 @@ for ua in "$UA_CHROME" "$UA_WA" 'curl/8.0.1' \
 done
 # Chrome 200 | WhatsApp 403 | bare curl 200 | ClaudeBot 200
 ```
+
 `executed-success`.
 
 ---
@@ -127,6 +133,7 @@ curl -sS -A "$UA_CHROME" -b cookies.txt \
 #     200 application/json, ZERO bytes — endpoint exists, needs ids=<ContentVersionId>
 curl -sS -A "$UA_CHROME" "https://semtech.my.salesforce.com/sfc/servlet.shepherd/document/download/05D$R"  # 200, 787 B HTML
 ```
+
 All `executed-failed` for the goal; `executed-success` as observations. **Verdict: `blocked`.**
 
 ---
@@ -158,6 +165,7 @@ curl -sSL -A "$UA_CHROME" -o sx1276-v5.pdf \
 curl -sS -o /dev/null -w '%{http_code}\n' -A "$UA_CHROME" \
   'https://web.archive.org/save/https://www.mouser.com/pdfDocs/61979758LR2021_V1_1_datasheet.pdf'   # 302 = accepted
 ```
+
 All `executed-success`.
 
 ```bash
@@ -167,6 +175,7 @@ for f in *.pdf; do
   printf '%s  %s  %s\n' "$(sha256sum "$f" | cut -d' ' -f1)" "$(stat -c%s "$f")" "$f"
 done
 ```
+
 `executed-success` — and it is what caught the Mouser captcha page.
 
 ---
@@ -179,6 +188,7 @@ The host has no `pdftotext`, `pdfinfo` or `qpdf`, and the system `python3` has n
 python3 -m venv /tmp/.pdfvenv && /tmp/.pdfvenv/bin/pip install --quiet pypdf   # pypdf 6.17.0
 /tmp/.pdfvenv/bin/python pdftxt.py lr20xx-v2.1.pdf ds-v2.1.txt                 # 243 pages -> 468,733 B
 ```
+
 `executed-success`. ⚠ Two caveats, both observed on Semtech documents:
 
 - `pypdf` emits a long `fontTools is required to fully parse the encoding of a CFF Type1 font`
@@ -194,6 +204,7 @@ python3 -m venv /tmp/.pdfvenv && /tmp/.pdfvenv/bin/pip install --quiet pypdf   #
 grep -c 'Final Datasheet Rev. 2.1' ds-v2.1.txt      # should be ~= page count
 grep -n '23.8 Compatibility of Generation 1-4' ds-v2.1.txt
 ```
+
 `executed-success`.
 
 ---
@@ -211,6 +222,7 @@ for t in 7.2.1 7.3.0 7.4.0 7.5.0 7.6.0 7.7.0 7.7.1; do
 done
 # 7.2.1..7.5.0 MISSING (404) ; 7.6.0+ -> 15
 ```
+
 `executed-success` — **this is how "first shipped in 7.6.0" was established**, and it is more
 reliable than a changelog because it tests the artifact.
 
@@ -241,6 +253,7 @@ done < files.txt
 tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='2026-04-16T18:51:03Z' \
     -czf usp-lr20xx_driver-v2.0.2-512a095.tar.gz -C out .
 ```
+
 All `executed-success`. ⚠ **Never print or commit the token.**
 
 ---
@@ -252,6 +265,7 @@ All `executed-success`. ⚠ **Never print or commit the token.**
 curl -sS -A "$UA_WA" 'https://old.reddit.com/search.json?q=LR2021&sort=new&limit=25&t=all' -o r.json
 curl -sS -A "$UA_WA" 'https://old.reddit.com/r/meshcore/comments/1txo9ii.json?limit=100' -o thread.json
 ```
+
 `executed-success`. ⚠ **Single-token queries only.** `q=LoRa fourth generation LR2021` caused the
 endpoint to fall back to a global recency feed and return 25 completely unrelated posts —
 `executed-failed`, and a failure that looks like success. Sleep ~1 s between thread fetches.
@@ -270,6 +284,7 @@ cat > /tmp/arch-manifest.json <<'JSON'
 JSON
 python3 tools/archive_artifact.py --repo-root . --manifest /tmp/arch-manifest.json
 ```
+
 `executed-success`. Produces the symlink + `*.ARCHIVED.md` + `*.ARCHIVED.link` trio and verifies the
 move by content fingerprint. ⚠ **It warns `only 0 recovery URL(s)`** if the manifest has no
 `source.urls[]` — the placeholder must then be extended by hand with at least two independent
@@ -279,16 +294,16 @@ recovery routes before it is fit for purpose. That was done here.
 
 ## 9. Failures worth not repeating
 
-| Command / approach | Result |
-|---|---|
-| `curl … 'https://www.semtech.com/products/wireless-rf/lora-connect/lr2021'` | **404** — wrong family, use the sitemap |
-| Any route into `semtech.my.salesforce.com` (§3) | **`blocked`** — use a distributor |
-| `curl -A "$UA_CHROME" …/mouser.com/pdfDocs/…` | 200 + HTML captcha. Use `$UA_WA` |
-| `curl 'https://www.mouser.com/c/?q=LR2021'` | 13 895 B Access Denied to **every** UA |
-| `curl 'https://html.duckduckgo.com/html/?q=…'` | **202** to Chrome and to WhatsApp |
-| Repeated Bing queries in one session | ⚠ Returns **wrong** results, not zero — thesaurus and Xbox pages for datasheet queries |
-| `curl 'https://www.nicerf.com/lora-module/lora2021f33-2g4.html'` | **403** to Chrome and WhatsApp |
-| `pip install pypdf` against the system python | `ModuleNotFoundError` — the environment is externally managed. Use a venv |
-| `gh api repos/.../contents/LICENSE` on RadioLib | **404** — the file is `license.txt` |
-| `json.loads(re.search(r'var doc_portal = (\{.*?\});', s).group(1))` | `JSONDecodeError: Extra data` — use `raw_decode` |
-| `old.reddit.com/search.json` with a multi-word query | Silently returns an unrelated global feed |
+| Command / approach                                                          | Result                                                                                  |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `curl … 'https://www.semtech.com/products/wireless-rf/lora-connect/lr2021'` | **404** — wrong family, use the sitemap                                                 |
+| Any route into `semtech.my.salesforce.com` (§3)                             | **`blocked`** — use a distributor                                                       |
+| `curl -A "$UA_CHROME" …/mouser.com/pdfDocs/…`                               | 200 + HTML captcha. Use `$UA_WA`                                                        |
+| `curl 'https://www.mouser.com/c/?q=LR2021'`                                 | 13 895 B Access Denied to **every** UA                                                  |
+| `curl 'https://html.duckduckgo.com/html/?q=…'`                              | **202** to Chrome and to WhatsApp                                                       |
+| Repeated Bing queries in one session                                        | ⚠ Returns **wrong** results, not zero — thesaurus and Xbox pages for datasheet queries |
+| `curl 'https://www.nicerf.com/lora-module/lora2021f33-2g4.html'`            | **403** to Chrome and WhatsApp                                                          |
+| `pip install pypdf` against the system python                               | `ModuleNotFoundError` — the environment is externally managed. Use a venv               |
+| `gh api repos/.../contents/LICENSE` on RadioLib                             | **404** — the file is `license.txt`                                                     |
+| `json.loads(re.search(r'var doc_portal = (\{.*?\});', s).group(1))`         | `JSONDecodeError: Extra data` — use `raw_decode`                                        |
+| `old.reddit.com/search.json` with a multi-word query                        | Silently returns an unrelated global feed                                               |

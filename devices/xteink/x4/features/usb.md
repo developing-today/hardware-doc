@@ -3,13 +3,13 @@
 > **USB-C, and it charges over it.** The only member of the family that does.
 > 2026-09-04.
 
-| Property | Value |
-|---|---|
-| Connector | **USB-C** |
-| Peripheral | ESP32-C3 **USB-serial-JTAG** (no external bridge) |
-| `usbDetect` | **GPIO20** — but see the conflict below |
-| Charging | **over USB-C** |
-| USB-MSC | not documented for this device |
+| Property    | Value                                             |
+| ----------- | ------------------------------------------------- |
+| Connector   | **USB-C**                                         |
+| Peripheral  | ESP32-C3 **USB-serial-JTAG** (no external bridge) |
+| `usbDetect` | **GPIO20** — but see the conflict below           |
+| Charging    | **over USB-C**                                    |
+| USB-MSC     | not documented for this device                    |
 
 ## Why USB-C matters here
 

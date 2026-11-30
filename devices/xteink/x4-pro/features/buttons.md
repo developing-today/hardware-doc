@@ -5,12 +5,12 @@
 
 ## Capability summary
 
-| Button | GPIO | Logical action | Polarity |
-|---|---:|---|---|
-| **Left** (side) | 0 | Up / previous page | active-LOW, `INPUT_PULLUP` |
-| **Right** (side) | 7 | Down / next page | active-LOW, `INPUT_PULLUP` |
-| **Power** | 3 | power | active-LOW (`powerActiveHigh = false`) |
-| **Home** | — | home | **GT911 capacitive key**, see [`touch.md`](touch.md) |
+| Button           | GPIO | Logical action     | Polarity                                             |
+| ---------------- | ---: | ------------------ | ---------------------------------------------------- |
+| **Left** (side)  |    0 | Up / previous page | active-LOW, `INPUT_PULLUP`                           |
+| **Right** (side) |    7 | Down / next page   | active-LOW, `INPUT_PULLUP`                           |
+| **Power**        |    3 | power              | active-LOW (`powerActiveHigh = false`)               |
+| **Home**         |    — | home               | **GT911 capacitive key**, see [`touch.md`](touch.md) |
 
 `InputStyle::DigitalButtons`. Back and Confirm come from touch.
 
@@ -25,7 +25,7 @@ in the dump but is **vestigial firmware — not wired on this variant**. The dev
 uses plain digital buttons. GPIO7 reads `INPUT_PULLUP`, which also confirms it is
 the Right button and **not** a display enable, another earlier hypothesis.
 
-This is recorded rather than deleted because the ladder *is* the input path on the
+This is recorded rather than deleted because the ladder _is_ the input path on the
 [X3](../../x3/pinouts-and-buses.md) and [X4](../../x4/features/buttons.md), and
 somebody reading the shared firmware will meet it again.
 
@@ -42,6 +42,7 @@ pinMode(7, INPUT_PULLUP);   // Right -> down/next
 pinMode(3, INPUT_PULLUP);   // Power
 // pressed == LOW
 ```
+
 `inferred` from the profile; the SDK's `InputManager` does this for you.
 
 ## Why only two nav keys

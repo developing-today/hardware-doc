@@ -8,8 +8,8 @@ slug: /XIAO_ESP32S3_GPIO_Viewer
 last_update:
   date: 01/06/2026
   author: Utkarsh Bhor Patil, Garla Guo
-createdAt: '2026-01-06'
-updatedAt: '2026-01-06'
+createdAt: "2026-01-06"
+updatedAt: "2026-01-06"
 url: https://wiki.seeedstudio.com/XIAO_ESP32S3_GPIO_Viewer/
 ---
 
@@ -17,10 +17,10 @@ url: https://wiki.seeedstudio.com/XIAO_ESP32S3_GPIO_Viewer/
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_GPIO_Viewer/gpio_viewer_1.png" style={{width:1000, height:'auto'}}/></div>
 
-
 > [XIAO ESP32-S3 (Sense) GPIO Viewer](https://github.com/TuzaaBap/Seeed-Studio-XIAO-ESP32S3-GPIOViewer) is a MicroPython-based real-time GPIO monitor for the Seeed Studio XIAO ESP32-S3 (Sense). Displays live digital pin states (HIGH/LOW/TOUCH) through a local web interface using Thonny.
 
 ## Information Displayed on the Web Page
+
 - **GPIO & I/O Monitoring**: Displays real-time digital GPIO states, live ADC readings, and clear GPIO pin number mappings.
 - **Runtime Information**: Reports current CPU frequency and system uptime to reflect real-time operating status.
 - **Memory & Storage**: Shows heap memory usage, file system usage percentage, flash size, and PSRAM availability where supported.
@@ -31,6 +31,7 @@ url: https://wiki.seeedstudio.com/XIAO_ESP32S3_GPIO_Viewer/
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_GPIO_Viewer/gpio_viewer_9.png" style={{width:800, height:'auto'}}/></div>
 
 ## Features
+
 - Displays live GPIO digital states and ADC readings, enabling visual debugging during prototyping and development
 - Operates as a lightweight embedded web server running entirely on the XIAO ESP32-S3 (Sense), requiring no external software or cloud services after deployment
 - Provides a browser-based interface accessible from any device on the same local network for real-time monitoring
@@ -38,9 +39,11 @@ url: https://wiki.seeedstudio.com/XIAO_ESP32S3_GPIO_Viewer/
 - Built with MicroPython for readability and rapid iteration, while maintaining minimal resource usage suitable for constrained embedded systems
 
 ## Build Process
+
 This is a beginner-friendly workflow using MicroPython and the Thonny IDE, it will walk you step-by-step from the very beginning, starting from downloading the tools you’ll need to running the GPIOViewer project on your XIAO ESP32-S3 (Sense).
 
 ### Prepare Your Computer
+
 Before we touch the XIAO board, let’s download and install Thonny IDE (your Python editor).
 
 1. Open your web browser (like Chrome or Safari).
@@ -56,9 +59,11 @@ To prepare the board for MicroPython, we need a small tool called **esptool**.
 
 1. On your computer, find and open Terminal (Mac/Linux) or Command Prompt (Windows).
 2. Type this and press Enter:
+
 ```
 pip install esptool
 ```
+
 This installs the tool that will let us put the MicroPython firmware onto your XIAO board.
 
 ### Download the MicroPython Firmware
@@ -86,6 +91,7 @@ Now we put the MicroPython firmware onto your XIAO.
 **1. Erase the old flash memory**
 
 Find your board’s port and then in Terminal / Command Prompt type:
+
 ```
 esptool --chip esp32s3 --port COMX erase-flash
 ```
@@ -119,9 +125,11 @@ Close the terminal, unplug XIAO's USB cable, wait 5 seconds, then plug XIAO back
 
 You should now see a MicroPython prompt at the bottom of Thonny where you can type Python commands.
 Try typing:
+
 ```
 print("Hello from XIAO!")
 ```
+
 and press Enter.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_GPIO_Viewer/gpio_viewer_4.png" style={{width:600, height:'auto'}}/></div>
@@ -162,7 +170,6 @@ Before starting the project:
 2. After a few seconds, your board will connect to Wi-Fi.
 3. Look in the Thonny output — it will show the **IP address** the board receives.
 
-
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_GPIO_Viewer/gpio_viewer_6.png" style={{width:800, height:'auto'}}/></div>
 
 4. On your computer, open a **web browser** and type that IP (for example http://192.168.6.80:8080).
@@ -172,12 +179,12 @@ Before starting the project:
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_GPIO_Viewer/gpio_viewer_9.png" style={{width:800, height:'auto'}}/></div>
 
 :::tip
+
 1. Before **Run**, please connect the antenna to the XIAO ESP32-S3 (Sense).
 2. If you cannot open the webpage, the following situation occurs after Thonny reconnects to the board:
   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_GPIO_Viewer/gpio_viewer_7.png" style={{width:800, height:'auto'}}/></div>
   Don't worry, this is normal behavior in the MicroPython + Thonny + Web Server setup. Simply press the Reset button on the board once, or close Thonny.
 :::
-
 
 ## ✨ Contributor Project
 
@@ -187,6 +194,7 @@ Before starting the project:
 ## Tech Support & Product Discussion
 
 Thank you for choosing our products! We are here to provide you with different support to ensure that your experience with our products is as smooth as possible. We offer several communication channels to cater to different preferences and needs.
+
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
 <a href="https://www.seeedstudio.com/contacts" class="button_email"></a>

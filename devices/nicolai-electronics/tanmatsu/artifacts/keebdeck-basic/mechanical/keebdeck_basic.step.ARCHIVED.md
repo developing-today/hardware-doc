@@ -7,23 +7,23 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/nicolai-electronics/tanmatsu/artifacts/keebdeck-basic/mechanical/keebdeck_basic.step` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/nicolai-electronics/tanmatsu/artifacts/keebdeck-basic/mechanical/keebdeck_basic.step` |
-| Type | file |
-| Size | 46,777,091 B (44.61 MiB) |
-| SHA-256 | `0b67c948fe0c85b3487db94157c82e4cfaf4478d61c8d52ba1aff0008cdaeb56` |
-| Last modified (mtime) | 2026-08-26 15:16:56Z |
-| Upstream repository | solderparty/keebdeck_basic_hw |
-| Commit | `2b537ce5fef3da50b016c18ca66aac520af5abd1` |
-| Tag / release | `rev1.1` |
-| Author / committer | arturo182 <github@solder.party> |
-| Commit date | 2025-11-08T06:10:37+01:00 |
-| Retrieved | 2026-08-26 |
-| License | CERN-OHL v1.2 (repository LICENSE.md, read and confirmed 2026-09-20) |
-| Path within upstream repo | `keebdeck_basic.step` |
-| Difficulty to re-obtain | easy - public GitHub repository |
+| Field                     | Value                                                                                                                               |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Original repo path        | `devices/nicolai-electronics/tanmatsu/artifacts/keebdeck-basic/mechanical/keebdeck_basic.step`                                      |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/nicolai-electronics/tanmatsu/artifacts/keebdeck-basic/mechanical/keebdeck_basic.step` |
+| Type                      | file                                                                                                                                |
+| Size                      | 46,777,091 B (44.61 MiB)                                                                                                            |
+| SHA-256                   | `0b67c948fe0c85b3487db94157c82e4cfaf4478d61c8d52ba1aff0008cdaeb56`                                                                  |
+| Last modified (mtime)     | 2026-08-26 15:16:56Z                                                                                                                |
+| Upstream repository       | solderparty/keebdeck_basic_hw                                                                                                       |
+| Commit                    | `2b537ce5fef3da50b016c18ca66aac520af5abd1`                                                                                          |
+| Tag / release             | `rev1.1`                                                                                                                            |
+| Author / committer        | arturo182 <github@solder.party>                                                                                                     |
+| Commit date               | 2025-11-08T06:10:37+01:00                                                                                                           |
+| Retrieved                 | 2026-08-26                                                                                                                          |
+| License                   | CERN-OHL v1.2 (repository LICENSE.md, read and confirmed 2026-09-20)                                                                |
+| Path within upstream repo | `keebdeck_basic.step`                                                                                                               |
+| Difficulty to re-obtain   | easy - public GitHub repository                                                                                                     |
 
 ## How to get it back
 
@@ -63,4 +63,3 @@ echo "0b67c948fe0c85b3487db94157c82e4cfaf4478d61c8d52ba1aff0008cdaeb56  keebdeck
 If every URL above is dead, try the Wayback Machine:
 
     https://web.archive.org/web/2/https://raw.githubusercontent.com/solderparty/keebdeck_basic_hw/2b537ce5fef3da50b016c18ca66aac520af5abd1/keebdeck_basic.step
-

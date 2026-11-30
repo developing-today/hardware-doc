@@ -10,41 +10,41 @@ The display controller of the 1.54-inch 240 × 240 SPI LCD on the [Espressif ESP
 
 ## Evidence labelling
 
-| Marker | Meaning |
-|---|---|
+| Marker    | Meaning                                                                       |
+| --------- | ----------------------------------------------------------------------------- |
 | **[DOC]** | Stated by Sitronix in `artifacts/st7789vw-datasheet.pdf`, with page reference |
-| **[VEN]** | Stated by Espressif in board documentation or the retained module spec |
-| **[SRC]** | Read out of driver or example source |
-| **[INF]** | Inference |
-| **[WEB]** | Non-manufacturer web source, dated at retrieval |
+| **[VEN]** | Stated by Espressif in board documentation or the retained module spec        |
+| **[SRC]** | Read out of driver or example source                                          |
+| **[INF]** | Inference                                                                     |
+| **[WEB]** | Non-manufacturer web source, dated at retrieval                               |
 
 ---
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Manufacturer | **Sitronix Technology Corp.** (矽創電子) | **[DOC]** |
-| Part | **`ST7789VW`** | **[DOC]** cover |
-| Document | **ST7789VW Datasheet Version 1.0, 2017/09**, 317 pages | **[DOC]** PDF title `ST7789VW_SPEC_V1.0` |
-| Max resolution | **240 RGB (H) × 320 (V)** | **[DOC]** §2 |
-| Driver outputs | 720 source channels (240 × RGB) + 320 gate channels + common electrode | **[DOC]** §1, §2 |
-| Frame memory | **240 × 320 × 18 bit = 1 382 400 bits** on-chip | **[DOC]** §2 |
-| Resolution as used | **240 × 240** (the module is a square 1.54″) | **[VEN]** |
-| Interface as used | **SPI** | **[VEN]** |
-| Module | `ZJY154KC-IF17`, 1.54-inch, adhesive-and-metal bonded construction | **[VEN]** module spec retained in the device tree |
-| Reference designator | **Not published.** Espressif releases no schematic for the EYE boards' display | **[INF]** |
-| ⚠ Marking verified? | **No.** The die is COG inside a bonded module. Identification rests on Espressif naming the part and shipping its datasheet | **[VEN]** |
+| Property             | Value                                                                                                                       | Evidence                                          |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Manufacturer         | **Sitronix Technology Corp.** (矽創電子)                                                                                    | **[DOC]**                                         |
+| Part                 | **`ST7789VW`**                                                                                                              | **[DOC]** cover                                   |
+| Document             | **ST7789VW Datasheet Version 1.0, 2017/09**, 317 pages                                                                      | **[DOC]** PDF title `ST7789VW_SPEC_V1.0`          |
+| Max resolution       | **240 RGB (H) × 320 (V)**                                                                                                   | **[DOC]** §2                                      |
+| Driver outputs       | 720 source channels (240 × RGB) + 320 gate channels + common electrode                                                      | **[DOC]** §1, §2                                  |
+| Frame memory         | **240 × 320 × 18 bit = 1 382 400 bits** on-chip                                                                             | **[DOC]** §2                                      |
+| Resolution as used   | **240 × 240** (the module is a square 1.54″)                                                                                | **[VEN]**                                         |
+| Interface as used    | **SPI**                                                                                                                     | **[VEN]**                                         |
+| Module               | `ZJY154KC-IF17`, 1.54-inch, adhesive-and-metal bonded construction                                                          | **[VEN]** module spec retained in the device tree |
+| Reference designator | **Not published.** Espressif releases no schematic for the EYE boards' display                                              | **[INF]**                                         |
+| ⚠ Marking verified? | **No.** The die is COG inside a bonded module. Identification rests on Espressif naming the part and shipping its datasheet | **[VEN]**                                         |
 
 ### 1.1 Family and variants
 
 `ST7789` is a large family and the suffixes are **not** interchangeable:
 
-| Part | Difference | Note |
-|---|---|---|
-| **ST7789VW** | The part documented here | The one Espressif ships the datasheet for |
+| Part                          | Difference                                                      | Note                                                                                                        |
+| ----------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **ST7789VW**                  | The part documented here                                        | The one Espressif ships the datasheet for                                                                   |
 | ST7789V / ST7789V2 / ST7789VI | Sibling variants with differing interface and NV-memory options | ⚠ **Do not substitute datasheets.** Init sequences commonly transfer, but electrical and NV details do not |
-| ST7789S / ST7789H2 | Further variants seen in modules | Not documented here |
+| ST7789S / ST7789H2            | Further variants seen in modules                                | Not documented here                                                                                         |
 
 The repository elsewhere mentions `ST7789P` and `ST7789VW` in Waveshare context; those are **candidate strings from other boards' material, not findings about this board**.
 
@@ -54,18 +54,18 @@ The repository elsewhere mentions `ST7789P` and `ST7789VW` in Waveshare context;
 
 **[DOC]** §2 unless noted.
 
-| Area | Capability |
-|---|---|
-| Resolution | Up to **240 × 320**; programmable partial display duty |
-| Colour modes | **262 K full colour** (RGB666 max, idle mode off); **8 colour** (RGB111, idle mode on) |
-| Pixel formats | **12 bpp** RGB444, **16 bpp** RGB565, **18 bpp** RGB666 — selected by `COLMOD` (`3Ah`) |
-| ⚠ No RGB888 | The frame memory is **18 bits deep**. 262 K colours is the hardware maximum |
-| Host interfaces | **SPI**; parallel **8080** (8/9/16/18-bit); **RGB** (6/16/18-bit with VSYNC/HSYNC/DOTCLK/ENABLE/DB[17:0]); **VSYNC** interface |
-| Frame memory | **Yes** — the host does not need a framebuffer; partial areas can be streamed |
-| Gamma | **4 preset gamma curves** with separate RGB gamma setting |
-| On-chip | DC/DC converter, adjustable VCOM generation, timing controller |
-| NV memory | Non-volatile store for initial register settings and factory defaults (module ID, module version); 8 bits for ID1 |
-| Display features | CABC (content adaptive brightness control), colour enhancement |
+| Area             | Capability                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Resolution       | Up to **240 × 320**; programmable partial display duty                                                                         |
+| Colour modes     | **262 K full colour** (RGB666 max, idle mode off); **8 colour** (RGB111, idle mode on)                                         |
+| Pixel formats    | **12 bpp** RGB444, **16 bpp** RGB565, **18 bpp** RGB666 — selected by `COLMOD` (`3Ah`)                                         |
+| ⚠ No RGB888     | The frame memory is **18 bits deep**. 262 K colours is the hardware maximum                                                    |
+| Host interfaces  | **SPI**; parallel **8080** (8/9/16/18-bit); **RGB** (6/16/18-bit with VSYNC/HSYNC/DOTCLK/ENABLE/DB[17:0]); **VSYNC** interface |
+| Frame memory     | **Yes** — the host does not need a framebuffer; partial areas can be streamed                                                  |
+| Gamma            | **4 preset gamma curves** with separate RGB gamma setting                                                                      |
+| On-chip          | DC/DC converter, adjustable VCOM generation, timing controller                                                                 |
+| NV memory        | Non-volatile store for initial register settings and factory defaults (module ID, module version); 8 bits for ID1              |
+| Display features | CABC (content adaptive brightness control), colour enhancement                                                                 |
 
 ### 2.1 Limits worth stating
 
@@ -81,12 +81,12 @@ The repository elsewhere mentions `ST7789P` and `ST7789VW` in Waveshare context;
 
 What is known:
 
-| Property | Value | Evidence |
-|---|---|---|
-| Interface | SPI | **[VEN]** |
-| Resolution | 240 × 240 | **[VEN]** |
-| Module | `ZJY154KC-IF17` | **[VEN]** |
-| SPI host, CLK/MOSI/CS/DC/RST/backlight GPIOs | **Unknown — not published** | — |
+| Property                                     | Value                       | Evidence  |
+| -------------------------------------------- | --------------------------- | --------- |
+| Interface                                    | SPI                         | **[VEN]** |
+| Resolution                                   | 240 × 240                   | **[VEN]** |
+| Module                                       | `ZJY154KC-IF17`             | **[VEN]** |
+| SPI host, CLK/MOSI/CS/DC/RST/backlight GPIOs | **Unknown — not published** | —         |
 
 The predecessor ESP32-P4-EYE's published document list included a schematic and PCB layout; the successor's replaced them with a (broken) reference-design ZIP — a **regression in published detail**. If you need the pin map, the P4-EYE schematic is the place to look, and that gap is tracked in the device records rather than here.
 
@@ -119,14 +119,14 @@ Whether `TE` is bonded out and routed on the EYE boards is **unknown** (§3).
 
 **[DOC]**
 
-| Mode | Command | Note |
-|---|---|---|
-| Sleep in | `SLPIN` (`10h`) | DC/DC and most analogue off; GRAM retained |
-| Sleep out | `SLPOUT` (`11h`) | **+120 ms** before further commands |
-| Display off / on | `DISPOFF` (`28h`) / `DISPON` (`29h`) | Blanks output without losing GRAM |
-| Idle mode on/off | `IDMON` (`39h`) / `IDMOFF` (`38h`) | Drops to **8 colours** for low power |
-| Partial mode | `PTLON` (`12h`) + `PTLAR` (`30h`) | Drives only part of the panel — programmable partial duty |
-| Normal mode | `NORON` (`13h`) | |
+| Mode             | Command                              | Note                                                      |
+| ---------------- | ------------------------------------ | --------------------------------------------------------- |
+| Sleep in         | `SLPIN` (`10h`)                      | DC/DC and most analogue off; GRAM retained                |
+| Sleep out        | `SLPOUT` (`11h`)                     | **+120 ms** before further commands                       |
+| Display off / on | `DISPOFF` (`28h`) / `DISPON` (`29h`) | Blanks output without losing GRAM                         |
+| Idle mode on/off | `IDMON` (`39h`) / `IDMOFF` (`38h`)   | Drops to **8 colours** for low power                      |
+| Partial mode     | `PTLON` (`12h`) + `PTLAR` (`30h`)    | Drives only part of the panel — programmable partial duty |
+| Normal mode      | `NORON` (`13h`)                      |                                                           |
 
 Idle mode plus partial mode is the combination that makes this part attractive for always-on status displays.
 
@@ -136,10 +136,10 @@ Idle mode plus partial mode is the combination that makes this part attractive f
 
 ### 7.1 ESP-IDF
 
-| Option | Component | Verdict |
-|---|---|---|
+| Option                                          | Component                                                          | Verdict                                                                                                                  |
+| ----------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
 | **`esp_lcd_panel_st7789`** — built into ESP-IDF | `esp_lcd` core, no dependency needed: `esp_lcd_new_panel_st7789()` | ✅ **Use this.** ST7789 is one of the few controllers with a driver in ESP-IDF itself rather than the component registry |
-| `esp_lcd_panel_io_spi` + custom ops | | Only if you need something the core driver does not expose |
+| `esp_lcd_panel_io_spi` + custom ops             |                                                                    | Only if you need something the core driver does not expose                                                               |
 
 Because the driver is in-tree, there is **no component version to pin** — behaviour tracks your ESP-IDF version. MIPI-DSI is irrelevant here; this is a plain SPI panel and works on any ESP32 family member.
 
@@ -149,12 +149,12 @@ Typical bring-up: `spi_bus_initialize()` → `esp_lcd_new_panel_io_spi()` (with 
 
 Unusually well served — ST7789 is one of the most widely supported controllers in the hobby ecosystem **[WEB]** 2026-08-30:
 
-| Library | Note |
-|---|---|
-| **TFT_eSPI** (Bodmer) | Mature, fast, `ST7789_DRIVER` with explicit 240×240 support and offset handling |
-| **Adafruit_ST7735/ST7789** | Simple, well documented, GFX-compatible |
-| **Arduino_GFX** (moononournation) | Broadest bus/panel coverage; good if you also drive other panels |
-| **LovyanGFX** | Fast, good ESP32 support, `Panel_ST7789` class |
+| Library                           | Note                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------- |
+| **TFT_eSPI** (Bodmer)             | Mature, fast, `ST7789_DRIVER` with explicit 240×240 support and offset handling |
+| **Adafruit_ST7735/ST7789**        | Simple, well documented, GFX-compatible                                         |
+| **Arduino_GFX** (moononournation) | Broadest bus/panel coverage; good if you also drive other panels                |
+| **LovyanGFX**                     | Fast, good ESP32 support, `Panel_ST7789` class                                  |
 
 All four handle the 240 × 240 row-offset problem explicitly, which is the main reason to prefer one over hand-rolled code.
 
@@ -172,27 +172,27 @@ All four handle the 240 × 240 row-offset problem explicitly, which is the main 
 
 ## 9. Alternatives and compatibility
 
-| Part | Relationship | Compatible? |
-|---|---|---|
-| **ST7789V / V2 / VI** | Sibling variants | ⚠ Init tables usually transfer; **datasheets do not**. Verify NV and interface details |
-| **ST7735 / ST7735S** | Smaller Sitronix sibling, 132 × 162 | ❌ Different resolution class, similar command style |
-| **ST7796** | Larger Sitronix sibling, 320 × 480 | ❌ Different resolution |
-| **[ST77916](../../sitronix/st77916/README.md)** | Sitronix, 360 × 360 round, QSPI | ❌ Different interface and resolution; shares `F0` page-select and gamma conventions |
-| **ILI9341** | The other ubiquitous 240 × 320 SPI controller | ⚠ **Very close functional substitute** — same resolution class, same GRAM model, same `2Ah`/`2Bh`/`2Ch` addressing. Different init table and gamma registers. Most libraries support both |
-| **GC9A01** | 240 × 240 **round** SPI controller | ⚠ Same resolution, similar model; frequently confused with ST7789 in round-display projects |
-| **[JD9365](../../jadard/jd9365/README.md)** / **[ILI9881C](../../ilitek/ili9881c/README.md)** | MIPI-DSI, GRAM-less | ❌ Fundamentally different architecture (§2.1) |
+| Part                                                                                          | Relationship                                  | Compatible?                                                                                                                                                                                |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **ST7789V / V2 / VI**                                                                         | Sibling variants                              | ⚠ Init tables usually transfer; **datasheets do not**. Verify NV and interface details                                                                                                    |
+| **ST7735 / ST7735S**                                                                          | Smaller Sitronix sibling, 132 × 162           | ❌ Different resolution class, similar command style                                                                                                                                       |
+| **ST7796**                                                                                    | Larger Sitronix sibling, 320 × 480            | ❌ Different resolution                                                                                                                                                                    |
+| **[ST77916](../../sitronix/st77916/README.md)**                                               | Sitronix, 360 × 360 round, QSPI               | ❌ Different interface and resolution; shares `F0` page-select and gamma conventions                                                                                                       |
+| **ILI9341**                                                                                   | The other ubiquitous 240 × 320 SPI controller | ⚠ **Very close functional substitute** — same resolution class, same GRAM model, same `2Ah`/`2Bh`/`2Ch` addressing. Different init table and gamma registers. Most libraries support both |
+| **GC9A01**                                                                                    | 240 × 240 **round** SPI controller            | ⚠ Same resolution, similar model; frequently confused with ST7789 in round-display projects                                                                                               |
+| **[JD9365](../../jadard/jd9365/README.md)** / **[ILI9881C](../../ilitek/ili9881c/README.md)** | MIPI-DSI, GRAM-less                           | ❌ Fundamentally different architecture (§2.1)                                                                                                                                             |
 
 ---
 
 ## 10. Open questions
 
-| Question | Status |
-|---|---|
-| GPIO map for the LCD on the EYE boards | **Open.** Not published by Espressif. §3 |
-| Required GRAM row/column offset for this 240 × 240 module | **Open.** §2.1 |
-| Is `TE` bonded out and routed? | **Open.** §5 |
-| Colour format and rotation actually used by the factory firmware | **Open.** §8 |
-| `ZJY154KC-IF17` module manufacturer | **Open.** The module spec is retained in the device tree but the maker is not clearly identified |
+| Question                                                         | Status                                                                                           |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| GPIO map for the LCD on the EYE boards                           | **Open.** Not published by Espressif. §3                                                         |
+| Required GRAM row/column offset for this 240 × 240 module        | **Open.** §2.1                                                                                   |
+| Is `TE` bonded out and routed?                                   | **Open.** §5                                                                                     |
+| Colour format and rotation actually used by the factory firmware | **Open.** §8                                                                                     |
+| `ZJY154KC-IF17` module manufacturer                              | **Open.** The module spec is retained in the device tree but the maker is not clearly identified |
 
 ---
 
@@ -216,8 +216,8 @@ All four handle the 240 × 240 row-offset problem explicitly, which is the main 
 
 ## Local artifacts
 
-| File | Bytes | SHA-256 | What it is |
-|---|---:|---|---|
+| File                               |     Bytes | SHA-256                                                            | What it is                                                                   |
+| ---------------------------------- | --------: | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | `artifacts/st7789vw-datasheet.pdf` | 3 135 599 | `1f9e956057e3909c0714bdab9e682205e03cf52adefd5b4a01093fa3167d398b` | **ST7789VW Datasheet V1.0, 2017/09**, 317 pp. PDF title `ST7789VW_SPEC_V1.0` |
 
 **Provenance note.** Upstream this file is served under a **percent-encoded Chinese filename**, `ST7789VW芯片手册.pdf` (`ST7789VW%E8%8A%AF%E7%89%87%E6%89%8B%E5%86%8C.pdf` — "ST7789VW chip manual"). It was renamed to portable ASCII on retrieval, per the repository filename policy.
@@ -228,8 +228,8 @@ Third-party (Sitronix) copyright, mirrored by Espressif with no stated licence �
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Published | Establishes |
-|---|---|---|---|---|---|---|---|---|
-| S-1 | ST7789VW Datasheet V1.0 | Sitronix, mirrored by **Espressif** | authorized mirror | datasheet | <https://dl.espressif.com/AE/esp-dev-kits/ST7789VW%E8%8A%AF%E7%89%87%E6%89%8B%E5%86%8C.pdf> | 2026-08-30 | 2017-09 | §1, §2, §4–§6 |
-| S-2 | ESP32-P4X-EYE board record | Espressif via this repository | primary | board doc | [device record](../../../devices/espressif/esp32-p4x-eye/README.md) | 2026-08-30 | — | §1 fitted status, §3 what little is published |
-| S-3 | `ZJY154KC-IF17` module specification | Espressif mirror | authorized mirror | module spec | `dl.espressif.com/AE/esp-dev-kits/` (percent-encoded Chinese filename) | 2026-08-21 (prior pass) | — | Module identity |
+| ID  | Title                                | Publisher                           | Class             | Medium      | URL                                                                                         | Retrieved               | Published | Establishes                                   |
+| --- | ------------------------------------ | ----------------------------------- | ----------------- | ----------- | ------------------------------------------------------------------------------------------- | ----------------------- | --------- | --------------------------------------------- |
+| S-1 | ST7789VW Datasheet V1.0              | Sitronix, mirrored by **Espressif** | authorized mirror | datasheet   | <https://dl.espressif.com/AE/esp-dev-kits/ST7789VW%E8%8A%AF%E7%89%87%E6%89%8B%E5%86%8C.pdf> | 2026-08-30              | 2017-09   | §1, §2, §4–§6                                 |
+| S-2 | ESP32-P4X-EYE board record           | Espressif via this repository       | primary           | board doc   | [device record](../../../devices/espressif/esp32-p4x-eye/README.md)                         | 2026-08-30              | —         | §1 fitted status, §3 what little is published |
+| S-3 | `ZJY154KC-IF17` module specification | Espressif mirror                    | authorized mirror | module spec | `dl.espressif.com/AE/esp-dev-kits/` (percent-encoded Chinese filename)                      | 2026-08-21 (prior pass) | —         | Module identity                               |

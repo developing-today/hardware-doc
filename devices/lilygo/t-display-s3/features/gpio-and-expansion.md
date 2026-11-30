@@ -4,18 +4,18 @@
 
 Start from 45 GPIOs and subtract:
 
-| Consumed by | Pins | Count |
-|---|---|---|
-| In-package OPI PSRAM (ESP32-S3**R8**) | 26–37 | 12 |
-| LCD 8080 bus | 5, 6, 7, 8, 9, 39, 40, 41, 42, 45, 46, 47, 48 | 13 |
-| Backlight | 38 | 1 |
-| `V3V` rail gate | 15 | 1 |
-| Native USB | 19, 20 | 2 |
-| UART0 — [unusable as GPIO under Arduino](../pinouts-and-buses.md#6-gpio43--gpio44-are-not-usable-as-gpio-under-arduino) | 43, 44 | 2 |
-| Battery sense (only path) | 4 | 1 |
-| Buttons | 0, 14 | 2 |
-| I²C (with fitted pull-ups) | 17, 18 | 2 |
-| Touch IRQ/RST — **16 has a fitted pull-up even on non-touch boards** | 16, 21 | 2 |
+| Consumed by                                                                                                             | Pins                                          | Count |
+| ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ----- |
+| In-package OPI PSRAM (ESP32-S3**R8**)                                                                                   | 26–37                                         | 12    |
+| LCD 8080 bus                                                                                                            | 5, 6, 7, 8, 9, 39, 40, 41, 42, 45, 46, 47, 48 | 13    |
+| Backlight                                                                                                               | 38                                            | 1     |
+| `V3V` rail gate                                                                                                         | 15                                            | 1     |
+| Native USB                                                                                                              | 19, 20                                        | 2     |
+| UART0 — [unusable as GPIO under Arduino](../pinouts-and-buses.md#6-gpio43--gpio44-are-not-usable-as-gpio-under-arduino) | 43, 44                                        | 2     |
+| Battery sense (only path)                                                                                               | 4                                             | 1     |
+| Buttons                                                                                                                 | 0, 14                                         | 2     |
+| I²C (with fitted pull-ups)                                                                                              | 17, 18                                        | 2     |
+| Touch IRQ/RST — **16 has a fitted pull-up even on non-touch boards**                                                    | 16, 21                                        | 2     |
 
 **Genuinely free and unencumbered: GPIO1, 2, 3, 10, 11, 12, 13** — seven pins, three of which
 (11, 12, 13) you lose if you fit the TF Shield.
@@ -29,15 +29,15 @@ Two 12-pin 0.1″ rows (`P1`, `P2` in the schematic, both `Header 12`) plus a 2-
 Sold **soldered** (`H577`) or **unsoldered** (`H569`) — that choice is a purchase option, not
 a revision.
 
-| Pin name | Value | Notes |
-|---|---|---|
-| `VBUS` | 5 V | **output only**, from USB-C. Cannot power the board |
-| `VBAT` | 4.2 V | battery rail |
-| `3V` | 3.3 V | **≤ 100 mA**, and **gated by GPIO15** |
-| `GND` | — | |
+| Pin name | Value | Notes                                               |
+| -------- | ----- | --------------------------------------------------- |
+| `VBUS`   | 5 V   | **output only**, from USB-C. Cannot power the board |
+| `VBAT`   | 4.2 V | battery rail                                        |
+| `3V`     | 3.3 V | **≤ 100 mA**, and **gated by GPIO15**               |
+| `GND`    | —     |                                                     |
 
 The 100 mA figure is LilyGO's own. It is a real constraint: a GPS module or an SD breakout with
-a burst current above that will brown out the rail your *display* is on.
+a burst current above that will brown out the rail your _display_ is on.
 
 ## The SH1.0 4-pin connector
 
@@ -67,12 +67,12 @@ but note:
 
 ## Add-on boards LilyGO sells for it
 
-| Board | What it adds | SKU / price 2026-09-07 |
-|---|---|---|
-| **T-Display TF Shield** | 1-bit SDMMC microSD on GPIO11/12/13 | `H609` USD 2.51 · `H610` USD 2.38 |
-| **T-Display-S3 MIDI** | MIDI in/out; own schematic `SCH_T-Display-S3-MIDI_V1.1.pdf` | `H656` USD 15.47 |
-| **T-Display keyboard** | QWERTY keypad | `t-display-keyboard`, USD 6.88–30.98 |
-| **T-Display-S3 Shell** | enclosure, grey or black | `L929`/`L930` USD 5.02 |
+| Board                   | What it adds                                                | SKU / price 2026-09-07               |
+| ----------------------- | ----------------------------------------------------------- | ------------------------------------ |
+| **T-Display TF Shield** | 1-bit SDMMC microSD on GPIO11/12/13                         | `H609` USD 2.51 · `H610` USD 2.38    |
+| **T-Display-S3 MIDI**   | MIDI in/out; own schematic `SCH_T-Display-S3-MIDI_V1.1.pdf` | `H656` USD 15.47                     |
+| **T-Display keyboard**  | QWERTY keypad                                               | `t-display-keyboard`, USD 6.88–30.98 |
+| **T-Display-S3 Shell**  | enclosure, grey or black                                    | `L929`/`L930` USD 5.02               |
 
 ## Level and drive
 

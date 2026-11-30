@@ -3,43 +3,43 @@
 > How to use the camera, which sensor you actually have, and the constraints nobody documents.
 > Snapshot **2026-08-24**. Evidence: schematic netlist (primary), OmniVision datasheets (primary), Espressif `arduino-esp32` (primary), Seeed wiki (vendor prose). **No hardware testing** — nothing here is a firsthand measurement.
 
-> A companion document, [`../camera-sensors.md`](../camera-sensors.md), covers the three sensors as *parts* in more depth (comparison tables, community-sourced figures flagged as such). This page covers using them *on this board*.
+> A companion document, [`../camera-sensors.md`](../camera-sensors.md), covers the three sensors as _parts_ in more depth (comparison tables, community-sourced figures flagged as such). This page covers using them _on this board_.
 
 ## 1. Which sensor do you have?
 
 **This is the first thing to establish, and you cannot tell from the SKU.** Seeed has shipped three different sensors on the same product over its life:
 
-| | **OV2640** | **OV3660** | **OV5640** |
-|---|---|---|---|
-| Status on the Sense | **Discontinued** — early units | **Current** default | Sold as a **paid upgrade** (with heat sink) |
-| Active array | 1600 × 1200 (UXGA) | **2048 × 1536** (QXGA) | **2592 × 1944** (QSXGA) |
-| Total array | 1632 × 1232 | — | — |
-| Optical format | 1/4" | **1/5"** | 1/4" |
-| Pixel size | 2.2 × 2.2 µm | **1.4 × 1.4 µm** | 1.4 × 1.4 µm |
-| Technology | OmniPixel2 (FSI) | **OmniBSI** (backside-illuminated) | OmniBSI |
-| Sensitivity | 0.6 V/lux-s | **670 mV/lux-s** | 600 mV/lux-s |
-| S/N ratio | 40 dB | 34 dB | 36 dB |
-| Dynamic range | 50 dB | **70 dB** @ 8× gain | 68 dB @ 8× gain |
-| Active current | ~125–140 mW | **98 mA** | **140 mA** |
-| Standby current | 600 µA | **20 µA** | 20 µA |
-| Chief ray angle | 25° | 27.6° | 24° |
-| Shutter | progressive | rolling | rolling / frame exposure |
-| Input clock | — | 6–27 MHz | 6–27 MHz |
-| Autofocus | no | no | **yes** (AFC + embedded VCM driver) |
-| Interface | DVP | DVP | DVP **+ 2-lane MIPI** (MIPI unused here) |
-| Package | 38-pin CSP2 | 51-pin CSP3 | 71-pin CSP3 |
-| Datasheet version | v1.6, 2006-02-28 | v1.3, 2011-05 (*preliminary*) | v2.03, 2011-05 |
+|                     | **OV2640**                     | **OV3660**                         | **OV5640**                                  |
+| ------------------- | ------------------------------ | ---------------------------------- | ------------------------------------------- |
+| Status on the Sense | **Discontinued** — early units | **Current** default                | Sold as a **paid upgrade** (with heat sink) |
+| Active array        | 1600 × 1200 (UXGA)             | **2048 × 1536** (QXGA)             | **2592 × 1944** (QSXGA)                     |
+| Total array         | 1632 × 1232                    | —                                  | —                                           |
+| Optical format      | 1/4"                           | **1/5"**                           | 1/4"                                        |
+| Pixel size          | 2.2 × 2.2 µm                   | **1.4 × 1.4 µm**                   | 1.4 × 1.4 µm                                |
+| Technology          | OmniPixel2 (FSI)               | **OmniBSI** (backside-illuminated) | OmniBSI                                     |
+| Sensitivity         | 0.6 V/lux-s                    | **670 mV/lux-s**                   | 600 mV/lux-s                                |
+| S/N ratio           | 40 dB                          | 34 dB                              | 36 dB                                       |
+| Dynamic range       | 50 dB                          | **70 dB** @ 8× gain                | 68 dB @ 8× gain                             |
+| Active current      | ~125–140 mW                    | **98 mA**                          | **140 mA**                                  |
+| Standby current     | 600 µA                         | **20 µA**                          | 20 µA                                       |
+| Chief ray angle     | 25°                            | 27.6°                              | 24°                                         |
+| Shutter             | progressive                    | rolling                            | rolling / frame exposure                    |
+| Input clock         | —                              | 6–27 MHz                           | 6–27 MHz                                    |
+| Autofocus           | no                             | no                                 | **yes** (AFC + embedded VCM driver)         |
+| Interface           | DVP                            | DVP                                | DVP **+ 2-lane MIPI** (MIPI unused here)    |
+| Package             | 38-pin CSP2                    | 51-pin CSP3                        | 71-pin CSP3                                 |
+| Datasheet version   | v1.6, 2006-02-28               | v1.3, 2011-05 (_preliminary_)      | v2.03, 2011-05                              |
 
 Max frame rates by resolution:
 
-| Resolution | OV2640 | OV3660 | OV5640 |
-|---|---|---|---|
-| Full array | 15 fps (UXGA) | 15 fps (2048×1536) | 15 fps (2592×1944) |
-| 1080p | — | 20 fps | **30 fps** |
-| 720p | — | 45 fps | **60 fps** |
-| XGA 1024×768 | — | 45 fps | — |
-| VGA 640×480 | 30 fps (SVGA) | 60 fps | **90 fps** |
-| QVGA 320×240 | 60 fps (CIF) | 120 fps | 120 fps |
+| Resolution   | OV2640        | OV3660             | OV5640             |
+| ------------ | ------------- | ------------------ | ------------------ |
+| Full array   | 15 fps (UXGA) | 15 fps (2048×1536) | 15 fps (2592×1944) |
+| 1080p        | —             | 20 fps             | **30 fps**         |
+| 720p         | —             | 45 fps             | **60 fps**         |
+| XGA 1024×768 | —             | 45 fps             | —                  |
+| VGA 640×480  | 30 fps (SVGA) | 60 fps             | **90 fps**         |
+| QVGA 320×240 | 60 fps (CIF)  | 120 fps            | 120 fps            |
 
 These are **sensor** limits. You will not reach them on this board — the DVP bus, PSRAM bandwidth, JPEG encoding and Wi-Fi all sit between the sensor and your application. Treat the table as an upper bound, not a specification.
 
@@ -61,26 +61,26 @@ The `esp32-camera` driver probes over SCCB and loads the right register set auto
 - **OV3660's datasheet is marked "PRELIMINARY SPECIFICATION"** and several figures (dark current) are "TBD". Treat its numbers as less firm than the OV5640's, which is a released PRODUCT SPECIFICATION.
 - **Only the OV5640 has autofocus.** Seeed distributes an autofocus library ([`artifacts/originals/ov5640-autofocus-firmware.zip`](../artifacts/originals/ov5640-autofocus-firmware.zip), retained locally).
 
-  ⚠ **The archive is misleadingly named.** It unpacks to a directory called **`OV5647_AF-main`** — but `OV5647` is a *different* OmniVision sensor (the Raspberry Pi Camera v1 part). The contents are genuinely for the **OV5640**: `library.properties` declares *"OV5640 Auto Focus for ESP32S3"* v1.0.0 by **Eric Nam**, and every source file is `ESP32_OV5640_AF.{h,cpp}` / `ESP32_OV5640_cfg.h`, with an `OV5640_HTTP` example. The upstream repository name simply contains a typo. **Do not discard the file thinking you downloaded the wrong sensor's library.**
+  ⚠ **The archive is misleadingly named.** It unpacks to a directory called **`OV5647_AF-main`** — but `OV5647` is a _different_ OmniVision sensor (the Raspberry Pi Camera v1 part). The contents are genuinely for the **OV5640**: `library.properties` declares _"OV5640 Auto Focus for ESP32S3"_ v1.0.0 by **Eric Nam**, and every source file is `ESP32_OV5640_AF.{h,cpp}` / `ESP32_OV5640_cfg.h`, with an `OV5640_HTTP` example. The upstream repository name simply contains a typo. **Do not discard the file thinking you downloaded the wrong sensor's library.**
 
   The AF routine is **not in the sensor's ROM** — a firmware blob must be uploaded to the OV5640's embedded microcontroller over SCCB at every power-up, which is what this library does.
 
-> **Licensing note.** The OV3660 and OV5640 datasheets carry an explicit restriction: *"Individuals and/or organizations are not allowed to re-distribute said information."* They are retained in this tree for research use, but their redistribution status is **`restricted`/`unknown`** and they are flagged for review in [`acquisition/manifest.json`](../acquisition/manifest.json). The specification tables above are factual data extracted from them, not a reproduction of the documents.
+> **Licensing note.** The OV3660 and OV5640 datasheets carry an explicit restriction: _"Individuals and/or organizations are not allowed to re-distribute said information."_ They are retained in this tree for research use, but their redistribution status is **`restricted`/`unknown`** and they are flagged for review in [`acquisition/manifest.json`](../acquisition/manifest.json). The specification tables above are factual data extracted from them, not a reproduction of the documents.
 
 ## 2. Pin wiring
 
 Full detail in [`pinouts-and-buses.md` §3](../pinouts-and-buses.md#3-camera-bus-dvp-8-bit-parallel). Summary, triple-confirmed against the PCB netlist and `camera_pins.h`:
 
-| Signal | GPIO | | Signal | GPIO |
-|---|---:|---|---|---:|
-| `XCLK` | 10 | | `D0`(Y2) | 15 |
-| `PCLK` | 13 | | `D1`(Y3) | 17 |
-| `VSYNC` | 38 | | `D2`(Y4) | 18 |
-| `HREF` | 47 | | `D3`(Y5) | 16 |
-| `SIOD` (SDA) | 40 | | `D4`(Y6) | 14 |
-| `SIOC` (SCL) | 39 | | `D5`(Y7) | 12 |
-| **`PWDN`** | **−1** | | `D6`(Y8) | 11 |
-| **`RESET`** | **−1** | | `D7`(Y9) | 48 |
+| Signal       |   GPIO |     | Signal   | GPIO |
+| ------------ | -----: | --- | -------- | ---: |
+| `XCLK`       |     10 |     | `D0`(Y2) |   15 |
+| `PCLK`       |     13 |     | `D1`(Y3) |   17 |
+| `VSYNC`      |     38 |     | `D2`(Y4) |   18 |
+| `HREF`       |     47 |     | `D3`(Y5) |   16 |
+| `SIOD` (SDA) |     40 |     | `D4`(Y6) |   14 |
+| `SIOC` (SCL) |     39 |     | `D5`(Y7) |   12 |
+| **`PWDN`**   | **−1** |     | `D6`(Y8) |   11 |
+| **`RESET`**  | **−1** |     | `D7`(Y9) |   48 |
 
 In Arduino, define `CAMERA_MODEL_XIAO_ESP32S3` before including `camera_pins.h` and all of this is handled.
 
@@ -131,15 +131,15 @@ void loop() {
 
 In rough order of frequency. Almost all of these are configuration, not hardware.
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| `0x105 ESP_ERR_NOT_FOUND`, or init fails at `FRAMESIZE_UXGA` | **PSRAM not enabled.** Framebuffers do not fit in 512 KB SRAM | Arduino: *Tools → PSRAM → **OPI PSRAM***. ESP-IDF: `CONFIG_SPIRAM=y`, octal mode, 80 MHz |
-| Sketch does not fit / upload fails | Wrong partition scheme | Arduino: *Partition Scheme → **8MB with spiffs (3MB APP…)*** |
-| `0x20004 ESP_ERR_NOT_SUPPORTED`, SCCB probe fails | Daughterboard not seated | Press until it clicks. See §7 |
-| Works cold, fails after soft reset | **No `RESET` line** — sensor keeps stale state | Power-cycle. Architectural; see [`pinouts-and-buses.md` §3.1](../pinouts-and-buses.md#31-there-is-no-camera-power-down-or-reset-line--and-that-has-consequences) |
-| Compiles on one machine, not another | Arduino core 2.x vs 3.x API break | Use the matching tree from [`SeeedStudio-XIAO-ESP32S3-Sense-camera`](../examples/selected/SeeedStudio-XIAO-ESP32S3-Sense-camera/) |
-| Green/pink/torn frames | `xclk_freq_hz` too high, or FPC not seated | Try 10 MHz; reseat the ribbon |
-| Random crashes once camera runs | Code touching **GPIO33–37** | Those pins are in-package PSRAM. See [`pinouts-and-buses.md` §7.5](../pinouts-and-buses.md#75-gpio33gpio37-do-not-exist-for-you) |
+| Symptom                                                      | Cause                                                         | Fix                                                                                                                                                              |
+| ------------------------------------------------------------ | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0x105 ESP_ERR_NOT_FOUND`, or init fails at `FRAMESIZE_UXGA` | **PSRAM not enabled.** Framebuffers do not fit in 512 KB SRAM | Arduino: \*Tools → PSRAM → **OPI PSRAM\***. ESP-IDF: `CONFIG_SPIRAM=y`, octal mode, 80 MHz                                                                       |
+| Sketch does not fit / upload fails                           | Wrong partition scheme                                        | Arduino: \*Partition Scheme → **8MB with spiffs (3MB APP…)\***                                                                                                   |
+| `0x20004 ESP_ERR_NOT_SUPPORTED`, SCCB probe fails            | Daughterboard not seated                                      | Press until it clicks. See §7                                                                                                                                    |
+| Works cold, fails after soft reset                           | **No `RESET` line** — sensor keeps stale state                | Power-cycle. Architectural; see [`pinouts-and-buses.md` §3.1](../pinouts-and-buses.md#31-there-is-no-camera-power-down-or-reset-line--and-that-has-consequences) |
+| Compiles on one machine, not another                         | Arduino core 2.x vs 3.x API break                             | Use the matching tree from [`SeeedStudio-XIAO-ESP32S3-Sense-camera`](../examples/selected/SeeedStudio-XIAO-ESP32S3-Sense-camera/)                                |
+| Green/pink/torn frames                                       | `xclk_freq_hz` too high, or FPC not seated                    | Try 10 MHz; reseat the ribbon                                                                                                                                    |
+| Random crashes once camera runs                              | Code touching **GPIO33–37**                                   | Those pins are in-package PSRAM. See [`pinouts-and-buses.md` §7.5](../pinouts-and-buses.md#75-gpio33gpio37-do-not-exist-for-you)                                 |
 
 ## 5. Resource cost
 
@@ -150,14 +150,14 @@ In rough order of frequency. Almost all of these are configuration, not hardware
 
 ## 6. Using the camera with other features
 
-| Combination | Status | Notes |
-|---|---|---|
-| Camera + Wi-Fi (MJPEG stream) | **Well trodden** | The default use case; see [`examples/best.md`](../examples/best.md) |
-| Camera + microSD | **Works** | ⚠ SD `CS` = GPIO21 = the user LED. Never drive `LED_BUILTIN` while the card is mounted |
-| Camera + microphone | **Works, but hard** | Only one project demonstrates it well; see [`examples/best.md` §3](../examples/best.md#3-xiao_sense_camerawebserver_audio) |
-| Camera + USB UVC | **Works** | [`XIAO_Webcam`](../examples/selected/XIAO_Webcam/) — no Wi-Fi needed |
-| Camera + JTAG debug | **Impossible** | Pin conflict, not a software limitation |
-| Camera + deep sleep | **Compromised** | Cannot power the sensor down; Sense sleeps at ~34 µA vs 14 µA bare |
+| Combination                   | Status              | Notes                                                                                                                      |
+| ----------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Camera + Wi-Fi (MJPEG stream) | **Well trodden**    | The default use case; see [`examples/best.md`](../examples/best.md)                                                        |
+| Camera + microSD              | **Works**           | ⚠ SD `CS` = GPIO21 = the user LED. Never drive `LED_BUILTIN` while the card is mounted                                    |
+| Camera + microphone           | **Works, but hard** | Only one project demonstrates it well; see [`examples/best.md` §3](../examples/best.md#3-xiao_sense_camerawebserver_audio) |
+| Camera + USB UVC              | **Works**           | [`XIAO_Webcam`](../examples/selected/XIAO_Webcam/) — no Wi-Fi needed                                                       |
+| Camera + JTAG debug           | **Impossible**      | Pin conflict, not a software limitation                                                                                    |
+| Camera + deep sleep           | **Compromised**     | Cannot power the sensor down; Sense sleeps at ~34 µA vs 14 µA bare                                                         |
 
 ## 7. Handling the daughterboard
 

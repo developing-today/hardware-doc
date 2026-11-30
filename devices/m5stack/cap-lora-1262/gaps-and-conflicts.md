@@ -6,27 +6,27 @@ Snapshot 2026-09-04. Each row states what would settle it.
 
 ### G1 — ⚠ RP-SMA or SMA? The vendor contradicts itself and owners disagree
 
-| Source | Says |
-|---|---|
-| `docs.m5stack.com/en/cap/Cap_LoRa-1262` prose | *"equipped by default with an external **RP-SMA** antenna"* |
-| Same page, specification row | *"Interface Type **RP-SMA (internal thread, internal hole)**"* |
-| `shop.m5stack.com` product description | *"equipped by default with an external **SMA** antenna"* |
-| Schematic, `E4` | footprint comment **`SMA-KE`** |
-| Cap CC1101 schematic, `E1` (same connector family) | **`SMA-TH_KH-SMA-KE-Z`** |
+| Source                                             | Says                                                           |
+| -------------------------------------------------- | -------------------------------------------------------------- |
+| `docs.m5stack.com/en/cap/Cap_LoRa-1262` prose      | _"equipped by default with an external **RP-SMA** antenna"_    |
+| Same page, specification row                       | _"Interface Type **RP-SMA (internal thread, internal hole)**"_ |
+| `shop.m5stack.com` product description             | _"equipped by default with an external **SMA** antenna"_       |
+| Schematic, `E4`                                    | footprint comment **`SMA-KE`**                                 |
+| Cap CC1101 schematic, `E1` (same connector family) | **`SMA-TH_KH-SMA-KE-Z`**                                       |
 
-**The specification row is self-contradictory.** *Internal thread + internal hole* describes
+**The specification row is self-contradictory.** _Internal thread + internal hole_ describes
 a **standard SMA female (jack)** — RP-SMA female has an internal thread and an inner **pin**.
 So the row's parenthetical and its label disagree.
 
 Owners disagree too, which is the practical tell:
 
-- u/skinwill, 2025-12-30: *"Looks like RP-SMA in the image."* u/jader242: *"It's still rp."*
+- u/skinwill, 2025-12-30: _"Looks like RP-SMA in the image."_ u/jader242: _"It's still rp."_
   ([r/M5Stack](https://old.reddit.com/r/M5Stack/comments/1pzazbe/))
-- u/malonestar, 2025-11-24, with a photo: *"I think it is regular SMA female, I don't see
-  any indications anywhere to RP-SMA … Worked for me with a SMA antenna."*
+- u/malonestar, 2025-11-24, with a photo: _"I think it is regular SMA female, I don't see
+  any indications anywhere to RP-SMA … Worked for me with a SMA antenna."_
   ([r/CardPuter](https://old.reddit.com/r/CardPuter/comments/1nkyy4c/)) — that thread is
   about the **U201** predecessor, which uses the same connector family
-- u/Big-Bunch2804, 2026-08-23: *"Just so you know it's a rp-sma. They are a little specific."*
+- u/Big-Bunch2804, 2026-08-23: _"Just so you know it's a rp-sma. They are a little specific."_
   ([r/CardPuter](https://old.reddit.com/r/CardPuter/comments/1vvlcs9/))
 
 **Would settle it:** a close photograph of `E4` showing whether the centre contact is a
@@ -53,7 +53,7 @@ it:** a photograph of the board under the shield, or a later schematic revision.
 
 M5Stack's own comparison table says U201 has **"RF Switch Control: None"**, and the U201
 pin-map shows no expander. Meshtastic's `variant.cpp` comment says
-*"PI4IOE5V6408 on the optional Cap LoRa-1262 **(and Cap LoRa868)**"*. The code probes and
+_"PI4IOE5V6408 on the optional Cap LoRa-1262 **(and Cap LoRa868)**"_. The code probes and
 tolerates absence, so nothing breaks either way. Unresolved; the comment is probably just
 loose. **Would settle it:** the U201 schematic (published, **not fetched** in this pass).
 
@@ -71,17 +71,17 @@ but a guaranteed source of miscommunication. [`pinouts-and-buses.md` §1](pinout
 
 ## Missing documentation
 
-| # | Missing | Consequence | Would settle it |
-|---|---|---|---|
-| **G7** | **No `Stamp LoRa-1262` module datasheet, in any form.** M5Stack publishes the *Semtech chip* datasheet instead | Unknown: module RF output at the connector, internal matching, TCXO vs XTAL, which SX1262 DIO pins are consumed internally, supply current, `SW` semantics | M5Stack publishing one; or a teardown photograph under the can |
-| **G8** | **No certification identifier of any kind** — no FCC ID, CE, IC, RCM, TELEC/MIC. `docs.m5stack.com/en/certification` has no entry for `U214`, `Cap LoRa` or `Cardputer` | One wideband 868–923 MHz SKU sold worldwide with nothing to point at. Matters for anyone deploying rather than benching | A regulatory database hit; not found by this pass |
-| **G9** | **No LoRaWAN anything** | No regional band plan, no duty-cycle handling, no join example, no community project | Someone demonstrating it |
-| **G10** | **No RF or power measurement by anyone** | Every performance claim on this page is a vendor claim | A firsthand measurement |
-| **G11** | `1PPS`, `NRST`, `ON/OFF`, I²C of the GNSS module are **not routed** | No precise timing, no hardware reset, no hardware standby | Nothing — it is a design decision, recorded so nobody hunts for the pins |
-| **G12** | `ANT1818-04` (GNSS patch antenna) and `GP-02` (GNSS module comment) are unexplained strings from the schematic | Cannot source an exact replacement antenna | A BOM or an M5Stack parts list |
-| **G13** | The `ENB` net of `U3` was **not traced end-to-end**; "always on" is `inferred` from `R1`'s adjacency plus the absence of an enable pin on the bus | A future agent should verify before relying on it for a power model | Rendering the sheet, or a netlist-grade extraction |
-| **G14** | The UiFlow2/MicroPython API page was **enumerated but not fetched** | MicroPython users have no coverage here | Fetching `uiflow-micropython.readthedocs.io/en/latest/cap/lora1262.html` |
-| **G15** | The **U201 schematic** and the **U214 structure/3D files** (`M5_Hardware/Products/U214_Cap_LoRa-1262/Structures`) were located but **not fetched** | Mechanical work and U201 verification blocked | Fetching them |
+| #       | Missing                                                                                                                                                                 | Consequence                                                                                                                                                | Would settle it                                                          |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **G7**  | **No `Stamp LoRa-1262` module datasheet, in any form.** M5Stack publishes the _Semtech chip_ datasheet instead                                                          | Unknown: module RF output at the connector, internal matching, TCXO vs XTAL, which SX1262 DIO pins are consumed internally, supply current, `SW` semantics | M5Stack publishing one; or a teardown photograph under the can           |
+| **G8**  | **No certification identifier of any kind** — no FCC ID, CE, IC, RCM, TELEC/MIC. `docs.m5stack.com/en/certification` has no entry for `U214`, `Cap LoRa` or `Cardputer` | One wideband 868–923 MHz SKU sold worldwide with nothing to point at. Matters for anyone deploying rather than benching                                    | A regulatory database hit; not found by this pass                        |
+| **G9**  | **No LoRaWAN anything**                                                                                                                                                 | No regional band plan, no duty-cycle handling, no join example, no community project                                                                       | Someone demonstrating it                                                 |
+| **G10** | **No RF or power measurement by anyone**                                                                                                                                | Every performance claim on this page is a vendor claim                                                                                                     | A firsthand measurement                                                  |
+| **G11** | `1PPS`, `NRST`, `ON/OFF`, I²C of the GNSS module are **not routed**                                                                                                     | No precise timing, no hardware reset, no hardware standby                                                                                                  | Nothing — it is a design decision, recorded so nobody hunts for the pins |
+| **G12** | `ANT1818-04` (GNSS patch antenna) and `GP-02` (GNSS module comment) are unexplained strings from the schematic                                                          | Cannot source an exact replacement antenna                                                                                                                 | A BOM or an M5Stack parts list                                           |
+| **G13** | The `ENB` net of `U3` was **not traced end-to-end**; "always on" is `inferred` from `R1`'s adjacency plus the absence of an enable pin on the bus                       | A future agent should verify before relying on it for a power model                                                                                        | Rendering the sheet, or a netlist-grade extraction                       |
+| **G14** | The UiFlow2/MicroPython API page was **enumerated but not fetched**                                                                                                     | MicroPython users have no coverage here                                                                                                                    | Fetching `uiflow-micropython.readthedocs.io/en/latest/cap/lora1262.html` |
+| **G15** | The **U201 schematic** and the **U214 structure/3D files** (`M5_Hardware/Products/U214_Cap_LoRa-1262/Structures`) were located but **not fetched**                      | Mechanical work and U201 verification blocked                                                                                                              | Fetching them                                                            |
 
 ## Method limitations of this pass
 

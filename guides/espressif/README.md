@@ -4,19 +4,19 @@ Cross-cutting notes about Espressif's silicon lineup and its **framework documen
 
 ## Silicon
 
-| Page | What it captures |
-|---|---|
+| Page                                                              | What it captures                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [**Ecosystem and product lines**](ecosystem-and-product-lines.md) | **The family map.** ESP8266 → ESP32 → S2/S3 → C2/C3/C5/C6/C61 → H2/H21/H4 → P4: which have Classic Bluetooth vs BLE-only vs 802.15.4 vs **no radio at all**, Xtensa vs RISC-V, when each is the right choice, bare chip vs module vs devkit, the ordering-nomenclature decode (`U4WDH`, `R8`, `N16`, the `P4X` trap), and the **companion-radio pattern** (P4 + C6/C5) contrasted with the S3 + U4WDH retrofit. Links to the deep records rather than duplicating them |
 
 ## Frameworks and SDKs
 
 These pages exist because the source PDFs were large (~219 MB total), fully regenerable from stable Espressif URLs, and **not scarce** — so they were archived out of the repository after the durable knowledge in them was extracted here. Every fact below cites its source document, version and page.
 
-| Page | What it captures |
-|---|---|
+| Page                                                                  | What it captures                                                                                                                                                                                                                                                                                                                                                                            |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [ESP-IDF peripheral capabilities](esp-idf-peripheral-capabilities.md) | Cross-target **ESP32 vs ESP32-S3 vs ESP32-P4** comparison — peripheral instance counts, LEDC/SDMMC/I2S/USB divergences, PSRAM and flash configuration constraints, and the API entry point for each peripheral. Includes the important negative result that the IDF guide renders `SOC_*` counts **symbolically**, so the retained TRMs stay authoritative for RMT/PCNT/MCPWM/timer counts. |
-| [ESP-ADF audio pipelines](esp-adf-audio-pipelines.md) | The ESP-ADF Element→Pipeline architecture, the Bluetooth Classic (HFP/A2DP/AVRCP) service API, codec/`audio_hal` integration, and the **audio memory budget** — the numbers that constrain the Classic-BT audio path on the ESP32-U4WDH. |
-| [ESP-IoT-Solution components](esp-iot-solution-components.md) | The **LCD driver-interface selection table**, touch-controller support, the **Knob** software-PCNT component and its accuracy limits, and the USB controller taxonomy — the component drivers behind the knob board and the P4 display boards. |
+| [ESP-ADF audio pipelines](esp-adf-audio-pipelines.md)                 | The ESP-ADF Element→Pipeline architecture, the Bluetooth Classic (HFP/A2DP/AVRCP) service API, codec/`audio_hal` integration, and the **audio memory budget** — the numbers that constrain the Classic-BT audio path on the ESP32-U4WDH.                                                                                                                                                    |
+| [ESP-IoT-Solution components](esp-iot-solution-components.md)         | The **LCD driver-interface selection table**, touch-controller support, the **Knob** software-PCNT component and its accuracy limits, and the USB controller taxonomy — the component drivers behind the knob board and the P4 display boards.                                                                                                                                              |
 
 ## Archive records
 

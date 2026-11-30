@@ -3,20 +3,20 @@
 > **The part is not established.** Three sources give three answers, all at I²C
 > address 0x68. 2026-09-04.
 
-| Property | Value |
-|---|---|
-| Address | **0x68** |
-| Bus | I²C SDA **20** / SCL **0** @ 400 kHz |
-| SDK type | `RtcType::Ds3231` |
+| Property         | Value                                                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Address          | **0x68**                                                                                                              |
+| Bus              | I²C SDA **20** / SCL **0** @ 400 kHz                                                                                  |
+| SDK type         | `RtcType::Ds3231`                                                                                                     |
 | Component record | [`unidentified/xteink-x3-x4/rtc-ds-series`](../../../../components/unidentified/xteink-x3-x4/rtc-ds-series/README.md) |
 
 ## The conflict
 
-| Source | Claim |
-|---|---|
-| FreeInk SDK `BoardConfig.h:915` | **DS3231** |
-| Imgur teardown, image 13 caption | **"DS1307 RTC"** |
-| `sunwoods/Xteink-X3` BOM | **"DS系列RTC时钟芯片"** — *DS-series*, unnarrowed |
+| Source                           | Claim                                             |
+| -------------------------------- | ------------------------------------------------- |
+| FreeInk SDK `BoardConfig.h:915`  | **DS3231**                                        |
+| Imgur teardown, image 13 caption | **"DS1307 RTC"**                                  |
+| `sunwoods/Xteink-X3` BOM         | **"DS系列RTC时钟芯片"** — _DS-series_, unnarrowed |
 
 **The address does not discriminate**: the DS1307 and DS3231 both live at 0x68.
 
@@ -27,13 +27,13 @@ falsified by the code that appears to test it.
 
 ## Why it matters
 
-| | DS1307 | DS3231 |
-|---|---|---|
-| Timekeeping registers | same layout at 0x00–0x06 | same |
-| Accuracy | External crystal, **no compensation** | **Integrated TCXO**, ±2 ppm |
-| Temperature registers | **none** | `0x11`/`0x12` |
-| Alarms | none | two |
-| Nominal supply | 5 V part | 2.3–5.5 V |
+|                       | DS1307                                | DS3231                      |
+| --------------------- | ------------------------------------- | --------------------------- |
+| Timekeeping registers | same layout at 0x00–0x06              | same                        |
+| Accuracy              | External crystal, **no compensation** | **Integrated TCXO**, ±2 ppm |
+| Temperature registers | **none**                              | `0x11`/`0x12`               |
+| Alarms                | none                                  | two                         |
+| Nominal supply        | 5 V part                              | 2.3–5.5 V                   |
 
 Drift on an e-reader that shows a clock is a user-visible difference. Alarms and
 temperature readback are simply absent on one of them.

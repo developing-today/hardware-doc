@@ -8,26 +8,26 @@ same day by a parallel session to `artifacts/source-snapshots/` and
 
 ## Identity
 
-| Field | Value |
-|---|---|
+| Field         | Value                                                                                                |
+| ------------- | ---------------------------------------------------------------------------------------------------- |
 | Original path | `scratch/_rescued-from-tmp-2026-09-20/{papermono-research,otpd-repo}/` and one file from `.../misc/` |
-| Archived to | `archive/devices/m5stack/papermono/artifacts/research-scratch/rescued-from-tmp-2026-09-20/` |
-| Size | **93,128,294 bytes** (88.8 MiB) |
-| File count | **1,442** |
-| Tree digest | `9816a965ba4944c53f63a72c49967dd4da14ff81135f8ed67dc7b183cb626e0b` |
-| Captured | **2026-09-13** (mtimes) · found loose in `/tmp` and rescued **2026-09-20** |
+| Archived to   | `archive/devices/m5stack/papermono/artifacts/research-scratch/rescued-from-tmp-2026-09-20/`          |
+| Size          | **93,128,294 bytes** (88.8 MiB)                                                                      |
+| File count    | **1,442**                                                                                            |
+| Tree digest   | `9816a965ba4944c53f63a72c49967dd4da14ff81135f8ed67dc7b183cb626e0b`                                   |
+| Captured      | **2026-09-13** (mtimes) · found loose in `/tmp` and rescued **2026-09-20**                           |
 
 Contents table:
 [`archive/devices/m5stack/papermono/artifacts/research-scratch/rescued-from-tmp-2026-09-20/README.md`](../../../../archive/devices/m5stack/papermono/artifacts/research-scratch/rescued-from-tmp-2026-09-20/README.md).
 
 ## ⚠ It is not a duplicate of `source-snapshots/` — three of four overlapping clones differ
 
-| Repository | `source-snapshots/` | This set |
-|---|---|---|
-| `M5Unified` | 191 files, 6,521,957 B, `6a71d829…` | **187 files, 3,660,205 B, `c4cf4a16…`** |
-| `M5PaperMono-OTP-Demo` | 45 files, 82,659 B, `f9973dab…` | **46 files, 78,096 B, `04e96b4b…`** |
-| `M5PaperMono-UserDemo` | 106 files, 867,868 B, `9b8dde5b…` | **107 files, 856,366 B, `2f49386…`** |
-| `M5GFX` | 327 files, 217,692,258 B, `f24ce68b…` | the same bytes — reached by a **symlink** |
+| Repository             | `source-snapshots/`                   | This set                                  |
+| ---------------------- | ------------------------------------- | ----------------------------------------- |
+| `M5Unified`            | 191 files, 6,521,957 B, `6a71d829…`   | **187 files, 3,660,205 B, `c4cf4a16…`**   |
+| `M5PaperMono-OTP-Demo` | 45 files, 82,659 B, `f9973dab…`       | **46 files, 78,096 B, `04e96b4b…`**       |
+| `M5PaperMono-UserDemo` | 106 files, 867,868 B, `9b8dde5b…`     | **107 files, 856,366 B, `2f49386…`**      |
+| `M5GFX`                | 327 files, 217,692,258 B, `f24ce68b…` | the same bytes — reached by a **symlink** |
 
 Do not assume either copy is "the" snapshot. Cite the one you read, by digest.
 
@@ -88,5 +88,5 @@ The ten checkouts are all public upstreams (`m5stack/M5GFX`, `m5stack/M5Unified`
 `m5stack/M5PaperMono-OTP-Demo`, `m5stack/M5PaperMono-UserDemo`, and the community projects
 `PaperMonoCalendar`, `PaperMono-Launcher`, `papermono-rs`, `paper_name_plate`, `Nostos`,
 `m5-touch-card`). ⚠ **Only `M5GFX`'s commit is recorded**, so for the other nine a fresh clone
-gives you *a* copy, not *this* copy. That is the reason these trees were kept rather than
+gives you _a_ copy, not _this_ copy. That is the reason these trees were kept rather than
 discarded as regenerable.

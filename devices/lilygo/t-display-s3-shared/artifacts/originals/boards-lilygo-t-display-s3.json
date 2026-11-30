@@ -6,32 +6,19 @@
       "partitions": "default_16MB.csv"
     },
     "core": "esp32",
-    "extra_flags": [
-      "-DBOARD_HAS_PSRAM"
-    ],
+    "extra_flags": ["-DBOARD_HAS_PSRAM"],
     "f_cpu": "240000000L",
     "f_flash": "80000000L",
     "flash_mode": "qio",
-    "hwids": [
-      [
-        "0X303A",
-        "0x1001"
-      ]
-    ],
+    "hwids": [["0X303A", "0x1001"]],
     "mcu": "esp32s3",
     "variant": "esp32s3"
   },
-  "connectivity": [
-    "wifi",
-    "bluetooth"
-  ],
+  "connectivity": ["wifi", "bluetooth"],
   "debug": {
     "openocd_target": "esp32s3-builtin.cfg"
   },
-  "frameworks": [
-    "arduino",
-    "espidf"
-  ],
+  "frameworks": ["arduino", "espidf"],
   "name": "T-DisplayS3",
   "upload": {
     "flash_size": "16MB",

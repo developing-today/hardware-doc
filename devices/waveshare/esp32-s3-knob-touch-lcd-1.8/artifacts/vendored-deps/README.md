@@ -14,30 +14,30 @@ Restoring upstream and applying the patch reproduces Waveshare's tree byte-for-b
 > byte-identical reconstruction of all 1,802 files in the original demo ZIP. See
 > [`../../tools/README.md`](../../tools/README.md).
 
-Device-specific files that were *not* part of the upstream libraries were kept in place:
+Device-specific files that were _not_ part of the upstream libraries were kept in place:
 
-| File | Location (still present) | Why it matters |
-|---|---|---|
+| File        | Location (still present)                                               | Why it matters                                                                       |
+| ----------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | `lv_conf.h` | `../demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/libraries/lv_conf.h` | Waveshare's LVGL build configuration for this board. Not upstream; not reproducible. |
 
 ---
 
 ## 1. LVGL 8.4.0
 
-| Field | Value |
-|---|---|
-| Removed path | `artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/libraries/lvgl/` |
-| Version | `8.4.0` (`LVGL_VERSION_MAJOR/MINOR/PATCH` in `lvgl.h`; `library.properties` `version=8.4.0`) |
-| Upstream tag | `v8.4.0` |
-| Upstream release date | 2024-03-19 (mtime of upstream sources in the release archive) |
-| Waveshare copy mtime | 2025-03-05 |
-| Removed tree size | 160,828,075 bytes (153.4 MiB) across 1,355 files |
-| Tree content digest (`LC_ALL=C`) | `a5e84c30a760f8fecf68b3a2ea98386b11db95acf06af125876f4e51f634c47e` |
-| Tree content digest (`en_US.UTF-8`, legacy) | `eab1941c863ee56c1b45b801fe5a135fd74a459d6cff52e6e9764fb839eae999` |
-| License | MIT (`LICENCE.txt`, preserved here as `lvgl-8.4.0-LICENCE.txt`) |
-| Redistribution status | `allowed` (MIT) |
-| Disposition | `reference-only` — reproducible from upstream |
-| Forked/modified by Waveshare? | **Yes, minimally.** One line added to `src/core/lv_refr.c`. See below. |
+| Field                                       | Value                                                                                        |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Removed path                                | `artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/libraries/lvgl/`                    |
+| Version                                     | `8.4.0` (`LVGL_VERSION_MAJOR/MINOR/PATCH` in `lvgl.h`; `library.properties` `version=8.4.0`) |
+| Upstream tag                                | `v8.4.0`                                                                                     |
+| Upstream release date                       | 2024-03-19 (mtime of upstream sources in the release archive)                                |
+| Waveshare copy mtime                        | 2025-03-05                                                                                   |
+| Removed tree size                           | 160,828,075 bytes (153.4 MiB) across 1,355 files                                             |
+| Tree content digest (`LC_ALL=C`)            | `a5e84c30a760f8fecf68b3a2ea98386b11db95acf06af125876f4e51f634c47e`                           |
+| Tree content digest (`en_US.UTF-8`, legacy) | `eab1941c863ee56c1b45b801fe5a135fd74a459d6cff52e6e9764fb839eae999`                           |
+| License                                     | MIT (`LICENCE.txt`, preserved here as `lvgl-8.4.0-LICENCE.txt`)                              |
+| Redistribution status                       | `allowed` (MIT)                                                                              |
+| Disposition                                 | `reference-only` — reproducible from upstream                                                |
+| Forked/modified by Waveshare?               | **Yes, minimally.** One line added to `src/core/lv_refr.c`. See below.                       |
 
 ### Tree content digest definition
 
@@ -50,7 +50,7 @@ find <tree-name> -type f -exec sha256sum {} + | LC_ALL=C sort -k2 | sha256sum
 
 > **⚠ `LC_ALL=C` matters, and the originally recorded digests omitted it.** `sort` is
 > locale-sensitive and these trees contain filenames that order differently under `C` than under
-> `en_US.UTF-8`, so the *same directory* hashes to two different values depending on the
+> `en_US.UTF-8`, so the _same directory_ hashes to two different values depending on the
 > ambient locale. Both are given above. **Treat the `LC_ALL=C` value as canonical** — it is the
 > portable, reproducible one, and it is what
 > [`../../tools/restore-demo-deps.sh`](../../tools/restore-demo-deps.sh) checks.
@@ -121,23 +121,23 @@ Upstream project: <https://github.com/lvgl/lvgl> · <https://lvgl.io>
 
 ## 2. SensorLib 0.3.1
 
-| Field | Value |
-|---|---|
-| Removed path | `artifacts/demo/.../ESP-IDF/03_DRV2605_Test/components/SensorLib/` |
-| Version | `0.3.1` (`library.properties` `version=0.3.1`) |
-| Upstream tag | `v0.3.1` |
-| Author | Lewis He (`lewisxhe`) |
-| Upstream source mtime | 2025-04-08 |
-| Waveshare copy mtime | 2025-06-04 |
-| Removed tree size | 43,501,941 bytes (41.5 MiB) across 302 files |
-| Tree content digest (`LC_ALL=C`) | `a60fd281a66a027b0eefc37384c743125a23ff8dfc06b7436dd879b877ff1608` |
-| Tree content digest (`en_US.UTF-8`) | `ac0c833502d2669f0e27b3d7778a742e8bce080e705724678f68ef794a60af4a` |
-| Tree content digest, code only, no `datasheet/` (`LC_ALL=C`) | `2e5060efad5e2dfbb2fafd8bc0ddd33ef980895670480deb0d1efac31d30e6f6` (287 files, 25,301,012 bytes) |
-| ~~Previously recorded digest~~ | ~~`efafe894cfdbe5bd396a148bce593e2750969c8cea052acb576463b9990165be`~~ — **superseded, see below** |
-| License | MIT (`LICENSE`, preserved here as `sensorlib-0.3.1-LICENSE`) |
-| Redistribution status | `allowed` (MIT) |
-| Disposition | `reference-only` — reproducible from upstream |
-| Forked/modified by Waveshare? | **Yes, minimally.** One `#include` added. See below. |
+| Field                                                        | Value                                                                                              |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Removed path                                                 | `artifacts/demo/.../ESP-IDF/03_DRV2605_Test/components/SensorLib/`                                 |
+| Version                                                      | `0.3.1` (`library.properties` `version=0.3.1`)                                                     |
+| Upstream tag                                                 | `v0.3.1`                                                                                           |
+| Author                                                       | Lewis He (`lewisxhe`)                                                                              |
+| Upstream source mtime                                        | 2025-04-08                                                                                         |
+| Waveshare copy mtime                                         | 2025-06-04                                                                                         |
+| Removed tree size                                            | 43,501,941 bytes (41.5 MiB) across 302 files                                                       |
+| Tree content digest (`LC_ALL=C`)                             | `a60fd281a66a027b0eefc37384c743125a23ff8dfc06b7436dd879b877ff1608`                                 |
+| Tree content digest (`en_US.UTF-8`)                          | `ac0c833502d2669f0e27b3d7778a742e8bce080e705724678f68ef794a60af4a`                                 |
+| Tree content digest, code only, no `datasheet/` (`LC_ALL=C`) | `2e5060efad5e2dfbb2fafd8bc0ddd33ef980895670480deb0d1efac31d30e6f6` (287 files, 25,301,012 bytes)   |
+| ~~Previously recorded digest~~                               | ~~`efafe894cfdbe5bd396a148bce593e2750969c8cea052acb576463b9990165be`~~ — **superseded, see below** |
+| License                                                      | MIT (`LICENSE`, preserved here as `sensorlib-0.3.1-LICENSE`)                                       |
+| Redistribution status                                        | `allowed` (MIT)                                                                                    |
+| Disposition                                                  | `reference-only` — reproducible from upstream                                                      |
+| Forked/modified by Waveshare?                                | **Yes, minimally.** One `#include` added. See below.                                               |
 
 Note that `library.properties` gives the URL as `https://github.com/lewisxhe/SensorsLib`
 (with an "s"), which is a **typo in upstream metadata**. The real repository is
@@ -161,11 +161,11 @@ own reusable component record. See [Datasheet disposition](#datasheet-dispositio
 Three datasheet files were renamed from their original Chinese filenames to portable ASCII.
 Contents are byte-identical; only the names changed:
 
-| Upstream filename | Renamed to |
-|---|---|
-| `CHSC5816触控芯片使用说明V1-20221114.pdf` | `CHSC5816-touch-controller-datasheet-v1-20221114.pdf` |
-| `海栎创触摸芯片移植手册-v3.5-20220701(1).pdf` | `hynitron-touch-driver-guide-v3.5-20220701.pdf` |
-| `环境光与接近传感器应用与选型.pdf` | `ambient-light-and-proximity-sensor-selection.pdf` |
+| Upstream filename                             | Renamed to                                            |
+| --------------------------------------------- | ----------------------------------------------------- |
+| `CHSC5816触控芯片使用说明V1-20221114.pdf`     | `CHSC5816-touch-controller-datasheet-v1-20221114.pdf` |
+| `海栎创触摸芯片移植手册-v3.5-20220701(1).pdf` | `hynitron-touch-driver-guide-v3.5-20220701.pdf`       |
+| `环境光与接近传感器应用与选型.pdf`            | `ambient-light-and-proximity-sensor-selection.pdf`    |
 
 Apart from these renames and `src/SensorQMI8658.hpp`, `diff -rq` against upstream showed
 **every file matched byte-for-byte**.
@@ -197,11 +197,11 @@ names without UTF-8 — which is why they did not move with the rest of the tree
 
 They are byte-identical duplicates of three files already promoted into component records:
 
-| Mangled name (on disk) | SHA-256 | Canonical copy |
-|---|---|---|
-| `CHSC5816…V1-20221114.pdf` | `670808e3…` | `components/chipsemi/chsc5816/artifacts/chsc5816-datasheet-v1-20221114-zh.pdf` |
-| `…-v3.5-20220701(1).pdf` | `0e9a0c42…` | `vendors/hynitron/artifacts/hynitron-touch-driver-porting-guide-v3.5-20220701-zh.pdf` |
-| `…-.pdf` | `dc831848…` | `components/generic/ambient-light-and-proximity-sensor-selection/artifacts/…-zh.pdf` |
+| Mangled name (on disk)     | SHA-256     | Canonical copy                                                                        |
+| -------------------------- | ----------- | ------------------------------------------------------------------------------------- |
+| `CHSC5816…V1-20221114.pdf` | `670808e3…` | `components/chipsemi/chsc5816/artifacts/chsc5816-datasheet-v1-20221114-zh.pdf`        |
+| `…-v3.5-20220701(1).pdf`   | `0e9a0c42…` | `vendors/hynitron/artifacts/hynitron-touch-driver-porting-guide-v3.5-20220701-zh.pdf` |
+| `…-.pdf`                   | `dc831848…` | `components/generic/ambient-light-and-proximity-sensor-selection/artifacts/…-zh.pdf`  |
 
 They are harmless but they are the reason the ZIP-to-disk reconciliation shows three name
 mismatches, and the reason
@@ -244,23 +244,23 @@ Upstream project: <https://github.com/lewisxhe/SensorLib>
 Every PDF that shipped in `SensorLib/datasheet/` was retained, relocated to a reusable
 component or vendor record, and is now discoverable independently of this device.
 
-| Original filename | SHA-256 (prefix) | Bytes | New location |
-|---|---|---|---|
-| `BMA423.PDF` | `55fd9587` | 2,803,247 | `components/bosch-sensortec/bma423/artifacts/bma423-datasheet.pdf` |
-| `CHSC5816-touch-controller-datasheet-v1-20221114.pdf` | `670808e3` | 950,989 | `components/chipsemi/chsc5816/artifacts/chsc5816-datasheet-v1-20221114-zh.pdf` |
-| `CM32181A3OP.pdf` | `b4303a95` | 977,240 | `components/capella-microsystems/cm32181/artifacts/cm32181a3op-datasheet.pdf` |
-| `CM32181 Application Note for Archtech.pdf` | `403cabd3` | 716,648 | `components/capella-microsystems/cm32181/artifacts/cm32181-application-note-archtech.pdf` |
-| `DRV2605.pdf` | `c8248776` | 2,557,610 | `components/texas-instruments/drv2605/artifacts/drv2605-datasheet-slos825c-2014-09-26.pdf` |
-| `GT911 Rev.10.pdf` | `ca79a4ba` | 1,467,494 | `components/goodix/gt911/artifacts/gt911-datasheet-rev-1.0.pdf` |
-| `HYM8563.pdf` | `a3dac953` | 467,968 | `components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf` |
-| `hynitron-touch-driver-guide-v3.5-20220701.pdf` | `0e9a0c42` | 660,817 | `vendors/hynitron/artifacts/hynitron-touch-driver-porting-guide-v3.5-20220701-zh.pdf` |
-| `LTR-553ALS-01.pdf` | `c27f435f` | 741,439 | `components/lite-on/ltr-553als-01/artifacts/ltr-553als-01-datasheet.pdf` |
-| `PCF85063A.pdf` | `a09223db` | 726,288 | `components/nxp/pcf85063a/artifacts/pcf85063a-datasheet.pdf` |
-| `PCF8563 Datasheet Rev.11.pdf` | `871273b1` | 495,457 | `components/nxp/pcf8563/artifacts/pcf8563-datasheet-rev-11.pdf` |
-| `QMC6310 Datasheet Rev.C.pdf` | `335dce94` | 884,797 | `components/qst/qmc6310/artifacts/qmc6310-datasheet-rev-c.pdf` |
-| `QMI8658A Datasheet Rev A.pdf` | `bc371af1` | 3,085,534 | `components/qst/qmi8658a/artifacts/qmi8658a-datasheet-rev-a.pdf` |
-| `XL9555 Datasheet Rev2.3.PDF` | `80ea36f9` | 589,855 | `components/xlsemi/xl9555/artifacts/xl9555-datasheet-rev-2.3.pdf` |
-| `ambient-light-and-proximity-sensor-selection.pdf` | `dc831848` | 1,075,546 | `components/generic/ambient-light-and-proximity-sensor-selection/artifacts/ambient-light-and-proximity-sensor-selection-zh.pdf` |
+| Original filename                                     | SHA-256 (prefix) | Bytes     | New location                                                                                                                    |
+| ----------------------------------------------------- | ---------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `BMA423.PDF`                                          | `55fd9587`       | 2,803,247 | `components/bosch-sensortec/bma423/artifacts/bma423-datasheet.pdf`                                                              |
+| `CHSC5816-touch-controller-datasheet-v1-20221114.pdf` | `670808e3`       | 950,989   | `components/chipsemi/chsc5816/artifacts/chsc5816-datasheet-v1-20221114-zh.pdf`                                                  |
+| `CM32181A3OP.pdf`                                     | `b4303a95`       | 977,240   | `components/capella-microsystems/cm32181/artifacts/cm32181a3op-datasheet.pdf`                                                   |
+| `CM32181 Application Note for Archtech.pdf`           | `403cabd3`       | 716,648   | `components/capella-microsystems/cm32181/artifacts/cm32181-application-note-archtech.pdf`                                       |
+| `DRV2605.pdf`                                         | `c8248776`       | 2,557,610 | `components/texas-instruments/drv2605/artifacts/drv2605-datasheet-slos825c-2014-09-26.pdf`                                      |
+| `GT911 Rev.10.pdf`                                    | `ca79a4ba`       | 1,467,494 | `components/goodix/gt911/artifacts/gt911-datasheet-rev-1.0.pdf`                                                                 |
+| `HYM8563.pdf`                                         | `a3dac953`       | 467,968   | `components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf`                                                                      |
+| `hynitron-touch-driver-guide-v3.5-20220701.pdf`       | `0e9a0c42`       | 660,817   | `vendors/hynitron/artifacts/hynitron-touch-driver-porting-guide-v3.5-20220701-zh.pdf`                                           |
+| `LTR-553ALS-01.pdf`                                   | `c27f435f`       | 741,439   | `components/lite-on/ltr-553als-01/artifacts/ltr-553als-01-datasheet.pdf`                                                        |
+| `PCF85063A.pdf`                                       | `a09223db`       | 726,288   | `components/nxp/pcf85063a/artifacts/pcf85063a-datasheet.pdf`                                                                    |
+| `PCF8563 Datasheet Rev.11.pdf`                        | `871273b1`       | 495,457   | `components/nxp/pcf8563/artifacts/pcf8563-datasheet-rev-11.pdf`                                                                 |
+| `QMC6310 Datasheet Rev.C.pdf`                         | `335dce94`       | 884,797   | `components/qst/qmc6310/artifacts/qmc6310-datasheet-rev-c.pdf`                                                                  |
+| `QMI8658A Datasheet Rev A.pdf`                        | `bc371af1`       | 3,085,534 | `components/qst/qmi8658a/artifacts/qmi8658a-datasheet-rev-a.pdf`                                                                |
+| `XL9555 Datasheet Rev2.3.PDF`                         | `80ea36f9`       | 589,855   | `components/xlsemi/xl9555/artifacts/xl9555-datasheet-rev-2.3.pdf`                                                               |
+| `ambient-light-and-proximity-sensor-selection.pdf`    | `dc831848`       | 1,075,546 | `components/generic/ambient-light-and-proximity-sensor-selection/artifacts/ambient-light-and-proximity-sensor-selection-zh.pdf` |
 
 **Important scoping caveat:** only the DRV2605 family and the Hynitron touch-driver guide relate
 to parts actually fitted on the ESP32-S3-Knob-Touch-LCD-1.8. The remaining thirteen documents

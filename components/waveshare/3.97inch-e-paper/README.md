@@ -14,42 +14,42 @@ product family, from whose file directory the manual is served) and fitted to th
 
 ## Evidence labelling
 
-| Marker | Meaning | Evidence status |
-|---|---|---|
-| **[MAN]** | `artifacts/3.97inch-e-paper-manual-v1.0-2025-04-24.pdf`, decoded text layer, cited by section number where the document gives one | `executed-success` for the decode and transcription; `not-tested` for the values themselves |
-| **[SCH]** | The host board's schematic, `devices/waveshare/esp32-s3-epaper-3.97/artifacts/schematic/` | `executed-success` for the extraction |
-| **[SRC]** | Waveshare driver source at a cited `file:line` | `executed-success` for the read |
-| **[STORE]** | Waveshare storefront/docs prose | `reported-working` — vendor claim |
+| Marker      | Meaning                                                                                                                           | Evidence status                                                                             |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| **[MAN]**   | `artifacts/3.97inch-e-paper-manual-v1.0-2025-04-24.pdf`, decoded text layer, cited by section number where the document gives one | `executed-success` for the decode and transcription; `not-tested` for the values themselves |
+| **[SCH]**   | The host board's schematic, `devices/waveshare/esp32-s3-epaper-3.97/artifacts/schematic/`                                         | `executed-success` for the extraction                                                       |
+| **[SRC]**   | Waveshare driver source at a cited `file:line`                                                                                    | `executed-success` for the read                                                             |
+| **[STORE]** | Waveshare storefront/docs prose                                                                                                   | `reported-working` — vendor claim                                                           |
 
 ## Specifications
 
-| Property | Value | Evidence |
-|---|---|---|
-| Screen size | 3.97 inch | **[MAN]** |
-| Resolution | **800 × 480** | **[MAN]**, **[SRC]** `EPD_3in97.h:35–36` |
-| **Active area** | **86.40 × 51.84 mm** | **[MAN]** |
-| Outline | 56.24 (H) × 96.62 (V) × 0.92 (D) mm | **[MAN]** |
-| Pixel pitch | 0.108 × 0.108 mm | **[MAN]** §4-4 |
-| **DPI** | **235** | **[MAN]** |
-| Weight | 10.44 ± 0.5 g | **[MAN]** |
-| Colours | Black / white | **[STORE]** |
-| Greyscale | **4 levels** | **[STORE]**; the driver exposes `Init_4GRAY` / `Display_4Gray` **[SRC]** |
-| Viewing angle | > 170° | **[STORE]** |
-| Interface | 3-wire (9-bit) or 4-wire (8-bit) SPI, selected by `BS1` | **[MAN]** §6.4 |
-| Core logic voltage | 1.7 / **1.8** / 1.9 V | **[MAN]** |
-| Operating temperature | **0 to +50 °C** | **[MAN]** |
-| Storage temperature | −25 to +70 °C | **[MAN]** |
-| Optimal storage humidity | 55 ± 10 % RH | **[MAN]** |
+| Property                 | Value                                                   | Evidence                                                                 |
+| ------------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Screen size              | 3.97 inch                                               | **[MAN]**                                                                |
+| Resolution               | **800 × 480**                                           | **[MAN]**, **[SRC]** `EPD_3in97.h:35–36`                                 |
+| **Active area**          | **86.40 × 51.84 mm**                                    | **[MAN]**                                                                |
+| Outline                  | 56.24 (H) × 96.62 (V) × 0.92 (D) mm                     | **[MAN]**                                                                |
+| Pixel pitch              | 0.108 × 0.108 mm                                        | **[MAN]** §4-4                                                           |
+| **DPI**                  | **235**                                                 | **[MAN]**                                                                |
+| Weight                   | 10.44 ± 0.5 g                                           | **[MAN]**                                                                |
+| Colours                  | Black / white                                           | **[STORE]**                                                              |
+| Greyscale                | **4 levels**                                            | **[STORE]**; the driver exposes `Init_4GRAY` / `Display_4Gray` **[SRC]** |
+| Viewing angle            | > 170°                                                  | **[STORE]**                                                              |
+| Interface                | 3-wire (9-bit) or 4-wire (8-bit) SPI, selected by `BS1` | **[MAN]** §6.4                                                           |
+| Core logic voltage       | 1.7 / **1.8** / 1.9 V                                   | **[MAN]**                                                                |
+| Operating temperature    | **0 to +50 °C**                                         | **[MAN]**                                                                |
+| Storage temperature      | −25 to +70 °C                                           | **[MAN]**                                                                |
+| Optimal storage humidity | 55 ± 10 % RH                                            | **[MAN]**                                                                |
 
 ### Timing and power
 
-| Parameter | Value | Conditions | Evidence |
-|---|---|---|---|
-| 4-grey update | **3 s** | 23 °C | **[MAN]** |
-| Partial update | **0.3 s** | 23 °C | **[MAN]** |
-| Typical power | **36 mW** | V = 3.0 V | **[MAN]** |
-| Deep-sleep power | **0.003 mW** | V = 3.0 V | **[MAN]** |
-| Peak current | **120 mA** | — | **[MAN]** |
+| Parameter        | Value        | Conditions | Evidence  |
+| ---------------- | ------------ | ---------- | --------- |
+| 4-grey update    | **3 s**      | 23 °C      | **[MAN]** |
+| Partial update   | **0.3 s**    | 23 °C      | **[MAN]** |
+| Typical power    | **36 mW**    | V = 3.0 V  | **[MAN]** |
+| Deep-sleep power | **0.003 mW** | V = 3.0 V  | **[MAN]** |
+| Peak current     | **120 mA**   | —          | **[MAN]** |
 
 The manual states these were measured with a **Tektronix TCP0030A** current probe
 under a defined pattern transition — unusually specific for a panel document, and
@@ -90,13 +90,13 @@ loop. The host board's FPC connector `J2` carries `VGH`, `VGL`, `VSH1`, `VSH2`,
 
 The manual's pin table names, among others:
 
-| Pin | Role | Evidence |
-|---|---|---|
-| `VDDIO` (15) | Power supply for interface logic pins; should be tied to `VCI` | **[MAN]** |
-| `VDDP` (16) | Power supply for the chip | **[MAN]** |
-| `VDD` (18) | Core logic, regulated internally from `VCI`; needs a capacitor | **[MAN]** |
-| `BSI` (8) | **Bus interface selection**: H = 3-wire 9-bit SPI, L = 4-wire 8-bit SPI | **[MAN]** §5-5 |
-| `RESE` (3) | Current-sense input for the boost control loop | **[MAN]** |
+| Pin          | Role                                                                    | Evidence       |
+| ------------ | ----------------------------------------------------------------------- | -------------- |
+| `VDDIO` (15) | Power supply for interface logic pins; should be tied to `VCI`          | **[MAN]**      |
+| `VDDP` (16)  | Power supply for the chip                                               | **[MAN]**      |
+| `VDD` (18)   | Core logic, regulated internally from `VCI`; needs a capacitor          | **[MAN]**      |
+| `BSI` (8)    | **Bus interface selection**: H = 3-wire 9-bit SPI, L = 4-wire 8-bit SPI | **[MAN]** §5-5 |
+| `RESE` (3)   | Current-sense input for the boost control loop                          | **[MAN]**      |
 
 The SSD1677 additionally offers an **I²C master interface to read an external
 temperature sensor** **[MAN]** — relevant because e-paper waveforms are strongly
@@ -109,15 +109,15 @@ select its LUT without host involvement. Whether the host board wires this is
 **Do not `grep` this PDF and believe the result.** The document embeds two subset
 fonts whose code points are uniformly displaced from the real characters:
 
-| Font | Offset | Raw | Decoded |
-|---|---|---|---|
-| A | **+26** | `OTINK 6GVKX` | `inch e-Paper` |
-| B | **+29** | `LQFKH 3DSHU` | `inch e-Paper` |
+| Font | Offset  | Raw           | Decoded        |
+| ---- | ------- | ------------- | -------------- |
+| A    | **+26** | `OTINK 6GVKX` | `inch e-Paper` |
+| B    | **+29** | `LQFKH 3DSHU` | `inch e-Paper` |
 
 Naive extraction yields text that is **human-legible but wrong** — the most dangerous
 PDF failure mode, because it does not look like a failure. The method's rule applies
-literally here: *validate the text layer against a known heading before transcribing
-any value.*
+literally here: _validate the text layer against a known heading before transcribing
+any value._
 
 The decoder used, and the validation against the cover heading `3.97inch e-Paper`, is
 [`tools/deshift.py`](../../../devices/waveshare/esp32-s3-epaper-3.97/tools/deshift.py)
@@ -128,14 +128,14 @@ transcribed.**
 
 ## Is this the same panel as the M5Stack PaperMono's?
 
-| Property | This panel | [DKE `DEPG0397BBS770F3`](../../dke/depg0397bbs770f3/README.md) |
-|---|---|---|
-| **Active area** | **86.40 × 51.84 mm** | **51.84 × 86.40 mm** |
-| **DPI** | **235** | **235** |
-| **Driver IC** | **SSD1677** | **SSD1677** |
-| Resolution | 800 × 480 | 480 × 800 |
-| Greyscale marketed / manual | 4 / "1-bit" | 4 / 2 |
-| Part number | **not published** | `DEPG0397BBS770F3` |
+| Property                    | This panel           | [DKE `DEPG0397BBS770F3`](../../dke/depg0397bbs770f3/README.md) |
+| --------------------------- | -------------------- | -------------------------------------------------------------- |
+| **Active area**             | **86.40 × 51.84 mm** | **51.84 × 86.40 mm**                                           |
+| **DPI**                     | **235**              | **235**                                                        |
+| **Driver IC**               | **SSD1677**          | **SSD1677**                                                    |
+| Resolution                  | 800 × 480            | 480 × 800                                                      |
+| Greyscale marketed / manual | 4 / "1-bit"          | 4 / 2                                                          |
+| Part number                 | **not published**    | `DEPG0397BBS770F3`                                             |
 
 Active area matches **to 0.01 mm** transposed; DPI is identical; the controller is
 identical. **This is `inferred` and deliberately not asserted.** It is equally
@@ -150,7 +150,7 @@ publishing a part number. Tracked as
 ### One place the two documents actively disagree
 
 This manual states **"Resolution: 800 gate × 480 source"** **[MAN]** §4-3. The DKE
-record derives the **opposite** — 800 *source* × 480 *gate* — from SSD1677 register
+record derives the **opposite** — 800 _source_ × 480 _gate_ — from SSD1677 register
 values (`0x44` sets `XEA = 799`; the frame is 48 000 bytes = 800 × 480 / 8), which is
 stronger evidence than a specification line.
 
@@ -164,12 +164,12 @@ The reference driver is Waveshare's own `EPD_3in97.cpp/.h`
 ([repo](https://github.com/waveshareteam/ESP32-S3-ePaper-3.97) @ `9b12d40`), which
 exposes:
 
-| Function group | Members |
-|---|---|
-| Init | `Init`, `Init_Fast`, `Init_Partial`, `Init_4GRAY` |
-| Display | `Display`, `Display_Base`, `Display_Fast`, `Display_Fast_Base`, `Display_Partial`, `Display_4Gray`, `WritePicture_4Gray` |
-| Windowed | `V2_Display_Window`, `V2_Display_Window_Base` |
-| Clear | `Clear`, `Clear_Black` |
+| Function group | Members                                                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Init           | `Init`, `Init_Fast`, `Init_Partial`, `Init_4GRAY`                                                                        |
+| Display        | `Display`, `Display_Base`, `Display_Fast`, `Display_Fast_Base`, `Display_Partial`, `Display_4Gray`, `WritePicture_4Gray` |
+| Windowed       | `V2_Display_Window`, `V2_Display_Window_Base`                                                                            |
+| Clear          | `Clear`, `Clear_Black`                                                                                                   |
 
 The `_Base` variants write the previous-image buffer, which is what makes correct
 partial refresh possible on an SSD1677 — the controller diffs old against new. The
@@ -182,8 +182,8 @@ here.
 
 ## Artifacts
 
-| File | Bytes | SHA-256 | Source | Retrieved |
-|---|---|---|---|---|
+| File                                                                                                             | Bytes     | SHA-256                                                            | Source                                                                          | Retrieved  |
+| ---------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------- | ---------- |
 | [`artifacts/3.97inch-e-paper-manual-v1.0-2025-04-24.pdf`](artifacts/3.97inch-e-paper-manual-v1.0-2025-04-24.pdf) | 2 774 287 | `4f756734dbfa7485c57e7ab7124f59f0afb00ca2600cda24a2285f02e4ab05cf` | `https://files.waveshare.com/wiki/3.97inch_e-Paper_HAT%2B/3.97inch_e-Paper.pdf` | 2026-09-01 |
 
 Validated as a real PDF by magic bytes (`%PDF-`), not by HTTP status.

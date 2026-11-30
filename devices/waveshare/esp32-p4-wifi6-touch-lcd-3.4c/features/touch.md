@@ -8,12 +8,12 @@
 Capacitive multi-touch on the shared I²C bus.
 
 > **The fitted part is a Goodix GT9271, not a GT911.** Waveshare's own hardware audit states:
-> *"The official controller is GT9271; the software uses a GT911-compatible driver/API."*
+> _"The official controller is GT9271; the software uses a GT911-compatible driver/API."_
 >
 > This matters for expectations, not for code: the GT9271 is the higher-point-count sibling, and
 > the whole software stack — vendor BSP included — drives it through the GT911 driver. Our local
-> [GT911 record](../../../../components/goodix/gt911/README.md) still applies to the *driver*
-> contract; the *part* is documented at
+> [GT911 record](../../../../components/goodix/gt911/README.md) still applies to the _driver_
+> contract; the _part_ is documented at
 > [`components/goodix/gt9271`](../../../../components/goodix/gt9271/README.md).
 
 ## Hardware path
@@ -24,16 +24,16 @@ GT911 (on panel FPC) --I2C--> ESP32-P4
                               SCL = GPIO8
 ```
 
-| Resource | Value | Evidence |
-|---|---|---|
-| Controller (fitted) | **GT9271** | Waveshare `docs/HARDWARE.md` |
-| Driver API used | GT911-compatible | `esp_lcd_touch_gt911`; vendor BSP 3.0.1 |
-| Bus | I²C, **SDA GPIO7 / SCL GPIO8** | `displays_config.h`, `i2c.h` |
-| Clock | 100 kHz or 400 kHz | conflicting vendor values — see below |
-| Max points | 5 as configured | `ESP_LCD_TOUCH_MAX_POINTS` in Waveshare's library |
-| I²C address | **probe `0x5D`, then `0x14`** | Vendor BSP contract |
-| Reset GPIO | **23** (`TP_RST`) | Schematic, `R62` 0 Ohm |
-| Interrupt GPIO | **not wired to the SoC** | Schematic — see below |
+| Resource            | Value                          | Evidence                                          |
+| ------------------- | ------------------------------ | ------------------------------------------------- |
+| Controller (fitted) | **GT9271**                     | Waveshare `docs/HARDWARE.md`                      |
+| Driver API used     | GT911-compatible               | `esp_lcd_touch_gt911`; vendor BSP 3.0.1           |
+| Bus                 | I²C, **SDA GPIO7 / SCL GPIO8** | `displays_config.h`, `i2c.h`                      |
+| Clock               | 100 kHz or 400 kHz             | conflicting vendor values — see below             |
+| Max points          | 5 as configured                | `ESP_LCD_TOUCH_MAX_POINTS` in Waveshare's library |
+| I²C address         | **probe `0x5D`, then `0x14`**  | Vendor BSP contract                               |
+| Reset GPIO          | **23** (`TP_RST`)              | Schematic, `R62` 0 Ohm                            |
+| Interrupt GPIO      | **not wired to the SoC**       | Schematic — see below                             |
 
 ## ESP-IDF — use the vendor BSP
 
@@ -45,9 +45,9 @@ dependencies:
   waveshare/esp32_p4_wifi6_touch_lcd_xc: "3.0.1"
 ```
 
-Waveshare describe the contract explicitly: the BSP *"deliberately sets both touch reset and
+Waveshare describe the contract explicitly: the BSP _"deliberately sets both touch reset and
 interrupt to `GPIO_NUM_NC`, installs no interrupt handler, probes I2C address `0x5D` and then
-`0x14`, and initializes the address that responds."*
+`0x14`, and initializes the address that responds."_
 
 Leaving **reset** unconfigured is deliberate too — driving it would alter the address/reset strap
 behaviour. Do not "fix" this by wiring GPIO23 into the driver.
@@ -56,7 +56,7 @@ If you must do it manually:
 
 ```yaml
 dependencies:
-  esp_lcd_touch_gt911: "*"    # pin a version in real projects
+  esp_lcd_touch_gt911: "*" # pin a version in real projects
 ```
 
 ```c
@@ -79,11 +79,11 @@ correct pins.
 
 ## The shared I²C bus is the main constraint
 
-| Device | Bus | Note |
-|---|---|---|
-| GT911 touch | I²C GPIO7/8 | |
-| ES8311 codec | **same bus** | |
-| ES7210 echo-cancel ADC | **same bus** | |
+| Device                 | Bus          | Note |
+| ---------------------- | ------------ | ---- |
+| GT911 touch            | I²C GPIO7/8  |      |
+| ES8311 codec           | **same bus** |      |
+| ES7210 echo-cancel ADC | **same bus** |      |
 
 Three devices share one bus. Consequences that actually matter:
 
@@ -133,11 +133,11 @@ Recorded as [C11](../gaps-and-conflicts.md#c11--touch-interrupt-is-not-wired-to-
 
 ## Limits
 
-| Limit | Value | Kind |
-|---|---|---|
-| Simultaneous points | 5 | Vendor library config |
-| Coordinate range | panel resolution | Board |
-| Report rate | **Unknown — not measured** | — |
+| Limit               | Value                      | Kind                  |
+| ------------------- | -------------------------- | --------------------- |
+| Simultaneous points | 5                          | Vendor library config |
+| Coordinate range    | panel resolution           | Board                 |
+| Report rate         | **Unknown — not measured** | —                     |
 
 ## Pitfalls
 

@@ -8,11 +8,10 @@ slug: /XIAO_ESP32S3_Consumption
 last_update:
   date: 08/27/2024
   author: Jason
-createdAt: '2024-08-28'
-updatedAt: '2026-06-10'
+createdAt: "2024-08-28"
+updatedAt: "2026-06-10"
 url: https://wiki.seeedstudio.com/XIAO_ESP32S3_Consumption/
 ---
-
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -176,7 +175,7 @@ wakeup_reason = esp_sleep_get_wakeup_cause();
 - `ESP_SLEEP_WAKEUP_EXT1` : This indicates that the wakeup was caused by an external signal on GPIO pins managed by the RTC controller. Unlike EXT0, EXT1 can handle multiple pins and can wake up when any of the specified pins change state (e.g., go low or high).
 - `ESP_SLEEP_WAKEUP_TIMER` : This wakeup reason signifies that the ESP32 woke up after a predefined timer duration. This is useful for applications that need to perform periodic tasks without requiring user interaction.
 - `ESP_SLEEP_WAKEUP_TOUCHPAD` : This indicates that the ESP32 woke up due to a touchpad event. If a touchpad configured for wakeup detects a touch, it can bring the device out of sleep mode.
-- `ESP_SLEEP_WAKEUP_ULP` :  This wakeup reason means that the wakeup was triggered by a ULP (Ultra-Low Power) program. ULPs can run while the main CPU is in deep sleep and can wake the ESP32 when certain conditions are met, allowing for low-power operation with minimal battery drain.
+- `ESP_SLEEP_WAKEUP_ULP` : This wakeup reason means that the wakeup was triggered by a ULP (Ultra-Low Power) program. ULPs can run while the main CPU is in deep sleep and can wake the ESP32 when certain conditions are met, allowing for low-power operation with minimal battery drain.
 
 ```cpp
 ++bootCount;
@@ -298,7 +297,7 @@ RTC_DATA_ATTR int bootCount = 0;
 - `ESP_SLEEP_WAKEUP_EXT1` : This indicates that the wakeup was caused by an external signal on GPIO pins managed by the RTC controller. Unlike EXT0, EXT1 can handle multiple pins and can wake up when any of the specified pins change state (e.g., go low or high).
 - `ESP_SLEEP_WAKEUP_TIMER` : This wakeup reason signifies that the ESP32 woke up after a predefined timer duration. This is useful for applications that need to perform periodic tasks without requiring user interaction.
 - `ESP_SLEEP_WAKEUP_TOUCHPAD` : This indicates that the ESP32 woke up due to a touchpad event. If a touchpad configured for wakeup detects a touch, it can bring the device out of sleep mode.
-- `ESP_SLEEP_WAKEUP_ULP` :  This wakeup reason means that the wakeup was triggered by a ULP (Ultra-Low Power) program. ULPs can run while the main CPU is in deep sleep and can wake the ESP32 when certain conditions are met, allowing for low-power operation with minimal battery drain.
+- `ESP_SLEEP_WAKEUP_ULP` : This wakeup reason means that the wakeup was triggered by a ULP (Ultra-Low Power) program. ULPs can run while the main CPU is in deep sleep and can wake the ESP32 when certain conditions are met, allowing for low-power operation with minimal battery drain.
 
 ```cpp
   Serial.begin(115200);
@@ -333,9 +332,9 @@ RTC_DATA_ATTR int bootCount = 0;
 
 - `esp_sleep_enable_ext1_wakeup_io(BUTTON_PIN_BITMASK(WAKEUP_GPIO), ESP_EXT1_WAKEUP_ANY_HIGH);`EXT1 WAKEUP
 - `rtc_gpio_pulldown_en(WAKEUP_GPIO);` GPIO33 is tie to GND in order to wake up in HIGH
-- `rtc_gpio_pullup_dis(WAKEUP_GPIO);`  Disable PULL_UP in order to allow it to wakeup on HIGH
+- `rtc_gpio_pullup_dis(WAKEUP_GPIO);` Disable PULL_UP in order to allow it to wakeup on HIGH
 
-- `esp_sleep_enable_ext1_wakeup_io(BUTTON_PIN_BITMASK(WAKEUP_GPIO), ESP_EXT1_WAKEUP_ANY_HIGH);`  If you were to use ext1, you would use it like
+- `esp_sleep_enable_ext1_wakeup_io(BUTTON_PIN_BITMASK(WAKEUP_GPIO), ESP_EXT1_WAKEUP_ANY_HIGH);` If you were to use ext1, you would use it like
 - `rtc_gpio_pulldown_en(WAKEUP_GPIO);` GPIO33 is tie to GND in order to wake up in HIGH
 - `rtc_gpio_pullup_dis(WAKEUP_GPIO);` Disable PULL_UP in order to allow it to wakeup on HIGH
 
@@ -484,7 +483,7 @@ void print_wakeup_reason() { // Function to print the reason for waking up.
 - `ESP_SLEEP_WAKEUP_EXT1` : This indicates that the wakeup was caused by an external signal on GPIO pins managed by the RTC controller. Unlike EXT0, EXT1 can handle multiple pins and can wake up when any of the specified pins change state (e.g., go low or high).
 - `ESP_SLEEP_WAKEUP_TIMER` : This wakeup reason signifies that the ESP32 woke up after a predefined timer duration. This is useful for applications that need to perform periodic tasks without requiring user interaction.
 - `ESP_SLEEP_WAKEUP_TOUCHPAD` : This indicates that the ESP32 woke up due to a touchpad event. If a touchpad configured for wakeup detects a touch, it can bring the device out of sleep mode.
-- `ESP_SLEEP_WAKEUP_ULP` :  This wakeup reason means that the wakeup was triggered by a ULP (Ultra-Low Power) program. ULPs can run while the main CPU is in deep sleep and can wake the ESP32 when certain conditions are met, allowing for low-power operation with minimal battery drain.
+- `ESP_SLEEP_WAKEUP_ULP` : This wakeup reason means that the wakeup was triggered by a ULP (Ultra-Low Power) program. ULPs can run while the main CPU is in deep sleep and can wake the ESP32 when certain conditions are met, allowing for low-power operation with minimal battery drain.
 
 ```cpp
 void print_wakeup_touchpad() {
@@ -1161,7 +1160,7 @@ void loop() {
 
 ### Detailed Notes
 
-This code implements the function of capturing audio data using the I2S interface. In the `void setup()` function, the serial port and the I2S interface are initialized; in the `void loop()` function, the wake-up timer is enabled and a task `void i2sTask(void *pvParameters)`  is created, which is responsible for reading audio samples and printing valid data every second. After the task has run 10 times, it delays for 3 seconds and deletes itself.
+This code implements the function of capturing audio data using the I2S interface. In the `void setup()` function, the serial port and the I2S interface are initialized; in the `void loop()` function, the wake-up timer is enabled and a task `void i2sTask(void *pvParameters)` is created, which is responsible for reading audio samples and printing valid data every second. After the task has run 10 times, it delays for 3 seconds and deletes itself.
 
 </TabItem>
 

@@ -9,14 +9,14 @@
 
 This bites hardest on exactly this board, because the Sense has a microphone and "Bluetooth audio wearable" is the obvious project idea. It cannot be built here:
 
-| You want | On this board |
-|---|---|
-| Stream audio to Bluetooth headphones (A2DP) | ❌ **impossible** |
-| Act as a Bluetooth headset / mic (HFP/HSP) | ❌ **impossible** |
-| Serial-over-Bluetooth to a phone (SPP) | ❌ impossible — use **BLE NUS** instead |
-| Classic Bluetooth keyboard/mouse | ❌ — BLE HID works instead |
-| BLE GATT sensor / beacon / config link | ✅ |
-| BLE Mesh | ✅ |
+| You want                                    | On this board                           |
+| ------------------------------------------- | --------------------------------------- |
+| Stream audio to Bluetooth headphones (A2DP) | ❌ **impossible**                       |
+| Act as a Bluetooth headset / mic (HFP/HSP)  | ❌ **impossible**                       |
+| Serial-over-Bluetooth to a phone (SPP)      | ❌ impossible — use **BLE NUS** instead |
+| Classic Bluetooth keyboard/mouse            | ❌ — BLE HID works instead              |
+| BLE GATT sensor / beacon / config link      | ✅                                      |
+| BLE Mesh                                    | ✅                                      |
 
 If you need Classic, use original-ESP32 silicon (e.g. the [ESP32-U4WDH](../../../../components/espressif/esp32-u4wdh/README.md) documented in this repo). Otherwise stream audio [over Wi-Fi](wifi-and-bluetooth.md#5-throughput), as [`esp32-birdnet-mic`](../examples/selected/esp32-birdnet-mic/) does with RTSP.
 
@@ -24,12 +24,12 @@ Seeed's own wiki says the board "supports Bluetooth 5, BLE, and Mesh networking"
 
 ## 2. Two stacks: Bluedroid vs NimBLE
 
-| | **Bluedroid** (`BLEDevice.h`) | **NimBLE** (`NimBLEDevice.h`) |
-|---|---|---|
-| Ships with Arduino-ESP32 | ✅ built in | ❌ install `NimBLE-Arduino` |
-| Flash footprint | Large | **~⅓ the size** |
-| RAM | Higher | Lower |
-| API | What Seeed's tutorials use | Similar but not identical |
+|                          | **Bluedroid** (`BLEDevice.h`) | **NimBLE** (`NimBLEDevice.h`) |
+| ------------------------ | ----------------------------- | ----------------------------- |
+| Ships with Arduino-ESP32 | ✅ built in                   | ❌ install `NimBLE-Arduino`   |
+| Flash footprint          | Large                         | **~⅓ the size**               |
+| RAM                      | Higher                        | Lower                         |
+| API                      | What Seeed's tutorials use    | Similar but not identical     |
 
 **On this board, footprint matters.** The app partition is **3,264 KB** and a camera application already consumes most of it ([`../factory-firmware.md` §4](../factory-firmware.md#4-flash-map)). If you are combining BLE with the camera, **use NimBLE** — Bluedroid plus `esp32-camera` plus Wi-Fi is a realistic way to overflow the partition.
 
@@ -121,14 +121,14 @@ void setup() {
 
 ## 5. Resource cost and coexistence
 
-| Resource | BLE |
-|---|---|
-| GPIO | **none** — shares the antenna |
-| Flash | Bluedroid large; NimBLE ~⅓ |
-| RAM | significant; contends with camera framebuffers |
-| Antenna | shared with Wi-Fi |
+| Resource | BLE                                            |
+| -------- | ---------------------------------------------- |
+| GPIO     | **none** — shares the antenna                  |
+| Flash    | Bluedroid large; NimBLE ~⅓                     |
+| RAM      | significant; contends with camera framebuffers |
+| Antenna  | shared with Wi-Fi                              |
 
-**Wi-Fi + BLE coexistence works but costs throughput.** The factory firmware binary contains the string *"Error! Should enable WiFi modem sleep when both WiFi and Bluetooth are enabled!!!!!!"* — enable modem sleep when running both.
+**Wi-Fi + BLE coexistence works but costs throughput.** The factory firmware binary contains the string _"Error! Should enable WiFi modem sleep when both WiFi and Bluetooth are enabled!!!!!!"_ — enable modem sleep when running both.
 
 **BLE + camera is realistic** (no pin conflict, and BLE uses no GPIO), but watch flash and RAM. `ebowwa/esp32s3-cam-firmware` in the [catalog](../examples/catalog.json) does camera + BLE, though it is unlicensed and was not vendored.
 
@@ -146,9 +146,10 @@ If your product is a battery-powered BLE sensor with no camera, the [XIAO nRF528
 
 That means: the API above is standard ESP32 BLE (which is well documented by Espressif and works the same everywhere), but **board-specific BLE pitfalls — range with the U.FL antenna in an enclosure, coexistence behaviour under camera load, real power figures — are undocumented by anyone**, including this research pass.
 
-If you are choosing this board *for* BLE, you are on less-trodden ground than its popularity suggests.
+If you are choosing this board _for_ BLE, you are on less-trodden ground than its popularity suggests.
 
 ## 8. Related
+
 - [`wifi-and-bluetooth.md`](wifi-and-bluetooth.md) — radio overview, antenna, coexistence
 - [`deep-sleep.md`](deep-sleep.md) — why BLE low-power designs struggle here
 - [ESP32-S3R8](../../../../components/espressif/esp32-s3r8/README.md) — the Classic Bluetooth limitation at source

@@ -9,7 +9,7 @@ repository as the byte-exact original.
 Windows serial-terminal / debug-monitor by **Song Kaihua (宋凯华, "大虾" / "daxia")**,
 distributed from <http://www.daxia.com>. It is one of the two or three de-facto standard serial
 terminals in Chinese embedded development, which is why Waveshare links it from this board's
-wiki page (§ *Serial port debugging*) rather than shipping its own.
+wiki page (§ _Serial port debugging_) rather than shipping its own.
 
 It is **not board-specific and not required**. Any serial terminal works with this board —
 `screen`, `minicom`, `picocom`, `tio`, PuTTY, `idf.py monitor`, the Arduino IDE serial monitor.
@@ -17,11 +17,11 @@ SSCOM is offered as a convenience for Windows users.
 
 ## Contents
 
-| Member | Bytes | SHA-256 | Status |
-|---|---:|---|---|
-| `sscom51.ini` | 5,082 | `5ea729c438b2203b45d62a6d223b8788432a460e9318a4e758738a03515f3c42` | **Kept** — see below |
-| `sscom51.ini.utf8.txt` | — | *(generated)* | **Added** — UTF-8 transcode of the above, see below |
-| `sscom5.13.1.exe` | 451,072 | `51ea245a3d07436a86a4449b2791c1f37fa60e181dd128e8d7dd79cc1ad836ce` | **Archived** — see [`sscom5.13.1.exe.REMOVED.md`](./sscom5.13.1.exe.REMOVED.md) |
+| Member                 |   Bytes | SHA-256                                                            | Status                                                                          |
+| ---------------------- | ------: | ------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `sscom51.ini`          |   5,082 | `5ea729c438b2203b45d62a6d223b8788432a460e9318a4e758738a03515f3c42` | **Kept** — see below                                                            |
+| `sscom51.ini.utf8.txt` |       — | _(generated)_                                                      | **Added** — UTF-8 transcode of the above, see below                             |
+| `sscom5.13.1.exe`      | 451,072 | `51ea245a3d07436a86a4449b2791c1f37fa60e181dd128e8d7dd79cc1ad836ce` | **Archived** — see [`sscom5.13.1.exe.REMOVED.md`](./sscom5.13.1.exe.REMOVED.md) |
 
 Total when fully extracted: **456,154 bytes across 3 files** (`unzip -l` reports 3 members
 including the `sscom5.13.1/` directory entry; 2 are regular files).
@@ -44,10 +44,10 @@ details and licensing/registration pitch. It is 5 KB.
 
 Notable content, since it is not obvious from a mojibake `cat`:
 
-- The file is encoded **GB2312/GB18030**, *not* UTF-8. Reading it with a UTF-8 locale produces
+- The file is encoded **GB2312/GB18030**, _not_ UTF-8. Reading it with a UTF-8 locale produces
   garbage. A transcoded copy is provided as `sscom51.ini.utf8.txt` for grep-ability; the
   original byte-for-byte `sscom51.ini` is retained unchanged and remains authoritative.
-- Header: *"删除本文件可以恢复默认值"* — deleting this file restores defaults; the program
+- Header: _"删除本文件可以恢复默认值"_ — deleting this file restores defaults; the program
   rewrites it automatically, so it should not be edited externally.
 - Format: `Nx=H,…` is a hex byte string, `Nx=A,…` an ASCII string; `N101`–`N199` are the
   multi-string sender slots with their labels and repeat intervals.

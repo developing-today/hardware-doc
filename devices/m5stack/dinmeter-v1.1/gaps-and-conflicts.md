@@ -11,39 +11,41 @@ and the full negative-result table — is in
 
 **The most consequential open question in this record.**
 
-| Evidence | Says |
-|---|---|
-| M5Stack, DinMeter v1.1 page | *"Stamp-S3A adds an independent electronic switch for the RGB LED power supply… Before controlling the RGB LED in software, set **GPIO38**, which controls this switch, to a high level."* |
-| M5Stack, Stamp-S3A page comparison table | S3A: *"RGB LED power is multiplexed with the reserved screen FPC bus backlight"*; S3: *"Powered as soon as power is applied"* |
-| `Sch_StampS3_v0.3.3.pdf` | `U3` (WS2812B-2020) `VDD` ← **`BL_3V3`**, the output of `U2` (AW35122FDR), whose `EN` is `DISP_BL` = GPIO38 |
-| `Sch_M5StampS3_v0.2.pdf` | `U3` `VDD` ← `VDD_3V3` — always on |
-| AW35122 datasheet | `EN` has an internal ~7.1 MΩ **pull-down** ⇒ the rail defaults **off** |
-| M5Unified master `8530f5377d782e4a25a6c482de2e71c3f75ca8eb` (2026-09-04) | `_pin_table_other0` → `{ board_M5DinMeter, GPIO_NUM_21 }` (`src/M5Unified.cpp:246`); **no `board_M5StampS3A`, no v1.1 board enum, and no GPIO38 enable step for any board** |
+| Evidence                                                                 | Says                                                                                                                                                                                       |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| M5Stack, DinMeter v1.1 page                                              | _"Stamp-S3A adds an independent electronic switch for the RGB LED power supply… Before controlling the RGB LED in software, set **GPIO38**, which controls this switch, to a high level."_ |
+| M5Stack, Stamp-S3A page comparison table                                 | S3A: _"RGB LED power is multiplexed with the reserved screen FPC bus backlight"_; S3: _"Powered as soon as power is applied"_                                                              |
+| `Sch_StampS3_v0.3.3.pdf`                                                 | `U3` (WS2812B-2020) `VDD` ← **`BL_3V3`**, the output of `U2` (AW35122FDR), whose `EN` is `DISP_BL` = GPIO38                                                                                |
+| `Sch_M5StampS3_v0.2.pdf`                                                 | `U3` `VDD` ← `VDD_3V3` — always on                                                                                                                                                         |
+| AW35122 datasheet                                                        | `EN` has an internal ~7.1 MΩ **pull-down** ⇒ the rail defaults **off**                                                                                                                     |
+| M5Unified master `8530f5377d782e4a25a6c482de2e71c3f75ca8eb` (2026-09-04) | `_pin_table_other0` → `{ board_M5DinMeter, GPIO_NUM_21 }` (`src/M5Unified.cpp:246`); **no `board_M5StampS3A`, no v1.1 board enum, and no GPIO38 enable step for any board**                |
 
 **Conclusion:** a v1.1 unit enumerates as `board_M5DinMeter`, takes the v1.0 LED path, and the
 rail is never enabled — so the LED stays dark.
 
 **Status: `inferred`. NOT reproduced on hardware.** No v1.1 unit was available.
 
-**Why it matters more than it looks:** the failure is *silent*. Code compiles, links, boots and
+**Why it matters more than it looks:** the failure is _silent_. Code compiles, links, boots and
 runs; the LED simply does nothing. The natural diagnosis is "faulty LED" or "broken library",
 neither of which is true.
 
 **What would settle it:** two lines on a real v1.1 unit —
+
 ```cpp
 pinMode(38, OUTPUT); digitalWrite(38, HIGH); delay(1);   // then drive GPIO21
 ```
+
 Result belongs in [`compatibility-and-status.md`](compatibility-and-status.md).
 
 ---
 
 ## V2 · ⚠ No v1.1 schematic, STL or footprint exists — **established**
 
-| Asset | v1.1 URL / path | Same bytes as v1.0? |
-|---|---|---|
-| Schematic | `…/1211/K134-V11_DIN_Meter_**v1.0**_2025_11_25_17_15_58.pdf` | **yes** — SHA-256 `03ec3353…6e4c070` |
-| Structure STL | `Products/K134-V11_DinMeter_v1.1/Structures/DinMeter_v1.1.stl` | **yes** — SHA-256 `90f04d6a…` |
-| Dimension drawing | *the same URL as v1.0* | yes |
+| Asset             | v1.1 URL / path                                                | Same bytes as v1.0?                  |
+| ----------------- | -------------------------------------------------------------- | ------------------------------------ |
+| Schematic         | `…/1211/K134-V11_DIN_Meter_**v1.0**_2025_11_25_17_15_58.pdf`   | **yes** — SHA-256 `03ec3353…6e4c070` |
+| Structure STL     | `Products/K134-V11_DinMeter_v1.1/Structures/DinMeter_v1.1.stl` | **yes** — SHA-256 `90f04d6a…`        |
+| Dimension drawing | _the same URL as v1.0_                                         | yes                                  |
 
 Even the v1.1 schematic's own filename says `v1.0`.
 
@@ -63,19 +65,19 @@ next to a v1.0 one.
 
 ## V3 · ⚠ ST7789P3 — named three times, documented nowhere
 
-The v1.1 page names `ST7789P3` in the Features list, the *Display Driver* specification row and
+The v1.1 page names `ST7789P3` in the Features list, the _Display Driver_ specification row and
 the PinMap section heading. It then **removes** the display datasheet link that the v1.0 page
-carried (`ST7789V2_SPEC_V1.0.pdf`) and replaces it with **nothing** — the v1.1 *Datasheets*
+carried (`ST7789V2_SPEC_V1.0.pdf`) and replaces it with **nothing** — the v1.1 _Datasheets_
 section lists BM8563, tp4057, the DC connector and the battery seat, and no display part.
 
-And M5Stack's own v1.0↔v1.1 "Product Comparison" table has **one row** — *Main Controller* — and
+And M5Stack's own v1.0↔v1.1 "Product Comparison" table has **one row** — _Main Controller_ — and
 does not mention the display at all.
 
 No ST7789P3 datasheet was located from Sitronix or any mirror.
 
 **Working assumption:** command-compatible with ST7789V2. Supported by identical pins, identical
 resolution, an unchanged driver path, M5Unified having no ST7789P3 branch, and M5Stack's own
-factory firmware using the *generic* `lgfx::Panel_ST7789` class rather than a V2-specific one.
+factory firmware using the _generic_ `lgfx::Panel_ST7789` class rather than a V2-specific one.
 **That is absence of contrary evidence, not verification.** `inferred`.
 
 → [`components/sitronix/st7789p3`](../../../components/sitronix/st7789p3/README.md)
@@ -134,12 +136,12 @@ first. **That image was not OCR'd in this pass** — reading it would settle thi
 
 ## V7 · The antenna claim is unquantified
 
-M5Stack: *"Optimized antenna design with better signal reception"* vs *"Conventional antenna
-design"*. **No dBi, no RSSI comparison, no method, no test conditions.**
+M5Stack: _"Optimized antenna design with better signal reception"_ vs _"Conventional antenna
+design"_. **No dBi, no RSSI comparison, no method, no test conditions.**
 
 The schematics do show a real change — the match went from 3 elements
 (`L1` 2.2 nH, `C1` 2.2 pF, `C2` 2.0 pF) to 6 positions plus a filter on `CHIP_PU`, and
-`PROANT440` no longer appears as the `ANT1` value. So *something* was done. Whether it helps, and
+`PROANT440` no longer appears as the `ANT1` value. So _something_ was done. Whether it helps, and
 by how much, is **unmeasured**.
 
 This matters more than usual here, because the DinMeter is designed to be installed **behind a

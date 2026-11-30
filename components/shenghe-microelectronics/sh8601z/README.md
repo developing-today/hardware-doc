@@ -14,29 +14,29 @@ The display driver of the **LilyGO T-Display-S3 AMOLED 1.43″** in its `DO0143F
 **It settles who makes the SH86xx parts.** This repository already contains
 [`components/generic/sh8601-compatibility-driver`](../../generic/sh8601-compatibility-driver/README.md),
 written for a Waveshare board whose vendor code calls a driver `esp_lcd_sh8601` while the fitted
-controller is almost certainly a Sitronix ST77916. That record correctly concludes the *driver
-name* is not evidence of an SH8601 controller — and it could not say who would make one if it
+controller is almost certainly a Sitronix ST77916. That record correctly concludes the _driver
+name_ is not evidence of an SH8601 controller — and it could not say who would make one if it
 existed.
 
 **Now we know: SH8601Z is a real part, and it is Shenghe Microelectronics, not Sitronix.**
 The two records are complementary, not contradictory:
 
-| | This record | `generic/sh8601-compatibility-driver` |
-|---|---|---|
-| Subject | the **silicon** | the **software naming conflict** |
-| Claim | SH8601Z exists, is Shenghe's, and is fitted to a LilyGO board | `esp_lcd_sh8601` is a generic QSPI shim and its presence proves nothing about a Waveshare panel |
-| Together | a driver *named* `sh8601` may drive a real SH8601 (LilyGO 1.43″) **or** anything else with a QSPI DCS front end (Waveshare) | |
+|          | This record                                                                                                                 | `generic/sh8601-compatibility-driver`                                                           |
+| -------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Subject  | the **silicon**                                                                                                             | the **software naming conflict**                                                                |
+| Claim    | SH8601Z exists, is Shenghe's, and is fitted to a LilyGO board                                                               | `esp_lcd_sh8601` is a generic QSPI shim and its presence proves nothing about a Waveshare panel |
+| Together | a driver _named_ `sh8601` may drive a real SH8601 (LilyGO 1.43″) **or** anything else with a QSPI DCS front end (Waveshare) |                                                                                                 |
 
 ## 2. Identity and artifact
 
-| Property | Value |
-|---|---|
-| Part | **SH8601Z** |
-| Cover page text | "SHENGHE MICRO ELECTRONICS · 480 RGB × 480 / 16.7M color · AMOLED Display Driver IC · Datasheet · SH8601Z" |
-| Local artifact | [`artifacts/sh8601z-datasheet-lilygo-mirror.pdf`](artifacts/sh8601z-datasheet-lilygo-mirror.pdf) — 4 505 031 B, SHA-256 `2831dc9730e8daeabd6eac0871080afc988ffd5725962421b7c21cf6972d7628` |
-| Mirror source | `Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75` → `information/SH8601Z.pdf` @ `87aabe888eea6a7c0f95ce1991ca75fa98c2a172` |
-| Marked | **CONFIDENTIAL** on the first page |
-| Licence | Shenghe copyright, marked confidential. Repository is MIT, which does not cover it. **Redistribution status: `prohibited` on the face of the document** — should remain **unstaged** pending a decision |
+| Property        | Value                                                                                                                                                                                                   |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Part            | **SH8601Z**                                                                                                                                                                                             |
+| Cover page text | "SHENGHE MICRO ELECTRONICS · 480 RGB × 480 / 16.7M color · AMOLED Display Driver IC · Datasheet · SH8601Z"                                                                                              |
+| Local artifact  | [`artifacts/sh8601z-datasheet-lilygo-mirror.pdf`](artifacts/sh8601z-datasheet-lilygo-mirror.pdf) — 4 505 031 B, SHA-256 `2831dc9730e8daeabd6eac0871080afc988ffd5725962421b7c21cf6972d7628`              |
+| Mirror source   | `Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75` → `information/SH8601Z.pdf` @ `87aabe888eea6a7c0f95ce1991ca75fa98c2a172`                                                                                 |
+| Marked          | **CONFIDENTIAL** on the first page                                                                                                                                                                      |
+| Licence         | Shenghe copyright, marked confidential. Repository is MIT, which does not cover it. **Redistribution status: `prohibited` on the face of the document** — should remain **unstaged** pending a decision |
 
 ## 3. How the cover was read
 
@@ -69,4 +69,5 @@ round panel through a window. Not confirmed.
 ## 5. Used by
 
 ### LilyGO T-Display-S3 AMOLED 1.43″ (`DO0143FAT01` variant)
+
 → [`devices/lilygo/t-display-s3-amoled-1-43-1-75`](../../../devices/lilygo/t-display-s3-amoled-1-43-1-75/README.md)

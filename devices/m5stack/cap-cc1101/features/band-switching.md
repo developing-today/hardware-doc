@@ -4,11 +4,11 @@ The one genuinely novel thing about this board, and the part most worth stealing
 
 ## 1. The problem
 
-A CC1101 will operate anywhere in 300–348 / 387–464 / 779–928 MHz, but a *matching network*
+A CC1101 will operate anywhere in 300–348 / 387–464 / 779–928 MHz, but a _matching network_
 will not. A single fixed match across 315 → 915 MHz costs many dB. Most CC1101 modules
 therefore pick one band and stay there — which is exactly the limitation an owner named on
-release day: *"I've been using the CC1101 modules for some time, but it was always limited
-to a single frequency band, most often 433 MHz."*
+release day: _"I've been using the CC1101 modules for some time, but it was always limited
+to a single frequency band, most often 433 MHz."_
 (u/No_Confusion7932, [r/CardPuter 2026-08-28](https://old.reddit.com/r/CardPuter/comments/1w0nwti/)) **[COM]**
 
 ## 2. The solution on this board
@@ -19,18 +19,18 @@ CC1101's differential port and terminating in **one** SMA connector.
 
 Two control lines, **only one of which is a host pin**:
 
-| Control | Source | Cardputer-Adv | CardputerZero |
-|---|---|---|---|
-| `CC1101_RF_SW0` | host GPIO, via Cap-Bus pin 2 | **G13** | **G14** |
-| `CC1101_RF_SW1` | **CC1101 `GDO2` (pin 3)** — never leaves the board | — | — |
+| Control         | Source                                             | Cardputer-Adv | CardputerZero |
+| --------------- | -------------------------------------------------- | ------------- | ------------- |
+| `CC1101_RF_SW0` | host GPIO, via Cap-Bus pin 2                       | **G13**       | **G14**       |
+| `CC1101_RF_SW1` | **CC1101 `GDO2` (pin 3)** — never leaves the board | —             | —             |
 
 Truth table (product page and Arduino guide agree verbatim):
 
-| `RF_SW0` | `RF_SW1` | Band | Antenna to fit |
-|:---:|:---:|---|---|
-| 0 | 0 | **315 MHz** | 315 MHz whip |
-| 0 | 1 | **433 MHz** | 433 MHz whip |
-| 1 | 1 | **868 / 915 MHz** | 868 MHz whip (covers 915) |
+| `RF_SW0` | `RF_SW1` | Band              | Antenna to fit            |
+| :------: | :------: | ----------------- | ------------------------- |
+|    0     |    0     | **315 MHz**       | 315 MHz whip              |
+|    0     |    1     | **433 MHz**       | 433 MHz whip              |
+|    1     |    1     | **868 / 915 MHz** | 868 MHz whip (covers 915) |
 
 `1,0` is not defined by the vendor. Do not use it.
 
@@ -60,7 +60,7 @@ void setRfBand() {
 ```
 
 **Read that carefully.** The chosen GDO source is `HW_TO_0` — "hardwired to 0" — and the
-*polarity-inversion* bit is then used to produce a 1. That is the idiomatic way to make a
+_polarity-inversion_ bit is then used to produce a 1. That is the idiomatic way to make a
 CC1101 GDO pin a constant-level output, and it is the trick worth remembering. **[DOC]**,
 `executed-success` on the read, `not-tested`.
 
@@ -81,13 +81,13 @@ terrible and it will look like a broken board.
 
 ## 5. Why this is worth copying
 
-| Property | Value |
-|---|---|
-| Host GPIO cost | **1**, not 2 |
-| Extra silicon | 2 × SP3T switch (small, cheap, sub-$1 class) |
-| Bands covered | 3 matched paths, 4 nominal bands |
-| Antenna ports | **1** |
-| Constraint | band cannot be set before the transceiver is alive |
+| Property       | Value                                              |
+| -------------- | -------------------------------------------------- |
+| Host GPIO cost | **1**, not 2                                       |
+| Extra silicon  | 2 × SP3T switch (small, cheap, sub-$1 class)       |
+| Bands covered  | 3 matched paths, 4 nominal bands                   |
+| Antenna ports  | **1**                                              |
+| Constraint     | band cannot be set before the transceiver is alive |
 
 Any design with a transceiver that has a spare GDO/DIO pin and a shortage of host GPIO can
 use the same pattern. It is not CC1101-specific — an SX126x's `DIO2`/`DIO3` are used the
@@ -105,9 +105,9 @@ same way for RF-switch control and TCXO supply respectively.
 
 ## Applicability
 
-| Field | Value |
-|---|---|
-| Hardware | Cap **U219** schematic V0.3 |
-| Software | RadioLib ≥ 7.x for `RADIOLIB_CC1101_GDOX_HW_TO_0` / `GDO2_INV` |
-| Evidence | Truth table: **two vendor docs + one vendor community post**, mutually consistent. Code: **read from the vendor guide**. Behaviour: `not-tested` |
-| Last verified | 2026-09-04 |
+| Field         | Value                                                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Hardware      | Cap **U219** schematic V0.3                                                                                                                      |
+| Software      | RadioLib ≥ 7.x for `RADIOLIB_CC1101_GDOX_HW_TO_0` / `GDO2_INV`                                                                                   |
+| Evidence      | Truth table: **two vendor docs + one vendor community post**, mutually consistent. Code: **read from the vendor guide**. Behaviour: `not-tested` |
+| Last verified | 2026-09-04                                                                                                                                       |

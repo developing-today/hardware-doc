@@ -21,12 +21,12 @@ Under ESP-IDF this is the highest-leverage single setting:
 > `library_log.hpp` の `logOutputLevel` が `None` に落ちて `M5_LIB_LOGE` 含む全ログが
 > コンパイル時に消えていた」
 >
-> *"Neither `M5_LOG_LEVEL` nor `CORE_DEBUG_LEVEL` was defined anywhere in the
+> _"Neither `M5_LOG_LEVEL` nor `CORE_DEBUG_LEVEL` was defined anywhere in the
 > build, so `logOutputLevel` fell to `None` and **every log including
-> `M5_LIB_LOGE` was compiled out**."*
+> `M5_LIB_LOGE` was compiled out**."_
 
-Silently invisible without it: `CHECK_MODE`'s *"Illegal mode"*, `wait_for_FIFO`'s
-*"Timeout"*, and `detect`'s *"Detected:"*. Fix:
+Silently invisible without it: `CHECK_MODE`'s _"Illegal mode"_, `wait_for_FIFO`'s
+_"Timeout"_, and `detect`'s _"Detected:"_. Fix:
 
 ```cmake
 target_compile_definitions(<M5Utility target> PUBLIC M5_LOG_LEVEL=4)
@@ -34,14 +34,14 @@ target_compile_definitions(<M5Utility target> PUBLIC M5_LOG_LEVEL=4)
 
 ## `config()` does not configure the chip
 
-The single most costly API trap, and it is *by design*:
+The single most costly API trap, and it is _by design_:
 
 > 「`UnitST25R3916::config()` は cfg 構造体を書き換えるだけで実チップには反映されない
 > （`configureNFCMode()` を呼んで初めて反映される、`begin()` 内で一度呼ばれるのみ）」
 >
-> *"`config()` merely rewrites the cfg struct and is not reflected on the actual
+> _"`config()` merely rewrites the cfg struct and is not reflected on the actual
 > chip — it is only applied once `configureNFCMode()` is called, which happens
-> only once inside `begin()`."*
+> only once inside `begin()`."_
 
 This matches the framework's documented contract: in M5UnitUnified, only
 `readFoo` / `writeFoo` are specified to touch hardware; `config()` is a settings
@@ -63,11 +63,11 @@ Two related facts, both from instrumented runs:
 **Verified against library headers** — the single-PICC overloads are much tighter
 than the vector ones:
 
-| Layer | `detect(PICC&)` | `detect(vector&)` | Header |
-|---|---|---|---|
-| NFC-A | **100 ms** | 1000 ms | `nfc_layer_a.hpp:155,165` |
-| NFC-B | **50 ms** | 1000 ms | `nfc_layer_b.hpp:165,177` |
-| NFC-F | **100 ms** | **500 ms** | `nfc_layer_f.hpp:98,107` |
+| Layer | `detect(PICC&)` | `detect(vector&)` | Header                    |
+| ----- | --------------- | ----------------- | ------------------------- |
+| NFC-A | **100 ms**      | 1000 ms           | `nfc_layer_a.hpp:155,165` |
+| NFC-B | **50 ms**       | 1000 ms           | `nfc_layer_b.hpp:165,177` |
+| NFC-F | **100 ms**      | **500 ms**        | `nfc_layer_f.hpp:98,107`  |
 
 Also verified: `TIMEOUT_REQ_WUP_B{5}`, **`TIMEOUT_ATTRIB{50}`**, `TIMEOUT_HLTB{5}`,
 `TIMEOUT_DESELECT{5}` (`src/nfc/b/nfcb.hpp:266-269`).
@@ -98,7 +98,7 @@ HLTB.
 ## ISO-DEP framing is not optional
 
 After ATTRIB, APDUs **must** be wrapped as I-blocks (`PCB 0x02`/`0x03`). Raw
-APDUs are *silently ignored* — the card simply never answers and you burn the
+APDUs are _silently ignored_ — the card simply never answers and you burn the
 full frame-waiting time. Construct `NFCBFileSystem` (its constructor lifts
 FWI/FSC off the activated PICC into the isoDEP config) and send via
 `isoDEP()->transceiveAPDU()`.
@@ -113,9 +113,9 @@ The most reusable register-level finding:
 > 「**RF レギュレータ電圧 (reg 0x2C) が検出マージンの主因だった**。`configure_nfc_b()`
 > 固定値の `0xD0` → `0xF8`（最大）でカード位置のシビアさが大きく改善」
 >
-> *"The RF regulator voltage (register `0x2C`) was the main driver of detection
+> _"The RF regulator voltage (register `0x2C`) was the main driver of detection
 > margin. Changing the hardcoded `0xD0` to `0xF8` (maximum) massively improved how
-> fussy card positioning was."*
+> fussy card positioning was."_
 
 TX driver resistance was already at minimum, so `0x2C` was the only headroom left
 in the register map.
@@ -128,10 +128,10 @@ in the register map.
 
 Worth reading as a method example. Measured on their production unit:
 
-| Card | Excess latency |
-|---|---|
-| Driving licence (Type-B) | **≈ 4.1 s** |
-| Suica (FeliCa) | **≈ 0.75 s** |
+| Card                     | Excess latency |
+| ------------------------ | -------------- |
+| Driving licence (Type-B) | **≈ 4.1 s**    |
+| Suica (FeliCa)           | **≈ 0.75 s**   |
 
 **Four hypotheses were tested and falsified** — concurrent SPI/WebSocket load
 (129 ms difference, "noise"), PSRAM thread-stack placement (moved 8 KB, no
@@ -139,8 +139,8 @@ effect), always-on polling (made it worse), and Type-B HALT carryover (rejected 
 code reading). Their note on why instrumentation mattered:
 
 > 「「変更は効いているが原因ではない」を分離できたのは計器のおかげ」
-> *"It was only thanks to the instrumentation that we could separate 'the change
-> took effect' from 'the change was the cause'."*
+> _"It was only thanks to the instrumentation that we could separate 'the change
+> took effect' from 'the change was the cause'."_
 
 **The actual cause was physical.** Mounting the NFC unit next to a PoE base
 (W5500 + LAN magnetics + metal) halved antenna amplitude:
@@ -155,15 +155,15 @@ field.** Read it with `CMD_MEASURE_AMPLITUDE` before blaming software.
 
 ### Measured per-stage cost
 
-| Stage | Per pass |
-|---|---|
-| F (FeliCa) | **91 ms** |
-| A (NFC-A + cert check) | **140 ms** |
-| B (licence APDU session) | **200 ms** |
-| **Full F→A→B cycle** | **431–448 ms** |
+| Stage                    | Per pass       |
+| ------------------------ | -------------- |
+| F (FeliCa)               | **91 ms**      |
+| A (NFC-A + cert check)   | **140 ms**     |
+| B (licence APDU session) | **200 ms**     |
+| **Full F→A→B cycle**     | **431–448 ms** |
 
-They explicitly corrected their own code comment claiming detection was *"a few
-ms"*: the measured figures are **10–30× higher**.
+They explicitly corrected their own code comment claiming detection was _"a few
+ms"_: the measured figures are **10–30× higher**.
 
 A structural consequence: `ensure_mode()` does field-off (10 ms) →
 `configureNFCMode()` → 60 ms settle on every mode change, so **the card is
@@ -178,9 +178,9 @@ the ISO 14443-3 guard time at the head of each poll.
 > 「⚠ 命名の罠: **Unit RFID (MFRC522) / Unit RFID2 (WS1850S) は FeliCa 非対応**
 > （Type-A/B のみ）。交通系IC を読むには必ず **ST25R3916 搭載の「Unit NFC」**」
 >
-> *"Naming trap: Unit RFID (MFRC522) and Unit RFID2 (WS1850S) do **not** support
+> _"Naming trap: Unit RFID (MFRC522) and Unit RFID2 (WS1850S) do **not** support
 > FeliCa — Type-A/B only. For transit cards you must use the ST25R3916-based
-> 'Unit NFC'."*
+> 'Unit NFC'."_
 
 > ⚠ A widely-linked Qiita article states that Unit NFC (SKU **U216**) carries a
 > **PN532**. **It does not** — U216 is the ST25R3916, as that article's own linked
@@ -205,15 +205,15 @@ device**. But one person may have several (card, phone, watch), it changes on
 handset replacement, and — decisively —
 
 > 「IDm は平文で読めリプレイ可 → **単独で本人確認にはしない**」
-> *"The IDm is readable in the clear and replayable — never use it alone for
-> identification."*
+> _"The IDm is readable in the clear and replayable — never use it alone for
+> identification."_
 
 ### Type-A UID caution
 
-| Source | UID length | UID0 | Usable as identity? |
-|---|---|---|---|
-| Phone (HCE) | 4 | `0x08` | **No** — random UID per ISO/IEC 14443-3 §6.4.4 |
-| Employee card | 7 | `0x05` | Yes |
+| Source        | UID length | UID0   | Usable as identity?                            |
+| ------------- | ---------- | ------ | ---------------------------------------------- |
+| Phone (HCE)   | 4          | `0x08` | **No** — random UID per ISO/IEC 14443-3 §6.4.4 |
+| Employee card | 7          | `0x05` | Yes                                            |
 
 ## ESP-IDF build blockers
 
@@ -240,9 +240,9 @@ seam with a `ScriptedLayer`.
 > 「**プロトコルロジックは実機不要でテスト可能**。「ISO14443-4 は実機 trial&error でしか
 > 検証できない」は誤りだった」
 >
-> *"The protocol logic is testable without hardware. The belief that
+> _"The protocol logic is testable without hardware. The belief that
 > 'ISO14443-4 can only be verified by trial and error on real hardware' was
-> wrong."*
+> wrong."_
 
 What genuinely needs hardware is the layer **below** that seam: register/FIFO
 handling and bit-oriented anticollision framing — which is also where

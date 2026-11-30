@@ -33,10 +33,10 @@ home controls, and interactive dashboards.
 
 ## 🖥️ Product Variants
 
-| Model | SKU | Display |
-| --- | ---: | --- |
+| Model                                                                                        |   SKU | Display                           |
+| -------------------------------------------------------------------------------------------- | ----: | --------------------------------- |
 | [ESP32-P4-WIFI6-Touch-LCD-3.4C](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.4c.htm) | 31523 | 3.4-inch round IPS LCD, 800 × 800 |
-| [ESP32-P4-WIFI6-Touch-LCD-4C](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.4c.htm) | 31522 | 4-inch round IPS LCD, 720 × 720 |
+| [ESP32-P4-WIFI6-Touch-LCD-4C](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.4c.htm)   | 31522 | 4-inch round IPS LCD, 720 × 720   |
 
 Both variants are available from the same
 [product page](https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.4c.htm);
@@ -44,18 +44,18 @@ select the required model under **Version Options**.
 
 ## 🖥️ Hardware Overview
 
-| Feature | Device / interface |
-| --- | --- |
-| Application processor | ESP32-P4NRW32 with dual-core HP RISC-V up to 360 MHz and an LP RISC-V core up to 40 MHz |
-| Memory | 32 MB in-package PSRAM and 32 MB NOR Flash |
-| Wireless | ESP32-C6-MINI-1 over SDIO, providing 2.4 GHz Wi-Fi 6 and Bluetooth 5 (LE) |
-| Display | 2-lane MIPI-DSI round IPS LCD; 3.4-inch 800 × 800 or 4-inch 720 × 720. Both variants use 1,500 Mbps/lane and an 80 MHz DPI clock. |
-| Touch | Official hardware uses a GT9271 capacitive-touch controller; the examples use a managed GT911-compatible driver/API with address probing and polling. |
-| Camera | 2-lane MIPI-CSI camera interface |
-| Audio | ES8311 audio codec, ES7210 audio ADC, onboard microphones, and an 8 Ω / 2 W speaker header |
-| Storage and USB | SDIO 3.0 microSD slot and USB 2.0 OTG High-Speed |
-| Expansion | 40-pin GPIO header, ESP32-C6 UART header, ESP32-P4 debug header, and RTC battery header |
-| Hardware files | [Board schematic](hardware/schematics/ESP32-P4-WIFI6-Touch-LCD-XC-Schematic.pdf) |
+| Feature               | Device / interface                                                                                                                                    |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Application processor | ESP32-P4NRW32 with dual-core HP RISC-V up to 360 MHz and an LP RISC-V core up to 40 MHz                                                               |
+| Memory                | 32 MB in-package PSRAM and 32 MB NOR Flash                                                                                                            |
+| Wireless              | ESP32-C6-MINI-1 over SDIO, providing 2.4 GHz Wi-Fi 6 and Bluetooth 5 (LE)                                                                             |
+| Display               | 2-lane MIPI-DSI round IPS LCD; 3.4-inch 800 × 800 or 4-inch 720 × 720. Both variants use 1,500 Mbps/lane and an 80 MHz DPI clock.                     |
+| Touch                 | Official hardware uses a GT9271 capacitive-touch controller; the examples use a managed GT911-compatible driver/API with address probing and polling. |
+| Camera                | 2-lane MIPI-CSI camera interface                                                                                                                      |
+| Audio                 | ES8311 audio codec, ES7210 audio ADC, onboard microphones, and an 8 Ω / 2 W speaker header                                                            |
+| Storage and USB       | SDIO 3.0 microSD slot and USB 2.0 OTG High-Speed                                                                                                      |
+| Expansion             | 40-pin GPIO header, ESP32-C6 UART header, ESP32-P4 debug header, and RTC battery header                                                               |
+| Hardware files        | [Board schematic](hardware/schematics/ESP32-P4-WIFI6-Touch-LCD-XC-Schematic.pdf)                                                                      |
 
 See the
 [official product documentation](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-XC)
@@ -98,38 +98,38 @@ For environment setup and more detailed instructions, see
 
 ### ESP-IDF
 
-| Example | Focus |
-| --- | --- |
-| [01_HowToCreateProject](examples/esp-idf/01_HowToCreateProject/) | Minimal ESP-IDF project structure |
-| [02_HelloWorld](examples/esp-idf/02_HelloWorld/) | Basic application and board bring-up |
-| [03_i2c_tools](examples/esp-idf/03_i2c_tools/) | I2C scanning and command tools |
-| [04_wifistation](examples/esp-idf/04_wifistation/) | Wi-Fi station through the ESP32-C6 coprocessor |
-| [05_sdmmc](examples/esp-idf/05_sdmmc/) | microSD and SDMMC access |
-| [06_I2SCodec](examples/esp-idf/06_I2SCodec/) | I2S audio codec input and output |
-| [07_Displaycolorbar](examples/esp-idf/07_Displaycolorbar/) | MIPI-DSI LCD color bars |
-| [08_lvgl_demo_v9](examples/esp-idf/08_lvgl_demo_v9/) | LVGL 9 display and touch demo |
-| [09_video_lcd_display](examples/esp-idf/09_video_lcd_display/) | Camera-to-display video pipeline |
-| [10_mp4_player](examples/esp-idf/10_mp4_player/) | MP4 / AVI media playback |
-| [11_esp_brookesia_phone](examples/esp-idf/11_esp_brookesia_phone/) | ESP-Brookesia phone-style UI |
-| [12_usb_extend_screen](examples/esp-idf/12_usb_extend_screen/) | USB extended display |
+| Example                                                            | Focus                                          |
+| ------------------------------------------------------------------ | ---------------------------------------------- |
+| [01_HowToCreateProject](examples/esp-idf/01_HowToCreateProject/)   | Minimal ESP-IDF project structure              |
+| [02_HelloWorld](examples/esp-idf/02_HelloWorld/)                   | Basic application and board bring-up           |
+| [03_i2c_tools](examples/esp-idf/03_i2c_tools/)                     | I2C scanning and command tools                 |
+| [04_wifistation](examples/esp-idf/04_wifistation/)                 | Wi-Fi station through the ESP32-C6 coprocessor |
+| [05_sdmmc](examples/esp-idf/05_sdmmc/)                             | microSD and SDMMC access                       |
+| [06_I2SCodec](examples/esp-idf/06_I2SCodec/)                       | I2S audio codec input and output               |
+| [07_Displaycolorbar](examples/esp-idf/07_Displaycolorbar/)         | MIPI-DSI LCD color bars                        |
+| [08_lvgl_demo_v9](examples/esp-idf/08_lvgl_demo_v9/)               | LVGL 9 display and touch demo                  |
+| [09_video_lcd_display](examples/esp-idf/09_video_lcd_display/)     | Camera-to-display video pipeline               |
+| [10_mp4_player](examples/esp-idf/10_mp4_player/)                   | MP4 / AVI media playback                       |
+| [11_esp_brookesia_phone](examples/esp-idf/11_esp_brookesia_phone/) | ESP-Brookesia phone-style UI                   |
+| [12_usb_extend_screen](examples/esp-idf/12_usb_extend_screen/)     | USB extended display                           |
 
 The maintained ESP-Brookesia firmware application is under
 [`firmware/brookesia`](firmware/brookesia/).
 
 ### Arduino
 
-| Sketch | Focus |
-| --- | --- |
-| [01_HelloWorld](examples/arduino/examples/01_HelloWorld/) | Display bring-up |
-| [02_AsciiTable](examples/arduino/examples/02_AsciiTable/) | Text and character rendering |
-| [03_Drawing_board](examples/arduino/examples/03_Drawing_board/) | Capacitive-touch drawing board |
-| [04_LVGLV9_Arduino](examples/arduino/examples/04_LVGLV9_Arduino/) | LVGL 9 display and touch demo |
+| Sketch                                                                      | Focus                                    |
+| --------------------------------------------------------------------------- | ---------------------------------------- |
+| [01_HelloWorld](examples/arduino/examples/01_HelloWorld/)                   | Display bring-up                         |
+| [02_AsciiTable](examples/arduino/examples/02_AsciiTable/)                   | Text and character rendering             |
+| [03_Drawing_board](examples/arduino/examples/03_Drawing_board/)             | Capacitive-touch drawing board           |
+| [04_LVGLV9_Arduino](examples/arduino/examples/04_LVGLV9_Arduino/)           | LVGL 9 display and touch demo            |
 | [05_GFX_ESPWiFiAnalyzer](examples/arduino/examples/05_GFX_ESPWiFiAnalyzer/) | Wi-Fi scanning and channel visualization |
-| [06_Camera_Preview](examples/arduino/examples/06_Camera_Preview/) | Camera preview |
-| [07_Camera_ISP_Tuning](examples/arduino/examples/07_Camera_ISP_Tuning/) | Camera ISP controls |
-| [08_SD_Card](examples/arduino/examples/08_SD_Card/) | microSD card access |
-| [09_Audio_Playback](examples/arduino/examples/09_Audio_Playback/) | ES8311 audio playback |
-| [10_Mic_Record](examples/arduino/examples/10_Mic_Record/) | ES7210 microphone capture |
+| [06_Camera_Preview](examples/arduino/examples/06_Camera_Preview/)           | Camera preview                           |
+| [07_Camera_ISP_Tuning](examples/arduino/examples/07_Camera_ISP_Tuning/)     | Camera ISP controls                      |
+| [08_SD_Card](examples/arduino/examples/08_SD_Card/)                         | microSD card access                      |
+| [09_Audio_Playback](examples/arduino/examples/09_Audio_Playback/)           | ES8311 audio playback                    |
+| [10_Mic_Record](examples/arduino/examples/10_Mic_Record/)                   | ES7210 microphone capture                |
 
 Bundled libraries are kept under
 [`examples/arduino/libraries`](examples/arduino/libraries/). Their upstream
@@ -139,12 +139,12 @@ platform guidance.
 
 ## ✅ Continuous Integration
 
-| Surface | Current coverage |
-| --- | --- |
-| Repository self-check | Documentation, project structure, and first-party sketch layout |
-| ESP-IDF | 12 first-party projects × ESP-IDF `v5.5.5`/`v6.0.2`: 01–06 each build one shared non-display configuration per ESP-IDF line (12 jobs), 07–11 build both 3.4C and 4C displays (20 jobs), and USB builds both displays with default and vendor-only configurations (8 jobs); 40 jobs on a complete route |
-| Arduino | 10 first-party `rev3_x` sketches with Arduino-ESP32 `3.3.11`, compiled for both the 3.4C and 4C displays (20 jobs) |
-| Maintained firmware | Two ESP-IDF `v5.5.5` P4-only, rev3.x artifacts for `firmware/brookesia`: `3_4c` (800 × 800) and `4c` (720 × 720) |
+| Surface               | Current coverage                                                                                                                                                                                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Repository self-check | Documentation, project structure, and first-party sketch layout                                                                                                                                                                                                                                        |
+| ESP-IDF               | 12 first-party projects × ESP-IDF `v5.5.5`/`v6.0.2`: 01–06 each build one shared non-display configuration per ESP-IDF line (12 jobs), 07–11 build both 3.4C and 4C displays (20 jobs), and USB builds both displays with default and vendor-only configurations (8 jobs); 40 jobs on a complete route |
+| Arduino               | 10 first-party `rev3_x` sketches with Arduino-ESP32 `3.3.11`, compiled for both the 3.4C and 4C displays (20 jobs)                                                                                                                                                                                     |
+| Maintained firmware   | Two ESP-IDF `v5.5.5` P4-only, rev3.x artifacts for `firmware/brookesia`: `3_4c` (800 × 800) and `4c` (720 × 720)                                                                                                                                                                                       |
 
 Every pull request gets visible policy, ESP-IDF-routing, and Arduino-routing
 results. Documentation-only changes skip product build jobs. Source or shared
@@ -157,15 +157,15 @@ discovery. See [Continuous Integration](docs/CI.md) for exact behavior.
 
 ## 🗂️ Repository Layout
 
-| Path | Purpose |
-| --- | --- |
-| [`examples/esp-idf/`](examples/esp-idf/) | First-party ESP-IDF projects |
-| [`examples/arduino/`](examples/arduino/) | First-party Arduino sketches and bundled libraries |
-| [`firmware/`](firmware/) | Board firmware source projects |
-| [`hardware/`](hardware/) | Schematics and hardware reference files |
-| [`docs/`](docs/) | Getting-started, structure, CI, and troubleshooting guides |
-| [`assets/`](assets/) | Product images used by the documentation |
-| [`.github/`](.github/) | GitHub Actions workflows and CI helper scripts |
+| Path                                     | Purpose                                                    |
+| ---------------------------------------- | ---------------------------------------------------------- |
+| [`examples/esp-idf/`](examples/esp-idf/) | First-party ESP-IDF projects                               |
+| [`examples/arduino/`](examples/arduino/) | First-party Arduino sketches and bundled libraries         |
+| [`firmware/`](firmware/)                 | Board firmware source projects                             |
+| [`hardware/`](hardware/)                 | Schematics and hardware reference files                    |
+| [`docs/`](docs/)                         | Getting-started, structure, CI, and troubleshooting guides |
+| [`assets/`](assets/)                     | Product images used by the documentation                   |
+| [`.github/`](.github/)                   | GitHub Actions workflows and CI helper scripts             |
 
 ## 📚 Documentation
 

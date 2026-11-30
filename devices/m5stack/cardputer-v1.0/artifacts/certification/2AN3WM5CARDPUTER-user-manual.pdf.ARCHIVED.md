@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/cardputer-v1.0/artifacts/certification/2AN3WM5CARDPUTER-user-manual.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/m5stack/cardputer-v1.0/artifacts/certification/2AN3WM5CARDPUTER-user-manual.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 3,165,025 B (3.02 MiB) |
-| SHA-256 | `629df489491ef940b43dd7d5d645b0179e26982b4fc9278235fa23091e380690` |
-| FCC ID | **`2AN3WM5CARDPUTER`** |
-| Exhibit type | **Users Manual** |
-| Exhibit title, as filed | User Manual |
-| FCC document id | 7493146 |
-| Upstream publication date | 2024-07-22 |
-| Grant date | 2024-07-22 |
-| Equipment class | M5Cardputer, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Dongguan Yaxu (AiT) Technology Limited |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/cardputer-v1.0/artifacts/certification/2AN3WM5CARDPUTER-user-manual.pdf`                                                                                |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/m5stack/cardputer-v1.0/artifacts/certification/2AN3WM5CARDPUTER-user-manual.pdf`                                           |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 3,165,025 B (3.02 MiB)                                                                                                                                                   |
+| SHA-256                   | `629df489491ef940b43dd7d5d645b0179e26982b4fc9278235fa23091e380690`                                                                                                       |
+| FCC ID                    | **`2AN3WM5CARDPUTER`**                                                                                                                                                   |
+| Exhibit type              | **Users Manual**                                                                                                                                                         |
+| Exhibit title, as filed   | User Manual                                                                                                                                                              |
+| FCC document id           | 7493146                                                                                                                                                                  |
+| Upstream publication date | 2024-07-22                                                                                                                                                               |
+| Grant date                | 2024-07-22                                                                                                                                                               |
+| Equipment class           | M5Cardputer, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Dongguan Yaxu (AiT) Technology Limited                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

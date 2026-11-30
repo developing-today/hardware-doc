@@ -7,30 +7,30 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/src/Zerowriter Keyboard/v1.2.0/OUTPUTS/Zerowriter Keyboard 3D.step` |
-| Archived to | `archive/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/src/Zerowriter Keyboard/v1.2.0/OUTPUTS/Zerowriter Keyboard 3D.step` |
-| Type | file |
-| Size | 4,502,629 B (4.29 MiB) |
-| SHA-256 | `a6a11311707ed4ee1d1e17308d2e8877d8e7d84ec0abbc21321a457757ed5758` |
-| Last modified (mtime) | 2026-08-30 05:42:16Z |
-| Upstream repository | zerowriter/zerowriter_ink |
-| Commit | `996207aca0677300ed5f1fdf762d9c9ec79f516e` |
-| Author / committer | Adam Wilk <adamwilk@MacBook-Air-3.local> |
-| Commit date | 2026-05-13T23:02:20Z |
-| License | GPL-3.0 |
-| Path within upstream repo | `design/src/Zerowriter Keyboard/v1.2.0/OUTPUTS/Zerowriter Keyboard 3D.step` |
+| Field                     | Value                                                                                                                                                           |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original repo path        | `devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/src/Zerowriter Keyboard/v1.2.0/OUTPUTS/Zerowriter Keyboard 3D.step`         |
+| Archived to               | `archive/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/src/Zerowriter Keyboard/v1.2.0/OUTPUTS/Zerowriter Keyboard 3D.step` |
+| Type                      | file                                                                                                                                                            |
+| Size                      | 4,502,629 B (4.29 MiB)                                                                                                                                          |
+| SHA-256                   | `a6a11311707ed4ee1d1e17308d2e8877d8e7d84ec0abbc21321a457757ed5758`                                                                                              |
+| Last modified (mtime)     | 2026-08-30 05:42:16Z                                                                                                                                            |
+| Upstream repository       | zerowriter/zerowriter_ink                                                                                                                                       |
+| Commit                    | `996207aca0677300ed5f1fdf762d9c9ec79f516e`                                                                                                                      |
+| Author / committer        | Adam Wilk <adamwilk@MacBook-Air-3.local>                                                                                                                        |
+| Commit date               | 2026-05-13T23:02:20Z                                                                                                                                            |
+| License                   | GPL-3.0                                                                                                                                                         |
+| Path within upstream repo | `design/src/Zerowriter Keyboard/v1.2.0/OUTPUTS/Zerowriter Keyboard 3D.step`                                                                                     |
 
 ## Derived from a common base
 
 This material is **not standalone**. It is part of a snapshot of [`zerowriter/zerowriter_ink`](https://github.com/zerowriter/zerowriter_ink) taken at a single pinned commit; re-acquiring it means fetching that commit, not hunting the file individually.
 
-| Field | Value |
-| --- | --- |
-| Base repository | [`zerowriter/zerowriter_ink`](https://github.com/zerowriter/zerowriter_ink) |
-| Base commit | [`996207aca0677300ed5f1fdf762d9c9ec79f516e`](https://github.com/zerowriter/zerowriter_ink/tree/996207aca0677300ed5f1fdf762d9c9ec79f516e) |
-| Tree at that commit | <https://github.com/zerowriter/zerowriter_ink/tree/996207aca0677300ed5f1fdf762d9c9ec79f516e> |
+| Field               | Value                                                                                                                                    |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Base repository     | [`zerowriter/zerowriter_ink`](https://github.com/zerowriter/zerowriter_ink)                                                              |
+| Base commit         | [`996207aca0677300ed5f1fdf762d9c9ec79f516e`](https://github.com/zerowriter/zerowriter_ink/tree/996207aca0677300ed5f1fdf762d9c9ec79f516e) |
+| Tree at that commit | <https://github.com/zerowriter/zerowriter_ink/tree/996207aca0677300ed5f1fdf762d9c9ec79f516e>                                             |
 
 ```bash
 git clone https://github.com/zerowriter/zerowriter_ink
@@ -66,7 +66,6 @@ Independent recovery URLs, most reliable first:
 - additional mirror:  
   <https://github.com/zerowriter/zerowriter_ink>
 
-
 Restore from the local archive:
 
 ```bash
@@ -84,4 +83,3 @@ echo "a6a11311707ed4ee1d1e17308d2e8877d8e7d84ec0abbc21321a457757ed5758  Zerowrit
 If every URL above is dead, try the Wayback Machine:
 
     https://web.archive.org/web/2/https://raw.githubusercontent.com/zerowriter/zerowriter_ink/996207aca0677300ed5f1fdf762d9c9ec79f516e/design/src/Zerowriter Keyboard/v1.2.0/OUTPUTS/Zerowriter Keyboard 3D.step
-

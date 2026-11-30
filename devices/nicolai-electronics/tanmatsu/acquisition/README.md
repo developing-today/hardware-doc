@@ -94,13 +94,13 @@ If you need faithful copies, re-fetch the HTML directly from the URLs above.
 
 ## Reacquisition status
 
-| Source | Status | Notes |
-|---|---|---|
-| 10 × Nicolai-Electronics repos | `automatic` | Public, pinned commits |
-| `badgeteam/esp32-component-badge-bsp` | `automatic` | Public |
-| `solderparty/i2c_puppet` | `automatic` | Public, MIT |
-| badge.team docs | `automatic` | Public, server-rendered; enumerate via sitemap |
-| solder.party docs | `automatic` | Public, server-rendered |
+| Source                                | Status      | Notes                                          |
+| ------------------------------------- | ----------- | ---------------------------------------------- |
+| 10 × Nicolai-Electronics repos        | `automatic` | Public, pinned commits                         |
+| `badgeteam/esp32-component-badge-bsp` | `automatic` | Public                                         |
+| `solderparty/i2c_puppet`              | `automatic` | Public, MIT                                    |
+| badge.team docs                       | `automatic` | Public, server-rendered; enumerate via sitemap |
+| solder.party docs                     | `automatic` | Public, server-rendered                        |
 
 **No source is `blocked` or `lost`.** No rate limiting, bot-blocking or User-Agent substitution was
 needed — the browser UA above was applied for consistency, not necessity.
@@ -109,25 +109,25 @@ needed — the browser UA above was applied for consistency, not necessity.
 
 Recorded in `manifest.json` under `redistribution_review`:
 
-| Licence | Status |
-|---|---|
-| **CERN-OHL-P** (hardware, mechanical) | Redistribution allowed, attribution required |
-| **MIT** (firmware, BSP, i2c_puppet) | Allowed |
-| **Apache-2.0** (radio firmware) | Allowed |
-| **No licence file** — `tanmatsu-documentation`, `tanmatsu-template`, `app-repository`, `esp32-component-tanmatsu-coprocessor` | ⚠ **FLAGGED.** Quoted and snapshotted for research; wholesale redistribution legally unclear |
-| **Web docs** — badge.team, solder.party | ⚠ **FLAGGED.** No stated licence |
-| **Branding** | ⚠ Nicolai Electronics / Tanmatsu names, logos and artwork are **all rights reserved** and explicitly excluded from CERN-OHL-P |
+| Licence                                                                                                                       | Status                                                                                                                         |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **CERN-OHL-P** (hardware, mechanical)                                                                                         | Redistribution allowed, attribution required                                                                                   |
+| **MIT** (firmware, BSP, i2c_puppet)                                                                                           | Allowed                                                                                                                        |
+| **Apache-2.0** (radio firmware)                                                                                               | Allowed                                                                                                                        |
+| **No licence file** — `tanmatsu-documentation`, `tanmatsu-template`, `app-repository`, `esp32-component-tanmatsu-coprocessor` | ⚠ **FLAGGED.** Quoted and snapshotted for research; wholesale redistribution legally unclear                                  |
+| **Web docs** — badge.team, solder.party                                                                                       | ⚠ **FLAGGED.** No stated licence                                                                                              |
+| **Branding**                                                                                                                  | ⚠ Nicolai Electronics / Tanmatsu names, logos and artwork are **all rights reserved** and explicitly excluded from CERN-OHL-P |
 
 The most consequential of these is `tanmatsu-template` — the app template every developer is told to
 start from carries **no licence at all**. Worth raising upstream.
 
 ## Not retained
 
-| Item | Why | How to get it |
-|---|---|---|
-| Full repository clones (~490 MB) | Only the useful subset was copied in | Commands above |
-| FreeCAD `.FCStd` files (36 MB) | Large; FreeCAD unavailable to inspect them | `tanmatsu-mechanical` repo |
-| `tanmatsu.step` / `frontpanel.step` (45 MB) | Large binary CAD | idem |
-| `production/tanmatsu.zip` | Not opened — presumed Gerbers | `tanmatsu-hardware` repo |
-| Component datasheets | Only product pages cited | Links in each component record |
-| Original HTML of web docs | Text extracted instead | Re-fetch per above |
+| Item                                        | Why                                        | How to get it                  |
+| ------------------------------------------- | ------------------------------------------ | ------------------------------ |
+| Full repository clones (~490 MB)            | Only the useful subset was copied in       | Commands above                 |
+| FreeCAD `.FCStd` files (36 MB)              | Large; FreeCAD unavailable to inspect them | `tanmatsu-mechanical` repo     |
+| `tanmatsu.step` / `frontpanel.step` (45 MB) | Large binary CAD                           | idem                           |
+| `production/tanmatsu.zip`                   | Not opened — presumed Gerbers              | `tanmatsu-hardware` repo       |
+| Component datasheets                        | Only product pages cited                   | Links in each component record |
+| Original HTML of web docs                   | Text extracted instead                     | Re-fetch per above             |

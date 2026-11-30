@@ -6,9 +6,9 @@ Snapshot **2026-09-04**.
 
 ### 1. GPIO20 — `usbDetect` or I²C SDA?
 
-| Profile | GPIO20 role |
-|---|---|
-| `XTEINK_X4` | `usbDetect = 20` |
+| Profile                         | GPIO20 role                                                                   |
+| ------------------------------- | ----------------------------------------------------------------------------- |
+| `XTEINK_X4`                     | `usbDetect = 20`                                                              |
 | `XTEINK_X3` (same board family) | `usbDetect = 20` **and** `X3_I2C_SDA = 20` for the BQ27220/DS3231/QMI8658 bus |
 
 The X3 assigns GPIO20 **twice**, to two different functions, in the same SDK.
@@ -28,19 +28,19 @@ firmware date.**
 
 ### 3. Community price vs vendor API
 
-A community post lists *"$69 X4, $79 X3, $99 X4 Pro"*
+A community post lists _"$69 X4, $79 X3, $99 X4 Pro"_
 ([r/XTEINK `1v5gh6x`](https://old.reddit.com/r/XTEINK/comments/1v5gh6x/), 2026-07-24)
 while the vendor API shows the **X3 at $69**, not $79. The X4 figure could not be
 checked because the product is delisted. Community figure not corroborated.
 
 ## Unresolved identities
 
-| Part | What is known | What is missing |
-|---|---|---|
-| **ESP32-C3 variant** | Family-level: a teardown photo captioned *"ESP32-C3 main CPU"* and an independent Chinese BOM saying `ESP32-C3` | **The exact package/suffix has never been read.** With external flash it is likely a bare `ESP32-C3` QFN32, but that is inference. **No part number is asserted anywhere in this record** |
-| **Puya SPI NOR flash** | *"PUYA 128Mbit Flash"* (CN BOM), *"128MBit (16MB) flash for firmware"* (EN teardown) | **No part number.** Puya's 16 MB parts include `P25Q128H`-series; **not asserted** |
-| **Charger IC** | *"类似TP4056的电池管理芯片"* — TP4056-**class** (X3 board) | Actual part; and whether the X4 uses the same |
-| **Panel module** | Controller only | Glass/module part number, supplier |
+| Part                   | What is known                                                                                                   | What is missing                                                                                                                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ESP32-C3 variant**   | Family-level: a teardown photo captioned _"ESP32-C3 main CPU"_ and an independent Chinese BOM saying `ESP32-C3` | **The exact package/suffix has never been read.** With external flash it is likely a bare `ESP32-C3` QFN32, but that is inference. **No part number is asserted anywhere in this record** |
+| **Puya SPI NOR flash** | _"PUYA 128Mbit Flash"_ (CN BOM), _"128MBit (16MB) flash for firmware"_ (EN teardown)                            | **No part number.** Puya's 16 MB parts include `P25Q128H`-series; **not asserted**                                                                                                        |
+| **Charger IC**         | _"类似TP4056的电池管理芯片"_ — TP4056-**class** (X3 board)                                                      | Actual part; and whether the X4 uses the same                                                                                                                                             |
+| **Panel module**       | Controller only                                                                                                 | Glass/module part number, supplier                                                                                                                                                        |
 
 Per the skill's rule, none of these has been promoted from candidate to finding.
 A guessed part number would be worse than "unidentified".
@@ -61,13 +61,13 @@ Not searched.
 
 ## Gaps — firmware
 
-| Item | Status |
-|---|---|
+| Item                              | Status                                                                                                                        |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Stock V5.1.6 / V5.2.13 OTA images | Known to exist as **Git LFS blobs** in `zocs/eink-quick-flasher`; **not fetched** (needs an LFS-aware client). Cheap to close |
-| SPIFFS contents (3.4 MB) | **Not extracted.** Should contain the web file-manager UI |
-| OTA feed | `gotaserver.xteink.com/api/check-update` **not queried** |
-| Payload signing/encryption | Undetermined. `secure_version = 0` means no anti-rollback |
-| The dumped unit's identity | Unknown — which colour, which revision, which stock version |
+| SPIFFS contents (3.4 MB)          | **Not extracted.** Should contain the web file-manager UI                                                                     |
+| OTA feed                          | `gotaserver.xteink.com/api/check-update` **not queried**                                                                      |
+| Payload signing/encryption        | Undetermined. `secure_version = 0` means no anti-rollback                                                                     |
+| The dumped unit's identity        | Unknown — which colour, which revision, which stock version                                                                   |
 
 ## Gaps — measurement
 
@@ -83,18 +83,17 @@ set out to measure power on this board family
 
 The line(s) below, still present above and deliberately unedited, are **refuted**:
 
-> *line 59:* No FCC ID, CE or SRRC record read. No board photo exists to read one from.
->
+> _line 59:_ No FCC ID, CE or SRRC record read. No board photo exists to read one from.
 
 **Xteink is an FCC grantee.** Applicant **Shenzhen Xiaohu Xingtong Technology Co., Ltd.**, grantee code **`2BTR9`**, registered 2025-12-21, holding **five granted Original Equipment authorisations**:
 
-| FCC ID | Granted | Device |
-|---|---|---|
-| `2BTR9-X4L` | 2026-08-13 | XTEINK X4 Light |
-| `2BTR9-X4C` | 2026-07-20 | XTEINK X4 Classic |
-| `2BTR9-X4PRO` | 2026-06-16 | XTEINK X4 Pro |
-| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4 |
-| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3 |
+| FCC ID           | Granted    | Device            |
+| ---------------- | ---------- | ----------------- |
+| `2BTR9-X4L`      | 2026-08-13 | XTEINK X4 Light   |
+| `2BTR9-X4C`      | 2026-07-20 | XTEINK X4 Classic |
+| `2BTR9-X4PRO`    | 2026-06-16 | XTEINK X4 Pro     |
+| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4         |
+| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3         |
 
 The original finding confused **"no mark visible in a product photograph"** with **"no grant exists"**. Those are different claims, and only the first was tested.
 

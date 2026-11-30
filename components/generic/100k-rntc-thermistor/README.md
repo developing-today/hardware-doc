@@ -8,26 +8,26 @@
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[SCH-V]** | Read off sheet 2 rendered to PNG at 200 dpi | `executed-success` for the reading |
-| **[IP]** | Injoinic IP2315 datasheet, held under the [IP2315 record](../../injoinic/ip2315/README.md) | `not-tested` |
-| **[INF]** | Inference, flagged as such | `inferred` |
+| Marker      | Meaning                                                                                    | Status                             |
+| ----------- | ------------------------------------------------------------------------------------------ | ---------------------------------- |
+| **[SCH-V]** | Read off sheet 2 rendered to PNG at 200 dpi                                                | `executed-success` for the reading |
+| **[IP]**    | Injoinic IP2315 datasheet, held under the [IP2315 record](../../injoinic/ip2315/README.md) | `not-tested`                       |
+| **[INF]**   | Inference, flagged as such                                                                 | `inferred`                         |
 
 ---
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Value string on the schematic | **`100K-RNTC`** | **[SCH-V]** |
-| Reference designator | **`R15`**, sheet 2 | **[SCH-V]** |
-| Function | **Negative-temperature-coefficient thermistor**, nominal **100 kΩ at 25 °C** | **[SCH-V]**, **[IP]** |
-| Manufacturer | **unidentified** | — |
-| Part number | **unidentified** | — |
-| **B constant** | **not stated on the schematic**; the IP2315 datasheet's worked example uses **B = 4100** | **[IP]** |
-| Package / case size | **not stated anywhere in the PDF** | — |
-| Tolerance | **not stated** — every other resistor on the sheet is printed `/1%`; this one is not | **[SCH-V]** |
+| Property                      | Value                                                                                    | Evidence              |
+| ----------------------------- | ---------------------------------------------------------------------------------------- | --------------------- |
+| Value string on the schematic | **`100K-RNTC`**                                                                          | **[SCH-V]**           |
+| Reference designator          | **`R15`**, sheet 2                                                                       | **[SCH-V]**           |
+| Function                      | **Negative-temperature-coefficient thermistor**, nominal **100 kΩ at 25 °C**             | **[SCH-V]**, **[IP]** |
+| Manufacturer                  | **unidentified**                                                                         | —                     |
+| Part number                   | **unidentified**                                                                         | —                     |
+| **B constant**                | **not stated on the schematic**; the IP2315 datasheet's worked example uses **B = 4100** | **[IP]**              |
+| Package / case size           | **not stated anywhere in the PDF**                                                       | —                     |
+| Tolerance                     | **not stated** — every other resistor on the sheet is printed `/1%`; this one is not     | **[SCH-V]**           |
 
 ### 1.1 ⚠ `100K-RNTC` is a description, not a part number
 
@@ -80,12 +80,12 @@ IP2315's `LED3`, `ICHGSET` and `NTC` pins:
                  └──────────┴──────┴───────┴──── GND
 ```
 
-| Ref | Value | From | To |
-|---|---|---|---|
-| **`R15`** | **`100K-RNTC`** | **`NTC` (pin 26)** | GND |
-| **`R16`** | **82 kΩ / 1 %** | **`NTC` (pin 26)** — the same node | GND |
-| `R17` | **15 kΩ / 1 %** | `ICHGSET` (pin 27) | GND |
-| `R18` | `NC/1%` | `LED3` (pin 10) | GND — **not fitted** |
+| Ref       | Value           | From                               | To                   |
+| --------- | --------------- | ---------------------------------- | -------------------- |
+| **`R15`** | **`100K-RNTC`** | **`NTC` (pin 26)**                 | GND                  |
+| **`R16`** | **82 kΩ / 1 %** | **`NTC` (pin 26)** — the same node | GND                  |
+| `R17`     | **15 kΩ / 1 %** | `ICHGSET` (pin 27)                 | GND                  |
+| `R18`     | `NC/1%`         | `LED3` (pin 10)                    | GND — **not fitted** |
 
 So **`R15` and `R16` are in parallel from the `NTC` pin to ground.** The IP2315
 biases that pin internally and reads the resulting voltage.
@@ -96,7 +96,7 @@ the band of interest, trading sensitivity at the extremes for a more nearly
 linear response across the charge-permitted window. **[INF]**
 
 **This reproduces the IP2315 datasheet's own worked example verbatim** —
-*"R<sub>NTC</sub> = 100 kΩ @ 25 °C (B = 4100), R2 = 82 kΩ"* **[IP]** — which is
+_"R<sub>NTC</sub> = 100 kΩ @ 25 °C (B = 4100), R2 = 82 kΩ"_ **[IP]** — which is
 strong evidence that M5Stack copied the reference design, and therefore that
 **B = 4100** is the intended constant. It is `inferred`, not read from the
 schematic.
@@ -139,11 +139,11 @@ else" is precisely the region the interlock exists to detect.
 
 Worked illustration, at the trip points that matter:
 
-| B | R at 0 °C | R at 55 °C | R at 60 °C |
-|---:|---:|---:|---:|
-| **3435** | ~330 kΩ | ~23 kΩ | ~20 kΩ |
-| **4100** *(the reference-design value)* | ~380 kΩ | ~20 kΩ | ~17 kΩ |
-| **4250** | ~395 kΩ | ~19 kΩ | ~16 kΩ |
+|                                       B | R at 0 °C | R at 55 °C | R at 60 °C |
+| --------------------------------------: | --------: | ---------: | ---------: |
+|                                **3435** |   ~330 kΩ |     ~23 kΩ |     ~20 kΩ |
+| **4100** _(the reference-design value)_ |   ~380 kΩ |     ~20 kΩ |     ~17 kΩ |
+|                                **4250** |   ~395 kΩ |     ~19 kΩ |     ~16 kΩ |
 
 **[INF]** — computed from the standard Beta relation
 `R(T) = R25 · exp(B · (1/T − 1/298.15))`, not read from any datasheet.
@@ -159,7 +159,7 @@ device.
 - If this board is ever repaired, **use a 100 kΩ NTC with B = 4100** unless the
   real value is established, because that is what the charger's reference design
   assumes.
-- Because both trip points are determined by the *combination* of `R15`, `R16`
+- Because both trip points are determined by the _combination_ of `R15`, `R16`
   and the IP2315's internal thresholds, changing any one of them moves both
   limits.
 
@@ -173,18 +173,18 @@ wording elsewhere in this repository.**
 Several places in the PaperMono record describe the battery as **"NTC-sensed"**
 and place the thermistor **at the battery connector `J2`**:
 
-| Where | Wording |
-|---|---|
-| [`README.md`](../../../devices/m5stack/papermono/README.md) | "Battery \| 1150 mAh Li-ion, **NTC-sensed**" |
+| Where                                                                                                     | Wording                                                                                                    |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [`README.md`](../../../devices/m5stack/papermono/README.md)                                               | "Battery \| 1150 mAh Li-ion, **NTC-sensed**"                                                               |
 | [`features/battery-and-charging.md`](../../../devices/m5stack/papermono/features/battery-and-charging.md) | "battery (**J2**, 1150 mAh **+ 100K NTC**)"; "Cell \| 1150 mAh Li-ion **at `J2`**, `100K-RNTC` thermistor" |
-| [`pinouts-and-buses.md`](../../../devices/m5stack/papermono/pinouts-and-buses.md) | "`J2` … Battery, **with a `100K-RNTC` thermistor**" |
+| [`pinouts-and-buses.md`](../../../devices/m5stack/papermono/pinouts-and-buses.md)                         | "`J2` … Battery, **with a `100K-RNTC` thermistor**"                                                        |
 
 **The schematic does not support the thermistor being in the battery pack.**
 
-| Claim | Evidence **[SCH-V]** |
-|---|---|
-| **`J2` has two pins only** | Rendered at 200 dpi, `J2` is a 2-contact symbol: pin 2 → `VBAT_L0`, pin 1 → GND, with `CON2_SMD` printed beneath as the footprint name and `C13` = 22 µF/10 V across it. **There is no third contact and no thermistor pin** |
-| **`R15` is a mainboard part** | It carries a designator in sheet 2's `R` series, is placed beside the IP2315, and connects `NTC` (pin 26) to GND in parallel with `R16` (§2.1) |
+| Claim                         | Evidence **[SCH-V]**                                                                                                                                                                                                         |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`J2` has two pins only**    | Rendered at 200 dpi, `J2` is a 2-contact symbol: pin 2 → `VBAT_L0`, pin 1 → GND, with `CON2_SMD` printed beneath as the footprint name and `C13` = 22 µF/10 V across it. **There is no third contact and no thermistor pin** |
+| **`R15` is a mainboard part** | It carries a designator in sheet 2's `R` series, is placed beside the IP2315, and connects `NTC` (pin 26) to GND in parallel with `R16` (§2.1)                                                                               |
 
 So the arrangement is **a 100 kΩ NTC soldered to the mainboard on the charger's
 `NTC` pin** — not a thermistor inside the cell reaching the board through the
@@ -206,9 +206,9 @@ coupled to it — that is a common and legitimate design when a pack has no NTC,
 and nothing in a schematic can show it. **A board photograph or a thermal
 measurement would settle it, and neither was available.**
 
-**Suggested reading of the existing wording**, pending that: *"the charger has
-NTC-based temperature qualification"* — which is true — rather than *"the battery
-pack contains a thermistor"* — which this evidence does not support. Date
+**Suggested reading of the existing wording**, pending that: _"the charger has
+NTC-based temperature qualification"_ — which is true — rather than _"the battery
+pack contains a thermistor"_ — which this evidence does not support. Date
 2026-09-01. Per the
 [conflict protocol](../../../.agents/skills/hardware-device-research/SKILL.md),
 the other records are **not** edited by this pass; they are linked and the
@@ -222,12 +222,12 @@ and the
 
 ## 5. Substitution
 
-| Requirement | Value |
-|---|---|
-| R at 25 °C | **100 kΩ** |
-| **B constant** | **4100** (the IP2315 reference-design value) — §3 |
-| Tolerance | unstated on the schematic; ±1 % B-tolerance parts are standard for charger sensing |
-| Package | unstated; 0402 or 0603 chip NTC is the norm |
+| Requirement    | Value                                                                              |
+| -------------- | ---------------------------------------------------------------------------------- |
+| R at 25 °C     | **100 kΩ**                                                                         |
+| **B constant** | **4100** (the IP2315 reference-design value) — §3                                  |
+| Tolerance      | unstated on the schematic; ±1 % B-tolerance parts are standard for charger sensing |
+| Package        | unstated; 0402 or 0603 chip NTC is the norm                                        |
 
 Widely available equivalents: Murata `NCP15XH103F03RC` (B = 3380 — **wrong B**),
 `NCP15WB473` (47 kΩ), Vishay `NTCS0402E3104FXT` (100 kΩ, B = 4100 — **matches**),
@@ -276,17 +276,17 @@ measurement (§1.1), not a catalogue query.
 ## Related pages
 
 - [Injoinic IP2315](../../injoinic/ip2315/README.md) — **the charger that reads this thermistor**, and whose `R17`/`R18` question §2.3 answers
-- [1150 mAh Li-ion cell](../papermono-1150mah-liion-cell/README.md) — what is *not* being measured (§4)
+- [1150 mAh Li-ion cell](../papermono-1150mah-liion-cell/README.md) — what is _not_ being measured (§4)
 - [PaperMono battery and charging feature guide](../../../devices/m5stack/papermono/features/battery-and-charging.md)
 - [PaperMono bill of materials §11](../../../devices/m5stack/papermono/bill-of-materials.md#11--conflict-raised-by-this-pass--the-ntc-does-not-measure-the-cell)
 - [PaperMono power architecture](../../../devices/m5stack/papermono/power-architecture.md)
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|
-| S1 | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack | primary | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | V0.6.2, 6 sheets | `R15` = `100K-RNTC` on IP2315 pin 26; `R16` = 82 kΩ in parallel; **`R17` = 15 kΩ on `ICHGSET`, `R18` = `NC` on `LED3`**; **`J2` is 2-pin**; the `充电电流 0.5C` annotation | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
-| D1 | IP2315 datasheet | Injoinic | primary | see the [IP2315 record](../../injoinic/ip2315/README.md#manufacturer) | 2026-09-01 | V1.0 (cn), 16 pp | the `R_NTC = 100 kΩ @ 25 °C (B = 4100), R2 = 82 kΩ` worked example; the ~0–55 °C charge window; the `ICHGSET` value table | `../../injoinic/ip2315/artifacts/` |
+| ID  | Title                               | Publisher | Class   | URL                                                                   | Retrieved  | Version          | Establishes                                                                                                                                                                | Local path                                                                                 |
+| --- | ----------------------------------- | --------- | ------- | --------------------------------------------------------------------- | ---------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| S1  | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack   | primary | <https://docs.m5stack.com/en/core/PaperMono>                          | 2026-09-01 | V0.6.2, 6 sheets | `R15` = `100K-RNTC` on IP2315 pin 26; `R16` = 82 kΩ in parallel; **`R17` = 15 kΩ on `ICHGSET`, `R18` = `NC` on `LED3`**; **`J2` is 2-pin**; the `充电电流 0.5C` annotation | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
+| D1  | IP2315 datasheet                    | Injoinic  | primary | see the [IP2315 record](../../injoinic/ip2315/README.md#manufacturer) | 2026-09-01 | V1.0 (cn), 16 pp | the `R_NTC = 100 kΩ @ 25 °C (B = 4100), R2 = 82 kΩ` worked example; the ~0–55 °C charge window; the `ICHGSET` value table                                                  | `../../injoinic/ip2315/artifacts/`                                                         |
 
 **Local artifacts** — **none.** The part is unidentified (§1.1); there is no
 document to hold. The circuit evidence lives in the schematic, which is held under

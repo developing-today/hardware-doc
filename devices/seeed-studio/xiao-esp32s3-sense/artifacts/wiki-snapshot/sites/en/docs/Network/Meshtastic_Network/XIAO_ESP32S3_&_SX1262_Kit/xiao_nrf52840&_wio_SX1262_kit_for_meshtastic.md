@@ -8,11 +8,10 @@ sku: 102010710
 last_update:
   date: 12/11/2025
   author: Michelle Huang
-createdAt: '2025-03-13'
-updatedAt: '2026-07-31'
+createdAt: "2025-03-13"
+updatedAt: "2026-07-31"
 url: https://wiki.seeedstudio.com/xiao_nrf52840&_wio_SX1262_kit_for_meshtastic/
 ---
-
 
 <p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/3/-/3-102010710-nrf52840_wio-sx1262-kit_1.jpg" alt="pir" width={800} height="auto" /></p>
 
@@ -37,15 +36,15 @@ This kit combines the XIAO nRF52840 and Wio-SX1262, supporting BLE5.0, Thread, Z
 
 ### Specification
 
-| **Product** | **Specifications** |
-| :- | :- |
-| [XIAO nRF52840](https://www.seeedstudio.com/Seeed-XIAO-BLE-nRF52840-p-5201.html) | **MCU:** Nordic nRF52840  <br /> **Core:** ARM® Cortex®-M4 with FPU, up to 64 MHz |
-| [Wio-SX1262](https://www.seeedstudio.com/Wio-SX1262-for-XIAO-p-6379.html) | **LoRa Module:** Semtech SX1262  <br /> **Frequency:** 862&#126;930MHz |
-| **Wireless** | Bluetooth 5.0 / NFC |
-| **Interface** | **XIAO nRF52840:**  <br /> - 1x UART, 1x I²C, 1x SPI (connects to SX1262)  <br /> - 1x NFC, 1x SWD, 11x GPIO (PWM)  <br /> - 6x ADC  <br /> **Wio-SX1262:**  <br />  - 1x SPI (connects to XIAO nRF52840) |
-| **Power** | **Input Voltage:**  <br /> - Type-C: 5V  <br /> - Battery (BAT): 4.2V  <br /> **Battery Charging Current:** 50mA / 100mA  <br /> **Standby Power Consumption:** &lt;5µA |
-| **Operating Temperature** | -40°C &#126; 65°C |
-| **Dimensions** | 21 x 17.8mm |
+| **Product**                                                                      | **Specifications**                                                                                                                                                                                  |
+| :------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [XIAO nRF52840](https://www.seeedstudio.com/Seeed-XIAO-BLE-nRF52840-p-5201.html) | **MCU:** Nordic nRF52840 <br /> **Core:** ARM® Cortex®-M4 with FPU, up to 64 MHz                                                                                                                  |
+| [Wio-SX1262](https://www.seeedstudio.com/Wio-SX1262-for-XIAO-p-6379.html)        | **LoRa Module:** Semtech SX1262 <br /> **Frequency:** 862&#126;930MHz                                                                                                                               |
+| **Wireless**                                                                     | Bluetooth 5.0 / NFC                                                                                                                                                                                 |
+| **Interface**                                                                    | **XIAO nRF52840:** <br /> - 1x UART, 1x I²C, 1x SPI (connects to SX1262) <br /> - 1x NFC, 1x SWD, 11x GPIO (PWM) <br /> - 6x ADC <br /> **Wio-SX1262:** <br /> - 1x SPI (connects to XIAO nRF52840) |
+| **Power**                                                                        | **Input Voltage:** <br /> - Type-C: 5V <br /> - Battery (BAT): 4.2V <br /> **Battery Charging Current:** 50mA / 100mA <br /> **Standby Power Consumption:** &lt;5µA                                 |
+| **Operating Temperature**                                                        | -40°C &#126; 65°C                                                                                                                                                                                   |
+| **Dimensions**                                                                   | 21 x 17.8mm                                                                                                                                                                                         |
 
 ### Pinout
 
@@ -140,11 +139,11 @@ In order to start communicating over the mesh, you must set your region. This se
 
 **Region List**
 
-|**Region Code**|**Description**|**Frequency Range (MHz)**|**Duty Cycle (%)**|**Power Limit (dBm)**|
-| :-: | :-: | :-: | :-: | :-: |
-|UNSET|Unset|N/A|N/A|N/A|
-|US|United States|902.0 - 928.0|100|30|
-|EU_868|European Union 868MHz|869.4 - 869.65|10|27|
+| **Region Code** |    **Description**    | **Frequency Range (MHz)** | **Duty Cycle (%)** | **Power Limit (dBm)** |
+| :-------------: | :-------------------: | :-----------------------: | :----------------: | :-------------------: |
+|      UNSET      |         Unset         |            N/A            |        N/A         |          N/A          |
+|       US        |     United States     |       902.0 - 928.0       |        100         |          30           |
+|     EU_868      | European Union 868MHz |      869.4 - 869.65       |         10         |          27           |
 
 Refer to [LoRa Region by Country](https://meshtastic.org/docs/configuration/region-by-country/) for a more comprehensive list.
 
@@ -160,11 +159,12 @@ Connect a [L76K GNSS Module](https://www.seeedstudio.com/L76K-GNSS-Module-for-Se
 
 <p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/media/wysiwyg/upload/image_102010710.gif" alt="pir" width={600} height="auto" /></p>
 
-
 ### The Compatible SX-1262
+
 [Click here](https://www.seeedstudio.com/Wio-SX1262-Wireless-Module-p-5981.html) to get the separately-selling SX1262.
 
 ## Resource
+
 ### File Resources
 
 - **[PDF]** [Xiao Reference Design](https://files.seeedstudio.com/wiki/XIAO/XIAO-Reference-Design.pdf)
@@ -179,8 +179,7 @@ Connect a [L76K GNSS Module](https://www.seeedstudio.com/L76K-GNSS-Module-for-Se
 - **[XLSX]** [Seeed Studio XIAO nRF52840 pinout sheet](https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO-nRF52840-pinout_sheet.xlsx)
 - 🔗 **[Kicad]** [Seeed Studio XIAO nRF52840 FootPrint](https://github.com/Seeed-Studio/OPL_Kicad_Library/tree/master/Seeed%20Studio%20XIAO%20Series%20Library)
 - **[PDF]** [The Schematic Diagram of the SX1262 compatible with Xiao nRF52840](https://files.seeedstudio.com/products/113010003/Wio-SX1262%20for%20XIAO%20V1.0.pdf)
-- **[PDF]** [Wio SX-1262 Module Datasheet](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_Module_Datasheet.pdf
-)
+- **[PDF]** [Wio SX-1262 Module Datasheet](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_Module_Datasheet.pdf)
 
 ### Course Resources
 

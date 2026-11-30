@@ -4,16 +4,17 @@ Snapshot **2026-09-04**.
 
 ## Conflict 1 — the RTC part. Three sources, three answers.
 
-| Source | Class | Claim |
-|---|---|---|
-| FreeInk SDK `BoardConfig.h:915` | firmware, driven in production | **`RtcType::Ds3231`** at **0x68** |
-| Imgur teardown, image 13 caption | firsthand photograph of the marking | **"DS1307 RTC"** |
-| `sunwoods/Xteink-X3` BOM | firsthand teardown, Chinese | **"DS系列RTC时钟芯片"** — *DS-series*, deliberately unnarrowed |
+| Source                           | Class                               | Claim                                                          |
+| -------------------------------- | ----------------------------------- | -------------------------------------------------------------- |
+| FreeInk SDK `BoardConfig.h:915`  | firmware, driven in production      | **`RtcType::Ds3231`** at **0x68**                              |
+| Imgur teardown, image 13 caption | firsthand photograph of the marking | **"DS1307 RTC"**                                               |
+| `sunwoods/Xteink-X3` BOM         | firsthand teardown, Chinese         | **"DS系列RTC时钟芯片"** — _DS-series_, deliberately unnarrowed |
 
 **All three are consistent with I²C address 0x68**, which both the DS1307 and the
 DS3231 use — so the address does not discriminate.
 
 **Why this is not trivially resolved:**
+
 - The DS1307 and DS3231 have **different register maps beyond the timekeeping
   bytes** and different supply requirements (the DS1307 is nominally a 5 V part;
   the DS3231 has an integrated TCXO). Getting it wrong affects accuracy and any
@@ -36,9 +37,9 @@ DS1307 does not have.
 
 ## Conflict 2 — GPIO0 and GPIO20 are each assigned twice
 
-| Pin | Assignment A | Assignment B |
-|---:|---|---|
-| **0** | `batteryAdc = 0` | `X3_I2C_SCL = 0` |
+|    Pin | Assignment A     | Assignment B      |
+| -----: | ---------------- | ----------------- |
+|  **0** | `batteryAdc = 0` | `X3_I2C_SCL = 0`  |
 | **20** | `usbDetect = 20` | `X3_I2C_SDA = 20` |
 
 Same SDK, same commit. Both pairs cannot be live.
@@ -53,8 +54,8 @@ not been read.** This is the cheapest unresolved question in the whole subject.
 
 ## Conflict 3 — the vendor's product page describes features the device lacks
 
-The `xteink.com` X3 listing claims *"adjustable warm light settings"* and
-*"Cloud sync"*. **The X3 has no frontlight** — `NO_FRONTLIGHT` in the board
+The `xteink.com` X3 listing claims _"adjustable warm light settings"_ and
+_"Cloud sync"_. **The X3 has no frontlight** — `NO_FRONTLIGHT` in the board
 profile, no frontlight in either teardown, and the X4 Pro is the only Xteink with
 one. The copy is AI/SEO boilerplate.
 
@@ -69,14 +70,14 @@ cut, or an error. Not resolved.
 
 ## Unresolved identities
 
-| Part | Known | Missing |
-|---|---|---|
-| **ESP32-C3 variant** | Family only, from two teardowns | Exact package/suffix. **No part number asserted** |
-| **Puya flash** | *"PUYA 128Mbit"* | Part number |
-| **Charger IC** | *"TP4056-class"* | Actual part |
-| **NFC tag IC** | *"ISO/IEC 14443A tag"* | Part, and **what it is for** |
-| **Panel module** | Controller only (UC8253 / UC8279d) | Module/glass part number, supplier |
-| **Battery cell** | **650 mAh**, connectorised | Cell part/format |
+| Part                 | Known                              | Missing                                           |
+| -------------------- | ---------------------------------- | ------------------------------------------------- |
+| **ESP32-C3 variant** | Family only, from two teardowns    | Exact package/suffix. **No part number asserted** |
+| **Puya flash**       | _"PUYA 128Mbit"_                   | Part number                                       |
+| **Charger IC**       | _"TP4056-class"_                   | Actual part                                       |
+| **NFC tag IC**       | _"ISO/IEC 14443A tag"_             | Part, and **what it is for**                      |
+| **Panel module**     | Controller only (UC8253 / UC8279d) | Module/glass part number, supplier                |
+| **Battery cell**     | **650 mAh**, connectorised         | Cell part/format                                  |
 
 ## The NFC tag — the largest open question about this device
 
@@ -92,12 +93,12 @@ Not a single English-language source discusses it. See [`features/nfc.md`](featu
 
 ## Gaps — firmware
 
-| Item | Status |
-|---|---|
-| Stock X3 images V1.0.7 / V5.2.13 (CN+EN, full **and** OTA) | Exist as **Git LFS blobs** in `zocs/eink-quick-flasher`; **not fetched** |
-| An X3 flash dump | **Not obtained.** Only the X4's was |
-| SPIFFS contents | Not extracted |
-| **UC8279d variant** | *"Pending hardware validation — no UC8279 X3 unit has been on the bench yet"* |
+| Item                                                       | Status                                                                        |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Stock X3 images V1.0.7 / V5.2.13 (CN+EN, full **and** OTA) | Exist as **Git LFS blobs** in `zocs/eink-quick-flasher`; **not fetched**      |
+| An X3 flash dump                                           | **Not obtained.** Only the X4's was                                           |
+| SPIFFS contents                                            | Not extracted                                                                 |
+| **UC8279d variant**                                        | _"Pending hardware validation — no UC8279 X3 unit has been on the bench yet"_ |
 
 ## Gaps — measurement
 
@@ -116,18 +117,17 @@ off the PCB silkscreen** — an unexplored, cheap avenue.
 
 The line(s) below, still present above and deliberately unedited, are **refuted**:
 
-> *line 109:* No FCC ID, CE or SRRC record read. **Board photographs now exist in this
->
+> _line 109:_ No FCC ID, CE or SRRC record read. \*\*Board photographs now exist in this
 
 **Xteink is an FCC grantee.** Applicant **Shenzhen Xiaohu Xingtong Technology Co., Ltd.**, grantee code **`2BTR9`**, registered 2025-12-21, holding **five granted Original Equipment authorisations**:
 
-| FCC ID | Granted | Device |
-|---|---|---|
-| `2BTR9-X4L` | 2026-08-13 | XTEINK X4 Light |
-| `2BTR9-X4C` | 2026-07-20 | XTEINK X4 Classic |
-| `2BTR9-X4PRO` | 2026-06-16 | XTEINK X4 Pro |
-| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4 |
-| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3 |
+| FCC ID           | Granted    | Device            |
+| ---------------- | ---------- | ----------------- |
+| `2BTR9-X4L`      | 2026-08-13 | XTEINK X4 Light   |
+| `2BTR9-X4C`      | 2026-07-20 | XTEINK X4 Classic |
+| `2BTR9-X4PRO`    | 2026-06-16 | XTEINK X4 Pro     |
+| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4         |
+| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3         |
 
 The original finding confused **"no mark visible in a product photograph"** with **"no grant exists"**. Those are different claims, and only the first was tested.
 

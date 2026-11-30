@@ -12,14 +12,14 @@ flash_layout/index
 
 ## Device drivers
 
-The invisible though crucial part of all software running on Tanmatsu. These ESP-IDF components provide  the building blocks for interfacing with the hardware on the Tanmatsu mainboard.
+The invisible though crucial part of all software running on Tanmatsu. These ESP-IDF components provide the building blocks for interfacing with the hardware on the Tanmatsu mainboard.
 
-| Component                     | Status                 | Repository                                                                                                              |
-|-------------------------------|------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| MIPI DSI display              | Published              | [esp32-component-mipi-dsi-abstraction](https://github.com/Nicolai-Electronics/esp32-component-mipi-dsi-abstraction)     |
-| Coprocessor                   | In progress            | [esp32-component-tanmatsu-coprocessor](https://github.com/Nicolai-Electronics/esp32-component-tanmatsu-coprocessor)     |
-| ES8156 audio DAC              | Published              | [esp32-component-es8156](https://github.com/Nicolai-Electronics/esp32-component-es8156)                                 |
-| BMI270 IMU                    | In progress            | [esp32-component-bmi270](https://github.com/Nicolai-Electronics/esp32-component-bmi270)                                 |
+| Component        | Status      | Repository                                                                                                          |
+| ---------------- | ----------- | ------------------------------------------------------------------------------------------------------------------- |
+| MIPI DSI display | Published   | [esp32-component-mipi-dsi-abstraction](https://github.com/Nicolai-Electronics/esp32-component-mipi-dsi-abstraction) |
+| Coprocessor      | In progress | [esp32-component-tanmatsu-coprocessor](https://github.com/Nicolai-Electronics/esp32-component-tanmatsu-coprocessor) |
+| ES8156 audio DAC | Published   | [esp32-component-es8156](https://github.com/Nicolai-Electronics/esp32-component-es8156)                             |
+| BMI270 IMU       | In progress | [esp32-component-bmi270](https://github.com/Nicolai-Electronics/esp32-component-bmi270)                             |
 
 ### MIPI DSI display
 
@@ -41,10 +41,10 @@ This driver component wraps the Bosch SDK for the BMI270 IMU, implementing commu
 
 These components are as invisible during normal use as they are useful when you need them. To do initial hardware bringup and to update the firmware of the coprocessor and the radio Tanmatsu needs a way to reprogram these chips from the ESP32-P4 application processor.
 
-| Component                     | Status                 | Repository                                                                                                              |
-|-------------------------------|------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| RVSWD for CH32V203            | Published              | [esp32-component-rvswd](https://github.com/Nicolai-Electronics/esp32-component-rvswd)                                   |
-| ESPTOOL² for ESP32-C6         | Proof of concept       |                                                                                                                         |
+| Component             | Status           | Repository                                                                            |
+| --------------------- | ---------------- | ------------------------------------------------------------------------------------- |
+| RVSWD for CH32V203    | Published        | [esp32-component-rvswd](https://github.com/Nicolai-Electronics/esp32-component-rvswd) |
+| ESPTOOL² for ESP32-C6 | Proof of concept |                                                                                       |
 
 ### Tools
 
@@ -54,8 +54,8 @@ AppFS allows for dynamically installing and running ESP32 firmware from a specia
 
 The LVGL BSP interface is a component providing the glue needed to use the LVGL graphics stack component provided by Espressif with the BSP component, mapping the keyboard buttons and correctly configuring the display and display rotation.
 
-| Component                     | Status                 | Repository                                                                                                              |
-|-------------------------------|------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| BSP                           | In progress            | [esp32-component-badge-bsp](https://github.com/badgeteam/esp32-component-badge-bsp)                                     |
-| {doc}`/software/appfs/index`  | Published              | [esp32-component-appfs](https://github.com/badgeteam/esp32-component-appfs)                                             |
-| LVGL BSP interface            | In progress            |                                                                                                                         |
+| Component                    | Status      | Repository                                                                          |
+| ---------------------------- | ----------- | ----------------------------------------------------------------------------------- |
+| BSP                          | In progress | [esp32-component-badge-bsp](https://github.com/badgeteam/esp32-component-badge-bsp) |
+| {doc}`/software/appfs/index` | Published   | [esp32-component-appfs](https://github.com/badgeteam/esp32-component-appfs)         |
+| LVGL BSP interface           | In progress |                                                                                     |

@@ -1,7 +1,7 @@
 # LilyGO T-Display-S3 AMOLED 1.43″ / 1.75″ (round)
 
 > Sold on the same store page as the [1.64″](../t-display-s3-amoled-1-64/README.md)
-> (handle `t-display-s3-amoled-1-64`, title *T-Display S3 AMOLED (DS)*).
+> (handle `t-display-s3-amoled-1-64`, title _T-Display S3 AMOLED (DS)_).
 > SKUs `H741` 1.43″ **USD 23.99**, `H741-01` 1.75″ **USD 27.86**, `H741-02` 1.75″ half-circle
 > convex mirror **USD 30.25**. In stock 2026-09-07.
 >
@@ -25,11 +25,11 @@
 #endif
 ```
 
-| Build symbol | Panel | Display driver | Touch |
-|---|---|---|---|
-| `DO0143FMST10` | 1.43″ round | **CO5300** (Chipone) | **FT3168** (FocalTech) |
-| `DO0143FAT01` / `DO0143FMST02` | 1.43″ round | **SH8601** (Shenghe Microelectronics) | **FT3168** |
-| `H0175Y003AM` | 1.75″ round | **CO5300** | **CST9217** (Hynitron) |
+| Build symbol                   | Panel       | Display driver                        | Touch                  |
+| ------------------------------ | ----------- | ------------------------------------- | ---------------------- |
+| `DO0143FMST10`                 | 1.43″ round | **CO5300** (Chipone)                  | **FT3168** (FocalTech) |
+| `DO0143FAT01` / `DO0143FMST02` | 1.43″ round | **SH8601** (Shenghe Microelectronics) | **FT3168**             |
+| `H0175Y003AM`                  | 1.75″ round | **CO5300**                            | **CST9217** (Hynitron) |
 
 **Two different display controllers and two different touch controllers ship under one product
 page.** This is the sharpest example of LilyGO's revision culture in the whole family.
@@ -38,27 +38,27 @@ page.** This is the sharpest example of LilyGO's revision culture in the whole f
 
 Verbatim from the same file @ `87aabe8`:
 
-| Signal | GPIO |
-|---|---|
-| `LCD_SDIO0..3` | 11, 13, 14, 15 |
-| `LCD_SCLK` | 12 |
-| `LCD_CS` | 10 |
-| `LCD_RST` | 17 |
-| `LCD_EN` | 16 |
-| `IIC_SDA` / `IIC_SCL` | 7 / 6 |
-| `TP_INT` | 9 |
-| `PCF8563_INT` | **9** — **the same pin as `TP_INT`** |
-| `BATTERY_VOLTAGE_ADC_DATA` | 4 |
-| `SD_CS` / `MOSI` / `MISO` / `SCLK` | 38 / 39 / 40 / 41 |
+| Signal                             | GPIO                                 |
+| ---------------------------------- | ------------------------------------ |
+| `LCD_SDIO0..3`                     | 11, 13, 14, 15                       |
+| `LCD_SCLK`                         | 12                                   |
+| `LCD_CS`                           | 10                                   |
+| `LCD_RST`                          | 17                                   |
+| `LCD_EN`                           | 16                                   |
+| `IIC_SDA` / `IIC_SCL`              | 7 / 6                                |
+| `TP_INT`                           | 9                                    |
+| `PCF8563_INT`                      | **9** — **the same pin as `TP_INT`** |
+| `BATTERY_VOLTAGE_ADC_DATA`         | 4                                    |
+| `SD_CS` / `MOSI` / `MISO` / `SCLK` | 38 / 39 / 40 / 41                    |
 
 **`TP_INT` and `PCF8563_INT` are both GPIO9.** Either the two interrupts are wire-ORed (likely,
 both being open-drain) or one define is wrong. **Not resolved** — no schematic is published.
 
 ## Resolution conflict
 
-| Source | Value |
-|---|---|
-| repo README | **466 × 466** |
+| Source                     | Value                              |
+| -------------------------- | ---------------------------------- |
+| repo README                | **466 × 466**                      |
 | `pin_config.h` @ `87aabe8` | `LCD_WIDTH 473` / `LCD_HEIGHT 467` |
 
 Both for both panel sizes. The likely reading is that 473 × 467 is the CO5300/SH8601
@@ -67,14 +67,14 @@ family conflict [F4](../t-display-s3-shared/README.md#4-family-level-conflicts).
 
 ## Chips
 
-| Function | Part | Component record |
-|---|---|---|
-| SoC | ESP32-S3R8, 16 MB flash, 8 MB OPI PSRAM | [`espressif/esp32-s3r8`](../../../components/espressif/esp32-s3r8/README.md) |
-| Display | **CO5300** or **SH8601** | [`chipone/co5300`](../../../components/chipone/co5300/README.md) · [`shenghe-microelectronics/sh8601z`](../../../components/shenghe-microelectronics/sh8601z/README.md) |
-| Touch | **FT3168** or **CST9217** | [`focaltech/ft3168`](../../../components/focaltech/ft3168/README.md) · CST9217 *(record pending)* |
-| PMIC | **SY6970** | [`silergy/sy6970`](../../../components/silergy/sy6970/README.md) |
-| RTC | **PCF8563** | [`nxp/pcf8563`](../../../components/nxp/pcf8563/README.md) |
-| microSD | on-board, SPI | [`generic/micro-sd-sdmmc`](../../../components/generic/micro-sd-sdmmc/README.md) |
+| Function | Part                                    | Component record                                                                                                                                                        |
+| -------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC      | ESP32-S3R8, 16 MB flash, 8 MB OPI PSRAM | [`espressif/esp32-s3r8`](../../../components/espressif/esp32-s3r8/README.md)                                                                                            |
+| Display  | **CO5300** or **SH8601**                | [`chipone/co5300`](../../../components/chipone/co5300/README.md) · [`shenghe-microelectronics/sh8601z`](../../../components/shenghe-microelectronics/sh8601z/README.md) |
+| Touch    | **FT3168** or **CST9217**               | [`focaltech/ft3168`](../../../components/focaltech/ft3168/README.md) · CST9217 _(record pending)_                                                                       |
+| PMIC     | **SY6970**                              | [`silergy/sy6970`](../../../components/silergy/sy6970/README.md)                                                                                                        |
+| RTC      | **PCF8563**                             | [`nxp/pcf8563`](../../../components/nxp/pcf8563/README.md)                                                                                                              |
+| microSD  | on-board, SPI                           | [`generic/micro-sd-sdmmc`](../../../components/generic/micro-sd-sdmmc/README.md)                                                                                        |
 
 Examples confirm each: `FT3168`, `SY6970`, `SY6970_OTG`, `PCF8563`, `PCF8563_Scheduled_INT`,
 `PCF8563_Timer_INT`, `Deep_Sleep_PCF8563_Scheduled_Wake_Up`, `Deep_Sleep_PCF8563_Timer_Wake_Up`,
@@ -98,12 +98,12 @@ supports both interfaces and LilyGO wires QSPI.
 
 ## Sources
 
-| ID | Source | Class | Retrieved |
-|---|---|---|---|
-| R1 | repo README.md @ `87aabe8` | primary | 2026-09-07 |
-| R2 | `components/private_library/pin_config.h` @ `87aabe8` | primary | 2026-09-07 |
-| R3 | `information/*.pdf` tree listing @ `87aabe8` | primary | 2026-09-07 |
-| R4 | LilyGO store feed | primary | 2026-09-07 |
+| ID  | Source                                                | Class   | Retrieved  |
+| --- | ----------------------------------------------------- | ------- | ---------- |
+| R1  | repo README.md @ `87aabe8`                            | primary | 2026-09-07 |
+| R2  | `components/private_library/pin_config.h` @ `87aabe8` | primary | 2026-09-07 |
+| R3  | `information/*.pdf` tree listing @ `87aabe8`          | primary | 2026-09-07 |
+| R4  | LilyGO store feed                                     | primary | 2026-09-07 |
 
 ## Gaps
 

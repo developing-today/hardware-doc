@@ -12,12 +12,12 @@ The backlight driver of the **LilyGO T-Display-S3**, designator `U4`.
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part marking on the schematic | **`AW9364DNR`** | designator/part string `EP 9 U4 AW9364DNR LEDK1 LEDK2 LEDK3 LEDK4` recovered from `T_Display_S3.pdf` @ `ec889e7` |
-| Package pins visible | `EP` (exposed pad), plus `LEDK1`–`LEDK4` — **four LED cathode channels** | same |
-| Datasheet | **not retrieved.** Awinic does not publish AW9364 on an open portal, and LilyGO does not mirror it | — |
-| Local artifact | **none** | — |
+| Property                      | Value                                                                                              | Evidence                                                                                                         |
+| ----------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Part marking on the schematic | **`AW9364DNR`**                                                                                    | designator/part string `EP 9 U4 AW9364DNR LEDK1 LEDK2 LEDK3 LEDK4` recovered from `T_Display_S3.pdf` @ `ec889e7` |
+| Package pins visible          | `EP` (exposed pad), plus `LEDK1`–`LEDK4` — **four LED cathode channels**                           | same                                                                                                             |
+| Datasheet                     | **not retrieved.** Awinic does not publish AW9364 on an open portal, and LilyGO does not mirror it | —                                                                                                                |
+| Local artifact                | **none**                                                                                           | —                                                                                                                |
 
 > **This record is built from a schematic part string and general knowledge of the AW936x
 > family, not from a datasheet.** That is stated up front because it is unusual for this
@@ -35,10 +35,10 @@ The AW936x family accepts brightness in two ways:
 
 1. **Enable/PWM.** Hold the control pin high for on; PWM it for crude dimming. This is what
    every LilyGO example and every community sketch does — `ledcAttach(38, …); ledcWrite(38, d)`.
-2. **One-wire pulse count.** Pull the pin low and back high *N* times within a timeout window
+2. **One-wire pulse count.** Pull the pin low and back high _N_ times within a timeout window
    to select one of 16 brightness steps, then hold high. The chip counts edges.
 
-**These two mechanisms interact.** A PWM waveform *is* a pulse train, so at some frequencies
+**These two mechanisms interact.** A PWM waveform _is_ a pulse train, so at some frequencies
 and duties the driver can interpret PWM edges as brightness commands. The practical symptom is
 brightness that steps rather than ramps, or that changes when the PWM frequency changes.
 
@@ -76,6 +76,7 @@ PWM duty at two PWM frequencies.
 ## 6. Used by
 
 ### LilyGO T-Display-S3 / T-Display-S3 Touch
+
 → [`devices/lilygo/t-display-s3`](../../../devices/lilygo/t-display-s3/README.md)
 
 Designator `U4`. Drives the 1.9″ panel's backlight from **GPIO38** (`PIN_LCD_BL`,

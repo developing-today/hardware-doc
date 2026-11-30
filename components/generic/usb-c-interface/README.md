@@ -3,7 +3,7 @@
 - **Category:** USB-C power and data interface
 - **Reference designator on this board:** **none.** ⚠ **No USB Type-C receptacle symbol appears anywhere in the five published schematic sheets**
 - **Owning MCU:** **both, alternately** — which one you reach depends on which way round the plug is inserted
-- **Research status:** the *behaviour* is confirmed by the vendor and corroborated by the presence of two independent USB endpoints. The *topology* is entirely unresolved
+- **Research status:** the _behaviour_ is confirmed by the vendor and corroborated by the presence of two independent USB endpoints. The _topology_ is entirely unresolved
 - **Retrieved:** 2026-08-21; both USB pairs traced to their endpoints and `CN1` pinout resolved 2026-08-23
 
 ## Evidence labelling
@@ -16,10 +16,10 @@
 
 **This board has one USB-C receptacle but two USB endpoints behind it. Which one you talk to depends on which way round you insert the plug.** Rotate the plug 180° to reach the other processor.
 
-| Plug orientation | You reach | Appears as |
-|---|---|---|
-| One way | **ESP32-S3** via its **native USB** peripheral (GPIO19/GPIO20) | USB CDC-ACM, plus USB-JTAG and DFU |
-| The other way | **ESP32-U4WDH** via the **USB-UART bridge `U10`** | A USB-serial port |
+| Plug orientation | You reach                                                      | Appears as                         |
+| ---------------- | -------------------------------------------------------------- | ---------------------------------- |
+| One way          | **ESP32-S3** via its **native USB** peripheral (GPIO19/GPIO20) | USB CDC-ACM, plus USB-JTAG and DFU |
+| The other way    | **ESP32-U4WDH** via the **USB-UART bridge `U10`**              | A USB-serial port                  |
 
 This is documented product behaviour, stated by Waveshare in its own FAQ **[WEB]**, and it is **by far the most common cause of "no serial port appeared" and "esptool says the wrong chip"** on this board.
 
@@ -37,13 +37,13 @@ All five sheets were searched **[SCH]**. There is:
 - **No VBUS protection, no TVS array, no polyfuse**
 - **No analogue multiplexer, no orientation-detection logic, no USB switch IC**
 
-What the schematic *does* show is where the two USB pairs go **[SCH]**:
+What the schematic _does_ show is where the two USB pairs go **[SCH]**:
 
-| Net | Endpoint | Sheet |
-|---|---|---|
-| `USB_DP` / `USB_DN` | **ESP32-S3** GPIO20 / GPIO19 | 2 |
-| `USB_ESP32_DP` / `USB_ESP32_DN` | **Bridge `U10`** pins 1 / 2 | 3 |
-| **All four** | **`CN1`** pins 4, 3, 5, 6 | 1 |
+| Net                             | Endpoint                     | Sheet |
+| ------------------------------- | ---------------------------- | ----- |
+| `USB_DP` / `USB_DN`             | **ESP32-S3** GPIO20 / GPIO19 | 2     |
+| `USB_ESP32_DP` / `USB_ESP32_DN` | **Bridge `U10`** pins 1 / 2  | 3     |
+| **All four**                    | **`CN1`** pins 4, 3, 5, 6    | 1     |
 
 So **both differential pairs terminate only at the ten-pin header `CN1`**, alongside 5 V, ground, S3 GPIO0 and the DAC's analogue outputs. See [generic/ph1.27-expansion-connectors §2](../ph1.27-expansion-connectors/README.md#2-pinout--resolved-sch-sheet-1-1_lcdpowerpng) for the resolved pinout.
 
@@ -73,13 +73,13 @@ A Type-C **plug** only connects one of the two D+/D− positions (the one matchi
 
 ### 3.3 What this implies, if §3.2 is right
 
-| Implication | Detail |
-|---|---|
-| **USB-C-to-USB-C cables may behave differently from A-to-C** | A full C-to-C cable with a `CC` handshake behaves the same electrically for D+/D−, but the orientation is still whatever you physically insert |
-| **The board is a "non-compliant" USB-C sink in one respect** | A device that presents different data endpoints depending on orientation is outside the spirit of the specification, which expects orientation to be transparent |
-| **`CC` resistors must exist somewhere** | Without 5.1 kΩ `Rd` on at least one `CC` pin, a USB-C source will not supply VBUS at all. Since the board demonstrably charges and powers from USB-C **[WEB]**, they exist — just not on a published sheet |
-| **There is probably no orientation *detection* available to firmware** | No `CC`-sense signal reaches either MCU **[SCH]**. Neither processor can tell which way the plug is in |
-| **Only one target is reachable at a time** | You cannot monitor the S3 and flash the U4WDH simultaneously over USB |
+| Implication                                                            | Detail                                                                                                                                                                                                     |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **USB-C-to-USB-C cables may behave differently from A-to-C**           | A full C-to-C cable with a `CC` handshake behaves the same electrically for D+/D−, but the orientation is still whatever you physically insert                                                             |
+| **The board is a "non-compliant" USB-C sink in one respect**           | A device that presents different data endpoints depending on orientation is outside the spirit of the specification, which expects orientation to be transparent                                           |
+| **`CC` resistors must exist somewhere**                                | Without 5.1 kΩ `Rd` on at least one `CC` pin, a USB-C source will not supply VBUS at all. Since the board demonstrably charges and powers from USB-C **[WEB]**, they exist — just not on a published sheet |
+| **There is probably no orientation _detection_ available to firmware** | No `CC`-sense signal reaches either MCU **[SCH]**. Neither processor can tell which way the plug is in                                                                                                     |
+| **Only one target is reachable at a time**                             | You cannot monitor the S3 and flash the U4WDH simultaneously over USB                                                                                                                                      |
 
 ### 3.4 What is genuinely unresolved
 
@@ -94,19 +94,19 @@ A Type-C **plug** only connects one of the two D+/D− positions (the one matchi
 
 When the plug selects the S3, you get the S3's **built-in USB OTG/serial-JTAG** peripheral on GPIO19 (`D−`) and GPIO20 (`D+`) **[SCH sheet 2]**. That gives you, with no extra hardware:
 
-| Capability | Note |
-|---|---|
-| **USB CDC-ACM serial** | Enable "USB CDC On Boot" in Arduino, or `CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG` in ESP-IDF |
-| **USB-JTAG debugging** | Built into the same peripheral. No external probe needed — this is a genuinely valuable feature people often overlook on this board |
-| **DFU / ROM download** | `esptool` works directly over native USB |
-| **USB device stack (TinyUSB)** | HID, MSC, MIDI, composite devices — the S3 can be any of them |
+| Capability                     | Note                                                                                                                                |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **USB CDC-ACM serial**         | Enable "USB CDC On Boot" in Arduino, or `CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG` in ESP-IDF                                             |
+| **USB-JTAG debugging**         | Built into the same peripheral. No external probe needed — this is a genuinely valuable feature people often overlook on this board |
+| **DFU / ROM download**         | `esptool` works directly over native USB                                                                                            |
+| **USB device stack (TinyUSB)** | HID, MSC, MIDI, composite devices — the S3 can be any of them                                                                       |
 
 Two gotchas specific to native USB:
 
 1. **The port disappears on reset.** Native USB is implemented by the running chip, so resetting or reflashing the S3 drops the USB device off the bus and the host re-enumerates it. Serial monitors need to handle the port vanishing and reappearing. This is normal, not a fault.
 2. **If your firmware crashes early or disables USB, the port never appears.** Recovery is the ROM bootloader, reached by holding BOOT (S3 GPIO0) low during reset — see [generic/esp32-s3-boot-button](../esp32-s3-boot-button/README.md), and note that GPIO0 has a second job on this board.
 
-**The ESP32-S3's UART0 console is *not* routed to the USB bridge** **[SCH]** — the S3 is reachable only over native USB. There is no fallback serial path.
+**The ESP32-S3's UART0 console is _not_ routed to the USB bridge** **[SCH]** — the S3 is reachable only over native USB. There is no fallback serial path.
 
 ## 5. The ESP32-U4WDH side: the bridge
 
@@ -144,14 +144,14 @@ The bridge fronts the ESP32-U4WDH's UART0 (GPIO1 TX / GPIO3 RX) and provides aut
 
 ## 8. Open questions
 
-| Question | Status | Method |
-|---|---|---|
-| Receptacle part, pin count, and whether it is on a daughterboard | **Unknown** | Disassembly and photograph |
-| Whether §3.2's passive-orientation theory is correct | **Unverified** | Continuity from the receptacle's A6/A7 and B6/B7 to the two pairs |
-| `CC` resistor values and advertised current | **Unknown** | Measure `CC1`/`CC2` to ground |
-| Presence of ESD/TVS protection | **Unknown** | Photograph |
-| Whether `CN1` is user-facing or an internal interconnect | **Unresolved** | §3.1 argues internal **[INF]** |
-| USB descriptors in each orientation | **Not captured** | `lsusb -v` in both orientations — a five-minute experiment that would also identify bridge `U10` |
+| Question                                                         | Status           | Method                                                                                           |
+| ---------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------ |
+| Receptacle part, pin count, and whether it is on a daughterboard | **Unknown**      | Disassembly and photograph                                                                       |
+| Whether §3.2's passive-orientation theory is correct             | **Unverified**   | Continuity from the receptacle's A6/A7 and B6/B7 to the two pairs                                |
+| `CC` resistor values and advertised current                      | **Unknown**      | Measure `CC1`/`CC2` to ground                                                                    |
+| Presence of ESD/TVS protection                                   | **Unknown**      | Photograph                                                                                       |
+| Whether `CN1` is user-facing or an internal interconnect         | **Unresolved**   | §3.1 argues internal **[INF]**                                                                   |
+| USB descriptors in each orientation                              | **Not captured** | `lsusb -v` in both orientations — a five-minute experiment that would also identify bridge `U10` |
 
 That last one is worth highlighting: **capturing the USB descriptors in the bridge orientation would very likely identify the unknown `U10` part outright**, since USB-serial bridges report distinctive VID/PID pairs. It is the cheapest available route to closing two gaps at once.
 
@@ -171,12 +171,12 @@ That last one is worth highlighting: **capturing the USB descriptors in the brid
 
 ## Authoritative sources
 
-| Title | URL | Retrieved | Local artifact |
-|---|---|---:|---|
-| Waveshare wiki / FAQ — the vendor's own statement of the orientation behaviour | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8 | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/source-snapshots/waveshare-wiki-current.html` |
-| Waveshare product page | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-product-31623.html` |
-| Board schematic sheet 1 — `CN1`, the only place either USB pair terminates | — | 2026-08-21 | `.../artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png` |
-| Board schematic sheet 2 — `USB_DP`/`USB_DN` at S3 GPIO20/GPIO19 | — | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png` |
-| Board schematic sheet 3 — `USB_ESP32_DP`/`DN` at bridge `U10`, and the `RTS#`/`DTR#` auto-download wiring | — | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/3_ESP32-CHIP.png` |
-| ESP32-S3 datasheet — native USB on GPIO19/GPIO20 | https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf | 2026-08-21 | `../../espressif/esp32-s3r8/artifacts/esp32-s3-datasheet.pdf` |
-| ESP-IDF v5.3.2 — USB Serial/JTAG console | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-guides/usb-serial-jtag-console.html | 2026-08-23 | closest archived PDF: `../../espressif/esp32-s3r8/artifacts/esp-idf-programming-guide-v5.2.5-esp32s3.pdf` |
+| Title                                                                                                     | URL                                                                                                   |  Retrieved | Local artifact                                                                                                  |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------: | --------------------------------------------------------------------------------------------------------------- |
+| Waveshare wiki / FAQ — the vendor's own statement of the orientation behaviour                            | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8                                            | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/source-snapshots/waveshare-wiki-current.html` |
+| Waveshare product page                                                                                    | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm                                             | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-product-31623.html`                                                   |
+| Board schematic sheet 1 — `CN1`, the only place either USB pair terminates                                | —                                                                                                     | 2026-08-21 | `.../artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png`                                 |
+| Board schematic sheet 2 — `USB_DP`/`USB_DN` at S3 GPIO20/GPIO19                                           | —                                                                                                     | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png`                                          |
+| Board schematic sheet 3 — `USB_ESP32_DP`/`DN` at bridge `U10`, and the `RTS#`/`DTR#` auto-download wiring | —                                                                                                     | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/3_ESP32-CHIP.png`                                          |
+| ESP32-S3 datasheet — native USB on GPIO19/GPIO20                                                          | https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf                 | 2026-08-21 | `../../espressif/esp32-s3r8/artifacts/esp32-s3-datasheet.pdf`                                                   |
+| ESP-IDF v5.3.2 — USB Serial/JTAG console                                                                  | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-guides/usb-serial-jtag-console.html | 2026-08-23 | closest archived PDF: `../../espressif/esp32-s3r8/artifacts/esp-idf-programming-guide-v5.2.5-esp32s3.pdf`       |

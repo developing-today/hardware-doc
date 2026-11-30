@@ -1,4 +1,4 @@
-# Waveshare e-Paper ESP32 Driver Board — *stub*
+# Waveshare e-Paper ESP32 Driver Board — _stub_
 
 > **SKU 15823.** Research snapshot **2026-09-01**. **Stub record**: surveyed, not
 > researched in depth. Every claim is a vendor statement (`reported-working`) read
@@ -8,18 +8,18 @@ Created during the [ESP32-S3-ePaper-3.97](../esp32-s3-epaper-3.97/README.md) pas
 that the Waveshare ESP32 e-paper population is known rather than re-derived. **It is
 here because it is genuinely relevant, not for completeness** — of Waveshare's seven
 ESP32 e-paper products, this is the one that best fits the phrase "a Waveshare ESP32
-e-paper *driver* board", and it is the oldest and most widely deployed of them.
+e-paper _driver_ board", and it is the oldest and most widely deployed of them.
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Name | e-Paper ESP32 Driver Board |
-| SKU | **15823** |
-| Price | **USD 14.99** (observed 2026-09-01, waveshare.com, US region, single unit) |
-| Store | `https://www.waveshare.com/e-paper-esp32-driver-board.htm` |
-| Wiki | `https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board` — **legacy wiki, HTTP 200** |
-| `docs.waveshare.com` | **404** — this product is not on the new platform |
+| Field                | Value                                                                                   |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| Name                 | e-Paper ESP32 Driver Board                                                              |
+| SKU                  | **15823**                                                                               |
+| Price                | **USD 14.99** (observed 2026-09-01, waveshare.com, US region, single unit)              |
+| Store                | `https://www.waveshare.com/e-paper-esp32-driver-board.htm`                              |
+| Wiki                 | `https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board` — **legacy wiki, HTTP 200** |
+| `docs.waveshare.com` | **404** — this product is not on the new platform                                       |
 
 ## What it is
 
@@ -27,36 +27,36 @@ e-paper *driver* board", and it is the oldest and most widely deployed of them.
 connector, sold to drive Waveshare's **raw e-paper panels**, which you buy separately.
 Ships with the driver board, an adapter board and an FFC extension cable.
 
-| Specification | Value |
-|---|---|
-| SoC | **ESP32** (original — not S3, not C6) |
-| Flash | 4 MB |
-| SRAM / ROM | 520 KB / 448 KB |
-| Wi-Fi | 802.11 b/g/n |
-| Bluetooth | **4.2, BR/EDR *and* BLE** |
-| Panel interface | 3-wire or **4-wire SPI (default)** |
+| Specification     | Value                                                          |
+| ----------------- | -------------------------------------------------------------- |
+| SoC               | **ESP32** (original — not S3, not C6)                          |
+| Flash             | 4 MB                                                           |
+| SRAM / ROM        | 520 KB / 448 KB                                                |
+| Wi-Fi             | 802.11 b/g/n                                                   |
+| Bluetooth         | **4.2, BR/EDR _and_ BLE**                                      |
+| Panel interface   | 3-wire or **4-wire SPI (default)**                             |
 | Operating voltage | 5 V; the 5 V pin accepts **3.6–5.5 V**, so a Li-ion cell works |
-| Operating current | 50–150 mA |
-| Dimensions | **29.46 × 48.25 mm** |
+| Operating current | 50–150 mA                                                      |
+| Dimensions        | **29.46 × 48.25 mm**                                           |
 
 ### The panel pin map is fixed
 
-The wiki states plainly: *"the above is the board fixed connection, with no
-additional operation by the user."*
+The wiki states plainly: _"the above is the board fixed connection, with no
+additional operation by the user."_
 
-| Panel pin | ESP32 GPIO |
-|---|---|
-| `DIN` (MOSI) | **P14** |
-| `SCLK` | **P13** |
-| `CS` | **P15** |
-| `DC` | **P27** |
-| `RST` | **P26** |
-| `BUSY` | **P25** |
+| Panel pin    | ESP32 GPIO |
+| ------------ | ---------- |
+| `DIN` (MOSI) | **P14**    |
+| `SCLK`       | **P13**    |
+| `CS`         | **P15**    |
+| `DC`         | **P27**    |
+| `RST`        | **P26**    |
+| `BUSY`       | **P25**    |
 
 That fixed mapping is the board's whole proposition and also its limit: **the only
 expansion interface is the panel connector.** There is no general-purpose GPIO header
 documented — so, like its bigger sibling, it does not satisfy "e-paper development
-board *with expansion*" in the sense that phrase is normally meant. See
+board _with expansion_" in the sense that phrase is normally meant. See
 [C-WS1](../esp32-s3-epaper-3.97/gaps-and-conflicts.md#c-ws1--the-expansion-claim-is-backwards).
 
 ## Panel compatibility — the actual reason to buy it
@@ -81,10 +81,10 @@ driver board documents support for.
 The wiki records two hardware changes, which matter because they change the driver you
 need on the host PC:
 
-| Date | Change |
-|---|---|
-| **2024-12-30** | USB connector replaced with **Type-C**. "The hardware is basically compatible" |
-| **2022-07-28** | Serial chip changed **CP2102 → CH343**. *"Please pay attention to the driver selection"* |
+| Date           | Change                                                                                   |
+| -------------- | ---------------------------------------------------------------------------------------- |
+| **2024-12-30** | USB connector replaced with **Type-C**. "The hardware is basically compatible"           |
+| **2022-07-28** | Serial chip changed **CP2102 → CH343**. _"Please pay attention to the driver selection"_ |
 
 So a unit bought before July 2022 needs CP2102 drivers and a later one needs CH343.
 That is the single most likely cause of "the board does not appear as a serial port"
@@ -115,18 +115,17 @@ the legacy wiki's Resources section links.
 
 ## Sources
 
-| ID | Title | Class | URL | Retrieved | Version |
-|---|---|---|---|---|---|
-| `D01` | e-Paper ESP32 Driver Board — store listing | primary | `https://www.waveshare.com/e-paper-esp32-driver-board.htm` | 2026-09-01 | `unknown` |
-| `D02` | `E-Paper_ESP32_Driver_Board` wiki | primary | `https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board` | 2026-09-01 | revisions dated 20220728, 20241230 |
-
+| ID    | Title                                      | Class   | URL                                                         | Retrieved  | Version                            |
+| ----- | ------------------------------------------ | ------- | ----------------------------------------------------------- | ---------- | ---------------------------------- |
+| `D01` | e-Paper ESP32 Driver Board — store listing | primary | `https://www.waveshare.com/e-paper-esp32-driver-board.htm`  | 2026-09-01 | `unknown`                          |
+| `D02` | `E-Paper_ESP32_Driver_Board` wiki          | primary | `https://www.waveshare.com/wiki/E-Paper_ESP32_Driver_Board` | 2026-09-01 | revisions dated 20220728, 20241230 |
 
 ## Retained artifact
 
 The storefront page this stub was written from is now held with the record:
 
-| File | Bytes | SHA-256 | Retrieved |
-|---|---:|---|---|
+| File                                                                                                                                                                   |   Bytes | SHA-256                                                            | Retrieved  |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------ | ---------- |
 | [`artifacts/source-snapshots/storefront-e-paper-esp32-driver-board-2026-09-01.html`](artifacts/source-snapshots/storefront-e-paper-esp32-driver-board-2026-09-01.html) | 209,178 | `05845c514741236001885c35b64dafcc5352f8e1b7d3e7748ad31fb1dcc54389` | 2026-09-01 |
 
 Filed **2026-09-20**; it had been sitting in `archive/devices/waveshare/shared-artifacts/epaper-esp32/research-scratch/survey/`

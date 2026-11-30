@@ -7,9 +7,9 @@
 
 ## The central fact: there are two MCUs
 
-| MCU | Role | Flashed via |
-|---|---|---|
-| **ESP32-P4** | Your application | Type-C port (CH343P USB-UART) |
+| MCU                    | Role                                 | Flashed via                    |
+| ---------------------- | ------------------------------------ | ------------------------------ |
+| **ESP32-P4**           | Your application                     | Type-C port (CH343P USB-UART)  |
 | **ESP32-C6-MINI-1-N4** | Wi-Fi 6 / BT 5 LE radio co-processor | **Its own SH1.0 4-pin header** |
 
 The board exposes **two** SH1.0 4-pin headers — one brings out the C6 for firmware flashing, the
@@ -23,14 +23,14 @@ build system never programmed. Before debugging networking code, establish what 
 
 ## Toolchain
 
-| Item | Value | Confidence |
-|---|---|---|
-| Framework | ESP-IDF | Official |
-| **CI-validated versions** | **v5.5.5 and v6.0.2** | **Official** — Waveshare's repo CI matrix |
-| Declared floor in ZIP manifests | `idf: "^5.0"` | Official but misleading — see below |
-| **Official BSP** | **`waveshare/esp32_p4_wifi6_touch_lcd_xc` `3.0.1`** | Official |
-| Alternative | Arduino, via Waveshare's `displays` library + Arduino_GFX + LVGL | Official |
-| Also documented | Eclipse + Espressif-IDE plug-in | Wiki |
+| Item                            | Value                                                            | Confidence                                |
+| ------------------------------- | ---------------------------------------------------------------- | ----------------------------------------- |
+| Framework                       | ESP-IDF                                                          | Official                                  |
+| **CI-validated versions**       | **v5.5.5 and v6.0.2**                                            | **Official** — Waveshare's repo CI matrix |
+| Declared floor in ZIP manifests | `idf: "^5.0"`                                                    | Official but misleading — see below       |
+| **Official BSP**                | **`waveshare/esp32_p4_wifi6_touch_lcd_xc` `3.0.1`**              | Official                                  |
+| Alternative                     | Arduino, via Waveshare's `displays` library + Arduino_GFX + LVGL | Official                                  |
+| Also documented                 | Eclipse + Espressif-IDE plug-in                                  | Wiki                                      |
 
 The demo ZIP's `^5.0` floor is not what Waveshare actually test. Their repository CI validates
 **exactly v5.5.5 and v6.0.2**. Use one of those.
@@ -59,7 +59,7 @@ without extra drivers; on macOS a WCH driver is usually required. See the
 [USB-UART bridge record](../../../components/wch/ch340x/README.md).
 
 > **Arduino uses a different path.** For the tested Arduino FQBN, sketch `Serial` is **Hardware CDC
-> on the Type-C USB port**, *not* the CH343P UART. Start the sketch with the monitor closed;
+> on the Type-C USB port**, _not_ the CH343P UART. Start the sketch with the monitor closed;
 > missing startup lines are expected because the non-blocking logger drops them. This costs people
 > an afternoon if they assume one port serves both toolchains.
 
@@ -71,12 +71,12 @@ Waveshare also document Espressif's **Flash Download Tool** (Windows GUI) on the
 **The interface is now known; the firmware is not.** Header `J4` (SH1.0 4-pin), read from the
 schematic:
 
-| Pin | Signal |
-|---:|---|
-| 1 | `C6_U0TXD` |
-| 2 | `C6_U0RXD` |
-| 3 | `GND` |
-| 4 | `C6_IO9` — **the C6 boot strap** |
+| Pin | Signal                           |
+| --: | -------------------------------- |
+|   1 | `C6_U0TXD`                       |
+|   2 | `C6_U0RXD`                       |
+|   3 | `GND`                            |
+|   4 | `C6_IO9` — **the C6 boot strap** |
 
 `C6_IO9` held low at reset enters serial download mode, as on any ESP32-C6. So `J4` gives you TX,
 RX, GND and the strap — everything a standard USB-UART adapter needs.
@@ -112,16 +112,16 @@ remember it does **not** drive **GPIO45**, the card's power switch — see
 
 ## Recovery
 
-| Situation | Approach | Confidence |
-|---|---|---|
-| Bad P4 application | Re-flash over Type-C; ESP32 ROM bootloader is not erasable | High |
-| Board appears dead, screen black | **Check backlight first** — GPIO26 PWM is active low, and GPIO33 `BL_EN` may also need asserting | High |
-| microSD never enumerates | **GPIO45 powers the card rail**; no demo drives it | High |
-| Wi-Fi never works | Suspect C6 firmware, not P4 code | High |
-| Bad C6 firmware | Re-flash via SH1.0 header — **procedure not established** | **Unknown** |
-| Factory image | **Published for both variants** — see below | High |
+| Situation                        | Approach                                                                                         | Confidence  |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ | ----------- |
+| Bad P4 application               | Re-flash over Type-C; ESP32 ROM bootloader is not erasable                                       | High        |
+| Board appears dead, screen black | **Check backlight first** — GPIO26 PWM is active low, and GPIO33 `BL_EN` may also need asserting | High        |
+| microSD never enumerates         | **GPIO45 powers the card rail**; no demo drives it                                               | High        |
+| Wi-Fi never works                | Suspect C6 firmware, not P4 code                                                                 | High        |
+| Bad C6 firmware                  | Re-flash via SH1.0 header — **procedure not established**                                        | **Unknown** |
+| Factory image                    | **Published for both variants** — see below                                                      | High        |
 
-### Factory firmware *is* published — correction
+### Factory firmware _is_ published — correction
 
 An earlier version of this page stated no factory image existed. **That was wrong.** Waveshare's
 repository ships 16 MiB merged images for both variants:
@@ -142,11 +142,11 @@ pre-v3 board cannot run these images as-is — see
 
 1. **RTC battery holder accepts rechargeable cells only — this is a safety issue, not a
    preference.** The schematic shows the cell fed from `ESP_3V3` through a **bare B5819WS Schottky
-   with no current-limiting resistor**. A primary CR2032 fitted here *will* be charged and can
+   with no current-limiting resistor**. A primary CR2032 fitted here _will_ be charged and can
    vent, leak or rupture. Use ML2032/LIR2032. See
    [C18](./gaps-and-conflicts.md#c18--rtc-battery-is-charged-through-a-bare-schottky-diode).
 2. **Backlight is active low.** Not a hazard, but the most common false "dead board".
-3. **40-pin header is not a Raspberry Pi HAT socket.** Waveshare say "compatible with *some*"
+3. **40-pin header is not a Raspberry Pi HAT socket.** Waveshare say "compatible with _some_"
    HATs. It is a GPIO breakout without Pi power/ID-EEPROM semantics. Check per-HAT.
 4. **2 W speaker output** can brown out a marginal USB supply.
 

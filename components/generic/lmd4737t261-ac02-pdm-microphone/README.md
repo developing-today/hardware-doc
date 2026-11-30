@@ -9,26 +9,26 @@
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[SCH]** | `PaperMono_SCH_V0.6.2_20260522.pdf`, sheet + designator + pin | `executed-success` for the extraction; `not-tested` electrically |
-| **[SRC]** | M5Stack source at a cited `file:line` | `executed-success` for the read |
-| **[DOC]** | `docs.m5stack.com`, retrieved 2026-09-01 | `not-tested` |
-| **[ESP]** | ESP32-S3 datasheet, held at [`components/espressif/esp32-s3r8/artifacts/`](../../espressif/esp32-s3r8/README.md) | `not-tested` |
-| **[INF]** | Inference, flagged as such | `inferred` |
+| Marker    | Meaning                                                                                                          | Status                                                           |
+| --------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| **[SCH]** | `PaperMono_SCH_V0.6.2_20260522.pdf`, sheet + designator + pin                                                    | `executed-success` for the extraction; `not-tested` electrically |
+| **[SRC]** | M5Stack source at a cited `file:line`                                                                            | `executed-success` for the read                                  |
+| **[DOC]** | `docs.m5stack.com`, retrieved 2026-09-01                                                                         | `not-tested`                                                     |
+| **[ESP]** | ESP32-S3 datasheet, held at [`components/espressif/esp32-s3r8/artifacts/`](../../espressif/esp32-s3r8/README.md) | `not-tested`                                                     |
+| **[INF]** | Inference, flagged as such                                                                                       | `inferred`                                                       |
 
 ---
 
 ## 1. Identity — what is actually known
 
-| Property | Value | Evidence |
-|---|---|---|
-| Marking / value string | **`LMD4737T261-AC02`** | **[SCH]** sheet 5, next to `U1`; **[DOC]** verbatim in the product specification |
-| Manufacturer | **Unknown** (§5) | — |
-| Function | **PDM digital MEMS microphone** | **[SCH]** pin names; **[DOC]** *"PDM microphone (LMD4737T261-AC02)"* |
-| Package | **6 pin/pad** bottom-port or top-port MEMS package (port orientation not established) | **[SCH]** — six pin markers |
-| Supply | `PDM_VDD` — a switched **3.3 V** rail (§3.2) | **[SCH]** |
-| Interface | **PDM**, single data line plus clock, with a channel-`SELECT` pin | **[SCH]** |
+| Property               | Value                                                                                 | Evidence                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Marking / value string | **`LMD4737T261-AC02`**                                                                | **[SCH]** sheet 5, next to `U1`; **[DOC]** verbatim in the product specification |
+| Manufacturer           | **Unknown** (§5)                                                                      | —                                                                                |
+| Function               | **PDM digital MEMS microphone**                                                       | **[SCH]** pin names; **[DOC]** _"PDM microphone (LMD4737T261-AC02)"_             |
+| Package                | **6 pin/pad** bottom-port or top-port MEMS package (port orientation not established) | **[SCH]** — six pin markers                                                      |
+| Supply                 | `PDM_VDD` — a switched **3.3 V** rail (§3.2)                                          | **[SCH]**                                                                        |
+| Interface              | **PDM**, single data line plus clock, with a channel-`SELECT` pin                     | **[SCH]**                                                                        |
 
 **That is the complete list of established facts about the part itself.** Sensitivity, SNR, AOP, frequency response, current consumption, clock range, `SELECT` polarity and the port location are all **unknown** and are not guessed here.
 
@@ -38,11 +38,11 @@
 
 ## 2. What can be said generically about PDM MEMS microphones
 
-Since the specific part is undocumented, this section states what is true of the *class*, so that the board integration below is interpretable. **None of it is verified for this part.** **[INF]** throughout.
+Since the specific part is undocumented, this section states what is true of the _class_, so that the board integration below is interpretable. **None of it is verified for this part.** **[INF]** throughout.
 
 - A PDM microphone outputs a **1-bit oversampled bitstream** on a single data line, clocked by the host. There is no register interface, no address, and no configuration.
 - Typical host clock is **1–3.25 MHz**; most parts also define a **sleep** threshold (clock below a few tens of kHz) and enter a low-power state.
-- **`SELECT` (also called `L/R`) chooses which clock phase the microphone drives.** Two microphones can share one data line: one tied low drives on the low phase, one tied high drives on the high phase. On a mono design the pin still has to be tied deliberately, because it decides *which half of each clock period* the data is valid in — and the host's PDM receiver must be configured to match.
+- **`SELECT` (also called `L/R`) chooses which clock phase the microphone drives.** Two microphones can share one data line: one tied low drives on the low phase, one tied high drives on the high phase. On a mono design the pin still has to be tied deliberately, because it decides _which half of each clock period_ the data is valid in — and the host's PDM receiver must be configured to match.
 - Output is high-Z on the phase the part is not driving, which is what makes the two-microphone sharing work.
 - Decimation to PCM is the host's job — on the ESP32-S3 this is done by the I²S peripheral in PDM RX mode.
 
@@ -58,14 +58,14 @@ Sheet 5 is a **separate sub-board** carrying the two user keys, the power button
 
 #### 3.1 Pinout as drawn **[SCH sheet 5]**
 
-| Pin | Name | Net |
-|---:|---|---|
-| 1 | `GND` | `GND` |
-| **2** | **`SELECT`** | ⚠ **not resolved** — see §3.4 |
-| 3 | `GND` | `GND` |
-| **4** | **`CLK`** | `G45_PDM_CLK` ← **`R4` = 22 Ω/1 %** ← ESP32-S3 **GPIO45** |
-| **5** | **`DAT`** | `G46_PDM_DAT` → **`R3` = 22 Ω/1 %** → ESP32-S3 **GPIO46** |
-| 6 | `VDD` | **`PDM_VDD`** ← **`L1` = 2 nH** (ferrite/inductor), with **`C2` = 100 nF/10 V** decoupling |
+|   Pin | Name         | Net                                                                                        |
+| ----: | ------------ | ------------------------------------------------------------------------------------------ |
+|     1 | `GND`        | `GND`                                                                                      |
+| **2** | **`SELECT`** | ⚠ **not resolved** — see §3.4                                                             |
+|     3 | `GND`        | `GND`                                                                                      |
+| **4** | **`CLK`**    | `G45_PDM_CLK` ← **`R4` = 22 Ω/1 %** ← ESP32-S3 **GPIO45**                                  |
+| **5** | **`DAT`**    | `G46_PDM_DAT` → **`R3` = 22 Ω/1 %** → ESP32-S3 **GPIO46**                                  |
+|     6 | `VDD`        | **`PDM_VDD`** ← **`L1` = 2 nH** (ferrite/inductor), with **`C2` = 100 nF/10 V** decoupling |
 
 Both signals cross the board-to-board connector: `J1`/`J6` pin **11** = `G46_PDM_DAT`, pin **12** = `G45_PDM_CLK`, pin **2** = `PDM_VDD`. **[SCH]**
 
@@ -75,12 +75,12 @@ The 22 Ω series resistors on both lines are edge-rate damping — sensible on a
 
 `PDM_VDD` is produced by **[`U21`, an AW35122FDR load switch](../../awinic/aw35122/README.md)** on sheet 4, from `3V3_L2`, enabled by **M5IOE1 `PYG12`**. **[SCH]**
 
-| Layer | Identifier | Evidence |
-|---|---|---|
-| Schematic enable net | `PYB_PDM_EN` | **[SCH]** `U17` pin 5/16 |
-| M5IOE1 pin | `PYG12` → `M5IOE1_PIN_12`, enum value **11** | **[DOC]**, **[SRC]** |
-| Firmware constant | `PDM_EN_PIN = M5IOE1_PIN_12` | **[SRC]** `hal_mic.cpp:13`, `hal_board.cpp:30` |
-| Decoupling | `C85` = 10 µF/10 V on the switch output | **[SCH]** |
+| Layer                | Identifier                                   | Evidence                                       |
+| -------------------- | -------------------------------------------- | ---------------------------------------------- |
+| Schematic enable net | `PYB_PDM_EN`                                 | **[SCH]** `U17` pin 5/16                       |
+| M5IOE1 pin           | `PYG12` → `M5IOE1_PIN_12`, enum value **11** | **[DOC]**, **[SRC]**                           |
+| Firmware constant    | `PDM_EN_PIN = M5IOE1_PIN_12`                 | **[SRC]** `hal_mic.cpp:13`, `hal_board.cpp:30` |
+| Decoupling           | `C85` = 10 µF/10 V on the switch output      | **[SCH]**                                      |
 
 So the microphone is off unless firmware has explicitly turned it on over I²C, and it disappears entirely in the `L2 DeepSleep` power state. Sheet 1 lists `PDM_VDD` among the `L3B` rails.
 
@@ -88,10 +88,10 @@ So the microphone is off unless firmware has explicitly turned it on over I²C, 
 
 This is the most consequential integration fact on this record, and it is not documented by M5Stack.
 
-| Net | ESP32-S3 pin | Strap function **[ESP §3]** | Default |
-|---|---|---|---|
-| `G45_PDM_CLK` | **GPIO45** | **`VDD_SPI` voltage select** | Weak pull-**down**, bit value **0** → `VDD_SPI` = **3.3 V** from `VDD3P3_RTC` |
-| `G46_PDM_DAT` | **GPIO46** | **ROM messages printing control** | Weak pull-**down**, bit value **0** |
+| Net           | ESP32-S3 pin | Strap function **[ESP §3]**       | Default                                                                       |
+| ------------- | ------------ | --------------------------------- | ----------------------------------------------------------------------------- |
+| `G45_PDM_CLK` | **GPIO45**   | **`VDD_SPI` voltage select**      | Weak pull-**down**, bit value **0** → `VDD_SPI` = **3.3 V** from `VDD3P3_RTC` |
+| `G46_PDM_DAT` | **GPIO46**   | **ROM messages printing control** | Weak pull-**down**, bit value **0**                                           |
 
 The schematic labels both accordingly: `GPIO45[strap]` and `GPIO46[strap]` on sheet 3. **[SCH]**
 
@@ -105,7 +105,7 @@ The schematic labels both accordingly: `GPIO45[strap]` and `GPIO46[strap]` on sh
 
 #### 3.4 ⚠ `SELECT` is unresolved
 
-The schematic symbol names pin 2 `SELECT`, but the **external net was not recovered** from the PDF text layer — the words `GND` adjacent to it in the extraction are the symbol's own pin *names* for pins 1 and 3, not necessarily pin 2's net. **[SCH]**
+The schematic symbol names pin 2 `SELECT`, but the **external net was not recovered** from the PDF text layer — the words `GND` adjacent to it in the extraction are the symbol's own pin _names_ for pins 1 and 3, not necessarily pin 2's net. **[SCH]**
 
 This is not a cosmetic gap. `SELECT` determines which clock phase the microphone drives (§2), and the ESP32-S3's I²S PDM receiver must be configured for the matching phase — get it wrong and you capture silence or noise, not quiet audio. M5Stack's `hal_mic.cpp` configures the I²S peripheral, so the answer is recoverable from firmware; it was not extracted in this pass.
 
@@ -113,11 +113,11 @@ Recorded as an open question rather than assumed to be grounded (§6).
 
 #### 3.5 Firmware
 
-| Constant | Value | Source |
-|---|---|---|
-| `MIC_PDM_CLK_PIN` | **45** | `hal_mic.cpp:17` **[SRC]** |
-| `MIC_PDM_DATA_PIN` | **46** | `hal_mic.cpp:16` **[SRC]** |
-| `PDM_EN_PIN` | `M5IOE1_PIN_12` | `hal_mic.cpp:13` **[SRC]** |
+| Constant           | Value           | Source                     |
+| ------------------ | --------------- | -------------------------- |
+| `MIC_PDM_CLK_PIN`  | **45**          | `hal_mic.cpp:17` **[SRC]** |
+| `MIC_PDM_DATA_PIN` | **46**          | `hal_mic.cpp:16` **[SRC]** |
+| `PDM_EN_PIN`       | `M5IOE1_PIN_12` | `hal_mic.cpp:13` **[SRC]** |
 
 M5Stack's UserDemo includes a "mic wave" application among its fifteen demos, and the documentation site lists a `mic` API sub-page (not retrieved). **[SRC]**, **[DOC]**
 
@@ -142,22 +142,22 @@ On ESP-IDF the receiver is the **I²S peripheral in PDM RX mode** (`i2s_pdm_rx`)
 
 Attempts on **2026-09-01**, Chrome 131 desktop User-Agent unless noted:
 
-| Service / host | Query | Result |
-|---|---|---|
-| `search.brave.com` | `LMD4737T261+microphone+datasheet` | HTTP 200 — **zero** results for the part. Returned generic PDM-microphone material instead: Adafruit PDM breakout, Analog Devices ADMP401/ADMP521, ST MP34DT06J / MP45DT02, TDK MEMS catalogue, Knowles selection guide |
-| `search.brave.com` | `LMD4737T261-AC02+PDM+microphone` | HTTP 200 — results are all **M5Stack's own pages** (`docs.m5stack.com`, `shop.m5stack.com`), a CNX-Software article, and The Pi Hut's listing. The string exists on the web **only** because M5Stack publishes it |
-| `search.brave.com` | `LMD4737T261` | HTTP 429 (rate limited) |
-| `search.naver.com` | `LMD4737T261` | HTTP 200 — four links, all M5Stack shop/doc pages or `manuals.plus` copies of them |
-| `www.google.com` | `LMD4737T261` | HTTP 200 but JavaScript-gated; no result links in the HTML |
-| `duckduckgo.com/html`, `html.duckduckgo.com` | `LMD4737T261` | HTTP 202 challenge page |
-| `www.mojeek.com` | `LMD4737T261` | HTTP 403 |
-| `searx.be`, `search.inetol.net`, `priv.au`, `searxng.site`, `opnxng.com` | `LMD4737T261` | HTTP 429 or empty |
-| `api.qwant.com/v3/search/web` | `LMD4737T261` | HTTP 403 |
-| `www.alldatasheet.com` | `Searchword=LMD4737T261` | HTTP 403 |
-| `www.datasheets360.com` | `q=LMD4737T261` | HTTP 403 |
-| `www.findchips.com`, `www.oneyac.com` | `LMD4737T261-AC02` | HTTP 200 but JavaScript-rendered; the string appears only echoed in page metadata |
-| `www.oemsecrets.com` | `compare/LMD4737T261-AC02` | HTTP 403 |
-| `www.lcsc.com/search` | `LMD4737T261` | Identical 97 240-byte JavaScript shell returned for every query; the LCSC search API hosts return HTTP 403 |
+| Service / host                                                           | Query                              | Result                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------ | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search.brave.com`                                                       | `LMD4737T261+microphone+datasheet` | HTTP 200 — **zero** results for the part. Returned generic PDM-microphone material instead: Adafruit PDM breakout, Analog Devices ADMP401/ADMP521, ST MP34DT06J / MP45DT02, TDK MEMS catalogue, Knowles selection guide |
+| `search.brave.com`                                                       | `LMD4737T261-AC02+PDM+microphone`  | HTTP 200 — results are all **M5Stack's own pages** (`docs.m5stack.com`, `shop.m5stack.com`), a CNX-Software article, and The Pi Hut's listing. The string exists on the web **only** because M5Stack publishes it       |
+| `search.brave.com`                                                       | `LMD4737T261`                      | HTTP 429 (rate limited)                                                                                                                                                                                                 |
+| `search.naver.com`                                                       | `LMD4737T261`                      | HTTP 200 — four links, all M5Stack shop/doc pages or `manuals.plus` copies of them                                                                                                                                      |
+| `www.google.com`                                                         | `LMD4737T261`                      | HTTP 200 but JavaScript-gated; no result links in the HTML                                                                                                                                                              |
+| `duckduckgo.com/html`, `html.duckduckgo.com`                             | `LMD4737T261`                      | HTTP 202 challenge page                                                                                                                                                                                                 |
+| `www.mojeek.com`                                                         | `LMD4737T261`                      | HTTP 403                                                                                                                                                                                                                |
+| `searx.be`, `search.inetol.net`, `priv.au`, `searxng.site`, `opnxng.com` | `LMD4737T261`                      | HTTP 429 or empty                                                                                                                                                                                                       |
+| `api.qwant.com/v3/search/web`                                            | `LMD4737T261`                      | HTTP 403                                                                                                                                                                                                                |
+| `www.alldatasheet.com`                                                   | `Searchword=LMD4737T261`           | HTTP 403                                                                                                                                                                                                                |
+| `www.datasheets360.com`                                                  | `q=LMD4737T261`                    | HTTP 403                                                                                                                                                                                                                |
+| `www.findchips.com`, `www.oneyac.com`                                    | `LMD4737T261-AC02`                 | HTTP 200 but JavaScript-rendered; the string appears only echoed in page metadata                                                                                                                                       |
+| `www.oemsecrets.com`                                                     | `compare/LMD4737T261-AC02`         | HTTP 403                                                                                                                                                                                                                |
+| `www.lcsc.com/search`                                                    | `LMD4737T261`                      | Identical 97 240-byte JavaScript shell returned for every query; the LCSC search API hosts return HTTP 403                                                                                                              |
 
 **The finding inside the negative result:** the only occurrences of this part number anywhere on the indexed web are **M5Stack's own specification text and pages that copy it.** No manufacturer publishes it, no distributor stocks it under that name. That pattern is consistent with a house part number, a customer-specific marking, or a part sold only through Chinese domestic channels that the searched indexes do not cover.
 
@@ -168,7 +168,7 @@ Attempts on **2026-09-01**, Chrome 131 desktop User-Agent unless noted:
 3. Chinese-language search on Baidu or 1688/Alibaba domestic listings, which were not effectively reachable from this session.
 4. Comparing the schematic's 6-pin symbol and pad geometry against known MEMS microphone footprints, if the PCB files ever appear.
 
-**What is *not* blocked by this gap:** the wiring, the power control, the strapping-pin hazard and the firmware pin map are all fully established (§3). What is blocked is any statement about audio quality, current draw, or the valid clock range — which is why none is made.
+**What is _not_ blocked by this gap:** the wiring, the power control, the strapping-pin hazard and the firmware pin map are all fully established (§3). What is blocked is any statement about audio quality, current draw, or the valid clock range — which is why none is made.
 
 ---
 
@@ -194,12 +194,12 @@ Attempts on **2026-09-01**, Chrome 131 desktop User-Agent unless noted:
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|---|
-| S1 | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack | primary | schematic | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | V0.6.2, sheet 5 dated 2026-04-14 | The value string, six-pin symbol with `GND`/`SELECT`/`GND`/`CLK`/`DAT`/`VDD`, `R3`/`R4` = 22 Ω, `L1` = 2 nH, `C2` = 100 nF, the `J1`/`J6` board-to-board mapping | `devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
-| S2 | PaperMono product page | M5Stack | primary | official page | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | — | *"PDM microphone LMD4737T261-AC02"* in the specification table | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/pages/en-core-PaperMono.html` |
-| S3 | `M5PaperMono-UserDemo/main/hal/hal_mic.cpp`, `hal_board.cpp` | M5Stack | primary | repository | <https://github.com/m5stack/M5PaperMono-UserDemo> | 2026-09-01 | `main` @ `c1099107271d31a0678d661a896e2b04dbb331ea`, MIT | `MIC_PDM_CLK_PIN = 45`, `MIC_PDM_DATA_PIN = 46`, `PDM_EN_PIN = M5IOE1_PIN_12` | `archive/devices/m5stack/papermono/artifacts/source-snapshots/M5PaperMono-UserDemo/` |
-| S4 | ESP32-S3 Series Datasheet §3, Tables 3-1 and 3-4 | Espressif | primary | datasheet | <https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf> | 2026-08-21 (existing repository copy) | v2.2, 87 pp | GPIO45/GPIO46 strapping defaults and the `VDD_SPI` voltage-control table in §3.3 | `components/espressif/esp32-s3r8/artifacts/esp32-s3-datasheet.pdf` |
+| ID  | Title                                                        | Publisher | Class   | Medium        | URL                                                                                     | Retrieved                             | Version                                                  | Establishes                                                                                                                                                      | Local path                                                                                       |
+| --- | ------------------------------------------------------------ | --------- | ------- | ------------- | --------------------------------------------------------------------------------------- | ------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| S1  | `PaperMono_SCH_V0.6.2_20260522.pdf`                          | M5Stack   | primary | schematic     | <https://docs.m5stack.com/en/core/PaperMono>                                            | 2026-09-01                            | V0.6.2, sheet 5 dated 2026-04-14                         | The value string, six-pin symbol with `GND`/`SELECT`/`GND`/`CLK`/`DAT`/`VDD`, `R3`/`R4` = 22 Ω, `L1` = 2 nH, `C2` = 100 nF, the `J1`/`J6` board-to-board mapping | `devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf`                |
+| S2  | PaperMono product page                                       | M5Stack   | primary | official page | <https://docs.m5stack.com/en/core/PaperMono>                                            | 2026-09-01                            | —                                                        | _"PDM microphone LMD4737T261-AC02"_ in the specification table                                                                                                   | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/pages/en-core-PaperMono.html` |
+| S3  | `M5PaperMono-UserDemo/main/hal/hal_mic.cpp`, `hal_board.cpp` | M5Stack   | primary | repository    | <https://github.com/m5stack/M5PaperMono-UserDemo>                                       | 2026-09-01                            | `main` @ `c1099107271d31a0678d661a896e2b04dbb331ea`, MIT | `MIC_PDM_CLK_PIN = 45`, `MIC_PDM_DATA_PIN = 46`, `PDM_EN_PIN = M5IOE1_PIN_12`                                                                                    | `archive/devices/m5stack/papermono/artifacts/source-snapshots/M5PaperMono-UserDemo/`             |
+| S4  | ESP32-S3 Series Datasheet §3, Tables 3-1 and 3-4             | Espressif | primary | datasheet     | <https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf> | 2026-08-21 (existing repository copy) | v2.2, 87 pp                                              | GPIO45/GPIO46 strapping defaults and the `VDD_SPI` voltage-control table in §3.3                                                                                 | `components/espressif/esp32-s3r8/artifacts/esp32-s3-datasheet.pdf`                               |
 
 **Local artifacts:** none. No document specific to this part exists to store (§5).
 

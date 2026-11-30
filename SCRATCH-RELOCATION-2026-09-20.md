@@ -10,26 +10,26 @@ was gathered, and what is still owed on it.
 
 This file exists because **~250 references in this repository name a `scratch/…` path** as an
 artifact's local location. Those references were left as their authors wrote them — they are
-other passes' text, and several are *data about where a file was when it was read*, not
+other passes' text, and several are _data about where a file was when it was read_, not
 navigation. Use the table below to resolve them.
 
 ## How to resolve any `scratch/…` reference
 
 Find the subject in the first column and apply the substitution.
 
-| Reference beginning… | Now at | Notes |
-|---|---|---|
-| `scratch/preprint-repositories/` | `archive/research/preprint-repositories/` | Subject grouping preserved exactly; nothing renamed |
-| `scratch/market-and-certification/shopify/` | `archive/guides/markets/artifacts/vendor-product-catalogues-2026-09-11/` | The only subject that was split |
-| `scratch/market-and-certification/` | `archive/guides/research/artifacts/certification-and-market-2026-09-11/` | ⚠ **the 163 exhibit PDFs are not there** — see below |
-| `scratch/schematic-tracing/` | `archive/guides/reverse-engineering/artifacts/schematic-tracing-2026-09-07/` | |
-| `scratch/lora-generations/` | `archive/guides/lora/artifacts/lora-generations-pass-2026-09-04/` | |
-| `scratch/esp32-p4-wifi6-touch-lcd-xc/` | `archive/devices/waveshare/esp32-p4-wifi6-touch-lcd-xc-shared/artifacts/research-scratch/` | |
-| `scratch/papermono-plugins-handoff-2026-09-11/` | `archive/software/applications/crosspoint-reader/plugins/papermono-plugins-handoff-2026-09-11/` | |
-| `scratch/index-merge/` | **`research/passes/index-merge/`** — *in this repository* | All 33 citing files were rewritten; see below |
-| `scratch/cross-cutting-synthesis/` | **`research/passes/cross-cutting-synthesis-2026-09-07/`** — *in this repository* | |
-| `scratch/_tmp-sweep-2026-08-26/`, `scratch/workspace/`, `scratch/misc/` | `archive/guides/research/artifacts/tmp-sweeps-2026-08-26/<same name>/` | ⚠ 116 MB of foreign tooling removed — see below |
-| `scratch/_rescued-from-tmp-2026-09-20/` | split nine ways — see [the rescue record](archive/guides/research/artifacts/rescued-from-tmp-2026-09-20/README.md) | |
+| Reference beginning…                                                    | Now at                                                                                                             | Notes                                                 |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `scratch/preprint-repositories/`                                        | `archive/research/preprint-repositories/`                                                                          | Subject grouping preserved exactly; nothing renamed   |
+| `scratch/market-and-certification/shopify/`                             | `archive/guides/markets/artifacts/vendor-product-catalogues-2026-09-11/`                                           | The only subject that was split                       |
+| `scratch/market-and-certification/`                                     | `archive/guides/research/artifacts/certification-and-market-2026-09-11/`                                           | ⚠ **the 163 exhibit PDFs are not there** — see below |
+| `scratch/schematic-tracing/`                                            | `archive/guides/reverse-engineering/artifacts/schematic-tracing-2026-09-07/`                                       |                                                       |
+| `scratch/lora-generations/`                                             | `archive/guides/lora/artifacts/lora-generations-pass-2026-09-04/`                                                  |                                                       |
+| `scratch/esp32-p4-wifi6-touch-lcd-xc/`                                  | `archive/devices/waveshare/esp32-p4-wifi6-touch-lcd-xc-shared/artifacts/research-scratch/`                         |                                                       |
+| `scratch/papermono-plugins-handoff-2026-09-11/`                         | `archive/software/applications/crosspoint-reader/plugins/papermono-plugins-handoff-2026-09-11/`                    |                                                       |
+| `scratch/index-merge/`                                                  | **`research/passes/index-merge/`** — _in this repository_                                                          | All 33 citing files were rewritten; see below         |
+| `scratch/cross-cutting-synthesis/`                                      | **`research/passes/cross-cutting-synthesis-2026-09-07/`** — _in this repository_                                   |                                                       |
+| `scratch/_tmp-sweep-2026-08-26/`, `scratch/workspace/`, `scratch/misc/` | `archive/guides/research/artifacts/tmp-sweeps-2026-08-26/<same name>/`                                             | ⚠ 116 MB of foreign tooling removed — see below      |
+| `scratch/_rescued-from-tmp-2026-09-20/`                                 | split nine ways — see [the rescue record](archive/guides/research/artifacts/rescued-from-tmp-2026-09-20/README.md) |                                                       |
 
 Subjects **not** covered by this pass (`eink-software`, `tanmatsu`, `m5stack-*`, `xteink`,
 `lilygo-*`, `zerowriter*`, `waveshare-epaper*`, `xiao-esp32s3-sense`,
@@ -39,7 +39,7 @@ same convention: `archive/devices/<vendor>/<product>/artifacts/research-scratch/
 ## The one rewrite that was applied to records
 
 `scratch/index-merge/` → `research/passes/index-merge/` was substituted in **33 files, 90
-occurrences**, because those documents were promoted *into* this repository and a repository
+occurrences**, because those documents were promoted _into_ this repository and a repository
 record must not depend on a path outside it. Both `scratch/` and `research/` sit at the
 repository root, so no `../` depth changed; the edit is a pure string substitution with **zero
 lines added or removed**. 36 Markdown links were then resolved against the filesystem: **0
@@ -49,18 +49,18 @@ Every other `scratch/…` reference in the repository was **left untouched**.
 
 ## Where the bulk went, by subject
 
-| Subject | Files | Bytes | Tree digest (verified identical after the move) |
-|---|---:|---:|---|
-| `preprint-repositories` | 903 | 243,783,241 | `46b31fcd2d337b57f37edbbeee154d7cb4af932c2f06840c12de2f1937cc899b` |
-| `_rescued-from-tmp-2026-09-20` | 1,936 | 323,956,202 | `bd4acbfb5f777f22d195468b9bde739b183e998f18321e580af38c6428ec295b` *(split — reconciled per-group)* |
-| `_tmp-sweep-2026-08-26` + `workspace` + `misc` | 2,040 + 1,065 + 13 | 81,495,481 + 24,428,090 + 11,961,564 | split: 54 files / 27,671,868 B kept · 3,064 files / 89,213,267 B foreign |
-| `market-and-certification` | 54 | 12,367,881 | `17cb1517a44aed28a39e2758b51e7547161de6922e40183be25f5b0fde1d0853` → 48 + 6 after the split |
-| `lora-generations` | 147 | 10,897,032 | `f9cb36466c89dade5727ab62b62437648a88a25027aa7982295066c32bf4b223` |
-| `esp32-p4-wifi6-touch-lcd-xc` | 23 | 3,065,531 | `ed847572df6c0a232f90f1f20382be97ab9649878e53b252718746793eb611ad` |
-| `papermono-plugins-handoff-2026-09-11` | 54 | 499,610 | `11a62e468f936302a9bea43e2940c6f9f9bd1b7e790d811fef13cea467e5cb41` |
-| `index-merge` | 12 | 314,480 | `5fbc90c43c33266a99b08c9c86e118fb899b174adae8a99fecabd09344d47700` |
-| `schematic-tracing` | 8 | 52,193 | `4c2805ec9a54f6e0129dfcca299bf6bbe8afbb362a8b1cf6d3487865b9a78b19` |
-| `cross-cutting-synthesis` | 1 | 4,787 | `dc598e25467377cc4de3ae615ac15e0f9f42cd64954fe9e62f72c82011b06ebd` |
+| Subject                                        |              Files |                                Bytes | Tree digest (verified identical after the move)                                                     |
+| ---------------------------------------------- | -----------------: | -----------------------------------: | --------------------------------------------------------------------------------------------------- |
+| `preprint-repositories`                        |                903 |                          243,783,241 | `46b31fcd2d337b57f37edbbeee154d7cb4af932c2f06840c12de2f1937cc899b`                                  |
+| `_rescued-from-tmp-2026-09-20`                 |              1,936 |                          323,956,202 | `bd4acbfb5f777f22d195468b9bde739b183e998f18321e580af38c6428ec295b` _(split — reconciled per-group)_ |
+| `_tmp-sweep-2026-08-26` + `workspace` + `misc` | 2,040 + 1,065 + 13 | 81,495,481 + 24,428,090 + 11,961,564 | split: 54 files / 27,671,868 B kept · 3,064 files / 89,213,267 B foreign                            |
+| `market-and-certification`                     |                 54 |                           12,367,881 | `17cb1517a44aed28a39e2758b51e7547161de6922e40183be25f5b0fde1d0853` → 48 + 6 after the split         |
+| `lora-generations`                             |                147 |                           10,897,032 | `f9cb36466c89dade5727ab62b62437648a88a25027aa7982295066c32bf4b223`                                  |
+| `esp32-p4-wifi6-touch-lcd-xc`                  |                 23 |                            3,065,531 | `ed847572df6c0a232f90f1f20382be97ab9649878e53b252718746793eb611ad`                                  |
+| `papermono-plugins-handoff-2026-09-11`         |                 54 |                              499,610 | `11a62e468f936302a9bea43e2940c6f9f9bd1b7e790d811fef13cea467e5cb41`                                  |
+| `index-merge`                                  |                 12 |                              314,480 | `5fbc90c43c33266a99b08c9c86e118fb899b174adae8a99fecabd09344d47700`                                  |
+| `schematic-tracing`                            |                  8 |                               52,193 | `4c2805ec9a54f6e0129dfcca299bf6bbe8afbb362a8b1cf6d3487865b9a78b19`                                  |
+| `cross-cutting-synthesis`                      |                  1 |                                4,787 | `dc598e25467377cc4de3ae615ac15e0f9f42cd64954fe9e62f72c82011b06ebd`                                  |
 
 ## ⚠ Three things a reader following an old path needs to know
 
@@ -86,7 +86,7 @@ PDFs and compared byte-for-byte (`pdfimages -png <ID>-internal-photos.pdf int`, 
 
 ### 2. 116 MB of what was in `scratch/` was never hardware material
 
-Three `/tmp` sweeps between 2026-08-26 and 2026-09-20 copied *everything* loose in `/tmp`, which
+Three `/tmp` sweeps between 2026-08-26 and 2026-09-20 copied _everything_ loose in `/tmp`, which
 included whatever other tooling was running on the host: `hermes_agent` 0.19.0 (a Python CLI, 974
 files), two byte-identical copies of `@earendil-works/pi-coding-agent` v0.84.3 (an npm package,
 1,044 files each), a nixpkgs maintainer diff, a NixOS build log, a Hyprland configuration session
@@ -101,24 +101,24 @@ base. Forcing it into `devices/` or `components/` would have been worse than eit
 
 These are research evidence and must not be "corrected":
 
-| File | Where it is now | The lie |
-|---|---|---|
-| `ms.pdf`, `sib.pdf`, `p.bin` | `archive/guides/research/artifacts/tmp-sweeps-2026-08-26/_tmp-sweep-2026-08-26/loose-files/` | HTML LCSC pages served with 200 under binary extensions |
-| `bq25306.txt` | same | ⚠ Two READMEs call it "extraction failed". It is **139 KB of correct text**; the *claim* is the specimen |
-| `dd.html` | same | correctly named — the control |
-| `ocr_*.png` / `ocr_*.jpg` | same, and `…/workspace/tmp-sweep/` | JPEG data under `.png` names in two of the three copies |
-| `61979758LR2021_V1_1_datasheet.pdf` | `archive/guides/lora/artifacts/lora-generations-pass-2026-09-04/dl/` | A Mouser *"Access to this page has been denied"* page, HTTP 200, `.pdf` name |
-| `cf.bin`, `t.bin`, `t2.bin`, `t3.bin`, `t4.bin` | `archive/components/solomon-systech/shared-artifacts/epaper-controller-research-2026-09-11/` | All five are HTML; `t.bin` is a **404 body** |
-| `ssd1677.txt`, `ssd1680.txt` | same | Text of the **wrong parts** (SSD1681 and SSD7317) under those names |
-| `adobe-eol.html` | `archive/software/applications/crosspoint-reader/plugins/rescued-from-tmp-2026-09-20/bytebooks-platform-transition/` | A 446-byte Akamai *Access Denied* body next to the 139 KB page that succeeded |
-| `cn.html` | `archive/guides/research/artifacts/retrieval-specimens-2026-09-11/` | A Zhihu bot-block token page, served 200, containing no article |
+| File                                            | Where it is now                                                                                                      | The lie                                                                                                   |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `ms.pdf`, `sib.pdf`, `p.bin`                    | `archive/guides/research/artifacts/tmp-sweeps-2026-08-26/_tmp-sweep-2026-08-26/loose-files/`                         | HTML LCSC pages served with 200 under binary extensions                                                   |
+| `bq25306.txt`                                   | same                                                                                                                 | ⚠ Two READMEs call it "extraction failed". It is **139 KB of correct text**; the _claim_ is the specimen |
+| `dd.html`                                       | same                                                                                                                 | correctly named — the control                                                                             |
+| `ocr_*.png` / `ocr_*.jpg`                       | same, and `…/workspace/tmp-sweep/`                                                                                   | JPEG data under `.png` names in two of the three copies                                                   |
+| `61979758LR2021_V1_1_datasheet.pdf`             | `archive/guides/lora/artifacts/lora-generations-pass-2026-09-04/dl/`                                                 | A Mouser _"Access to this page has been denied"_ page, HTTP 200, `.pdf` name                              |
+| `cf.bin`, `t.bin`, `t2.bin`, `t3.bin`, `t4.bin` | `archive/components/solomon-systech/shared-artifacts/epaper-controller-research-2026-09-11/`                         | All five are HTML; `t.bin` is a **404 body**                                                              |
+| `ssd1677.txt`, `ssd1680.txt`                    | same                                                                                                                 | Text of the **wrong parts** (SSD1681 and SSD7317) under those names                                       |
+| `adobe-eol.html`                                | `archive/software/applications/crosspoint-reader/plugins/rescued-from-tmp-2026-09-20/bytebooks-platform-transition/` | A 446-byte Akamai _Access Denied_ body next to the 139 KB page that succeeded                             |
+| `cn.html`                                       | `archive/guides/research/artifacts/retrieval-specimens-2026-09-11/`                                                  | A Zhihu bot-block token page, served 200, containing no article                                           |
 
 ## What was promoted into the repository, and why
 
-| Promoted | Files | Why it could not stay outside the repository |
-|---|---:|---|
-| [`research/passes/index-merge/`](research/passes/index-merge/README.md) | 12 | `corrections-requiring-review.md` is cited by **30 device and component records** as the authority for a dated correction, and the root README's *Research passes* table links the pass report. The archive is machine-local; a cloner never has it |
-| [`research/passes/cross-cutting-synthesis-2026-09-07/`](research/passes/cross-cutting-synthesis-2026-09-07/README.md) | 1 | An authored pass report for four repository documents, with its negative results recorded nowhere else |
+| Promoted                                                                                                              | Files | Why it could not stay outside the repository                                                                                                                                                                                                        |
+| --------------------------------------------------------------------------------------------------------------------- | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`research/passes/index-merge/`](research/passes/index-merge/README.md)                                               |    12 | `corrections-requiring-review.md` is cited by **30 device and component records** as the authority for a dated correction, and the root README's _Research passes_ table links the pass report. The archive is machine-local; a cloner never has it |
+| [`research/passes/cross-cutting-synthesis-2026-09-07/`](research/passes/cross-cutting-synthesis-2026-09-07/README.md) |     1 | An authored pass report for four repository documents, with its negative results recorded nowhere else                                                                                                                                              |
 
 Both are small (319 KB combined) and entirely authored text plus the six reproducibility scripts
 the report links. The **bulky** evidence for index-merge round two — 314 files, 60 MB of pre-edit

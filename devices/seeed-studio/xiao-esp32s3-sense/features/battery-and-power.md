@@ -36,21 +36,21 @@ Use a **qualified rechargeable 3.7 V lithium cell**. The pads are on the bottom 
 
 ## 3. Charging
 
-| Property | Value |
-|---|---|
-| Charger | SG Micro **SGM40567-4.2XG/TR**, linear |
-| Float voltage | 4.2 V |
+| Property           | Value                                                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Charger            | SG Micro **SGM40567-4.2XG/TR**, linear                                                                                                      |
+| Float voltage      | 4.2 V                                                                                                                                       |
 | **Charge current** | **~110 mA** (schematic) / **100 mA** (wiki) — [conflict](../gaps-and-conflicts.md#3-battery-charge-current-110-ma-schematic-vs-100-ma-wiki) |
-| Trickle | 0.9 mA (wiki) |
-| Set by | **R10 = 220 kΩ**, `I ≈ 24000 / R10(Ω)` |
+| Trickle            | 0.9 mA (wiki)                                                                                                                               |
+| Set by             | **R10 = 220 kΩ**, `I ≈ 24000 / R10(Ω)`                                                                                                      |
 
 ### Charge LED behaviour — not what you expect
 
-| State | Red LED |
-|---|---|
+| State                         | Red LED                      |
+| ----------------------------- | ---------------------------- |
 | USB connected, **no battery** | On, then **off after ~30 s** |
-| Battery connected, charging | **Flashing** |
-| Charge complete | **Off** |
+| Battery connected, charging   | **Flashing**                 |
+| Charge complete               | **Off**                      |
 
 **"Flashing" means charging** here, where most boards use steady-on. And "off" is ambiguous — it means either fully charged or no battery. This is a frequent source of "is it even charging?" confusion.
 
@@ -58,14 +58,14 @@ Use a **qualified rechargeable 3.7 V lithium cell**. The pads are on the bottom 
 
 R10 programs it, so ~110 mA is not fixed:
 
-| R10 | Implied current |
-|---|---|
-| 330 kΩ | ~73 mA |
-| **220 kΩ (stock)** | **~110 mA** |
-| 150 kΩ | ~160 mA |
-| 110 kΩ | ~218 mA |
+| R10                | Implied current |
+| ------------------ | --------------- |
+| 330 kΩ             | ~73 mA          |
+| **220 kΩ (stock)** | **~110 mA**     |
+| 150 kΩ             | ~160 mA         |
+| 110 kΩ             | ~218 mA         |
 
-At ~110 mA a 1000 mAh cell takes roughly 10 hours, which is why people attempt this. **Cautions:** it is a *linear* charger, so the extra power becomes heat in a 0.92 × 1.16 mm WLCSP on a 21 mm board; and this is **`inferred` from a schematic annotation, untested**.
+At ~110 mA a 1000 mAh cell takes roughly 10 hours, which is why people attempt this. **Cautions:** it is a _linear_ charger, so the extra power becomes heat in a 0.92 × 1.16 mm WLCSP on a 21 mm board; and this is **`inferred` from a schematic annotation, untested**.
 
 ## 4. You cannot read the battery voltage
 
@@ -89,7 +89,7 @@ BAT+ ──[ R1 ]──┬──[ R2 ]── GND
 
 With R1 = R2 = 100 kΩ you halve 4.2 V to 2.1 V, comfortably inside ADC1's range.
 
-**Watch the quiescent drain.** A 2 × 100 kΩ divider across 4.0 V draws **20 µA continuously** — comparable to the *vendor-claimed* deep-sleep budget (~34 µA), though [the real figure with a camera is far higher](deep-sleep.md). For a sleeping design, either use much larger resistors (1 MΩ each ≈ 2 µA, at the cost of ADC accuracy) or switch the divider with a MOSFET from a GPIO so it only draws current while sampling.
+**Watch the quiescent drain.** A 2 × 100 kΩ divider across 4.0 V draws **20 µA continuously** — comparable to the _vendor-claimed_ deep-sleep budget (~34 µA), though [the real figure with a camera is far higher](deep-sleep.md). For a sleeping design, either use much larger resistors (1 MΩ each ≈ 2 µA, at the cost of ADC accuracy) or switch the divider with a MOSFET from a GPIO so it only draws current while sampling.
 
 Also calibrate: ESP32-S3 ADC readings are not precise without correction, and `esp_adc_cal` / `analogReadMilliVolts()` exist for this reason.
 
@@ -99,31 +99,31 @@ Also calibrate: ESP32-S3 ADC readings are not precise without correction, and `e
 
 Vendor-published. **Not measured here.**
 
-| Mode | XIAO ESP32S3 | **Sense** |
-|---|---|---|
-| Modem-sleep | 27 mA | 31.6 mA @ 3.8 V |
-| Light-sleep | 2 mA | 2.45 mA @ 3.8 V |
-| **Deep-sleep** | **14 µA** | **33.51 µA @ 3.8 V** |
-| Webcam, average | — | ~155 mA @ 3.8 V |
-| Webcam, peak (capture) | — | ~366 mA @ 3.8 V |
-| Mic record + SD write, avg | — | 64.5 mA @ 3.8 V |
-| Mic record + SD write, peak | — | 109.3 mA @ 3.8 V |
+| Mode                        | XIAO ESP32S3 | **Sense**            |
+| --------------------------- | ------------ | -------------------- |
+| Modem-sleep                 | 27 mA        | 31.6 mA @ 3.8 V      |
+| Light-sleep                 | 2 mA         | 2.45 mA @ 3.8 V      |
+| **Deep-sleep**              | **14 µA**    | **33.51 µA @ 3.8 V** |
+| Webcam, average             | —            | ~155 mA @ 3.8 V      |
+| Webcam, peak (capture)      | —            | ~366 mA @ 3.8 V      |
+| Mic record + SD write, avg  | —            | 64.5 mA @ 3.8 V      |
+| Mic record + SD write, peak | —            | 109.3 mA @ 3.8 V     |
 
 ### The deep-sleep number is contested
 
 Seeed publishes **three mutually inconsistent** low-power figures for the Sense:
 
-| Figure | Source |
-|---|---|
-| **33.51 µA** | wiki spec table |
-| **3 mA** | wiki spec table, different row |
-| **26.5 mA** | XIAO Reference Design catalogue, p.12 |
+| Figure       | Source                                |
+| ------------ | ------------------------------------- |
+| **33.51 µA** | wiki spec table                       |
+| **3 mA**     | wiki spec table, different row        |
+| **26.5 mA**  | XIAO Reference Design catalogue, p.12 |
 
 Plan around **~34 µA**, but **verify on your own hardware** before making a battery-life claim. See [`../gaps-and-conflicts.md` §4](../gaps-and-conflicts.md#4-seeeds-own-spec-table-gives-two-different-deep-sleep-figures-for-the-sense).
 
 ### Why the Sense sleeps worse than the bare board
 
-**Vendor figures: ~34 µA vs 14 µA — about 2.4×.** ⚠ *In practice it is far worse — see [`deep-sleep.md`](deep-sleep.md).* The cause is architectural: the camera has **no `PWDN` line** ([`camera.md` §3.1](../pinouts-and-buses.md#31-there-is-no-camera-power-down-or-reset-line--and-that-has-consequences)). It draws its idle current whenever the 3.3 V rail is up, and there is no way to switch it off in software.
+**Vendor figures: ~34 µA vs 14 µA — about 2.4×.** ⚠ _In practice it is far worse — see [`deep-sleep.md`](deep-sleep.md)._ The cause is architectural: the camera has **no `PWDN` line** ([`camera.md` §3.1](../pinouts-and-buses.md#31-there-is-no-camera-power-down-or-reset-line--and-that-has-consequences)). It draws its idle current whenever the 3.3 V rail is up, and there is no way to switch it off in software.
 
 If your design is "wake hourly, take a picture, sleep", that residual draw is the dominant term.
 
@@ -131,12 +131,12 @@ If your design is "wake hourly, take a picture, sleep", that residual draw is th
 
 Computed from the vendor figures above. **Arithmetic only** — no measurement, no real-world derating for cell ageing, temperature, or self-discharge.
 
-| Cell | Deep sleep @ 34 µA *(vendor claim — see [`deep-sleep.md`](deep-sleep.md))* | Mic+SD @ 64.5 mA | Webcam @ 155 mA |
-|---|---|---|---|
-| 250 mAh | ~10 months | ~3.9 h | ~1.6 h |
-| 500 mAh | ~1.7 years | ~7.8 h | ~3.2 h |
-| 1000 mAh | ~3.4 years | ~15.5 h | ~6.5 h |
-| 2000 mAh | ~6.7 years | ~31 h | ~12.9 h |
+| Cell     | Deep sleep @ 34 µA _(vendor claim — see [`deep-sleep.md`](deep-sleep.md))_ | Mic+SD @ 64.5 mA | Webcam @ 155 mA |
+| -------- | -------------------------------------------------------------------------- | ---------------- | --------------- |
+| 250 mAh  | ~10 months                                                                 | ~3.9 h           | ~1.6 h          |
+| 500 mAh  | ~1.7 years                                                                 | ~7.8 h           | ~3.2 h          |
+| 1000 mAh | ~3.4 years                                                                 | ~15.5 h          | ~6.5 h          |
+| 2000 mAh | ~6.7 years                                                                 | ~31 h            | ~12.9 h         |
 
 The multi-year sleep figures are theoretical — lithium self-discharge and the charger's own leakage will bound real life well before then. Treat them as "sleep current is not your problem", not as a shelf-life prediction.
 
@@ -144,12 +144,12 @@ Duty-cycled designs land between the columns. A wake-capture-sleep cycle is domi
 
 ## 7. Rail limits
 
-| Rail | Limit | Notes |
-|---|---|---|
-| `VCC_3V3` | **600 mA** (SGM6029) | Shared by SoC, flash, camera (98–140 mA), mic, microSD |
-| `3V3` header pin | output | **Do not back-feed** |
-| `5V` header pin | USB host | 0 V on battery |
-| Charge | ~110 mA | R10-programmed |
+| Rail             | Limit                | Notes                                                  |
+| ---------------- | -------------------- | ------------------------------------------------------ |
+| `VCC_3V3`        | **600 mA** (SGM6029) | Shared by SoC, flash, camera (98–140 mA), mic, microSD |
+| `3V3` header pin | output               | **Do not back-feed**                                   |
+| `5V` header pin  | USB host             | 0 V on battery                                         |
+| Charge           | ~110 mA              | R10-programmed                                         |
 
 Worst case — Wi-Fi TX burst + OV5640 (140 mA) + SD write — leaves limited margin. Budget accordingly before hanging peripherals off `3V3`.
 

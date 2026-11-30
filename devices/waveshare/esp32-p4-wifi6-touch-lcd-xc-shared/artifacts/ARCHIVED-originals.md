@@ -8,17 +8,17 @@ Archived **2026-08-30**. Placeholder written **2026-09-20** — until then the d
 a symlink and a provenance block in [`../README.md`](../README.md), which a reader arriving at
 this path directly would not have found.
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/waveshare/esp32-p4-wifi6-touch-lcd-xc-shared/artifacts/originals/` |
-| Archived to | `archive/devices/waveshare/esp32-p4-wifi6-touch-lcd-xc-shared/artifacts/originals/` |
-| Type | directory, **1 file** |
-| Reason | 112 MiB vendor demo archive; bulky, and mined — see below |
+| Field              | Value                                                                               |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| Original repo path | `devices/waveshare/esp32-p4-wifi6-touch-lcd-xc-shared/artifacts/originals/`         |
+| Archived to        | `archive/devices/waveshare/esp32-p4-wifi6-touch-lcd-xc-shared/artifacts/originals/` |
+| Type               | directory, **1 file**                                                               |
+| Reason             | 112 MiB vendor demo archive; bulky, and mined — see below                           |
 
 ## Contents
 
-| File | Bytes | SHA-256 |
-|---|---:|---|
+| File                                   |       Bytes | SHA-256                                                            |
+| -------------------------------------- | ----------: | ------------------------------------------------------------------ |
 | `ESP32-P4-WIFI6-Touch-LCD-XC-Demo.zip` | 117,768,225 | `b5319593738e114270852d84be0fdd8ccdc21ef1dac897b15f4fad5069dd66b8` |
 
 ## How to get it back
@@ -57,19 +57,19 @@ variant records. The ZIP is raw material; none of the findings depend on reopeni
 Both were checked against upstream and found **byte-for-byte stock**, so they are reacquirable
 by definition and no copy is retained anywhere:
 
-| Bundled path in the demo | Upstream | Version | Pinned commit |
-|---|---|---|---|
-| `Arduino/libraries/lvgl` | [`lvgl/lvgl`](https://github.com/lvgl/lvgl) | **v9.3.0** | `c033a98afddd65aaafeebea625382a94020fe4a7` |
+| Bundled path in the demo                    | Upstream                                                                        | Version    | Pinned commit                              |
+| ------------------------------------------- | ------------------------------------------------------------------------------- | ---------- | ------------------------------------------ |
+| `Arduino/libraries/lvgl`                    | [`lvgl/lvgl`](https://github.com/lvgl/lvgl)                                     | **v9.3.0** | `c033a98afddd65aaafeebea625382a94020fe4a7` |
 | `Arduino/libraries/GFX_Library_for_Arduino` | [`moononournation/Arduino_GFX`](https://github.com/moononournation/Arduino_GFX) | **v1.6.0** | `e7f29f12b247015c0cf99f59a525e30cd1b1dab1` |
 
 Standalone release zips of both were downloaded in 2026-08 for that comparison and held in
 scratch until **2026-09-20**, when they were dropped as reacquirable upstream releases:
 
-| Release zip | Bytes | SHA-256 |
-|---|---:|---|
-| `lvgl-9.3.0.zip` | 90,040,639 | `7225e7d2b83f89f3d089d3c3492083d447abb990fded24ad5bbaaa541e8746af` |
-| `Arduino_GFX-1.6.0.zip` | 10,824,248 | `00b69b399408691aa21ecbe2113277541241d33cebc0865ccbf1c5024a2270cd` |
-| `esp_lcd_jd9365-2.0.2.zip` | 16,200 | `ab5975120d8c10d5de422bfe6eb0056af7a762ce7e57d67c8529987e858dd72a` |
+| Release zip                |      Bytes | SHA-256                                                            |
+| -------------------------- | ---------: | ------------------------------------------------------------------ |
+| `lvgl-9.3.0.zip`           | 90,040,639 | `7225e7d2b83f89f3d089d3c3492083d447abb990fded24ad5bbaaa541e8746af` |
+| `Arduino_GFX-1.6.0.zip`    | 10,824,248 | `00b69b399408691aa21ecbe2113277541241d33cebc0865ccbf1c5024a2270cd` |
+| `esp_lcd_jd9365-2.0.2.zip` |     16,200 | `ab5975120d8c10d5de422bfe6eb0056af7a762ce7e57d67c8529987e858dd72a` |
 
 ```bash
 curl -L -o lvgl-9.3.0.zip          https://github.com/lvgl/lvgl/archive/refs/tags/v9.3.0.zip
@@ -79,7 +79,7 @@ curl -L -o Arduino_GFX-1.6.0.zip   https://github.com/moononournation/Arduino_GF
 ```
 
 ⚠ A GitHub **tag zipball is not guaranteed byte-stable** across regeneration, so the two SHA-256
-values above may not reproduce even though the *content* will. The commit hashes are the
+values above may not reproduce even though the _content_ will. The commit hashes are the
 reliable identity — they were read out of the zip archive comments, which is where GitHub
 records them. `esp_lcd_jd9365-2.0.2.zip` carries no such comment; its identity is the registry
 version plus the `repository_info.commit_sha` in its own `idf_component.yml`,

@@ -29,18 +29,18 @@ the origin of **I²C** — the bus that half the components in this repository s
 
 ## 2. Product lines and how they fit together
 
-| Line | Lineage | What it is |
-|---|---|---|
-| **i.MX** (`i.MX 6/7/8/9`, `i.MX RT`) | Freescale | Application processors (Cortex-A) and crossover MCUs (`RT`, Cortex-M7/M33). The `i.MX RT` line is the closest competitor to the [ESP32-P4](../../components/espressif/esp32-p4/README.md) |
-| **LPC** | Philips/NXP | General-purpose Cortex-M MCUs |
-| **Kinetis** (`MK…`) | Freescale | Cortex-M MCUs; being folded into MCX |
-| **MCX** | NXP (new) | The unified successor to LPC and Kinetis |
-| **S32** | Freescale/NXP | Automotive processors |
-| **PN5xx / PN7xxx / NTAG** | Philips | **NFC** controllers and tags. The market leader |
-| **PCA / PCF / PCT** | Philips | I²C peripherals — I/O expanders (`PCA9555`), RTCs (`PCF8563`), LED drivers (`PCA9685`). **The parts most likely to appear beside an ESP32** |
-| **74HC / 74LVC / 74AHC** | Philips | Logic families |
-| **TJA / TJF** | | CAN, LIN, automotive Ethernet PHYs |
-| **PTN / PCA / TFA** | | USB-C PD controllers, muxes |
+| Line                                 | Lineage       | What it is                                                                                                                                                                                |
+| ------------------------------------ | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **i.MX** (`i.MX 6/7/8/9`, `i.MX RT`) | Freescale     | Application processors (Cortex-A) and crossover MCUs (`RT`, Cortex-M7/M33). The `i.MX RT` line is the closest competitor to the [ESP32-P4](../../components/espressif/esp32-p4/README.md) |
+| **LPC**                              | Philips/NXP   | General-purpose Cortex-M MCUs                                                                                                                                                             |
+| **Kinetis** (`MK…`)                  | Freescale     | Cortex-M MCUs; being folded into MCX                                                                                                                                                      |
+| **MCX**                              | NXP (new)     | The unified successor to LPC and Kinetis                                                                                                                                                  |
+| **S32**                              | Freescale/NXP | Automotive processors                                                                                                                                                                     |
+| **PN5xx / PN7xxx / NTAG**            | Philips       | **NFC** controllers and tags. The market leader                                                                                                                                           |
+| **PCA / PCF / PCT**                  | Philips       | I²C peripherals — I/O expanders (`PCA9555`), RTCs (`PCF8563`), LED drivers (`PCA9685`). **The parts most likely to appear beside an ESP32**                                               |
+| **74HC / 74LVC / 74AHC**             | Philips       | Logic families                                                                                                                                                                            |
+| **TJA / TJF**                        |               | CAN, LIN, automotive Ethernet PHYs                                                                                                                                                        |
+| **PTN / PCA / TFA**                  |               | USB-C PD controllers, muxes                                                                                                                                                               |
 
 **How this connects to the rest of this repository:** NXP's `PCA`/`PCF` I²C peripherals are the
 canonical way to add I/O to a pin-starved MCU, and NXP defined the I²C addressing rules that the
@@ -56,8 +56,8 @@ Premium, automotive-grade, heavily certified, extensively documented. NXP compet
 [TI](../texas-instruments/README.md), STMicroelectronics, Infineon, Renesas and Microchip.
 
 Documentation quality is **excellent**: full reference manuals (often 1,000+ pages), errata, app
-notes, IBIS models, and reference designs, all public. The friction is entirely in *access*
-(see §5 and §7), not in *existence*.
+notes, IBIS models, and reference designs, all public. The friction is entirely in _access_
+(see §5 and §7), not in _existence_.
 
 **NDA-gated material does exist**, principally for NFC secure-element programming and some
 automotive security features. This is a genuine and well-known limitation: the public `PN5xx`
@@ -89,7 +89,7 @@ MK 64 F N1M0 V LL12
 i.MX 8M Plus  ->  MIMX8ML8DVNLZAB
 ```
 
-**The practical rule: NXP has a *marketing* name and an *orderable* part number, and they are
+**The practical rule: NXP has a _marketing_ name and an _orderable_ part number, and they are
 different strings.** "i.MX 8M Plus" is not a part number. Documentation is indexed under the
 marketing name; ordering and datasheet URLs use the orderable number. Budget time for the
 translation. **[inference]** — this is an observation about the catalogue's structure, not a
@@ -99,13 +99,13 @@ documented NXP policy.
 
 ## 5. Documentation: URL patterns
 
-| Document class | Pattern | Status |
-|---|---|---|
-| Corporate / product | `https://www.nxp.com/products/...` | ✅ **with `curl` UA**, ❌ 404 with browser UA (S1, S2) |
-| **Datasheet** | `https://www.nxp.com/docs/en/data-sheet/<PART>.pdf` | ✅ **with `curl` UA** (S3) |
-| Reference manual | `https://www.nxp.com/docs/en/reference-manual/<DOC>.pdf` | **[unverified]** — inferred by symmetry; not probed |
-| Application note | `https://www.nxp.com/docs/en/application-note/<DOC>.pdf` | **[unverified]** — inferred; not probed |
-| User guide | `https://www.nxp.com/docs/en/user-guide/<DOC>.pdf` | **[unverified]** — inferred; not probed |
+| Document class      | Pattern                                                  | Status                                                 |
+| ------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
+| Corporate / product | `https://www.nxp.com/products/...`                       | ✅ **with `curl` UA**, ❌ 404 with browser UA (S1, S2) |
+| **Datasheet**       | `https://www.nxp.com/docs/en/data-sheet/<PART>.pdf`      | ✅ **with `curl` UA** (S3)                             |
+| Reference manual    | `https://www.nxp.com/docs/en/reference-manual/<DOC>.pdf` | **[unverified]** — inferred by symmetry; not probed    |
+| Application note    | `https://www.nxp.com/docs/en/application-note/<DOC>.pdf` | **[unverified]** — inferred; not probed                |
+| User guide          | `https://www.nxp.com/docs/en/user-guide/<DOC>.pdf`       | **[unverified]** — inferred; not probed                |
 
 The `docs/en/<class>/<name>.pdf` scheme is pleasantly regular. The document name is usually the part
 number for datasheets and an internal document ID (e.g. `AN12345`) otherwise.
@@ -124,12 +124,12 @@ If that fails, **then** try rotating UAs — but start with the default, contrar
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
-| Mouser / Digi-Key | ✅ Excellent, full catalogue |
-| NXP direct | ✅ Sells samples and dev boards |
-| LCSC | ✅ Good for the `PCA`/`PCF`/`74` commodity parts; thin for MCUs |
-| AliExpress | ⚠️ Commodity logic and I²C parts widely counterfeited or clone-sourced |
+| Channel           | Availability                                                           |
+| ----------------- | ---------------------------------------------------------------------- |
+| Mouser / Digi-Key | ✅ Excellent, full catalogue                                           |
+| NXP direct        | ✅ Sells samples and dev boards                                        |
+| LCSC              | ✅ Good for the `PCA`/`PCF`/`74` commodity parts; thin for MCUs        |
+| AliExpress        | ⚠️ Commodity logic and I²C parts widely counterfeited or clone-sourced |
 
 **[unverified]** No price observations are recorded. See
 [markets/vendor-comparison.md](../../guides/markets/vendor-comparison.md).
@@ -153,12 +153,12 @@ If that fails, **then** try rotating UAs — but start with the default, contrar
 
 ## 8. Parts and devices we document
 
-**No README records yet — but we hold two NXP datasheets**, and notably we obtained them *without*
+**No README records yet — but we hold two NXP datasheets**, and notably we obtained them _without_
 touching `nxp.com` (which would have required the UA inversion in §7).
 
-| Part | Artifact | Bytes | Record |
-|---|---|---|---|
-| **PCF85063A** (tiny RTC/calendar, I²C) | [`components/nxp/pcf85063a/artifacts/pcf85063a-datasheet.pdf`](../../components/nxp/pcf85063a/artifacts/pcf85063a-datasheet.pdf) | 726,288 | ❌ **missing** |
+| Part                                     | Artifact                                                                                                                               | Bytes   | Record         |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------- |
+| **PCF85063A** (tiny RTC/calendar, I²C)   | [`components/nxp/pcf85063a/artifacts/pcf85063a-datasheet.pdf`](../../components/nxp/pcf85063a/artifacts/pcf85063a-datasheet.pdf)       | 726,288 | ❌ **missing** |
 | **PCF8563** (RTC/calendar, I²C), Rev. 11 | [`components/nxp/pcf8563/artifacts/pcf8563-datasheet-rev-11.pdf`](../../components/nxp/pcf8563/artifacts/pcf8563-datasheet-rev-11.pdf) | 495,457 | ❌ **missing** |
 
 Both are **`PCF` Philips-heritage I²C peripherals** — exactly the category §2 predicted would be the
@@ -172,17 +172,16 @@ NXP parts most likely to appear beside an ESP32.
 See also [`components/haoyu/hym8563/`](../haoyu/README.md) — the **HYM8563** is a widely-used
 PCF8563 work-alike, and the two datasheets are worth reading together.
 
-Writing these records is **outstanding work**.
----
+## Writing these records is **outstanding work**.
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | **Negative probe** — NXP home with browser UA | probe | https://www.nxp.com/ (Chrome 131 UA) | 2026-08-24 | **HTTP 404** |
-| S2 | NXP home with default `curl` UA | probe | https://www.nxp.com/ (`curl/8.5.0`) | 2026-08-24 | **HTTP 200** — the inversion |
-| S3 | PN7150 datasheet, both UAs | probe | https://www.nxp.com/docs/en/data-sheet/PN7150.pdf | 2026-08-24 | **404 with Chrome UA, 200 with `curl` UA** — the `docs/en/data-sheet/<PART>.pdf` pattern works, but only unauthenticated-looking |
-| S4 | UA rotation set | probe | https://www.nxp.com/ with WhatsApp, ChatGPT-User, ClaudeBot and Safari UAs | 2026-08-24 | **All returned 404.** Only the bare `curl` UA succeeded |
+| ID  | Title                                         | Class | URL                                                                        | Retrieved  | Establishes                                                                                                                      |
+| --- | --------------------------------------------- | ----- | -------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| S1  | **Negative probe** — NXP home with browser UA | probe | https://www.nxp.com/ (Chrome 131 UA)                                       | 2026-08-24 | **HTTP 404**                                                                                                                     |
+| S2  | NXP home with default `curl` UA               | probe | https://www.nxp.com/ (`curl/8.5.0`)                                        | 2026-08-24 | **HTTP 200** — the inversion                                                                                                     |
+| S3  | PN7150 datasheet, both UAs                    | probe | https://www.nxp.com/docs/en/data-sheet/PN7150.pdf                          | 2026-08-24 | **404 with Chrome UA, 200 with `curl` UA** — the `docs/en/data-sheet/<PART>.pdf` pattern works, but only unauthenticated-looking |
+| S4  | UA rotation set                               | probe | https://www.nxp.com/ with WhatsApp, ChatGPT-User, ClaudeBot and Safari UAs | 2026-08-24 | **All returned 404.** Only the bare `curl` UA succeeded                                                                          |
 
 > **Evidence boundary.** S1–S4 are **HTTP status probes performed 2026-08-24**; they were **not**
 > byte-validated for `%PDF` magic, so S3 establishes that the URL responds, not conclusively that it

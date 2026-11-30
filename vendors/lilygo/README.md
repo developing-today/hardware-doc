@@ -13,17 +13,17 @@ Other agents: **append a section rather than rewriting.**
 
 ## 1. Where things actually are
 
-| Document class | Where | Reliability |
-|---|---|---|
-| Schematics (PDF) | `github.com/Xinyuan-LilyGO/<board>/schematic/` | **good** — most boards have one |
-| Chip datasheets (mirrored) | same repo, `datasheet/` or `information/` | **the only source for several parts.** Sitronix, Raydium, Hynitron, AXS, Chipone and Shenghe publish nothing openly |
-| Pin maps | `examples/*/pin_config.h`, `pins_config.h` or `utilities.h` — **the name varies by board** | **good, and authoritative** |
-| Cross-board pin maps | `Xinyuan-LilyGO/LilyGo-Display-IDF` → `main/product_pins.h` | **excellent** — nine boards in one file |
-| Factory firmware | same repo, `firmware/`, plus `firmware/README.MD` | good |
-| Mechanical (DWG/DXF/STP/STL/7z) | same repo, `dimensions/` | good |
-| Board definitions | `boards/*.json` (PlatformIO) — path is sometimes `board/` singular | good |
-| Prices, SKUs, launch dates, stock | `https://lilygo.cc/collections/all/products.json` | **excellent, and machine-readable** |
-| Revision history, changelog, ECNs, BOMs, errata | **nowhere.** None exists for any board | — |
+| Document class                                  | Where                                                                                      | Reliability                                                                                                         |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Schematics (PDF)                                | `github.com/Xinyuan-LilyGO/<board>/schematic/`                                             | **good** — most boards have one                                                                                     |
+| Chip datasheets (mirrored)                      | same repo, `datasheet/` or `information/`                                                  | **the only source for several parts.** Sitronix, Raydium, Hynitron, AXS, Chipone and Shenghe publish nothing openly |
+| Pin maps                                        | `examples/*/pin_config.h`, `pins_config.h` or `utilities.h` — **the name varies by board** | **good, and authoritative**                                                                                         |
+| Cross-board pin maps                            | `Xinyuan-LilyGO/LilyGo-Display-IDF` → `main/product_pins.h`                                | **excellent** — nine boards in one file                                                                             |
+| Factory firmware                                | same repo, `firmware/`, plus `firmware/README.MD`                                          | good                                                                                                                |
+| Mechanical (DWG/DXF/STP/STL/7z)                 | same repo, `dimensions/`                                                                   | good                                                                                                                |
+| Board definitions                               | `boards/*.json` (PlatformIO) — path is sometimes `board/` singular                         | good                                                                                                                |
+| Prices, SKUs, launch dates, stock               | `https://lilygo.cc/collections/all/products.json`                                          | **excellent, and machine-readable**                                                                                 |
+| Revision history, changelog, ECNs, BOMs, errata | **nowhere.** None exists for any board                                                     | —                                                                                                                   |
 
 ## 2. The store's product feed is the best market source there is
 
@@ -45,7 +45,7 @@ nowhere else), `updated_at`, `product_type`, full-resolution image URLs, and per
 
 - **Variant titles carry hardware revisions.** `H619 "V1.0 Non-Soldered Pin"` and
   `H713 "V2.0 Non-Soldered Pin"` are two PCB revisions in one dropdown, both in stock. This is
-  often the *only* place a revision is named.
+  often the _only_ place a revision is named.
 - **Regional SKUs are the same board at a markup** (`H577` USD 9.54 vs `USH577` USD 14.04) and
   are frequently out of stock.
 - **Duplicate product pages exist** — `t-display-s3` and `t-display-s3-copy` both list SKU
@@ -70,14 +70,14 @@ header before rotating anything.
 
 This is LilyGO's most distinctive trap, and it will silently give you the wrong file.
 
-| Repository | Default branch | What it encodes |
-|---|---|---|
-| `T-Display-S3-Long` | **`T-Display-S3-Long-cst3530`** | a **touch-controller revision** |
-| `T-Display-S3-AMOLED-1.64` | **`arduino-esp32-libs_V2.0.14`** | a pinned Arduino core |
-| `T-CameraPlus-S3`, `T-Circle-S3` | `arduino-esp32-libs_V2.0.14` | as above |
-| `T-Encoder-Pro` | `arduino-esp32-libs_V3.0.7` | a *different* pinned core |
-| `T5S3-4.7-e-paper-PRO` | `H752-01` | an SKU |
-| `LilyGo-EPD47` | `esp32s3` | a target |
+| Repository                       | Default branch                   | What it encodes                 |
+| -------------------------------- | -------------------------------- | ------------------------------- |
+| `T-Display-S3-Long`              | **`T-Display-S3-Long-cst3530`**  | a **touch-controller revision** |
+| `T-Display-S3-AMOLED-1.64`       | **`arduino-esp32-libs_V2.0.14`** | a pinned Arduino core           |
+| `T-CameraPlus-S3`, `T-Circle-S3` | `arduino-esp32-libs_V2.0.14`     | as above                        |
+| `T-Encoder-Pro`                  | `arduino-esp32-libs_V3.0.7`      | a _different_ pinned core       |
+| `T5S3-4.7-e-paper-PRO`           | `H752-01`                        | an SKU                          |
+| `LilyGo-EPD47`                   | `esp32s3`                        | a target                        |
 
 **Always read `.default_branch` from the API and resolve it to a commit SHA before fetching.**
 Cite the SHA, never the branch — LilyGO force-pushes.
@@ -95,34 +95,34 @@ the whole tree.
 
 ### Naming is inconsistent between repo and product
 
-`T-Display-S3-AMOLED` is a repo *and* a product; but the S2 board's repo is
+`T-Display-S3-AMOLED` is a repo _and_ a product; but the S2 board's repo is
 **`LilyGo-T-Display-S3`**-style (`LilyGo-T-Display-S2`), not `T-Display-S2`. `gh api
 repos/Xinyuan-LilyGO/T-Display-S2` 404s. Search the org listing rather than guessing paths.
 
 ### Licences are inconsistent, and sometimes absent
 
-| Repo | Licence |
-|---|---|
-| `T-Display-S3`, `T-Display-S3-AMOLED`, `LilyGo-AMOLED-Series`, `T-Dongle-S3`, `T-QT`, `LilyGo-Display-IDF` | MIT |
-| `T-Display-S3-AMOLED-1.64`, `T-Display-S3-Pro-MVSRBoard`, `T-Display-S3-Pro-MVSRLora` | GPL-3.0 |
-| **`T-Display-S3-Long`, `T-Display-S3-Pro`, `T-Touchbar-AMOLED`** | **none declared** |
+| Repo                                                                                                       | Licence           |
+| ---------------------------------------------------------------------------------------------------------- | ----------------- |
+| `T-Display-S3`, `T-Display-S3-AMOLED`, `LilyGo-AMOLED-Series`, `T-Dongle-S3`, `T-QT`, `LilyGo-Display-IDF` | MIT               |
+| `T-Display-S3-AMOLED-1.64`, `T-Display-S3-Pro-MVSRBoard`, `T-Display-S3-Pro-MVSRLora`                      | GPL-3.0           |
+| **`T-Display-S3-Long`, `T-Display-S3-Pro`, `T-Touchbar-AMOLED`**                                           | **none declared** |
 
-Note that MIT is a *software* licence and LilyGO applies no hardware licence at all, so **the
+Note that MIT is a _software_ licence and LilyGO applies no hardware licence at all, so **the
 redistribution status of a schematic PDF inside an MIT repository is unstated**, and inside an
 unlicensed repository it is doubly unknown. Mirrored **chip** datasheets are third-party
 copyright regardless of the repo licence, and several are marked CONFIDENTIAL — see §5.
 
 ## 4. Pin maps: three filenames, one job
 
-| Filename | Boards |
-|---|---|
-| `pin_config.h` | T-Display-S3; the 1.43/1.75″ AMOLED (under `components/private_library/`) |
-| `pins_config.h` | AMOLED 1.91″, Long |
-| `utilities.h` | Pro |
+| Filename              | Boards                                                                       |
+| --------------------- | ---------------------------------------------------------------------------- |
+| `pin_config.h`        | T-Display-S3; the 1.43/1.75″ AMOLED (under `components/private_library/`)    |
+| `pins_config.h`       | AMOLED 1.91″, Long                                                           |
+| `utilities.h`         | Pro                                                                          |
 | `main/product_pins.h` | **`LilyGo-Display-IDF` — nine boards in one file, behind `CONFIG_LILYGO_*`** |
 
 **Read `product_pins.h` first.** It is the single best cross-board source in the catalogue and
-several boards' pin maps are *only* correct there.
+several boards' pin maps are _only_ correct there.
 
 **Per-board headers contain copy-paste defects.** `T-Display-S3-Long`'s
 `examples/factory/pins_config.h` @ `37a7e83` defines `PIN_BAT_VOLT 2` while also defining
@@ -154,7 +154,7 @@ works on the others returns **nothing** on it. You need a CMap decoder.
 **Chipone's `CO5300_V0.01.pdf` has a uniform `+0x1D` code-point offset.** Extracted naively it
 reads `&2||2/(' … &+,321(7HFKQRORJ\`; through its `/ToUnicode` CMap it reads
 `FOD300 … FHHPONE TecOnology` — **human-legible and wrong**, the most dangerous failure mode
-there is. Both decode consistently to *CO5300 … CHIPONE Technology (Beijing) Co., Ltd.*
+there is. Both decode consistently to _CO5300 … CHIPONE Technology (Beijing) Co., Ltd._
 
 Shenghe's `SH8501B0` and `SH8601Z` datasheets show the same pattern.
 
@@ -168,11 +168,11 @@ unvalidated text layer.
 Several parts have **no public datasheet anywhere else**. Establishing who makes them is a
 recurring win from mirrors:
 
-| Part | Maker, established from the mirrored datasheet cover |
-|---|---|
-| **AXS15231(B)** | **AXS Technology Corp.** — with an explicit no-redistribution notice |
-| **CO5300** | **Chipone Technology (Beijing) Co., Ltd.** |
-| **SH8601Z**, **SH8501B** | **SHENGHE MICRO ELECTRONICS** — both marked CONFIDENTIAL |
+| Part                     | Maker, established from the mirrored datasheet cover                 |
+| ------------------------ | -------------------------------------------------------------------- |
+| **AXS15231(B)**          | **AXS Technology Corp.** — with an explicit no-redistribution notice |
+| **CO5300**               | **Chipone Technology (Beijing) Co., Ltd.**                           |
+| **SH8601Z**, **SH8501B** | **SHENGHE MICRO ELECTRONICS** — both marked CONFIDENTIAL             |
 
 That last one settles a naming question that predates this pass: this repository's
 [`generic/sh8601-compatibility-driver`](../../components/generic/sh8601-compatibility-driver/README.md)
@@ -193,7 +193,7 @@ number or a changelog. So:
   resolved, and several of the most valuable findings in this repository sit in such threads.
 - **Search closed issues first**, before the README.
 
-Examples of facts that exist *only* in an issue thread:
+Examples of facts that exist _only_ in an issue thread:
 GPIO16/17 have fitted pull-ups on non-touch T-Display-S3 boards (with photographs,
 [#313](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/313)); there is no battery
 protection on the board ([#230](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/230),
@@ -202,7 +202,7 @@ wire ([#42](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/42)).
 
 And one revision is documented **only in a `//!` source comment**:
 `T-Display-S3-Pro/examples/factory/utilities.h` @ `08b8b2b` —
-*"The difference between V1.0 and V1.1 is the backlight driver"* — with a 255-vs-16 brightness
+_"The difference between V1.0 and V1.1 is the backlight driver"_ — with a 255-vs-16 brightness
 scale behind an `#ifdef`.
 
 ## 8. Per-product checklist
@@ -243,12 +243,12 @@ later wrote §§1–9. All observations below were live-verified **2026-09-04**.
 
 ### 10.1 Hosts
 
-| Host | Serves | Notes |
-|---|---|---|
-| `lilygo.cc` | Shopify storefront | The **authoritative source of SKUs and prices** |
-| `wiki.lilygo.cc` | VitePress documentation site | Server-rendered — content **is** in the initial HTML, no JS execution needed |
-| `github.com/Xinyuan-LilyGO` | Board repositories | **The best primary evidence LilyGO produces**, better than either of the above |
-| `cdn.shopify.com/s/files/1/0617/7190/7253/files/<name>` | Product images | Stable direct URLs; `?v=<epoch>` is a cache buster and can be dropped |
+| Host                                                    | Serves                       | Notes                                                                          |
+| ------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------ |
+| `lilygo.cc`                                             | Shopify storefront           | The **authoritative source of SKUs and prices**                                |
+| `wiki.lilygo.cc`                                        | VitePress documentation site | Server-rendered — content **is** in the initial HTML, no JS execution needed   |
+| `github.com/Xinyuan-LilyGO`                             | Board repositories           | **The best primary evidence LilyGO produces**, better than either of the above |
+| `cdn.shopify.com/s/files/1/0617/7190/7253/files/<name>` | Product images               | Stable direct URLs; `?v=<epoch>` is a cache buster and can be dropped          |
 
 ### 10.2 Enumeration — the Shopify JSON endpoints
 
@@ -284,7 +284,7 @@ are **`K256`, `K256-A`, `K256-B`, `K256-C`** (bare board, band variants) and **`
 The general rule: **LilyGO stock codes are an opaque letter+number namespace that freely
 collides with chip part numbers.** Never infer silicon from a SKU. Other observed forms include
 region suffixes appended to the same base code — `K230DE` (Europe), `K230US` (United States),
-`K230-ADE`, `K230-AUS` — which encode *warehouse*, not hardware.
+`K230-ADE`, `K230-AUS` — which encode _warehouse_, not hardware.
 
 ### 10.4 ⚠ Wiki reliability — treat as marketing, verify against GitHub
 
@@ -318,7 +318,7 @@ where the two disagreed. **Default to the repository.**
 - `bsp-patches/` inside the accessory repository duplicates the relevant patch from the main
   board repository, so the two can drift. Compare them.
 - Default branches vary per repository (`main` vs `master`) even within one product family.
-  Read `.default_branch` from the API. *(Independently corroborates §3.)*
+  Read `.default_branch` from the API. _(Independently corroborates §3.)_
 
 ### 10.6 Support channel
 

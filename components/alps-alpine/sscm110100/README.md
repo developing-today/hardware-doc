@@ -1,6 +1,6 @@
 # Alps Alpine SSCM110100 — the two knob rotation sensors
 
-- **Category:** detector switch — Alps Alpine's own classification is **"Compact Two-way Detection"**, *not* rotary encoder
+- **Category:** detector switch — Alps Alpine's own classification is **"Compact Two-way Detection"**, _not_ rotary encoder
 - **Reference designators:** `SW2` (knob 1) and `SW1` (knob 2)
 - **Owning MCUs:** **split.** `SW2` → ESP32-S3. `SW1` → ESP32-U4WDH. Different processors, no shared electrical path
 - **Research status:** part identified from the manufacturer's own catalog; board wiring read pin-by-pin; decoding behaviour read from vendor source. **Two widespread assumptions about these parts are contradicted by the evidence — see §2**
@@ -16,37 +16,37 @@
 
 `SSCM110100` appears twice in the schematic as the BOM string for `SW1` and `SW2` **[SCH sheet 1 `1_LCD&POWER.png`]**. Alps Alpine's SSCM series catalog (retained locally, `Update: 2510`) lists exactly two members **[DOC]**:
 
-| Product No. | Poles | Positions | Operating force | Terminal type | Total travel | Location lug | Dimensions (W×D×H) |
-|---|---:|---:|---|---|---:|---|---|
-| **SSCM110100** (fitted) | 1 | 2 | 0.35 N max | For PC board (reflow) | 1.57 mm | **With** | 4.0 × 5.0 × 1.5 mm |
-| SSCM120100 | 1 | 2 | 0.35 N max | For PC board (reflow) | 1.57 mm | Without | 4.0 × 5.0 × 1.5 mm |
+| Product No.             | Poles | Positions | Operating force | Terminal type         | Total travel | Location lug | Dimensions (W×D×H) |
+| ----------------------- | ----: | --------: | --------------- | --------------------- | -----------: | ------------ | ------------------ |
+| **SSCM110100** (fitted) |     1 |         2 | 0.35 N max      | For PC board (reflow) |      1.57 mm | **With**     | 4.0 × 5.0 × 1.5 mm |
+| SSCM120100              |     1 |         2 | 0.35 N max      | For PC board (reflow) |      1.57 mm | Without      | 4.0 × 5.0 × 1.5 mm |
 
 The only difference between the two part numbers is the **location lug**, a mechanical alignment peg. `SSCM110100` is the one **with** the lug.
 
-Alps Alpine describes the series as: *"Thin-profile type with a body height of 1.5 mm, capable of detecting two lateral directions."* **[DOC]** The catalog's listed applications are smartphones, headsets, wearables, handheld consoles and cameras.
+Alps Alpine describes the series as: _"Thin-profile type with a body height of 1.5 mm, capable of detecting two lateral directions."_ **[DOC]** The catalog's listed applications are smartphones, headsets, wearables, handheld consoles and cameras.
 
 ### 1.1 Electrical and mechanical ratings **[DOC]**
 
-| Parameter | Value |
-|---|---|
-| Rating, max (resistive load) | **1 mA at 5 V DC** |
-| Rating, min (resistive load) | **50 µA at 3 V DC** |
-| Contact resistance, initial | **2 Ω max** |
-| Contact resistance, after operating life | **5 Ω max** |
-| Operating life, no load | **50,000 cycles** |
-| Operating life, at max rating | **50,000 cycles**, contact resistance 5 Ω max |
-| Operating force | 0.35 N max |
-| Total travel | 1.57 mm |
-| Body height | 1.5 mm |
-| Mounting | SMT, reflow |
-| Packing | 3,000 per reel, 16 mm tape |
+| Parameter                                | Value                                         |
+| ---------------------------------------- | --------------------------------------------- |
+| Rating, max (resistive load)             | **1 mA at 5 V DC**                            |
+| Rating, min (resistive load)             | **50 µA at 3 V DC**                           |
+| Contact resistance, initial              | **2 Ω max**                                   |
+| Contact resistance, after operating life | **5 Ω max**                                   |
+| Operating life, no load                  | **50,000 cycles**                             |
+| Operating life, at max rating            | **50,000 cycles**, contact resistance 5 Ω max |
+| Operating force                          | 0.35 N max                                    |
+| Total travel                             | 1.57 mm                                       |
+| Body height                              | 1.5 mm                                        |
+| Mounting                                 | SMT, reflow                                   |
+| Packing                                  | 3,000 per reel, 16 mm tape                    |
 
 Two of these deserve emphasis:
 
-- **The maximum rating is 1 mA at 5 V.** This is a *signal* switch, not a power switch. On this board that is comfortably satisfied — see §3.2 — but do not repurpose one to switch anything.
+- **The maximum rating is 1 mA at 5 V.** This is a _signal_ switch, not a power switch. On this board that is comfortably satisfied — see §3.2 — but do not repurpose one to switch anything.
 - **50,000 cycles.** For a control a user twiddles, this is the number that governs product life. It is a consumer-grade, not industrial-grade, rating. A panel-mount industrial encoder is typically 100,000–1,000,000 cycles. (The detent count per revolution is not published for this board — see §5 — so this does not convert cleanly into "full turns".)
 
-The catalog carries an explicit disclaimer: *"This catalog shows only outline specifications. When using the products, please obtain formal specifications for supply."* **[DOC]** There is therefore **no published bounce time, no contact timing diagram and no operating/release position tolerance** for this part. Everything about timing in §4 is derived from the vendor's own debounce constants and from general practice, and is labelled accordingly.
+The catalog carries an explicit disclaimer: _"This catalog shows only outline specifications. When using the products, please obtain formal specifications for supply."_ **[DOC]** There is therefore **no published bounce time, no contact timing diagram and no operating/release position tolerance** for this part. Everything about timing in §4 is derived from the vendor's own debounce constants and from general practice, and is labelled accordingly.
 
 ## 2. ⚠ Two things this part is not
 
@@ -66,7 +66,7 @@ The practical consequences are in §4 and they are significant — most importan
 
 ### 2.2 There is no push contact on either knob
 
-`SSCM110100` has **no push function** — it detects two *lateral* directions **[DOC]**. And the schematic confirms the board does not wire one:
+`SSCM110100` has **no push function** — it detects two _lateral_ directions **[DOC]**. And the schematic confirms the board does not wire one:
 
 - `SW2` (knob 1): pins **1 and 4 tied to GND**; pin **2** = `EC1_A`; pin **3** = `EC1_B` **[SCH sheet 1]**
 - `SW1` (knob 2): pins **1 and 4 tied to GND**; pin **2** = `EC2_A`; pin **3** = `EC2_B` **[SCH sheet 1]**
@@ -75,24 +75,24 @@ Four terminals, all accounted for, two of them common. **There is no fifth termi
 
 If your application needs "click the knob", the mechanism available on this board is the **touchscreen** — the knob's top face is the 1.8" round touch LCD **[INF, consistent with the CST816D touch controller being present]**. A tap on the display is the press gesture. There is no mechanical press to debounce.
 
-This is separately recorded board-wide: [gaps-and-conflicts](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/gaps-and-conflicts.md) notes *"There is no push/press contact wired from knob 2 to the secondary MCU. Rotation only."* The finding here is stronger: **neither knob has a push contact wired, and the part has no push function to wire.**
+This is separately recorded board-wide: [gaps-and-conflicts](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/gaps-and-conflicts.md) notes _"There is no push/press contact wired from knob 2 to the secondary MCU. Rotation only."_ The finding here is stronger: **neither knob has a push contact wired, and the part has no push function to wire.**
 
 ## 3. Exact wiring on this board
 
 ### 3.1 The two knobs, and which MCU owns each
 
-| | **Knob 1** | **Knob 2** |
-|---|---|---|
-| Designator | `SW2` | `SW1` |
-| Nets | `EC1_A`, `EC1_B` | `EC2_A`, `EC2_B` |
-| **Owning MCU** | **ESP32-S3** (`U2`) | **ESP32-U4WDH** (`U14`) |
-| A channel → | **GPIO8** | **GPIO19** (package pin 38) |
-| B channel → | **GPIO7** | **GPIO22** (package pin 39) |
-| Pull-up on A | `R60` 10 kΩ → 3V3 | `R55` 10 kΩ → 3V3 |
-| Pull-up on B | `R59` 10 kΩ → 3V3 | `R56` 10 kΩ → 3V3 |
-| Common (switch pins 1, 4) | GND | GND |
-| Active level | **Low** (contact pulls to GND) | **Low** |
-| Vendor source exists? | **Yes** — `04_Encoder_Test`, `07_Audio_Test` | **No. None, anywhere in the archive** |
+|                           | **Knob 1**                                   | **Knob 2**                            |
+| ------------------------- | -------------------------------------------- | ------------------------------------- |
+| Designator                | `SW2`                                        | `SW1`                                 |
+| Nets                      | `EC1_A`, `EC1_B`                             | `EC2_A`, `EC2_B`                      |
+| **Owning MCU**            | **ESP32-S3** (`U2`)                          | **ESP32-U4WDH** (`U14`)               |
+| A channel →               | **GPIO8**                                    | **GPIO19** (package pin 38)           |
+| B channel →               | **GPIO7**                                    | **GPIO22** (package pin 39)           |
+| Pull-up on A              | `R60` 10 kΩ → 3V3                            | `R55` 10 kΩ → 3V3                     |
+| Pull-up on B              | `R59` 10 kΩ → 3V3                            | `R56` 10 kΩ → 3V3                     |
+| Common (switch pins 1, 4) | GND                                          | GND                                   |
+| Active level              | **Low** (contact pulls to GND)               | **Low**                               |
+| Vendor source exists?     | **Yes** — `04_Encoder_Test`, `07_Audio_Test` | **No. None, anywhere in the archive** |
 
 **[SCH sheets 1, 2 and 3]** for the wiring; **[SRC]** for source availability.
 
@@ -126,19 +126,19 @@ SPDX-License-Identifier: Apache-2.0
 Modified by planevina 2025-01-20
 ```
 
-It is **a fork of Espressif's `knob` component from esp-iot-solution with the quadrature state machine removed.** The name is the tell: *bidi*rectional *switch* knob.
+It is **a fork of Espressif's `knob` component from esp-iot-solution with the quadrature state machine removed.** The name is the tell: *bidi*rectional _switch_ knob.
 
 What it actually does:
 
-| Aspect | Implementation **[SRC]** |
-|---|---|
-| Sampling | `esp_timer` periodic callback, `TICKS_INTERVAL` = **3 ms**. Polling, not interrupts |
-| Debounce | `DEBOUNCE_TICKS` = **2** — a contact must be held closed across at least two polls (**≥ ~6 ms**) before it counts |
-| Decoding | **None.** `process_knob_channel()` is called twice, once per line, entirely independently |
-| A line | Counted as `KNOB_RIGHT`, `count_value += 1` |
-| B line | Counted as `KNOB_LEFT`, `count_value -= 1` |
-| Edge counted | The **rising** edge — i.e. contact *release*, after a qualifying low period |
-| GPIO config | `GPIO_MODE_INPUT`, `pull_up_en = 1`, `intr_type = GPIO_INTR_DISABLE` |
+| Aspect       | Implementation **[SRC]**                                                                                          |
+| ------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Sampling     | `esp_timer` periodic callback, `TICKS_INTERVAL` = **3 ms**. Polling, not interrupts                               |
+| Debounce     | `DEBOUNCE_TICKS` = **2** — a contact must be held closed across at least two polls (**≥ ~6 ms**) before it counts |
+| Decoding     | **None.** `process_knob_channel()` is called twice, once per line, entirely independently                         |
+| A line       | Counted as `KNOB_RIGHT`, `count_value += 1`                                                                       |
+| B line       | Counted as `KNOB_LEFT`, `count_value -= 1`                                                                        |
+| Edge counted | The **rising** edge — i.e. contact _release_, after a qualifying low period                                       |
+| GPIO config  | `GPIO_MODE_INPUT`, `pull_up_en = 1`, `intr_type = GPIO_INTR_DISABLE`                                              |
 
 The two channels never look at each other. There is no `(prev_state << 2) | new_state` lookup table, no ×1/×2/×4 decoding, no direction inference from phase. **That Waveshare's own engineer deleted the quadrature logic from Espressif's component is the strongest available evidence about what this hardware actually produces.**
 
@@ -159,19 +159,19 @@ if (current_level == 0) {                       // contact closed
 *prev_level = current_level;
 ```
 
-The accumulator only increments while the contact is *held closed*. The count fires on the transition back to open, and only if the accumulator had already reached 1 — meaning the contact was closed across at least two 3 ms polls. So: **closed for ≥ ~6 ms, then released → one count.** Anything shorter is discarded as bounce.
+The accumulator only increments while the contact is _held closed_. The count fires on the transition back to open, and only if the accumulator had already reached 1 — meaning the contact was closed across at least two 3 ms polls. So: **closed for ≥ ~6 ms, then released → one count.** Anything shorter is discarded as bounce.
 
 Also note `knob_gpio_init()` sets `pull_up_en = 1`, enabling the S3's internal pull-up on top of the external 10 kΩ. Harmless here (the parallel result is ~8.2 kΩ), but redundant, and it would mask a missing-external-pull-up fault on a port.
 
 ### 4.2 Consequences and limits of that design
 
-| Consequence | Detail |
-|---|---|
-| **Maximum rate is bounded by the poll interval** | Each detent needs ≥ 2 polls closed plus 1 poll open ≈ 9 ms. **Roughly 110 detents/second ceiling**, and that is optimistic. Fast flicks will lose counts |
-| **No error detection** | A real quadrature decoder can spot an illegal state transition and refuse to count. This cannot. Bounce that survives 6 ms is counted as a real detent |
-| **Both directions can count in the same poll** | Nothing prevents it. On a two-way switch that should be mechanically impossible, but a fault or marginal cam position produces net-zero jitter rather than an error |
-| **No ×2 or ×4 resolution** | With no phase information, one count per detent is all there is. This is a design consequence, not a tuning parameter |
-| **Latency** | ~6–9 ms best case from contact to callback. Fine for making a haptic click feel simultaneous with the detent — see [generic/lra-motor §5](../../generic/lra-motor/README.md#5-pitfalls) |
+| Consequence                                      | Detail                                                                                                                                                                                  |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Maximum rate is bounded by the poll interval** | Each detent needs ≥ 2 polls closed plus 1 poll open ≈ 9 ms. **Roughly 110 detents/second ceiling**, and that is optimistic. Fast flicks will lose counts                                |
+| **No error detection**                           | A real quadrature decoder can spot an illegal state transition and refuse to count. This cannot. Bounce that survives 6 ms is counted as a real detent                                  |
+| **Both directions can count in the same poll**   | Nothing prevents it. On a two-way switch that should be mechanically impossible, but a fault or marginal cam position produces net-zero jitter rather than an error                     |
+| **No ×2 or ×4 resolution**                       | With no phase information, one count per detent is all there is. This is a design consequence, not a tuning parameter                                                                   |
+| **Latency**                                      | ~6–9 ms best case from contact to callback. Fine for making a haptic click feel simultaneous with the detent — see [generic/lra-motor §5](../../generic/lra-motor/README.md#5-pitfalls) |
 
 ### 4.3 ⚠ PCNT: right peripheral, wrong mode
 
@@ -179,12 +179,12 @@ For a genuine quadrature encoder on an ESP32-S3 the correct answer is almost alw
 
 **On this board the usual advice does not apply**, for the reason in §2.1.
 
-| Approach | Suitability here |
-|---|---|
-| **PCNT in quadrature mode** (edge action on A, B as level control) | **Wrong.** It requires a phase relationship this hardware does not produce. It will count erratically |
-| **PCNT as two independent edge counters** (A → increment, B → decrement, two channels on one unit, both `LEVEL_ACTION_KEEP`) | **Works, and is the best hardware-assisted option.** You get a free hardware glitch filter and lose the 3 ms polling ceiling |
-| **GPIO ISR on both lines** | Workable. `GPIO_INTR_NEGEDGE` plus a timestamp in the handler. But you now own debounce, in an ISR, with `IRAM_ATTR` discipline. More code, more ways to be wrong |
-| **Polling (what the vendor does)** | Simplest, adequate for a hand-turned knob, and has the great merit of being the code known to work with this exact mechanism. **Start here** |
+| Approach                                                                                                                     | Suitability here                                                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **PCNT in quadrature mode** (edge action on A, B as level control)                                                           | **Wrong.** It requires a phase relationship this hardware does not produce. It will count erratically                                                             |
+| **PCNT as two independent edge counters** (A → increment, B → decrement, two channels on one unit, both `LEVEL_ACTION_KEEP`) | **Works, and is the best hardware-assisted option.** You get a free hardware glitch filter and lose the 3 ms polling ceiling                                      |
+| **GPIO ISR on both lines**                                                                                                   | Workable. `GPIO_INTR_NEGEDGE` plus a timestamp in the handler. But you now own debounce, in an ISR, with `IRAM_ATTR` discipline. More code, more ways to be wrong |
+| **Polling (what the vendor does)**                                                                                           | Simplest, adequate for a hand-turned knob, and has the great merit of being the code known to work with this exact mechanism. **Start here**                      |
 
 If you do move to PCNT-as-two-counters, the glitch filter is the thing you actually want from it. The SSCM110100 has **no published bounce time** **[DOC — outline specifications only]**, so size it empirically. The vendor's ~6 ms is a generous starting point; a hardware filter of 1–2 ms plus a short software confirmation usually beats it on responsiveness without losing counts.
 
@@ -231,17 +231,17 @@ ESP_ERROR_CHECK(pcnt_unit_start(unit));
 // or register a watch point with pcnt_unit_add_watch_point().
 ```
 
-**Validate this against real hardware before relying on it.** It is the correct construction *given* the two-independent-contacts model established in §2.1 and §4.1, but no vendor code uses PCNT on this board, so it is untested here.
+**Validate this against real hardware before relying on it.** It is the correct construction _given_ the two-independent-contacts model established in §2.1 and §4.1, but no vendor code uses PCNT on this board, so it is untested here.
 
 ### 4.5 Libraries and versions
 
-| Option | Version | Where | Notes |
-|---|---|---|---|
-| `bidi_switch_knob.c` (vendored) | modified 2025-01-20 | demo archive, `Arduino/examples/04_Encoder_Test/` | **What actually works on this board.** Apache-2.0, forked from Espressif's `knob`. Depends only on `driver/gpio` and `esp_timer` |
-| esp-iot-solution `knob` | `espressif/knob` via the component registry | https://components.espressif.com/components/espressif/knob | The upstream this was forked from. **It expects real quadrature** — using it unmodified here is a mistake |
-| ESP-IDF `driver/pulse_cnt.h` | ESP-IDF ≥ 5.0; board demos build on **5.3.2** | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/pcnt.html | See §4.3–4.4 |
-| Arduino `ESP32Encoder` | 0.11.x | https://github.com/madhephaestus/ESP32Encoder | Wraps PCNT in quadrature mode. **Do not use here** — wrong model |
-| LVGL encoder input device | LVGL 8.x, vendored in the demo | `Arduino/libraries/lvgl/` | `LV_INDEV_TYPE_ENCODER`. Feed it the +1/−1 deltas from whichever decoder you pick; it does not care how you got them |
+| Option                          | Version                                       | Where                                                                                             | Notes                                                                                                                            |
+| ------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `bidi_switch_knob.c` (vendored) | modified 2025-01-20                           | demo archive, `Arduino/examples/04_Encoder_Test/`                                                 | **What actually works on this board.** Apache-2.0, forked from Espressif's `knob`. Depends only on `driver/gpio` and `esp_timer` |
+| esp-iot-solution `knob`         | `espressif/knob` via the component registry   | https://components.espressif.com/components/espressif/knob                                        | The upstream this was forked from. **It expects real quadrature** — using it unmodified here is a mistake                        |
+| ESP-IDF `driver/pulse_cnt.h`    | ESP-IDF ≥ 5.0; board demos build on **5.3.2** | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/pcnt.html | See §4.3–4.4                                                                                                                     |
+| Arduino `ESP32Encoder`          | 0.11.x                                        | https://github.com/madhephaestus/ESP32Encoder                                                     | Wraps PCNT in quadrature mode. **Do not use here** — wrong model                                                                 |
+| LVGL encoder input device       | LVGL 8.x, vendored in the demo                | `Arduino/libraries/lvgl/`                                                                         | `LV_INDEV_TYPE_ENCODER`. Feed it the +1/−1 deltas from whichever decoder you pick; it does not care how you got them             |
 
 The ESP-IDF projects in the archive build against **ESP-IDF 5.3.2** **[SRC, `sdkconfig` header line]**.
 
@@ -251,26 +251,26 @@ The ESP-IDF projects in the archive build against **ESP-IDF 5.3.2** **[SRC, `sdk
 
 ## 5. Open questions
 
-| Question | Status |
-|---|---|
-| **Detents per revolution** | **Unknown.** Not published by Waveshare, and not a property of the SSCM110100 itself — it is set by the cam/lever in the knob assembly, which has no documentation. Measure it: `iot_knob_clear_count_value()`, one full turn, `iot_knob_get_count_value()` |
-| Contact bounce time | **Unknown.** The Alps catalog is explicitly outline specifications only and omits it. Formal specifications must be obtained from Alps Alpine for supply |
-| Operating/release position tolerance | **Unknown**, same reason |
-| The cam/lever mechanism | **Undocumented.** No mechanical CAD, assembly drawing or exploded view in the published archive |
-| Whether the factory ESP32-U4WDH firmware forwards knob 2 events over the inter-MCU UART | **Unknown.** The link's framing is undocumented — see [dual-mcu-architecture](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/dual-mcu-architecture.md#2-the-inter-mcu-link-a-two-wire-uart) |
-| Fitted date code / lot | **Unknown** |
+| Question                                                                                | Status                                                                                                                                                                                                                                                      |
+| --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Detents per revolution**                                                              | **Unknown.** Not published by Waveshare, and not a property of the SSCM110100 itself — it is set by the cam/lever in the knob assembly, which has no documentation. Measure it: `iot_knob_clear_count_value()`, one full turn, `iot_knob_get_count_value()` |
+| Contact bounce time                                                                     | **Unknown.** The Alps catalog is explicitly outline specifications only and omits it. Formal specifications must be obtained from Alps Alpine for supply                                                                                                    |
+| Operating/release position tolerance                                                    | **Unknown**, same reason                                                                                                                                                                                                                                    |
+| The cam/lever mechanism                                                                 | **Undocumented.** No mechanical CAD, assembly drawing or exploded view in the published archive                                                                                                                                                             |
+| Whether the factory ESP32-U4WDH firmware forwards knob 2 events over the inter-MCU UART | **Unknown.** The link's framing is undocumented — see [dual-mcu-architecture](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/dual-mcu-architecture.md#2-the-inter-mcu-link-a-two-wire-uart)                                                         |
+| Fitted date code / lot                                                                  | **Unknown**                                                                                                                                                                                                                                                 |
 
 ## 6. Alternatives
 
 If you are respinning rather than programming:
 
-| Part | Trade-off |
-|---|---|
-| **SSCM110100** (this) | 4.0 × 5.0 × 1.5 mm, extremely thin, cheap, SMT. **50,000 cycles**, no push, no true quadrature, resolution fixed by the cam |
-| SSCM120100 | Identical but without the location lug. Electrically drop-in; check whether the PCB has a lug hole |
+| Part                                                               | Trade-off                                                                                                                                                               |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **SSCM110100** (this)                                              | 4.0 × 5.0 × 1.5 mm, extremely thin, cheap, SMT. **50,000 cycles**, no push, no true quadrature, resolution fixed by the cam                                             |
+| SSCM120100                                                         | Identical but without the location lug. Electrically drop-in; check whether the PCB has a lug hole                                                                      |
 | A real SMT quadrature encoder (Alps EC05 family, Bourns PEC11R, …) | True phase quadrature, ×4 decoding, PCNT-friendly, usually a push contact, often 100,000+ cycles. **Much taller** — an EC11 is ~20 mm deep, which is why it is not here |
-| Magnetic encoder (AS5600, MT6701) | Contactless, effectively unlimited life, absolute angle, I2C. No detents unless you add them mechanically. Adds an I2C device and a diametric magnet |
-| Optical encoder | Highest resolution, no wear. Power-hungry and physically large |
+| Magnetic encoder (AS5600, MT6701)                                  | Contactless, effectively unlimited life, absolute angle, I2C. No detents unless you add them mechanically. Adds an I2C device and a diametric magnet                    |
+| Optical encoder                                                    | Highest resolution, no wear. Power-hungry and physically large                                                                                                          |
 
 For a device this thin the SSCM110100 choice is defensible. The 50,000-cycle rating is the thing to be aware of if you are designing something a user turns constantly.
 
@@ -291,16 +291,16 @@ For a device this thin the SSCM110100 choice is defensible. The 50,000-cycle rat
 
 ## Authoritative sources
 
-| Title | URL | Retrieved | Local artifact |
-|---|---|---:|---|
-| Alps Alpine SSCM110100 product page | https://tech.alpsalpine.com/e/products/detail/SSCM110100/ | 2026-08-21 | — |
-| Alps Alpine SSCM series catalog PDF (`Update: 2510`) — source of every rating in §1.1 | https://tech.alpsalpine.com/cms.media/product_catalog_sw_01_sscm_en_90b44d6d7f.pdf | 2026-08-21 | [artifacts/sscm-series-catalog.pdf](artifacts/sscm-series-catalog.pdf) |
-| Board schematic sheet 1 (`SW1`/`SW2` symbols, pull-ups `R55`/`R56`/`R59`/`R60`) | — | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png` |
-| Board schematic sheet 2 (`EC1_A`/`EC1_B` → S3 GPIO8/GPIO7) | — | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png` |
-| Board schematic sheet 3 (`EC2_A`/`EC2_B` → U4WDH GPIO19/GPIO22) | — | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/3_ESP32-CHIP.png` |
-| Waveshare demo `04_Encoder_Test` — `bidi_switch_knob.c` / `.h` | — | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/examples/04_Encoder_Test/` |
-| Espressif `knob` component (the upstream that was forked) | https://components.espressif.com/components/espressif/knob | 2026-08-23 | — |
-| ESP-IDF v5.3.2 PCNT driver | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/pcnt.html | 2026-08-23 | closest archived PDF: `../../espressif/esp32-s3r8/artifacts/esp-idf-programming-guide-v5.2.5-esp32s3.pdf` |
-| ESP32-S3 Technical Reference Manual (PCNT chapter, unit/channel counts) | https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf | 2026-08-21 | `../../espressif/esp32-s3r8/artifacts/esp32-s3-technical-reference-manual.pdf` |
-| Waveshare product page ("dual encoder" wording) | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-product-31623.html` |
-| Waveshare wiki | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8 | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-wiki-current.html` |
+| Title                                                                                 | URL                                                                                                    |  Retrieved | Local artifact                                                                                                                     |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ---------: | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Alps Alpine SSCM110100 product page                                                   | https://tech.alpsalpine.com/e/products/detail/SSCM110100/                                              | 2026-08-21 | —                                                                                                                                  |
+| Alps Alpine SSCM series catalog PDF (`Update: 2510`) — source of every rating in §1.1 | https://tech.alpsalpine.com/cms.media/product_catalog_sw_01_sscm_en_90b44d6d7f.pdf                     | 2026-08-21 | [artifacts/sscm-series-catalog.pdf](artifacts/sscm-series-catalog.pdf)                                                             |
+| Board schematic sheet 1 (`SW1`/`SW2` symbols, pull-ups `R55`/`R56`/`R59`/`R60`)       | —                                                                                                      | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png` |
+| Board schematic sheet 2 (`EC1_A`/`EC1_B` → S3 GPIO8/GPIO7)                            | —                                                                                                      | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png`                                                             |
+| Board schematic sheet 3 (`EC2_A`/`EC2_B` → U4WDH GPIO19/GPIO22)                       | —                                                                                                      | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/3_ESP32-CHIP.png`                                                             |
+| Waveshare demo `04_Encoder_Test` — `bidi_switch_knob.c` / `.h`                        | —                                                                                                      | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/examples/04_Encoder_Test/`                                            |
+| Espressif `knob` component (the upstream that was forked)                             | https://components.espressif.com/components/espressif/knob                                             | 2026-08-23 | —                                                                                                                                  |
+| ESP-IDF v5.3.2 PCNT driver                                                            | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/pcnt.html      | 2026-08-23 | closest archived PDF: `../../espressif/esp32-s3r8/artifacts/esp-idf-programming-guide-v5.2.5-esp32s3.pdf`                          |
+| ESP32-S3 Technical Reference Manual (PCNT chapter, unit/channel counts)               | https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf | 2026-08-21 | `../../espressif/esp32-s3r8/artifacts/esp32-s3-technical-reference-manual.pdf`                                                     |
+| Waveshare product page ("dual encoder" wording)                                       | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm                                              | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-product-31623.html`                                                                      |
+| Waveshare wiki                                                                        | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8                                             | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-wiki-current.html`                                                                       |

@@ -13,16 +13,16 @@ from Nicolai Electronics. Both attach to the same device — see
 
 ## 1. Existing expansion boards
 
-| Project | Port | Status | Licence |
-|---|---|---|---|
-| [`badgeteam/konsool-zero`](https://github.com/badgeteam/konsool-zero) | rear 36-pin | **Work in progress** | **BSD-3-Clause** *(corrected 2026-09-20)* |
-| [`badgeteam/konsool-18650-expansion`](https://github.com/badgeteam/konsool-18650-expansion) | rear 36-pin | Buildable | **CERN-OHL-P v2** |
-| [`badgeteam/konsool-expansion-template`](https://github.com/badgeteam/konsool-expansion-template) | rear 36-pin | ⚠ **empty repository** | — |
-| [`Nicolai-Electronics/tanmatsu-frontpanel-cyberdeck`](https://github.com/Nicolai-Electronics/tanmatsu-frontpanel-cyberdeck) | front panel | Buildable | CERN-OHL-P |
-| [`Nicolai-Electronics/tanmatsu-frontpanel-honeycomb`](https://github.com/Nicolai-Electronics/tanmatsu-frontpanel-honeycomb) | front panel | Buildable | CERN-OHL-P |
+| Project                                                                                                                     | Port        | Status                  | Licence                                   |
+| --------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------- | ----------------------------------------- |
+| [`badgeteam/konsool-zero`](https://github.com/badgeteam/konsool-zero)                                                       | rear 36-pin | **Work in progress**    | **BSD-3-Clause** _(corrected 2026-09-20)_ |
+| [`badgeteam/konsool-18650-expansion`](https://github.com/badgeteam/konsool-18650-expansion)                                 | rear 36-pin | Buildable               | **CERN-OHL-P v2**                         |
+| [`badgeteam/konsool-expansion-template`](https://github.com/badgeteam/konsool-expansion-template)                           | rear 36-pin | ⚠ **empty repository** | —                                         |
+| [`Nicolai-Electronics/tanmatsu-frontpanel-cyberdeck`](https://github.com/Nicolai-Electronics/tanmatsu-frontpanel-cyberdeck) | front panel | Buildable               | CERN-OHL-P                                |
+| [`Nicolai-Electronics/tanmatsu-frontpanel-honeycomb`](https://github.com/Nicolai-Electronics/tanmatsu-frontpanel-honeycomb) | front panel | Buildable               | CERN-OHL-P                                |
 
-> ⚠ **`konsool-expansion-template` contains no commits.** Its GitHub description promises *"Outline,
-> connector and mounting hole placement for creating a Konsool expansion board"* — exactly what an
+> ⚠ **`konsool-expansion-template` contains no commits.** Its GitHub description promises _"Outline,
+> connector and mounting hole placement for creating a Konsool expansion board"_ — exactly what an
 > add-on designer wants — but `git clone` produces a repository with a broken `HEAD` and no files.
 > **Do not plan on it.** Use `konsool-18650-expansion` as your outline reference instead: it contains
 > a working `expansion-template.kicad_sch` / `.kicad_pcb` pair with the correct board outline and
@@ -34,25 +34,25 @@ from Nicolai Electronics. Both attach to the same device — see
 
 The most ambitious add-on: a **Flipper Zero-class radio board** for the rear expansion port.
 
-**Silicon identified from the KiCad schematics** *(corrected and completed 2026-09-20 from a full
-reference-designator census of all nine sheets — see the ⚠ note below)*:
+**Silicon identified from the KiCad schematics** _(corrected and completed 2026-09-20 from a full
+reference-designator census of all nine sheets — see the ⚠ note below)_:
 
-| Ref | Part | Function | Record |
-|---|---|---|---|
-| `U1` | **`CC1101RGPR`** | TI **sub-1 GHz** transceiver, QFN-20 | [CC1101](../../../components/texas-instruments/cc1101/README.md) |
-| `U2` | 27 MHz **oscillator** (`G3226000161060`, 4-pin SMD) | CC1101 reference clock. ⚠ an **XO, not a crystal** — datasheet §7.4 external-reference mode. **27** not 26 MHz = TI's recommendation for **≥ 869 MHz** | ibid. §7, §12 |
-| `U3`, `U4` | `BGS13S4N9E6327XTSA1` | Infineon SP3T RF switches — band select | — |
-| `U5` | **`ST25R3916-AQWT`** | NFC / HF RFID reader (13.56 MHz), VFQFPN32 | [ST25R3916](../../../components/stmicroelectronics/st25r3916/README.md) |
-| `X1` | `XRCGB27M120F3M00R0` (LCSC `C1575`) | **27.12 MHz** crystal, 4-pad 2.0 × 1.6 mm — exactly 2 × the 13.56 MHz NFC carrier | ibid. |
-| `U6` | `TSOP75338TR` | 38 kHz IR receiver | — |
-| `U7`–`U9` | `VSMY14940` | IR emitter LEDs | — |
-| `U10`, `U14` | `LMV358` | 125 kHz RFID analog front end | — |
-| `U12` | `LMV331IDCKR` | comparator, RFID front end | — |
-| `U11`, `U13`, `U15`, `U16` | `1N4148X-TP` | RFID envelope detectors | — |
-| `U17` | `S3225SMD25MOSC` (LCSC `C7431183`) | **25 MHz** oscillator — the MCU's HSE. ⚠ 25 MHz is the top of the V003's HSE range, and ×2 PLL would exceed its 48 MHz max | [CH32V003](../../../components/wch/ch32v003/README.md) §3 |
-| **`U19`** | **`CH32V003F4U6`** | **The board's only MCU** — WCH RISC-V, QFN-20, 16 KB flash / 2 KB SRAM | [CH32V003](../../../components/wch/ch32v003/README.md) |
+| Ref                        | Part                                                | Function                                                                                                                                                | Record                                                                  |
+| -------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `U1`                       | **`CC1101RGPR`**                                    | TI **sub-1 GHz** transceiver, QFN-20                                                                                                                    | [CC1101](../../../components/texas-instruments/cc1101/README.md)        |
+| `U2`                       | 27 MHz **oscillator** (`G3226000161060`, 4-pin SMD) | CC1101 reference clock. ⚠ an **XO, not a crystal** — datasheet §7.4 external-reference mode. **27** not 26 MHz = TI's recommendation for **≥ 869 MHz** | ibid. §7, §12                                                           |
+| `U3`, `U4`                 | `BGS13S4N9E6327XTSA1`                               | Infineon SP3T RF switches — band select                                                                                                                 | —                                                                       |
+| `U5`                       | **`ST25R3916-AQWT`**                                | NFC / HF RFID reader (13.56 MHz), VFQFPN32                                                                                                              | [ST25R3916](../../../components/stmicroelectronics/st25r3916/README.md) |
+| `X1`                       | `XRCGB27M120F3M00R0` (LCSC `C1575`)                 | **27.12 MHz** crystal, 4-pad 2.0 × 1.6 mm — exactly 2 × the 13.56 MHz NFC carrier                                                                       | ibid.                                                                   |
+| `U6`                       | `TSOP75338TR`                                       | 38 kHz IR receiver                                                                                                                                      | —                                                                       |
+| `U7`–`U9`                  | `VSMY14940`                                         | IR emitter LEDs                                                                                                                                         | —                                                                       |
+| `U10`, `U14`               | `LMV358`                                            | 125 kHz RFID analog front end                                                                                                                           | —                                                                       |
+| `U12`                      | `LMV331IDCKR`                                       | comparator, RFID front end                                                                                                                              | —                                                                       |
+| `U11`, `U13`, `U15`, `U16` | `1N4148X-TP`                                        | RFID envelope detectors                                                                                                                                 | —                                                                       |
+| `U17`                      | `S3225SMD25MOSC` (LCSC `C7431183`)                  | **25 MHz** oscillator — the MCU's HSE. ⚠ 25 MHz is the top of the V003's HSE range, and ×2 PLL would exceed its 48 MHz max                             | [CH32V003](../../../components/wch/ch32v003/README.md) §3               |
+| **`U19`**                  | **`CH32V003F4U6`**                                  | **The board's only MCU** — WCH RISC-V, QFN-20, 16 KB flash / 2 KB SRAM                                                                                  | [CH32V003](../../../components/wch/ch32v003/README.md)                  |
 
-*(`U18` is unused — a genuine gap in the designator sequence, not a missing reading.)*
+_(`U18` is unused — a genuine gap in the designator sequence, not a missing reading.)_
 
 > ### ⚠ Correction — there is **no STM32WB55CC** on this board
 >
@@ -86,7 +86,7 @@ radios being driven by the **Tanmatsu host across the expansion connector**, the
 as a helper rather than an application processor.
 
 > **Confirmed, and extended.** Parsing `tanmantsu-zero.kicad_pcb` — which, unlike a `.kicad_sch`,
-> stores *resolved* net names on every pad — shows the CC1101 (`U1`) and ST25R3916 (`U5`) SPI pins
+> stores _resolved_ net names on every pad — shows the CC1101 (`U1`) and ST25R3916 (`U5`) SPI pins
 > land on connector pins 16–18 and 21 and never touch `U19`. The host drives both radios directly.
 > Three things the sheet-level reading could not reach:
 >
@@ -103,12 +103,12 @@ as a helper rather than an application processor.
 > first evidence that the bad table reached a real layout. See
 > [`konsool-zero-wiring.md` §4](konsool-zero-wiring.md).
 
-**Schematic sheets present:** `tanmantsu-zero` *(sic)*, `zero-mcu`, `nfc-block`, `rfid-schematic`,
+**Schematic sheets present:** `tanmantsu-zero` _(sic)_, `zero-mcu`, `nfc-block`, `rfid-schematic`,
 `sub-ghz-radio`, `antenna-balance`, `rf-balance`, `ibutton`, `ir-comms`, `expansion-template`.
 
 So the intended feature set is **NFC + 125 kHz RFID + sub-GHz + iButton + infrared** — i.e. a Flipper
 Zero equivalent as a Tanmatsu personality module. The `ir-comms` sheet is interesting given the
-mainboard *already* has an [undocumented IR LED](gaps-and-conflicts.md) on the ESP32-C6.
+mainboard _already_ has an [undocumented IR LED](gaps-and-conflicts.md) on the ESP32-C6.
 
 **Reference material vendored in `docs/`:** seven chip documents — `cc1101_datasheet.pdf`,
 `ST25R3916.PDF`, `stm32wb55cc.pdf`, and a `ch32/` folder holding `CH32V003RM.PDF`,
@@ -118,7 +118,7 @@ six extracted **Flipper Devices Inc.** schematics (RFID, NFC, Power, Power and v
 Sub-1 GHz). The design is openly derived from studying Flipper Zero.
 
 **All seven chip documents were mined and filed as component records on 2026-09-20** — including
-`CH32V203DS0.PDF`, which turned out to be the Tanmatsu *mainboard* coprocessor's own datasheet,
+`CH32V203DS0.PDF`, which turned out to be the Tanmatsu _mainboard_ coprocessor's own datasheet,
 closing a gap in that record. See
 [`sources.md`](sources.md#datasheets-recovered-from-konsool-zeros-docs-folder--added-2026-09-20).
 
@@ -130,11 +130,11 @@ the same `B0310J50100AHF` balun**, and its 125 kHz front end the same `LMV331`/`
 konsool-zero changed exactly two things — the CC1101 reference (**26 MHz crystal → 27 MHz
 oscillator**) and the MCU (**STM32WB55 → CH32V003F4U6**).
 
-**Status: work in progress.** A single commit (`0f0b964`, 2025-03-22, *"board elements that were
-missing."*) and **no README**. The vendored Flipper Zero documents have their own upstream terms.
+**Status: work in progress.** A single commit (`0f0b964`, 2025-03-22, _"board elements that were
+missing."_) and **no README**. The vendored Flipper Zero documents have their own upstream terms.
 Treat as a design study, not a buildable board.
 
-> ### ✅ Correction — the licence *is* stated: **BSD 3-Clause**
+> ### ✅ Correction — the licence _is_ stated: **BSD 3-Clause**
 >
 > This section, and §1's table, previously said konsool-zero had **"no stated licence"**. That was
 > wrong. A `LICENSE` file **is tracked at `0f0b964`** (1 506 B) and carries the **BSD 3-Clause
@@ -163,23 +163,23 @@ A rear add-on carrying **18650 cells** to extend runtime. Author: **Ranzbak** (P
 
 From the README:
 
-> *"The Konsool/Tanmatsu battery lasts for a couple of hours and is internal to the device. This
-> project extends the battery life… with several hours."*
+> _"The Konsool/Tanmatsu battery lasts for a couple of hours and is internal to the device. This
+> project extends the battery life… with several hours."_
 
-| Feature | Detail |
-|---|---|
-| Protection | **One protection IC per 18650 cell** |
-| Switch | `SS-12D06-G050` slide switch (on/off) |
-| Holder | `BH-18650-A5BJ001-2D` |
-| Charging | *"Charges off the USB-C power from the Konsool/Tanmatsu"* |
-| Mounting | **M2** holes to fasten the holder securely |
-| Licence | **CERN-OHL-P v2** |
+| Feature    | Detail                                                    |
+| ---------- | --------------------------------------------------------- |
+| Protection | **One protection IC per 18650 cell**                      |
+| Switch     | `SS-12D06-G050` slide switch (on/off)                     |
+| Holder     | `BH-18650-A5BJ001-2D`                                     |
+| Charging   | _"Charges off the USB-C power from the Konsool/Tanmatsu"_ |
+| Mounting   | **M2** holes to fasten the holder securely                |
+| Licence    | **CERN-OHL-P v2**                                         |
 
 ### ⚠ Safety caveat, in the author's own words
 
-> *"Given that all[e] batteries are current limited by protection IC's slightly different charges in
+> _"Given that all[e] batteries are current limited by protection IC's slightly different charges in
 > the internal battery and 18650 cells should not be okay. **Please do monitor device during
-> charging.**"*
+> charging.**"_
 
 The sentence is garbled, but the intent is clear: the internal LiPo and the external 18650s charge in
 parallel through protection ICs with slightly different characteristics, and the author is **not
@@ -187,14 +187,14 @@ confident this is safe unattended**.
 
 This also sits directly against the mainboard documentation, which states plainly:
 
-> *"Do **not** charge the battery via the internal add-on port."*
+> _"Do **not** charge the battery via the internal add-on port."_
 > — [`pinouts-and-buses.md` §2.2](pinouts-and-buses.md)
 
 **Do not treat this board as a validated design.** It is a community project whose own author asks
 you to supervise charging. Lithium cells in parallel with mismatched protection is a real hazard.
 
-*(The README also notes the board silkscreen uses the Dutch police logo as a lithium-fire hazard
-marking, "because it was too perfect for that".)*
+_(The README also notes the board silkscreen uses the Dutch police logo as a lithium-fire hazard
+marking, "because it was too perfect for that".)_
 
 ---
 
@@ -213,22 +213,22 @@ custom panels are easy and why Badge.Team encourage them.
 
 ### How they are made
 
-> *"This Kicad project makes use of [svg2shenzhen](https://github.com/badgeek/svg2shenzhen) to convert
-> a vector graphics design file (SVG) into a Kicad footprint."*
+> _"This Kicad project makes use of [svg2shenzhen](https://github.com/badgeek/svg2shenzhen) to convert
+> a vector graphics design file (SVG) into a Kicad footprint."_
 
 So the workflow is **draw in a vector editor → `svg2shenzhen` → KiCad footprint → fab**. You do not
 need to be a PCB designer to make a front panel; you need to be able to draw.
 
 ### Fabrication settings — use these exactly
 
-> *"When manufacturing these boards select **0.8 mm** board thickness, **ENIG** surface finish and
-> **Remove Mark**."*
+> _"When manufacturing these boards select **0.8 mm** board thickness, **ENIG** surface finish and
+> **Remove Mark**."_
 
-| Setting | Value | Why |
-|---|---|---|
-| Thickness | **0.8 mm** | Thicker will not fit the case stack-up |
-| Surface finish | **ENIG** | Gold-on-exposed-copper is what makes the artwork look right; HASL will not |
-| Order mark | **Remove Mark** | Otherwise the fab prints its order number on your artwork |
+| Setting        | Value           | Why                                                                        |
+| -------------- | --------------- | -------------------------------------------------------------------------- |
+| Thickness      | **0.8 mm**      | Thicker will not fit the case stack-up                                     |
+| Surface finish | **ENIG**        | Gold-on-exposed-copper is what makes the artwork look right; HASL will not |
+| Order mark     | **Remove Mark** | Otherwise the fab prints its order number on your artwork                  |
 
 Artwork for the cyberdeck panel is by **[Ankhaneko](https://ankhaneko.art)**.
 
@@ -236,11 +236,11 @@ Artwork for the cyberdeck panel is by **[Ankhaneko](https://ankhaneko.art)**.
 
 The panels are CERN-OHL-P, **but the artwork is not**:
 
-> *"All organization names, logos, trademarks and artwork including but not limited to the Nicolai
+> _"All organization names, logos, trademarks and artwork including but not limited to the Nicolai
 > Electronics and Tanmatsu branding are all rights reserved… and may not be reproduced on derivative
-> works."*
+> works."_
 
-You may reuse the panel *outline and mounting geometry*; you may **not** reuse the artwork. Draw your
+You may reuse the panel _outline and mounting geometry_; you may **not** reuse the artwork. Draw your
 own. Note also that CERN-OHL-P **requires attribution** — the README asks that the copyright
 statement be carried into derivative works.
 
@@ -275,11 +275,11 @@ Start from [`pinouts-and-buses.md` §2](pinouts-and-buses.md#2-internal-add-on-p
 
 ### Power limits — hard numbers
 
-| Limit | Value |
-|---|---|
-| All 3.3 V outputs combined | **≤ 1 A** (advice: stay well below) |
-| Battery draw via internal connector | **≤ 1.5 A** |
-| Charging via the add-on port | **Prohibited** |
+| Limit                               | Value                               |
+| ----------------------------------- | ----------------------------------- |
+| All 3.3 V outputs combined          | **≤ 1 A** (advice: stay well below) |
+| Battery draw via internal connector | **≤ 1.5 A**                         |
+| Charging via the add-on port        | **Prohibited**                      |
 
 Available rails: `VOTG` (5 V when the PMIC booster is on), `VBATT` (3.0–4.2 V, **live even when the
 device is off**), `VSYS` (3.0–5.0 V, switched), `+3.3V`.
@@ -287,7 +287,7 @@ device is off**), `VSYS` (3.0–5.0 V, switched), `+3.3V`.
 ### Identification EEPROM
 
 Fit an EEPROM at **I2C 0x50** on the internal bus. ⚠ **The content format is undefined** — the vendor
-says it *"has yet to be determined"* and the launcher has no add-on identification support yet. Fit
+says it _"has yet to be determined"_ and the launcher has no add-on identification support yet. Fit
 the part, leave the contents for later.
 
 ### Mechanical
@@ -312,10 +312,10 @@ does this will break USB debugging until software overrides it.
 
 Two, and they are not equivalent:
 
-| Template | Graphics | Licence | Targets |
-|---|---|---|---|
-| [`tanmatsu-template`](https://github.com/Nicolai-Electronics/tanmatsu-template) | **PAX graphics** | ⚠ **none stated** | Tanmatsu |
-| [`konsool-template-lvgl`](https://github.com/badgeteam/konsool-template-lvgl) | **LVGL** | **CC0-1.0** | `tanmatsu`, `mch2022`, `general` |
+| Template                                                                        | Graphics         | Licence            | Targets                          |
+| ------------------------------------------------------------------------------- | ---------------- | ------------------ | -------------------------------- |
+| [`tanmatsu-template`](https://github.com/Nicolai-Electronics/tanmatsu-template) | **PAX graphics** | ⚠ **none stated** | Tanmatsu                         |
+| [`konsool-template-lvgl`](https://github.com/badgeteam/konsool-template-lvgl)   | **LVGL**         | **CC0-1.0**        | `tanmatsu`, `mch2022`, `general` |
 
 The LVGL template ships per-target `sdkconfigs/` directories (`tanmatsu`, `mch2022`, `general`),
 which is a cleaner multi-board starting point, and it is **explicitly licensed** — unlike the PAX
@@ -323,9 +323,9 @@ template, whose missing licence is flagged in [`gaps-and-conflicts.md` §9](gaps
 
 Badge.Team's recommendation:
 
-> *"The contents of this repository may be considered in the public domain or CC0-1.0 licensed at
+> _"The contents of this repository may be considered in the public domain or CC0-1.0 licensed at
 > your disposal… we recommend licensing your work based on this template under terms of the MIT
-> license."*
+> license."_
 
 **If licence clarity matters to you, start from the LVGL template.**
 
@@ -333,15 +333,15 @@ Badge.Team's recommendation:
 
 ## 7. Gaps
 
-| Question | Status |
-|---|---|
-| `konsool-expansion-template` contents | ⚠ **Repository is empty.** Not reported upstream |
-| Is `konsool-zero` buildable? | **No** — WIP, one commit, no README, no licence |
-| Are the vendored Flipper Zero documents redistributable? | **Unknown** — third-party material with its own terms |
-| Is the 18650 board electrically safe? | **Unresolved.** Author advises supervision; conflicts with the mainboard's "do not charge via the add-on port" |
-| Add-on identification EEPROM format | **Undefined by the vendor** |
-| Are the front-panel `production/*.zip` Gerbers valid? | **RESOLVED** — opened 2026-08-24. Complete valid Gerber + drill sets. The front panel has `F_Silkscreen` at 353 KB against a 3.6 KB back silkscreen, consistent with artwork on the front face only |
-| Do any commercial add-ons exist? | **Not researched** — vendor webshop not scraped |
+| Question                                                 | Status                                                                                                                                                                                              |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `konsool-expansion-template` contents                    | ⚠ **Repository is empty.** Not reported upstream                                                                                                                                                   |
+| Is `konsool-zero` buildable?                             | **No** — WIP, one commit, no README, no licence                                                                                                                                                     |
+| Are the vendored Flipper Zero documents redistributable? | **Unknown** — third-party material with its own terms                                                                                                                                               |
+| Is the 18650 board electrically safe?                    | **Unresolved.** Author advises supervision; conflicts with the mainboard's "do not charge via the add-on port"                                                                                      |
+| Add-on identification EEPROM format                      | **Undefined by the vendor**                                                                                                                                                                         |
+| Are the front-panel `production/*.zip` Gerbers valid?    | **RESOLVED** — opened 2026-08-24. Complete valid Gerber + drill sets. The front panel has `F_Silkscreen` at 353 KB against a 3.6 KB back silkscreen, consistent with artwork on the front face only |
+| Do any commercial add-ons exist?                         | **Not researched** — vendor webshop not scraped                                                                                                                                                     |
 
 ## Related
 

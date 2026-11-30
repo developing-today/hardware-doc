@@ -8,16 +8,16 @@ ESP32-S3-Knob-Touch-LCD-1.8 schematic draws `U10` as a bare 10-pin functional sy
 string, so it was filed under `generic/` by function rather than by part.
 
 It was **resolved to a WCH CH340X on 2026-08-21** — from the pin names, pin order, the 10-pin
-package and, decisively, the `R14` resistor topology. Filing by function was correct *only while*
+package and, decisively, the `R14` resistor topology. Filing by function was correct _only while_
 the identity was unknown; once resolved, the record belonged under its manufacturer like every
 other component. It simply never moved. That is the error this pointer records.
 
-| | |
-|---|---|
-| Full record | [`components/wch/ch340x/README.md`](../../wch/ch340x/README.md) |
-| Part | **WCH CH340X**, MSOP-10 |
-| Board | `U10` on the [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) |
-| Family datasheet | [`vendors/wch/artifacts/ch340-datasheet-v3.4.pdf`](../../../vendors/wch/artifacts/ch340-datasheet-v3.4.pdf) |
+|                  |                                                                                                                        |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Full record      | [`components/wch/ch340x/README.md`](../../wch/ch340x/README.md)                                                        |
+| Part             | **WCH CH340X**, MSOP-10                                                                                                |
+| Board            | `U10` on the [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) |
+| Family datasheet | [`vendors/wch/artifacts/ch340-datasheet-v3.4.pdf`](../../../vendors/wch/artifacts/ch340-datasheet-v3.4.pdf)            |
 
 ## Not the same part as CH340C
 

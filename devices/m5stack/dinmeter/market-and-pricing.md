@@ -9,12 +9,12 @@ M5Stack store.
 
 ## 1. Launch pricing
 
-| Product | SKU | Shop first published | Launch price | Evidence |
-|---|---|---|---|---|
-| **DinMeter** | `K134` | **2024-03-08** | USD 24.50 | shop `.js` `published_at`; the price observed today is the same figure and no price history is available, so treat "launch price" as *the current price of an EOL listing*, not as a verified 2024 observation |
-| **DinMeter v1.1** | `K134-V11` | **2026-01-30** | USD 24.50 | shop `.js` `created_at 2026-01-30T10:02:16+08:00`, `published_at 2026-01-30T12:30:47+08:00` |
-| Stamp-S3 | `S007` | 2023-02-10 | USD 7.50 | shop `.js` |
-| Stamp-S3A | `S007-PIN254-V033` | 2025-09-11 | USD 7.50 | shop `.js` |
+| Product           | SKU                | Shop first published | Launch price | Evidence                                                                                                                                                                                                       |
+| ----------------- | ------------------ | -------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **DinMeter**      | `K134`             | **2024-03-08**       | USD 24.50    | shop `.js` `published_at`; the price observed today is the same figure and no price history is available, so treat "launch price" as _the current price of an EOL listing_, not as a verified 2024 observation |
+| **DinMeter v1.1** | `K134-V11`         | **2026-01-30**       | USD 24.50    | shop `.js` `created_at 2026-01-30T10:02:16+08:00`, `published_at 2026-01-30T12:30:47+08:00`                                                                                                                    |
+| Stamp-S3          | `S007`             | 2023-02-10           | USD 7.50     | shop `.js`                                                                                                                                                                                                     |
+| Stamp-S3A         | `S007-PIN254-V033` | 2025-09-11           | USD 7.50     | shop `.js`                                                                                                                                                                                                     |
 
 **The v1.1 launched at exactly the same price as the v1.0.** No premium was charged for the
 module upgrade.
@@ -24,13 +24,13 @@ post of the same day.
 
 ## 2. Current observations — 2026-09-04
 
-| Date | Region | Seller | Item | Configuration | Condition | Price | Ship | Stock | Genuine? |
-|---|---|---|---|---|---|---|---|---|---|
-| 2026-09-04 | Global | shop.m5stack.com | **`[EOL]` M5Stack Din Meter w/ M5StampS3** | K134, full bundle | new | USD 24.50 | n/a | **out of stock** | genuine |
-| 2026-09-04 | Global | shop.m5stack.com | **M5Stack Din Meter v1.1 with M5StampS3A** | K134-V11, full bundle | new | **USD 24.50** | not captured | **in stock** | genuine |
-| 2026-09-04 | Global | shop.m5stack.com | `[EOL]` M5Stamp ESP32S3 Module | S007 | new | USD 7.50 | — | **out of stock** | genuine |
-| 2026-09-04 | Global | shop.m5stack.com | M5StampS3A ESP32S3 Module | S007-V033 | new | USD 7.50 | — | in stock | genuine |
-| 2026-09-04 | Global | shop.m5stack.com | M5StampS3A with 1.27 / 2.54 Header Pin | S007-PIN127/254-V033 | new | USD 7.50 each | — | in stock | genuine |
+| Date       | Region | Seller           | Item                                       | Configuration         | Condition | Price         | Ship         | Stock            | Genuine? |
+| ---------- | ------ | ---------------- | ------------------------------------------ | --------------------- | --------- | ------------- | ------------ | ---------------- | -------- |
+| 2026-09-04 | Global | shop.m5stack.com | **`[EOL]` M5Stack Din Meter w/ M5StampS3** | K134, full bundle     | new       | USD 24.50     | n/a          | **out of stock** | genuine  |
+| 2026-09-04 | Global | shop.m5stack.com | **M5Stack Din Meter v1.1 with M5StampS3A** | K134-V11, full bundle | new       | **USD 24.50** | not captured | **in stock**     | genuine  |
+| 2026-09-04 | Global | shop.m5stack.com | `[EOL]` M5Stamp ESP32S3 Module             | S007                  | new       | USD 7.50      | —            | **out of stock** | genuine  |
+| 2026-09-04 | Global | shop.m5stack.com | M5StampS3A ESP32S3 Module                  | S007-V033             | new       | USD 7.50      | —            | in stock         | genuine  |
+| 2026-09-04 | Global | shop.m5stack.com | M5StampS3A with 1.27 / 2.54 Header Pin     | S007-PIN127/254-V033  | new       | USD 7.50 each | —            | in stock         | genuine  |
 
 **The `[EOL]` prefix is M5Stack's own**, present in the product title string returned by the API.
 It is not an inference.
@@ -39,15 +39,15 @@ Shipping weight for K134-V11 is **70 g** per the Shopify variant record.
 
 ## 3. Competitor and sibling prices, same source and date
 
-| Product | SKU | Price | Note |
-|---|---|---|---|
-| **DinMeter v1.1** | K134-V11 | **USD 24.50** | — |
-| M5Stack Dial v1.1 | K130-V11 | USD 34.90 | +USD 10.40 for round + touch, but 5 V only |
-| StamPLC Controller w/ M5StampS3 | — | USD 42.90 | DIN-**rail** controller — different product category |
-| Air Quality Kit v1.1 w/ M5StampS3A | — | USD 89.90 | another Stamp-S3A carrier |
-| M5StampS3 BAT Module | — | USD 9.95 | — |
-| M5StampS3 BreakOut | — | USD 1.95 | — |
-| M5Stack VA Meter w/ M5StampS3 | — | USD 29.90 | the other Stamp-S3 instrument |
+| Product                            | SKU      | Price         | Note                                                 |
+| ---------------------------------- | -------- | ------------- | ---------------------------------------------------- |
+| **DinMeter v1.1**                  | K134-V11 | **USD 24.50** | —                                                    |
+| M5Stack Dial v1.1                  | K130-V11 | USD 34.90     | +USD 10.40 for round + touch, but 5 V only           |
+| StamPLC Controller w/ M5StampS3    | —        | USD 42.90     | DIN-**rail** controller — different product category |
+| Air Quality Kit v1.1 w/ M5StampS3A | —        | USD 89.90     | another Stamp-S3A carrier                            |
+| M5StampS3 BAT Module               | —        | USD 9.95      | —                                                    |
+| M5StampS3 BreakOut                 | —        | USD 1.95      | —                                                    |
+| M5Stack VA Meter w/ M5StampS3      | —        | USD 29.90     | the other Stamp-S3 instrument                        |
 
 ## 4. What the numbers mean
 
@@ -66,12 +66,12 @@ comparisons document works this through.
 
 ## 5. Availability and lifecycle
 
-| | Status 2026-09-04 |
-|---|---|
-| DinMeter K134 | **EOL, out of stock** at the vendor |
-| DinMeter v1.1 K134-V11 | current, in stock |
-| Stamp-S3 S007 | **EOL, out of stock** |
-| Stamp-S3A S007-V033 | current, in stock |
+|                        | Status 2026-09-04                   |
+| ---------------------- | ----------------------------------- |
+| DinMeter K134          | **EOL, out of stock** at the vendor |
+| DinMeter v1.1 K134-V11 | current, in stock                   |
+| Stamp-S3 S007          | **EOL, out of stock**               |
+| Stamp-S3A S007-V033    | current, in stock                   |
 
 So the K134 and the Stamp-S3 went end-of-life **together**, which is consistent with the v1.1
 being a module-substitution driven by the module's own lifecycle rather than by a product
@@ -124,13 +124,13 @@ Single request to the vendor's Shopify catalogue endpoint, `https://shop.m5stack
 
 ### Observations
 
-| Product (store title) | Published | Variant | SKU | Price | In stock |
-|---|---|---|---|---|---|
-| [EOL] M5Stack Din Meter w/ M5StampS3 | 2024-03-08 | Default Title | `K134` | **USD 24.50** | ❌ no |
+| Product (store title)                | Published  | Variant       | SKU    | Price         | In stock |
+| ------------------------------------ | ---------- | ------------- | ------ | ------------- | -------- |
+| [EOL] M5Stack Din Meter w/ M5StampS3 | 2024-03-08 | Default Title | `K134` | **USD 24.50** | ❌ no    |
 
-Citation form required by [`guides/markets/vendor-comparison.md`](../../../guides/markets/vendor-comparison.md) § *A note on prices*, for the first row:
+Citation form required by [`guides/markets/vendor-comparison.md`](../../../guides/markets/vendor-comparison.md) § _A note on prices_, for the first row:
 
-> *USD 24.50, 1 unit, retrieved 2026-09-11, `https://shop.m5stack.com/products/m5stack-din-meter-w-m5stamps3`, ships from Shenzhen, CN*
+> _USD 24.50, 1 unit, retrieved 2026-09-11, `https://shop.m5stack.com/products/m5stack-din-meter-w-m5stamps3`, ships from Shenzhen, CN_
 
 ### Normalisation and caveats
 
@@ -140,19 +140,18 @@ SKU `K134`. This is the **original** DinMeter kit. It is flagged `[EOL]` in the 
 
 The task asked for AliExpress, Amazon/eBay, Taobao/JD and used/refurbished sampling. **None was obtained.** Measured 2026-09-11 from this host:
 
-| Channel | Result |
-|---|---|
-| AliExpress search | HTTP 200 but **bot-wall page** |
-| `m5stack.aliexpress.com` | HTTP 200 but **bot-wall page** |
-| eBay search | **HTTP 403** |
-| Amazon search | HTTP 200, **zero prices in the HTML** (JS shell) |
-| Taobao search | HTTP 200, **34 KB SPA shell**, no listings |
-| JD search | HTTP 200, **2.7 KB shell**, no listings |
-| Used / refurbished | **not attempted** — every marketplace above was already blocked |
+| Channel                  | Result                                                          |
+| ------------------------ | --------------------------------------------------------------- |
+| AliExpress search        | HTTP 200 but **bot-wall page**                                  |
+| `m5stack.aliexpress.com` | HTTP 200 but **bot-wall page**                                  |
+| eBay search              | **HTTP 403**                                                    |
+| Amazon search            | HTTP 200, **zero prices in the HTML** (JS shell)                |
+| Taobao search            | HTTP 200, **34 KB SPA shell**, no listings                      |
+| JD search                | HTTP 200, **2.7 KB shell**, no listings                         |
+| Used / refurbished       | **not attempted** — every marketplace above was already blocked |
 
-**No marketplace, clone or used-market price is reported, because none was observed.** A 200 response containing no prices is a failure, not a datum. This leaves the sweep's gap *partially* open: official-store pricing is now dated and complete; **street, clone and used pricing remain unsampled.**
+**No marketplace, clone or used-market price is reported, because none was observed.** A 200 response containing no prices is a failure, not a datum. This leaves the sweep's gap _partially_ open: official-store pricing is now dated and complete; **street, clone and used pricing remain unsampled.**
 
 ### Sample size
 
 Inspected catalogue: **664 products** (`shop.m5stack.com`), **214** (`www.lilygo.cc`), **25** (`xteink.com`), enumerated in full on 2026-09-11. Statements of the form "no such product exists" above are against that complete enumeration, not against a search-result page.
-

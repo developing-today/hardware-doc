@@ -1,9 +1,9 @@
 # Corrections requiring review
 
 Written **2026-09-07** by the index-merge pass. **Nothing in this file has been applied as a
-correction.** Each item would require *editing or deleting an existing line*, which the merge
+correction.** Each item would require _editing or deleting an existing line_, which the merge
 pass was forbidden to do. Where possible a dated note was **added beneath** the incorrect line,
-leaving the original visible; those cases are marked ✅ *note added in place*.
+leaving the original visible; those cases are marked ✅ _note added in place_.
 
 A maintainer needs to decide each one.
 
@@ -11,41 +11,41 @@ A maintainer needs to decide each one.
 
 ## 1. `components/unidentified/m5stack-stamp-s3a/dcdc-u4/` — the part **is** identified
 
-| | |
-|---|---|
-| **Record making the claim** | `components/unidentified/m5stack-stamp-s3a/dcdc-u4/README.md`, created 2026-09-04 by the DinMeter pass |
-| **Claim** | *"**Manufacturer / part number:** ⚠ **NOT ESTABLISHED.** The `Sch_StampS3_v0.3.3.pdf` symbol carries **no part-number text**."* |
-| **Correction** | The part number **is** present: **`JW5712`** (JoulWatt), printed in the Altium *Comment* field directly beneath the symbol body |
-| **Evidence** | Source render `https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1150/Sch_StampS3_v0.3.3_page_01.png`, SHA-256 `1156e645de35fe68e6458e9131657c8f02045bbcd14f97ab190bb1486ee7a1c5`, re-fetched and hash-matched 2026-09-04. 1:1 crop of region `1000,3300–2200,3900` px shows `JW5712` in blue beneath the body. Text-layer occurrences: `JW5712` ×1 in `Sch_StampS3_v0.3.3`, ×0 in `Sch_M5StampS3_v0.2` |
-| **Corroboration** | The unidentified record's own observations — `IOUT: 0~0.6A`, three `VSEL` straps, **no feedback divider**, `VOS` remote sense — match [`components/joulwatt/jw5712`](../../../components/joulwatt/jw5712/README.md) exactly. That record has existed since 2026-09-01 |
-| **Probable cause** | The DinMeter pass parsed only the Altium **marker layer**. On these files the readable text lives inside a **Form XObject** that a marker-only parse never enters, and it fails *silently* |
-| **Source** | `archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md` §0 |
+|                             |                                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Record making the claim** | `components/unidentified/m5stack-stamp-s3a/dcdc-u4/README.md`, created 2026-09-04 by the DinMeter pass                                                                                                                                                                                                                                                                                                 |
+| **Claim**                   | _"**Manufacturer / part number:** ⚠ **NOT ESTABLISHED.** The `Sch_StampS3_v0.3.3.pdf` symbol carries **no part-number text**."_                                                                                                                                                                                                                                                                       |
+| **Correction**              | The part number **is** present: **`JW5712`** (JoulWatt), printed in the Altium _Comment_ field directly beneath the symbol body                                                                                                                                                                                                                                                                        |
+| **Evidence**                | Source render `https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1150/Sch_StampS3_v0.3.3_page_01.png`, SHA-256 `1156e645de35fe68e6458e9131657c8f02045bbcd14f97ab190bb1486ee7a1c5`, re-fetched and hash-matched 2026-09-04. 1:1 crop of region `1000,3300–2200,3900` px shows `JW5712` in blue beneath the body. Text-layer occurrences: `JW5712` ×1 in `Sch_StampS3_v0.3.3`, ×0 in `Sch_M5StampS3_v0.2` |
+| **Corroboration**           | The unidentified record's own observations — `IOUT: 0~0.6A`, three `VSEL` straps, **no feedback divider**, `VOS` remote sense — match [`components/joulwatt/jw5712`](../../../components/joulwatt/jw5712/README.md) exactly. That record has existed since 2026-09-01                                                                                                                                  |
+| **Probable cause**          | The DinMeter pass parsed only the Altium **marker layer**. On these files the readable text lives inside a **Form XObject** that a marker-only parse never enters, and it fails _silently_                                                                                                                                                                                                             |
+| **Source**                  | `archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md` §0                                                                                                                                                                                                                                                                                                            |
 
 **What the fragment asked for:** retire the `unidentified/` directory in favour of
 `components/joulwatt/jw5712/`, leaving a redirect stub. A paste-ready stub is in the fragment.
 
-**What was done instead:** ✅ *note added in place.* A provenance note was **appended** to
+**What was done instead:** ✅ _note added in place._ A provenance note was **appended** to
 `components/joulwatt/jw5712/README.md` §4, and the `components/README.md` DinMeter table row for
 `dcdc-u4` now carries a ⚠ pointing here. **The unidentified record itself was not touched.**
 
 **Decision needed:** delete or stub `components/unidentified/m5stack-stamp-s3a/dcdc-u4/`.
 
 > **In that session's favour**, and worth not losing: its identification of `MUN3CAD01-SC` as a
-> **Murata µPOL power module** is *correct*, and it refutes the Cardputer session's own suspicion
+> **Murata µPOL power module** is _correct_, and it refutes the Cardputer session's own suspicion
 > that the string was a mis-extraction.
 
 ---
 
 ## 2. `components/semtech/sx1262/README.md` §9 — RadioLib is **MIT**, not LGPL-3.0
 
-| | |
-|---|---|
-| **Incorrect line** | *"⚠ **Licence mismatch, flagged not confirmed:** RadioLib is **LGPL-3.0** upstream while the M5Stack demo carrying it is MIT. Not verified in this pass."* |
-| **Correction** | RadioLib is **MIT**. There is **no mismatch** |
-| **Evidence** | `executed-success`, 2026-09-04. The licence file is **`license.txt`, lower case** — which is why a `LICENSE` fetch 404s, and is the likely origin of the LGPL-3.0 belief. Content is `MIT License / Copyright (c) 2018 Jan Gromeš`, **byte-identical at tags `7.2.1` and `7.7.1`**. `gh api repos/jgromes/RadioLib --jq .license.spdx_id` → `MIT` |
-| **Source** | `scratch/lora-generations/index-fragments.md` §6.1 |
+|                    |                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Incorrect line** | _"⚠ **Licence mismatch, flagged not confirmed:** RadioLib is **LGPL-3.0** upstream while the M5Stack demo carrying it is MIT. Not verified in this pass."_                                                                                                                                                                                       |
+| **Correction**     | RadioLib is **MIT**. There is **no mismatch**                                                                                                                                                                                                                                                                                                     |
+| **Evidence**       | `executed-success`, 2026-09-04. The licence file is **`license.txt`, lower case** — which is why a `LICENSE` fetch 404s, and is the likely origin of the LGPL-3.0 belief. Content is `MIT License / Copyright (c) 2018 Jan Gromeš`, **byte-identical at tags `7.2.1` and `7.7.1`**. `gh api repos/jgromes/RadioLib --jq .license.spdx_id` → `MIT` |
+| **Source**         | `scratch/lora-generations/index-fragments.md` §6.1                                                                                                                                                                                                                                                                                                |
 
-✅ *Note added in place* — a dated correction bullet sits immediately below the incorrect line;
+✅ _Note added in place_ — a dated correction bullet sits immediately below the incorrect line;
 the original is untouched and still visible.
 
 **Decision needed:** replace the original bullet, or leave the original + correction pair.
@@ -56,21 +56,21 @@ because they lie outside this task's target list:
 - `components/m5stack/stamp-lora-1262/README.md` §4
 - `devices/m5stack/papermono/features/lora.md` §2
 - `artifact-manifest.md` — the `M5Cardputer-UserDemo-CardputerADV-b549eac0` row says
-  *"repo pins LGPL-3.0 RadioLib"*. ✅ A ⚠ pointer to this file **was** added there, since that
+  _"repo pins LGPL-3.0 RadioLib"_. ✅ A ⚠ pointer to this file **was** added there, since that
   row is new in this pass.
 
 ---
 
 ## 3. `components/semtech/sx1262/README.md` §11 / G12 — a Semtech vendor guide now exists
 
-| | |
-|---|---|
-| **Now-stale line** | *"No vendor sourcing guide exists in this repository for Semtech — see the vendor guides index"* (and, in §13, *"**no Semtech guide exists yet**; §11 is what one would open with"*) |
-| **Correction** | [`vendors/semtech/README.md`](../../../vendors/semtech/README.md) was written 2026-09-04, using §11 as its starting point |
-| **On G12** | The guide's recovered document catalogue confirms Semtech's current listing is `SX1261/SX1262 Datasheet` — the same document held here at Rev 2.2. The "2025-04-07 listing date vs Dec 2024 revision" question is **still `unresolved`**, but is now known to be a *listing-date* field in a catalogue rather than a document date |
-| **Source** | `scratch/lora-generations/index-fragments.md` §6.2 |
+|                    |                                                                                                                                                                                                                                                                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Now-stale line** | _"No vendor sourcing guide exists in this repository for Semtech — see the vendor guides index"_ (and, in §13, _"**no Semtech guide exists yet**; §11 is what one would open with"_)                                                                                                                                               |
+| **Correction**     | [`vendors/semtech/README.md`](../../../vendors/semtech/README.md) was written 2026-09-04, using §11 as its starting point                                                                                                                                                                                                          |
+| **On G12**         | The guide's recovered document catalogue confirms Semtech's current listing is `SX1261/SX1262 Datasheet` — the same document held here at Rev 2.2. The "2025-04-07 listing date vs Dec 2024 revision" question is **still `unresolved`**, but is now known to be a _listing-date_ field in a catalogue rather than a document date |
+| **Source**         | `scratch/lora-generations/index-fragments.md` §6.2                                                                                                                                                                                                                                                                                 |
 
-✅ *Note added in place* below the §11 opening sentence. **The §13 "no Semtech guide exists yet"
+✅ _Note added in place_ below the §11 opening sentence. **The §13 "no Semtech guide exists yet"
 line was not annotated** — it is in a different section and a second inline note would clutter
 the record. It still needs updating.
 
@@ -78,13 +78,13 @@ the record. It still needs updating.
 
 ## 4. `devices/m5stack/papermono/comparisons-and-recommendations.md` — two X4 Pro claims
 
-| | |
-|---|---|
-| **Incorrect claim 1** | The X4 Pro is *"a **sealed consumer reader** with locked-down firmware… **You cannot put your own application on it.**"* |
-| **Correction 1** | **It is reflashable.** Many units ship USB-locked, but the lock is defeated by an OTA unlock, by SD-card install, or by buying the vendor's developer-unlocked variant. **At least four independent open-source firmwares target it.** The real difference from a PaperMono is not programmability — it is the absence of a published schematic, headers and USB-C |
-| **Incorrect claim 2** | *"the XTEINK X4 Pro — the comparison the community actually makes — was never priced."* Repeated in that record's `market-and-pricing.md` and `gaps-and-conflicts.md` |
-| **Correction 2** | **$99.00**, observed 2026-09-04 from `xteink.com`'s Shopify `/products.json` |
-| **Source** | `archive/devices/xteink/shared-artifacts/research-scratch/index-fragments.md` §6, which contains ready-to-paste replacement text |
+|                       |                                                                                                                                                                                                                                                                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Incorrect claim 1** | The X4 Pro is _"a **sealed consumer reader** with locked-down firmware… **You cannot put your own application on it.**"_                                                                                                                                                                                                                                           |
+| **Correction 1**      | **It is reflashable.** Many units ship USB-locked, but the lock is defeated by an OTA unlock, by SD-card install, or by buying the vendor's developer-unlocked variant. **At least four independent open-source firmwares target it.** The real difference from a PaperMono is not programmability — it is the absence of a published schematic, headers and USB-C |
+| **Incorrect claim 2** | _"the XTEINK X4 Pro — the comparison the community actually makes — was never priced."_ Repeated in that record's `market-and-pricing.md` and `gaps-and-conflicts.md`                                                                                                                                                                                              |
+| **Correction 2**      | **$99.00**, observed 2026-09-04 from `xteink.com`'s Shopify `/products.json`                                                                                                                                                                                                                                                                                       |
+| **Source**            | `archive/devices/xteink/shared-artifacts/research-scratch/index-fragments.md` §6, which contains ready-to-paste replacement text                                                                                                                                                                                                                                   |
 
 ❌ **No note added.** `devices/m5stack/papermono*` is outside this task's target list and is owned
 by another pass. **Nothing was written to that tree.**
@@ -93,35 +93,35 @@ by another pass. **Nothing was written to that tree.**
 
 ## 5. `components/generic/bm8563/README.md` — reported broken link, now self-healed
 
-| | |
-|---|---|
-| **Report** | The Xteink pass (2026-09-04) found **two links to `../../nxp/pcf8563/README.md`** at roughly lines 8 and 45. At that time `components/nxp/pcf8563/` held only `artifacts/`, so both links were broken. **The breakage pre-dated that session** |
-| **Status 2026-09-07** | ⚠ **The links now resolve.** `components/nxp/pcf8563/README.md` was created on 2026-09-07 by the LilyGO T-Display-S3 pass, which describes it as a *"record created to fill a gap — the artifact existed with no README"* |
-| **Residual issue** | `components/nxp/pcf85063a/README.md` still flags that directory as *"Artifacts-only directory; no record page yet"* — **that line is now wrong** |
-| **Source** | `archive/devices/xteink/shared-artifacts/research-scratch/index-fragments.md` §7 |
+|                       |                                                                                                                                                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Report**            | The Xteink pass (2026-09-04) found **two links to `../../nxp/pcf8563/README.md`** at roughly lines 8 and 45. At that time `components/nxp/pcf8563/` held only `artifacts/`, so both links were broken. **The breakage pre-dated that session** |
+| **Status 2026-09-07** | ⚠ **The links now resolve.** `components/nxp/pcf8563/README.md` was created on 2026-09-07 by the LilyGO T-Display-S3 pass, which describes it as a _"record created to fill a gap — the artifact existed with no README"_                     |
+| **Residual issue**    | `components/nxp/pcf85063a/README.md` still flags that directory as _"Artifacts-only directory; no record page yet"_ — **that line is now wrong**                                                                                               |
+| **Source**            | `archive/devices/xteink/shared-artifacts/research-scratch/index-fragments.md` §7                                                                                                                                                               |
 
 ❌ **Not fixed, per instruction.** The Xteink fragment offered two options; **option B (write the
 missing record) has effectively happened by accident**, which is the better-signposted outcome it
-recommended. ✅ The situation is recorded in `components/README.md` under *"One pre-existing
-defect, reported not repaired"*.
+recommended. ✅ The situation is recorded in `components/README.md` under _"One pre-existing
+defect, reported not repaired"_.
 
 **Decision needed:** update the stale sentence in `components/nxp/pcf85063a/README.md`.
 
 ---
 
-## 6. ⚠ New conflict found *during* this merge — TP4057 charge current
+## 6. ⚠ New conflict found _during_ this merge — TP4057 charge current
 
 Not from any fragment. Surfaced by placing two sessions' text in the same record.
 
-| Source | Designator | `R_PROG` | Stated charge current |
-|---|---|---|---|
-| DinMeter pass, `components/generic/tp4057/README.md` § Used By | `U2`, `R13` | **3.3 kΩ** | **100 mA**, *"M5Stack specifies"* |
-| Cardputer pass, same file, appended by this merge | `U1`, `R5` | **3.3 kΩ** | **≈300 mA**, *inferred* from `I = 1000 × V_PROG / R_PROG`, explicitly **not measured** |
+| Source                                                         | Designator  | `R_PROG`   | Stated charge current                                                                  |
+| -------------------------------------------------------------- | ----------- | ---------- | -------------------------------------------------------------------------------------- |
+| DinMeter pass, `components/generic/tp4057/README.md` § Used By | `U2`, `R13` | **3.3 kΩ** | **100 mA**, _"M5Stack specifies"_                                                      |
+| Cardputer pass, same file, appended by this merge              | `U1`, `R5`  | **3.3 kΩ** | **≈300 mA**, _inferred_ from `I = 1000 × V_PROG / R_PROG`, explicitly **not measured** |
 
 Same part, same programme resistance, **3× disagreement**. At least one is wrong, or the two
 boards differ in a way neither record captures.
 
-✅ *Note added in place* — a ⚠ paragraph in that record points at this entry. **Neither figure
+✅ _Note added in place_ — a ⚠ paragraph in that record points at this entry. **Neither figure
 was altered.** The Cardputer figure is self-declared as an order-of-magnitude inference; the
 DinMeter figure is attributed to the vendor. That asymmetry suggests the vendor figure is the
 one to trust, but **it has not been checked** and the datasheet was not consulted by either pass.
@@ -141,6 +141,7 @@ one to trust, but **it has not been checked** and the datasheet was not consulte
   If the T-Display-S3 session writes one, it needs adding to that list.
 
 ---
+
 ---
 
 # Round two — 2026-09-11
@@ -165,8 +166,8 @@ pass read `JW5712` out of the sheet text directly. The `⚠` on the `components/
 **Still not done, and still a maintainer's call:** whether to retire
 `components/unidentified/m5stack-stamp-s3a/dcdc-u4/` in favour of a redirect stub. The tracing
 pass argues **no** — other records link to it, and it is the stable landing place for a search on
-the unknown string. This merge followed that advice and marked it *resolved, retained for
-linkage*.
+the unknown string. This merge followed that advice and marked it _resolved, retained for
+linkage_.
 
 ---
 
@@ -174,14 +175,14 @@ linkage*.
 
 **The single largest correction of this sweep.**
 
-| | |
-|---|---|
-| **Claim** | Records across `devices/xteink/` and `VERIFICATION-xteink.md` stated that **no FCC/CE filing exists** for any Xteink device, and `VERIFICATION-sweep-2026-09-04.md` §6 generalised it to *"no external CE/FCC marking exists on the devices at all"* |
-| **Status** | ❌ **Refuted** |
-| **Correction** | Xteink — **Shenzhen Xiaohu Xingtong Technology Co., Ltd.**, grantee code **`2BTR9`**, registered 2025-12-21 — holds **five granted Original Equipment authorisations**: `2BTR9-XTEINKX3` (2025-12-26), `2BTR9-XTEINKX4` (2026-01-05), `2BTR9-X4PRO` (2026-06-16), `2BTR9-X4C` (2026-07-20), `2BTR9-X4L` (2026-08-13) |
-| **Evidence** | `https://fccid.io/2BTR9` and the five filing pages, retrieved 2026-09-11, **with controls**: positives `2BTR9-XTEINKX4`, `2AC7Z-ESPS3WROOM1`, `2AN3WM5CARDPUTER` → **200**; negatives `2AN3WM5CARDPUTERZERO`, `2ASYE-T-DISPLAY-K230`, `2ZZZZNOSUCHGRANTEE` → **404**. Raw run `scratch/market-and-certification/logs/fcc-controls.txt` |
-| **Root cause** | The original pass confused **"no mark visible in a product photograph"** with **"no grant exists"**. Only the first was ever tested. It also searched by *product name*; Xteink files under model codes (`XTEINKX3`, `X4PRO`, `X4C`) that a name search does not reach |
-| **What survives** | ✅ *"No FCC ID was legible on the exteriors photographed."* Not re-tested, and plausibly still true — 47 CFR §2.935 permits a software **e-label** instead of a printed mark. **That explanation was not verified.** |
+|                   |                                                                                                                                                                                                                                                                                                                                        |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Claim**         | Records across `devices/xteink/` and `VERIFICATION-xteink.md` stated that **no FCC/CE filing exists** for any Xteink device, and `VERIFICATION-sweep-2026-09-04.md` §6 generalised it to _"no external CE/FCC marking exists on the devices at all"_                                                                                   |
+| **Status**        | ❌ **Refuted**                                                                                                                                                                                                                                                                                                                         |
+| **Correction**    | Xteink — **Shenzhen Xiaohu Xingtong Technology Co., Ltd.**, grantee code **`2BTR9`**, registered 2025-12-21 — holds **five granted Original Equipment authorisations**: `2BTR9-XTEINKX3` (2025-12-26), `2BTR9-XTEINKX4` (2026-01-05), `2BTR9-X4PRO` (2026-06-16), `2BTR9-X4C` (2026-07-20), `2BTR9-X4L` (2026-08-13)                   |
+| **Evidence**      | `https://fccid.io/2BTR9` and the five filing pages, retrieved 2026-09-11, **with controls**: positives `2BTR9-XTEINKX4`, `2AC7Z-ESPS3WROOM1`, `2AN3WM5CARDPUTER` → **200**; negatives `2AN3WM5CARDPUTERZERO`, `2ASYE-T-DISPLAY-K230`, `2ZZZZNOSUCHGRANTEE` → **404**. Raw run `scratch/market-and-certification/logs/fcc-controls.txt` |
+| **Root cause**    | The original pass confused **"no mark visible in a product photograph"** with **"no grant exists"**. Only the first was ever tested. It also searched by _product name_; Xteink files under model codes (`XTEINKX3`, `X4PRO`, `X4C`) that a name search does not reach                                                                 |
+| **What survives** | ✅ _"No FCC ID was legible on the exteriors photographed."_ Not re-tested, and plausibly still true — 47 CFR §2.935 permits a software **e-label** instead of a printed mark. **That explanation was not verified.**                                                                                                                   |
 
 ✅ **Applied as dated notes, originals untouched, in 13 records:**
 
@@ -208,12 +209,12 @@ linkage*.
 
 ## R2. The X4 Classic launched and the X4 was withdrawn — `devices/README.md` was wrong on both
 
-| | |
-|---|---|
-| **Claim** | The Xteink family table in `devices/README.md` prices the **X4** and marks the **X4 Classic** *"not listed"* |
-| **Status** | ❌ Both wrong as of 2026-09-06 |
-| **Correction** | X4 Classic, marketed **"XTEINK X4 Classic (X4 V2)"**, listed **2026-09-06** at **USD 79** (95 with base). It **replaced** the X4, whose product record **and all four dedicated accessories** have been removed from the catalogue |
-| **Evidence** | `https://xteink.com/products.json?limit=250&page=1`, 25 products enumerated, retrieved 2026-09-11 by **two independent sessions** returning identical figures. Corroborated by the FCC succession `2BTR9-XTEINKX4` (2026-01-05) → `2BTR9-X4C` (2026-07-20) |
+|                |                                                                                                                                                                                                                                                            |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Claim**      | The Xteink family table in `devices/README.md` prices the **X4** and marks the **X4 Classic** _"not listed"_                                                                                                                                               |
+| **Status**     | ❌ Both wrong as of 2026-09-06                                                                                                                                                                                                                             |
+| **Correction** | X4 Classic, marketed **"XTEINK X4 Classic (X4 V2)"**, listed **2026-09-06** at **USD 79** (95 with base). It **replaced** the X4, whose product record **and all four dedicated accessories** have been removed from the catalogue                         |
+| **Evidence**   | `https://xteink.com/products.json?limit=250&page=1`, 25 products enumerated, retrieved 2026-09-11 by **two independent sessions** returning identical figures. Corroborated by the FCC succession `2BTR9-XTEINKX4` (2026-01-05) → `2BTR9-X4C` (2026-07-20) |
 
 ✅ **Applied** as a dated `### Round-two corrections` subsection beneath the stale table in
 `devices/README.md`, plus appends to `devices/xteink/x4/market-and-pricing.md` and
@@ -229,7 +230,7 @@ is outside this task's target list and was marked protected by three round-one s
 ## R3. ✅ Closed — the X4 Pro **was** priced (round one, item 4, claim 2)
 
 Round one parked a conflict: `devices/m5stack/papermono/comparisons-and-recommendations.md` says
-*"the XTEINK X4 Pro … was never priced"*, against a vendor-API observation of **USD 99.00** on
+_"the XTEINK X4 Pro … was never priced"_, against a vendor-API observation of **USD 99.00** on
 2026-09-04.
 
 **A second independent observation on 2026-09-11 returned USD 99.00 again** — same endpoint, one
@@ -243,13 +244,13 @@ confirmation is recorded in `devices/xteink/x4-pro/market-and-pricing.md` and pa
 
 ## R4. FCC exhibit redistribution was recorded `unknown`; it is `allowed`
 
-| | |
-|---|---|
-| **Claim** | `devices/xteink/{x4-pro,x4-light,x4-classic}/artifacts/certification/README.md` record *Redistribution status: **`unknown`*** |
+|                |                                                                                                                                                           |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Claim**      | `devices/xteink/{x4-pro,x4-light,x4-classic}/artifacts/certification/README.md` record \*Redistribution status: **`unknown`\***                           |
 | **Correction** | **`allowed`.** FCC equipment-authorisation exhibits are **US Government public records**, published under 47 CFR §2.1033. The agency asserts no copyright |
-| **Scope** | every FCC exhibit in the repository — 59 retained, 106 archived |
+| **Scope**      | every FCC exhibit in the repository — 59 retained, 106 archived                                                                                           |
 
-✅ **Applied** as a dated *Correction* section appended to each of the three files. The original
+✅ **Applied** as a dated _Correction_ section appended to each of the three files. The original
 tables are unedited. ⚠ Confidentiality **embargoes** are unaffected: withheld exhibits were never
 published, so there is nothing to redistribute until their release dates.
 
@@ -258,16 +259,16 @@ published, so there is nothing to redistribute until their release dates.
 ## R5. ⚠ **OPEN** — `goodix/gt911` programming guide forbids redistribution on its own face
 
 `components/goodix/gt911/artifacts/gt911-programming-guide-rev00-2014-08-04-crystalfontz-mirror.pdf`
-(477,454 B, `60c6c228…`) states on page 1: *"GOODIX CONFIDENTIAL … Reproduction and/or
-distribution … is strictly prohibited without written consent of GOODIX."*
+(477,454 B, `60c6c228…`) states on page 1: _"GOODIX CONFIDENTIAL … Reproduction and/or
+distribution … is strictly prohibited without written consent of GOODIX."_
 
 Redistribution status **`prohibited` as written**. Currently **in the repository, unstaged**.
 **A maintainer must choose:** keep unstaged · archive with a placeholder · keep only the metadata
 block and delete the bytes. **This merge changed nothing** and flagged it in
 `components/README.md` and `artifact-manifest.md` §6.
 
-Same shape, lower severity — **UC8253** and **UC8179** datasheets are marked *"for TFT module use
-only"*, a **use restriction of unclear scope, not a licence**. Both unstaged. ⚠ **OPEN.**
+Same shape, lower severity — **UC8253** and **UC8179** datasheets are marked _"for TFT module use
+only"_, a **use restriction of unclear scope, not a licence**. Both unstaged. ⚠ **OPEN.**
 
 ---
 
@@ -277,7 +278,7 @@ The net-tracing pass found the schematic symbol is **5-pin**, not SOP-8. If
 `components/nanjing-top-power/tp4065/README.md` states or implies SOP-8 it needs a dated
 correction. **Not checked and not applied** — outside every round-two session's scope, and
 outside this merge's target list. Reported by
-[`archive/guides/reverse-engineering/artifacts/schematic-tracing-2026-09-07/index-fragments.md`](../../../archive/guides/reverse-engineering/artifacts/schematic-tracing-2026-09-07/index-fragments.md) §2. *(Was `scratch/schematic-tracing/…`; relocated 2026-09-20.)*
+[`archive/guides/reverse-engineering/artifacts/schematic-tracing-2026-09-07/index-fragments.md`](../../../archive/guides/reverse-engineering/artifacts/schematic-tracing-2026-09-07/index-fragments.md) §2. _(Was `scratch/schematic-tracing/…`; relocated 2026-09-20.)_
 
 Note this is a **different part** from the TP4057 charge-current conflict in item 6 above, which
 remains open.
@@ -303,7 +304,7 @@ directory's README.
 Round one reported 10,387 links / 1 broken and 61 typed artifacts / 0 mismatches. Re-run on
 2026-09-11: **10,940 links / 2 broken** and **1,219 typed artifacts / 3 mismatches**.
 
-The deltas are **scope, not regression** — round one validated only artifacts *it added*, and the
+The deltas are **scope, not regression** — round one validated only artifacts _it added_, and the
 link count grew with the tree. Both new findings are pre-existing:
 
 - the extra broken link is the same vendored upstream README round one already excluded;

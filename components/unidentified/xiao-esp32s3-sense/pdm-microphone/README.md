@@ -8,7 +8,7 @@
 
 The part was unidentified for most of this research pass because Seeed appeared to publish no schematic for the Sense daughterboard.
 
-In fact the file distributed as **"XIAO ESP32S3 Exp. Board v1.0"** *is* the Sense sensor board — not the separate OLED/RTC/buzzer expansion accessory that the name suggests. Parsing its EAGLE XML gave, unambiguously:
+In fact the file distributed as **"XIAO ESP32S3 Exp. Board v1.0"** _is_ the Sense sensor board — not the separate OLED/RTC/buzzer expansion accessory that the name suggests. Parsing its EAGLE XML gave, unambiguously:
 
 ```
 MIC1    MSM261D3526H1CPM    MIC-MSM261D3526H1CPM    (library: Making)

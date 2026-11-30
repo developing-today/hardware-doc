@@ -14,16 +14,16 @@ A **buck-boost** topology is the important design choice. A Li-ion cell falls fr
 
 ## Key parameters (from schematic annotations)
 
-| Parameter | Value | Source |
-|---|---|---|
-| Output | 3.3 V (`VCC_3V3`) | netlist |
-| **Max output current** | **600 mA** | schematic annotation `Imax=600mA` |
-| Input range (as used) | 3.7–5 V | schematic annotation |
-| Feedback network | R13 = 249 kΩ (C1 pin), R6-adjacent divider | netlist |
-| Inductor | **L4 = 470 nH** | BOM |
-| Input caps | C3 2.2 µF, C4 4.7 µF | BOM |
-| Output caps | C5 4.7 µF, C6 4.7 µF | BOM |
-| `MODE` pin | C1 | netlist |
+| Parameter              | Value                                      | Source                            |
+| ---------------------- | ------------------------------------------ | --------------------------------- |
+| Output                 | 3.3 V (`VCC_3V3`)                          | netlist                           |
+| **Max output current** | **600 mA**                                 | schematic annotation `Imax=600mA` |
+| Input range (as used)  | 3.7–5 V                                    | schematic annotation              |
+| Feedback network       | R13 = 249 kΩ (C1 pin), R6-adjacent divider | netlist                           |
+| Inductor               | **L4 = 470 nH**                            | BOM                               |
+| Input caps             | C3 2.2 µF, C4 4.7 µF                       | BOM                               |
+| Output caps            | C5 4.7 µF, C6 4.7 µF                       | BOM                               |
+| `MODE` pin             | C1                                         | netlist                           |
 
 Pins as wired: `VIN` B1, `EN` C2, `GND` A1, `SW` B2, `VOS` A2, `MODE` C1.
 
@@ -44,5 +44,6 @@ Note the revision history: in **v1.3 the silkscreen for U3 was removed** along w
 Power tree: [../../devices/seeed-studio/xiao-esp32s3-sense/pinouts-and-buses.md](../../../devices/seeed-studio/xiao-esp32s3-sense/pinouts-and-buses.md#8-power-tree)
 
 ## Related
+
 - [SGM40567](../sgm40567/README.md) — the charger upstream
 - [ESP32-S3R8](../../espressif/esp32-s3r8/README.md)

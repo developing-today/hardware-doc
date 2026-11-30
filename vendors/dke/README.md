@@ -11,14 +11,14 @@ indirectly, with one severe retrieval trap.
 Product documented with this guide:
 [**`DEPG0397BBS770F3`**](../../components/dke/depg0397bbs770f3/README.md).
 
-## 1. ⚠ The panel manual comes from the *board* vendor, not from DKE
+## 1. ⚠ The panel manual comes from the _board_ vendor, not from DKE
 
 **No DKE-hosted copy of the `DEPG0397BBS770F3` manual was located, and no public DKE
 document portal was found to search.**
 
-The 30-page *EPD Module User Manual* — "Specification for 3.97 inch EPD" — was obtained
+The 30-page _EPD Module User Manual_ — "Specification for 3.97 inch EPD" — was obtained
 solely as an attachment on **M5Stack's** PaperMono product page, where it is linked under
-the generic label **"3.97-inch Touchscreen"** in the *Datasheets* list. Verified
+the generic label **"3.97-inch Touchscreen"** in the _Datasheets_ list. Verified
 2026-09-01:
 
 ```
@@ -80,10 +80,10 @@ An empty result is easy to misread as "extraction failed, try another tool" or, 
 "this page is blank". Neither is true — the page is full of information that simply is not
 text.
 
-*(Recorded as the lesser evil: had `pdftotext` returned plausible-looking **wrong** text,
+_(Recorded as the lesser evil: had `pdftotext` returned plausible-looking **wrong** text,
 that text would have had to be validated against a rendered page before use. Silence is at
 least unambiguous once you know to expect it. **Validate any PDF extraction against a
-render at least once**, whatever it returns.)*
+render at least once**, whatever it returns.)_
 
 ### The working method: rasterise and read the images
 
@@ -168,7 +168,7 @@ One, and it is provable:
 > [component record](../../components/dke/depg0397bbs770f3/README.md).
 
 Also worth flagging as an internal inconsistency rather than an error: the manual's
-overview describes the panel as *"capable to display image at **1-bit white and black**"*
+overview describes the panel as _"capable to display image at **1-bit white and black**"_
 and its optical specification table reads **`GN — 2Grey Level`**, while M5Stack markets
 **4-level greyscale** and the vendor OTP demo implements a working four-grey mode.
 **Unresolved.** Three readings are possible — a stale manual template, a panel binned for
@@ -179,18 +179,18 @@ between them.
 
 For a DKE panel, expect **only the first line to be obtainable**:
 
-| Class | Where to look | `DEPG0397BBS770F3` result |
-|---|---|---|
-| **Module user manual / specification** | **the board vendor's asset list**, under a generic label | ✅ 30 pp., via M5Stack `1267/EPD_Module_User_Manual.pdf` |
-| Mechanical drawing | usually **embedded in the manual** | ✅ embedded, `REV A0`, 2024-09-29 |
-| Controller datasheet | the **controller maker**, not DKE | ✅ [SSD1677](../../components/solomon-systech/ssd1677/README.md), via an M5Stack mirror |
-| **OTP waveform contents** | — | ❌ **unpublished** |
-| Errata / revision history | — | ❌ **no revision table at all** |
-| Application notes, design guidelines | — | ❌ none located |
-| Product change notices | — | ❌ none located |
-| Reliability / qualification report | — | ⚠ reliability conditions are **inside the manual** |
-| Public document portal | — | ❌ **none found** |
-| Distributor datasheets | — | ❌ none located |
+| Class                                  | Where to look                                            | `DEPG0397BBS770F3` result                                                               |
+| -------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| **Module user manual / specification** | **the board vendor's asset list**, under a generic label | ✅ 30 pp., via M5Stack `1267/EPD_Module_User_Manual.pdf`                                |
+| Mechanical drawing                     | usually **embedded in the manual**                       | ✅ embedded, `REV A0`, 2024-09-29                                                       |
+| Controller datasheet                   | the **controller maker**, not DKE                        | ✅ [SSD1677](../../components/solomon-systech/ssd1677/README.md), via an M5Stack mirror |
+| **OTP waveform contents**              | —                                                        | ❌ **unpublished**                                                                      |
+| Errata / revision history              | —                                                        | ❌ **no revision table at all**                                                         |
+| Application notes, design guidelines   | —                                                        | ❌ none located                                                                         |
+| Product change notices                 | —                                                        | ❌ none located                                                                         |
+| Reliability / qualification report     | —                                                        | ⚠ reliability conditions are **inside the manual**                                     |
+| Public document portal                 | —                                                        | ❌ **none found**                                                                       |
+| Distributor datasheets                 | —                                                        | ❌ none located                                                                         |
 
 ## 6. Per-part procedure
 
@@ -230,6 +230,6 @@ For a DKE panel, expect **only the first line to be obtainable**:
 
 ## 9. Change log
 
-| Date | Change |
-|---|---|
+| Date       | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-09-01 | Guide created during the M5Stack PaperMono pass. Established: DKE panel manuals are distributed **through the board vendor**, under generic labels, with no public DKE portal located; the `DEPG<size><variant>` part-number pattern and the unresolved `HP-XM` suffix; and the critical retrieval trap that **the manual PDF has no text layer at all** (vector-outlined glyphs), so `pdftotext` silently returns nothing and pages must be rendered with `pdftoppm -r 140 -png` and read as images. Recorded the provably reversed `800 gate × 480 source` drawing note and the unresolved 1-bit/2-grey/4-grey contradiction. |

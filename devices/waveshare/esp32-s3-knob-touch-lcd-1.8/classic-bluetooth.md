@@ -14,14 +14,14 @@ The usual way people discover this is a compile error: `BluetoothSerial.h` in Ar
 
 Bluetooth **audio** as normally understood is a BR/EDR profile stack:
 
-| Profile | What it does | BR/EDR? |
-|---|---|---|
-| A2DP | Streams stereo music | **Yes** |
-| AVRCP | Play/pause/next/prev, volume, track metadata, album art | **Yes** |
-| HFP / HSP | Hands-free calls, mic audio | **Yes** |
-| SPP | Bluetooth serial port | **Yes** |
-| Classic HID | Keyboards, mice, media-key remotes | **Yes** |
-| GATT / BLE HID / BLE audio (LE Audio) | LE-only profiles | No — S3 can do these |
+| Profile                               | What it does                                            | BR/EDR?              |
+| ------------------------------------- | ------------------------------------------------------- | -------------------- |
+| A2DP                                  | Streams stereo music                                    | **Yes**              |
+| AVRCP                                 | Play/pause/next/prev, volume, track metadata, album art | **Yes**              |
+| HFP / HSP                             | Hands-free calls, mic audio                             | **Yes**              |
+| SPP                                   | Bluetooth serial port                                   | **Yes**              |
+| Classic HID                           | Keyboards, mice, media-key remotes                      | **Yes**              |
+| GATT / BLE HID / BLE audio (LE Audio) | LE-only profiles                                        | No — S3 can do these |
 
 Since this product is a Bluetooth media knob, Waveshare had no choice but to add a second chip.
 
@@ -31,17 +31,17 @@ Reference designator `U14`, part `ESP32-U4WDH` — an original-series ESP32 with
 
 The **factory firmware already ships with** the following profiles compiled in. This is not speculation — these are symbols and log strings extracted from `ESP32-KNOB_ESP32_0.bin`:
 
-| Role | Evidence |
-|---|---|
-| **A2DP sink** — the board is a Bluetooth speaker | `btc_a2dp_sink_thread_init`, `Advanced Audio Sink` |
-| **A2DP source** — the board streams audio out | `btc_a2dp_source_aa_start_tx`, `btc_media_aa_prep_sbc_2_send` |
+| Role                                                                           | Evidence                                                                       |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| **A2DP sink** — the board is a Bluetooth speaker                               | `btc_a2dp_sink_thread_init`, `Advanced Audio Sink`                             |
+| **A2DP source** — the board streams audio out                                  | `btc_a2dp_source_aa_start_tx`, `btc_media_aa_prep_sbc_2_send`                  |
 | **AVRCP controller (CT)** — the knob sends play/pause/next and absolute volume | `btc_avrc_ct_send_passthrough_cmd`, `btc_avrc_ct_send_set_absolute_volume_cmd` |
-| **AVRCP target (TG)** | `btc_avrc_tg_init`, `btc_avrc_tg_send_rn_rsp` |
-| **AVRCP Cover Art (OBEX/BIP)** — fetches album artwork | `btc_avrc_ct_cover_art_get_image`, `obex_main.c` |
-| **SPP** | `SPP` |
-| **Classic HID device** | `BT_HIDD`, `bt_hid_device_init` |
-| **BLE HID device** | `BLE_HIDD`, `esp_ble_hidd_dev_feature_set` |
-| Host stack | Bluedroid |
+| **AVRCP target (TG)**                                                          | `btc_avrc_tg_init`, `btc_avrc_tg_send_rn_rsp`                                  |
+| **AVRCP Cover Art (OBEX/BIP)** — fetches album artwork                         | `btc_avrc_ct_cover_art_get_image`, `obex_main.c`                               |
+| **SPP**                                                                        | `SPP`                                                                          |
+| **Classic HID device**                                                         | `BT_HIDD`, `bt_hid_device_init`                                                |
+| **BLE HID device**                                                             | `BLE_HIDD`, `esp_ble_hidd_dev_feature_set`                                     |
+| Host stack                                                                     | Bluedroid                                                                      |
 
 The album art path is the interesting one: the ESP32 pulls JPEG artwork over Bluetooth, then ships it across the internal UART in numbered packets for the ESP32-S3 to decode and draw on the round LCD.
 
@@ -57,7 +57,7 @@ Practical consequences of the split that people trip over:
 2. **The screen is on the other chip.** The ESP32-U4WDH has no access to the LCD, touch panel, SD card, microphone or haptics — none of them are wired to it. Anything it wants to display must be sent over the [inter-MCU UART](README.md#the-inter-mcu-uart-bridge), whose protocol is **undocumented**.
 3. **Only knob 2 is readable from the Bluetooth chip.** `SW1`/`EC2` (GPIO19/22) is the U4WDH's; `SW2`/`EC1` belongs to the S3. And there is **no push/press contact** wired from `SW1` to the U4WDH — rotation only.
 4. **Audio needs both chips.** The S3 owns the CH445P mux select; the U4WDH owns the DAC mute. Neither can produce sound alone. See [shared audio output](README.md#shared-audio-output-and-why-it-needs-arbitration).
-5. **No native USB on the Bluetooth chip.** You cannot make this board a USB HID device *and* a Bluetooth Classic device from the same MCU. USB HID would have to come from the S3.
+5. **No native USB on the Bluetooth chip.** You cannot make this board a USB HID device _and_ a Bluetooth Classic device from the same MCU. USB HID would have to come from the S3.
 6. **BLE 4.2, not 5.** The U4WDH's LE side has no coded PHY, no 2 M PHY, no extended advertising. If you want BLE 5 features, use the S3's radio instead — both radios can run simultaneously, they are independent.
 7. **Tight resources.** 4 MB flash total, 520 KB SRAM, **no PSRAM**. The factory app with A2DP + AVRCP + SPP + HID enabled is already about 1 MB.
 8. **Possibly single-core at 160 MHz.** See the caveat below. This one genuinely matters for A2DP + SBC decode headroom.
@@ -70,12 +70,12 @@ Bluetooth Classic A2DP with SBC decode is not a light workload. If you are on th
 
 Check it before you design around it:
 
-~~~c
+```c
 #include "esp_chip_info.h"
 esp_chip_info_t info;
 esp_chip_info(&info);
 ESP_LOGI(TAG, "cores=%d rev=%d", info.cores, info.revision);
-~~~
+```
 
 or, without flashing anything, `esptool --port PORT chip_id`. Full detail and the eFuse route are in [the component page's core-count section](../../../components/espressif/esp32-u4wdh/README.md#2--the-core-count-and-clock-speed-caveat-unresolved).
 
@@ -87,9 +87,9 @@ Write code that survives either answer: avoid unconditional `APP_CPU_NUM` affini
 
 Plug in USB-C, then:
 
-~~~sh
+```sh
 esptool --port PORT chip_id
-~~~
+```
 
 If it reports **ESP32-S3**, unplug, **rotate the plug 180°**, and reconnect. You want `Chip is ESP32-U4WDH`. This is the number-one source of wasted time on this board.
 
@@ -97,9 +97,9 @@ If it reports **ESP32-S3**, unplug, **rotate the plug 180°**, and reconnect. Yo
 
 The factory Bluetooth firmware is the only copy of `TAIJI_KNOB_32` you will ever have in its installed state, and its NVS holds your pairings:
 
-~~~sh
+```sh
 esptool --chip esp32 --port PORT --baud 921600 read_flash 0x0 0x400000 esp32-u4wdh-backup.bin
-~~~
+```
 
 The shipped image is also archived locally — see [factory firmware and restore](factory-firmware.md).
 
@@ -107,10 +107,10 @@ The shipped image is also archived locally — see [factory firmware and restore
 
 Target is **`esp32`**, not `esp32s3`:
 
-~~~sh
+```sh
 idf.py set-target esp32
 idf.py menuconfig
-~~~
+```
 
 In menuconfig:
 
@@ -129,13 +129,13 @@ Start from Espressif's own examples in `esp-idf/examples/bluetooth/bluedroid/cla
 
 Board-specific pin configuration for the I2S output:
 
-| Signal | GPIO | Note |
-|---|---:|---|
-| BCLK | 25 | |
-| WS / LRCK | 27 | |
-| DOUT | 26 | |
-| MCLK | — | **must be disabled** — no MCLK is routed to the DAC |
-| DAC mute `XSMT` | 32 | **drive high to un-mute**, low to mute |
+| Signal          | GPIO | Note                                                |
+| --------------- | ---: | --------------------------------------------------- |
+| BCLK            |   25 |                                                     |
+| WS / LRCK       |   27 |                                                     |
+| DOUT            |   26 |                                                     |
+| MCLK            |    — | **must be disabled** — no MCLK is routed to the DAC |
+| DAC mute `XSMT` |   32 | **drive high to un-mute**, low to mute              |
 
 Mute the DAC (GPIO32 low) before starting or stopping I2S clocks, or you will get a click.
 
@@ -143,12 +143,12 @@ Mute the DAC (GPIO32 low) before starting or stopping I2S clocks, or you will ge
 
 Select **"ESP32 Dev Module"**, not "ESP32S3 Dev Module".
 
-| Library | Use |
-|---|---|
-| `BluetoothSerial` (bundled) | SPP, one include |
-| `ESP32-A2DP` (pschatzmann) | A2DP sink/source with I2S output — the usual route to "Bluetooth speaker" |
-| `arduino-audio-tools` (pschatzmann) | Fuller audio pipeline; pairs with the above |
-| `BLEDevice` / `NimBLE-Arduino` | BLE 4.2 |
+| Library                             | Use                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------------- |
+| `BluetoothSerial` (bundled)         | SPP, one include                                                          |
+| `ESP32-A2DP` (pschatzmann)          | A2DP sink/source with I2S output — the usual route to "Bluetooth speaker" |
+| `arduino-audio-tools` (pschatzmann) | Fuller audio pipeline; pairs with the above                               |
+| `BLEDevice` / `NimBLE-Arduino`      | BLE 4.2                                                                   |
 
 ### 5. ESP-ADF
 

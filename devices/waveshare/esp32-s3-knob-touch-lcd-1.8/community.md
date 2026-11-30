@@ -6,16 +6,16 @@ Retrieved: 2026-08-21. These are secondary examples, not hardware authority. No 
 
 The eight rows below are exactly the projects the Waveshare wiki lists in §8.8 "Project Resources".
 
-| Repository | Default branch | Last push at retrieval | API license |
-|---|---|---|---|
-| https://github.com/VolosR/Knob18Meters | main | 2025-07-29 | none reported |
-| https://github.com/ihayri/ESP32-S3-1.8inch-Knob-Display-Development-Board | main | 2026-01-08 | none reported |
-| https://github.com/muness/roon-knob | master | 2026-08-21 | NOASSERTION |
-| https://github.com/0015/lvgl_kawaii_face | main | 2026-02-27 | MIT |
-| https://github.com/knobby-mtg/knobby-mtg-life-counter | main | 2026-07-30 | GPL-3.0 |
-| https://github.com/juggernautwins608/Waveshare-1.8-Magic-the-Gathering-Life-Counter | main | 2026-07-04 | MIT |
-| https://github.com/EmbeddedWizardGUI/ESP32-S3-Knob-Touch-LCD-1.8-EN | main | 2026-07-20 | none reported |
-| https://github.com/chris023/orion-waveshare-rotary-dial | main | 2026-08-05 | NOASSERTION |
+| Repository                                                                          | Default branch | Last push at retrieval | API license   |
+| ----------------------------------------------------------------------------------- | -------------- | ---------------------- | ------------- |
+| https://github.com/VolosR/Knob18Meters                                              | main           | 2025-07-29             | none reported |
+| https://github.com/ihayri/ESP32-S3-1.8inch-Knob-Display-Development-Board           | main           | 2026-01-08             | none reported |
+| https://github.com/muness/roon-knob                                                 | master         | 2026-08-21             | NOASSERTION   |
+| https://github.com/0015/lvgl_kawaii_face                                            | main           | 2026-02-27             | MIT           |
+| https://github.com/knobby-mtg/knobby-mtg-life-counter                               | main           | 2026-07-30             | GPL-3.0       |
+| https://github.com/juggernautwins608/Waveshare-1.8-Magic-the-Gathering-Life-Counter | main           | 2026-07-04             | MIT           |
+| https://github.com/EmbeddedWizardGUI/ESP32-S3-Knob-Touch-LCD-1.8-EN                 | main           | 2026-07-20             | none reported |
+| https://github.com/chris023/orion-waveshare-rotary-dial                             | main           | 2026-08-05             | NOASSERTION   |
 
 The Waveshare wiki additionally links project videos/forums; follow the live wiki for those mutable references. Dates above are metadata snapshots, not endorsements or tested compatibility claims.
 
@@ -39,12 +39,12 @@ date, evidence type and what each establishes, in
 They matter disproportionately because, unlike the demonstration projects above, **each one fixes a
 specific defect in the vendor code**:
 
-| Source | Author, date | Establishes |
-|---|---|---|
-| [Tasmota discussion #23737](https://github.com/arendst/Tasmota/discussions/23737) | Tasmota community, 2025-08-01 | CST816 reset timing **10 ms / 10 ms / 50 ms**; QSPI bring-up in a working third-party port. Thread title says **ST77916** |
-| [lewisxhe/SensorLib #32](https://github.com/lewisxhe/SensorLib/issues/32) | `gilphilbert`, 2026-01-19 | DRV2605 reports chip ID **`0x05`, not `0x03`** — stock SensorLib `begin()` fails |
-| [lvgl_micropython #547](https://github.com/lvgl-micropython/lvgl_micropython/issues/547) | `d51r3verse`, 2026-03-27 | SDMMC MMC-mode init crash, **plus a real factory SD-card listing** |
-| [nishad2m8/WS-1.8-Knob](https://github.com/nishad2m8/WS-1.8-Knob) + [video](https://youtu.be/ACAmAXBgFy0) | nishad2m8, 2025-08-17 → 2025-10-30 | **USB HID** smart knob (DaVinci Resolve); PlatformIO/Arduino + LVGL + SquareLine. No licence declared |
+| Source                                                                                                    | Author, date                       | Establishes                                                                                                               |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [Tasmota discussion #23737](https://github.com/arendst/Tasmota/discussions/23737)                         | Tasmota community, 2025-08-01      | CST816 reset timing **10 ms / 10 ms / 50 ms**; QSPI bring-up in a working third-party port. Thread title says **ST77916** |
+| [lewisxhe/SensorLib #32](https://github.com/lewisxhe/SensorLib/issues/32)                                 | `gilphilbert`, 2026-01-19          | DRV2605 reports chip ID **`0x05`, not `0x03`** — stock SensorLib `begin()` fails                                          |
+| [lvgl_micropython #547](https://github.com/lvgl-micropython/lvgl_micropython/issues/547)                  | `d51r3verse`, 2026-03-27           | SDMMC MMC-mode init crash, **plus a real factory SD-card listing**                                                        |
+| [nishad2m8/WS-1.8-Knob](https://github.com/nishad2m8/WS-1.8-Knob) + [video](https://youtu.be/ACAmAXBgFy0) | nishad2m8, 2025-08-17 → 2025-10-30 | **USB HID** smart knob (DaVinci Resolve); PlatformIO/Arduino + LVGL + SquareLine. No licence declared                     |
 
 The **Volos** ([`8pHF0OAG2TI`](https://www.youtube.com/watch?v=8pHF0OAG2TI), [`5G4W3irHkks`](https://www.youtube.com/watch?v=5G4W3irHkks)) and **iHayri** ([`d2aSVfH3RDM`](https://www.youtube.com/watch?v=d2aSVfH3RDM)) videos were **already catalogued** and have now been given explicit evidence typing — **demonstration only**, no defect analysis or measurements.
 

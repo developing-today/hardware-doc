@@ -47,7 +47,7 @@ done
 
 - **Status:** `executed-success` (11/11 HTTP 200).
 - **Gotcha:** `collections/<handle>/products.json` silently returns
-  `{"products":[]}` for an empty *or* nonexistent handle. Cross-check against
+  `{"products":[]}` for an empty _or_ nonexistent handle. Cross-check against
   `/collections.json` before concluding a collection does not exist.
 
 ## 2. The specification block is only in the HTML
@@ -68,8 +68,8 @@ PY
 
 - **Status:** `executed-success`.
 - **Expected output:** `Display 4.3 inch / Resolution 219 PPI /
-  Dimensions 114 × 69 × 4.9 mm / Weight 68g / … / Ports Pogo Pin /
-  Battery 920mAh / Front light No / Touchscreen No`.
+Dimensions 114 × 69 × 4.9 mm / Weight 68g / … / Ports Pogo Pin /
+Battery 920mAh / Front light No / Touchscreen No`.
 - **Why it is needed:** this product's `body_html` is the empty string. The
   JSON API reports **no specifications whatsoever** for it.
 
@@ -98,7 +98,7 @@ python3 -c "print(open('2BTR9-X4C-test-report.pdf','rb').read(4))"   # -> b'%PDF
   - `fccid.io` + desktop-Chrome UA → **403**. `WhatsApp/2.23.20.0` → **200**.
   - `fcc.report/FCC-ID/2BTR9-X4C` → **403 on four different UAs**. No workaround found.
   - `apps.fcc.gov/oetcf/eas/reports/GenericSearchResult.cfm?fcc_id=…` → **403**.
-- **Expected surprise:** exhibits marked *"Metadata only"* with a future date are
+- **Expected surprise:** exhibits marked _"Metadata only"_ with a future date are
   under a short-term confidentiality order. Requesting `<slug>-<id>.pdf` for them
   does **not** return the document.
 
@@ -118,8 +118,8 @@ nix-shell -p poppler-utils --run 'pdfimages -png -f 1 -l 30 in.pdf outdir/p'
   extracted `FCC ID 2BTR9-X4C` matches the page header stamped on every page.
   **No value in this record was transcribed from an unvalidated text layer.**
 - **Trap:** `pdfinfo` on a saved HTML page emits dozens of
-  `Syntax Error … Illegal character` lines and then *"May not be a PDF file
-  (continuing anyway)"*. Treat that as a failed download, not a damaged PDF.
+  `Syntax Error … Illegal character` lines and then _"May not be a PDF file
+  (continuing anyway)"_. Treat that as a failed download, not a damaged PDF.
 
 ## 5. Board-definition diff against the SDK at HEAD
 
@@ -171,13 +171,13 @@ curl -s -A "$UA_R" 'https://old.reddit.com/r/XTEINK/comments/1v4824q.json?limit=
 
 ## 8. Device-side procedures — NOT executed
 
-| Procedure | Status | Note |
-|---|---|---|
-| Enter ROM download mode | `inferred` | The X4C has **no USB-C**. Native USB is on GPIO19/20 and reaches a pad set, not a socket. **The X4 Pro procedure does not transfer**; how a user gets a cable onto an X4C is **unknown and untested** |
-| `esptool chip-id` | `not-tested` on X4C | `executed-success` **on an X4 Pro by a third party** — see [`kycube/x4pro-emu` `docs/device/chip_id.txt`](https://github.com/kycube/x4pro-emu/blob/bf4b86ae0471012d4d07c0bb3042f3f561c9c302/docs/device/chip_id.txt) |
-| `esptool read-flash 0 0x1000000 flash.bin` | `reported-working` on X4 Pro | Third party dumped twice and both dumps hashed identically — the right way to prove a dump |
-| `pio run -e x4c -t upload` | `not-tested` | Build env exists in `platformio.sample.ini`; nobody in this repository has built it |
-| CrossPoint OTA install | `reported-working` | [r/CrossPointReader `1wbmagp`](https://old.reddit.com/r/CrossPointReader/comments/1wbmagp/) 2026-09-09, "Xteink X4 Classic support" — community thread, not verified here |
+| Procedure                                  | Status                       | Note                                                                                                                                                                                                                 |
+| ------------------------------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Enter ROM download mode                    | `inferred`                   | The X4C has **no USB-C**. Native USB is on GPIO19/20 and reaches a pad set, not a socket. **The X4 Pro procedure does not transfer**; how a user gets a cable onto an X4C is **unknown and untested**                |
+| `esptool chip-id`                          | `not-tested` on X4C          | `executed-success` **on an X4 Pro by a third party** — see [`kycube/x4pro-emu` `docs/device/chip_id.txt`](https://github.com/kycube/x4pro-emu/blob/bf4b86ae0471012d4d07c0bb3042f3f561c9c302/docs/device/chip_id.txt) |
+| `esptool read-flash 0 0x1000000 flash.bin` | `reported-working` on X4 Pro | Third party dumped twice and both dumps hashed identically — the right way to prove a dump                                                                                                                           |
+| `pio run -e x4c -t upload`                 | `not-tested`                 | Build env exists in `platformio.sample.ini`; nobody in this repository has built it                                                                                                                                  |
+| CrossPoint OTA install                     | `reported-working`           | [r/CrossPointReader `1wbmagp`](https://old.reddit.com/r/CrossPointReader/comments/1wbmagp/) 2026-09-09, "Xteink X4 Classic support" — community thread, not verified here                                            |
 
 **Do not present any row in that table as a verified X4C procedure.** The only
 hardware-executed commands anywhere in this family were run on an X4 Pro by a

@@ -26,7 +26,7 @@ Status: **`inferred`** — mechanically equivalent to the download actually perf
 
 ## The wiki snapshot is acquired differently
 
-[`../artifacts/wiki-snapshot/`](../artifacts/wiki-snapshot/) holds **230 Markdown files** — the complete official Seeed wiki source for this product family. It was *not* scraped from `wiki.seeedstudio.com`.
+[`../artifacts/wiki-snapshot/`](../artifacts/wiki-snapshot/) holds **230 Markdown files** — the complete official Seeed wiki source for this product family. It was _not_ scraped from `wiki.seeedstudio.com`.
 
 **`wiki.seeedstudio.com` renders as a JavaScript shell.** Fetching a wiki page with `curl` returns ~150 KB of HTML containing exactly **one** `href` (a Cloudflare email-protection link). The documentation text and every resource link are injected client-side, so ordinary scraping yields nothing usable.
 
@@ -51,7 +51,7 @@ This is the single most useful sourcing technique found in this pass, and it gen
 
 ## Known vendor traps
 
-1. **`202003751_XIAO ESP32S3_v1.4_SCH_260226.pdf.pdf`** — advertised as the *non-Sense* schematic, actually serves the **Sense v1.5** file. Byte-identical to `202003753_...Sense_v1.5...`. The wiki's own "Resources → XIAO ESP32-S3 Schematic" link points at it. See [`../gaps-and-conflicts.md` §1](../gaps-and-conflicts.md#1-seeed-serves-the-wrong-file-under-the-xiao-esp32s3-v14-schematic-url).
+1. **`202003751_XIAO ESP32S3_v1.4_SCH_260226.pdf.pdf`** — advertised as the _non-Sense_ schematic, actually serves the **Sense v1.5** file. Byte-identical to `202003753_...Sense_v1.5...`. The wiki's own "Resources → XIAO ESP32-S3 Schematic" link points at it. See [`../gaps-and-conflicts.md` §1](../gaps-and-conflicts.md#1-seeed-serves-the-wrong-file-under-the-xiao-esp32s3-v14-schematic-url).
 2. **Double `.pdf.pdf` extension** in that filename is genuine — not a typo in this document.
 3. **URLs contain spaces and `&`**, percent-encoded (`%20`). Quote them in shells.
 4. **Two firmware "releases" contain identical binaries** — see [`../factory-firmware.md` §1.1](../factory-firmware.md#11-the-two-releases-contain-identical-firmware).
@@ -60,12 +60,12 @@ This is the single most useful sourcing technique found in this pass, and it gen
 
 Findings, not legal advice. Full per-artifact detail in [`manifest.json`](manifest.json).
 
-| Redistribution status | Count | Examples |
-|---|---:|---|
-| **`allowed`** | 14 | All schematics and KiCad libraries — **CC BY-SA 4.0**, stated on every schematic sheet |
-| **`conditional`** | 1 | Espressif ESP32-S3 datasheet (attribution) |
-| **`restricted`** | 4 | **OV3660 / OV5640 datasheets and module specs** — explicitly state *"Individuals and/or organizations are not allowed to re-distribute said information."* |
-| **`unknown`** | 23 | Firmware bundles, CAD/3D assets, pinout spreadsheets, the reference-design catalogue — Seeed publishes these as support downloads with no stated terms |
+| Redistribution status | Count | Examples                                                                                                                                                   |
+| --------------------- | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`allowed`**         |    14 | All schematics and KiCad libraries — **CC BY-SA 4.0**, stated on every schematic sheet                                                                     |
+| **`conditional`**     |     1 | Espressif ESP32-S3 datasheet (attribution)                                                                                                                 |
+| **`restricted`**      |     4 | **OV3660 / OV5640 datasheets and module specs** — explicitly state _"Individuals and/or organizations are not allowed to re-distribute said information."_ |
+| **`unknown`**         |    23 | Firmware bundles, CAD/3D assets, pinout spreadsheets, the reference-design catalogue — Seeed publishes these as support downloads with no stated terms     |
 
 **13 artifacts over 1 MB are flagged in `manifest.json` under `review_required`** because they combine size with `restricted` or `unknown` terms. They are currently **staged** in the repository at the user's explicit instruction to keep all documents in place for now. The notable ones:
 

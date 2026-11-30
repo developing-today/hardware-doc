@@ -20,19 +20,19 @@ reports do, because §15.203 requires the antenna to be identified.
 Read from the manufacturer's specification document as filed. **Manufacturer's
 own figures — not an independent measurement of the fitted part.**
 
-| Parameter | Value |
-|---|---|
-| Package / designation | `3216` — nominally 3.2 × 1.6 mm SMD |
-| Passband width | **100 MHz typ.** |
-| **Peak gain** | **2.30 dBi** |
-| Peak gain across band | 1.98 / **2.30** / 1.55 dBi (low / mid / high channel) |
-| Average gain across band | −0.23 / −0.36 / −0.51 dBi |
-| **Efficiency** | **70 % / 71.2 % / 69 %** |
-| V.S.W.R. | **≤ 2.0** |
-| Impedance | **50 Ω** |
-| Polarization | Linear |
-| Azimuth pattern | Omni-directional |
-| Post-reliability tolerance | ±5 MHz bandwidth, ±0.1 dBi gain, ±0.1 VSWR |
+| Parameter                  | Value                                                 |
+| -------------------------- | ----------------------------------------------------- |
+| Package / designation      | `3216` — nominally 3.2 × 1.6 mm SMD                   |
+| Passband width             | **100 MHz typ.**                                      |
+| **Peak gain**              | **2.30 dBi**                                          |
+| Peak gain across band      | 1.98 / **2.30** / 1.55 dBi (low / mid / high channel) |
+| Average gain across band   | −0.23 / −0.36 / −0.51 dBi                             |
+| **Efficiency**             | **70 % / 71.2 % / 69 %**                              |
+| V.S.W.R.                   | **≤ 2.0**                                             |
+| Impedance                  | **50 Ω**                                              |
+| Polarization               | Linear                                                |
+| Azimuth pattern            | Omni-directional                                      |
+| Post-reliability tolerance | ±5 MHz bandwidth, ±0.1 dBi gain, ±0.1 VSWR            |
 
 The document also contains external dimensions and test-board pad dimensions, a
 matching-circuit evaluation board, radiation patterns, reliability test
@@ -44,21 +44,21 @@ available in the retained exhibit.
 **Not held as a standalone file.** It is embedded as the whole of the FCC antenna
 exhibit, retained in the device record that caused the fetch:
 
-| | |
-|---|---|
-| Path | [`devices/xteink/x4-classic/artifacts/certification/2BTR9-X4C-antenna-report.pdf`](../../../devices/xteink/x4-classic/artifacts/certification/2BTR9-X4C-antenna-report.pdf) |
-| **SHA-256** | `720ce021f0d403a69e7095bb5ef29f393cb49a8ad4676f8e2652245ffbd355cb` |
-| **Bytes** | **1,548,468** |
-| Source URL | <https://fccid.io/2BTR9-X4C/Test-Report/Antenna-Report-9480914.pdf> |
-| Retrieved | **2026-09-11** (UA `WhatsApp/2.23.20.0`; desktop-Chrome UA is served 403) |
-| Validation | magic bytes `%PDF`; text layer cross-checked against the rendered heading |
-| Redistribution status | `unknown` — third-party submission published by a US federal agency |
-| Disposition | `repository`, unstaged |
+|                       |                                                                                                                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Path                  | [`devices/xteink/x4-classic/artifacts/certification/2BTR9-X4C-antenna-report.pdf`](../../../devices/xteink/x4-classic/artifacts/certification/2BTR9-X4C-antenna-report.pdf) |
+| **SHA-256**           | `720ce021f0d403a69e7095bb5ef29f393cb49a8ad4676f8e2652245ffbd355cb`                                                                                                          |
+| **Bytes**             | **1,548,468**                                                                                                                                                               |
+| Source URL            | <https://fccid.io/2BTR9-X4C/Test-Report/Antenna-Report-9480914.pdf>                                                                                                         |
+| Retrieved             | **2026-09-11** (UA `WhatsApp/2.23.20.0`; desktop-Chrome UA is served 403)                                                                                                   |
+| Validation            | magic bytes `%PDF`; text layer cross-checked against the rendered heading                                                                                                   |
+| Redistribution status | `unknown` — third-party submission published by a US federal agency                                                                                                         |
+| Disposition           | `repository`, unstaged                                                                                                                                                      |
 
 **This is a deliberate exception to the usual filing rule.** A component
 datasheet normally belongs in the component's own `artifacts/`. Here the document
 is not a standalone datasheet — it is an FCC exhibit whose identity, integrity
-and provenance are the *device's* certification record. Splitting it would create
+and provenance are the _device's_ certification record. Splitting it would create
 a second copy of the same bytes under a different name. **The component record
 points at the device's copy, with the hash, so the chain resolves from either
 end.**

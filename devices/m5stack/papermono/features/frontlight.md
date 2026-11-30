@@ -15,37 +15,37 @@ M5PM1 GPIO3 (PWM0) ──▶ AW9967 boost (U11) ──▶ BL_15V_L3B ──▶ f
                               └── BL_FB current feedback, set by R29
 ```
 
-| Element | Part | Record |
-|---|---|---|
-| Dimming PWM source | M5PM1 `G3`, net `PYG3_BL_PWM`, pin 13 | [`components/m5stack/m5pm1`](../../../../components/m5stack/m5pm1/README.md) |
-| Boost driver | Awinic **AW9967**, designator `U11` | [`components/awinic/aw9967`](../../../../components/awinic/aw9967/README.md) |
-| Connector | `J1`, 6-pin — `PYG3_BL_PWM`, `BL_FB`, `BL_15V_L3B` | [`../pinouts-and-buses.md`](../pinouts-and-buses.md#connectors) |
+| Element            | Part                                               | Record                                                                       |
+| ------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Dimming PWM source | M5PM1 `G3`, net `PYG3_BL_PWM`, pin 13              | [`components/m5stack/m5pm1`](../../../../components/m5stack/m5pm1/README.md) |
+| Boost driver       | Awinic **AW9967**, designator `U11`                | [`components/awinic/aw9967`](../../../../components/awinic/aw9967/README.md) |
+| Connector          | `J1`, 6-pin — `PYG3_BL_PWM`, `BL_FB`, `BL_15V_L3B` | [`../pinouts-and-buses.md`](../pinouts-and-buses.md#connectors)              |
 
 > ⚠ **`PYG3` is the most dangerous token in this device's documentation.** On the
-> **M5PM1** it is the *net* name of the frontlight PWM pin. On the **M5IOE1** it is the
-> *symbol pin* name of the **e-paper 3.3 V rail enable**. Writing to the wrong one cuts
+> **M5PM1** it is the _net_ name of the frontlight PWM pin. On the **M5IOE1** it is the
+> _symbol pin_ name of the **e-paper 3.3 V rail enable**. Writing to the wrong one cuts
 > the display's power and reports no error. Read
 > [`../pin-naming-and-the-pyg-ambiguity.md`](../pin-naming-and-the-pyg-ambiguity.md)
 > before touching either.
 
 ## 2. Prerequisites
 
-| Item | Value |
-|---|---|
+| Item              | Value                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------- |
 | M5Unified / M5GFX | 0.2.21 / 0.2.28 — `Light_M5PaperMono` is registered as the board's backlight class |
-| M5PM1 library | 1.0.7 (registry `m5stack/m5pm1`) if you drive it directly |
-| Power state | **L3B** — the boost rail belongs to the top state; enabled during `M5.begin()` |
-| I²C | The M5PM1 at `0x6E` must be reachable. No I²C, no dimming |
+| M5PM1 library     | 1.0.7 (registry `m5stack/m5pm1`) if you drive it directly                          |
+| Power state       | **L3B** — the boost rail belongs to the top state; enabled during `M5.begin()`     |
+| I²C               | The M5PM1 at `0x6E` must be reachable. No I²C, no dimming                          |
 
 ## 3. Resources consumed
 
-| Resource | Value |
-|---|---|
-| M5PM1 GPIO | `G3`, driven as **PWM0** (`GPIO_FUNC0` bit pattern `0xC0`, `GPIO_DRV` bit 3 cleared → push-pull) |
-| M5PM1 registers | `0x13` drive, `0x16` function, `0x30`/`0x31` PWM0 duty, `0x34`/`0x35` PWM frequency |
-| PWM frequency | **5000 Hz**, written by M5GFX |
-| ESP32-S3 GPIO | **none** — this costs you no host pin at all |
-| Rail | `BL_15V_L3B` (state L3B) |
+| Resource        | Value                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------ |
+| M5PM1 GPIO      | `G3`, driven as **PWM0** (`GPIO_FUNC0` bit pattern `0xC0`, `GPIO_DRV` bit 3 cleared → push-pull) |
+| M5PM1 registers | `0x13` drive, `0x16` function, `0x30`/`0x31` PWM0 duty, `0x34`/`0x35` PWM frequency              |
+| PWM frequency   | **5000 Hz**, written by M5GFX                                                                    |
+| ESP32-S3 GPIO   | **none** — this costs you no host pin at all                                                     |
+| Rail            | `BL_15V_L3B` (state L3B)                                                                         |
 
 ## 4. Minimal procedure (`inferred`)
 
@@ -118,52 +118,52 @@ its own formula. Treat the annotation as stale; treat 11 mA as the better estima
 
 ## 6. Silicon / board / framework / observed limits
 
-| Class | Limit |
-|---|---|
-| **Silicon (AW9967)** | 10–100 kHz rated dimming input |
-| **Board** | LED current set by `R29 = 18 Ω` → ~11 mA. Not adjustable in software |
-| **Board** | Boost rail lives in state **L3B**; there is no way to light the frontlight from L0/L1/L2 |
-| **Framework** | 5 kHz PWM (out of range) and a squared gamma curve |
-| **Observed** | One third-party project (`MagicCube/free-ink-on-paper-mono`, hardware-validated on a Lite) holds the frontlight at a fixed **127/255**. That is the only real-world brightness setting anyone has published |
+| Class                | Limit                                                                                                                                                                                                       |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Silicon (AW9967)** | 10–100 kHz rated dimming input                                                                                                                                                                              |
+| **Board**            | LED current set by `R29 = 18 Ω` → ~11 mA. Not adjustable in software                                                                                                                                        |
+| **Board**            | Boost rail lives in state **L3B**; there is no way to light the frontlight from L0/L1/L2                                                                                                                    |
+| **Framework**        | 5 kHz PWM (out of range) and a squared gamma curve                                                                                                                                                          |
+| **Observed**         | One third-party project (`MagicCube/free-ink-on-paper-mono`, hardware-validated on a Lite) holds the frontlight at a fixed **127/255**. That is the only real-world brightness setting anyone has published |
 
 **No power figure exists.** Nobody has published frontlight current draw or its effect on
 battery life, and none was derived here.
 
 ## 7. Conflicts and simultaneous use
 
-| Combination | Verdict | Mechanism |
-|---|---|---|
-| Frontlight + [display](epaper-display.md) | ✅ the intended pairing | Different chips: panel rail is M5IOE1 `IO3`, frontlight is M5PM1 `G3` |
-| Frontlight + deep sleep | ❌ mutually exclusive | The boost rail is L3B; sleeping drops below it |
-| Frontlight + [battery life](battery-and-charging.md) | ⚠ unquantified | An always-on LED string on a 1150 mAh cell. No measurement exists |
-| Frontlight + other M5PM1 PWM users | ⚠ shared frequency | The M5PM1's `PWM_FREQ` register is **global to both its PWM channels** — you cannot give the frontlight 20 kHz and another channel 1 kHz |
-| Frontlight PWM + M5PM1 I²C idle-sleep | ⚠ | M5Stack documents that I²C idle sleep is disabled while PWM is enabled on the companion M5IOE1; the M5PM1 manual carries the same restriction |
+| Combination                                          | Verdict                 | Mechanism                                                                                                                                     |
+| ---------------------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Frontlight + [display](epaper-display.md)            | ✅ the intended pairing | Different chips: panel rail is M5IOE1 `IO3`, frontlight is M5PM1 `G3`                                                                         |
+| Frontlight + deep sleep                              | ❌ mutually exclusive   | The boost rail is L3B; sleeping drops below it                                                                                                |
+| Frontlight + [battery life](battery-and-charging.md) | ⚠ unquantified         | An always-on LED string on a 1150 mAh cell. No measurement exists                                                                             |
+| Frontlight + other M5PM1 PWM users                   | ⚠ shared frequency     | The M5PM1's `PWM_FREQ` register is **global to both its PWM channels** — you cannot give the frontlight 20 kHz and another channel 1 kHz      |
+| Frontlight PWM + M5PM1 I²C idle-sleep                | ⚠                      | M5Stack documents that I²C idle sleep is disabled while PWM is enabled on the companion M5IOE1; the M5PM1 manual carries the same restriction |
 
 ## 8. Debugging
 
-| Symptom | Cause |
-|---|---|
-| No light at any brightness | Not in state L3B; or `M5.begin()` was skipped; or the M5PM1 is unreachable on I²C |
-| **Screen went blank when you changed brightness** | You wrote **M5IOE1 `IO3`** instead of M5PM1 `G3`. You cut the panel rail |
-| Brightness "feels wrong" in the low half | The squared curve (§5.1) |
-| Audible whine | 5 kHz PWM below the AW9967's rated range (§5.2). Unconfirmed on hardware |
-| Brightness changes but never reaches full | 12-bit duty; check you are writing both duty bytes together |
+| Symptom                                           | Cause                                                                             |
+| ------------------------------------------------- | --------------------------------------------------------------------------------- |
+| No light at any brightness                        | Not in state L3B; or `M5.begin()` was skipped; or the M5PM1 is unreachable on I²C |
+| **Screen went blank when you changed brightness** | You wrote **M5IOE1 `IO3`** instead of M5PM1 `G3`. You cut the panel rail          |
+| Brightness "feels wrong" in the low half          | The squared curve (§5.1)                                                          |
+| Audible whine                                     | 5 kHz PWM below the AW9967's rated range (§5.2). Unconfirmed on hardware          |
+| Brightness changes but never reaches full         | 12-bit duty; check you are writing both duty bytes together                       |
 
 ## 9. Alternatives
 
 There are none. The frontlight has exactly one control path — M5PM1 `G3` → AW9967 — and
-no host GPIO reaches it. Your only choices are *how* you drive that PWM (M5GFX's curve,
+no host GPIO reaches it. Your only choices are _how_ you drive that PWM (M5GFX's curve,
 or your own register writes).
 
 ## Applicability
 
-| Field | Value |
-|---|---|
-| Hardware revision | **V0.6.2**; frontlight is fitted on both C153 and C153-LITE |
-| Framework range | M5Unified 0.2.21 · M5GFX 0.2.28 · M5PM1 library 1.0.7 |
-| Evidence | Wiring: **schematic**, `executed-success` extraction. M5GFX behaviour: **read from source** at `M5GFX.cpp:819–856`. Code sketch: **`inferred`**, and one identifier explicitly unverified |
-| Confidence | High on the signal path; **medium on the API sketch**; low on anything electrical |
-| Last verified | **2026-09-01** |
+| Field             | Value                                                                                                                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hardware revision | **V0.6.2**; frontlight is fitted on both C153 and C153-LITE                                                                                                                               |
+| Framework range   | M5Unified 0.2.21 · M5GFX 0.2.28 · M5PM1 library 1.0.7                                                                                                                                     |
+| Evidence          | Wiring: **schematic**, `executed-success` extraction. M5GFX behaviour: **read from source** at `M5GFX.cpp:819–856`. Code sketch: **`inferred`**, and one identifier explicitly unverified |
+| Confidence        | High on the signal path; **medium on the API sketch**; low on anything electrical                                                                                                         |
+| Last verified     | **2026-09-01**                                                                                                                                                                            |
 
 ## Related
 

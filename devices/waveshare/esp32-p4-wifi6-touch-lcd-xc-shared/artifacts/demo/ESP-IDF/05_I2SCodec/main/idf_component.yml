@@ -3,7 +3,7 @@ dependencies:
   idf: "^5.0"
   espressif/es8311: "^1.0.0"
 
-# After enabling Board Support Packages support in menuconfig, you can pick you specific BSP here
+  # After enabling Board Support Packages support in menuconfig, you can pick you specific BSP here
   espressif/esp-box:
     version: "^2.4.2"
     rules:

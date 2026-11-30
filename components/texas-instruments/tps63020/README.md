@@ -7,34 +7,34 @@
 
 ## Evidence labelling
 
-| Tag | Meaning |
-|---|---|
+| Tag       | Meaning                                                                                                      |
+| --------- | ------------------------------------------------------------------------------------------------------------ |
 | **[DOC]** | TI datasheet **SLVS916I**, July 2010, revised **October 2019** — `artifacts/tps63020-datasheet-slvs916i.pdf` |
-| **[PCB]** | `tanmatsu.kicad_pcb` pad→net assignments (CERN-OHL-P) |
-| **[SCH]** | `power.kicad_sch` symbol pin definitions |
-| **[INF]** | Author inference |
+| **[PCB]** | `tanmatsu.kicad_pcb` pad→net assignments (CERN-OHL-P)                                                        |
+| **[SCH]** | `power.kicad_sch` symbol pin definitions                                                                     |
+| **[INF]** | Author inference                                                                                             |
 
 ---
 
 ## 1. Identity, variants and lifecycle
 
-| Property | Value | Source |
-|---|---|---|
-| Part | **TPS63020DSJR** (tape/reel) | BOM |
-| Function | Single-inductor **buck-boost** converter, 4 A switches | [DOC] |
-| Package | **VSON-14 (DSJ)**, 4.0 × 3.0 mm, exposed thermal pad connected to PGND | [DOC] |
-| Datasheet revision | **SLVS916I** — July 2010, revised October 2019 | [DOC] |
-| Lifecycle | Active | [DOC] |
-| LCSC | [`C15483`](https://www.lcsc.com/search?q=C15483) | BOM |
+| Property           | Value                                                                  | Source |
+| ------------------ | ---------------------------------------------------------------------- | ------ |
+| Part               | **TPS63020DSJR** (tape/reel)                                           | BOM    |
+| Function           | Single-inductor **buck-boost** converter, 4 A switches                 | [DOC]  |
+| Package            | **VSON-14 (DSJ)**, 4.0 × 3.0 mm, exposed thermal pad connected to PGND | [DOC]  |
+| Datasheet revision | **SLVS916I** — July 2010, revised October 2019                         | [DOC]  |
+| Lifecycle          | Active                                                                 | [DOC]  |
+| LCSC               | [`C15483`](https://www.lcsc.com/search?q=C15483)                       | BOM    |
 
 ### 1.1 TPS63020 vs TPS63021 — the only difference that matters
 
-| | **TPS63020** | TPS63021 |
-|---|---|---|
-| Output | **Adjustable**, 1.2 – 5.5 V, external divider | **Fixed 3.3 V**, trimmed internal divider |
-| `FB` pin | Divider tap | **Must be connected to VOUT** |
-| `R1` | 1 MΩ (for 3.3 V) | **0 Ω** |
-| `R2` | 180 kΩ | **not used** |
+|          | **TPS63020**                                  | TPS63021                                  |
+| -------- | --------------------------------------------- | ----------------------------------------- |
+| Output   | **Adjustable**, 1.2 – 5.5 V, external divider | **Fixed 3.3 V**, trimmed internal divider |
+| `FB` pin | Divider tap                                   | **Must be connected to VOUT**             |
+| `R1`     | 1 MΩ (for 3.3 V)                              | **0 Ω**                                   |
+| `R2`     | 180 kΩ                                        | **not used**                              |
 
 **[DOC] §Pin Functions, Table 3.** Same die, same package, same pinout. If you only need 3.3 V, the '21 removes two resistors and a tolerance stack. The Tanmatsu uses the '20 with an external divider anyway (§4.2).
 
@@ -42,30 +42,30 @@
 
 ## 2. Key electricals **[DOC §6]**
 
-| Parameter | Min | Typ | Max | Unit |
-|---|---:|---:|---:|---|
-| **Supply at VIN, VINA** | **1.8** | — | **5.5** | V |
-| **Output voltage** | **1.2** | — | **5.5** | V |
-| Minimum input for start-up (0–85 °C) | 1.5 | 1.8 | 1.9 | V |
-| Minimum input for start-up (full range) | 1.5 | 1.8 | 2.0 | V |
-| **Feedback voltage `VFB_PWM`** (PS/SYNC = VIN) | **495** | **500** | **505** | mV |
-| `VFB_PS` regulation offset in power-save mode | 0.6 % | — | 5 % | — |
-| Max line regulation | — | — | 0.5 | % |
-| Max load regulation | — | — | 0.5 | % |
-| **Oscillator frequency** | 2200 | **2400** | 2600 | kHz |
-| Synchronisation frequency range | 2200 | 2400 | 2600 | kHz |
-| **`ISW` average switch current limit** (VIN = VINA = 3.6 V, 25 °C) | **3500** | **4000** | **4500** | mA |
-| Duty cycle in step-down conversion | — | 20 % | — | — |
-| Operating free-air temperature | −40 | — | **85** | °C |
-| Operating junction temperature | −40 | — | 125 | °C |
-| **Absolute max** VIN, VINA, VOUT, PS/SYNC, EN, FB, PG | −0.3 | — | **7** | V |
-| Absolute max L1, L2 (DC) | −0.3 | — | 7 | V |
-| Absolute max L1, L2 (AC, < 10 ns) | −3 | — | 10 | V |
-| ESD HBM — VIN, VINA, L1 | — | **±500** | — | V |
-| ESD HBM — all other pins | — | ±2000 | — | V |
-| ESD CDM — all pins | — | ±1500 | — | V |
+| Parameter                                                          |      Min |      Typ |      Max | Unit |
+| ------------------------------------------------------------------ | -------: | -------: | -------: | ---- |
+| **Supply at VIN, VINA**                                            |  **1.8** |        — |  **5.5** | V    |
+| **Output voltage**                                                 |  **1.2** |        — |  **5.5** | V    |
+| Minimum input for start-up (0–85 °C)                               |      1.5 |      1.8 |      1.9 | V    |
+| Minimum input for start-up (full range)                            |      1.5 |      1.8 |      2.0 | V    |
+| **Feedback voltage `VFB_PWM`** (PS/SYNC = VIN)                     |  **495** |  **500** |  **505** | mV   |
+| `VFB_PS` regulation offset in power-save mode                      |    0.6 % |        — |      5 % | —    |
+| Max line regulation                                                |        — |        — |      0.5 | %    |
+| Max load regulation                                                |        — |        — |      0.5 | %    |
+| **Oscillator frequency**                                           |     2200 | **2400** |     2600 | kHz  |
+| Synchronisation frequency range                                    |     2200 |     2400 |     2600 | kHz  |
+| **`ISW` average switch current limit** (VIN = VINA = 3.6 V, 25 °C) | **3500** | **4000** | **4500** | mA   |
+| Duty cycle in step-down conversion                                 |        — |     20 % |        — | —    |
+| Operating free-air temperature                                     |      −40 |        — |   **85** | °C   |
+| Operating junction temperature                                     |      −40 |        — |      125 | °C   |
+| **Absolute max** VIN, VINA, VOUT, PS/SYNC, EN, FB, PG              |     −0.3 |        — |    **7** | V    |
+| Absolute max L1, L2 (DC)                                           |     −0.3 |        — |        7 | V    |
+| Absolute max L1, L2 (AC, < 10 ns)                                  |       −3 |        — |       10 | V    |
+| ESD HBM — VIN, VINA, L1                                            |        — | **±500** |        — | V    |
+| ESD HBM — all other pins                                           |        — |    ±2000 |        — | V    |
+| ESD CDM — all pins                                                 |        — |    ±1500 |        — | V    |
 
-> ⚠ **±500 V HBM on VIN, VINA and L1** is unusually low. These pins need real ESD discipline in handling and assembly; TI notes that JEDEC JEP155 considers 500 V HBM safe *with basic ESD control methods applied* — meaning the margin depends on your process, not the part.
+> ⚠ **±500 V HBM on VIN, VINA and L1** is unusually low. These pins need real ESD discipline in handling and assembly; TI notes that JEDEC JEP155 considers 500 V HBM safe _with basic ESD control methods applied_ — meaning the margin depends on your process, not the part.
 
 ### 2.1 The current limit is dynamic, and that surprises people **[DOC §Detailed Description]**
 
@@ -81,29 +81,29 @@ For a battery-powered design the practical consequence is that **you cannot budg
 
 ## 3. Pinout **[DOC §Pin Functions]**
 
-| Pin | Name | Dir | Description |
-|---:|---|---|---|
-| **1** | **`VINA`** | I | **Supply voltage for the control stage** |
-| 2 | `GND` | — | Control / logic ground |
-| 3 | `FB` | I | Feedback. On fixed versions, tie to VOUT |
-| 4, 5 | `VOUT` | O | Buck-boost output |
-| 6, 7 | `L2` | I | Inductor connection |
-| 8, 9 | `L1` | I | Inductor connection |
-| 10, 11 | `VIN` | I | **Supply voltage for the power stage** |
-| **12** | **`EN`** | I | Enable (1 = on, 0 = off). ⚠ **"must not be left open"** |
-| **13** | **`PS/SYNC`** | I | Power-save mode: **1 = disabled, 0 = enabled**; or a clock for synchronisation. ⚠ **"must not be left open"** |
-| 14 | `PG` | O | Power good (open-drain, 1 = good). May be left open |
-| — | Exposed pad | — | Connected to **PGND** |
+|    Pin | Name          | Dir | Description                                                                                                    |
+| -----: | ------------- | --- | -------------------------------------------------------------------------------------------------------------- |
+|  **1** | **`VINA`**    | I   | **Supply voltage for the control stage**                                                                       |
+|      2 | `GND`         | —   | Control / logic ground                                                                                         |
+|      3 | `FB`          | I   | Feedback. On fixed versions, tie to VOUT                                                                       |
+|   4, 5 | `VOUT`        | O   | Buck-boost output                                                                                              |
+|   6, 7 | `L2`          | I   | Inductor connection                                                                                            |
+|   8, 9 | `L1`          | I   | Inductor connection                                                                                            |
+| 10, 11 | `VIN`         | I   | **Supply voltage for the power stage**                                                                         |
+| **12** | **`EN`**      | I   | Enable (1 = on, 0 = off). ⚠ **"must not be left open"**                                                       |
+| **13** | **`PS/SYNC`** | I   | Power-save mode: **1 = disabled, 0 = enabled**; or a clock for synchronisation. ⚠ **"must not be left open"** |
+|     14 | `PG`          | O   | Power good (open-drain, 1 = good). May be left open                                                            |
+|      — | Exposed pad   | —   | Connected to **PGND**                                                                                          |
 
 ⚠ **Two pins are explicitly documented as "must not be left open": `EN` and `PS/SYNC`.** Both are high-impedance CMOS inputs with no internal pull. This is stated twice in the datasheet's own pin table, and it is directly relevant to §4.4.
 
 ### 3.1 Power-save mode is the light-load efficiency knob **[DOC §Detailed Description]**
 
-| `PS/SYNC` | Mode | Behaviour |
-|---|---|---|
-| **Low (GND)** | **Power save ENABLED** | Below ~**100 mA** average inductor current the converter stops switching and the output is monitored by comp-low/comp-high comparators, bursting only as needed. Output regulates **0.6 % to 5 % above** `VFB_PWM` — deliberate headroom for load transients |
-| **High (VIN)** | **Power save DISABLED** — forced PWM | Switches continuously at 2.4 MHz regardless of load. Tighter regulation and fixed-frequency ripple, but the switching losses are paid at every load |
-| Clock 2.2–2.6 MHz | Synchronised | Forced PWM locked to an external clock |
+| `PS/SYNC`         | Mode                                 | Behaviour                                                                                                                                                                                                                                                    |
+| ----------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Low (GND)**     | **Power save ENABLED**               | Below ~**100 mA** average inductor current the converter stops switching and the output is monitored by comp-low/comp-high comparators, bursting only as needed. Output regulates **0.6 % to 5 % above** `VFB_PWM` — deliberate headroom for load transients |
+| **High (VIN)**    | **Power save DISABLED** — forced PWM | Switches continuously at 2.4 MHz regardless of load. Tighter regulation and fixed-frequency ripple, but the switching losses are paid at every load                                                                                                          |
+| Clock 2.2–2.6 MHz | Synchronised                         | Forced PWM locked to an external clock                                                                                                                                                                                                                       |
 
 **For a battery device this is one of the highest-leverage single-bit decisions on the board.** At a few milliamps of load, forced PWM at 2.4 MHz can cost more in gate-drive and switching loss than the load itself. Power-save mode is the reason this part can sit at high efficiency down into the low-milliamp range.
 
@@ -115,19 +115,19 @@ The trade is real: in power-save mode the output sits **0.6–5 % high** and the
 
 The TPS63020 generates the board's main **3.3 V rail from `VSYS`**, which the [BQ25895](../bq25895/README.md) holds between roughly 3.0 V and 5.0 V. This is the classic buck-boost case: `VSYS` crosses 3.3 V from both sides over a charge/discharge cycle, and a plain buck or boost cannot cover it.
 
-| Pin | Name | Net | Support components |
-|---:|---|---|---|
-| **1** | **`VINA`** | **`Net-(U17-EN)`** | ⚠ see §4.4 |
-| 2 | `GND` | `GND` | |
-| **3** | **`FB`** | `Net-(U17-FB)` | **R54 = 1 MΩ** to `+3.3V`; **R55 = 180 kΩ** to `GND` |
-| 4, 5 | `VOUT` | **`+3.3V`** | The board's main logic rail |
-| 6, 7 | `L2` | `Net-(L4-Pad2)` | **L4 = CMLW6028S1R5MST, 1.5 µH** |
-| 8, 9 | `L1` | `Net-(L4-Pad1)` | same inductor |
-| 10, 11 | `VIN` | **`VSYS`** | From the BQ25895 system rail |
-| **12** | **`EN`** | **`Net-(U17-EN)`** | ⚠ see §4.4 |
-| **13** | **`PS/SYNC`** | **`Net-(U17-EN)`** | ⚠ see §4.3, §4.4 |
-| 14 | `PG` | `unconnected-(U17-PG-Pad14)` | Power-good unused — permitted |
-| 15 | Exposed pad | `GNDPWR` | |
+|    Pin | Name          | Net                          | Support components                                   |
+| -----: | ------------- | ---------------------------- | ---------------------------------------------------- |
+|  **1** | **`VINA`**    | **`Net-(U17-EN)`**           | ⚠ see §4.4                                          |
+|      2 | `GND`         | `GND`                        |                                                      |
+|  **3** | **`FB`**      | `Net-(U17-FB)`               | **R54 = 1 MΩ** to `+3.3V`; **R55 = 180 kΩ** to `GND` |
+|   4, 5 | `VOUT`        | **`+3.3V`**                  | The board's main logic rail                          |
+|   6, 7 | `L2`          | `Net-(L4-Pad2)`              | **L4 = CMLW6028S1R5MST, 1.5 µH**                     |
+|   8, 9 | `L1`          | `Net-(L4-Pad1)`              | same inductor                                        |
+| 10, 11 | `VIN`         | **`VSYS`**                   | From the BQ25895 system rail                         |
+| **12** | **`EN`**      | **`Net-(U17-EN)`**           | ⚠ see §4.4                                          |
+| **13** | **`PS/SYNC`** | **`Net-(U17-EN)`**           | ⚠ see §4.3, §4.4                                    |
+|     14 | `PG`          | `unconnected-(U17-PG-Pad14)` | Power-good unused — permitted                        |
+|     15 | Exposed pad   | `GNDPWR`                     |                                                      |
 
 ### 4.1 The inductor is the datasheet value
 
@@ -135,17 +135,17 @@ The TPS63020 generates the board's main **3.3 V rail from `VSYS`**, which the [B
 
 ### 4.2 ✅ The feedback divider is exactly TI's recommended value
 
-TI's Table 3, *Resistor Selection For Typical Output Voltages* **[DOC]**:
+TI's Table 3, _Resistor Selection For Typical Output Voltages_ **[DOC]**:
 
-| VOUT | R1 | R2 |
-|---|---|---|
-| 2.5 V | 750 kΩ | 180 kΩ |
+| VOUT      | R1       | R2         |
+| --------- | -------- | ---------- |
+| 2.5 V     | 750 kΩ   | 180 kΩ     |
 | **3.3 V** | **1 MΩ** | **180 kΩ** |
-| 3.6 V | 1.1 MΩ | 180 kΩ |
-| 4.5 V | 1.43 MΩ | 180 kΩ |
-| 5 V | 1.6 MΩ | 180 kΩ |
+| 3.6 V     | 1.1 MΩ   | 180 kΩ     |
+| 4.5 V     | 1.43 MΩ  | 180 kΩ     |
+| 5 V       | 1.6 MΩ   | 180 kΩ     |
 
-The board fits **R54 = 1 MΩ** (high-side, VOUT→FB) and **R55 = 180 kΩ** (low-side, FB→GND) **[PCB]** — the datasheet's 3.3 V row verbatim. TI additionally specifies that *"the low-side resistor R2 must be kept in the range of 200 kΩ"*; 180 kΩ satisfies that.
+The board fits **R54 = 1 MΩ** (high-side, VOUT→FB) and **R55 = 180 kΩ** (low-side, FB→GND) **[PCB]** — the datasheet's 3.3 V row verbatim. TI additionally specifies that _"the low-side resistor R2 must be kept in the range of 200 kΩ"_; 180 kΩ satisfies that.
 
 Verifying: V<sub>OUT</sub> = V<sub>FB</sub> × (1 + R1/R2) = 0.500 × (1 + 1 000/180) = **3.278 V**, within the ±0.5 % feedback tolerance of the 3.3 V target. Correct by construction.
 
@@ -177,7 +177,7 @@ As drawn this cannot work:
 2. The connection exists through something not represented as a pad in the PCB netlist.
 3. The snapshot captures an in-progress revision.
 
-Recorded as a conflict rather than resolved by preference, per the research method. **Resolving it would need either the rendered schematic sheet read graphically, or continuity measured on hardware.** Note that if the net *is* connected to `VSYS`, then the 100 nF C56 is a soft-start delay on `EN` — a common idiom — and §4.3's conclusion about power-save mode stands unchanged.
+Recorded as a conflict rather than resolved by preference, per the research method. **Resolving it would need either the rendered schematic sheet read graphically, or continuity measured on hardware.** Note that if the net _is_ connected to `VSYS`, then the 100 nF C56 is a soft-start delay on `EN` — a common idiom — and §4.3's conclusion about power-save mode stands unchanged.
 
 ---
 
@@ -197,14 +197,14 @@ Recorded as a conflict rather than resolved by preference, per the research meth
 
 ## 6. Alternatives
 
-| Part | vs. TPS63020 | When |
-|---|---|---|
-| **TPS63021** | Fixed 3.3 V, internal divider | If 3.3 V is all you need — fewer parts, no divider tolerance. §1.1 |
-| **TPS63060 / TPS63070** | Higher voltage, USB-PD-friendly buck-boost | Wider input range |
-| **TPS61022 / TPS61023** | Boost only | If the input is always below the output |
-| **[TLV62569](../tlv62569dbvt/README.md)** | Buck only, documented in this repository | If the input is always above the output — much cheaper and simpler |
-| **[SGM2036-3.3](../../sgmicro/sgm2036-3.3/README.md)** | LDO, documented here | Low current, low noise, when the drop is small |
-| **MAX77801 / MPQ2013** | Comparable buck-boost second sources | Cost or availability |
+| Part                                                   | vs. TPS63020                               | When                                                               |
+| ------------------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------ |
+| **TPS63021**                                           | Fixed 3.3 V, internal divider              | If 3.3 V is all you need — fewer parts, no divider tolerance. §1.1 |
+| **TPS63060 / TPS63070**                                | Higher voltage, USB-PD-friendly buck-boost | Wider input range                                                  |
+| **TPS61022 / TPS61023**                                | Boost only                                 | If the input is always below the output                            |
+| **[TLV62569](../tlv62569dbvt/README.md)**              | Buck only, documented in this repository   | If the input is always above the output — much cheaper and simpler |
+| **[SGM2036-3.3](../../sgmicro/sgm2036-3.3/README.md)** | LDO, documented here                       | Low current, low noise, when the drop is small                     |
+| **MAX77801 / MPQ2013**                                 | Comparable buck-boost second sources       | Cost or availability                                               |
 
 **A buck-boost is only justified when the input genuinely crosses the output.** That is exactly the single-Li-ion-cell-to-3.3 V case here: a cell at 4.2 V needs a buck, the same cell at 3.0 V needs a boost. If your rail is 1.8 V or your input never falls below 3.6 V, a plain buck is smaller, cheaper and more efficient.
 
@@ -225,8 +225,8 @@ Recorded as a conflict rather than resolved by preference, per the research meth
 
 ## Used By
 
-| Device | Ref | Role |
-|---|---|---|
+| Device                                                                                  | Ref   | Role                                                                                                                                                                                                                                                                                                                        |
+| --------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Nicolai Electronics Tanmatsu](../../../devices/nicolai-electronics/tanmatsu/README.md) | `U17` | Generates the main **3.3 V logic rail from `VSYS`**, holding it as the cell sags below 3.3 V. Inductor `L4` = 1.5 µH; feedback `R54` 1 MΩ / `R55` 180 kΩ (TI's exact recommendation). Runs in **forced PWM** because `PS/SYNC` is tied to `EN` (§4.3). See [`bom.md`](../../../devices/nicolai-electronics/tanmatsu/bom.md) |
 
 ## Related pages
@@ -238,11 +238,11 @@ Recorded as a conflict rather than resolved by preference, per the research meth
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|---|
-| D1 | TPS63020/TPS63021 datasheet | Texas Instruments | primary | datasheet | <https://www.ti.com/lit/ds/symlink/tps63020.pdf> | 2026-08-30 | **SLVS916I**, Jul 2010 rev. Oct 2019, 34 pp, 1 855 244 B | Pinout, electricals, current-limit behaviour, power-save semantics, **Table 3 divider values** | `artifacts/tps63020-datasheet-slvs916i.pdf` |
-| S1 | `tanmatsu.kicad_pcb` | Nicolai Electronics | primary | repository | in-tree snapshot | 2026-08-24 | `tanmatsu-hardware` @ `640805dd`, CERN-OHL-P | §4 pin table, R54/R55/C56/L4 values, **the §4.4 anomaly** | `devices/nicolai-electronics/tanmatsu/artifacts/schematics/kicad/tanmatsu.kicad_pcb` |
-| S2 | `power.kicad_sch` | Nicolai Electronics | primary | repository | in-tree snapshot | 2026-08-24 | same | Symbol pin numbering, confirming §4.4 is not a mapping artifact | same directory |
-| S3 | Tanmatsu production BOM | Nicolai Electronics | primary | repository | in-tree snapshot | 2026-08-24 | CERN-OHL-P | `U17 = TPS63020DSJR`, LCSC C15483 | `devices/nicolai-electronics/tanmatsu/artifacts/production/bom.csv` |
+| ID  | Title                       | Publisher           | Class   | Medium     | URL                                              | Retrieved  | Version                                                  | Establishes                                                                                    | Local path                                                                           |
+| --- | --------------------------- | ------------------- | ------- | ---------- | ------------------------------------------------ | ---------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| D1  | TPS63020/TPS63021 datasheet | Texas Instruments   | primary | datasheet  | <https://www.ti.com/lit/ds/symlink/tps63020.pdf> | 2026-08-30 | **SLVS916I**, Jul 2010 rev. Oct 2019, 34 pp, 1 855 244 B | Pinout, electricals, current-limit behaviour, power-save semantics, **Table 3 divider values** | `artifacts/tps63020-datasheet-slvs916i.pdf`                                          |
+| S1  | `tanmatsu.kicad_pcb`        | Nicolai Electronics | primary | repository | in-tree snapshot                                 | 2026-08-24 | `tanmatsu-hardware` @ `640805dd`, CERN-OHL-P             | §4 pin table, R54/R55/C56/L4 values, **the §4.4 anomaly**                                      | `devices/nicolai-electronics/tanmatsu/artifacts/schematics/kicad/tanmatsu.kicad_pcb` |
+| S2  | `power.kicad_sch`           | Nicolai Electronics | primary | repository | in-tree snapshot                                 | 2026-08-24 | same                                                     | Symbol pin numbering, confirming §4.4 is not a mapping artifact                                | same directory                                                                       |
+| S3  | Tanmatsu production BOM     | Nicolai Electronics | primary | repository | in-tree snapshot                                 | 2026-08-24 | CERN-OHL-P                                               | `U17 = TPS63020DSJR`, LCSC C15483                                                              | `devices/nicolai-electronics/tanmatsu/artifacts/production/bom.csv`                  |
 
-**Method note.** The §4 pin table and every passive value were produced by parsing pad→net assignments out of `tanmatsu.kicad_pcb` programmatically, then cross-checking the pin *names* against the symbol definition in `power.kicad_sch` and against the datasheet's own pin table. All three agree on numbering, which is what makes §4.4 reportable as a genuine anomaly rather than a parsing error.
+**Method note.** The §4 pin table and every passive value were produced by parsing pad→net assignments out of `tanmatsu.kicad_pcb` programmatically, then cross-checking the pin _names_ against the symbol definition in `power.kicad_sch` and against the datasheet's own pin table. All three agree on numbering, which is what makes §4.4 reportable as a genuine anomaly rather than a parsing error.

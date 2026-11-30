@@ -15,11 +15,11 @@ Waveshare product. Written from a full acquisition pass on `ESP32-S3-Knob-Touch-
 
 Waveshare runs three distinct properties. Knowing which one holds what saves a lot of time.
 
-| Host | Role | Notes |
-|---|---|---|
-| `www.waveshare.com/<product-slug>.htm` | Magento storefront product page | Marketing specs, gallery photos, price, "Resources" tab |
-| `www.waveshare.com/wiki/<Product_Name>` | MediaWiki documentation | **The real documentation.** Pinouts, tutorials, download links |
-| `files.waveshare.com/...` | Static file CDN | All ZIPs/PDFs. **No directory listing** |
+| Host                                    | Role                            | Notes                                                          |
+| --------------------------------------- | ------------------------------- | -------------------------------------------------------------- |
+| `www.waveshare.com/<product-slug>.htm`  | Magento storefront product page | Marketing specs, gallery photos, price, "Resources" tab        |
+| `www.waveshare.com/wiki/<Product_Name>` | MediaWiki documentation         | **The real documentation.** Pinouts, tutorials, download links |
+| `files.waveshare.com/...`               | Static file CDN                 | All ZIPs/PDFs. **No directory listing**                        |
 
 ### Canonical URL forms
 
@@ -86,21 +86,21 @@ bump or changelog on the page itself**, so an unpinned citation is worthless.
 
 What you can usually expect per product. Absence is common — probe, don't assume.
 
-| Artifact | Typical name | Notes |
-|---|---|---|
-| Schematic | `<Product>-schematic.zip` | **Usually PNG sheets, not PDF.** Gerbers/BOM are rare |
-| Demo / examples | `<Product>-Demo.zip` | Arduino + ESP-IDF trees. **Often 50–100 MB** — vendored LVGL, ESP components |
-| Factory firmware | `<Product>-BIN.zip` | Prebuilt `.bin` + flash offsets, for restoring the shipped demo |
-| Dimension drawing | Often only a **wiki PNG**, not a PDF | Look for images named `...-21.png`, `...-42.png` etc. |
-| User manual | Rare for dev boards | The wiki page *is* the manual |
-| Product images | Wiki `/w/upload/` + storefront `/media/catalog/` | Two disjoint sets — collect both |
-| IC datasheets | `files.waveshare.com/wiki/common/*.pdf` | Third-party datasheets re-hosted by Waveshare |
-| PC tools | `files.waveshare.com/wiki/common/*.zip` | SSCOM, CH34x drivers, AIDA64 remote, mjpeg converter |
-| 3D / STEP | Rare | Probe `-3D.zip`, `.step`, `-STEP.zip`; usually 404 |
+| Artifact          | Typical name                                     | Notes                                                                        |
+| ----------------- | ------------------------------------------------ | ---------------------------------------------------------------------------- |
+| Schematic         | `<Product>-schematic.zip`                        | **Usually PNG sheets, not PDF.** Gerbers/BOM are rare                        |
+| Demo / examples   | `<Product>-Demo.zip`                             | Arduino + ESP-IDF trees. **Often 50–100 MB** — vendored LVGL, ESP components |
+| Factory firmware  | `<Product>-BIN.zip`                              | Prebuilt `.bin` + flash offsets, for restoring the shipped demo              |
+| Dimension drawing | Often only a **wiki PNG**, not a PDF             | Look for images named `...-21.png`, `...-42.png` etc.                        |
+| User manual       | Rare for dev boards                              | The wiki page _is_ the manual                                                |
+| Product images    | Wiki `/w/upload/` + storefront `/media/catalog/` | Two disjoint sets — collect both                                             |
+| IC datasheets     | `files.waveshare.com/wiki/common/*.pdf`          | Third-party datasheets re-hosted by Waveshare                                |
+| PC tools          | `files.waveshare.com/wiki/common/*.zip`          | SSCOM, CH34x drivers, AIDA64 remote, mjpeg converter                         |
+| 3D / STEP         | Rare                                             | Probe `-3D.zip`, `.step`, `-STEP.zip`; usually 404                           |
 
 ---
 
-## 3. How to enumerate *every* download for a product
+## 3. How to enumerate _every_ download for a product
 
 Ordered by reliability. Do **all** of them; each catches things the others miss.
 
@@ -193,10 +193,10 @@ https://www.waveshare.com/wiki/<Product>/zh
 - **Rendered HTML hides downloads** in collapsed/tabbed sections. Parse wikitext (see §3 Step 1).
 - **Scraped image `src` are thumbnails.** Use `imageinfo` for originals.
 - **Image rights are unclear.** Waveshare asserts copyright and publishes no license. Treat all
-  images and PDFs as *retained for internal reference*, not redistributable.
+  images and PDFs as _retained for internal reference_, not redistributable.
 - **Re-hosted third-party PDFs may be stale.** `Esp32-s3_datasheet_en.pdf` on Waveshare can lag the
   current Espressif release. Prefer the primary vendor for the authoritative revision; keep
-  Waveshare's copy only to document *what Waveshare shipped*.
+  Waveshare's copy only to document _what Waveshare shipped_.
 - **A `.pdf`/`.zip` URL can return an HTML error page with HTTP 200.** Always validate by magic bytes.
 
 ---
@@ -305,10 +305,10 @@ served from a `/zh/` path.
 
 They are **different content**, and the Chinese site is often **more technically specific**.
 
-| Host | Example |
-|---|---|
-| `waveshare.com` | "40PIN GPIO header" |
-| `waveshare.net` | "板上引出 2 * 20 排座，引出 **28** 个剩余可编程 GPIO 接口" |
+| Host            | Example                                                     |
+| --------------- | ----------------------------------------------------------- |
+| `waveshare.com` | "40PIN GPIO header"                                         |
+| `waveshare.net` | "板上引出 2 \* 20 排座，引出 **28** 个剩余可编程 GPIO 接口" |
 
 For the XC boards, the CN storefront was the **only** source giving the GPIO count, the 170°
 viewing angle and the optically bonded tempered glass panel. The GPIO count independently
@@ -377,19 +377,19 @@ Source: [`ESP32-S3-ePaper-3.97`](../../devices/waveshare/esp32-s3-epaper-3.97/RE
 Two of these **correct earlier sections of this guide**; they are dated rather than
 silently overwritten.
 
-### 9.1 ⚠ The two documentation hosts are *disjoint*, not layered — and this cost a whole pass
+### 9.1 ⚠ The two documentation hosts are _disjoint_, not layered — and this cost a whole pass
 
 §8.2 already says to check `docs.waveshare.com` first. **That is not strong enough.**
 The observed rule is:
 
-| Product era | `docs.waveshare.com/<PRODUCT>` | `waveshare.com/wiki/<Product>` |
-|---|---|---|
-| Newer (e.g. `ESP32-S3-ePaper-3.97`, `ESP32-S3-ePaper-1.54`, `ESP32-C6-ePaper-1.54`) | **200** | **404** |
-| Older (e.g. `E-Paper_ESP32_Driver_Board`) | **404** | **200** |
+| Product era                                                                         | `docs.waveshare.com/<PRODUCT>` | `waveshare.com/wiki/<Product>` |
+| ----------------------------------------------------------------------------------- | ------------------------------ | ------------------------------ |
+| Newer (e.g. `ESP32-S3-ePaper-3.97`, `ESP32-S3-ePaper-1.54`, `ESP32-C6-ePaper-1.54`) | **200**                        | **404**                        |
+| Older (e.g. `E-Paper_ESP32_Driver_Board`)                                           | **404**                        | **200**                        |
 
 **A 404 on one host says nothing about the product.** In this pass a first attempt
-tested only the legacy wiki, got a 404, and concluded the vendor publishes *no
-documentation, no schematic, no pinout, no sample code and no panel controller* for
+tested only the legacy wiki, got a 404, and concluded the vendor publishes _no
+documentation, no schematic, no pinout, no sample code and no panel controller_ for
 the board. **All of those were false** — the docs site carried a schematic, a panel
 manual, four IC datasheets and a link to an official example repository.
 
@@ -414,7 +414,7 @@ grep -oE "$P/[A-Za-z0-9\-]+" docs.html | sort -u
 new equivalent of the old wiki's Resources section, and it lists the schematic, the
 panel datasheet, the onboard-IC datasheets, the GitHub repo and community projects.
 
-### 9.2 ⚠ Correction to §8.7 — schematic PDFs *do* have a usable text layer
+### 9.2 ⚠ Correction to §8.7 — schematic PDFs _do_ have a usable text layer
 
 §8.7 states Waveshare schematics "have no usable text layer" and must be read
 visually. **For the ESP32-S3-ePaper-3.97 schematic that is wrong**, and the reason a
@@ -475,11 +475,11 @@ curl -sS -A "$UA" 'https://www.waveshare.com/product/displays/e-paper.htm' | gre
 **Enumerate with `/catalogsearch/result/?q=<terms>&limit=200`**, which returns real
 product URLs. Run several query families — the index is literal:
 
-| Query | Result |
-|---|---|
-| `e-paper esp32` | 7 products |
-| `e-paper driver board` | 6, partly different set |
-| `esp32 e-ink` | **zero** — "e-ink" is not indexed as a synonym for "e-Paper" |
+| Query                  | Result                                                       |
+| ---------------------- | ------------------------------------------------------------ |
+| `e-paper esp32`        | 7 products                                                   |
+| `e-paper driver board` | 6, partly different set                                      |
+| `esp32 e-ink`          | **zero** — "e-ink" is not indexed as a synonym for "e-Paper" |
 
 ### 9.5 Extension to §8.6 — the SKU JSON key has a **trailing space**
 
@@ -511,10 +511,10 @@ grep -oE 'class="price"[^>]*>\s*\$?([\d,.]+)' product.html | sort -u
 
 Already warned about in §4. Now quantified for a third part:
 
-| Document | Waveshare mirror | Manufacturer |
-|---|---|---|
-| ESP32-S3 datasheet | v1.6 | v2.x (Espressif) |
-| **PCF85063A** | **Rev. 6, 2015** (535 722 B) | **Rev. 7, 2018** (726 288 B) |
+| Document           | Waveshare mirror             | Manufacturer                 |
+| ------------------ | ---------------------------- | ---------------------------- |
+| ESP32-S3 datasheet | v1.6                         | v2.x (Espressif)             |
+| **PCF85063A**      | **Rev. 6, 2015** (535 722 B) | **Rev. 7, 2018** (726 288 B) |
 
 **Always hash a `common/` mirror against the manufacturer's copy and record both.**
 The mirror documents what Waveshare ships its customers; the manufacturer's copy is
@@ -530,7 +530,7 @@ It is **not a vendor-wide guarantee**:
 github.com/waveshareteam/ESP32-S3-ePaper-3.97   ->  license: null,  no LICENSE file
 ```
 
-**Check per repository.** The finding that repos *exist* and are strictly better than
+**Check per repository.** The finding that repos _exist_ and are strictly better than
 the demo ZIP still holds — this one carries Arduino and ESP-IDF examples, factory
 firmware and a docs link that the storefront does not mention.
 

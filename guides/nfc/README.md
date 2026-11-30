@@ -31,15 +31,15 @@ Three things this guide does that no single record can:
 
 ### Evidence labels
 
-| Label | Meaning | Evidence status |
-|---|---|---|
-| **[DS]** | Datasheet claim, inherited from a component record that cites a section or table of a locally-held document | `not-tested` |
-| **[SRC]** | Read out of source at a cited `file:line`, either from a repo record or from a live read on 2026-09-02 | `executed-success` for the read; `not-tested` on hardware |
-| **[DOC]** | Vendor documentation or repository metadata, retrieved 2026-09-02 | `not-tested` |
-| **[SCH]** | Inherited label: read out of a schematic by the linked component record | `executed-success` for that record's extraction; `not-tested` electrically |
-| **[STD]** | A claim about a formal standard (ISO/IEC, JIS, NFC Forum, ETSI, FCC). ⚠ **This repository holds none of these documents.** Cited by number so it can be checked; the text was not read in this pass | `not-tested`, **unverified against the primary document** |
-| **[REC]** | Recalled general engineering knowledge with no document behind it in this repository | **`not-tested` and unsourced** — treat as a lead, not a fact |
-| **[INF]** | Derived here, with the reasoning shown | `inferred` |
+| Label     | Meaning                                                                                                                                                                                              | Evidence status                                                            |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **[DS]**  | Datasheet claim, inherited from a component record that cites a section or table of a locally-held document                                                                                          | `not-tested`                                                               |
+| **[SRC]** | Read out of source at a cited `file:line`, either from a repo record or from a live read on 2026-09-02                                                                                               | `executed-success` for the read; `not-tested` on hardware                  |
+| **[DOC]** | Vendor documentation or repository metadata, retrieved 2026-09-02                                                                                                                                    | `not-tested`                                                               |
+| **[SCH]** | Inherited label: read out of a schematic by the linked component record                                                                                                                              | `executed-success` for that record's extraction; `not-tested` electrically |
+| **[STD]** | A claim about a formal standard (ISO/IEC, JIS, NFC Forum, ETSI, FCC). ⚠ **This repository holds none of these documents.** Cited by number so it can be checked; the text was not read in this pass | `not-tested`, **unverified against the primary document**                  |
+| **[REC]** | Recalled general engineering knowledge with no document behind it in this repository                                                                                                                 | **`not-tested` and unsourced** — treat as a lead, not a fact               |
+| **[INF]** | Derived here, with the reasoning shown                                                                                                                                                               | `inferred`                                                                 |
 
 ⚠ **[STD] and [REC] claims are the weak part of this guide and are marked on every occurrence.**
 §11 lists what could not be sourced.
@@ -53,12 +53,12 @@ Three things this guide does that no single record can:
 "NFC" is a marketing umbrella over four mutually unintelligible radio protocols that happen to share
 a 13.56 MHz carrier. A reader supports each one separately, and a tag answers exactly one of them.
 
-| NFC Forum name | Standard | Origin | PCD→PICC | PICC→PCD | Typical bit rate |
-|---|---|---|---|---|---|
-| **NFC-A** | **ISO/IEC 14443** Type A | Philips/NXP MIFARE lineage | 100 % ASK, modified Miller **[STD]** | load modulation, **fc/16 = 847.5 kHz** subcarrier, Manchester **[STD]** | 106 kbit/s, up to 848 **[STD]** |
-| **NFC-B** | **ISO/IEC 14443** Type B | Innovatron/ASK lineage | ~10 % ASK, NRZ **[STD]** | BPSK on the same fc/16 subcarrier **[STD]** | 106 kbit/s, up to 848 **[STD]** |
-| **NFC-F** | **JIS X 6319-4** (FeliCa), also reachable via **ISO/IEC 18092** | Sony | ~10 % ASK, Manchester **[STD]** | load modulation, **no subcarrier**, Manchester **[STD]** | **212 / 424 kbit/s** **[STD]** |
-| **NFC-V** | **ISO/IEC 15693** ("vicinity") | Philips/TI lineage | 10 % or 100 % ASK, 1-of-4 or 1-of-256 pulse position **[STD]** | fc/32 = 423.75 kHz single or dual subcarrier **[STD]** | ~26.5 kbit/s high rate **[STD]** |
+| NFC Forum name | Standard                                                        | Origin                     | PCD→PICC                                                       | PICC→PCD                                                                | Typical bit rate                 |
+| -------------- | --------------------------------------------------------------- | -------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------- |
+| **NFC-A**      | **ISO/IEC 14443** Type A                                        | Philips/NXP MIFARE lineage | 100 % ASK, modified Miller **[STD]**                           | load modulation, **fc/16 = 847.5 kHz** subcarrier, Manchester **[STD]** | 106 kbit/s, up to 848 **[STD]**  |
+| **NFC-B**      | **ISO/IEC 14443** Type B                                        | Innovatron/ASK lineage     | ~10 % ASK, NRZ **[STD]**                                       | BPSK on the same fc/16 subcarrier **[STD]**                             | 106 kbit/s, up to 848 **[STD]**  |
+| **NFC-F**      | **JIS X 6319-4** (FeliCa), also reachable via **ISO/IEC 18092** | Sony                       | ~10 % ASK, Manchester **[STD]**                                | load modulation, **no subcarrier**, Manchester **[STD]**                | **212 / 424 kbit/s** **[STD]**   |
+| **NFC-V**      | **ISO/IEC 15693** ("vicinity")                                  | Philips/TI lineage         | 10 % or 100 % ASK, 1-of-4 or 1-of-256 pulse position **[STD]** | fc/32 = 423.75 kHz single or dual subcarrier **[STD]**                  | ~26.5 kbit/s high rate **[STD]** |
 
 The carrier itself is the one thing they genuinely share: **13.56 MHz**, which is why an ST25R3916
 runs from a **27.12 MHz** crystal — twice the carrier **[DS]**
@@ -75,7 +75,7 @@ with `rfal_nfca.cpp` / `rfal_nfcb.cpp` / `rfal_nfcf.cpp` / `rfal_nfcv.cpp` **[SR
 The ST25R3916 supports all four in silicon, plus **NFC tag types 1–5 read** — stated in the
 datasheet's own feature table **[DS]**
 ([§1.1](../../components/stmicroelectronics/st25r3916/README.md#11-st25r3916-vs-st25r3917--the-fitted-part-is-the-full-one)).
-Its cut-down sibling the ST25R3917 keeps all four *reader* technologies and loses card emulation,
+Its cut-down sibling the ST25R3917 keeps all four _reader_ technologies and loses card emulation,
 peer-to-peer target mode, automatic antenna tuning and the capacitive sensor **[DS]**. **The identity
 register cannot distinguish them** — both report `ic_type = 0x05` **[DS]**, a trap documented as
 [C2](../../components/stmicroelectronics/st25r3916/README.md#9-caveats-and-gaps).
@@ -85,21 +85,21 @@ register cannot distinguish them** — both report `ic_type = 0x05` **[DS]**, a 
 The NFC Forum's tag types are an **application-layer** classification layered on the physical
 protocols above. They exist so that an NDEF reader can work without knowing the silicon.
 
-| Tag type | Runs on | Real products **[REC]** | Memory, roughly **[REC]** |
-|---|---|---|---|
-| **Type 1** | NFC-A (ISO 14443-3A, no part 4) | Broadcom/Innovision **Topaz** / Jewel | 96 B – 2 kB |
-| **Type 2** | NFC-A (ISO 14443-3A, no part 4) | **NTAG213/215/216**, **MIFARE Ultralight**, MIFARE Ultralight C/EV1 | 48 B – 888 B |
-| **Type 3** | NFC-F (FeliCa) | **Sony FeliCa Lite / Lite-S**, FeliCa Standard | 1 – 9 kB |
-| **Type 4** | NFC-A **or** NFC-B with ISO 14443-4 (ISO-DEP) and APDUs | **MIFARE DESFire EV1/2/3**, JCOP and other JavaCards, phone HCE | 2 – 8 kB+ |
-| **Type 5** | NFC-V (ISO 15693) | **NXP ICODE SLIX/SLIX2**, **ST ST25TV**, TI Tag-it | 112 B – 2 kB |
+| Tag type   | Runs on                                                 | Real products **[REC]**                                             | Memory, roughly **[REC]** |
+| ---------- | ------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------- |
+| **Type 1** | NFC-A (ISO 14443-3A, no part 4)                         | Broadcom/Innovision **Topaz** / Jewel                               | 96 B – 2 kB               |
+| **Type 2** | NFC-A (ISO 14443-3A, no part 4)                         | **NTAG213/215/216**, **MIFARE Ultralight**, MIFARE Ultralight C/EV1 | 48 B – 888 B              |
+| **Type 3** | NFC-F (FeliCa)                                          | **Sony FeliCa Lite / Lite-S**, FeliCa Standard                      | 1 – 9 kB                  |
+| **Type 4** | NFC-A **or** NFC-B with ISO 14443-4 (ISO-DEP) and APDUs | **MIFARE DESFire EV1/2/3**, JCOP and other JavaCards, phone HCE     | 2 – 8 kB+                 |
+| **Type 5** | NFC-V (ISO 15693)                                       | **NXP ICODE SLIX/SLIX2**, **ST ST25TV**, TI Tag-it                  | 112 B – 2 kB              |
 
 The **[REC]** label on the product column is deliberate: this repository holds no NXP, Sony or
 Broadcom tag datasheet. The mapping is engineering-common-knowledge, it is very unlikely to be
 wrong, and it is still not sourced here. Verify against the tag vendor's datasheet before you design
 around a specific memory layout.
 
-**Structural consequence.** Types 1, 2 and 5 are *memory* tags — you address blocks or pages
-directly. Type 4 is a *smartcard* — you open a logical channel with ISO-DEP and exchange APDUs, and
+**Structural consequence.** Types 1, 2 and 5 are _memory_ tags — you address blocks or pages
+directly. Type 4 is a _smartcard_ — you open a logical channel with ISO-DEP and exchange APDUs, and
 the tag decides what to answer. That is why a library that reads NTAG fine may not touch DESFire at
 all: the latter needs an entire extra protocol layer. RFAL splits them exactly on that line:
 `rfal_t1t.cpp`, `rfal_t2t.cpp`, `rfal_t4t.cpp` for the tag operations, and a separate
@@ -127,7 +127,7 @@ project's description.
 ### 1.4 Where NDEF sits
 
 **NDEF** (NFC Data Exchange Format) is a container — a message of typed records — defined by the NFC
-Forum above all five tag types **[STD]**. Each tag type has its own *Type n Tag Operation*
+Forum above all five tag types **[STD]**. Each tag type has its own _Type n Tag Operation_
 specification saying how an NDEF message is stored in that tag's memory model **[STD]**. So "does it
 support NDEF" is really five questions.
 
@@ -153,11 +153,11 @@ mechanism behind "tap to pair", which is the single most common real use of NFC 
 
 ## 2. Reader/writer, card emulation, peer-to-peer
 
-| Mode | What the chip is | Realistic on an MCU? |
-|---|---|---|
-| **Reader/writer** (initiator, poller) | Generates the field; powers and talks to a passive tag | ✅ **Yes.** This is the case every library, every example and every vendor demo covers |
-| **Card emulation** (passive target) | Sits in someone else's field and load-modulates a reply | ⚠ **Silicon says yes; evidence says nobody does it.** See below |
-| **Peer-to-peer** (NFC-DEP / ISO 18092 active mode) | Two powered devices alternate field generation | ⚠ Technically supported; **strategically dead**. See below |
+| Mode                                               | What the chip is                                        | Realistic on an MCU?                                                                   |
+| -------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **Reader/writer** (initiator, poller)              | Generates the field; powers and talks to a passive tag  | ✅ **Yes.** This is the case every library, every example and every vendor demo covers |
+| **Card emulation** (passive target)                | Sits in someone else's field and load-modulates a reply | ⚠ **Silicon says yes; evidence says nobody does it.** See below                       |
+| **Peer-to-peer** (NFC-DEP / ISO 18092 active mode) | Two powered devices alternate field generation          | ⚠ Technically supported; **strategically dead**. See below                            |
 
 **Card emulation** is a full ST25R3916 feature — the datasheet's own comparison table lists it as one
 of the four things the 3917 loses **[DS]**. But on the one device in this library that fits the part,
@@ -173,7 +173,7 @@ read back **[DS]**
 If a board leaves `EXT_LM` unpopulated, strong emulation may not be available even though the
 register path is.
 
-**Peer-to-peer** deserves a blunt note. The chip supports ISO 18092 active initiator *and* target
+**Peer-to-peer** deserves a blunt note. The chip supports ISO 18092 active initiator _and_ target
 **[DS]**, and RFAL ships `rfal_nfcDep.cpp` **[SRC]**. But Android removed Android Beam in Android 10
 and the SNEP/LLCP peer-to-peer stack with it **[REC]** — so an MCU implementing P2P has essentially
 nothing to talk to. **Card emulation (HCE on the phone side, reader on yours) is the modern
@@ -185,18 +185,18 @@ phone-to-device path**, not P2P. Treat any tutorial that opens with peer-to-peer
 
 ⚠ **This repository holds a datasheet for exactly one of these parts.** Everything in the
 ST25R3916 row is **[DS]**-grade. Every other row is **[REC]** — recalled, unverified, and included
-because a decision table with one row is useless. Library-maintenance columns *are* sourced: they
+because a decision table with one row is useless. Library-maintenance columns _are_ sourced: they
 were checked live against the GitHub API on 2026-09-02 **[DOC]**.
 
-| Part | Technologies | Modes | Host | Library reality **[DOC]** | Reach for it when |
-|---|---|---|---|---|---|
-| **ST ST25R3916** | A, B, F, V; tag types 1–5 **[DS]** | reader + **card emulation** + P2P + AAT + cap sense **[DS]** | **SPI or I²C, strapped by `I2C_EN`** **[DS]** | ST **RFAL** — `stm32duino/NFC-RFAL` 2.0.2 + `stm32duino/ST25R3916` 2.1.0, pushed **2026-08-31**, actively maintained | You want every technology, EMVCo-grade analog, or emulation. The best-documented option in this library |
-| ST ST25R3917 | A, B, F, V **[DS]** | reader only — **no** emulation, AAT or cap sense **[DS]** | same **[DS]** | same RFAL | Cost-down reader-only. ⚠ shares `ic_type` with the 3916 — you cannot probe which you have **[DS]** |
-| ST ST25R3911B | A, B, F, V **[REC]** | reader + emulation **[REC]** | SPI **[REC]** | `stm32duino/ST25R3911B`, pushed 2025-04-02 | The previous generation. Choose the 3916 for new work — same stack, newer silicon |
-| ST ST25R200 / R100 / R500 / R300 | reduced sets **[REC]** | reader **[REC]** | SPI **[REC]** | `stm32duino/ST25R200` (2025-04), `ST25R500` (2025-12) | ST's newer low-cost line. **Same RFAL**, so the porting cost from a 3916 design is small |
-| **NXP PN532** | A, B, F; **no** ISO 15693 **[REC]** | reader + emulation + P2P **[REC]** | I²C, SPI, **HSU/UART** **[REC]** | `adafruit/Adafruit-PN532` (2025-02), `elechouse/PN532` (2026-07); **`libnfc` supports it** | Hobby ubiquity, three host interfaces, huge example base. ⚠ **no NFC-V** — it will not read ICODE |
-| NXP PN5180 | A, B, F, **V** **[REC]** | reader + emulation **[REC]** | SPI **[REC]** | ⚠ `ATrappmann/PN5180-Library` is **archived** (last push 2022-06) | Full technology coverage in the NXP ecosystem — but the popular Arduino library is abandoned |
-| NXP MFRC522 ("RC522") | **A only** **[REC]** | reader **[REC]** | SPI, I²C, UART **[REC]** | ⚠ `miguelbalboa/rfid` README: *"The development by owner miguelbalboa has ended"*, maintenance badge **`no/2019`**; successor `OSSLibraries/Arduino_MFRC522v2` (LGPL-2.1, 2026-04) | The €2 blue board. Fine for MIFARE Classic/NTAG toys. **Not** for FeliCa, ISO 15693 or anything you must certify |
+| Part                             | Technologies                        | Modes                                                        | Host                                          | Library reality **[DOC]**                                                                                                                                                           | Reach for it when                                                                                                |
+| -------------------------------- | ----------------------------------- | ------------------------------------------------------------ | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **ST ST25R3916**                 | A, B, F, V; tag types 1–5 **[DS]**  | reader + **card emulation** + P2P + AAT + cap sense **[DS]** | **SPI or I²C, strapped by `I2C_EN`** **[DS]** | ST **RFAL** — `stm32duino/NFC-RFAL` 2.0.2 + `stm32duino/ST25R3916` 2.1.0, pushed **2026-08-31**, actively maintained                                                                | You want every technology, EMVCo-grade analog, or emulation. The best-documented option in this library          |
+| ST ST25R3917                     | A, B, F, V **[DS]**                 | reader only — **no** emulation, AAT or cap sense **[DS]**    | same **[DS]**                                 | same RFAL                                                                                                                                                                           | Cost-down reader-only. ⚠ shares `ic_type` with the 3916 — you cannot probe which you have **[DS]**              |
+| ST ST25R3911B                    | A, B, F, V **[REC]**                | reader + emulation **[REC]**                                 | SPI **[REC]**                                 | `stm32duino/ST25R3911B`, pushed 2025-04-02                                                                                                                                          | The previous generation. Choose the 3916 for new work — same stack, newer silicon                                |
+| ST ST25R200 / R100 / R500 / R300 | reduced sets **[REC]**              | reader **[REC]**                                             | SPI **[REC]**                                 | `stm32duino/ST25R200` (2025-04), `ST25R500` (2025-12)                                                                                                                               | ST's newer low-cost line. **Same RFAL**, so the porting cost from a 3916 design is small                         |
+| **NXP PN532**                    | A, B, F; **no** ISO 15693 **[REC]** | reader + emulation + P2P **[REC]**                           | I²C, SPI, **HSU/UART** **[REC]**              | `adafruit/Adafruit-PN532` (2025-02), `elechouse/PN532` (2026-07); **`libnfc` supports it**                                                                                          | Hobby ubiquity, three host interfaces, huge example base. ⚠ **no NFC-V** — it will not read ICODE               |
+| NXP PN5180                       | A, B, F, **V** **[REC]**            | reader + emulation **[REC]**                                 | SPI **[REC]**                                 | ⚠ `ATrappmann/PN5180-Library` is **archived** (last push 2022-06)                                                                                                                  | Full technology coverage in the NXP ecosystem — but the popular Arduino library is abandoned                     |
+| NXP MFRC522 ("RC522")            | **A only** **[REC]**                | reader **[REC]**                                             | SPI, I²C, UART **[REC]**                      | ⚠ `miguelbalboa/rfid` README: _"The development by owner miguelbalboa has ended"_, maintenance badge **`no/2019`**; successor `OSSLibraries/Arduino_MFRC522v2` (LGPL-2.1, 2026-04) | The €2 blue board. Fine for MIFARE Classic/NTAG toys. **Not** for FeliCa, ISO 15693 or anything you must certify |
 
 **How to read this table.** The dominant selection axis is not price — it is **which technologies you
 must support**, and the second is **whether a maintained stack exists for your MCU**. An RC522 that
@@ -219,7 +219,7 @@ software bug. This section is why.
 
 At 13.56 MHz a wavelength is ~22 m and every practical antenna is a small loop operating in the
 **magnetic near field**. The reader coil and the tag coil form a loosely coupled air transformer.
-Nothing radiates usefully; the tag is *powered* by the field and replies by **load modulation** —
+Nothing radiates usefully; the tag is _powered_ by the field and replies by **load modulation** —
 changing its own impedance so the reader sees its own field perturbed **[REC]**.
 
 Three consequences follow, and they explain most NFC field behaviour:
@@ -246,13 +246,13 @@ receiver input ◄── attenuation / DC-bias network ◄── tap off the ant
    (RFI1/RFI2)
 ```
 
-- **The EMC filter** is a low-pass placed *above* the carrier. It exists to keep the driver's square
+- **The EMC filter** is a low-pass placed _above_ the carrier. It exists to keep the driver's square
   wave from radiating its harmonics — the driver is a switching push-pull stage, not a linear
   amplifier.
 - **The matching network** transforms the coil's impedance to the driver's target load, which is what
   actually determines how much current flows in the coil.
 - **The damping resistor** deliberately lowers Q (§4.3).
-- **The receiver path** is separate and is *not* a power path — it taps the antenna and attenuates it
+- **The receiver path** is separate and is _not_ a power path — it taps the antenna and attenuates it
   down to something the receiver front end can handle. On the ST25R3916 that front end is specified
   at **V<sub>RFI</sub> typ. 0.5 mV<sub>rms</sub>** with 12–16 kΩ input resistance **[DS]** — and the
   datasheet marks it "specified by design, not tested in production"
@@ -314,7 +314,7 @@ harmonics while passing the carrier. Pair the same inductor with the 220 pF grou
 lands at **≈ 20.6 MHz** **[INF]** — a thoroughly conventional place for an NFC EMC filter corner.
 
 That is not a claim that the record is wrong. The differential topology, the coil's own inductance
-and any series capacitance all move the answer, and none of them is known. It *is* a demonstration
+and any series capacitance all move the answer, and none of them is known. It _is_ a demonstration
 of the review technique: **compute the corner frequency implied by every plausible L–C pairing, and
 treat any result below the carrier as a signal that you have mis-read the topology.** Recorded as an
 open observation for whoever next reads that schematic sheet graphically.
@@ -328,7 +328,7 @@ general points from it:
 - **That is a small reader antenna.** By §4.1's rule of thumb, an equivalent radius of ~14 mm bounds
   usable range at **centimetres, not tens of centimetres** **[INF]**. This does **not** produce a
   read-range figure, and the ST25R3916 record is right to refuse one — "no range figure follows from
-  geometry alone". What geometry establishes is the *order of magnitude*, and therefore what a
+  geometry alone". What geometry establishes is the _order of magnitude_, and therefore what a
   reasonable test expectation looks like.
 - **The specification is on the schematic, in the copper, at a stated thickness.** Turn count, track
   width, spacing and copper weight all set the coil's inductance and its series resistance, so they
@@ -376,7 +376,7 @@ and the board feature are different things.
 
 ## 5. Host interface, interrupts, FIFO, and the shape of a transaction
 
-Everything in this section is **[DS]** from the ST25R3916 record. The *patterns* generalise across
+Everything in this section is **[DS]** from the ST25R3916 record. The _patterns_ generalise across
 NFC front ends; the specific values do not.
 
 ### 5.1 SPI or I²C, and how the chip is told which
@@ -388,15 +388,15 @@ I²C is available at 100 kHz, **400 kHz**, 1 MHz Fast-mode Plus and 3.4 MHz high
 
 Choosing between them is a system decision, not a driver one:
 
-| | SPI | I²C |
-|---|---|---|
-| Pins | 4 dedicated | 2, **shared** |
-| Throughput | higher; no address or ACK overhead | capped by the bus, and by everything else on it |
-| Bus contention | none | ⚠ **the real risk** |
-| FIFO streaming | clean | works, but every byte costs an ACK slot |
+|                | SPI                                | I²C                                             |
+| -------------- | ---------------------------------- | ----------------------------------------------- |
+| Pins           | 4 dedicated                        | 2, **shared**                                   |
+| Throughput     | higher; no address or ACK overhead | capped by the bus, and by everything else on it |
+| Bus contention | none                               | ⚠ **the real risk**                            |
+| FIFO streaming | clean                              | works, but every byte costs an ACK slot         |
 
-⚠ **The trap is naming.** In I²C mode the ST25R3916's data line is the pin *called* `MISO` and its
-clock is the pin *called* `SCLK` — the datasheet names them `MISO (SDA)` and `SCLK (SCL)` **[DS]**.
+⚠ **The trap is naming.** In I²C mode the ST25R3916's data line is the pin _called_ `MISO` and its
+clock is the pin _called_ `SCLK` — the datasheet names them `MISO (SDA)` and `SCLK (SCL)` **[DS]**.
 A schematic symbol showing SPI pin names will read as an SPI design at a glance when it is not
 ([C5](../../components/stmicroelectronics/st25r3916/README.md#9-caveats-and-gaps)).
 
@@ -519,8 +519,8 @@ Three things generalise:
   ([C4](../../components/stmicroelectronics/st25r3916/README.md#9-caveats-and-gaps)). **A sleep
   budget built from a room-temperature maximum is wrong in a warm enclosure.**
 - ⚠ **There is a mandatory undocumented-looking write.** ST requires the 3-byte frame
-  **`FCh / 04h / 10h`** after power-on *and* after every `Set default`, "to prevent the internal
-  overheat protection to trigger below the junction temperature" **[DS]**. `FCh` is the *Test access*
+  **`FCh / 04h / 10h`** after power-on _and_ after every `Set default`, "to prevent the internal
+  overheat protection to trigger below the junction temperature" **[DS]**. `FCh` is the _Test access_
   direct command, so this is a write into test register space and it looks like a magic number
   because it is one. Whether `M5Unit-NFC` issues it **was not traced** and is a live open question
   ([C6](../../components/stmicroelectronics/st25r3916/README.md#9-caveats-and-gaps)). **If you are
@@ -535,28 +535,28 @@ Cycling it is a cold start, and the `FCh/04h/10h` frame must be re-sent afterwar
 
 ## 6. Software stacks
 
-| Stack | Scope | Silicon | Licence **[DOC]** | Maintenance, checked 2026-09-02 **[DOC]** | Good for |
-|---|---|---|---|---|---|
-| **ST RFAL** | Full: RF abstraction → technology layers → ISO-DEP/NFC-DEP → tag types → NDEF | ST25R only | `NOASSERTION` on the stm32duino packaging | ✅ `stm32duino/ST25R3916` pushed **2026-08-31**; `NFC-RFAL` 2.0.2, "based on version 3.0.0 of the RFAL Middlewares from STM32Cube" | Anything serious on ST silicon. The reference implementation |
-| **`M5Unit-NFC`** | Full, and reaches higher: Crypto1, AES, DESFire helpers, ISO-DEP, NDEF, APDU | ST25R3916 (SPI **and** I²C) | — | Pinned by PaperMono firmware at **0.1.0** and **vendor-patched** **[SRC]** | M5Stack hardware. It is what ships |
-| **`libnfc`** | Host-side reader abstraction | ⚠ **PN53x family and readers, not ST25R** **[REC]** | LGPL-3.0 | Alive but slow: last push **2025-03-05** | Linux/PC with a PN532 or ACR122. **Irrelevant to an ST25R3916** |
-| `adafruit/Adafruit-PN532` | Reader, NDEF basics | PN532 | `NOASSERTION` | last push 2025-02-18 | Arduino PN532 |
-| `elechouse/PN532` | Reader, some P2P | PN532 | ⚠ none declared | last push 2026-07-28 | Arduino PN532 |
-| `miguelbalboa/rfid` | Reader, MIFARE Classic | MFRC522 | Unlicense | ⚠ **frozen**: *"development by owner miguelbalboa has ended"*, maintenance badge `no/2019` | Legacy projects only |
-| `OSSLibraries/Arduino_MFRC522v2` | Successor to the above | MFRC522 | LGPL-2.1 | last push 2026-04-01 | New MFRC522 work |
-| `ATrappmann/PN5180-Library` | Reader | PN5180 | LGPL-2.1 | ⚠ **archived**, last push 2022-06 | Nothing new |
-| `pguyot/st25r391x` | Linux kernel driver | ST25R3916/7 | GPL-2.0 | last push 2024-05 | Linux hosts |
-| `vouch-opensource/zephyr-st25r` | Zephyr driver | ST25R | Apache-2.0 | last push 2023-05 | Zephyr, with caution |
+| Stack                            | Scope                                                                         | Silicon                                              | Licence **[DOC]**                         | Maintenance, checked 2026-09-02 **[DOC]**                                                                                          | Good for                                                        |
+| -------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| **ST RFAL**                      | Full: RF abstraction → technology layers → ISO-DEP/NFC-DEP → tag types → NDEF | ST25R only                                           | `NOASSERTION` on the stm32duino packaging | ✅ `stm32duino/ST25R3916` pushed **2026-08-31**; `NFC-RFAL` 2.0.2, "based on version 3.0.0 of the RFAL Middlewares from STM32Cube" | Anything serious on ST silicon. The reference implementation    |
+| **`M5Unit-NFC`**                 | Full, and reaches higher: Crypto1, AES, DESFire helpers, ISO-DEP, NDEF, APDU  | ST25R3916 (SPI **and** I²C)                          | —                                         | Pinned by PaperMono firmware at **0.1.0** and **vendor-patched** **[SRC]**                                                         | M5Stack hardware. It is what ships                              |
+| **`libnfc`**                     | Host-side reader abstraction                                                  | ⚠ **PN53x family and readers, not ST25R** **[REC]** | LGPL-3.0                                  | Alive but slow: last push **2025-03-05**                                                                                           | Linux/PC with a PN532 or ACR122. **Irrelevant to an ST25R3916** |
+| `adafruit/Adafruit-PN532`        | Reader, NDEF basics                                                           | PN532                                                | `NOASSERTION`                             | last push 2025-02-18                                                                                                               | Arduino PN532                                                   |
+| `elechouse/PN532`                | Reader, some P2P                                                              | PN532                                                | ⚠ none declared                          | last push 2026-07-28                                                                                                               | Arduino PN532                                                   |
+| `miguelbalboa/rfid`              | Reader, MIFARE Classic                                                        | MFRC522                                              | Unlicense                                 | ⚠ **frozen**: _"development by owner miguelbalboa has ended"_, maintenance badge `no/2019`                                        | Legacy projects only                                            |
+| `OSSLibraries/Arduino_MFRC522v2` | Successor to the above                                                        | MFRC522                                              | LGPL-2.1                                  | last push 2026-04-01                                                                                                               | New MFRC522 work                                                |
+| `ATrappmann/PN5180-Library`      | Reader                                                                        | PN5180                                               | LGPL-2.1                                  | ⚠ **archived**, last push 2022-06                                                                                                 | Nothing new                                                     |
+| `pguyot/st25r391x`               | Linux kernel driver                                                           | ST25R3916/7                                          | GPL-2.0                                   | last push 2024-05                                                                                                                  | Linux hosts                                                     |
+| `vouch-opensource/zephyr-st25r`  | Zephyr driver                                                                 | ST25R                                                | Apache-2.0                                | last push 2023-05                                                                                                                  | Zephyr, with caution                                            |
 
 **What the maintenance column actually tells you.** Two of the most-linked Arduino NFC libraries are
 frozen or archived, and neither says so on its front page in a way a search result surfaces. That is
 the practical reason to prefer the ST + RFAL path for new work on this class of part: it is the one
-line in the table with a 2026 commit *and* a vendor behind it.
+line in the table with a 2026 commit _and_ a vendor behind it.
 
 ### 6.1 RFAL's structure, and the one thing to know before porting it
 
 Read live from `stm32duino/NFC-RFAL` @ `main` and `stm32duino/ST25R3916` @ `main`, 2026-09-02
-**[SRC]**. The split across two packages *is* the portability story:
+**[SRC]**. The split across two packages _is_ the portability story:
 
 ```
 NFC-RFAL  (silicon-independent)          ST25R3916  (silicon-specific)
@@ -592,7 +592,7 @@ licence header** **[SRC]**. It is M5Stack's own implementation, it goes further 
 RFAL's Arduino packaging does (Crypto1, DESFire helpers), and it has correspondingly less provenance
 behind it.
 
-⚠ **Every M5Stack dependency in that firmware is pinned *and patched*.** A library-manager install
+⚠ **Every M5Stack dependency in that firmware is pinned _and patched_.** A library-manager install
 gives you neither the pinned commit nor the vendor's patch **[SRC]**.
 
 ---
@@ -608,7 +608,7 @@ throughout; check with someone qualified before shipping.
   specified distance **[STD]**. The limit is on **H-field at a distance**, which is why a bigger coil
   is a legitimate way to get more range and more drive current often is not.
 - **Read range is fundamentally capped, and not by your firmware.** §4.1's 1/r³ roll-off plus a
-  field-strength ceiling is the reason NFC is a *proximity* technology by design. Vicinity
+  field-strength ceiling is the reason NFC is a _proximity_ technology by design. Vicinity
   (ISO 15693) reaches further because it tolerates a much weaker field, not because it is allowed
   more of one **[REC]**.
 - **Thermal and electrical limits are real.** The ST25R3916 can push **350 mA** into an antenna
@@ -622,7 +622,7 @@ throughout; check with someone qualified before shipping.
 - **Certification does not come for free with a chip.** The
   [PaperMono has no published certification of any kind, including for its 13.56 MHz emitter](../../components/stmicroelectronics/st25r3916/README.md#9-caveats-and-gaps)
   — a **verified negative** **[DOC]**. A front-end IC with EMVCo-compliant analog says nothing about
-  *your* board with *your* antenna.
+  _your_ board with _your_ antenna.
 
 ---
 
@@ -630,17 +630,17 @@ throughout; check with someone qualified before shipping.
 
 ### 8.1 Telling the four common failures apart
 
-| Symptom | Likely class | How to discriminate |
-|---|---|---|
-| Chip not on the bus at all | **Power or enable** | Is the front end's rail actually up? On many designs the chip is behind a load switch controlled by an expander — no I²C, no NFC. Also: is this the SKU that has NFC? |
-| Bus responds, identity read returns `0x00` | **Bus or address, not silicon** | ⚠ Zeros are the documented response to a non-existent register **[DS]**; they are also what a floating bus looks like. Read a register with a documented non-zero reset value |
-| Identity correct, **no tag ever detected in any technology** | **Field, matching, or antenna** | Field never enabled; matching wrong; coil detuned by its surroundings. Check the field-on command actually completed (it interrupts on completion **[DS]**) before blaming the tag |
-| Detects in one technology, never in another | **Protocol / configuration**, not RF | Wrong layer for the card; bit rate mismatch; analog configuration wrong for that technology (§6.1). Try NFC-A first — it is the best-tested path everywhere |
-| Detects at 0 mm, nothing at 10 mm | **Matching or Q** | Classic under-coupled/detuned signature. Field exists but is weak, or the reply sidebands are being filtered out (§4.3) |
-| Works on the bench coupon, fails in the enclosure | **Antenna environment** | Metal, battery or display behind the coil (§4.5) |
-| Intermittent, correlated with other bus traffic | **Contention** | §5.1. Correlate against the other device's transaction windows |
-| Initialises, then misbehaves after a while, warm | **Thermal / the missing `FCh/04h/10h` frame** | §5.7 |
-| Interrupt never fires but polling works | **Untested IRQ path** | On at least one documented board no vendor code ever enables it **[SRC]** |
+| Symptom                                                      | Likely class                                  | How to discriminate                                                                                                                                                                |
+| ------------------------------------------------------------ | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chip not on the bus at all                                   | **Power or enable**                           | Is the front end's rail actually up? On many designs the chip is behind a load switch controlled by an expander — no I²C, no NFC. Also: is this the SKU that has NFC?              |
+| Bus responds, identity read returns `0x00`                   | **Bus or address, not silicon**               | ⚠ Zeros are the documented response to a non-existent register **[DS]**; they are also what a floating bus looks like. Read a register with a documented non-zero reset value     |
+| Identity correct, **no tag ever detected in any technology** | **Field, matching, or antenna**               | Field never enabled; matching wrong; coil detuned by its surroundings. Check the field-on command actually completed (it interrupts on completion **[DS]**) before blaming the tag |
+| Detects in one technology, never in another                  | **Protocol / configuration**, not RF          | Wrong layer for the card; bit rate mismatch; analog configuration wrong for that technology (§6.1). Try NFC-A first — it is the best-tested path everywhere                        |
+| Detects at 0 mm, nothing at 10 mm                            | **Matching or Q**                             | Classic under-coupled/detuned signature. Field exists but is weak, or the reply sidebands are being filtered out (§4.3)                                                            |
+| Works on the bench coupon, fails in the enclosure            | **Antenna environment**                       | Metal, battery or display behind the coil (§4.5)                                                                                                                                   |
+| Intermittent, correlated with other bus traffic              | **Contention**                                | §5.1. Correlate against the other device's transaction windows                                                                                                                     |
+| Initialises, then misbehaves after a while, warm             | **Thermal / the missing `FCh/04h/10h` frame** | §5.7                                                                                                                                                                               |
+| Interrupt never fires but polling works                      | **Untested IRQ path**                         | On at least one documented board no vendor code ever enables it **[SRC]**                                                                                                          |
 
 ### 8.2 What actually distinguishes "no tag" from "wrong protocol" from "bad matching"
 
@@ -699,10 +699,10 @@ Nothing below was executed. This is the sequence the evidence implies, in depend
 
 ## 10. Device-specific pages
 
-| Device | Front end | Applicability |
-|---|---|---|
+| Device                                                                   | Front end                      | Applicability                                                                                                                                                   |
+| ------------------------------------------------------------------------ | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [**M5Stack PaperMono**](../../devices/m5stack/papermono/features/nfc.md) | ST25R3916, I²C, on a sub-board | **Applies with deltas** — I²C strap rather than SPI, no chip reset (the "reset" is a rail gate), interrupt unused by vendor code, `M5Unit-NFC` rather than RFAL |
-| [M5Stack PaperMono-Lite](../../devices/m5stack/papermono-lite/README.md) | **none fitted** | Not applicable — no NFC hardware |
+| [M5Stack PaperMono-Lite](../../devices/m5stack/papermono-lite/README.md) | **none fitted**                | Not applicable — no NFC hardware                                                                                                                                |
 
 ---
 
@@ -724,17 +724,17 @@ range bound from antenna geometry; the §6.1 porting-boundary reading; the §8.2
 
 ### Claims I could not source
 
-| Claim | Why it is unsourced | Risk if wrong |
-|---|---|---|
-| **Every ISO/IEC and JIS modulation, coding and subcarrier detail in §1.1** | This repository holds **no** ISO/IEC 14443, 15693 or 18092 document, and none is freely obtainable | Low for the structure, moderate for specific numbers. `fc/16` and `fc/32` are the ones a design would actually depend on |
-| **The tag-product mapping in §1.2** | No NXP, Sony, Broadcom or TI tag datasheet is held | Low. Verify memory sizes before designing to them |
-| **MIFARE Classic's Crypto1 layering (§1.3)** | Proprietary; no document | Low — the practical consequence (a stack either has Crypto1 or does not) is confirmed by the two trees actually enumerated |
-| **Reader-antenna Q targets (§4.3)** | This repository holds **no NFC antenna application note** from ST or NXP. The `B = f₀/Q` arithmetic is sound; the *target* is not stated | **Moderate.** This is a real gap for anyone doing a design review |
-| **The 1/r³ near-field roll-off and the "range ≈ coil radius" rule (§4.1, §4.5)** | Standard magnetostatics, but no document behind it here | Low as an order-of-magnitude bound; **do not quote it as a specification** |
-| **ETSI EN 300 330 and 47 CFR §15.225 (§7)** | Neither document is held; cited by number only | **High if relied upon.** Get the actual limits from the actual regulation |
-| **Everything about PN532, PN5180, MFRC522 and ST25R3911B capability in §3** | No datasheet for any of them | **Moderate** — the table decides part selection. Library-maintenance cells in the same table *are* sourced |
-| **Android's removal of Beam/P2P (§2)** | Recalled; no citation retrieved | Low; the conclusion (prefer card emulation) is robust either way |
-| **Whether RFAL's analog configuration table must be retuned per antenna (§6.1)** | Inferred from the file's existence and name. ST's tuning procedure was not located | **Moderate.** It is the right question to ask a vendor, not yet an established fact |
+| Claim                                                                            | Why it is unsourced                                                                                                                      | Risk if wrong                                                                                                              |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Every ISO/IEC and JIS modulation, coding and subcarrier detail in §1.1**       | This repository holds **no** ISO/IEC 14443, 15693 or 18092 document, and none is freely obtainable                                       | Low for the structure, moderate for specific numbers. `fc/16` and `fc/32` are the ones a design would actually depend on   |
+| **The tag-product mapping in §1.2**                                              | No NXP, Sony, Broadcom or TI tag datasheet is held                                                                                       | Low. Verify memory sizes before designing to them                                                                          |
+| **MIFARE Classic's Crypto1 layering (§1.3)**                                     | Proprietary; no document                                                                                                                 | Low — the practical consequence (a stack either has Crypto1 or does not) is confirmed by the two trees actually enumerated |
+| **Reader-antenna Q targets (§4.3)**                                              | This repository holds **no NFC antenna application note** from ST or NXP. The `B = f₀/Q` arithmetic is sound; the _target_ is not stated | **Moderate.** This is a real gap for anyone doing a design review                                                          |
+| **The 1/r³ near-field roll-off and the "range ≈ coil radius" rule (§4.1, §4.5)** | Standard magnetostatics, but no document behind it here                                                                                  | Low as an order-of-magnitude bound; **do not quote it as a specification**                                                 |
+| **ETSI EN 300 330 and 47 CFR §15.225 (§7)**                                      | Neither document is held; cited by number only                                                                                           | **High if relied upon.** Get the actual limits from the actual regulation                                                  |
+| **Everything about PN532, PN5180, MFRC522 and ST25R3911B capability in §3**      | No datasheet for any of them                                                                                                             | **Moderate** — the table decides part selection. Library-maintenance cells in the same table _are_ sourced                 |
+| **Android's removal of Beam/P2P (§2)**                                           | Recalled; no citation retrieved                                                                                                          | Low; the conclusion (prefer card emulation) is robust either way                                                           |
+| **Whether RFAL's analog configuration table must be retuned per antenna (§6.1)** | Inferred from the file's existence and name. ST's tuning procedure was not located                                                       | **Moderate.** It is the right question to ask a vendor, not yet an established fact                                        |
 
 ### Where this guide sits relative to the deep records
 

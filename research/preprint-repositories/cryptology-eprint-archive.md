@@ -17,16 +17,16 @@
 - **Evidence labels:** [API] [WEB] [DOC] [LIT] [COM] [INF] [NOT-VERIFIED] — see the
   [index](README.md#evidence-and-method).
 
-> **Correction.** IACR was *not* founded in 1996. Wikipedia states IACR "was organized at the
+> **Correction.** IACR was _not_ founded in 1996. Wikipedia states IACR "was organized at the
 > initiative of David Chaum at the CRYPTO '82 conference" (S22) [COM]. 1996 is the founding year of
-> the *Theory of Cryptography Library*, ePrint's ancestor (S2) [DOC]. No founding year appears
+> the _Theory of Cryptography Library_, ePrint's ancestor (S2) [DOC]. No founding year appears
 > anywhere on iacr.org itself — `iacr.org/about/`, `iacr.org/docs/` and the bylaws PDF were all
 > checked [NOT-VERIFIED].
 
 ## 1. What it is
 
 ePrint is the field-wide preprint server for cryptography. It solves a discipline-specific problem:
-cryptography's results are frequently *destructive* — a break of a deployed or standards-track
+cryptography's results are frequently _destructive_ — a break of a deployed or standards-track
 scheme — and a break that waits nine months for a conference cycle leaves systems exploitable in
 the interim. ePrint makes a cryptanalytic result public and timestamped within hours.
 
@@ -38,10 +38,10 @@ in a peer-reviewed publication venue" (S20) [DOC].
 
 What makes ePrint unusual is its tight coupling to a society that also owns the field's venues. The
 IACR bylaws (approved 2025-12-20) enumerate General Conferences (Asiacrypt, Crypto, Eurocrypt), Area
-Conferences (CHES, FSE, PKC, TCC), Symposia (Real World Cryptography), and journals: *Journal of
-Cryptology*, *IACR Communications in Cryptology*, and Area Journals *ToSC* and *TCHES* (S19) [DOC] —
+Conferences (CHES, FSE, PKC, TCC), Symposia (Real World Cryptography), and journals: _Journal of
+Cryptology_, _IACR Communications in Cryptology_, and Area Journals _ToSC_ and _TCHES_ (S19) [DOC] —
 the same eight events are listed on IACR's conferences index (S21) [WEB].
-ToSC and TCHES are diamond-open-access journal/conference hybrids that *are* FSE and CHES (S20)
+ToSC and TCHES are diamond-open-access journal/conference hybrids that _are_ FSE and CHES (S20)
 [DOC]. The same body owns preprint server, conferences and journals — and explicitly encourages
 posting to ePrint (S3) [DOC]. That removes the preprint-versus-venue friction seen elsewhere.
 
@@ -50,17 +50,17 @@ posting to ePrint (S3) [DOC]. That removes the preprint-versus-venue friction se
 Exactly **seven** author-selected categories plus an uncategorised legacy bucket. Whole-archive
 totals from the `categoryData` variable on the statistics page (S4) [WEB], retrieved 2026-09-01:
 
-| Category | Form/feed code | Papers |
-|---|---|---:|
-| Cryptographic protocols | `PROTOCOLS` | 6,452 |
-| Public-key cryptography | `PUBLICKEY` | 5,011 |
-| Foundations | `FOUNDATIONS` | 3,205 |
-| Secret-key cryptography | `SECRETKEY` | 2,961 |
-| **Implementation** | `IMPLEMENTATION` | **2,417** |
-| Applications | `APPLICATIONS` | 2,122 |
-| Attacks and cryptanalysis | `ATTACKS` | 1,363 |
-| *(uncategorised)* | — | 4,021 |
-| **Total** | | **27,552** |
+| Category                  | Form/feed code   |     Papers |
+| ------------------------- | ---------------- | ---------: |
+| Cryptographic protocols   | `PROTOCOLS`      |      6,452 |
+| Public-key cryptography   | `PUBLICKEY`      |      5,011 |
+| Foundations               | `FOUNDATIONS`    |      3,205 |
+| Secret-key cryptography   | `SECRETKEY`      |      2,961 |
+| **Implementation**        | `IMPLEMENTATION` |  **2,417** |
+| Applications              | `APPLICATIONS`   |      2,122 |
+| Attacks and cryptanalysis | `ATTACKS`        |      1,363 |
+| _(uncategorised)_         | —                |      4,021 |
+| **Total**                 |                  | **27,552** |
 
 Codes confirmed twice: as `<option>` values on the submission form (S12) [DOC] and as the
 `?category=NAME` selector for per-category RSS feeds (S9) [DOC]. For this knowledge base the
@@ -76,30 +76,30 @@ exactly**: sum of `/byyear` HTML counts [WEB]; sum of the `byyear` JS array on `
 the `byday` weekday array on `/stats` [WEB]; sum of `categoryData` on `/stats` [WEB]; and
 `count(<identifier>)` in the OAI-PMH `ListIdentifiers` dump [API] (S4, S5, S7).
 
-**Method.** `/byyear` publishes an explicit per-year count. I cross-checked *all 31 years* against an
+**Method.** `/byyear` publishes an explicit per-year count. I cross-checked _all 31 years_ against an
 independent count derived from OAI-PMH `ListIdentifiers` (`metadataPrefix=oai_dc`; a single 3.34 MB
 response, no resumption token), parsing `YYYY` out of each `oai:eprint.iacr.org:YYYY/NNNN` identifier.
 **Zero mismatches.** "Max #" is the highest sequence number present that year; "Gap" is `max − count`,
 i.e. numbers allocated but never publicly resolvable (§4, §8).
 
-| Year | Papers | Max # | Gap | Year | Papers | Max # | Gap |
-|---|---:|---:|---:|---|---:|---:|---:|
-| 1996 | 16 | 16 | 0 | 2012 | 733 | 733 | 0 |
-| 1997 | 15 | 15 | 0 | 2013 | 881 | 882 | 1 |
-| 1998 | 26 | 26 | 0 | 2014 | 1,029 | 1,029 | 0 |
-| 1999 | 24 | 24 | 0 | 2015 | 1,255 | 1,257 | 2 |
-| 2000 | 69 | 69 | 0 | 2016 | 1,195 | 1,196 | 1 |
-| 2001 | 113 | 113 | 0 | 2017 | 1,262 | 1,262 | 0 |
-| 2002 | 195 | 195 | 0 | 2018 | 1,249 | 1,251 | 2 |
-| 2003 | 265 | 265 | 0 | 2019 | 1,498 | 1,499 | 1 |
-| 2004 | 375 | 377 | 2 | 2020 | 1,620 | 1,620 | 0 |
-| 2005 | 469 | 469 | 0 | 2021 | 1,705 | 1,705 | 0 |
-| 2006 | 485 | 486 | 1 | 2022 | 1,781 | 1,781 | 0 |
-| 2007 | 482 | 482 | 0 | 2023 | 1,971 | 1,973 | 2 |
-| 2008 | 545 | 545 | 0 | 2024 | 2,100 | 2,100 | 0 |
-| 2009 | 638 | 638 | 0 | 2025 | 2,337 | 2,340 | 3 |
-| 2010 | 660 | 661 | 1 | **2026** (partial) | **1,845** | 1,846 | 1 |
-| 2011 | 714 | 714 | 0 | **TOTAL** | **27,552** | — | **17** |
+| Year | Papers | Max # | Gap | Year               |     Papers | Max # |    Gap |
+| ---- | -----: | ----: | --: | ------------------ | ---------: | ----: | -----: |
+| 1996 |     16 |    16 |   0 | 2012               |        733 |   733 |      0 |
+| 1997 |     15 |    15 |   0 | 2013               |        881 |   882 |      1 |
+| 1998 |     26 |    26 |   0 | 2014               |      1,029 | 1,029 |      0 |
+| 1999 |     24 |    24 |   0 | 2015               |      1,255 | 1,257 |      2 |
+| 2000 |     69 |    69 |   0 | 2016               |      1,195 | 1,196 |      1 |
+| 2001 |    113 |   113 |   0 | 2017               |      1,262 | 1,262 |      0 |
+| 2002 |    195 |   195 |   0 | 2018               |      1,249 | 1,251 |      2 |
+| 2003 |    265 |   265 |   0 | 2019               |      1,498 | 1,499 |      1 |
+| 2004 |    375 |   377 |   2 | 2020               |      1,620 | 1,620 |      0 |
+| 2005 |    469 |   469 |   0 | 2021               |      1,705 | 1,705 |      0 |
+| 2006 |    485 |   486 |   1 | 2022               |      1,781 | 1,781 |      0 |
+| 2007 |    482 |   482 |   0 | 2023               |      1,971 | 1,973 |      2 |
+| 2008 |    545 |   545 |   0 | 2024               |      2,100 | 2,100 |      0 |
+| 2009 |    638 |   638 |   0 | 2025               |      2,337 | 2,340 |      3 |
+| 2010 |    660 |   661 |   1 | **2026** (partial) |  **1,845** | 1,846 |      1 |
+| 2011 |    714 |   714 |   0 | **TOTAL**          | **27,552** |     — | **17** |
 
 Sources: S5, S4 [WEB]; S7 [API]. 2026 is partial — 1,845 by 2026-09-01, already above every year
 before 2023; straight-lining eight months gives ≈2,770 for the full year [INF].
@@ -138,7 +138,7 @@ The submission form additionally enforces machine-checkable constraints: UTF-8 (
 HTML entities) for names and abstracts, abstract ≥64 characters, keyword phrases ≤40 characters, PDF
 only, A4/Letter geometry, and a mandatory licence selection (S12) [DOC].
 
-Criteria 3 and 4 are genuine editorial judgement, which makes this *more* than arXiv-style scope
+Criteria 3 and 4 are genuine editorial judgement, which makes this _more_ than arXiv-style scope
 screening — but the operators immediately disclaim what it means: **"If a paper is accepted, this
 does not mean that the editors have verified any claims or arguments. Authors are solely responsible
 for the content and the correctness of the published work."** (S3) [DOC].
@@ -163,7 +163,7 @@ a contact address** (S3) [DOC]; (d) that a human editor thought it was cryptolog
 plausible. It guarantees **nothing about correctness**, and the operators say so (S3, S20) [DOC].
 
 It does **not** give you a DOI. ePrint mints none; the `doi` field in the recommended BibTeX is for
-the *externally published* version, and the citation page tells authors to "cite the original work if
+the _externally published_ version, and the citation page tells authors to "cite the original work if
 it is published elsewhere" and to "use the DOI for the paper to identify it uniquely" (S13) [DOC].
 Paper pages carry no ePrint DOI — verified on 2017/1066, whose metadata block lists only
 "Short URL https://ia.cr/2017/1066" (S28) [WEB].
@@ -177,7 +177,7 @@ Paper pages carry no ePrint DOI — verified on 2017/1066, whose metadata block 
    decision of **1999-05-02 in Prague**, is that posting to ePrint while under anonymous review "is
    permitted and that authors should not be penalized by conference program committees for having
    made such a posting" (S3) [DOC]. This single policy is why ePrint-first is the field default.
-3. **The ePrint version is usually the *better* version.** Conference page limits push proofs into
+3. **The ePrint version is usually the _better_ version.** Conference page limits push proofs into
    appendices Springer does not print, and IACR concedes ePrint "contains different versions of
    papers published elsewhere (including corrected or full versions containing details not found)"
    (S20) [DOC]. My sample bears this out — 2010/441 ("Full version of a paper published in the
@@ -196,16 +196,16 @@ concerned unrelated "eprint" archives (Bioline, law schools, The Lancet) (S30) [
 settled). Every 21st sequence number from 001, n = 60, fetching each paper page and parsing the
 "Publication info" field, throttled to ~3.4 s/request.
 
-| Publication info state | n | % |
-|---|---:|---:|
-| `Published by` / `revision of an IACR publication` | 16 | 26.7% |
-| `Published elsewhere` | 21 | 35.0% |
-| `Preprint…` (no publication recorded) | 23 | 38.3% |
-| **Records a subsequent publication** | **37 / 60** | **61.7%** |
+| Publication info state                             |           n |         % |
+| -------------------------------------------------- | ----------: | --------: |
+| `Published by` / `revision of an IACR publication` |          16 |     26.7% |
+| `Published elsewhere`                              |          21 |     35.0% |
+| `Preprint…` (no publication recorded)              |          23 |     38.3% |
+| **Records a subsequent publication**               | **37 / 60** | **61.7%** |
 
 95% Wilson score interval **[49.0%, 72.9%]** [INF from a [WEB] sample].
 
-⚠️ **A lower bound, not an estimate.** The publication-info field is *self-reported* and must be
+⚠️ **A lower bound, not an estimate.** The publication-info field is _self-reported_ and must be
 updated by the author using their retained submission password (S3) [DOC]; authors who publish and
 never return are counted as "Preprint". Read it as "at least three in five 2017 ePrint reports are
 known to have been published elsewhere."
@@ -213,7 +213,7 @@ known to have been published elsewhere."
 ### The real failure mode: unreviewed breaks and unreviewed schemes
 
 - **Attacks appear here first, unreviewed, and are frequently correct** — but a report titled
-  "Cryptanalysis of X" carries *no* editorial verification that the attack works.
+  "Cryptanalysis of X" carries _no_ editorial verification that the attack works.
 - **"Provably secure" is a claim about a model, not an implementation.** Criterion 4 requires "proofs
   or convincing arguments", not correct ones. Broken proofs of broken schemes get posted, cited and
   sometimes deployed before anyone checks.
@@ -223,13 +223,13 @@ known to have been published elsewhere."
 
 ### Case study: the SIKE / SIDH break (verified end to end)
 
-| When | What | Evidence |
-|---|---|---|
-| **2022-07-05** | NIST announces four algorithms to be standardized plus four **Round 4** candidates; SIKE is Round 4 | S24 [WEB] |
-| **2022-07-30 07:20:07 UTC** | Castryck & Decru (KU Leuven) post ePrint **2022/975**, "An efficient key recovery attack on SIDH" — v1 | S25 [WEB] |
-| 2022-07-30 14:32:35 UTC | v2, the *same day* | S25 [WEB] |
-| 2022-08-05 · 2023-02-22 · 2023-05-15 | v3 · v4 · v5 | S25 [WEB] |
-| — | Record now reads "Published by the IACR in EUROCRYPT 2023" | S28 [WEB] |
+| When                                 | What                                                                                                   | Evidence  |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------ | --------- |
+| **2022-07-05**                       | NIST announces four algorithms to be standardized plus four **Round 4** candidates; SIKE is Round 4    | S24 [WEB] |
+| **2022-07-30 07:20:07 UTC**          | Castryck & Decru (KU Leuven) post ePrint **2022/975**, "An efficient key recovery attack on SIDH" — v1 | S25 [WEB] |
+| 2022-07-30 14:32:35 UTC              | v2, the _same day_                                                                                     | S25 [WEB] |
+| 2022-08-05 · 2023-02-22 · 2023-05-15 | v3 · v4 · v5                                                                                           | S25 [WEB] |
+| —                                    | Record now reads "Published by the IACR in EUROCRYPT 2023"                                             | S28 [WEB] |
 
 The abstract states the attack "breaks SIKEp434, which aims at security level 1, in about ten minutes
 on a single core", and names SIKE as the instantiation that "recently advanced to the fourth round of
@@ -240,16 +240,16 @@ Any process that waited for peer review would have been nine months wrong.
 ### How to sanity-check an individual ePrint report
 
 1. **Read "Publication info".** `Published by the IACR in <venue>` or `A minor/major revision of an
-   IACR publication in <venue>` means it passed IACR peer review; `Preprint.` means it has not —
+IACR publication in <venue>` means it passed IACR peer review; `Preprint.` means it has not —
    38% of my 2017 sample (S28) [WEB].
 2. **Read "History"** — `received` date plus `last of N revisions`. A 2019 report still at v1 in 2026
    is either perfect or abandoned; v14 (Bulletproofs) or v44 (PLONK) means actively maintained.
-3. **Open `/archive/versions/YYYY/NNNN`.** Bulletproofs v1 (`20171110:151138`) is titled *"…Efficient
-   Range Proofs for Confidential Transactions"*; the current version is *"…Short Proofs for
-   Confidential Transactions and More"* (S14, S15) [WEB]. **The title changed** — citing by remembered
+3. **Open `/archive/versions/YYYY/NNNN`.** Bulletproofs v1 (`20171110:151138`) is titled _"…Efficient
+   Range Proofs for Confidential Transactions"_; the current version is _"…Short Proofs for
+   Confidential Transactions and More"_ (S14, S15) [WEB]. **The title changed** — citing by remembered
    title may cite a version that no longer exists.
-4. **Read the `Note:` field**, where corrections live. Bulletproofs' current note: *"This version
-   fixes an earlier mistake in the Fiat-Shamir section (Section 4.4) reported by TrailOfBits."*
+4. **Read the `Note:` field**, where corrections live. Bulletproofs' current note: _"This version
+   fixes an earlier mistake in the Fiat-Shamir section (Section 4.4) reported by TrailOfBits."_
    (S28) [WEB] — a real soundness bug in a widely deployed proof system, disclosed only in free text.
 5. **Check authors and affiliations.** Non-anonymity is mandatory (S3) [DOC]; newer records carry
    per-author institutions (2022/975 shows "KU Leuven" for both) [WEB].
@@ -280,23 +280,23 @@ at the named venue, so it is a companion rather than a precedence claim.
 
 ### 7.1 Zero-knowledge proofs, verifiable computation, privacy
 
-| Paper | ID | Recv | v | Publication info (as recorded) | Preprint first? |
-|---|---|---|---:|---|---|
-| Pinocchio: Nearly Practical Verifiable Computation | [2013/279](https://eprint.iacr.org/2013/279) | 2013-05-16 | 1 | full version of IEEE S&P 2013 | n/a (companion) |
-| Path ORAM: An Extremely Simple Oblivious RAM Protocol | [2013/280](https://eprint.iacr.org/2013/280) | 2013-05-16 | 2 | Published elsewhere, CCS 2013 | yes |
-| Zerocash: Decentralized Anonymous Payments from Bitcoin | [2014/349](https://eprint.iacr.org/2014/349) | 2014-05-19 | 1 | Published elsewhere, IEEE S&P 2014 | n/a (companion) |
-| On the Size of Pairing-based Non-interactive Arguments (**Groth16**) | [2016/260](https://eprint.iacr.org/2016/260) | 2016-03-08 | 2 | IACR publication, EUROCRYPT 2016 | yes |
-| Bulletproofs: Short Proofs for Confidential Transactions and More | [2017/1066](https://eprint.iacr.org/2017/1066) | 2017-11-10 | 14 | Published elsewhere, IEEE S&P 2018 | **yes** |
-| Scalable, transparent, and post-quantum secure computational integrity (**STARK**) | [2018/046](https://eprint.iacr.org/2018/046) | 2018-01-10 | 4 | Preprint. MINOR revision. | **yes — never formally published** |
-| **PLONK** | [2019/953](https://eprint.iacr.org/2019/953) | 2019-08-21 | **44** | Preprint. | **yes — never formally published** |
+| Paper                                                                              | ID                                             | Recv       |      v | Publication info (as recorded)     | Preprint first?                    |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------- | ---------- | -----: | ---------------------------------- | ---------------------------------- |
+| Pinocchio: Nearly Practical Verifiable Computation                                 | [2013/279](https://eprint.iacr.org/2013/279)   | 2013-05-16 |      1 | full version of IEEE S&P 2013      | n/a (companion)                    |
+| Path ORAM: An Extremely Simple Oblivious RAM Protocol                              | [2013/280](https://eprint.iacr.org/2013/280)   | 2013-05-16 |      2 | Published elsewhere, CCS 2013      | yes                                |
+| Zerocash: Decentralized Anonymous Payments from Bitcoin                            | [2014/349](https://eprint.iacr.org/2014/349)   | 2014-05-19 |      1 | Published elsewhere, IEEE S&P 2014 | n/a (companion)                    |
+| On the Size of Pairing-based Non-interactive Arguments (**Groth16**)               | [2016/260](https://eprint.iacr.org/2016/260)   | 2016-03-08 |      2 | IACR publication, EUROCRYPT 2016   | yes                                |
+| Bulletproofs: Short Proofs for Confidential Transactions and More                  | [2017/1066](https://eprint.iacr.org/2017/1066) | 2017-11-10 |     14 | Published elsewhere, IEEE S&P 2018 | **yes**                            |
+| Scalable, transparent, and post-quantum secure computational integrity (**STARK**) | [2018/046](https://eprint.iacr.org/2018/046)   | 2018-01-10 |      4 | Preprint. MINOR revision.          | **yes — never formally published** |
+| **PLONK**                                                                          | [2019/953](https://eprint.iacr.org/2019/953)   | 2019-08-21 | **44** | Preprint.                          | **yes — never formally published** |
 
 ### 7.2 Fully homomorphic encryption
 
-| Paper | ID | Recv | v | Publication info | Preprint first? |
-|---|---|---|---:|---|---|
-| Fully Homomorphic Encryption without Bootstrapping (**BGV**) | [2011/277](https://eprint.iacr.org/2011/277) | 2011-05-28 | 3 | "Published elsewhere. Unknown where it was published" | **yes** |
-| Somewhat Practical Fully Homomorphic Encryption (**BFV**) | [2012/144](https://eprint.iacr.org/2012/144) | 2012-03-22 | 1 | "Published elsewhere. Unknown where it was published" | **yes** |
-| Homomorphic Encryption for Arithmetic of Approximate Numbers (**CKKS**) | [2016/421](https://eprint.iacr.org/2016/421) | 2016-05-01 | 5 | IACR publication, ASIACRYPT 2017 | **yes (~18 months)** |
+| Paper                                                                   | ID                                           | Recv       |   v | Publication info                                      | Preprint first?      |
+| ----------------------------------------------------------------------- | -------------------------------------------- | ---------- | --: | ----------------------------------------------------- | -------------------- |
+| Fully Homomorphic Encryption without Bootstrapping (**BGV**)            | [2011/277](https://eprint.iacr.org/2011/277) | 2011-05-28 |   3 | "Published elsewhere. Unknown where it was published" | **yes**              |
+| Somewhat Practical Fully Homomorphic Encryption (**BFV**)               | [2012/144](https://eprint.iacr.org/2012/144) | 2012-03-22 |   1 | "Published elsewhere. Unknown where it was published" | **yes**              |
+| Homomorphic Encryption for Arithmetic of Approximate Numbers (**CKKS**) | [2016/421](https://eprint.iacr.org/2016/421) | 2016-05-01 |   5 | IACR publication, ASIACRYPT 2017                      | **yes (~18 months)** |
 
 BGV and BFV — two of the three FHE schemes the whole homomorphic-encryption industry implements —
 have publication metadata reading literally "Unknown where it was published". The ePrint report is in
@@ -304,58 +304,58 @@ practice the citable artifact [INF].
 
 ### 7.3 Post-quantum cryptography and its breaks
 
-| Paper | ID | Recv | v | Publication info | Preprint first? |
-|---|---|---|---:|---|---|
-| Towards quantum-resistant cryptosystems from supersingular elliptic curve isogenies (**SIDH**) | [2011/506](https://eprint.iacr.org/2011/506) | 2011-09-18 | 2 | Published elsewhere, PQCrypto 2011 | n/a (companion) |
-| SPHINCS: practical stateless hash-based signatures | [2014/795](https://eprint.iacr.org/2014/795) | 2014-10-10 | 2 | IACR publication, EUROCRYPT 2015 | **yes** |
-| Post-quantum key exchange — a new hope (**NewHope**) | [2015/1092](https://eprint.iacr.org/2015/1092) | 2015-11-10 | 9 | Published elsewhere, USENIX Security 2016 | **yes** |
-| CRYSTALS — Dilithium: Digital Signatures from Module Lattices (**→ ML-DSA**) | [2017/633](https://eprint.iacr.org/2017/633) | 2017-06-27 | 2 | IACR publication, **TCHES 2018** | **yes** |
-| CRYSTALS — Kyber: a CCA-secure module-lattice-based KEM (**→ ML-KEM**) | [2017/634](https://eprint.iacr.org/2017/634) | 2017-06-27 | 2 | Published elsewhere, EuroS&P 2018 | **yes** |
-| **An efficient key recovery attack on SIDH** (Castryck–Decru; killed SIKE) | [2022/975](https://eprint.iacr.org/2022/975) | 2022-07-30 | 4 | Published by the IACR in EUROCRYPT 2023 | **yes — ~9 months** |
+| Paper                                                                                          | ID                                             | Recv       |   v | Publication info                          | Preprint first?     |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------- | --: | ----------------------------------------- | ------------------- |
+| Towards quantum-resistant cryptosystems from supersingular elliptic curve isogenies (**SIDH**) | [2011/506](https://eprint.iacr.org/2011/506)   | 2011-09-18 |   2 | Published elsewhere, PQCrypto 2011        | n/a (companion)     |
+| SPHINCS: practical stateless hash-based signatures                                             | [2014/795](https://eprint.iacr.org/2014/795)   | 2014-10-10 |   2 | IACR publication, EUROCRYPT 2015          | **yes**             |
+| Post-quantum key exchange — a new hope (**NewHope**)                                           | [2015/1092](https://eprint.iacr.org/2015/1092) | 2015-11-10 |   9 | Published elsewhere, USENIX Security 2016 | **yes**             |
+| CRYSTALS — Dilithium: Digital Signatures from Module Lattices (**→ ML-DSA**)                   | [2017/633](https://eprint.iacr.org/2017/633)   | 2017-06-27 |   2 | IACR publication, **TCHES 2018**          | **yes**             |
+| CRYSTALS — Kyber: a CCA-secure module-lattice-based KEM (**→ ML-KEM**)                         | [2017/634](https://eprint.iacr.org/2017/634)   | 2017-06-27 |   2 | Published elsewhere, EuroS&P 2018         | **yes**             |
+| **An efficient key recovery attack on SIDH** (Castryck–Decru; killed SIKE)                     | [2022/975](https://eprint.iacr.org/2022/975)   | 2022-07-30 |   4 | Published by the IACR in EUROCRYPT 2023   | **yes — ~9 months** |
 
 ### 7.4 Distributed systems, consensus, blockchain
 
-| Paper | ID | Recv | v | Publication info | Preprint first? |
-|---|---|---|---:|---|---|
-| The Bitcoin Backbone Protocol: Analysis and Applications | [2014/765](https://eprint.iacr.org/2014/765) | 2014-09-30 | **17** | IACR publication, EUROCRYPT 2015 | **yes** |
-| Ouroboros: A Provably Secure Proof-of-Stake Blockchain Protocol | [2016/889](https://eprint.iacr.org/2016/889) | 2016-09-14 | 8 | IACR publication, CRYPTO 2017 | **yes (~10 months)** |
-| ALGORAND AGREEMENT: Super Fast and Partition Resilient Byzantine Agreement | [2018/377](https://eprint.iacr.org/2018/377) | 2018-04-30 | 2 | Preprint. MINOR revision. | **yes — never formally published** |
-| Compact Multi-Signatures for Smaller Blockchains (**BLS aggregate sigs**) | [2018/483](https://eprint.iacr.org/2018/483) | 2018-05-23 | 2 | Preprint. MINOR revision. | **yes — never formally published** |
-| Sync HotStuff: Simple and Practical Synchronous State Machine Replication | [2019/270](https://eprint.iacr.org/2019/270) | 2019-03-12 | 6 | Preprint. MINOR revision. | **yes** |
+| Paper                                                                      | ID                                           | Recv       |      v | Publication info                 | Preprint first?                    |
+| -------------------------------------------------------------------------- | -------------------------------------------- | ---------- | -----: | -------------------------------- | ---------------------------------- |
+| The Bitcoin Backbone Protocol: Analysis and Applications                   | [2014/765](https://eprint.iacr.org/2014/765) | 2014-09-30 | **17** | IACR publication, EUROCRYPT 2015 | **yes**                            |
+| Ouroboros: A Provably Secure Proof-of-Stake Blockchain Protocol            | [2016/889](https://eprint.iacr.org/2016/889) | 2016-09-14 |      8 | IACR publication, CRYPTO 2017    | **yes (~10 months)**               |
+| ALGORAND AGREEMENT: Super Fast and Partition Resilient Byzantine Agreement | [2018/377](https://eprint.iacr.org/2018/377) | 2018-04-30 |      2 | Preprint. MINOR revision.        | **yes — never formally published** |
+| Compact Multi-Signatures for Smaller Blockchains (**BLS aggregate sigs**)  | [2018/483](https://eprint.iacr.org/2018/483) | 2018-05-23 |      2 | Preprint. MINOR revision.        | **yes — never formally published** |
+| Sync HotStuff: Simple and Practical Synchronous State Machine Replication  | [2019/270](https://eprint.iacr.org/2019/270) | 2019-03-12 |      6 | Preprint. MINOR revision.        | **yes**                            |
 
 ### 7.5 Protocol security analysis (TLS, Signal)
 
-| Paper | ID | Recv | v | Publication info | Preprint first? |
-|---|---|---|---:|---|---|
-| A Cryptographic Analysis of the TLS 1.3 Handshake Protocol **Candidates** | [2015/914](https://eprint.iacr.org/2015/914) | 2015-09-22 | 2 | Published elsewhere, ACM CCS 2015 | **yes — analysed drafts pre-RFC** |
-| A Formal Security Analysis of the **Signal** Messaging Protocol | [2016/1013](https://eprint.iacr.org/2016/1013) | 2016-10-27 | 5 | Published elsewhere, IEEE EuroS&P 2017 | **yes** |
-| A Cryptographic Analysis of the TLS 1.3 Handshake Protocol (journal version) | [2020/1044](https://eprint.iacr.org/2020/1044) | 2020-08-28 | 2 | IACR publication, **JoC 2021** | **yes** |
+| Paper                                                                        | ID                                             | Recv       |   v | Publication info                       | Preprint first?                   |
+| ---------------------------------------------------------------------------- | ---------------------------------------------- | ---------- | --: | -------------------------------------- | --------------------------------- |
+| A Cryptographic Analysis of the TLS 1.3 Handshake Protocol **Candidates**    | [2015/914](https://eprint.iacr.org/2015/914)   | 2015-09-22 |   2 | Published elsewhere, ACM CCS 2015      | **yes — analysed drafts pre-RFC** |
+| A Formal Security Analysis of the **Signal** Messaging Protocol              | [2016/1013](https://eprint.iacr.org/2016/1013) | 2016-10-27 |   5 | Published elsewhere, IEEE EuroS&P 2017 | **yes**                           |
+| A Cryptographic Analysis of the TLS 1.3 Handshake Protocol (journal version) | [2020/1044](https://eprint.iacr.org/2020/1044) | 2020-08-28 |   2 | IACR publication, **JoC 2021**         | **yes**                           |
 
 ### 7.6 Hardware, embedded and side-channel
 
-| Paper | ID | Recv | v | Publication info | Preprint first? |
-|---|---|---|---:|---|---|
-| Provably Secure Higher-Order Masking of AES | [2010/441](https://eprint.iacr.org/2010/441) | 2010-08-17 | 1 | full version, **CHES 2010** | n/a (companion) |
-| High-speed high-security signatures (**Ed25519**) | [2011/368](https://eprint.iacr.org/2011/368) | 2011-07-10 | 2 | full version, **CHES** | n/a (companion) |
-| Threshold Implementations of all 3x3 and 4x4 S-boxes | [2012/300](https://eprint.iacr.org/2012/300) | 2012-06-03 | 2 | extended version, **CHES 2012** | **yes (posted pre-CHES)** |
-| Flush+Reload: a High Resolution, Low Noise, L3 Cache Side-Channel Attack | [2013/448](https://eprint.iacr.org/2013/448) | 2013-07-22 | 2 | Published elsewhere, USENIX Security 2014 | **yes (~1 year)** |
-| CacheBleed: A Timing Attack on OpenSSL Constant Time RSA | [2016/224](https://eprint.iacr.org/2016/224) | 2016-03-01 | 1 | Preprint. MINOR revision. | **yes** |
-| ECDSA Key Extraction from Mobile Devices via Nonintrusive Physical Side Channels | [2016/230](https://eprint.iacr.org/2016/230) | 2016-03-02 | 2 | Published elsewhere, ACM CCS 2016 | **yes** |
-| Number "Not Used" Once — Practical fault attack on **pqm4** implementations of NIST candidates | [2018/211](https://eprint.iacr.org/2018/211) | 2018-02-26 | 3 | Preprint. | **yes — never formally published** |
-| Differential Power Analysis of XMSS and SPHINCS | [2018/673](https://eprint.iacr.org/2018/673) | 2018-07-13 | 1 | Published elsewhere, COSADE 2018 | n/a (companion) |
-| **pqm4**: Testing and Benchmarking NIST PQC on ARM Cortex-M4 | [2019/844](https://eprint.iacr.org/2019/844) | 2019-07-19 | 2 | Preprint. MINOR revision. | **yes — never formally published** |
-| LadderLeak: Breaking ECDSA With Less Than One Bit Of Nonce Leakage | [2020/615](https://eprint.iacr.org/2020/615) | 2020-05-25 | 2 | Published elsewhere, ACM CCS 2020 | **yes** |
-| Minerva: The curse of ECDSA nonces (smartcards / secure elements) | [2020/728](https://eprint.iacr.org/2020/728) | 2020-06-17 | 1 | IACR publication, **TCHES 2020** | **yes** |
-| Ascon PRF, MAC, and Short-Input MAC (**NIST lightweight-crypto winner family**) | [2021/1574](https://eprint.iacr.org/2021/1574) | 2021-12-03 | 2 | Published elsewhere, CT-RSA 2024 | **yes — ~2.5 years** |
-| Combined Fault Injection and Real-Time Side-Channel Analysis for **Android Secure-Boot Bypassing** | [2022/602](https://eprint.iacr.org/2022/602) | 2022-05-17 | 2 | Published elsewhere, CARDIS 2022 | **yes** |
-| When Frodo Flips: End-to-End Key Recovery on FrodoKEM via **Rowhammer** | [2022/952](https://eprint.iacr.org/2022/952) | 2022-07-23 | 2 | Published elsewhere, ACM CCS 2022 | **yes** |
-| To Be, or Not to Be Stateful: **Post-Quantum Secure Boot** using Hash-Based Signatures | [2022/1198](https://eprint.iacr.org/2022/1198) | 2022-09-11 | 2 | Published elsewhere, ASHES 2022 | **yes** |
-| Recommendations for the Design and Validation of a Physical **TRNG** Integrated in a Cryptographic System | [2024/301](https://eprint.iacr.org/2024/301) | 2024-02-22 | 2 | Preprint. (licence **CC0**) | **yes — never formally published** |
-| Optimized Implementations of Keccak, Kyber, and Dilithium on the **MSP430 Microcontroller** | [2026/235](https://eprint.iacr.org/2026/235) | 2026-02-12 | 2 | IACR publication, **TCHES 2026** | **yes** |
+| Paper                                                                                                     | ID                                             | Recv       |   v | Publication info                          | Preprint first?                    |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------- | --: | ----------------------------------------- | ---------------------------------- |
+| Provably Secure Higher-Order Masking of AES                                                               | [2010/441](https://eprint.iacr.org/2010/441)   | 2010-08-17 |   1 | full version, **CHES 2010**               | n/a (companion)                    |
+| High-speed high-security signatures (**Ed25519**)                                                         | [2011/368](https://eprint.iacr.org/2011/368)   | 2011-07-10 |   2 | full version, **CHES**                    | n/a (companion)                    |
+| Threshold Implementations of all 3x3 and 4x4 S-boxes                                                      | [2012/300](https://eprint.iacr.org/2012/300)   | 2012-06-03 |   2 | extended version, **CHES 2012**           | **yes (posted pre-CHES)**          |
+| Flush+Reload: a High Resolution, Low Noise, L3 Cache Side-Channel Attack                                  | [2013/448](https://eprint.iacr.org/2013/448)   | 2013-07-22 |   2 | Published elsewhere, USENIX Security 2014 | **yes (~1 year)**                  |
+| CacheBleed: A Timing Attack on OpenSSL Constant Time RSA                                                  | [2016/224](https://eprint.iacr.org/2016/224)   | 2016-03-01 |   1 | Preprint. MINOR revision.                 | **yes**                            |
+| ECDSA Key Extraction from Mobile Devices via Nonintrusive Physical Side Channels                          | [2016/230](https://eprint.iacr.org/2016/230)   | 2016-03-02 |   2 | Published elsewhere, ACM CCS 2016         | **yes**                            |
+| Number "Not Used" Once — Practical fault attack on **pqm4** implementations of NIST candidates            | [2018/211](https://eprint.iacr.org/2018/211)   | 2018-02-26 |   3 | Preprint.                                 | **yes — never formally published** |
+| Differential Power Analysis of XMSS and SPHINCS                                                           | [2018/673](https://eprint.iacr.org/2018/673)   | 2018-07-13 |   1 | Published elsewhere, COSADE 2018          | n/a (companion)                    |
+| **pqm4**: Testing and Benchmarking NIST PQC on ARM Cortex-M4                                              | [2019/844](https://eprint.iacr.org/2019/844)   | 2019-07-19 |   2 | Preprint. MINOR revision.                 | **yes — never formally published** |
+| LadderLeak: Breaking ECDSA With Less Than One Bit Of Nonce Leakage                                        | [2020/615](https://eprint.iacr.org/2020/615)   | 2020-05-25 |   2 | Published elsewhere, ACM CCS 2020         | **yes**                            |
+| Minerva: The curse of ECDSA nonces (smartcards / secure elements)                                         | [2020/728](https://eprint.iacr.org/2020/728)   | 2020-06-17 |   1 | IACR publication, **TCHES 2020**          | **yes**                            |
+| Ascon PRF, MAC, and Short-Input MAC (**NIST lightweight-crypto winner family**)                           | [2021/1574](https://eprint.iacr.org/2021/1574) | 2021-12-03 |   2 | Published elsewhere, CT-RSA 2024          | **yes — ~2.5 years**               |
+| Combined Fault Injection and Real-Time Side-Channel Analysis for **Android Secure-Boot Bypassing**        | [2022/602](https://eprint.iacr.org/2022/602)   | 2022-05-17 |   2 | Published elsewhere, CARDIS 2022          | **yes**                            |
+| When Frodo Flips: End-to-End Key Recovery on FrodoKEM via **Rowhammer**                                   | [2022/952](https://eprint.iacr.org/2022/952)   | 2022-07-23 |   2 | Published elsewhere, ACM CCS 2022         | **yes**                            |
+| To Be, or Not to Be Stateful: **Post-Quantum Secure Boot** using Hash-Based Signatures                    | [2022/1198](https://eprint.iacr.org/2022/1198) | 2022-09-11 |   2 | Published elsewhere, ASHES 2022           | **yes**                            |
+| Recommendations for the Design and Validation of a Physical **TRNG** Integrated in a Cryptographic System | [2024/301](https://eprint.iacr.org/2024/301)   | 2024-02-22 |   2 | Preprint. (licence **CC0**)               | **yes — never formally published** |
+| Optimized Implementations of Keccak, Kyber, and Dilithium on the **MSP430 Microcontroller**               | [2026/235](https://eprint.iacr.org/2026/235)   | 2026-02-12 |   2 | IACR publication, **TCHES 2026**          | **yes**                            |
 
 ### 7.7 Special emphasis — ePrint as primary literature for embedded and hardware security
 
-For embedded work ePrint is not a supplement to the literature; for large stretches it *is* the
+For embedded work ePrint is not a supplement to the literature; for large stretches it _is_ the
 literature. **Why:** CHES is an IACR Area Conference whose publication venue is **TCHES**, a
 diamond-OA journal operating as a journal/conference hybrid; the same holds for FSE→ToSC, which
 carries lightweight and symmetric-cipher work (S19, S20) [DOC]. Because IACR encourages ePrint
@@ -365,10 +365,10 @@ landmarks above: 2010/441, 2011/368, 2012/300, 2017/633, 2020/728, 2026/235.
 
 - **Side-channel countermeasure theory** — higher-order masking with security proofs (2010/441,
   CHES 2010) and threshold implementations for glitch-resistant hardware (2012/300, CHES 2012): the
-  two foundations of essentially every masked AES core shipped since, both present as the *extended*
+  two foundations of essentially every masked AES core shipped since, both present as the _extended_
   versions.
 - **Microarchitectural / cache attacks** — Flush+Reload (2013/448) appeared a full year before USENIX
-  Security 2014; CacheBleed (2016/224) has *never* left preprint status. These are the primitives
+  Security 2014; CacheBleed (2016/224) has _never_ left preprint status. These are the primitives
   under the whole Spectre-adjacent literature.
 - **Physical key extraction and nonce leakage in deployed parts** — 2016/230 recovers ECDSA keys from
   phones by non-intrusive physical measurement; Minerva (2020/728, TCHES 2020) and LadderLeak
@@ -378,7 +378,7 @@ landmarks above: 2010/441, 2011/368, 2012/300, 2017/633, 2020/728, 2026/235.
   Cortex-M4 implementations of NIST PQC candidates and has never been formally published, so ePrint
   is the only citable source; 2022/602 combines fault injection with real-time side-channel analysis
   to bypass Android secure boot; 2022/952 turns Rowhammer bit flips into end-to-end FrodoKEM key
-  recovery. (The *original* Rowhammer paper is not on ePrint — §10.)
+  recovery. (The _original_ Rowhammer paper is not on ePrint — §10.)
 - **Hardware RNG / TRNG design and certification** — 2024/301 (CC0) gives design and validation
   recommendations for a physical TRNG in a cryptographic system. ePrint also carries AIS-20/31
   compliant PLL-based TRNG designs and critiques of specific published TRNG constructions [WEB,
@@ -404,16 +404,16 @@ embedded results above carry `Preprint.` and have never been peer-reviewed at al
 
 **OAI-PMH is the real machine interface**, at `https://eprint.iacr.org/oai` (S6) [API]:
 
-| Property | Value |
-|---|---|
-| `repositoryName` / `repositoryIdentifier` | Cryptology ePrint Archive / `eprint.iacr.org` |
-| `protocolVersion` · `adminEmail` | 2.0 · eprint-editor@iacr.org |
-| `earliestDatestamp` | **1996-01-01T00:00:00Z** |
-| `deletedRecord` | **`persistent`** (machine-readable form of the never-remove policy) |
-| `granularity` · sample id | `YYYY-MM-DDThh:mm:ssZ` · `oai:eprint.iacr.org:2022/252` |
-| Metadata formats | **`oai_dc` only** |
-| Sets | **none** — `<error code="noSetHierarchy">We do not support sets yet.</error>` |
-| Declared friends | `tosc.iacr.org/…/oai`, `tches.iacr.org/…/oai` |
+| Property                                  | Value                                                                         |
+| ----------------------------------------- | ----------------------------------------------------------------------------- |
+| `repositoryName` / `repositoryIdentifier` | Cryptology ePrint Archive / `eprint.iacr.org`                                 |
+| `protocolVersion` · `adminEmail`          | 2.0 · eprint-editor@iacr.org                                                  |
+| `earliestDatestamp`                       | **1996-01-01T00:00:00Z**                                                      |
+| `deletedRecord`                           | **`persistent`** (machine-readable form of the never-remove policy)           |
+| `granularity` · sample id                 | `YYYY-MM-DDThh:mm:ssZ` · `oai:eprint.iacr.org:2022/252`                       |
+| Metadata formats                          | **`oai_dc` only**                                                             |
+| Sets                                      | **none** — `<error code="noSetHierarchy">We do not support sets yet.</error>` |
+| Declared friends                          | `tosc.iacr.org/…/oai`, `tches.iacr.org/…/oai`                                 |
 
 **Bulk retrieval works and is easy.** `verb=ListIdentifiers&metadataPrefix=oai_dc` returned **all
 27,552 identifiers in a single 3.34 MB response with no resumption token** (S7) [API] — the cheapest
@@ -422,7 +422,7 @@ per author, both original and last-modified dates as `<dc:date>`, `<dc:publisher
 Association for Cryptologic Research (IACR)`, `<dc:type>e-print`, and a per-record `<dc:rights>`
 licence URL (S7) [API].
 
-*Minor spec deviation:* the `<request>` element in `GetRecord` responses contains
+_Minor spec deviation:_ the `<request>` element in `GetRecord` responses contains
 `http://arXiv.org/oai2` rather than ePrint's own base URL — a leftover template artifact. Harmless,
 but it will confuse a strict harvester (S7) [API].
 
@@ -438,10 +438,10 @@ by publication date rather than last-modified; a non-standard RSS 2.0 joining au
 `https://www.iacr.org/news/subscribe` (S1) [WEB].
 
 **Rate limiting is real, Cloudflare-enforced, and self-documenting.** I tripped it during this
-compilation: HTTP **429**, `server: cloudflare`, rendered page reading *"Rate limit exceeded — You
+compilation: HTTP **429**, `server: cloudflare`, rendered page reading _"Rate limit exceeded — You
 have exceeded the rate of **"20 per 1 minute"** on this path. Your IP address has been recorded as
 <ip>. If you are an actual human instead of a crawler, then you may contact us at
-eprint-abuse@iacr.org."* (S26) [WEB]. **No `Retry-After` header.** Budget ≥3.5 s between paper-page
+eprint-abuse@iacr.org."_ (S26) [WEB]. **No `Retry-After` header.** Budget ≥3.5 s between paper-page
 fetches; use OAI-PMH for anything bulk.
 
 **robots.txt is unusually restrictive and unusually candid** (S10) [DOC]. `User-agent: *` gets
@@ -450,23 +450,23 @@ following rules, which many do not." Named allowances for Googlebot, Claude-User
 (with published IP ranges checked), bingbot and DuckDuckBot (both `Crawl-delay: 5`). AI crawlers
 (GPTBot, ChatGPT-User, OAI-SearchBot, Google-Extended, ClaudeBot) get metadata/abstract paths but
 **`Disallow: *.pdf`** — no full text. All agents are blocked from `/archive`, `/versions`, `/submit`,
-`/search`. The file comments: *"Most AI crawlers willfully ignore the intent of the CC-BY license."*
+`/search`. The file comments: _"Most AI crawlers willfully ignore the intent of the CC-BY license."_
 The OAI `dataPolicy` says the same formally: "current versions of papers may be crawled, but older
 versions must not be crawled" (S6) [API].
 
 ### Negative controls (2026-09-01/02)
 
-| Probe | Result | Reads as |
-|---|---|---|
-| `/2017/1066` | HTTP 200, 16,690 B, text/html | real record |
-| `/2017/1066.pdf` | HTTP 200, 697,807 B, `application/pdf` | real full text |
-| `/2017/99999` · `/2017/9999` · `/2026/9999` | **HTTP 404**, 6,755 B (styled "Unknown paper") | nonexistent |
-| `/1995/001` | **HTTP 404**, 6,755 B | pre-archive year |
-| `/2017/99999.pdf` | **HTTP 404**, 309 B, `iso-8859-1` | bare server 404 — different shape |
-| `/2026/023` (the real 2026 gap) | **HTTP 404**, 6,755 B "Unknown paper" | allocated-but-absent |
-| `/2026/022`, `/2026/024` (neighbours) | HTTP 200 | gap is genuine, not a parse artifact |
-| `oai?verb=GetRecord&…:2026/023` and `…:2017/99999` | `<error code="idDoesNotExist">` | gap + 404 confirmed via API |
-| `/oai2`, `/harvest.html`, `/metadata.html`, `/api` | HTTP 404, 207 B | no such endpoints |
+| Probe                                              | Result                                         | Reads as                             |
+| -------------------------------------------------- | ---------------------------------------------- | ------------------------------------ |
+| `/2017/1066`                                       | HTTP 200, 16,690 B, text/html                  | real record                          |
+| `/2017/1066.pdf`                                   | HTTP 200, 697,807 B, `application/pdf`         | real full text                       |
+| `/2017/99999` · `/2017/9999` · `/2026/9999`        | **HTTP 404**, 6,755 B (styled "Unknown paper") | nonexistent                          |
+| `/1995/001`                                        | **HTTP 404**, 6,755 B                          | pre-archive year                     |
+| `/2017/99999.pdf`                                  | **HTTP 404**, 309 B, `iso-8859-1`              | bare server 404 — different shape    |
+| `/2026/023` (the real 2026 gap)                    | **HTTP 404**, 6,755 B "Unknown paper"          | allocated-but-absent                 |
+| `/2026/022`, `/2026/024` (neighbours)              | HTTP 200                                       | gap is genuine, not a parse artifact |
+| `oai?verb=GetRecord&…:2026/023` and `…:2017/99999` | `<error code="idDoesNotExist">`                | gap + 404 confirmed via API          |
+| `/oai2`, `/harvest.html`, `/metadata.html`, `/api` | HTTP 404, 207 B                                | no such endpoints                    |
 
 **Two distinct 404 shapes exist** (6,755 B styled vs 207/309 B bare); a byte-size check distinguishes
 "the routing layer knows this pattern but the record is absent" from "no route". HTTP status alone
@@ -479,7 +479,7 @@ suffices here — ePrint does not serve 200 for missing records.
   `idDoesNotExist`, `…:2026/022` → the record (S27) [API].
 - **Sequential per calendar year, assigned at acceptance**, and essentially dense — 17 gaps in
   27,569 allocated numbers, 99.94% dense (§3) [INF from API+WEB].
-- **Numbers are never reused.** 2017/1065 is a *withdrawn* paper sitting immediately below
+- **Numbers are never reused.** 2017/1065 is a _withdrawn_ paper sitting immediately below
   Bulletproofs at 2017/1066; the number was not recycled (S16) [WEB].
 - Trailing slash redirects: `/2017/1066/` → HTTP 301 → `/2017/1066` (S27) [WEB].
 - Specific versions are addressable as `/archive/YYYY/NNNN/YYYYMMDD:HHMMSS` — the operators document
@@ -526,21 +526,21 @@ restored; re-submissions of withdrawn papers will not be accepted." (S3) [DOC]. 
 - **2017/1065** — current page shows title `--Withdrawn--`, abstract `---`, "Available format(s):
   `-- withdrawn --`", history `2018-09-22: withdrawn / 2017-11-09: received`. **`/2017/1065.pdf` →
   HTTP 404.** But `/archive/versions/2017/1065` still lists both updates and
-  `/archive/2017/1065/20171109:164544` still serves the **original title and full abstract**: *"On the
-  Security of a Lightweight Cloud Data Auditing Scheme"* (S16) [WEB].
+  `/archive/2017/1065/20171109:164544` still serves the **original title and full abstract**: _"On the
+  Security of a Lightweight Cloud Data Auditing Scheme"_ (S16) [WEB].
 - **2019/1410** — everything replaced with the literal string `Withdrawn`, but the Note preserves the
-  reason: *"Based on several feedback with respect to constant time issues, we have withdrawn the
-  paper."* (S17) [WEB].
+  reason: _"Based on several feedback with respect to constant time issues, we have withdrawn the
+  paper."_ (S17) [WEB].
 
 ⚠️ **Recorded conflict.** Policy says the archive "will keep the title and abstract of the paper"
-(S3) [DOC]. In practice the *current* record's title and abstract are overwritten with placeholders;
+(S3) [DOC]. In practice the _current_ record's title and abstract are overwritten with placeholders;
 the originals survive only in the version archive — which robots.txt forbids crawlers from indexing
 (S10) [DOC]. The PDF is genuinely gone. So "nothing is removed" is true of metadata-in-the-archive and
 **false of the current record and the full text**. Both statements sourced; not resolved here.
 
 **2. The "ePrint says X is broken" problem.** A cryptanalysis report has been read by an editor for
 plausibility, not correctness (§4). Because breaks are newsworthy, they propagate to press and
-procurement *before* any review. SIKE (§5) shows the system working — the break was real. The failure
+procurement _before_ any review. SIKE (§5) shows the system working — the break was real. The failure
 in the other direction (a widely reported ePrint "break" later shown wrong) is a known hazard of the
 design; **I did not verify a specific instance in this pass** [NOT-VERIFIED].
 
@@ -550,8 +550,8 @@ versions of essentially the same material as multiple entries" and asks authors 
 once, one 44 times (PLONK) and one 125 times (§3). **Cite a specific version timestamp** via
 `/archive/YYYY/NNNN/YYYYMMDD:HHMMSS` (S13) [DOC] when the claim is version-sensitive.
 
-**4. Titles change under a stable identifier.** 2017/1066 v1 was *"Bulletproofs: Efficient Range Proofs
-for Confidential Transactions"*; it is now *"…: Short Proofs for Confidential Transactions and More"*
+**4. Titles change under a stable identifier.** 2017/1066 v1 was _"Bulletproofs: Efficient Range Proofs
+for Confidential Transactions"_; it is now _"…: Short Proofs for Confidential Transactions and More"_
 (S14, S15) [WEB]. The number is stable; the title is not. Title-keyed bibliographies rot silently.
 
 **5. Corrections hide in a free-text `Note:` field.** Bulletproofs' note discloses a fix to "an earlier
@@ -562,7 +562,7 @@ gap for automated consumers [INF].
 
 **6. Publication metadata is author-maintained and decays.** BGV (2011/277) and BFV (2012/144) both
 read "Published elsewhere. Unknown where it was published" (S28) [WEB]. My 2017 sample put 38.3% at
-`Preprint.`, an unknown share of which *are* published but never updated (§5).
+`Preprint.`, an unknown share of which _are_ published but never updated (§5).
 
 **7. No DOI, no versioned DOI.** Unlike arXiv or Zenodo, ePrint mints no DOI (§5). Citation managers
 keyed on DOI will not resolve an ePrint-only work.
@@ -571,7 +571,7 @@ keyed on DOI will not resolve an ePrint-only work.
 category-scoped harvesting must go via the RSS `?category=` feeds or HTML.
 
 **9. Scope has a hard boundary.** Consensus protocols, ORAM, cache attacks and Rowhammer variants all
-appear under a "cryptology" banner — but the *originating* systems papers in adjacent fields generally
+appear under a "cryptology" banner — but the _originating_ systems papers in adjacent fields generally
 do **not**. Searches on 2026-09-01 found **no ePrint record** for: the original HotStuff (Yin et al.),
 the original Algorand (Chen–Micali), ROCA / "The Return of Coppersmith's Attack", the original
 Rowhammer paper, Spectre/Meltdown, the PRESENT cipher paper, the Keccak/SHA-3 specification, "Short

@@ -19,7 +19,9 @@ curl -fSL -A "$UA" -o v1.1-schematic.pdf \
   'https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1211/K134-V11_DIN_Meter_v1.0_2025_11_25_17_15_58.pdf'
 sha256sum v1.0-schematic.pdf v1.1-schematic.pdf
 ```
+
 `executed-success`:
+
 ```
 03ec335396e4f527119f89f697fca9887505dc1b28077871b2fb361ba6e4c070  v1.0-schematic.pdf
 03ec335396e4f527119f89f697fca9887505dc1b28077871b2fb361ba6e4c070  v1.1-schematic.pdf
@@ -33,7 +35,9 @@ curl -fsSL -o Stamp-S3.stl      "$RAW/Products/S007_Stamp-S3/Structures/Stamp-S3
 curl -fsSL -o Stamp-S3A.stl     "$RAW/Products/S007-V033_Stamp-S3A/Structures/Stamp-S3A.stl"
 sha256sum *.stl
 ```
+
 `executed-success` — two identical pairs:
+
 ```
 90f04d6a0ae2cbb6f888065382da46ab1d699188ccebf1510963cc4aef00fbf7  DinMeter.stl
 90f04d6a0ae2cbb6f888065382da46ab1d699188ccebf1510963cc4aef00fbf7  DinMeter_v1.1.stl
@@ -55,6 +59,7 @@ d=json.load(sys.stdin); print('paths',len(d['tree']),'truncated',d.get('truncate
 for t in sorted(x['path'] for x in d['tree']):
     if any(k in t for k in ('DinMeter','K134','S007','Stamp-S3','StampS3')): print(' ',t)"
 ```
+
 `executed-success` — 931 paths, not truncated. Result: **`Stamp-S3-SMD`, `Stamp-S3-DIP`,
 `Stamp-S3_PIN1.27_Socket`, `Stamp-S3_PIN2.54_DIP` footprints exist; there is NO Stamp-S3A
 footprint and no `Stamp-S3A.step`.** Another negative finding, established by enumeration rather
@@ -68,7 +73,9 @@ for f in Sch_M5StampS3_v0.2 Sch_StampS3_v0.3.3-StampS3A; do
   python3 parse_dinmeter_sch.py "$f.bbox.xml" | head -4
 done
 ```
+
 `executed-success`:
+
 ```
 Sch_M5StampS3_v0.2         words=927 plain=594 CO=54 PI=229 NL=50   -> 54 designators
 Sch_StampS3_v0.3.3-StampS3A words=961 plain=609 CO=59 PI=243 NL=50  -> 59 designators
@@ -76,6 +83,7 @@ Sch_StampS3_v0.3.3-StampS3A words=961 plain=609 CO=59 PI=243 NL=50  -> 59 design
 
 The diff (retained as
 [`components/m5stack/stamp-s3a/artifacts/stamp-s3-vs-s3a-designator-diff.txt`](../../../components/m5stack/stamp-s3a/artifacts/stamp-s3-vs-s3a-designator-diff.txt)):
+
 ```
 removed: D6 JP1 JP4 M2 R3 R6 R17
 added:   C15 C16 C18 C19 C20 C24 C25 L4 L6 L7 U4
@@ -88,6 +96,7 @@ for f in Sch_M5StampS3_v0.2 Sch_StampS3_v0.3.3-StampS3A; do
   printf '%-32s ' "$f"; grep -c 'MUN3CAD01-SC' "$f.bbox.xml"
 done
 ```
+
 `executed-success`: **1** on v0.2, **0** on v0.3.3 — while the Stamp-S3A product page still lists
 `DC-DC: MUN3CAD01-SC`. See [`gaps-and-conflicts.md`](gaps-and-conflicts.md) V4.
 
@@ -100,6 +109,7 @@ grep -n "board_M5StampS3A\|board_M5DinMeter_v11\|GPIO_NUM_38" M5Unified/src/*.cp
 grep -n -A2 "_pin_table_other0" M5Unified/src/M5Unified.cpp | grep DinMeter
 # executed-success: { board_t::board_M5DinMeter   , GPIO_NUM_21 },   (line 246)
 ```
+
 at master `8530f5377d782e4a25a6c482de2e71c3f75ca8eb`. **`inferred`** for the consequence; the
 grep itself is `executed-success`.
 
@@ -113,13 +123,16 @@ import json,sys; d=json.load(sys.stdin); v=d['variants'][0]
 print(f\"{d['title'][:46]:<48} sku={v.get('sku'):<20} \${int(v['price'])/100:<6} avail={v['available']} pub={d.get('published_at','')[:10]}\")"
 done
 ```
+
 `executed-success`:
+
 ```
 M5Stack Din Meter v1.1 with M5StampS3A     sku=K134-V11            $24.5  avail=True  pub=2026-01-30
 [EOL] M5Stack Din Meter w/ M5StampS3       sku=K134                $24.5  avail=False pub=2024-03-08
 [EOL] M5Stamp ESP32S3 Module               sku=S007                $7.5   avail=False pub=2023-02-10
 M5StampS3A with 2.54 Header Pin            sku=S007-PIN254-V033    $7.5   avail=True  pub=2025-09-11
 ```
+
 The `[EOL]` prefixes are M5Stack's own title text.
 
 ## 7. For the reader — `not-tested`

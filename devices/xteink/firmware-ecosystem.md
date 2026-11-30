@@ -19,17 +19,17 @@ what commit".
 
 The five products, and where each stands:
 
-| Product | Platform | In the ecosystem? |
-|---|---|---|
-| [**X3**](x3/README.md) | ESP32-C3 | ✅ two board profiles (UC8253 and UC8279d) |
-| [**X4**](x4/README.md) | ESP32-C3 | ✅ — **the device that created the ecosystem** |
-| [**X4 Pro**](x4-pro/README.md) | ESP32-S3 | ✅ — **the design floor**, and the only target of the native-plugin fork |
-| [**X4 Classic**](x4-classic/README.md) | ESP32-S3 | ✅ profile exists; the *product* is not sold internationally |
-| [**S4**](s4/README.md) | **Android 11** | ❌ **and never will be.** Different architecture. No SoC is even identified |
-| [**Nano / Tong Card**](nano/README.md) | **passive, NFC-powered** | ❌ Not a computer. No MCU at all |
+| Product                                | Platform                 | In the ecosystem?                                                           |
+| -------------------------------------- | ------------------------ | --------------------------------------------------------------------------- |
+| [**X3**](x3/README.md)                 | ESP32-C3                 | ✅ two board profiles (UC8253 and UC8279d)                                  |
+| [**X4**](x4/README.md)                 | ESP32-C3                 | ✅ — **the device that created the ecosystem**                              |
+| [**X4 Pro**](x4-pro/README.md)         | ESP32-S3                 | ✅ — **the design floor**, and the only target of the native-plugin fork    |
+| [**X4 Classic**](x4-classic/README.md) | ESP32-S3                 | ✅ profile exists; the _product_ is not sold internationally                |
+| [**S4**](s4/README.md)                 | **Android 11**           | ❌ **and never will be.** Different architecture. No SoC is even identified |
+| [**Nano / Tong Card**](nano/README.md) | **passive, NFC-powered** | ❌ Not a computer. No MCU at all                                            |
 
 ⚠ One recurring community error worth killing here: an r/EDC carry post describes
-an *"Xteink S4 e reader (running crosspoint)"*. **CrossPoint is ESP32 firmware and
+an _"Xteink S4 e reader (running crosspoint)"_. **CrossPoint is ESP32 firmware and
 cannot run on an Android device.** The [S4 record](s4/README.md) records three
 possible explanations and endorses the mundane one — the owner mislabelled an X3 or
 X4 — because the same corpus contains a post titled "Got my white (?) X5" whose
@@ -78,13 +78,13 @@ the device does not have.
 MIT. Fifteen build environments across five device families, listed on `develop`
 and retrieved **2026-09-04**.
 
-| Env family | PlatformIO board | Device | SoC assumption |
-|---|---|---|---|
-| `default`, `gh_release`, `gh_release_rc`, **`slim`** | `esp32-c3-devkitm-1` | **Xteink X3 / X4 (C3-class)** | RISC-V, **no PSRAM** — *this env sets the project's memory ceiling* |
-| `sticky`, `sticky-gh_release`, `sticky-gh_release_rc` | `esp32-s3-devkitc1-n16r8` | Seeed reTerminal Sticky | S3, 16 MB flash, 8 MB PSRAM |
-| `x4pro`, `x4pro-gh_release`, `x4pro-gh_release_rc` | `esp32-s3-devkitc1-n16r8` | **Xteink X4 Pro** | idem |
-| `x4c`, `x4c-gh_release` | `esp32-s3-devkitc1-n16r8` | **Xteink X4 Classic** | idem |
-| `papermono`, `papermono-gh_release`, `papermono-gh_release_rc` | `esp32-s3-devkitc1-n16r8` | [**M5Stack PaperMono**](../m5stack/papermono/README.md) | idem, and the PaperMono has a **hard OPI-PSRAM requirement** |
+| Env family                                                     | PlatformIO board          | Device                                                  | SoC assumption                                                      |
+| -------------------------------------------------------------- | ------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------- |
+| `default`, `gh_release`, `gh_release_rc`, **`slim`**           | `esp32-c3-devkitm-1`      | **Xteink X3 / X4 (C3-class)**                           | RISC-V, **no PSRAM** — _this env sets the project's memory ceiling_ |
+| `sticky`, `sticky-gh_release`, `sticky-gh_release_rc`          | `esp32-s3-devkitc1-n16r8` | Seeed reTerminal Sticky                                 | S3, 16 MB flash, 8 MB PSRAM                                         |
+| `x4pro`, `x4pro-gh_release`, `x4pro-gh_release_rc`             | `esp32-s3-devkitc1-n16r8` | **Xteink X4 Pro**                                       | idem                                                                |
+| `x4c`, `x4c-gh_release`                                        | `esp32-s3-devkitc1-n16r8` | **Xteink X4 Classic**                                   | idem                                                                |
+| `papermono`, `papermono-gh_release`, `papermono-gh_release_rc` | `esp32-s3-devkitc1-n16r8` | [**M5Stack PaperMono**](../m5stack/papermono/README.md) | idem, and the PaperMono has a **hard OPI-PSRAM requirement**        |
 
 Two things fall out of that table:
 
@@ -106,21 +106,21 @@ MIT. The Xteink records in this tree cite commit
 **`24003795381a6c23630a26472ae3b06550333e71`**. Board profiles and their build
 flags:
 
-| Profile | Build flag | Device | Panel drivers auto-enabled |
-|---|---|---|---|
-| `XTEINK_X3` | `-DFREEINK_DEVICE_X3=1` | X3, UC8253 batches | links **both** X3 drivers |
-| `XTEINK_X3_UC8279` | (same flag) | X3, UC8279d batches from ~2026-07 | idem |
-| `XTEINK_X4` | `-DFREEINK_DEVICE_X4=1` | X4 | SSD1677 · UC8179 · UC8279 |
-| `XTEINK_X4_PRO` | `-DFREEINK_DEVICE_X4PRO=1` | X4 Pro | SSD1677 · UC8179 · **+ `FREEINK_CAP_TOUCH`, `FREEINK_CAP_FRONTLIGHT`** |
-| `XTEINK_X4_CLASSIC` | `-DFREEINK_DEVICE_X4CLASSIC=1` | X4 Classic | SSD1677 · UC8179 · UC8279_X4 · `FREEINK_CAP_RTC` · `FREEINK_BATTERY_I2C_GAUGE` · `FREEINK_SD_SDMMC`; **touch and frontlight left off** |
-| `PAPER_MONO` | — | M5Stack PaperMono | SSD1677 |
+| Profile             | Build flag                     | Device                            | Panel drivers auto-enabled                                                                                                             |
+| ------------------- | ------------------------------ | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `XTEINK_X3`         | `-DFREEINK_DEVICE_X3=1`        | X3, UC8253 batches                | links **both** X3 drivers                                                                                                              |
+| `XTEINK_X3_UC8279`  | (same flag)                    | X3, UC8279d batches from ~2026-07 | idem                                                                                                                                   |
+| `XTEINK_X4`         | `-DFREEINK_DEVICE_X4=1`        | X4                                | SSD1677 · UC8179 · UC8279                                                                                                              |
+| `XTEINK_X4_PRO`     | `-DFREEINK_DEVICE_X4PRO=1`     | X4 Pro                            | SSD1677 · UC8179 · **+ `FREEINK_CAP_TOUCH`, `FREEINK_CAP_FRONTLIGHT`**                                                                 |
+| `XTEINK_X4_CLASSIC` | `-DFREEINK_DEVICE_X4CLASSIC=1` | X4 Classic                        | SSD1677 · UC8179 · UC8279_X4 · `FREEINK_CAP_RTC` · `FREEINK_BATTERY_I2C_GAUGE` · `FREEINK_SD_SDMMC`; **touch and frontlight left off** |
+| `PAPER_MONO`        | —                              | M5Stack PaperMono                 | SSD1677                                                                                                                                |
 
 Panel drivers shipped in the SDK: **SSD1677, UC8179, UC8253, UC8279, ED2208,
 IT8951**, plus external-library-backed panels.
 
-The SDK's architectural thesis, in its own words: *"Adding a new device means
+The SDK's architectural thesis, in its own words: _"Adding a new device means
 adding **data** (a board profile + a driver config), not editing the generic
-code."* That is what makes §4 short.
+code."_ That is what makes §4 short.
 
 ⚠ **The panel init sequences and waveform LUTs are third-party derived work**,
 credited in `NOTICE` to the OpenX4 E-Paper Community SDK and to CidVonHighwind.
@@ -130,14 +130,14 @@ Worth knowing before treating them as authoritative for a given panel.
 
 MIT. Adds ~26 games and tools alongside the reader. Envs:
 
-| Env | Device |
-|---|---|
-| `default`, `gh_release`, `gh_release_rc`, `slim` | C3, inherited from upstream |
-| `sticky`, `gh_release_sticky` | Seeed reTerminal Sticky |
-| **`x4pro`, `gh_release_x4pro`** | **Xteink X4 Pro — the design floor** |
-| `papermono`, `papermono-gh_release`, `papermono-gh_release_rc` | M5Stack PaperMono |
+| Env                                                            | Device                               |
+| -------------------------------------------------------------- | ------------------------------------ |
+| `default`, `gh_release`, `gh_release_rc`, `slim`               | C3, inherited from upstream          |
+| `sticky`, `gh_release_sticky`                                  | Seeed reTerminal Sticky              |
+| **`x4pro`, `gh_release_x4pro`**                                | **Xteink X4 Pro — the design floor** |
+| `papermono`, `papermono-gh_release`, `papermono-gh_release_rc` | M5Stack PaperMono                    |
 
-**It consumes a *fork* of the SDK** — `ma-r-s/freeink-sdk`, branch
+**It consumes a _fork_ of the SDK** — `ma-r-s/freeink-sdk`, branch
 `x4pro-measured-insets` — so a port here has two moving upstreams, not one.
 
 ⚠ **The `papermono` envs are present in `platformio.ini` and absent from
@@ -151,16 +151,16 @@ flash a C3 build onto an S3**. That is the sharpest available illustration of wh
 
 ### 2.4 The rest, by device
 
-| Project | Devices | Note |
-|---|---|---|
-| `uxjulia/CrossInk` | **X3, X4, Sticky only** | The major second-tier fork. **No PaperMono support.** Notable for having shipped **ESP-NOW straight from an Activity** with no SDK capability gate — the working precedent for bypassing the abstraction |
-| `mekhontsev/crosspoint-reader` + `crosspoint-plugins` + `pagewire` | **X4 Pro only** | MIT. Native C++ ELF plugin host loaded from SD against an ABI. Self-described experimental |
-| `MarsTechHAN/crosspoint-reader-mono` | PaperMono | True fork, ★1 |
-| `juicecultus/crosspoint-reader-papers3` | M5PaperS3 | Detached re-upload, ★67 |
-| `vjFaLk/esphome-xteink` | X4 Pro | Exposes the device to Home Assistant as an ESPHome component |
-| `thepropm/proink-os` | X4 Pro | From-scratch firmware on the FreeInk SDK |
-| `parsimo2010/xteink-ft8` | X4 Pro | FT8 amateur-radio display |
-| `MrStu82/crosspoint-llama-pro` | X4 Pro | Explicitly *"ESP32-S3, GT911 touch, dual warm/cold frontlight"* |
+| Project                                                            | Devices                 | Note                                                                                                                                                                                                     |
+| ------------------------------------------------------------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `uxjulia/CrossInk`                                                 | **X3, X4, Sticky only** | The major second-tier fork. **No PaperMono support.** Notable for having shipped **ESP-NOW straight from an Activity** with no SDK capability gate — the working precedent for bypassing the abstraction |
+| `mekhontsev/crosspoint-reader` + `crosspoint-plugins` + `pagewire` | **X4 Pro only**         | MIT. Native C++ ELF plugin host loaded from SD against an ABI. Self-described experimental                                                                                                               |
+| `MarsTechHAN/crosspoint-reader-mono`                               | PaperMono               | True fork, ★1                                                                                                                                                                                            |
+| `juicecultus/crosspoint-reader-papers3`                            | M5PaperS3               | Detached re-upload, ★67                                                                                                                                                                                  |
+| `vjFaLk/esphome-xteink`                                            | X4 Pro                  | Exposes the device to Home Assistant as an ESPHome component                                                                                                                                             |
+| `thepropm/proink-os`                                               | X4 Pro                  | From-scratch firmware on the FreeInk SDK                                                                                                                                                                 |
+| `parsimo2010/xteink-ft8`                                           | X4 Pro                  | FT8 amateur-radio display                                                                                                                                                                                |
+| `MrStu82/crosspoint-llama-pro`                                     | X4 Pro                  | Explicitly _"ESP32-S3, GT911 touch, dual warm/cold frontlight"_                                                                                                                                          |
 
 ⚠ **Do not measure this ecosystem from GitHub's `/forks` listing.** Of fourteen
 named, actively-discussed derivatives, **only five are GitHub forks**; the other
@@ -175,8 +175,8 @@ repository carry zero commits. **Enumerate by name.**
 metric.** Xteink revises hardware silently — the X3's controller changed from
 UC8253 to UC8279d around July 2026, and the X4 Pro ships three different
 controllers on identical wiring — and upstream carries the fixes. CrossPoint's own
-1.5 release notes say it directly: *"Other forks will need to pull the latest SDK
-to avoid **soft bricking locked units**."*
+1.5 release notes say it directly: _"Other forks will need to pull the latest SDK
+to avoid **soft bricking locked units**."_
 
 ---
 
@@ -252,7 +252,7 @@ NVS namespace hw_calib, key screenType (u8):
   3 / default / unset → SSD1677
 ```
 
-The factory writes this once. On every *other* device the SDK reads
+The factory writes this once. On every _other_ device the SDK reads
 `hw_calib/screenType` **for diagnostics only** and never decides on it, because a
 full-flash image taken from another unit overwrites it and can therefore name the
 wrong panel. On the X4C there is no live check to override it.
@@ -268,7 +268,7 @@ a SoC, a flash size and a firmware binary:
 - Probe the C3's secondary I²C bus (**SDA GPIO20 / SCL GPIO0**) for **`0x55`**
   (BQ27220 fuel gauge), **`0x68`** (DS-series RTC) and **`0x6B`** (QMI8658 IMU).
 - **Find them → X3. Find nothing → X4.** The X4 has no I²C peripherals at all, and
-  that absence *is* the discriminator.
+  that absence _is_ the discriminator.
 
 ⚠ **That probe must be compiled out on an S3.** On the C3, GPIO20 and GPIO0 are
 ordinary pins; on the **ESP32-S3** they are **USB D+ and a boot strap**. Running
@@ -277,16 +277,16 @@ the C3 fingerprint on an S3 would poke USB D+ and a strapping pin at boot.
 
 ### 3.6 Prior art elsewhere in this repository
 
-The pattern — *probe at boot, branch on capability rather than on a compile-time
-device identity* — recurs:
+The pattern — _probe at boot, branch on capability rather than on a compile-time
+device identity_ — recurs:
 
-| Device | Probe | Discriminates |
-|---|---|---|
-| Xteink X4 Pro / X4 / X3 | `VER`/`FLG` on the panel bus | SSD16xx vs UC8179 vs UC8279 |
-| Xteink X3 vs X4 | I²C addresses `0x55`/`0x68`/`0x6B` | which board |
-| [M5Stack PaperMono vs Lite](../m5stack/papermono/features/nfc.md) | write M5IOE1 `IO4`, then read ST25R3916 register `0x7F` expecting `0x05` | Pro vs Lite. ⚠ **M5GFX cannot make this distinction** — it masks NFC out of board detection, so both SKUs land on one enum |
-| [Cardputer ADV vs v1.x](../m5stack/cardputer-adv/README.md#board-autodetect) | drive G8/G9 as input-pulldown and read them | TCA8418 vs 74HC138 keyboard. ⚠ The test is only *"are there pull-ups"* — anything pulling those pins high on a v1.x makes M5GFX declare it an ADV and the keyboard stops working |
-| [Cap LoRa-1262 vs Cap LoRa868](../m5stack/cap-lora-1262/features/io-expander-and-rf-switch.md) | probe I²C `0x43` | which Cap is fitted |
+| Device                                                                                         | Probe                                                                    | Discriminates                                                                                                                                                                     |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Xteink X4 Pro / X4 / X3                                                                        | `VER`/`FLG` on the panel bus                                             | SSD16xx vs UC8179 vs UC8279                                                                                                                                                       |
+| Xteink X3 vs X4                                                                                | I²C addresses `0x55`/`0x68`/`0x6B`                                       | which board                                                                                                                                                                       |
+| [M5Stack PaperMono vs Lite](../m5stack/papermono/features/nfc.md)                              | write M5IOE1 `IO4`, then read ST25R3916 register `0x7F` expecting `0x05` | Pro vs Lite. ⚠ **M5GFX cannot make this distinction** — it masks NFC out of board detection, so both SKUs land on one enum                                                       |
+| [Cardputer ADV vs v1.x](../m5stack/cardputer-adv/README.md#board-autodetect)                   | drive G8/G9 as input-pulldown and read them                              | TCA8418 vs 74HC138 keyboard. ⚠ The test is only _"are there pull-ups"_ — anything pulling those pins high on a v1.x makes M5GFX declare it an ADV and the keyboard stops working |
+| [Cap LoRa-1262 vs Cap LoRa868](../m5stack/cap-lora-1262/features/io-expander-and-rf-switch.md) | probe I²C `0x43`                                                         | which Cap is fitted                                                                                                                                                               |
 
 The recurring lesson is in the two ⚠ rows: **a fingerprint that tests a proxy
 rather than the thing itself will eventually misfire.** The `VER`/`FLG` probe is
@@ -303,11 +303,11 @@ checklist to work through before proposing a board.
 
 From the FreeInk SDK record (`reported-working`, measured on real ports):
 
-| Port | Files touched | Lines |
-|---|---|---|
-| Xteink X4 Classic | 7 | +295 |
-| M5Stack PaperS3 | 10 | +397 |
-| OnePage (a new MCU) | 8 | +245 |
+| Port                | Files touched | Lines |
+| ------------------- | ------------- | ----- |
+| Xteink X4 Classic   | 7             | +295  |
+| M5Stack PaperS3     | 10            | +397  |
+| OnePage (a new MCU) | 8             | +245  |
 
 **A typical port is 7–10 files and 250–400 lines.** Order matters: the SDK port
 comes first, then the consuming firmware's build environment — CrossPoint's
@@ -319,19 +319,19 @@ noticing.
 
 ### 4.2 The hardware checklist
 
-| # | Requirement | Why | Consequence if absent |
-|---|---|---|---|
-| 1 | **An ESP32-C3 or ESP32-S3** | Those are what the SDK targets in practice | Anything else is a new MCU port (the `OnePage` port is the precedent that it is possible) |
-| 2 | **A supported panel controller** — SSD1677, UC8179, UC8253, UC8279, ED2208 or IT8951 | Drivers ship | A new driver, plus **waveform LUTs, which are the hard part** and are third-party derived work. See [`guides/hardware/e-paper-displays.md`](../../guides/hardware/e-paper-displays.md) |
-| 3 | **PSRAM, if you want the good rendering path** | Multi-buffer rendering, damage-window partial refresh and large book indices need it | On a C3 they are simply unavailable. **The C3 env sets CrossPoint's memory ceiling**, and OTA out-of-memory was *observed* on the X3 — CrossPoint stopped using GitHub releases because of it |
-| 4 | **A MISO line on the display bus**, if you want runtime controller detection | §3 | You inherit the X4 Classic's problem: a stored value is your only source of truth, and it can be wrong |
-| 5 | **An input path the SDK models** — an ADC ladder, discrete GPIOs, or touch | Input manager | CrossPlay's stated design floor is **"two side keys plus touch"**; firmware that works there is expected to degrade gracefully elsewhere |
-| 6 | **Storage** — SPI microSD, or 1-bit SDMMC | `FREEINK_SD_SDMMC` | ⚠ **1-bit SDMMC additionally needs `-DUSE_BLOCK_DEVICE_INTERFACE=1` in the *consumer* build.** A hand-rolled env that forgets it compiles and then fails to mount the card |
-| 7 | **A documented master peripheral rail**, asserted first at boot | e.g. the X4 Pro's **GPIO1**, driven HIGH before any other bring-up | Symptom: *"EPD BUSY never asserts, SD returns 0xFF"* |
-| 8 | **Known enable polarities** | The X4 Pro's touch (GPIO2) and SD (GPIO5) enables are **active-LOW**, the opposite of the usual convention | Driving them HIGH — the naive "enable" — leaves the touch controller silent and breaks every SD block read with error `0x107` |
-| 9 | **A battery power story** | latch, gauge or bare ADC | The X4's **GPIO13 gates the battery MOSFET**, and *"at least one hardware revision in the field does not self-latch"*. Always assert the latch |
-| 10 | **Bezel viewable insets** | Screens draw under the glass without them | The X4 Pro's are `{9,7,3,7}` |
-| 11 | **A flashing route that survives a USB lock** | §5 | Otherwise you cannot get your first image on |
+| #   | Requirement                                                                          | Why                                                                                                        | Consequence if absent                                                                                                                                                                         |
+| --- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **An ESP32-C3 or ESP32-S3**                                                          | Those are what the SDK targets in practice                                                                 | Anything else is a new MCU port (the `OnePage` port is the precedent that it is possible)                                                                                                     |
+| 2   | **A supported panel controller** — SSD1677, UC8179, UC8253, UC8279, ED2208 or IT8951 | Drivers ship                                                                                               | A new driver, plus **waveform LUTs, which are the hard part** and are third-party derived work. See [`guides/hardware/e-paper-displays.md`](../../guides/hardware/e-paper-displays.md)        |
+| 3   | **PSRAM, if you want the good rendering path**                                       | Multi-buffer rendering, damage-window partial refresh and large book indices need it                       | On a C3 they are simply unavailable. **The C3 env sets CrossPoint's memory ceiling**, and OTA out-of-memory was _observed_ on the X3 — CrossPoint stopped using GitHub releases because of it |
+| 4   | **A MISO line on the display bus**, if you want runtime controller detection         | §3                                                                                                         | You inherit the X4 Classic's problem: a stored value is your only source of truth, and it can be wrong                                                                                        |
+| 5   | **An input path the SDK models** — an ADC ladder, discrete GPIOs, or touch           | Input manager                                                                                              | CrossPlay's stated design floor is **"two side keys plus touch"**; firmware that works there is expected to degrade gracefully elsewhere                                                      |
+| 6   | **Storage** — SPI microSD, or 1-bit SDMMC                                            | `FREEINK_SD_SDMMC`                                                                                         | ⚠ **1-bit SDMMC additionally needs `-DUSE_BLOCK_DEVICE_INTERFACE=1` in the _consumer_ build.** A hand-rolled env that forgets it compiles and then fails to mount the card                   |
+| 7   | **A documented master peripheral rail**, asserted first at boot                      | e.g. the X4 Pro's **GPIO1**, driven HIGH before any other bring-up                                         | Symptom: _"EPD BUSY never asserts, SD returns 0xFF"_                                                                                                                                          |
+| 8   | **Known enable polarities**                                                          | The X4 Pro's touch (GPIO2) and SD (GPIO5) enables are **active-LOW**, the opposite of the usual convention | Driving them HIGH — the naive "enable" — leaves the touch controller silent and breaks every SD block read with error `0x107`                                                                 |
+| 9   | **A battery power story**                                                            | latch, gauge or bare ADC                                                                                   | The X4's **GPIO13 gates the battery MOSFET**, and _"at least one hardware revision in the field does not self-latch"_. Always assert the latch                                                |
+| 10  | **Bezel viewable insets**                                                            | Screens draw under the glass without them                                                                  | The X4 Pro's are `{9,7,3,7}`                                                                                                                                                                  |
+| 11  | **A flashing route that survives a USB lock**                                        | §5                                                                                                         | Otherwise you cannot get your first image on                                                                                                                                                  |
 
 ### 4.3 ⚠ The trap: GPIO numbers do not port within this family
 
@@ -344,7 +344,7 @@ Three worked examples from one family, all real:
   SoC and the same panel: DC 18 → **14**, RST 14 → **10**, BUSY 6 → **18**. SCLK,
   MOSI and CS are shared. Porting display code without changing those three
   produces a panel that resets and never develops an image.
-- **`GPIO0` on an X4 Pro is the Left button *and* the boot strap.** Powering on
+- **`GPIO0` on an X4 Pro is the Left button _and_ the boot strap.** Powering on
   with Left held enters download mode.
 
 ### 4.4 What a board profile actually declares
@@ -382,12 +382,12 @@ Firmware support is worthless if the device will not accept a flash. **Many
 Xteink units — X3, X4 and X4 Pro alike — ship from the factory with USB flashing
 disabled.** `esptool` cannot see them. The community calls these "USB-locked".
 
-| Path | What it does | Status |
-|---|---|---|
-| **CrossPointReader.com web flasher** | *"OTA Unlock usb locked stock devices by flashing CrossPoint and CrossInk"* | `reported-working` — 346 pts |
-| **SD-card update** | Drop `update.bin` on the SD root, hold **Power + Up** at boot; the **stock bootloader** picks it up. No cable, no unlock | `reported-working` — ⚠ its own author says *"that path relies on stock-bootloader behavior I don't control, so confirm the button combo for your unit first"* |
-| **Developer-unlocked units** | Xteink sells an explicitly unlocked variant | `reported-working` |
-| `OvermindDL1/xteink-unlocker` | Tauri/Rust desktop app implementing the unlock | not inspected in depth |
+| Path                                 | What it does                                                                                                             | Status                                                                                                                                                         |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **CrossPointReader.com web flasher** | _"OTA Unlock usb locked stock devices by flashing CrossPoint and CrossInk"_                                              | `reported-working` — 346 pts                                                                                                                                   |
+| **SD-card update**                   | Drop `update.bin` on the SD root, hold **Power + Up** at boot; the **stock bootloader** picks it up. No cable, no unlock | `reported-working` — ⚠ its own author says _"that path relies on stock-bootloader behavior I don't control, so confirm the button combo for your unit first"_ |
+| **Developer-unlocked units**         | Xteink sells an explicitly unlocked variant                                                                              | `reported-working`                                                                                                                                             |
+| `OvermindDL1/xteink-unlocker`        | Tauri/Rust desktop app implementing the unlock                                                                           | not inspected in depth                                                                                                                                         |
 
 ⚠ **Lock state is not predictable from the sales channel.** One owner who bought
 three units reported an Amazon X3 unlocked, an official-store X3 **locked**, and an
@@ -404,18 +404,18 @@ Per-device detail: [X4 Pro development](x4-pro/development.md) ·
 
 ## 6. Where the hardware and software trees meet
 
-| From here | To there |
-|---|---|
-| [X3](x3/README.md) · [X4](x4/README.md) · [X4 Pro](x4-pro/README.md) · [X4 Classic](x4-classic/README.md) | [CrossPoint Reader](../../software/applications/crosspoint-reader/README.md) — build envs and device support |
-| Board profiles, panel drivers, capability gates | [FreeInk SDK](../../software/frameworks/freeink-sdk/README.md) |
-| X4 Pro as the design floor; the OTA C3/S3 hazard | [CrossPlay](../../software/applications/crossplay/README.md) |
-| Which derivative is a real fork, and what "behind" costs | [Fork network](../../software/ecosystems/crosspoint-freeink/fork-network.md) |
-| Can a plugin reach a bus? (**No** — 81-symbol allow-list, link fails) | [CrossPoint plugin systems](../../software/applications/crosspoint-reader/plugins/README.md) |
-| Adding radios to this class of firmware | [Radios on the PaperMono](../../software/ecosystems/crosspoint-freeink/radios-on-papermono.md) · [the capability guide](../../guides/hardware/adding-lora-nfc-and-sidelight-to-eink-firmware.md) |
-| Running the firmware with no hardware at all | [Simulator build notes](../../software/tooling/crosspoint-simulator-build-notes.md) — ✅ `executed-success` on NixOS |
-| Content pipeline | [Calibre](../../software/tooling/calibre/README.md) |
-| Why the SoC choice constrains all of this | [SoC choice for battery e-ink devices](../../guides/hardware/soc-choice-for-battery-eink-devices.md) |
-| Where these boards sit in the market | [Handheld and e-ink device landscape, 2026-09](../../guides/markets/handheld-and-eink-device-landscape-2026-09.md) |
+| From here                                                                                                 | To there                                                                                                                                                                                         |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [X3](x3/README.md) · [X4](x4/README.md) · [X4 Pro](x4-pro/README.md) · [X4 Classic](x4-classic/README.md) | [CrossPoint Reader](../../software/applications/crosspoint-reader/README.md) — build envs and device support                                                                                     |
+| Board profiles, panel drivers, capability gates                                                           | [FreeInk SDK](../../software/frameworks/freeink-sdk/README.md)                                                                                                                                   |
+| X4 Pro as the design floor; the OTA C3/S3 hazard                                                          | [CrossPlay](../../software/applications/crossplay/README.md)                                                                                                                                     |
+| Which derivative is a real fork, and what "behind" costs                                                  | [Fork network](../../software/ecosystems/crosspoint-freeink/fork-network.md)                                                                                                                     |
+| Can a plugin reach a bus? (**No** — 81-symbol allow-list, link fails)                                     | [CrossPoint plugin systems](../../software/applications/crosspoint-reader/plugins/README.md)                                                                                                     |
+| Adding radios to this class of firmware                                                                   | [Radios on the PaperMono](../../software/ecosystems/crosspoint-freeink/radios-on-papermono.md) · [the capability guide](../../guides/hardware/adding-lora-nfc-and-sidelight-to-eink-firmware.md) |
+| Running the firmware with no hardware at all                                                              | [Simulator build notes](../../software/tooling/crosspoint-simulator-build-notes.md) — ✅ `executed-success` on NixOS                                                                             |
+| Content pipeline                                                                                          | [Calibre](../../software/tooling/calibre/README.md)                                                                                                                                              |
+| Why the SoC choice constrains all of this                                                                 | [SoC choice for battery e-ink devices](../../guides/hardware/soc-choice-for-battery-eink-devices.md)                                                                                             |
+| Where these boards sit in the market                                                                      | [Handheld and e-ink device landscape, 2026-09](../../guides/markets/handheld-and-eink-device-landscape-2026-09.md)                                                                               |
 
 ---
 
@@ -430,7 +430,7 @@ Per-device detail: [X4 Pro development](x4-pro/development.md) ·
 - **The FreeInk SDK declares `ImuType::None` for the PaperMono** despite a BMI270
   being fitted and wired. Deliberate or unported: **not established**.
 - **What the UC8253 answers to `0x70`** is not established, and the UC8279d X3
-  variant *"has never been on a bench"* — the SDK's own words.
+  variant _"has never been on a bench"_ — the SDK's own words.
 - **The X3's RTC is unresolved**: the SDK drives a DS3231, the English teardown
   captions "DS1307", the Chinese BOM says only "DS-series". All at `0x68`.
 - **The X4 Classic's `GPIO4` role is unknown** — an input, but not

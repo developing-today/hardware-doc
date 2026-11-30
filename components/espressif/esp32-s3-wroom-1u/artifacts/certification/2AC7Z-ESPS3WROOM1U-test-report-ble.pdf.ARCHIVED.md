@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `components/espressif/esp32-s3-wroom-1u/artifacts/certification/2AC7Z-ESPS3WROOM1U-test-report-ble.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/components/espressif/esp32-s3-wroom-1u/artifacts/certification/2AC7Z-ESPS3WROOM1U-test-report-ble.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 4,904,214 B (4.68 MiB) |
-| SHA-256 | `3233ed28800117010d620df1d917bf8f53ff54dc16ddcdba243a7d8a30c0ff2f` |
-| FCC ID | **`2AC7Z-ESPS3WROOM1U`** |
-| Exhibit type | **Test Report** |
-| Exhibit title, as filed | Test report BLE |
-| FCC document id | 5786846 |
-| Upstream publication date | 2022-03-31 |
-| Grant date | 2022-03-31 |
-| Equipment class | 2.4GHz Wi-Fi & BT IoT Module, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | ESPRESSIF SYSTEMS (SHANGHAI) CO., LTD 🇨🇳 |
-| Test firm | Sporton International Inc. (Kunshan) |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `components/espressif/esp32-s3-wroom-1u/artifacts/certification/2AC7Z-ESPS3WROOM1U-test-report-ble.pdf`                                                                  |
+| Archived to               | `/home/user/repo-archive/hardware-doc/components/espressif/esp32-s3-wroom-1u/artifacts/certification/2AC7Z-ESPS3WROOM1U-test-report-ble.pdf`                             |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 4,904,214 B (4.68 MiB)                                                                                                                                                   |
+| SHA-256                   | `3233ed28800117010d620df1d917bf8f53ff54dc16ddcdba243a7d8a30c0ff2f`                                                                                                       |
+| FCC ID                    | **`2AC7Z-ESPS3WROOM1U`**                                                                                                                                                 |
+| Exhibit type              | **Test Report**                                                                                                                                                          |
+| Exhibit title, as filed   | Test report BLE                                                                                                                                                          |
+| FCC document id           | 5786846                                                                                                                                                                  |
+| Upstream publication date | 2022-03-31                                                                                                                                                               |
+| Grant date                | 2022-03-31                                                                                                                                                               |
+| Equipment class           | 2.4GHz Wi-Fi & BT IoT Module, 2402-2480 MHz, 2412-2462 MHz                                                                                                               |
+| Applicant                 | ESPRESSIF SYSTEMS (SHANGHAI) CO., LTD 🇨🇳                                                                                                                                 |
+| Test firm                 | Sporton International Inc. (Kunshan)                                                                                                                                     |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

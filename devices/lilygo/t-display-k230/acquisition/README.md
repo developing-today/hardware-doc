@@ -104,27 +104,27 @@ its `file` field, compare against the recorded value, and confirm the first thre
 
 ## 6. Reacquisition status summary
 
-| Class | Status |
-|---|---|
-| Canaan documentation | **automatic** — pinned commit + a second host |
-| Canaan EDA set | **automatic** — enumerated, two URLs each |
-| LilyGO repositories | **automatic** — pinned commits |
-| Companion firmware binaries | **automatic** — pinned raw URLs; **SHA-256 unknown** (enumerated from the tree API, not downloaded) |
-| Product/wiki images | **automatic**, retained |
-| Cased Version images | **automatic**, enumerated but not fetched |
-| `image/pins_annotated.png` | **automatic**, not fetched |
-| **A LilyGO schematic** | **lost** — never published ([`GC-5`](../gaps-and-conflicts.md)) |
-| **`K230_PINOUT_V1.0_20230524`** | **lost** — cited by Canaan’s datasheet, absent from the repository |
-| **A factory system image** | **does not exist** — LilyGO publishes none |
+| Class                           | Status                                                                                              |
+| ------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Canaan documentation            | **automatic** — pinned commit + a second host                                                       |
+| Canaan EDA set                  | **automatic** — enumerated, two URLs each                                                           |
+| LilyGO repositories             | **automatic** — pinned commits                                                                      |
+| Companion firmware binaries     | **automatic** — pinned raw URLs; **SHA-256 unknown** (enumerated from the tree API, not downloaded) |
+| Product/wiki images             | **automatic**, retained                                                                             |
+| Cased Version images            | **automatic**, enumerated but not fetched                                                           |
+| `image/pins_annotated.png`      | **automatic**, not fetched                                                                          |
+| **A LilyGO schematic**          | **lost** — never published ([`GC-5`](../gaps-and-conflicts.md))                                     |
+| **`K230_PINOUT_V1.0_20230524`** | **lost** — cited by Canaan’s datasheet, absent from the repository                                  |
+| **A factory system image**      | **does not exist** — LilyGO publishes none                                                          |
 
 ## 7. Licence and decisions report
 
-| Group | Items | Recommendation |
-|---|---|---|
-| **Known permissive** | `kendryte/k230_linux_sdk`, `k230_sdk`, `k230_docs` repositories — BSD-2-Clause | Safe to reference and to build from |
-| **Conflicting / strict** | The Canaan **documents**, which carry “shall not disseminate … in any form” inside a BSD-2-Clause repository | 7 files retained **unstaged**. User decision needed: stage, move to local cache, or keep metadata only. |
-| **Unknown terms** | **Every LilyGO repository** (no LICENSE file), the prebuilt nRF52840 firmware and bootloader, and all 14 product/wiki images | Repositories and firmware kept `reference-only`; images retained **unstaged**. User decision needed on the images. |
-| **Large paths** | LilyGO BSP ~110 MB (+ ~100 MB SDK submodule); `T-Display-K230_canmv_rt` **745 MB**; Canaan EDA set ~19 MB | All `reference-only`. None downloaded into the repository. |
-| **Opaque binaries** | `k230_nrf52840_at_*.uf2`, `k230_nrf52840_bootloader_*.hex` | Not downloaded. Byte sizes recorded; SHA-256 unknown and recorded as unknown. |
+| Group                    | Items                                                                                                                        | Recommendation                                                                                                     |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Known permissive**     | `kendryte/k230_linux_sdk`, `k230_sdk`, `k230_docs` repositories — BSD-2-Clause                                               | Safe to reference and to build from                                                                                |
+| **Conflicting / strict** | The Canaan **documents**, which carry “shall not disseminate … in any form” inside a BSD-2-Clause repository                 | 7 files retained **unstaged**. User decision needed: stage, move to local cache, or keep metadata only.            |
+| **Unknown terms**        | **Every LilyGO repository** (no LICENSE file), the prebuilt nRF52840 firmware and bootloader, and all 14 product/wiki images | Repositories and firmware kept `reference-only`; images retained **unstaged**. User decision needed on the images. |
+| **Large paths**          | LilyGO BSP ~110 MB (+ ~100 MB SDK submodule); `T-Display-K230_canmv_rt` **745 MB**; Canaan EDA set ~19 MB                    | All `reference-only`. None downloaded into the repository.                                                         |
+| **Opaque binaries**      | `k230_nrf52840_at_*.uf2`, `k230_nrf52840_bootloader_*.hex`                                                                   | Not downloaded. Byte sizes recorded; SHA-256 unknown and recorded as unknown.                                      |
 
 **Nothing has been staged or committed by this session.**

@@ -3,14 +3,14 @@
 > Six-axis accelerometer + gyroscope. Powers the advertised **motion-based page
 > turning**. 2026-09-04.
 
-| Property | Value |
-|---|---|
-| Part | **QMI8658** — [`qst/qmi8658a`](../../../../components/qst/qmi8658a/README.md) |
-| Address | **0x6B**, alternate **0x6A** |
-| Bus | I²C SDA **20** / SCL **0** @ 400 kHz |
-| `WHO_AM_I` | register `0x00` == **`0x05`** |
-| Interrupt line | **none** — polled |
-| SDK type | `ImuType::Qmi8658` |
+| Property       | Value                                                                         |
+| -------------- | ----------------------------------------------------------------------------- |
+| Part           | **QMI8658** — [`qst/qmi8658a`](../../../../components/qst/qmi8658a/README.md) |
+| Address        | **0x6B**, alternate **0x6A**                                                  |
+| Bus            | I²C SDA **20** / SCL **0** @ 400 kHz                                          |
+| `WHO_AM_I`     | register `0x00` == **`0x05`**                                                 |
+| Interrupt line | **none** — polled                                                             |
+| SDK type       | `ImuType::Qmi8658`                                                            |
 
 ## Corroboration
 
@@ -19,15 +19,15 @@ Three independent sources agree:
 1. **[SDK]** `BoardConfig.h:915` — `ImuType::Qmi8658`, address 0x6B
 2. **[SDK]** `XteinkDetect.cpp` — used as an X3-detection fingerprint, checking
    `WHO_AM_I == 0x05`
-3. **[CN]** `sunwoods/Xteink-X3` BOM — *"QMI8658 姿态传感器"* (attitude sensor)
+3. **[CN]** `sunwoods/Xteink-X3` BOM — _"QMI8658 姿态传感器"_ (attitude sensor)
 
 This is one of the few parts in the whole family confirmed by both firmware and a
 physical teardown.
 
 ## What it is used for
 
-The vendor's X3 launch announcement lists *"Built-in **gyroscope** for
-motion-based page turning"* — [r/xteinkereader `1pi6ezd`](https://old.reddit.com/r/xteinkereader/comments/1pi6ezd/),
+The vendor's X3 launch announcement lists _"Built-in **gyroscope** for
+motion-based page turning"_ — [r/xteinkereader `1pi6ezd`](https://old.reddit.com/r/xteinkereader/comments/1pi6ezd/),
 2025-12-09. That is a stock-firmware feature.
 
 Whether any community firmware implements it was **not established**.

@@ -30,7 +30,7 @@ Pitfall: it is a **submodule**, not a package. Consumers must also define
 
 ### 2. Best minimal consumer — [`Free-Ink/freeink-reader`](https://github.com/Free-Ink/freeink-reader)
 
-MIT · *"Minimal e-reader using the FreeInk SDK"* · last push 2026-07-08.
+MIT · _"Minimal e-reader using the FreeInk SDK"_ · last push 2026-07-08.
 
 The smallest thing that is a real application. Use it to see the SDK's
 initialisation contract without CrossPoint's 3,000-commit surface area.
@@ -41,7 +41,7 @@ claim is made.
 ### 3. Best integrated application — [`crosspoint-reader/crosspoint-reader`](https://github.com/crosspoint-reader/crosspoint-reader)
 
 MIT · the reference implementation · `ROADMAP.md:40` lists X4 Pro among
-*"ESP32-S3 class hardware"* targets.
+_"ESP32-S3 class hardware"_ targets.
 
 Exercises every fitted capability in one program. Its **1.5 release notes** are
 also the best statement of the ecosystem's brick risks.
@@ -57,8 +57,8 @@ here, where no hardware was available.
 
 ### 5. Best X4 Pro-specific work — [`goodyttoor/inkback-freeink-sdk`](https://github.com/goodyttoor/inkback-freeink-sdk)
 
-MIT · *"InkMotion (PSRAM multi-buffer, damage windows, ghost budget) and **X4 Pro
-display work**"* · push 2026-08-18.
+MIT · _"InkMotion (PSRAM multi-buffer, damage windows, ghost budget) and **X4 Pro
+display work**"_ · push 2026-08-18.
 
 The only project found that targets what actually distinguishes this device from
 the C3 models: **8 MB PSRAM**. Multi-buffering, damage windows and ghost budgeting
@@ -83,50 +83,50 @@ only a reader.
 
 ### 8. From-scratch alternative — [`thepropm/proink-os`](https://github.com/thepropm/proink-os)
 
-*"a from-scratch e-reader firmware for the Xteink X4 Pro, built on the FreeInk
-SDK"* · push **2026-09-04** — the most recently active X4 Pro-specific project.
+_"a from-scratch e-reader firmware for the Xteink X4 Pro, built on the FreeInk
+SDK"_ · push **2026-09-04** — the most recently active X4 Pro-specific project.
 
 Also relevant: [`MrStu82/crosspoint-llama-pro`](https://github.com/MrStu82/crosspoint-llama-pro),
 whose description independently corroborates the hardware profile —
-*"ESP32-S3, GT911 touch, dual warm/cold frontlight"*.
+_"ESP32-S3, GT911 touch, dual warm/cold frontlight"_.
 
 ### 9. **Negative example** — [`togotago/xteink-x4-escape`](https://github.com/togotago/xteink-x4-escape)
 
-MIT · *"Escape recipe for Xteink X4 e-readers stuck on CrossPoint Reader 1.2.0
-with OTA failing at `esp_ota_end()`"*.
+MIT · _"Escape recipe for Xteink X4 e-readers stuck on CrossPoint Reader 1.2.0
+with OTA failing at `esp_ota_end()`"_.
 
 **A named, reproducible brick and its cure.** For the X4, not the Pro — but the
 OTA path is shared, and it is the only documented recovery recipe in the ecosystem.
 
 ### 10. **Negative example** — [`lvturner/x4-dual-boot`](https://github.com/lvturner/x4-dual-boot)
 
-*"MicroSlate + CrossInk dual-boot for a **USB-locked** Xteink X4 (SD-card
-install)"*.
+_"MicroSlate + CrossInk dual-boot for a **USB-locked** Xteink X4 (SD-card
+install)"_.
 
 Documents working around the factory USB lock — the constraint that shapes every
 first-time flashing experience in this family.
 
 ### 11. Backup tooling — [`HomeAssistantPi/xteink-backup-utility`](https://github.com/HomeAssistantPi/xteink-backup-utility)
 
-MIT · *"Flash and Storage Utility for XTEINK / ESP32-S3. **Built for my XTEINK 4
-PRO**."* — the only X4 Pro-specific flash tool located. **Not inspected in depth.**
+MIT · _"Flash and Storage Utility for XTEINK / ESP32-S3. **Built for my XTEINK 4
+PRO**."_ — the only X4 Pro-specific flash tool located. **Not inspected in depth.**
 
 ## Feature coverage of the portfolio
 
-| Capability | Covered by | Gap |
-|---|---|---|
-| Display + 3-controller detect | 1, 3, 5 | — |
-| GT911 touch + Home key | 1, 3, 4 | — |
-| Frontlight warm/cool | 1, 3 | — |
-| Buttons | 1, 3 | — |
-| SDMMC | 1, 3 | — |
-| CW2017 battery | 1, 3 | — |
-| BM8563 RTC | 1, 3 | — |
-| Wi-Fi / BLE | 3, 7 | — |
-| **PSRAM multi-buffering** | **5 only** | — |
-| **USB-MSC** | **none** | **Uncovered.** In stock firmware, not ported to the SDK |
-| Deep-sleep power | 1 (implemented, unmeasured) | **No power figure exists** |
-| Flash / recovery | 9, 10, 11 | — |
+| Capability                    | Covered by                  | Gap                                                     |
+| ----------------------------- | --------------------------- | ------------------------------------------------------- |
+| Display + 3-controller detect | 1, 3, 5                     | —                                                       |
+| GT911 touch + Home key        | 1, 3, 4                     | —                                                       |
+| Frontlight warm/cool          | 1, 3                        | —                                                       |
+| Buttons                       | 1, 3                        | —                                                       |
+| SDMMC                         | 1, 3                        | —                                                       |
+| CW2017 battery                | 1, 3                        | —                                                       |
+| BM8563 RTC                    | 1, 3                        | —                                                       |
+| Wi-Fi / BLE                   | 3, 7                        | —                                                       |
+| **PSRAM multi-buffering**     | **5 only**                  | —                                                       |
+| **USB-MSC**                   | **none**                    | **Uncovered.** In stock firmware, not ported to the SDK |
+| Deep-sleep power              | 1 (implemented, unmeasured) | **No power figure exists**                              |
+| Flash / recovery              | 9, 10, 11                   | —                                                       |
 
 **Two genuine gaps: USB-MSC has no example anywhere, and no example demonstrates
 or measures sleep power.**

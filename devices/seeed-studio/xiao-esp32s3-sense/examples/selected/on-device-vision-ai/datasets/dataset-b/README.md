@@ -25,18 +25,16 @@ If you bake in the weights.h file training will resume from the same point. If y
   #include "myWeights.h"
 #endif
 ```
-.
-
 
 .
 
-
 .
 
-
+.
 
 ### Training log from the serial monitor
-This is the entire serial monitor output using my webSerial page at  https://hpssjellis.github.io/webserial-print/index.html  since the arduino IDE or putty.exe do not easilly allow serial file output with timestamps.
+
+This is the entire serial monitor output using my webSerial page at https://hpssjellis.github.io/webserial-print/index.html since the arduino IDE or putty.exe do not easilly allow serial file output with timestamps.
 
 ```
 --- Connected @ 115200 baud: 3/31/2026, 10:23:53 AM ---

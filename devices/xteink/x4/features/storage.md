@@ -2,12 +2,12 @@
 
 > SPI, **sharing the display bus**. No power enable. 2026-09-04.
 
-| Signal | GPIO | Note |
-|---|---:|---|
-| SCLK | **8** | **shared with the EPD** |
-| MOSI | **10** | **shared with the EPD** |
-| MISO | **7** | SD-only |
-| CS | **12** | |
+| Signal      |     GPIO | Note                                |
+| ----------- | -------: | ----------------------------------- |
+| SCLK        |    **8** | **shared with the EPD**             |
+| MOSI        |   **10** | **shared with the EPD**             |
+| MISO        |    **7** | SD-only                             |
+| CS          |   **12** |                                     |
 | powerEnable | **none** | **The card cannot be powered down** |
 
 `separateSpi = false`; `spiHz = 0` → SD manager default (40 MHz). Driver: SdFat.
@@ -22,9 +22,9 @@
    gates its card on GPIO13, the X4 has no SD enable. The card stays powered.
 
 That last point is a real battery consideration and the X3's profile calls it out
-explicitly for its own board: *"Without declaring it, `powerDownRailsForSleep()`
+explicitly for its own board: _"Without declaring it, `powerDownRailsForSleep()`
 has no X3 SD enable to cut, so the card stays powered through sleep → battery
-drain."* **On the X4 there is nothing to declare** — the drain is structural.
+drain."_ **On the X4 there is nothing to declare** — the drain is structural.
 
 ## Contrast with the S3 devices
 

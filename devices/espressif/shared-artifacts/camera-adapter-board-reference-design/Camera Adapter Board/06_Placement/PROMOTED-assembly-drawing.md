@@ -3,25 +3,25 @@
 This file was **moved up** within this repository on **2026-08-24**. It was not archived and not
 deleted; it is still here, one directory tree higher and under a discoverable name.
 
-| Field | Value |
-|---|---|
-| Original relative path | `devices/espressif/shared-artifacts/camera-adapter-board-reference-design/Camera Adapter Board/06_Placement/Assemble_ESP32-P4_FUNCTION_EV_BOARD_MIPI_Sub_V1_20240529.pdf` |
-| Moved to | `devices/espressif/shared-artifacts/camera-subboard-assembly-drawing.pdf` |
-| Relative link | [`../../../camera-subboard-assembly-drawing.pdf`](../../../camera-subboard-assembly-drawing.pdf) |
-| What it is | The **assembly drawing** for the ESP32-P4 Function EV Board **MIPI camera adapter sub-board** — component outlines, reference designators and orientation marks for top and bottom, as used by the assembly house |
-| SHA-256 | `c527fae12051dadcfa7aefd35bbabd668302e7e262dd30712c389c68d1e46376` |
-| Size | **20,334 bytes** |
-| Version | **V1** of the assembly drawing, for board revision **V1.1** |
-| Release / build date | **2024-05-29** (filename); ZIP member mtime `2024-06-04 23:05` |
-| Author / vendor | Espressif Systems |
-| License | **None stated.** Redistribution status `unknown` |
-| Upstream repo / commit | Not applicable — published only inside a ZIP on `dl.espressif.com` |
+| Field                  | Value                                                                                                                                                                                                             |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original relative path | `devices/espressif/shared-artifacts/camera-adapter-board-reference-design/Camera Adapter Board/06_Placement/Assemble_ESP32-P4_FUNCTION_EV_BOARD_MIPI_Sub_V1_20240529.pdf`                                         |
+| Moved to               | `devices/espressif/shared-artifacts/camera-subboard-assembly-drawing.pdf`                                                                                                                                         |
+| Relative link          | [`../../../camera-subboard-assembly-drawing.pdf`](../../../camera-subboard-assembly-drawing.pdf)                                                                                                                  |
+| What it is             | The **assembly drawing** for the ESP32-P4 Function EV Board **MIPI camera adapter sub-board** — component outlines, reference designators and orientation marks for top and bottom, as used by the assembly house |
+| SHA-256                | `c527fae12051dadcfa7aefd35bbabd668302e7e262dd30712c389c68d1e46376`                                                                                                                                                |
+| Size                   | **20,334 bytes**                                                                                                                                                                                                  |
+| Version                | **V1** of the assembly drawing, for board revision **V1.1**                                                                                                                                                       |
+| Release / build date   | **2024-05-29** (filename); ZIP member mtime `2024-06-04 23:05`                                                                                                                                                    |
+| Author / vendor        | Espressif Systems                                                                                                                                                                                                 |
+| License                | **None stated.** Redistribution status `unknown`                                                                                                                                                                  |
+| Upstream repo / commit | Not applicable — published only inside a ZIP on `dl.espressif.com`                                                                                                                                                |
 
 ## Why it was promoted
 
 **Espressif does not publish this file standalone.** The sub-board schematic and PCB-layout PDFs
 have their own `dl.espressif.com/dl/schematics/…` URLs and are already mirrored at the top of
-`shared-artifacts/`. The assembly drawing has no such URL — it exists *only* inside
+`shared-artifacts/`. The assembly drawing has no such URL — it exists _only_ inside
 `camera-adapter-board-reference-design.zip`. Left here it was effectively invisible: five
 directory levels deep, inside a tree that had never been extracted until 2026-08-24.
 

@@ -11,13 +11,13 @@
 
 ## What is new since 2026-09-01
 
-| Repository | Lang | Licence | Created | Pushed | What |
-|---|---|---|---|---|---|
-| **[`ciniml/paper_name_plate`](https://github.com/ciniml/paper_name_plate)** | **Rust** | none | 2026-09-05 | 2026-09-06 | **Bare-metal `no_std` firmware with a full NFC stack** |
-| [`canardleteer/papermono-rs`](https://github.com/canardleteer/papermono-rs) | **Rust** | MIT | 2026-09-01 | 2026-09-06 | Embedded Rust workspace — `crates/`, `firmware/`, `host/`, `xtask/` |
-| [`CitizenRacer/M5PaperMonoLite`](https://github.com/CitizenRacer/M5PaperMonoLite) | C++ | MIT | 2026-09-04 | 2026-09-04 | ESPHome support — **targets the Lite**, self-described *"I have no idea what I'm doing"* |
-| [`atreyap31-cell/mono-note-mini`](https://github.com/atreyap31-cell/mono-note-mini) | C | none | 2026-08-24 | 2026-09-06 | Voice-only note companion; ships a case, emulator and server |
-| [`hectorzin/M5PaperMono-HomeAssistant-ESPHome`](https://github.com/hectorzin/M5PaperMono-HomeAssistant-ESPHome) | C | none | 2026-08-27 | **2026-09-07** | In the earlier catalogue; **still actively pushed** |
+| Repository                                                                                                      | Lang     | Licence | Created    | Pushed         | What                                                                                     |
+| --------------------------------------------------------------------------------------------------------------- | -------- | ------- | ---------- | -------------- | ---------------------------------------------------------------------------------------- |
+| **[`ciniml/paper_name_plate`](https://github.com/ciniml/paper_name_plate)**                                     | **Rust** | none    | 2026-09-05 | 2026-09-06     | **Bare-metal `no_std` firmware with a full NFC stack**                                   |
+| [`canardleteer/papermono-rs`](https://github.com/canardleteer/papermono-rs)                                     | **Rust** | MIT     | 2026-09-01 | 2026-09-06     | Embedded Rust workspace — `crates/`, `firmware/`, `host/`, `xtask/`                      |
+| [`CitizenRacer/M5PaperMonoLite`](https://github.com/CitizenRacer/M5PaperMonoLite)                               | C++      | MIT     | 2026-09-04 | 2026-09-04     | ESPHome support — **targets the Lite**, self-described _"I have no idea what I'm doing"_ |
+| [`atreyap31-cell/mono-note-mini`](https://github.com/atreyap31-cell/mono-note-mini)                             | C        | none    | 2026-08-24 | 2026-09-06     | Voice-only note companion; ships a case, emulator and server                             |
+| [`hectorzin/M5PaperMono-HomeAssistant-ESPHome`](https://github.com/hectorzin/M5PaperMono-HomeAssistant-ESPHome) | C        | none    | 2026-08-27 | **2026-09-07** | In the earlier catalogue; **still actively pushed**                                      |
 
 **Rust is the notable shift.** The 2026-09-01 catalogue was entirely C/C++ plus a
 few TypeScript host tools. Two independent embedded-Rust efforts appeared within
@@ -47,8 +47,8 @@ Toolchain: `espup`/`esp` Xtensa channel, `xtensa-esp32s3-none-elf`, **esp-hal
 choice, with a stated intent to reconsider when NFC/touch/button events need it.
 
 Its `DESIGN.md` explains why it writes its own drivers rather than using existing
-crates: *"4-gray, OTP waveforms, reset via IOE1 — existing crates do not
-anticipate the 800×480 4-gray + external-reset combination."*
+crates: _"4-gray, OTP waveforms, reset via IOE1 — existing crates do not
+anticipate the 800×480 4-gray + external-reset combination."_
 
 > ⚠ **No `LICENSE` file.** All-rights-reserved by default. Read it for technique;
 > do not copy code without asking.
@@ -59,32 +59,32 @@ anticipate the 800×480 4-gray + external-reset combination."*
 agrees with the PaperMono device record on essentially every contested point.
 That is unusually strong corroboration — two independent derivations converging.
 
-| Finding | This knowledge base | `paper_name_plate` `DESIGN.md` |
-|---|---|---|
-| **`PYGn` is 1-based** | recorded, with the `M5IOE1_PIN_3 = 2` off-by-one warning | *"P1..P8 → L register bit0..7, P9..P14 → H register bit0..5 (**docs' `PYGn` = 1-based**)"* |
-| **Frontlight is M5PM1 GPIO3** | recorded; an earlier pass wrongly called the vendor page defective | *"Frontlight: **GPIO3** … FUNC0 → `11` (PWM0), `PWM_FREQ = 5000 Hz`"* |
-| **EPD reset = M5IOE1 IO5** | recorded | *"RST = M5IOE1 **IO5 (0-based index 4)**"* — states the off-by-one explicitly |
-| **NFC enable = M5IOE1 IO4** | identified as **missing from the FreeInk SDK** | *"NFC … power enable via **M5IOE1 IO4**"* |
-| **LoRa reset = IO10, ant switch = IO2** | identified as missing from the SDK | *"**IO10 = LoRa RST, IO2 = LoRa ANT SW**"* |
-| **LoRa SPI pins** | MOSI 38 / MISO 40 / CLK 39 / NSS 41, BUSY 21, IRQ 5 | identical |
-| **IP2315 bus hazard** | recorded from the vendor warning | *"IP2315 (0x75). **Do not keep it on the bus for long** (doc warning). Don't touch it."* |
-| **SSD1677 4-gray via OTP** | `0x1A=0x5A` + `0x22=0xD7` | identical |
-| **Deep-sleep recovery** | — | *"**hardware reset (IOE1 IO5) is required** to wake"* — new |
-| **Bus speeds** | 100 kHz for PM1/IOE1 | *"PM1/IOE1 default 100 kHz (400 selectable); **touch/NFC at 400 kHz**"* — new |
+| Finding                                 | This knowledge base                                                | `paper_name_plate` `DESIGN.md`                                                             |
+| --------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| **`PYGn` is 1-based**                   | recorded, with the `M5IOE1_PIN_3 = 2` off-by-one warning           | _"P1..P8 → L register bit0..7, P9..P14 → H register bit0..5 (**docs' `PYGn` = 1-based**)"_ |
+| **Frontlight is M5PM1 GPIO3**           | recorded; an earlier pass wrongly called the vendor page defective | _"Frontlight: **GPIO3** … FUNC0 → `11` (PWM0), `PWM_FREQ = 5000 Hz`"_                      |
+| **EPD reset = M5IOE1 IO5**              | recorded                                                           | _"RST = M5IOE1 **IO5 (0-based index 4)**"_ — states the off-by-one explicitly              |
+| **NFC enable = M5IOE1 IO4**             | identified as **missing from the FreeInk SDK**                     | _"NFC … power enable via **M5IOE1 IO4**"_                                                  |
+| **LoRa reset = IO10, ant switch = IO2** | identified as missing from the SDK                                 | _"**IO10 = LoRa RST, IO2 = LoRa ANT SW**"_                                                 |
+| **LoRa SPI pins**                       | MOSI 38 / MISO 40 / CLK 39 / NSS 41, BUSY 21, IRQ 5                | identical                                                                                  |
+| **IP2315 bus hazard**                   | recorded from the vendor warning                                   | _"IP2315 (0x75). **Do not keep it on the bus for long** (doc warning). Don't touch it."_   |
+| **SSD1677 4-gray via OTP**              | `0x1A=0x5A` + `0x22=0xD7`                                          | identical                                                                                  |
+| **Deep-sleep recovery**                 | —                                                                  | _"**hardware reset (IOE1 IO5) is required** to wake"_ — new                                |
+| **Bus speeds**                          | 100 kHz for PM1/IOE1                                               | _"PM1/IOE1 default 100 kHz (400 selectable); **touch/NFC at 400 kHz**"_ — new              |
 
 **On the 20 vs 40 MHz panel-clock conflict** this record has tracked: `DESIGN.md`
-says *"reference implementations are 20–40 MHz"* — acknowledging both without
+says _"reference implementations are 20–40 MHz"_ — acknowledging both without
 resolving it. So the conflict is real and visible to third parties, not an
 artifact of this project's reading.
 
 ## New findings from it
 
 **M5GFX's waveform LUTs are FreeBSD-licensed and reusable.** `DESIGN.md` states
-*"M5GFX's quality/text/fast/fastest LUTs are FreeBSD-licensed, so they can be
-reused"*, and `src/ssd1677/lut.rs` is annotated as being taken from M5GFX under
+_"M5GFX's quality/text/fast/fastest LUTs are FreeBSD-licensed, so they can be
+reused"_, and `src/ssd1677/lut.rs` is annotated as being taken from M5GFX under
 that licence. That materially changes the
 [libraries licensing picture](../../libraries/README.md): the e-paper
-*driver* libraries skew copyleft, but **M5Stack's own waveform tables are
+_driver_ libraries skew copyleft, but **M5Stack's own waveform tables are
 permissive**.
 
 **A booster-parameter discrepancy.** `DESIGN.md` gives the SSD1677 init as
@@ -96,7 +96,7 @@ recorded `0x0C = {0xAE, 0xC7, 0xC3, 0xC0, 0x80}` — **the fifth byte differs,
 relied on.
 
 **An internal contradiction in their own doc.** The IO list reads
-*"… IO4 = NFC_EN … IO0(= P1?) = RTC INT, **IO4 = IMU INT**"* — assigning IO4
+_"… IO4 = NFC_EN … IO0(= P1?) = RTC INT, **IO4 = IMU INT**"_ — assigning IO4
 twice. This knowledge base's schematic extraction puts **RTC INT on M5PM1 G0 and
 IMU INT on M5PM1 G4**, not on the expander. Their `IO4 = IMU INT` line is
 probably an M5PM1/M5IOE1 mix-up — the exact `PYGn` ambiguity documented in
@@ -118,30 +118,29 @@ SDK — the same conclusion that assessment reached: the abstraction is optional
 handling this board.
 
 **LoRa remains undemonstrated.** `paper_name_plate` lists the SX1262 pins and
-explicitly scopes it out (*"out of scope for this project for now"*). No project
+explicitly scopes it out (_"out of scope for this project for now"_). No project
 found anywhere drives LoRa on this board.
-
 
 ## Second sweep — 2026-09-11
 
 Four days on, **two more projects**, one created the same day.
 
-| Repository | Lang | Licence | Created | Pushed | What |
-|---|---|---|---|---|---|
-| **[`fperuzzo72/crossplay-papermono`](https://github.com/fperuzzo72/crossplay-papermono)** | C | MIT | **2026-09-11** | **2026-09-11** | **CrossPlay ported to the PaperMono** |
-| [`Corvelis/m5-touch-card`](https://github.com/Corvelis/m5-touch-card) | C++ | MIT | 2026-09-07 | 2026-09-08 | **Second independent NFC project** — tap-to-exchange business cards |
+| Repository                                                                                | Lang | Licence | Created        | Pushed         | What                                                                |
+| ----------------------------------------------------------------------------------------- | ---- | ------- | -------------- | -------------- | ------------------------------------------------------------------- |
+| **[`fperuzzo72/crossplay-papermono`](https://github.com/fperuzzo72/crossplay-papermono)** | C    | MIT     | **2026-09-11** | **2026-09-11** | **CrossPlay ported to the PaperMono**                               |
+| [`Corvelis/m5-touch-card`](https://github.com/Corvelis/m5-touch-card)                     | C++  | MIT     | 2026-09-07     | 2026-09-08     | **Second independent NFC project** — tap-to-exchange business cards |
 
 ### `crossplay-papermono` — the port is happening
 
 Branch `papermono-bringup`, ~430 MB (a full CrossPlay tree), described as
-*"CrossPlay no M5Stack Paper Mono: bring-up a partir de `ma-r-s/crossplay`"*.
+_"CrossPlay no M5Stack Paper Mono: bring-up a partir de `ma-r-s/crossplay`"_.
 Commits from 2026-09-11 are real bring-up, not scaffolding:
 
-- *"papermono: give the render task the same 16384 stack the x4pro render task uses"*
-- *"papermono: carry the stack flag into the release envs and build"*
-- *"papermono: publish the release asset its updater asks for"*
-- *"papermono: offer it on the Install button and in the install doc"*
-- *"Point the update check at this fork's releases, not upstream's"*
+- _"papermono: give the render task the same 16384 stack the x4pro render task uses"_
+- _"papermono: carry the stack flag into the release envs and build"_
+- _"papermono: publish the release asset its updater asks for"_
+- _"papermono: offer it on the Install button and in the install doc"_
+- _"Point the update check at this fork's releases, not upstream's"_
 
 That last commit is **exactly the seam CrossPlay's own `LOCAL_SCOPE.md` documents
 as unavoidably fork-local** — the OTA URL, which if left pointing upstream would
@@ -157,19 +156,19 @@ someone is actively bringing it up.
 
 ### `m5-touch-card` — NFC, independently, again
 
-*"PaperMonoとスタックチャンで、タッチして名刺交換。NFC対応ファームウェアとスマホ編集アプリ。"*
+_"PaperMonoとスタックチャンで、タッチして名刺交換。NFC対応ファームウェアとスマホ編集アプリ。"_
 — tap-to-exchange business cards using the PaperMono and Stack-chan, with NFC
 firmware **and a companion smartphone editing app**. Root layout (`firmware/`,
 `mobile/`, `protocol/`, `migration/`, `release/`, `docs/`) is a finished product
 rather than a demo, and it ships four embedded hardware demo videos. Recent work
-includes *"Improve PaperMono idle sleep and minute/hourly display refresh"*.
+includes _"Improve PaperMono idle sleep and minute/hourly display refresh"_.
 
 ### What the two sweeps together show
 
 **NFC is the emergent killer application.** Three independent implementations now
 exist — the vendor demo, `ciniml/paper_name_plate` (Rust) and
 `Corvelis/m5-touch-card` (C++) — and the latter two converged, without contact,
-on the same use case: *tap to exchange contact details*. For a device that is a
+on the same use case: _tap to exchange contact details_. For a device that is a
 screen plus a tag emulator, that is the obvious product, and the market found it
 within three weeks of launch.
 

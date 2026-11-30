@@ -7,19 +7,19 @@
 
 Read from the schematic (connector `SD1`), not from the demo:
 
-| SD1 pin | Signal | GPIO |
-|---:|---|---:|
-| 1 | DAT2 | **41** |
-| 2 | CD/DAT3 | **42** |
-| 3 | CMD | **44** |
-| 4 | VDD | `SD1_VDD` — **switched, see below** |
-| 5 | CLK | **43** |
-| 6 | VSS | GND |
-| 7 | DAT0 | **39** |
-| 8 | DAT1 | **40** |
-| 9 | CD (card detect) | destination not traced |
-| 10 | GND | — |
-| — | **VDD power switch** | **45** |
+| SD1 pin | Signal               |                                GPIO |
+| ------: | -------------------- | ----------------------------------: |
+|       1 | DAT2                 |                              **41** |
+|       2 | CD/DAT3              |                              **42** |
+|       3 | CMD                  |                              **44** |
+|       4 | VDD                  | `SD1_VDD` — **switched, see below** |
+|       5 | CLK                  |                              **43** |
+|       6 | VSS                  |                                 GND |
+|       7 | DAT0                 |                              **39** |
+|       8 | DAT1                 |                              **40** |
+|       9 | CD (card detect)     |              destination not traced |
+|      10 | GND                  |                                   — |
+|       — | **VDD power switch** |                              **45** |
 
 Full 4-bit SDIO is wired, so `slot_config.width = 4` is supported.
 
@@ -28,7 +28,7 @@ Full 4-bit SDIO is wired, so `slot_config.width = 4` is supported.
 `SD1_VDD` is gated by an **AO3401 P-channel MOSFET** whose gate is driven by **GPIO45**. The card
 has no power until that switch is turned on, and **no shipped demo drives it**.
 
-If you write SDMMC code from scratch, configure GPIO45 *before* `sdmmc` init or the card will not
+If you write SDMMC code from scratch, configure GPIO45 _before_ `sdmmc` init or the card will not
 enumerate — with symptoms indistinguishable from a bad card or bad wiring.
 
 Because it is a P-channel device high-side switching the rail, the gate is pulled **low to turn the
@@ -101,7 +101,7 @@ The board has two SDIO consumers: this card slot and the SDIO link to the ESP32-
 they use separate SDMMC host peripherals or share one is **unresolved** — the P4 has more than one
 host, so separate hosts are plausible, but the schematic was not traced for this.
 
-**A community Linux port states they are mutually exclusive** — *"P4 exposes one DW-MMC host"*,
+**A community Linux port states they are mutually exclusive** — _"P4 exposes one DW-MMC host"_,
 with microSD on slot 0 and the C6 link on slot 1. That is the best answer available, but it is
 community evidence about a Linux port and is unvalidated on hardware.
 
@@ -109,12 +109,12 @@ community evidence about a Linux port and is unvalidated on hardware.
 
 ## Limits
 
-| Limit | Value | Kind |
-|---|---|---|
-| Bus width | 4-bit wired | Board (schematic) |
-| Interface | SDIO 3.0 | Vendor claim |
-| Throughput | **Unknown — not measured** | — |
-| Max card capacity | **Not stated** | — |
+| Limit             | Value                      | Kind              |
+| ----------------- | -------------------------- | ----------------- |
+| Bus width         | 4-bit wired                | Board (schematic) |
+| Interface         | SDIO 3.0                   | Vendor claim      |
+| Throughput        | **Unknown — not measured** | —                 |
+| Max card capacity | **Not stated**             | —                 |
 
 ## Pitfalls
 

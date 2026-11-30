@@ -8,37 +8,37 @@
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[DS]** | TECH PUBLIC `ESD5311X` datasheet, local copy `artifacts/esd5311x-tech-public-lcsc-mirror.pdf` — ⚠ **image-only, no text layer**, §2 | `not-tested` |
-| **[CAT]** | LCSC / JLCPCB catalogue entries `C2844730` (`ESD5311X`), `C2936982` (`ESD5311N`), retrieved 2026-09-01 | `not-tested` |
-| **[SCH-V]** | Read off the schematic rendered to PNG at 200 dpi | `executed-success` for the reading |
-| **[SCH-T]** | Read from the schematic text layer only | `executed-success` for the extraction; attribution `inferred` |
-| **[INF]** | Inference, flagged as such | `inferred` |
+| Marker      | Meaning                                                                                                                              | Status                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| **[DS]**    | TECH PUBLIC `ESD5311X` datasheet, local copy `artifacts/esd5311x-tech-public-lcsc-mirror.pdf` — ⚠ **image-only, no text layer**, §2 | `not-tested`                                                  |
+| **[CAT]**   | LCSC / JLCPCB catalogue entries `C2844730` (`ESD5311X`), `C2936982` (`ESD5311N`), retrieved 2026-09-01                               | `not-tested`                                                  |
+| **[SCH-V]** | Read off the schematic rendered to PNG at 200 dpi                                                                                    | `executed-success` for the reading                            |
+| **[SCH-T]** | Read from the schematic text layer only                                                                                              | `executed-success` for the extraction; attribution `inferred` |
+| **[INF]**   | Inference, flagged as such                                                                                                           | `inferred`                                                    |
 
 ---
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Value string on the schematic | **`ESD5311`** — with **no suffix** | **[SCH-V]** |
-| Manufacturer | **TECH PUBLIC** (泰科源) | **[CAT]** |
-| Function | Bidirectional transient-voltage suppressor for ESD protection | **[CAT]** |
-| Package | **DFN1006-2** — a 2-terminal 0402 leadless part | **[CAT]** |
-| Pins | **2** | **[SCH-M]**, all 12 instances |
-| RoHS | yes | **[CAT]** |
+| Property                      | Value                                                         | Evidence                      |
+| ----------------------------- | ------------------------------------------------------------- | ----------------------------- |
+| Value string on the schematic | **`ESD5311`** — with **no suffix**                            | **[SCH-V]**                   |
+| Manufacturer                  | **TECH PUBLIC** (泰科源)                                      | **[CAT]**                     |
+| Function                      | Bidirectional transient-voltage suppressor for ESD protection | **[CAT]**                     |
+| Package                       | **DFN1006-2** — a 2-terminal 0402 leadless part               | **[CAT]**                     |
+| Pins                          | **2**                                                         | **[SCH-M]**, all 12 instances |
+| RoHS                          | yes                                                           | **[CAT]**                     |
 
 ### 1.1 ⚠ `ESD5311` with no suffix is not an orderable part number
 
 LCSC's catalogue has **no bare `ESD5311`**. It has two suffixed parts from the
 same maker, plus a third-party equivalent:
 
-| Part | Maker | LCSC | V<sub>RWM</sub> | V<sub>BR</sub> | Clamp | I<sub>PP</sub> (8/20 µs) | P<sub>PP</sub> | C | I<sub>R</sub> |
-|---|---|---|---|---|---|---|---|---|---|
-| **`ESD5311X`** | TECH PUBLIC | `C2844730` | **5 V** | **7.5 V** | **12 V / 21 V** | **4 A** | **80 W** | **0.3 pF** | 80 nA |
-| **`ESD5311N`** | TECH PUBLIC | `C2936982` | 5 V | 7.5 V | **15 V** | 4 A | **70 W** | 0.3 pF | 80 nA |
-| `ESD5311N` | UMW (Youtai) | `C2987704` | 5 V | 9 V | **21 V** | 4 A @ 8/20 µs | 84 W | 0.25 pF | 1 nA |
+| Part           | Maker        | LCSC       | V<sub>RWM</sub> | V<sub>BR</sub> | Clamp           | I<sub>PP</sub> (8/20 µs) | P<sub>PP</sub> | C          | I<sub>R</sub> |
+| -------------- | ------------ | ---------- | --------------- | -------------- | --------------- | ------------------------ | -------------- | ---------- | ------------- |
+| **`ESD5311X`** | TECH PUBLIC  | `C2844730` | **5 V**         | **7.5 V**      | **12 V / 21 V** | **4 A**                  | **80 W**       | **0.3 pF** | 80 nA         |
+| **`ESD5311N`** | TECH PUBLIC  | `C2936982` | 5 V             | 7.5 V          | **15 V**        | 4 A                      | **70 W**       | 0.3 pF     | 80 nA         |
+| `ESD5311N`     | UMW (Youtai) | `C2987704` | 5 V             | 9 V            | **21 V**        | 4 A @ 8/20 µs            | 84 W           | 0.25 pF    | 1 nA          |
 
 **[CAT]**
 
@@ -101,20 +101,20 @@ Every instance, with the net it protects. Designators use two different prefixes
 because they come from two different Altium documents (`TVS…` in the main
 project, `DR…` on the KEY/RGB sub-board).
 
-| # | Ref | Sheet | Net protected | Function of that net | Evidence |
-|---:|---|---:|---|---|---|
-| 1 | **`TVS1`** | 2 | **`USB_N`** | USB-C `DN1`/`DN2` — the high-speed pair | **[SCH-V]** |
-| 2 | **`TVS2`** | 2 | **`USB_P`** | USB-C `DP1`/`DP2` | **[SCH-V]** |
-| 3 | **`TVS3`** | 4 | **`G9_TF_DATA2`** | microSD DAT2 (pull-up `R62` 4.7 kΩ) | **[SCH-T]** |
-| 4 | **`TVS4`** | 4 | **`G8_TF_DATA3`** | microSD CD/DAT3 (`R63` 4.7 kΩ) | **[SCH-T]** |
-| 5 | **`TVS5`** | 4 | **`G12_TF_CMD`** | microSD CMD (`R64` 4.7 kΩ) | **[SCH-T]** |
-| 6 | **`TVS6`** | 4 | **`G13_TF_CLK`** | microSD CLK (`R65` 4.7 kΩ) | **[SCH-T]** |
-| 7 | **`TVS7`** | 4 | **`G11_TF_DATA0`** | microSD DAT0 (`R66` 4.7 kΩ) | **[SCH-T]** |
-| 8 | **`TVS8`** | 4 | **`G10_TF_DATA1`** | microSD DAT1 (`R67` 4.7 kΩ) | **[SCH-T]** |
-| 9 | **`TVS9`** | 4 | **`PYB_TF_DET`** | microSD **card-detect** (`R68` **1 MΩ**) | **[SCH-T]** |
-| 10 | **`DR1`** | 5 | **`PWR_BTN`** | power button `S1`, pulled up to **`3V3_L0`** by `R1` 10 kΩ, debounced by `C1` 100 nF | **[SCH-V]** |
-| 11 | **`DR2`** | 5 | **`G2_KEY1`** | user button A `S2`, pull-up `R2` 10 kΩ to `3V3_L2`, `C3` 100 nF | **[SCH-V]** |
-| 12 | **`DR3`** | 5 | **`G3_KEY2`** | user button B `S3`, pull-up `R5` 10 kΩ to `3V3_L2`, `C4` 100 nF | **[SCH-V]** |
+|   # | Ref        | Sheet | Net protected      | Function of that net                                                                 | Evidence    |
+| --: | ---------- | ----: | ------------------ | ------------------------------------------------------------------------------------ | ----------- |
+|   1 | **`TVS1`** |     2 | **`USB_N`**        | USB-C `DN1`/`DN2` — the high-speed pair                                              | **[SCH-V]** |
+|   2 | **`TVS2`** |     2 | **`USB_P`**        | USB-C `DP1`/`DP2`                                                                    | **[SCH-V]** |
+|   3 | **`TVS3`** |     4 | **`G9_TF_DATA2`**  | microSD DAT2 (pull-up `R62` 4.7 kΩ)                                                  | **[SCH-T]** |
+|   4 | **`TVS4`** |     4 | **`G8_TF_DATA3`**  | microSD CD/DAT3 (`R63` 4.7 kΩ)                                                       | **[SCH-T]** |
+|   5 | **`TVS5`** |     4 | **`G12_TF_CMD`**   | microSD CMD (`R64` 4.7 kΩ)                                                           | **[SCH-T]** |
+|   6 | **`TVS6`** |     4 | **`G13_TF_CLK`**   | microSD CLK (`R65` 4.7 kΩ)                                                           | **[SCH-T]** |
+|   7 | **`TVS7`** |     4 | **`G11_TF_DATA0`** | microSD DAT0 (`R66` 4.7 kΩ)                                                          | **[SCH-T]** |
+|   8 | **`TVS8`** |     4 | **`G10_TF_DATA1`** | microSD DAT1 (`R67` 4.7 kΩ)                                                          | **[SCH-T]** |
+|   9 | **`TVS9`** |     4 | **`PYB_TF_DET`**   | microSD **card-detect** (`R68` **1 MΩ**)                                             | **[SCH-T]** |
+|  10 | **`DR1`**  |     5 | **`PWR_BTN`**      | power button `S1`, pulled up to **`3V3_L0`** by `R1` 10 kΩ, debounced by `C1` 100 nF | **[SCH-V]** |
+|  11 | **`DR2`**  |     5 | **`G2_KEY1`**      | user button A `S2`, pull-up `R2` 10 kΩ to `3V3_L2`, `C3` 100 nF                      | **[SCH-V]** |
+|  12 | **`DR3`**  |     5 | **`G3_KEY2`**      | user button B `S3`, pull-up `R5` 10 kΩ to `3V3_L2`, `C4` 100 nF                      | **[SCH-V]** |
 
 **On the [PaperMono-Lite](../../../devices/m5stack/papermono-lite/README.md):**
 `inferred` **yes, and probably all 12** — the Lite drops only NFC and LoRa, and
@@ -123,13 +123,13 @@ ESD5311. Not read from the Lite's own schematic.
 
 ### 4.1 The placement pattern is coherent, and it says something about the design
 
-Three groups, and each is an *externally accessible* interface:
+Three groups, and each is an _externally accessible_ interface:
 
-| Group | Count | Why it needs protection |
-|---|---:|---|
-| **USB-C data** | 2 | A connector a user plugs into. Low capacitance is mandatory here |
-| **microSD** | **7** | A card slot a user's fingers reach into — and **every single line is protected, including card-detect** |
-| **Buttons** | 3 | The only parts of the PCB a user touches during normal operation |
+| Group          | Count | Why it needs protection                                                                                 |
+| -------------- | ----: | ------------------------------------------------------------------------------------------------------- |
+| **USB-C data** |     2 | A connector a user plugs into. Low capacitance is mandatory here                                        |
+| **microSD**    | **7** | A card slot a user's fingers reach into — and **every single line is protected, including card-detect** |
+| **Buttons**    |     3 | The only parts of the PCB a user touches during normal operation                                        |
 
 Nothing else on the board gets an ESD5311: not the board-to-board connectors, not
 the FPC connectors, not the antenna. That is the correct call — those are internal
@@ -158,13 +158,13 @@ matched. **[INF]**
 
 ## 5. Substitution
 
-| Alternative | vs. ESD5311 | Note |
-|---|---|---|
-| **`ESD5311N`** (TECH PUBLIC) | Same family; 15 V clamp, 70 W | The other variant of this very part (§1.1) |
-| **`ESD5311N`** (UMW/Youtai) | 9 V V<sub>BR</sub>, 21 V clamp, 0.25 pF, 1 nA | A second source at LCSC |
-| Nexperia **PESD5V0X1BL** / **PESD5V0S1BL** | Documented, qualified, ~0.4 pF class | When the missing datasheet (§2) is unacceptable |
-| ON Semi **ESD9B5.0ST5G** | 0.35 pF, AEC-Q101 | Automotive-grade |
-| Any generic "5 V TVS" | ⚠ **usually 20–500 pF** | **Not** a substitute on the USB pair (§4.2) |
+| Alternative                                | vs. ESD5311                                   | Note                                            |
+| ------------------------------------------ | --------------------------------------------- | ----------------------------------------------- |
+| **`ESD5311N`** (TECH PUBLIC)               | Same family; 15 V clamp, 70 W                 | The other variant of this very part (§1.1)      |
+| **`ESD5311N`** (UMW/Youtai)                | 9 V V<sub>BR</sub>, 21 V clamp, 0.25 pF, 1 nA | A second source at LCSC                         |
+| Nexperia **PESD5V0X1BL** / **PESD5V0S1BL** | Documented, qualified, ~0.4 pF class          | When the missing datasheet (§2) is unacceptable |
+| ON Semi **ESD9B5.0ST5G**                   | 0.35 pF, AEC-Q101                             | Automotive-grade                                |
+| Any generic "5 V TVS"                      | ⚠ **usually 20–500 pF**                      | **Not** a substitute on the USB pair (§4.2)     |
 
 **Match capacitance first, standoff voltage second.**
 
@@ -204,10 +204,10 @@ LCSC. No vendor sourcing guide exists in this repository yet.
 **⚠ Retrieval finding — the LCSC PDF host trap.** The working URL is on
 **`wmsc.lcsc.com`**, not on `www.lcsc.com`:
 
-| URL form | Result |
-|---|---|
-| `https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2108072230_TECH-PUBLIC-ESD5311X_C2844730.pdf` | **200, `%PDF` ✓**, 953 567 B |
-| `https://www.lcsc.com/datasheet/lcsc_datasheet_<stamp>_<name>_<code>.pdf` | **HTTP 200 with `text/html`** for every part tried |
+| URL form                                                                                          | Result                                             |
+| ------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2108072230_TECH-PUBLIC-ESD5311X_C2844730.pdf` | **200, `%PDF` ✓**, 953 567 B                       |
+| `https://www.lcsc.com/datasheet/lcsc_datasheet_<stamp>_<name>_<code>.pdf`                         | **HTTP 200 with `text/html`** for every part tried |
 
 `www.lcsc.com/datasheet/*.pdf` returns **HTTP 200 and HTML** under a `.pdf` URL.
 **Check the `%PDF` magic bytes; the status code proves nothing.** The rewrite that
@@ -226,17 +226,17 @@ reproduces the finding already recorded in the
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|
-| D1 | `ESD5311X` datasheet | TECH PUBLIC (via LCSC CDN) | primary, via distributor mirror | <https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2108072230_TECH-PUBLIC-ESD5311X_C2844730.pdf> | 2026-09-01 | undated, 4 pp | retained as the only manufacturer artifact; **no text layer**, §2 | `artifacts/esd5311x-tech-public-lcsc-mirror.pdf` |
-| C1 | LCSC entries `C2844730`, `C2936982`, `C2987704` | LCSC / JLCPCB | distributor | JLCPCB SMT parts API, keyword `ESD5311` | 2026-09-01 | — | the §1.1 parametric table; the existence of `X` and `N` suffixes and the UMW second source | — |
-| S1 | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack | primary | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | V0.6.2, 6 sheets | all 12 instances and their nets (§4) | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
+| ID  | Title                                           | Publisher                  | Class                           | URL                                                                                               | Retrieved  | Version          | Establishes                                                                                | Local path                                                                                 |
+| --- | ----------------------------------------------- | -------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------- | ---------- | ---------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| D1  | `ESD5311X` datasheet                            | TECH PUBLIC (via LCSC CDN) | primary, via distributor mirror | <https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2108072230_TECH-PUBLIC-ESD5311X_C2844730.pdf> | 2026-09-01 | undated, 4 pp    | retained as the only manufacturer artifact; **no text layer**, §2                          | `artifacts/esd5311x-tech-public-lcsc-mirror.pdf`                                           |
+| C1  | LCSC entries `C2844730`, `C2936982`, `C2987704` | LCSC / JLCPCB              | distributor                     | JLCPCB SMT parts API, keyword `ESD5311`                                                           | 2026-09-01 | —                | the §1.1 parametric table; the existence of `X` and `N` suffixes and the UMW second source | —                                                                                          |
+| S1  | `PaperMono_SCH_V0.6.2_20260522.pdf`             | M5Stack                    | primary                         | <https://docs.m5stack.com/en/core/PaperMono>                                                      | 2026-09-01 | V0.6.2, 6 sheets | all 12 instances and their nets (§4)                                                       | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
 
 **Local artifacts**
 
-| File | Bytes | SHA-256 | Pages |
-|---|---:|---|---:|
-| `artifacts/esd5311x-tech-public-lcsc-mirror.pdf` | 953 567 | `00acc3ed39fa5ede6b73405949bbd89446867336962d41f4115dc260d91740ab` | 4 |
+| File                                             |   Bytes | SHA-256                                                            | Pages |
+| ------------------------------------------------ | ------: | ------------------------------------------------------------------ | ----: |
+| `artifacts/esd5311x-tech-public-lcsc-mirror.pdf` | 953 567 | `00acc3ed39fa5ede6b73405949bbd89446867336962d41f4115dc260d91740ab` |     4 |
 
 **Method note.** D1 validated as `%PDF` (`executed-success`) and confirmed
 text-layer-free (`pdftotext` yields 4 bytes). The 12-instance census in §4 comes

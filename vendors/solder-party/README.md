@@ -5,21 +5,21 @@
 
 **Solder Party AB** is a small open-hardware company based in **Malmö, Sweden**, run by **arturo182**. All orders ship from the EU. They are best known for two things: **handheld keyboards** (BlackBerry-derived and, more recently, their own silicone keypad) and the **RP2xxx "Stamp"** castellated module family.
 
-They matter for hardware research well beyond their own products, because their parts turn up *inside* other people's devices — most relevantly, the **Tanmatsu's keyboard is a Solder Party design** ([`../devices/nicolai-electronics/tanmatsu/keyboard.md`](../../devices/nicolai-electronics/tanmatsu/keyboard.md)).
+They matter for hardware research well beyond their own products, because their parts turn up _inside_ other people's devices — most relevantly, the **Tanmatsu's keyboard is a Solder Party design** ([`../devices/nicolai-electronics/tanmatsu/keyboard.md`](../../devices/nicolai-electronics/tanmatsu/keyboard.md)).
 
 ---
 
 ## Where to find things
 
-| Resource | URL | Notes |
-|---|---|---|
-| Main site | <https://www.solder.party/> | Thin — mostly a signpost |
-| **Documentation** | **<https://www.solder.party/docs/>** | The real content. `docs.solder.party` redirects here |
-| GitHub org | <https://github.com/solderparty> | 31 public repos |
-| Shop | [Lectronz](https://lectronz.com/) | Not their own storefront |
-| Bluesky | <https://bsky.app/profile/solder.party> | Product announcements |
-| Discord | linked from the main site | Support |
-| RSS | `https://www.solder.party/docs/index.xml` | Useful for change detection |
+| Resource          | URL                                       | Notes                                                |
+| ----------------- | ----------------------------------------- | ---------------------------------------------------- |
+| Main site         | <https://www.solder.party/>               | Thin — mostly a signpost                             |
+| **Documentation** | **<https://www.solder.party/docs/>**      | The real content. `docs.solder.party` redirects here |
+| GitHub org        | <https://github.com/solderparty>          | 31 public repos                                      |
+| Shop              | [Lectronz](https://lectronz.com/)         | Not their own storefront                             |
+| Bluesky           | <https://bsky.app/profile/solder.party>   | Product announcements                                |
+| Discord           | linked from the main site                 | Support                                              |
+| RSS               | `https://www.solder.party/docs/index.xml` | Useful for change detection                          |
 
 ### Documentation URL pattern
 
@@ -40,11 +40,11 @@ Each product page carries a consistent set of sub-sections, usually including **
 
 Highly regular, and worth knowing so you can guess:
 
-| Suffix | Meaning |
-|---|---|
-| `_hw` | Hardware design — KiCad sources, symbols, footprints |
-| `_sw` | Software |
-| *(none)* | Firmware or library |
+| Suffix   | Meaning                                              |
+| -------- | ---------------------------------------------------- |
+| `_hw`    | Hardware design — KiCad sources, symbols, footprints |
+| `_sw`    | Software                                             |
+| _(none)_ | Firmware or library                                  |
 
 So `bbq20kbd_hw`, `keebdeck_keyboard_hw`, `rp2350_stamp_hw`, `flexypin_adapters_hw` are all design files, while `i2c_puppet` is firmware.
 
@@ -56,12 +56,12 @@ So `bbq20kbd_hw`, `keebdeck_keyboard_hw`, `rp2350_stamp_hw`, `flexypin_adapters_
 
 Boards carrying salvaged/sourced **BlackBerry** phone keyboards, with an on-board MCU presenting an **I2C peripheral** interface.
 
-| Product | Keyboard | MCU | Interfaces |
-|---|---|---|---|
-| **Keyboard PMOD** | BB **Q10** | ATSAMD20 | I2C, PMOD |
-| **BBQ20KBD** | BB **Q20** + optical trackpad | **RP2040** | I2C, **USB HID**, PMOD, Qwiic; injection-moulded clear case |
-| **Keyboard FeatherWing Rev 1 / Rev 2** | BB Q10 | *none* | Adafruit Feather form factor; Rev 2 adds a 2.6" 320×240 touch LCD, 5-way + 4 buttons, NeoPixel, ambient light sensor, microSD, Qwiic |
-| **PMOD to Qwiic Adapter** | — | — | connector adapter |
+| Product                                | Keyboard                      | MCU        | Interfaces                                                                                                                           |
+| -------------------------------------- | ----------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Keyboard PMOD**                      | BB **Q10**                    | ATSAMD20   | I2C, PMOD                                                                                                                            |
+| **BBQ20KBD**                           | BB **Q20** + optical trackpad | **RP2040** | I2C, **USB HID**, PMOD, Qwiic; injection-moulded clear case                                                                          |
+| **Keyboard FeatherWing Rev 1 / Rev 2** | BB Q10                        | _none_     | Adafruit Feather form factor; Rev 2 adds a 2.6" 320×240 touch LCD, 5-way + 4 buttons, NeoPixel, ambient light sensor, microSD, Qwiic |
+| **PMOD to Qwiic Adapter**              | —                             | —          | connector adapter                                                                                                                    |
 
 Firmware: **[`i2c_puppet`](https://github.com/solderparty/i2c_puppet)** (117★, MIT) for the RP2040 generation, a port of the older **[`bbq10kbd_i2c_sw`](https://github.com/solderparty/bbq10kbd_i2c_sw)**. Critically, **the register map is backwards compatible**, so every host library works with both generations.
 
@@ -73,10 +73,10 @@ Full protocol documentation and register map: [`../devices/nicolai-electronics/t
 
 Solder Party's own design, replacing the BlackBerry dependency with a manufactured part.
 
-| Product | What it is |
-|---|---|
+| Product               | What it is                                                                                                              |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | **KeebDeck Keyboard** | 69-key **silicone keypad + adhesive metal dome sheet**, 85 × 48 mm. **A bare component** — no PCB, no MCU, no interface |
-| **KeebDeck Basic** | Evaluation / reference board for the above |
+| **KeebDeck Basic**    | Evaluation / reference board for the above                                                                              |
 
 Repos: [`keebdeck_keyboard_hw`](https://github.com/solderparty/keebdeck_keyboard_hw) (47★), [`keebdeck_basic_hw`](https://github.com/solderparty/keebdeck_basic_hw) (40★) — footprints and drawings for popular EDA tools.
 
@@ -86,13 +86,13 @@ Repos: [`keebdeck_keyboard_hw`](https://github.com/solderparty/keebdeck_keyboard
 
 Castellated system-on-module parts, plus carriers.
 
-| Product | Notes |
-|---|---|
-| RP2040 Stamp | [`rp2040_stamp_hw`](https://github.com/solderparty/rp2040_stamp_hw) (187★) |
-| RP2350 Stamp | [`rp2350_stamp_hw`](https://github.com/solderparty/rp2350_stamp_hw) |
-| **RP2350 Stamp XL** | [`rp2350_stamp_xl_hw`](https://github.com/solderparty/rp2350_stamp_xl_hw) (43★) |
-| Carriers | RP2040 Stamp Carrier, RP2xxx Stamp Carrier Basic / XL, Round Carrier |
-| Footprints | [`rp2xxx_stamp_footprints`](https://github.com/solderparty/rp2xxx_stamp_footprints) (87★) |
+| Product             | Notes                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------- |
+| RP2040 Stamp        | [`rp2040_stamp_hw`](https://github.com/solderparty/rp2040_stamp_hw) (187★)                |
+| RP2350 Stamp        | [`rp2350_stamp_hw`](https://github.com/solderparty/rp2350_stamp_hw)                       |
+| **RP2350 Stamp XL** | [`rp2350_stamp_xl_hw`](https://github.com/solderparty/rp2350_stamp_xl_hw) (43★)           |
+| Carriers            | RP2040 Stamp Carrier, RP2xxx Stamp Carrier Basic / XL, Round Carrier                      |
+| Footprints          | [`rp2xxx_stamp_footprints`](https://github.com/solderparty/rp2xxx_stamp_footprints) (87★) |
 
 Also [`esp32p4_stamp_xl_usb_uart_bridge`](https://github.com/solderparty/esp32p4_stamp_xl_usb_uart_bridge) — evidence of an **ESP32-P4 Stamp XL**, the same SoC as Tanmatsu.
 
@@ -116,13 +116,13 @@ USB Type-C Plug Breakout (USB 2.0 and 3.0), USB Type-C Plug SMT Pack, CP2102 USB
 
 Solder Party maintain some and link others. All work across Q10 and Q20:
 
-| Language | Project | Maintainer |
-|---|---|---|
-| Arduino | [`arduino_bbq10kbd`](https://github.com/solderparty/arduino_bbq10kbd) | Solder Party |
-| CircuitPython | [`arturo182_CircuitPython_BBQ10Keyboard`](https://github.com/solderparty/arturo182_CircuitPython_BBQ10Keyboard) | Solder Party |
-| Rust (embedded-hal) | [`bbq10kbd` crate](https://crates.io/crates/bbq10kbd) | third party |
-| Linux userspace driver | [`wallComputer/bbqX0kbd_driver`](https://github.com/wallComputer/bbqX0kbd_driver/) | third party |
-| Linux kernel module | [`billylindeman/bbq10kbd-kernel-driver`](https://github.com/billylindeman/bbq10kbd-kernel-driver) | third party |
+| Language               | Project                                                                                                         | Maintainer   |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------- | ------------ |
+| Arduino                | [`arduino_bbq10kbd`](https://github.com/solderparty/arduino_bbq10kbd)                                           | Solder Party |
+| CircuitPython          | [`arturo182_CircuitPython_BBQ10Keyboard`](https://github.com/solderparty/arturo182_CircuitPython_BBQ10Keyboard) | Solder Party |
+| Rust (embedded-hal)    | [`bbq10kbd` crate](https://crates.io/crates/bbq10kbd)                                                           | third party  |
+| Linux userspace driver | [`wallComputer/bbqX0kbd_driver`](https://github.com/wallComputer/bbqX0kbd_driver/)                              | third party  |
+| Linux kernel module    | [`billylindeman/bbq10kbd-kernel-driver`](https://github.com/billylindeman/bbq10kbd-kernel-driver)               | third party  |
 
 ---
 
@@ -132,7 +132,7 @@ Solder Party maintain some and link others. All work across Q10 and Q20:
 
 **"Keyboard PMOD" and "BBQ10" refer to the same product** in different places — the docs page is `/docs/keyboard-pmod/`, but the firmware repo, protocol and libraries are all named `bbq10kbd`. Search both terms.
 
-**`i2c_puppet` supersedes `bbq10kbd_i2c_sw`** but the older repo is still the canonical reference for the *original* ATSAMD20 board's history. The README of `i2c_puppet` points at it for version history.
+**`i2c_puppet` supersedes `bbq10kbd_i2c_sw`** but the older repo is still the canonical reference for the _original_ ATSAMD20 board's history. The README of `i2c_puppet` points at it for version history.
 
 **Do not do a recursive submodule init on `i2c_puppet`.** It vendors the Pico SDK, which vendors TinyUSB, which has many submodules. The project README specifies a two-step non-recursive init instead.
 
@@ -161,8 +161,8 @@ Verified **2026-08-24**:
 
 ## Devices in this tree using Solder Party parts
 
-| Device | Part |
-|---|---|
+| Device                                                                               | Part                                                                                  |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
 | [Nicolai Electronics Tanmatsu](../../devices/nicolai-electronics/tanmatsu/README.md) | **KeebDeck Keyboard** (69-key silicone keypad + dome sheet), designed by Solder Party |
 
 ## Related

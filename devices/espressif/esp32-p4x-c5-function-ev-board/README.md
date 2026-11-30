@@ -1,6 +1,6 @@
 # Espressif ESP32-P4X-C5-Function-EV-Board
 
-> The dual-band-Wi-Fi member of the ESP32-P4 evaluation-board family. Same multimedia design as the [ESP32-P4X-Function-EV-Board](../esp32-p4x-function-ev-board/README.md), but with an **ESP32-C5-MINI-1** companion module giving **2.4 GHz *and* 5 GHz Wi-Fi 6**. Research retrieved **2026-08-21**.
+> The dual-band-Wi-Fi member of the ESP32-P4 evaluation-board family. Same multimedia design as the [ESP32-P4X-Function-EV-Board](../esp32-p4x-function-ev-board/README.md), but with an **ESP32-C5-MINI-1** companion module giving **2.4 GHz _and_ 5 GHz Wi-Fi 6**. Research retrieved **2026-08-21**.
 
 - **Manufacturer:** Espressif Systems
 - **Chip:** [ESP32-P4](../../../components/espressif/esp32-p4/README.md)
@@ -15,21 +15,21 @@
 
 There is exactly one reason to choose this board over its C6 sibling: **5 GHz Wi-Fi**.
 
-Because the ESP32-P4 has no radio, the wireless capability of every P4 board is a property of its *companion module*, not of the P4 (see [ESP32-P4 §5](../../../components/espressif/esp32-p4/README.md#5-no-wireless--the-defining-constraint)). Espressif has exploited that cleanly here: swap ESP32-C6-MINI-1 for ESP32-C5-MINI-1 and the same P4 design gains a 5 GHz band. Nothing about the P4 side changes.
+Because the ESP32-P4 has no radio, the wireless capability of every P4 board is a property of its _companion module_, not of the P4 (see [ESP32-P4 §5](../../../components/espressif/esp32-p4/README.md#5-no-wireless--the-defining-constraint)). Espressif has exploited that cleanly here: swap ESP32-C6-MINI-1 for ESP32-C5-MINI-1 and the same P4 design gains a 5 GHz band. Nothing about the P4 side changes.
 
-| | ESP32-P4X-Function-EV-Board | **ESP32-P4X-C5-Function-EV-Board** |
-|---|---|---|
-| Companion module | ESP32-C6-MINI-1 | **ESP32-C5-MINI-1** |
-| Wi-Fi | 2.4 GHz Wi-Fi 6 | **2.4 GHz + 5 GHz Wi-Fi 6** |
-| Bluetooth | 5 (LE) | 5 (LE) |
-| 802.15.4 | Yes | Yes |
-| P4 programming connector on board | No (USB Serial/JTAG only) | **Yes** — dedicated ESP-Prog/UART connector for P4 rev v3.x+ |
-| Main-board schematic/PCB/dimensions published | **No** | **Yes** — full set of PDFs + DXF |
-| Board revisions | Supersedes an EOL predecessor | No previous revisions |
+|                                               | ESP32-P4X-Function-EV-Board   | **ESP32-P4X-C5-Function-EV-Board**                           |
+| --------------------------------------------- | ----------------------------- | ------------------------------------------------------------ |
+| Companion module                              | ESP32-C6-MINI-1               | **ESP32-C5-MINI-1**                                          |
+| Wi-Fi                                         | 2.4 GHz Wi-Fi 6               | **2.4 GHz + 5 GHz Wi-Fi 6**                                  |
+| Bluetooth                                     | 5 (LE)                        | 5 (LE)                                                       |
+| 802.15.4                                      | Yes                           | Yes                                                          |
+| P4 programming connector on board             | No (USB Serial/JTAG only)     | **Yes** — dedicated ESP-Prog/UART connector for P4 rev v3.x+ |
+| Main-board schematic/PCB/dimensions published | **No**                        | **Yes** — full set of PDFs + DXF                             |
+| Board revisions                               | Supersedes an EOL predecessor | No previous revisions                                        |
 
 That third and fourth rows matter more than they look. This is currently the **only** ESP32-P4 board in the family for which Espressif publishes the main board's schematic, PCB layout and dimensions as direct downloads. If you are doing your own P4 hardware, this is the reference design you can actually read.
 
-Why 5 GHz matters for this specific board: it is a *camera and display* platform. Streaming 1080p H.264 out over Wi-Fi, or pulling video in, is exactly the workload that suffers on a congested 2.4 GHz band. If your product streams video, start here.
+Why 5 GHz matters for this specific board: it is a _camera and display_ platform. Streaming 1080p H.264 out over Wi-Fi, or pulling video in, is exactly the workload that suffers on a congested 2.4 GHz band. If your product streams video, start here.
 
 ---
 
@@ -54,17 +54,17 @@ Note that unlike the C6 board's user guide, this one commits to **32 MB PSRAM** 
 
 **Manufacturer:** [Espressif Systems — vendor sourcing guide](../../../vendors/espressif/README.md).
 
-| Part / interface | Role | Record |
-|---|---|---|
-| ESP32-P4 | Main SoC | [`espressif/esp32-p4`](../../../components/espressif/esp32-p4/README.md) · [memory subsystem](../../../components/espressif/esp32-p4/README.md#3-memory-subsystem) |
-| MicroSD slot | 4-bit mode | [`generic/micro-sd-sdmmc`](../../../components/generic/micro-sd-sdmmc/README.md) |
-| USB 2.0 OTG Type-C / Type-A / Full-Speed / Serial-JTAG | Four USB paths, two on one HS OTG controller | [`generic/usb-c-interface`](../../../components/generic/usb-c-interface/README.md) |
-| **ESP32-C5-MINI-1** | Dual-band Wi-Fi 6 + BLE 5 + 802.15.4 companion — **the entire reason this board exists** | **no record.** ⚠ Not covered by [ESP32-C6-WROOM-1](../../../components/espressif/esp32-c6-wroom-1/README.md), which is a different chip in a different module |
-| **ES8311** audio codec · **NS4150B** Class-D amplifier | Audio in/out | **no record** |
-| **IP101GR** | Ethernet PHY on the P4 EMAC RMII → RJ45 10/100 | **no record** |
-| **TPS2051C** | USB host power switch, 500 mA limit | **no record** |
-| `1.0K-GT-15PB` FPC connector · 7″ 1024 × 600 MIPI-DSI panel · **EK79007AD** + **EK73217BCGA** drivers (a **pair** on one panel, not alternatives) · 2 MP MIPI-CSI camera | Optional display and camera accessories | [ek79007ad](../../../components/fitipower/ek79007ad/README.md) · [ek73217bcga](../../../components/fitipower/ek73217bcga/README.md); connector and camera **no record** |
-| 16 MB SPI flash, 40 MHz and 32.768 kHz crystals, 3.3 V and `VDD_HP` bucks, 5 V→3.3 V LDO | — | **no record**; part numbers not published |
+| Part / interface                                                                                                                                                         | Role                                                                                     | Record                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ESP32-P4                                                                                                                                                                 | Main SoC                                                                                 | [`espressif/esp32-p4`](../../../components/espressif/esp32-p4/README.md) · [memory subsystem](../../../components/espressif/esp32-p4/README.md#3-memory-subsystem)      |
+| MicroSD slot                                                                                                                                                             | 4-bit mode                                                                               | [`generic/micro-sd-sdmmc`](../../../components/generic/micro-sd-sdmmc/README.md)                                                                                        |
+| USB 2.0 OTG Type-C / Type-A / Full-Speed / Serial-JTAG                                                                                                                   | Four USB paths, two on one HS OTG controller                                             | [`generic/usb-c-interface`](../../../components/generic/usb-c-interface/README.md)                                                                                      |
+| **ESP32-C5-MINI-1**                                                                                                                                                      | Dual-band Wi-Fi 6 + BLE 5 + 802.15.4 companion — **the entire reason this board exists** | **no record.** ⚠ Not covered by [ESP32-C6-WROOM-1](../../../components/espressif/esp32-c6-wroom-1/README.md), which is a different chip in a different module          |
+| **ES8311** audio codec · **NS4150B** Class-D amplifier                                                                                                                   | Audio in/out                                                                             | **no record**                                                                                                                                                           |
+| **IP101GR**                                                                                                                                                              | Ethernet PHY on the P4 EMAC RMII → RJ45 10/100                                           | **no record**                                                                                                                                                           |
+| **TPS2051C**                                                                                                                                                             | USB host power switch, 500 mA limit                                                      | **no record**                                                                                                                                                           |
+| `1.0K-GT-15PB` FPC connector · 7″ 1024 × 600 MIPI-DSI panel · **EK79007AD** + **EK73217BCGA** drivers (a **pair** on one panel, not alternatives) · 2 MP MIPI-CSI camera | Optional display and camera accessories                                                  | [ek79007ad](../../../components/fitipower/ek79007ad/README.md) · [ek73217bcga](../../../components/fitipower/ek73217bcga/README.md); connector and camera **no record** |
+| 16 MB SPI flash, 40 MHz and 32.768 kHz crystals, 3.3 V and `VDD_HP` bucks, 5 V→3.3 V LDO                                                                                 | —                                                                                        | **no record**; part numbers not published                                                                                                                               |
 
 Rows marked **no record** name a real fitted part with no entry under
 [`components/`](../../../components/README.md). Where a datasheet was retained it lives once in
@@ -100,14 +100,14 @@ The following are identical to the [ESP32-P4X-Function-EV-Board](../esp32-p4x-fu
 
 Unlike every other board in the P4 family, Espressif publishes this board's main-board design files directly, from `dl.espressif.com/schematics/` (S1). All four were retrieved and validated:
 
-| Document | Local file |
-|---|---|
-| Schematics | [artifacts/esp32-p4x-c5-function-ev-board-2.0-schematics.pdf](artifacts/esp32-p4x-c5-function-ev-board-2.0-schematics.pdf) |
-| PCB layout | [artifacts/esp32-p4x-c5-function-ev-board-2.0-pcb-layout.pdf](artifacts/esp32-p4x-c5-function-ev-board-2.0-pcb-layout.pdf) |
-| Dimensions (drawing) | [artifacts/esp32-p4x-c5-function-ev-board-2.0-dimensions.pdf](artifacts/esp32-p4x-c5-function-ev-board-2.0-dimensions.pdf) |
+| Document                     | Local file                                                                                                                 |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Schematics                   | [artifacts/esp32-p4x-c5-function-ev-board-2.0-schematics.pdf](artifacts/esp32-p4x-c5-function-ev-board-2.0-schematics.pdf) |
+| PCB layout                   | [artifacts/esp32-p4x-c5-function-ev-board-2.0-pcb-layout.pdf](artifacts/esp32-p4x-c5-function-ev-board-2.0-pcb-layout.pdf) |
+| Dimensions (drawing)         | [artifacts/esp32-p4x-c5-function-ev-board-2.0-dimensions.pdf](artifacts/esp32-p4x-c5-function-ev-board-2.0-dimensions.pdf) |
 | Dimensions (CAD source, DXF) | [artifacts/esp32-p4x-c5-function-ev-board-2.0-dimensions.dxf](artifacts/esp32-p4x-c5-function-ev-board-2.0-dimensions.dxf) |
 
-**Not published:** BOM, Gerbers, assembly drawing, or EDA source for the main board. Espressif directs those requests to `sales@espressif.com`. The *adapter* boards do have complete reference designs including BOM and Gerbers (see §7).
+**Not published:** BOM, Gerbers, assembly drawing, or EDA source for the main board. Espressif directs those requests to `sales@espressif.com`. The _adapter_ boards do have complete reference designs including BOM and Gerbers (see §7).
 
 The `-2.0-` in every filename is the board version. If Espressif issues a 2.1, these URLs will not silently update — re-check them.
 
@@ -127,11 +127,11 @@ Espressif's user guide points at the same `esp_brookesia_phone` example as the C
 
 Board-specific:
 
-| File | Bytes | SHA-256 |
-|---|---:|---|
-| artifacts/esp32-p4x-c5-function-ev-board-2.0-schematics.pdf | 789 023 | `ceff97cf20e86b30480f8410d285f411108b4402beb2f63c1a0559f5119b9bd9` |
+| File                                                        |     Bytes | SHA-256                                                            |
+| ----------------------------------------------------------- | --------: | ------------------------------------------------------------------ |
+| artifacts/esp32-p4x-c5-function-ev-board-2.0-schematics.pdf |   789 023 | `ceff97cf20e86b30480f8410d285f411108b4402beb2f63c1a0559f5119b9bd9` |
 | artifacts/esp32-p4x-c5-function-ev-board-2.0-pcb-layout.pdf | 1 858 663 | `99f52f5e42d09f31807ab3b434a62d494cc689303bdd6de4cd9d5f3ff5c06e16` |
-| artifacts/esp32-p4x-c5-function-ev-board-2.0-dimensions.pdf | 973 576 | `e17701e88dcd413dbc9c8dbc6756dd1e80548f0bbd28cb1bd026a5abc73c6473` |
+| artifacts/esp32-p4x-c5-function-ev-board-2.0-dimensions.pdf |   973 576 | `e17701e88dcd413dbc9c8dbc6756dd1e80548f0bbd28cb1bd026a5abc73c6473` |
 | artifacts/esp32-p4x-c5-function-ev-board-2.0-dimensions.dxf | 3 790 900 | `66098f18545d861f3655a80ecdf8e789a112c60da59ea77e5dd0eb2eca028a29` |
 
 Shared with the rest of the family in [`../shared-artifacts/`](../shared-artifacts/): ~~`esp-dev-kits-en-master-esp32p4.pdf`~~ (**archived 2026-08-24** — [record](../shared-artifacts/ARCHIVED-FRAMEWORK-GUIDES.md)), `1.0K-GT-15PB-fpc-connector-specification.pdf`, `camera-module-datasheet.pdf`, `display-datasheet.pdf`, `ek73217bcga-datasheet.pdf`, `ek79007ad-datasheet.pdf`, `lcd-subboard-schematics.pdf`, `lcd-subboard-pcb-layout.pdf`, `camera-subboard-schematics.pdf`, `camera-subboard-pcb-layout.pdf`, `lcd-adapter-board-reference-design.zip`, `camera-adapter-board-reference-design.zip`. Sizes and hashes are tabulated in the [P4X-Function-EV-Board record §12](../esp32-p4x-function-ev-board/README.md#12-local-artifacts).
@@ -152,12 +152,12 @@ The DXF files are AutoCAD drawing exchange format; Espressif suggests the free A
 > here still resolves as of 2026-08-28. Its EOL siblings were not so lucky; see
 > [`sources.md` §5](sources.md#5-retrieval-findings).
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Version | Establishes |
-|---|---|---|---|---|---|---|---|---|
-| S1 | ESP32-P4X-C5-Function-EV-Board User Guide | Espressif Systems | primary | manual | https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-c5-function-ev-board/user_guide.html | 2026-08-21 | esp-dev-kits `latest`, source commit `f6f80ab` | Feature list, component descriptions, 32 MB PSRAM, no previous revisions, design-file URLs, flash and LDO restrictions |
-| S2 | Espressif DevKits product catalogue | Espressif Systems | primary | store listing | https://www.espressif.com/en/products/devkits | 2026-08-21 | as served | Board lineup and marketing description |
-| S3 | ESP-IDF `COMPATIBILITY.md` and chip-support matrix | Espressif Systems | primary | repository | https://github.com/espressif/esp-idf/blob/master/COMPATIBILITY.md | 2026-08-21 | `master` as served | ESP32-C5 supported since ESP-IDF v5.5.2 |
-| S4 | Design files (schematics, PCB layout, dimensions PDF and DXF) | Espressif Systems | primary | schematic | https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-{schematics,pcb-layout,dimensions}.{pdf,dxf} | 2026-08-21 | board v2.0 | Circuit and mechanical detail; local artifacts |
+| ID  | Title                                                         | Publisher         | Class   | Medium        | URL                                                                                                                 | Retrieved  | Version                                        | Establishes                                                                                                            |
+| --- | ------------------------------------------------------------- | ----------------- | ------- | ------------- | ------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| S1  | ESP32-P4X-C5-Function-EV-Board User Guide                     | Espressif Systems | primary | manual        | https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4x-c5-function-ev-board/user_guide.html   | 2026-08-21 | esp-dev-kits `latest`, source commit `f6f80ab` | Feature list, component descriptions, 32 MB PSRAM, no previous revisions, design-file URLs, flash and LDO restrictions |
+| S2  | Espressif DevKits product catalogue                           | Espressif Systems | primary | store listing | https://www.espressif.com/en/products/devkits                                                                       | 2026-08-21 | as served                                      | Board lineup and marketing description                                                                                 |
+| S3  | ESP-IDF `COMPATIBILITY.md` and chip-support matrix            | Espressif Systems | primary | repository    | https://github.com/espressif/esp-idf/blob/master/COMPATIBILITY.md                                                   | 2026-08-21 | `master` as served                             | ESP32-C5 supported since ESP-IDF v5.5.2                                                                                |
+| S4  | Design files (schematics, PCB layout, dimensions PDF and DXF) | Espressif Systems | primary | schematic     | https://dl.espressif.com/schematics/ESP32_P4X_C5_Function_EV_board-2.0-{schematics,pcb-layout,dimensions}.{pdf,dxf} | 2026-08-21 | board v2.0                                     | Circuit and mechanical detail; local artifacts                                                                         |
 
 ---
 
@@ -170,6 +170,5 @@ The DXF files are AutoCAD drawing exchange format; Espressif suggests the free A
 - [Shared artifacts](../shared-artifacts/README.md) · [their sources](../shared-artifacts/sources.md)
 - [Espressif vendor sourcing guide](../../../vendors/espressif/README.md)
 - [Component index](../../../components/README.md) · [Device index](../../README.md)
-
 
 > **Shared artifact note.** The offline esp-dev-kits PDF for the ESP32-P4 boards (`esp-dev-kits-en-master-esp32p4.pdf`) was **archived 2026-08-24** — its content was already mined into this and the sibling board records. Provenance, SHA-256 and verified download URLs: [`shared-artifacts/ARCHIVED-FRAMEWORK-GUIDES.md`](../shared-artifacts/ARCHIVED-FRAMEWORK-GUIDES.md).

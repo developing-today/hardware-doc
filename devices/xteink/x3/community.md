@@ -59,12 +59,12 @@ which controller was never determined**, and the thread never resolved it. See
 
 The same thread reveals **at least four distinct back-casing variants**:
 
-| Variant | Reported by |
-|---|---|
-| Black logo + **sticker label** at the bottom | official site |
-| Grey logo + **engraved text** | Amazon.ca, higher serial |
-| **Completely clean back**, no markings | direct, early pre-order |
-| Faint labelling | direct |
+| Variant                                      | Reported by              |
+| -------------------------------------------- | ------------------------ |
+| Black logo + **sticker label** at the bottom | official site            |
+| Grey logo + **engraved text**                | Amazon.ca, higher serial |
+| **Completely clean back**, no markings       | direct, early pre-order  |
+| Faint labelling                              | direct                   |
 
 > "They'll outsource to a bunch of manufacturers who can meet the specs." · **Op**
 
@@ -83,22 +83,22 @@ The X3's NFC tag went unexplained for months. The resolution came from a firmwar
 maintainer and three owners. See [`features/nfc.md`](features/nfc.md) for the full
 evidence. Demonstrated uses:
 
-| Use | Type |
-|---|---|
-| *"I **wrote my contact infos**, in case it get lost"* — via an Android NFC writer app | **O, demonstrated** |
-| *"when I tap my phone to it it **automatically joins the X3 WiFi and opens the crosspoint manager** in the browser! I use it every time when I want to load up a new book."* | **P** |
-| iOS Shortcuts automation opening `http://crosspoint.local/` on tag detection, with screenshot | **P** |
-| *"I knew it could **clone NFC cards**"* | **H — unverified and implausible for a passive tag** |
+| Use                                                                                                                                                                          | Type                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| _"I **wrote my contact infos**, in case it get lost"_ — via an Android NFC writer app                                                                                        | **O, demonstrated**                                  |
+| _"when I tap my phone to it it **automatically joins the X3 WiFi and opens the crosspoint manager** in the browser! I use it every time when I want to load up a new book."_ | **P**                                                |
+| iOS Shortcuts automation opening `http://crosspoint.local/` on tag detection, with screenshot                                                                                | **P**                                                |
+| _"I knew it could **clone NFC cards**"_                                                                                                                                      | **H — unverified and implausible for a passive tag** |
 
-Key facts, both firsthand: *"**By default there is no data in the nfc tag**"* and
+Key facts, both firsthand: _"**By default there is no data in the nfc tag**"_ and
 iOS can **detect but not read/write** it while Android can do both.
 
 ## Reliability
 
-| Report | Date | Type |
-|---|---|---|
-| *"My **glass cracked** a bit on the rear side. So it might not have happened if I had black x3."* — asks which models have **metal backing**; **received no authoritative answer** | 2026-09-02 | **O** |
-| *"Do not step full body weight on your new XTEINK"* — r/ereader, 144 pts | 2026-05-02 | **O** |
+| Report                                                                                                                                                                             | Date       | Type  |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----- |
+| _"My **glass cracked** a bit on the rear side. So it might not have happened if I had black x3."_ — asks which models have **metal backing**; **received no authoritative answer** | 2026-09-02 | **O** |
+| _"Do not step full body weight on your new XTEINK"_ — r/ereader, 144 pts                                                                                                           | 2026-05-02 | **O** |
 
 The teardown independently confirms the back is **glass**, removable with a heat
 gun and suction cup. **No replacement-part source is known.**
@@ -123,15 +123,15 @@ is not treated as one here.
 
 ## Reach beyond the dedicated subreddits
 
-r/eink (*"My Xteink X3 Review (vs X4). The Antidote to Smartphones."*, 34 pts;
-*"Crosspoint on X3 - preview with **smooth antialiasing waveforms**"*, 55 pts ·
-**P**), r/ereader, r/kindle (*"Xteink X3 vs Kindle PPW 12th Gen Size
-Comparison"*), r/koreader (multiple sync threads), r/EDC, r/microreaders.
+r/eink (_"My Xteink X3 Review (vs X4). The Antidote to Smartphones."_, 34 pts;
+_"Crosspoint on X3 - preview with **smooth antialiasing waveforms**"_, 55 pts ·
+**P**), r/ereader, r/kindle (_"Xteink X3 vs Kindle PPW 12th Gen Size
+Comparison"_), r/koreader (multiple sync threads), r/EDC, r/microreaders.
 
 ## Weighting caveat
 
 One of the three dedicated subreddits is **vendor-operated** —
-*"r/xteinkreader is the main sub and **it's run by the company**"*
+_"r/xteinkreader is the main sub and **it's run by the company**"_
 ([r/xteinkHax `1sbjsr3`](https://old.reddit.com/r/xteinkHax/comments/1sbjsr3/) · **I**),
 and r/xteinkHax exists partly because a post was **removed from it**. Positive
 sentiment sampled from that subreddit alone should not be treated as independent.

@@ -16,12 +16,12 @@ the list is that short.
 
 M5Stack publishes the following under v1.1 names:
 
-| Asset | v1.1 URL / path | SHA-256 | Same as v1.0? |
-|---|---|---|---|
-| Schematic PDF | `m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1211/K134-V11_DIN_Meter_v1.0_2025_11_25_17_15_58.pdf` | `03ec335396e4f527119f89f697fca9887505dc1b28077871b2fb361ba6e4c070` | **byte-identical** |
-| Structure model | `m5stack/M5_Hardware` → `Products/K134-V11_DinMeter_v1.1/Structures/DinMeter_v1.1.stl` | `90f04d6a0ae2cbb6f888065382da46ab1d699188ccebf1510963cc4aef00fbf7` | **byte-identical** |
-| Dimension drawing | `.../1211/K134-din_meter_asm_v1.pdf` | `db42c8a995b6d0bf…` | **same file, same URL** as v1.0 |
-| GPIO PinMap | v1.1 doc page | — | **identical assignments** |
+| Asset             | v1.1 URL / path                                                                                 | SHA-256                                                            | Same as v1.0?                   |
+| ----------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------- |
+| Schematic PDF     | `m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1211/K134-V11_DIN_Meter_v1.0_2025_11_25_17_15_58.pdf` | `03ec335396e4f527119f89f697fca9887505dc1b28077871b2fb361ba6e4c070` | **byte-identical**              |
+| Structure model   | `m5stack/M5_Hardware` → `Products/K134-V11_DinMeter_v1.1/Structures/DinMeter_v1.1.stl`          | `90f04d6a0ae2cbb6f888065382da46ab1d699188ccebf1510963cc4aef00fbf7` | **byte-identical**              |
+| Dimension drawing | `.../1211/K134-din_meter_asm_v1.pdf`                                                            | `db42c8a995b6d0bf…`                                                | **same file, same URL** as v1.0 |
+| GPIO PinMap       | v1.1 doc page                                                                                   | —                                                                  | **identical assignments**       |
 
 Note the v1.1 schematic's own filename: `K134-V11_DIN_Meter_**v1.0**_2025_11_25…`. Even the
 name says v1.0.
@@ -35,17 +35,17 @@ conclude.
 
 ## The change
 
-| | DinMeter (K134) | DinMeter v1.1 (K134-V11) |
-|---|---|---|
-| Core module | [**Stamp-S3**](../../../components/m5stack/stamp-s3/README.md) (`S007`) | [**Stamp-S3A**](../../../components/m5stack/stamp-s3a/README.md) (`S007-V033`) |
-| Display controller (per docs) | **ST7789V2** | **ST7789P3** |
-| Package size | 136.0 × 93.0 × 23.0 mm | 136.0 × 95.0 × 24.0 mm |
-| Gross weight | 47.0 g | 44.9 g |
-| Bundle | adhesive tape, 250 mAh cell, sticker, DC-JACK terminal, back bracket | 250 mAh cell, **2.54-2P terminal**, **plastic back clip**, adhesive tape, **pin sticker** |
-| Everything electrical | — | **unchanged** |
+|                               | DinMeter (K134)                                                         | DinMeter v1.1 (K134-V11)                                                                  |
+| ----------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Core module                   | [**Stamp-S3**](../../../components/m5stack/stamp-s3/README.md) (`S007`) | [**Stamp-S3A**](../../../components/m5stack/stamp-s3a/README.md) (`S007-V033`)            |
+| Display controller (per docs) | **ST7789V2**                                                            | **ST7789P3**                                                                              |
+| Package size                  | 136.0 × 93.0 × 23.0 mm                                                  | 136.0 × 95.0 × 24.0 mm                                                                    |
+| Gross weight                  | 47.0 g                                                                  | 44.9 g                                                                                    |
+| Bundle                        | adhesive tape, 250 mAh cell, sticker, DC-JACK terminal, back bracket    | 250 mAh cell, **2.54-2P terminal**, **plastic back clip**, adhesive tape, **pin sticker** |
+| Everything electrical         | —                                                                       | **unchanged**                                                                             |
 
 The vendor's own "Product Comparison" table on the v1.1 page has exactly **one** row:
-*Main Controller — Stamp-S3A vs Stamp-S3*. It does not mention the display controller.
+_Main Controller — Stamp-S3A vs Stamp-S3_. It does not mention the display controller.
 
 ### 1. Stamp-S3 → Stamp-S3A
 
@@ -53,16 +53,16 @@ Fully documented, from both schematics, at
 [`components/m5stack/stamp-s3a/README.md`](../../../components/m5stack/stamp-s3a/README.md).
 Summary of what a DinMeter owner actually experiences:
 
-| Aspect | Effect on DinMeter v1.1 |
-|---|---|
-| **Sleep current** | `VIN_5V` sleep drops 310.89 µA → **6.84 µA** (vendor figures, method unstated). The most useful change for a battery-backed panel meter |
-| **Standby current** | 33.5 mA → **25.5 mA** |
-| **RGB LED** | ⚠ **Requires `GPIO38 = HIGH` before it will light.** See below |
-| **Antenna** | Rebuilt matching network; vendor claims better reception, publishes no figure |
-| **Regulator** | µPOL module → discrete buck + external 2.2 µH inductor |
-| **GPIO map** | **Unchanged** |
-| **PSRAM / flash** | **Unchanged** — ESP32-S3FN8, 8 MB flash, no PSRAM, on both |
-| **Firmware source compatibility** | **Compatible**, except RGB LED |
+| Aspect                            | Effect on DinMeter v1.1                                                                                                                 |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sleep current**                 | `VIN_5V` sleep drops 310.89 µA → **6.84 µA** (vendor figures, method unstated). The most useful change for a battery-backed panel meter |
+| **Standby current**               | 33.5 mA → **25.5 mA**                                                                                                                   |
+| **RGB LED**                       | ⚠ **Requires `GPIO38 = HIGH` before it will light.** See below                                                                         |
+| **Antenna**                       | Rebuilt matching network; vendor claims better reception, publishes no figure                                                           |
+| **Regulator**                     | µPOL module → discrete buck + external 2.2 µH inductor                                                                                  |
+| **GPIO map**                      | **Unchanged**                                                                                                                           |
+| **PSRAM / flash**                 | **Unchanged** — ESP32-S3FN8, 8 MB flash, no PSRAM, on both                                                                              |
+| **Firmware source compatibility** | **Compatible**, except RGB LED                                                                                                          |
 
 > #### ⚠ The RGB LED will not light with stock M5Unified
 >
@@ -77,19 +77,20 @@ Summary of what a DinMeter owner actually experiences:
 >
 > **Status: `inferred` — predicted from vendor documentation + schematic + source read. Not
 > reproduced on hardware.** Workaround (`not-tested`):
+>
 > ```cpp
 > pinMode(38, OUTPUT); digitalWrite(38, HIGH); delay(1);   // then drive GPIO21 as usual
 > ```
 
 ### 2. ST7789V2 → ST7789P3
 
-| Source | v1.0 | v1.1 |
-|---|---|---|
-| Features list | "ST7789v2 screen" | "**ST7789P3** display" |
-| Specification row *Display Driver* | `ST7789V2` | `ST7789P3` |
-| PinMap section heading | `ST7789V2` | `ST7789P3` |
-| *Datasheets* section | links `ST7789V2_SPEC_V1.0.pdf` | **no display datasheet at all** |
-| Product Comparison table | — | **does not mention the display** |
+| Source                             | v1.0                           | v1.1                             |
+| ---------------------------------- | ------------------------------ | -------------------------------- |
+| Features list                      | "ST7789v2 screen"              | "**ST7789P3** display"           |
+| Specification row _Display Driver_ | `ST7789V2`                     | `ST7789P3`                       |
+| PinMap section heading             | `ST7789V2`                     | `ST7789P3`                       |
+| _Datasheets_ section               | links `ST7789V2_SPEC_V1.0.pdf` | **no display datasheet at all**  |
+| Product Comparison table           | —                              | **does not mention the display** |
 
 The change is real in the documentation and consistent across three places on the page. But
 M5Stack **withdrew the datasheet link** rather than replacing it, publishes no ST7789P3
@@ -112,18 +113,18 @@ changes with no electrical meaning. **[DOC]**
 
 ## Identity and variants
 
-| Property | Value | Evidence |
-|---|---|---|
-| Marketed name | **DinMeter v1.1** | docs page title, 2026-09-04 |
-| SKU | **`K134-V11`** | docs page header; shop variant `sku: "K134-V11"` |
-| Documentation | <https://docs.m5stack.com/en/core/DinMeter_v1.1> (HTTP 200) | verified 2026-09-04 |
-| Shop listing | <https://shop.m5stack.com/products/m5stack-din-meter-v1-1-with-m5stamps3a> | HTTP 200 |
-| Shop product id / variant id | `9014041182465` / `47570426593537` | `…/…​.js` JSON |
-| Created / published | `2026-01-30T10:02:16+08:00` / `2026-01-30T12:30:47+08:00` | shop JSON |
-| Tags | `ESP32-S3`, `STAMP` | shop JSON |
-| Shipping weight | 70 g | shop JSON |
-| Price | **USD 24.50**, in stock | shop JSON, 2026-09-04 |
-| Regional variants | none found | — |
+| Property                     | Value                                                                      | Evidence                                         |
+| ---------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------ |
+| Marketed name                | **DinMeter v1.1**                                                          | docs page title, 2026-09-04                      |
+| SKU                          | **`K134-V11`**                                                             | docs page header; shop variant `sku: "K134-V11"` |
+| Documentation                | <https://docs.m5stack.com/en/core/DinMeter_v1.1> (HTTP 200)                | verified 2026-09-04                              |
+| Shop listing                 | <https://shop.m5stack.com/products/m5stack-din-meter-v1-1-with-m5stamps3a> | HTTP 200                                         |
+| Shop product id / variant id | `9014041182465` / `47570426593537`                                         | `…/…​.js` JSON                                   |
+| Created / published          | `2026-01-30T10:02:16+08:00` / `2026-01-30T12:30:47+08:00`                  | shop JSON                                        |
+| Tags                         | `ESP32-S3`, `STAMP`                                                        | shop JSON                                        |
+| Shipping weight              | 70 g                                                                       | shop JSON                                        |
+| Price                        | **USD 24.50**, in stock                                                    | shop JSON, 2026-09-04                            |
+| Regional variants            | none found                                                                 | —                                                |
 
 ---
 
@@ -131,24 +132,24 @@ changes with no electrical meaning. **[DOC]**
 
 Identical to v1.0 except as noted:
 
-| Specification | v1.1 value | Same as v1.0? |
-|---|---|---|
-| SoC | ESP32-S3FN8 @ 240 MHz | ✔ |
-| Flash | 8 MB | ✔ |
-| PSRAM | none | ✔ |
-| Display driver | **ST7789P3** | ✘ (was ST7789V2) |
-| Resolution | 135 × 240 | ✔ |
-| DC input | 6 – 36 V | ✔ |
-| Charging current | 100 mA | ✔ |
-| Grove load | PORT.A 5 V @ 220 mA, PORT.B 5 V @ 220 mA | ✔ |
-| Standby current (battery) | DC 4.2 V @ 38.4 µA | ✔ — **note:** unchanged despite the module's much lower sleep current, because the board latches the battery *off* rather than sleeping |
-| Battery socket | 1.25 mm-2P | ✔ |
-| Operating temp | 0 – 40 °C | ✔ |
-| Product size / weight | 53.0 × 30.0 × 32.0 mm / 17.8 g | ✔ |
-| Package size / gross | 136.0 × 95.0 × 24.0 mm / 44.9 g | ✘ |
+| Specification             | v1.1 value                               | Same as v1.0?                                                                                                                            |
+| ------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| SoC                       | ESP32-S3FN8 @ 240 MHz                    | ✔                                                                                                                                       |
+| Flash                     | 8 MB                                     | ✔                                                                                                                                       |
+| PSRAM                     | none                                     | ✔                                                                                                                                       |
+| Display driver            | **ST7789P3**                             | ✘ (was ST7789V2)                                                                                                                         |
+| Resolution                | 135 × 240                                | ✔                                                                                                                                       |
+| DC input                  | 6 – 36 V                                 | ✔                                                                                                                                       |
+| Charging current          | 100 mA                                   | ✔                                                                                                                                       |
+| Grove load                | PORT.A 5 V @ 220 mA, PORT.B 5 V @ 220 mA | ✔                                                                                                                                       |
+| Standby current (battery) | DC 4.2 V @ 38.4 µA                       | ✔ — **note:** unchanged despite the module's much lower sleep current, because the board latches the battery _off_ rather than sleeping |
+| Battery socket            | 1.25 mm-2P                               | ✔                                                                                                                                       |
+| Operating temp            | 0 – 40 °C                                | ✔                                                                                                                                       |
+| Product size / weight     | 53.0 × 30.0 × 32.0 mm / 17.8 g           | ✔                                                                                                                                       |
+| Package size / gross      | 136.0 × 95.0 × 24.0 mm / 44.9 g          | ✘                                                                                                                                        |
 
 The unchanged 38.4 µA standby figure is worth pausing on: it is quoted identically on both
-pages, which is consistent with it being a *board* measurement dominated by the latch circuit
+pages, which is consistent with it being a _board_ measurement dominated by the latch circuit
 rather than by the module. **[INF]**
 
 ---
@@ -168,20 +169,20 @@ and all of which apply to v1.0 too except the last:
 
 ## Everything else
 
-| Topic | Where |
-|---|---|
-| Full GPIO map, buses, power tree, designator census | [`../dinmeter/pinouts-and-buses.md`](../dinmeter/pinouts-and-buses.md) |
-| Arduino / ESP-IDF / UiFlow2 / MicroPython | [`../dinmeter/development.md`](../dinmeter/development.md) |
-| Feature guides (encoder, display, RTC, buzzer, power, Grove, Wi-Fi/BLE, mounting, RGB) | [`../dinmeter/features/`](../dinmeter/features/README.md) |
-| Factory firmware and restore | [`../dinmeter/factory-firmware.md`](../dinmeter/factory-firmware.md) |
-| Projects and community | [`../dinmeter/projects-and-community.md`](../dinmeter/projects-and-community.md) |
-| Comparisons (Waveshare knob, M5Dial, DIY) | [`../dinmeter/comparisons-and-recommendations.md`](../dinmeter/comparisons-and-recommendations.md) |
-| Coverage, resources/conflicts, compatibility | [`../dinmeter/coverage.md`](../dinmeter/coverage.md), [`../dinmeter/resources-and-conflicts.md`](../dinmeter/resources-and-conflicts.md), [`../dinmeter/compatibility-and-status.md`](../dinmeter/compatibility-and-status.md) |
-| Research log, commands, sources | [`../dinmeter/research-log.md`](../dinmeter/research-log.md), [`../dinmeter/commands.md`](../dinmeter/commands.md), [`../dinmeter/sources.md`](../dinmeter/sources.md) |
-| Media provenance | [`../dinmeter/media.md`](../dinmeter/media.md) |
-| **v1.1-specific conflicts** | [`gaps-and-conflicts.md`](gaps-and-conflicts.md) |
-| **v1.1-specific pricing** | [`market-and-pricing.md`](market-and-pricing.md) |
-| **v1.1-specific sources** | [`sources.md`](sources.md) |
+| Topic                                                                                  | Where                                                                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Full GPIO map, buses, power tree, designator census                                    | [`../dinmeter/pinouts-and-buses.md`](../dinmeter/pinouts-and-buses.md)                                                                                                                                                         |
+| Arduino / ESP-IDF / UiFlow2 / MicroPython                                              | [`../dinmeter/development.md`](../dinmeter/development.md)                                                                                                                                                                     |
+| Feature guides (encoder, display, RTC, buzzer, power, Grove, Wi-Fi/BLE, mounting, RGB) | [`../dinmeter/features/`](../dinmeter/features/README.md)                                                                                                                                                                      |
+| Factory firmware and restore                                                           | [`../dinmeter/factory-firmware.md`](../dinmeter/factory-firmware.md)                                                                                                                                                           |
+| Projects and community                                                                 | [`../dinmeter/projects-and-community.md`](../dinmeter/projects-and-community.md)                                                                                                                                               |
+| Comparisons (Waveshare knob, M5Dial, DIY)                                              | [`../dinmeter/comparisons-and-recommendations.md`](../dinmeter/comparisons-and-recommendations.md)                                                                                                                             |
+| Coverage, resources/conflicts, compatibility                                           | [`../dinmeter/coverage.md`](../dinmeter/coverage.md), [`../dinmeter/resources-and-conflicts.md`](../dinmeter/resources-and-conflicts.md), [`../dinmeter/compatibility-and-status.md`](../dinmeter/compatibility-and-status.md) |
+| Research log, commands, sources                                                        | [`../dinmeter/research-log.md`](../dinmeter/research-log.md), [`../dinmeter/commands.md`](../dinmeter/commands.md), [`../dinmeter/sources.md`](../dinmeter/sources.md)                                                         |
+| Media provenance                                                                       | [`../dinmeter/media.md`](../dinmeter/media.md)                                                                                                                                                                                 |
+| **v1.1-specific conflicts**                                                            | [`gaps-and-conflicts.md`](gaps-and-conflicts.md)                                                                                                                                                                               |
+| **v1.1-specific pricing**                                                              | [`market-and-pricing.md`](market-and-pricing.md)                                                                                                                                                                               |
+| **v1.1-specific sources**                                                              | [`sources.md`](sources.md)                                                                                                                                                                                                     |
 
 ---
 
@@ -209,10 +210,10 @@ content.
 
 ## Components fitted (deltas only)
 
-| Function | v1.1 part | Record |
-|---|---|---|
-| Core module | **Stamp-S3A** `S007-V033` | [`components/m5stack/stamp-s3a`](../../../components/m5stack/stamp-s3a/README.md) |
-| Display controller | **ST7789P3** | [`components/sitronix/st7789p3`](../../../components/sitronix/st7789p3/README.md) |
+| Function           | v1.1 part                 | Record                                                                            |
+| ------------------ | ------------------------- | --------------------------------------------------------------------------------- |
+| Core module        | **Stamp-S3A** `S007-V033` | [`components/m5stack/stamp-s3a`](../../../components/m5stack/stamp-s3a/README.md) |
+| Display controller | **ST7789P3**              | [`components/sitronix/st7789p3`](../../../components/sitronix/st7789p3/README.md) |
 
 All other fitted parts are as listed in the
 [K134 key-specification table](../dinmeter/README.md#key-specifications) — same schematic, same

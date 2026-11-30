@@ -47,7 +47,7 @@ Bluetooth**, and it also owns the 5 V boost enable.
 
 `Xinyuan-LilyGO/T-Display-K230-nRF9151` @ `ed4ecbe34162dec9b81213a400198125bbd6e36f`
 
-Selected specifically as an example of *how to vendor upstream code properly*: the upstream Serial
+Selected specifically as an example of _how to vendor upstream code properly_: the upstream Serial
 LTE Modem is a **pinned submodule** at `13c80da97fe4d55ecb5a9745834d97be22821307`, the five
 patches are named for what they do, and the README pre-empts the classic nRF91 confusion by
 stating that `tfm_merged.hex` does **not** update the modem firmware. This is better hygiene than
@@ -71,25 +71,25 @@ highest-value thing a reader with hardware can do.
 
 ## Deliberately not selected, with reasons
 
-| Candidate | Reason |
-|---|---|
+| Candidate                     | Reason                                                                                                                                                            |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`T-Display-K230_canmv_rt`** | **NOT EXAMINED.** 745 MB, 25★ — more than the main BSP's 1 — created 2025-03-05, last push 2026-08-03. **The largest known gap in this survey.** Start here next. |
-| `kendryte/k230_sdk` (dual-OS) | Targets Canaan EVB/CanMV. Its images boot but drive none of this board's peripherals. |
-| `canmv_k230`, `MaixPy` | K230-capable, **no board profile**. Display, touch and keyboard need porting. |
-| `intx82/k230-debian` | Stale: last push 2024-12-03, 1★, not board-specific. |
-| Independent Meshtastic UI | Announced 2026-06-02, **no repository located**. |
-| Bruce firmware | **Wrong architecture** — ESP32-only. A refuted association, recorded so it is not chased again. |
+| `kendryte/k230_sdk` (dual-OS) | Targets Canaan EVB/CanMV. Its images boot but drive none of this board's peripherals.                                                                             |
+| `canmv_k230`, `MaixPy`        | K230-capable, **no board profile**. Display, touch and keyboard need porting.                                                                                     |
+| `intx82/k230-debian`          | Stale: last push 2024-12-03, 1★, not board-specific.                                                                                                              |
+| Independent Meshtastic UI     | Announced 2026-06-02, **no repository located**.                                                                                                                  |
+| Bruce firmware                | **Wrong architecture** — ESP32-only. A refuted association, recorded so it is not chased again.                                                                   |
 
 ## Feature coverage of the selected set
 
-| Feature | Covered by |
-|---|---|
-| Display, touch, keyboard, camera, audio, microSD, USB, battery, GPIO, Wi-Fi, Ethernet, LoRa, KPU | `K230-BSP-FULL` + `K230-LAUNCHER-MODULES` |
-| BLE | `K230-NRF52840-AT` |
-| Cellular, GNSS | `K230-NRF9151-SLM` |
-| Build system, toolchain | `K230-LINUX-SDK` |
-| Recovery / boot ROM | `OREBOOT` |
-| **Not covered by any example** | **HDMI beyond a test page; the DPU (no projector fitted); RGB-IR (no sensor); the two spare CSI inputs; deep sleep** |
+| Feature                                                                                          | Covered by                                                                                                           |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Display, touch, keyboard, camera, audio, microSD, USB, battery, GPIO, Wi-Fi, Ethernet, LoRa, KPU | `K230-BSP-FULL` + `K230-LAUNCHER-MODULES`                                                                            |
+| BLE                                                                                              | `K230-NRF52840-AT`                                                                                                   |
+| Cellular, GNSS                                                                                   | `K230-NRF9151-SLM`                                                                                                   |
+| Build system, toolchain                                                                          | `K230-LINUX-SDK`                                                                                                     |
+| Recovery / boot ROM                                                                              | `OREBOOT`                                                                                                            |
+| **Not covered by any example**                                                                   | **HDMI beyond a test page; the DPU (no projector fitted); RGB-IR (no sensor); the two spare CSI inputs; deep sleep** |
 
 ## Validation status
 

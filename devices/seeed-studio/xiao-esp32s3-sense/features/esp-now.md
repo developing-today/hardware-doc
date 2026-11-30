@@ -13,12 +13,12 @@ Seeed's summary of why it exists:
 
 Supported topologies: **one-to-one, one-to-many, many-to-one and many-to-many**.
 
-| Versus | ESP-NOW advantage |
-|---|---|
+| Versus    | ESP-NOW advantage                                          |
+| --------- | ---------------------------------------------------------- |
 | **Wi-Fi** | Lower power, lower latency, longer range, no router needed |
-| **BLE** | No pairing process, lower power, higher throughput |
+| **BLE**   | No pairing process, lower power, higher throughput         |
 
-**When *not* to use it:** ESP-NOW suits fast, reliable, low-power point-to-point links. Complex networks, many devices, or anything needing IP (cloud, MQTT, web) still want Wi-Fi.
+**When _not_ to use it:** ESP-NOW suits fast, reliable, low-power point-to-point links. Complex networks, many devices, or anything needing IP (cloud, MQTT, web) still want Wi-Fi.
 
 ## 2. Why it fits this board particularly well
 
@@ -70,7 +70,7 @@ void loop() {
 
 Receiver side registers `esp_now_register_recv_cb()` and reads the payload in the callback.
 
-> ⚠ Seeed's example includes the comment *"You need input your XIAO ESP32 Series MAC, **Cannot copy directly!!!!**"* — the MAC addresses in the tutorial are those of the author's boards. Print `WiFi.macAddress()` on each of your own devices first. Using the tutorial's values is the single most common ESP-NOW mistake.
+> ⚠ Seeed's example includes the comment _"You need input your XIAO ESP32 Series MAC, **Cannot copy directly!!!!**"_ — the MAC addresses in the tutorial are those of the author's boards. Print `WiFi.macAddress()` on each of your own devices first. Using the tutorial's values is the single most common ESP-NOW mistake.
 
 ## 4. Channel and coexistence rules
 
@@ -84,13 +84,13 @@ These cause most ESP-NOW failures and are not board-specific, but they are worth
 
 ## 5. Limits
 
-| Limit | Value |
-|---|---|
-| **Max payload** | **250 bytes** per packet |
-| Encrypted peers | 6 (ESP32-S3, with encryption enabled) |
-| Total peers | 20 |
-| Channel | must match across peers |
-| Delivery | callback reports success/failure; **no automatic retry** |
+| Limit           | Value                                                    |
+| --------------- | -------------------------------------------------------- |
+| **Max payload** | **250 bytes** per packet                                 |
+| Encrypted peers | 6 (ESP32-S3, with encryption enabled)                    |
+| Total peers     | 20                                                       |
+| Channel         | must match across peers                                  |
+| Delivery        | callback reports success/failure; **no automatic retry** |
 
 **250 bytes is the number to design around.** A QVGA JPEG from this board is tens of kilobytes — that is hundreds of packets, needing your own chunking, sequencing and reassembly. ESP-NOW has no fragmentation layer.
 
@@ -109,6 +109,7 @@ The protocol is Espressif's and behaves identically across ESP32 boards, so ther
 Seeed's tutorial itself is cross-device (XIAO ESP32S3 ↔ C3 ↔ C6), which is a useful signal: ESP-NOW works across the XIAO family, so a cheap [ESP32C3 at $4.99](../market-and-pricing.md) makes a sensible receiver for a Sense camera node.
 
 ## 8. Related
+
 - [`wifi-and-bluetooth.md`](wifi-and-bluetooth.md) — radio, antenna, coexistence
 - [`ble.md`](ble.md) — the other pin-free radio option
 - [`deep-sleep.md`](deep-sleep.md) — why avoiding association matters here

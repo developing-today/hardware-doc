@@ -1,13 +1,13 @@
 # T-Display-S3 — touch (Touch SKU only)
 
-| | |
-|---|---|
-| Fitted on | `H587` / `H589` "Touch" SKUs and the `H717`-style shell bundles. **Not** on `H569`/`H577` |
-| Controller | **Hynitron CST816S** (early boards) or **CST328** (later) — see [revision R1](../../t-display-s3-shared/board-revision-drift.md#r1--t-display-s3-touch-cst816s--cst328) |
-| Bus | I²C on **GPIO17 (SCL) / GPIO18 (SDA)**, 10 kΩ pull-ups fitted on board |
-| Address | **`0x15`** (CST816S) · **`0x1A`** (CST328) |
-| IRQ / RST | **GPIO16** (`TOUCH_INT`) / **GPIO21** (`TOUCH_RES`) |
-| Component records | [`hynitron/cst816d`](../../../../components/hynitron/cst816d/README.md) (CST816 family) · [`hynitron/cst328`](../../../../components/hynitron/cst328/README.md) |
+|                   |                                                                                                                                                                         |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fitted on         | `H587` / `H589` "Touch" SKUs and the `H717`-style shell bundles. **Not** on `H569`/`H577`                                                                               |
+| Controller        | **Hynitron CST816S** (early boards) or **CST328** (later) — see [revision R1](../../t-display-s3-shared/board-revision-drift.md#r1--t-display-s3-touch-cst816s--cst328) |
+| Bus               | I²C on **GPIO17 (SCL) / GPIO18 (SDA)**, 10 kΩ pull-ups fitted on board                                                                                                  |
+| Address           | **`0x15`** (CST816S) · **`0x1A`** (CST328)                                                                                                                              |
+| IRQ / RST         | **GPIO16** (`TOUCH_INT`) / **GPIO21** (`TOUCH_RES`)                                                                                                                     |
+| Component records | [`hynitron/cst816d`](../../../../components/hynitron/cst816d/README.md) (CST816 family) · [`hynitron/cst328`](../../../../components/hynitron/cst328/README.md)         |
 
 ## The generation split, and the single flag that decides it
 
@@ -28,10 +28,10 @@ touch controller found** — which is exactly [issue #125](https://github.com/Xi
 **The evidence that both generations exist** is that the board repository ships **both**
 register documents:
 
-| File in `datasheet/` @ `ec889e7` | Bytes | Now filed at |
-|---|---|---|
-| `CST816S寄存器说明-20190508.pdf` | 76 816 | [`components/hynitron/cst816d/artifacts/`](../../../../components/hynitron/cst816d/artifacts/cst816s-register-guide-cn-20190508-lilygo-mirror.pdf) |
-| `CST328数据手册V2.2.pdf` | 1 297 291 | [`components/hynitron/cst328/artifacts/`](../../../../components/hynitron/cst328/artifacts/cst328-datasheet-cn-v2.2-lilygo-mirror.pdf) |
+| File in `datasheet/` @ `ec889e7` | Bytes     | Now filed at                                                                                                                                       |
+| -------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CST816S寄存器说明-20190508.pdf` | 76 816    | [`components/hynitron/cst816d/artifacts/`](../../../../components/hynitron/cst816d/artifacts/cst816s-register-guide-cn-20190508-lilygo-mirror.pdf) |
+| `CST328数据手册V2.2.pdf`         | 1 297 291 | [`components/hynitron/cst328/artifacts/`](../../../../components/hynitron/cst328/artifacts/cst328-datasheet-cn-v2.2-lilygo-mirror.pdf)             |
 
 A board with one controller does not need two register manuals.
 

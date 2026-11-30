@@ -6,18 +6,18 @@
 
 ## Where it went
 
-| | |
-|---|---|
-| Was | `scratch/waveshare-epaper/` |
-| Now | `archive/devices/waveshare/esp32-s3-epaper-3.97/artifacts/research-scratch/` |
+|                    |                                                                                                                                                                      |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Was                | `scratch/waveshare-epaper/`                                                                                                                                          |
+| Now                | `archive/devices/waveshare/esp32-s3-epaper-3.97/artifacts/research-scratch/`                                                                                         |
 | Destination README | [`devices/waveshare/esp32-s3-epaper-3.97/artifacts/research-scratch/README`](../../../../archive/devices/waveshare/esp32-s3-epaper-3.97/artifacts/research-scratch/) |
-| Files | 4 |
-| Directories | 0 |
-| Symlinks | 0 |
-| Bytes | 232,661 |
-| Tree digest | `9e5325d55223bb43006a536656efa043e56cedf404391fe9e9cf519075e907b7` |
-| Move method | `mv` only — no copy, no delete, no rename |
-| Verification | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical** |
+| Files              | 4                                                                                                                                                                    |
+| Directories        | 0                                                                                                                                                                    |
+| Symlinks           | 0                                                                                                                                                                    |
+| Bytes              | 232,661                                                                                                                                                              |
+| Tree digest        | `9e5325d55223bb43006a536656efa043e56cedf404391fe9e9cf519075e907b7`                                                                                                   |
+| Move method        | `mv` only — no copy, no delete, no rename                                                                                                                            |
+| Verification       | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical**                                                           |
 
 `archive/` is a tracked symlink to this repository's slice of the sibling `repo-archive`
 checkout. **It is machine-local — a fresh clone will not have it.** The destination README

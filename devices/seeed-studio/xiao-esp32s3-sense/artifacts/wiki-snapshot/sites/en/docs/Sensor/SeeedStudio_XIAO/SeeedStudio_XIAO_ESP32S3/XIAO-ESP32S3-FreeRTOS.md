@@ -11,8 +11,8 @@ slug: /xiao-esp32s3-freertos
 last_update:
   date: 09/14/2024
   author: Priyanshu Roy
-createdAt: '2024-08-05'
-updatedAt: '2026-01-21'
+createdAt: "2024-08-05"
+updatedAt: "2026-01-21"
 url: https://wiki.seeedstudio.com/xiao-esp32s3-freertos/
 ---
 
@@ -173,10 +173,12 @@ idf.py menuconfig
 ```
 
 **Flash Size Configuration:**
+
 1. Navigate to: **Serial flasher config → Flash size**
 2. Set to: **8 MB**
 
 **PSRAM Configuration:**
+
 1. Navigate to: **Component config → ESP PSRAM**
 2. Enable: **Support for external, SPI-connected RAM**
 3. Set **SPI RAM mode** to: **Octal Mode PSRAM**
@@ -275,25 +277,26 @@ void app_main(void) {
 
 ![Xiao ESP32S3 Pinout reference picture](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/2.jpg)
 
-| Label | GPIO | Alt Function |
-|-------|------|--------------|
-| D0    | 1    | ADC1_CH0     |
-| D1    | 2    | ADC1_CH1     |
-| D2    | 3    | ADC1_CH2     |
-| D3    | 4    | ADC1_CH3     |
-| D4    | 5    | ADC1_CH4, SDA |
-| D5    | 6    | ADC1_CH5, SCL |
-| D6    | 43   | TX           |
-| D7    | 44   | RX           |
-| D8    | 7    | ADC1_CH6, SS |
-| D9    | 8    | ADC1_CH7, SCK |
+| Label | GPIO | Alt Function   |
+| ----- | ---- | -------------- |
+| D0    | 1    | ADC1_CH0       |
+| D1    | 2    | ADC1_CH1       |
+| D2    | 3    | ADC1_CH2       |
+| D3    | 4    | ADC1_CH3       |
+| D4    | 5    | ADC1_CH4, SDA  |
+| D5    | 6    | ADC1_CH5, SCL  |
+| D6    | 43   | TX             |
+| D7    | 44   | RX             |
+| D8    | 7    | ADC1_CH6, SS   |
+| D9    | 8    | ADC1_CH7, SCK  |
 | D10   | 9    | ADC1_CH8, MISO |
 
 :::note
+
 - GPIO 19 and 20 are used for USB D-/D+ and should not be reconfigured
 - The onboard LED on GPIO 21 is active LOW (set to 0 to turn on)
 - All pins D0-D10 support analog input via ADC1
-:::
+  :::
 
 #### Building and Flashing
 
@@ -314,15 +317,18 @@ Replace `/dev/ttyACM0` with your actual serial port (on Windows, typically `COM3
 #### Troubleshooting Board Configuration
 
 **PSRAM Not Detected:**
+
 - Verify Octal mode is selected (not Quad)
 - Check that flash size is set to 8MB
 - Ensure ESP-IDF version is 4.4 or later
 
 **Upload Fails:**
+
 - Press and hold the BOOT button while connecting USB
 - Try reducing upload speed: `idf.py -p PORT -b 115200 flash`
 
 **Pin Conflicts:**
+
 - Avoid using GPIO pins 19 and 20 (USB D- and D+)
 - XIAO_LED (GPIO 21) is shared with the onboard LED
 

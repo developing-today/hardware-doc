@@ -6,8 +6,8 @@
 
 ## 🖼️ Display Previews
 
-| Full Red | Color Bars | Gradient |
-|:---:|:---:|:---:|
+|            Full Red            |                  Color Bars                  |                 Gradient                 |
+| :----------------------------: | :------------------------------------------: | :--------------------------------------: |
 | ![Red](images/pattern_red.png) | ![Color Bars](images/pattern_color_bars.png) | ![Gradient](images/pattern_gradient.png) |
 
 ---
@@ -18,12 +18,12 @@ If you Google this board, every guide tells you to use `ST77916` or similar SPI 
 
 The display on the Waveshare ESP32-S3-Knob is an **SH8601 AMOLED** panel (`H0185Y040X`), and it requires a completely different approach:
 
-| ❌ Wrong (what everyone tries) | ✅ Correct (what this repo does) |
-|---|---|
-| `Arduino_ST77916` / `Arduino_GFX` | `esp_lcd_sh8601` (ESP-IDF) |
-| 8-bit SPI commands | **32-bit QSPI commands** |
-| 20 MHz clock | **40 MHz clock** |
-| Standard SPI init | 100+ vendor-specific init commands |
+| ❌ Wrong (what everyone tries)    | ✅ Correct (what this repo does)   |
+| --------------------------------- | ---------------------------------- |
+| `Arduino_ST77916` / `Arduino_GFX` | `esp_lcd_sh8601` (ESP-IDF)         |
+| 8-bit SPI commands                | **32-bit QSPI commands**           |
+| 20 MHz clock                      | **40 MHz clock**                   |
+| Standard SPI init                 | 100+ vendor-specific init commands |
 
 This was confirmed by **directly analyzing the original `WX-ESP32S3-KNOB_V1.2.bin` firmware** — specifically the `lcd_bsp.c` source in Waveshare's official Arduino demo package.
 
@@ -38,27 +38,28 @@ This was confirmed by **directly analyzing the original `WX-ESP32S3-KNOB_V1.2.bi
 - Rotary encoder cycles through 5 test patterns
 
 ### Test Patterns
-| Key | Pattern |
-|-----|---------|
-| `0` | Full Red |
-| `1` | Full Green |
-| `2` | Full Blue |
+
+| Key | Pattern               |
+| --- | --------------------- |
+| `0` | Full Red              |
+| `1` | Full Green            |
+| `2` | Full Blue             |
 | `3` | Color Bars (8 colors) |
-| `4` | Cyan→Green Gradient |
+| `4` | Cyan→Green Gradient   |
 
 ---
 
 ## 🔧 Hardware
 
-| Component | Detail |
-|---|---|
-| **Board** | Waveshare ESP32-S3-KNOB (`ESP32-S3-KNOB V1.1`) |
-| **MCU** | ESP32-S3R8 (8MB PSRAM, 240MHz) |
-| **Display** | 1.85" Round AMOLED — `H0185Y040X` |
-| **Display Driver** | **SH8601** (QSPI) |
-| **Interface** | Quad-SPI (4 data lines) |
-| **Resolution** | 360 × 360 px |
-| **Color depth** | RGB565 (16-bit) |
+| Component          | Detail                                         |
+| ------------------ | ---------------------------------------------- |
+| **Board**          | Waveshare ESP32-S3-KNOB (`ESP32-S3-KNOB V1.1`) |
+| **MCU**            | ESP32-S3R8 (8MB PSRAM, 240MHz)                 |
+| **Display**        | 1.85" Round AMOLED — `H0185Y040X`              |
+| **Display Driver** | **SH8601** (QSPI)                              |
+| **Interface**      | Quad-SPI (4 data lines)                        |
+| **Resolution**     | 360 × 360 px                                   |
+| **Color depth**    | RGB565 (16-bit)                                |
 
 ### Pin Configuration
 

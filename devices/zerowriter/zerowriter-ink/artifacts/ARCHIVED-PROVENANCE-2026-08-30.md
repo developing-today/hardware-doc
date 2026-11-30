@@ -6,18 +6,18 @@
 
 ## Where it went
 
-| | |
-|---|---|
-| Was | `scratch/zerowriter-provenance-2026-08-30/` |
-| Now | `archive/devices/zerowriter/zerowriter-ink/artifacts/provenance-2026-08-30/` |
+|                    |                                                                                                                                                                      |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Was                | `scratch/zerowriter-provenance-2026-08-30/`                                                                                                                          |
+| Now                | `archive/devices/zerowriter/zerowriter-ink/artifacts/provenance-2026-08-30/`                                                                                         |
 | Destination README | [`devices/zerowriter/zerowriter-ink/artifacts/provenance-2026-08-30/README`](../../../../archive/devices/zerowriter/zerowriter-ink/artifacts/provenance-2026-08-30/) |
-| Files | 157 |
-| Directories | 45 |
-| Symlinks | 0 |
-| Bytes | 139,146,677 |
-| Tree digest | `e4d8b1dded5f48fca104b996c6868d65beb9562355f684953fda17e5d6b728a4` |
-| Move method | `mv` only — no copy, no delete, no rename |
-| Verification | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical** |
+| Files              | 157                                                                                                                                                                  |
+| Directories        | 45                                                                                                                                                                   |
+| Symlinks           | 0                                                                                                                                                                    |
+| Bytes              | 139,146,677                                                                                                                                                          |
+| Tree digest        | `e4d8b1dded5f48fca104b996c6868d65beb9562355f684953fda17e5d6b728a4`                                                                                                   |
+| Move method        | `mv` only — no copy, no delete, no rename                                                                                                                            |
+| Verification       | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical**                                                           |
 
 `archive/` is a tracked symlink to this repository's slice of the sibling `repo-archive`
 checkout. **It is machine-local — a fresh clone will not have it.** The destination README

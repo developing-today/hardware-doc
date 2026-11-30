@@ -14,13 +14,13 @@
 
 ## 1. What is established
 
-| Fact | Evidence |
-|---|---|
-| The product is offered **with or without** a battery — it is an option, not standard | [WEB] |
-| Waveshare describes it as a **3.7 V `102035` LiPo** | [WEB] |
-| It connects via a small polarised connector on the board | [WEB, imagery] |
-| The board has a **`BATT_ADC` net** on ESP32-S3 GPIO1 through a 10 kΩ/10 kΩ divider | [SCH sheet 4] |
-| **That divider is on the 5 V net, not on a battery terminal** | [SCH sheet 4] — §4 |
+| Fact                                                                                 | Evidence           |
+| ------------------------------------------------------------------------------------ | ------------------ |
+| The product is offered **with or without** a battery — it is an option, not standard | [WEB]              |
+| Waveshare describes it as a **3.7 V `102035` LiPo**                                  | [WEB]              |
+| It connects via a small polarised connector on the board                             | [WEB, imagery]     |
+| The board has a **`BATT_ADC` net** on ESP32-S3 GPIO1 through a 10 kΩ/10 kΩ divider   | [SCH sheet 4]      |
+| **That divider is on the 5 V net, not on a battery terminal**                        | [SCH sheet 4] — §4 |
 
 That is the whole list. In particular:
 
@@ -40,10 +40,10 @@ So `102035` decodes to **10 / 20 / 35**, giving a cell **20 mm × 35 mm** with a
 
 **The thickness unit is where the ambiguity lies**, and this is not pedantry — the two readings differ by a factor of ten in volume:
 
-| Reading | Thickness | Volume | Plausible capacity at ~300 Wh/L |
-|---|---:|---:|---:|
-| `TT` in **tenths of a millimetre** (the strict convention) | **1.0 mm** | 0.70 cm³ | ~0.21 Wh ≈ **57 mAh** |
-| `TT` in **whole millimetres** (common marketplace usage) | **10.0 mm** | 7.00 cm³ | ~2.1 Wh ≈ **570 mAh** |
+| Reading                                                    |   Thickness |   Volume | Plausible capacity at ~300 Wh/L |
+| ---------------------------------------------------------- | ----------: | -------: | ------------------------------: |
+| `TT` in **tenths of a millimetre** (the strict convention) |  **1.0 mm** | 0.70 cm³ |           ~0.21 Wh ≈ **57 mAh** |
+| `TT` in **whole millimetres** (common marketplace usage)   | **10.0 mm** | 7.00 cm³ |           ~2.1 Wh ≈ **570 mAh** |
 
 The strict convention is well established for codes like `502030` (5.0 × 20 × 30 mm) — reading `50` as 50 mm would be absurd. But the same convention applied to widely-sold codes like `103450`, which are physically 10 mm thick and around 2000 mAh, gives 1.0 mm and a nonsense capacity. **The market applies the convention inconsistently for `TT` values of 10 and above**, and this cell sits exactly on that boundary.
 
@@ -89,9 +89,9 @@ The schematic **[SCH sheet 4 `4_OTHER.png`]** shows:
                      GND
 ```
 
-**The divider taps the `5V` net.** It does not connect to a battery terminal, to a charger output, or to any dedicated `VBAT` node. The net is *named* `BATT_ADC`, but its name is aspirational.
+**The divider taps the `5V` net.** It does not connect to a battery terminal, to a charger output, or to any dedicated `VBAT` node. The net is _named_ `BATT_ADC`, but its name is aspirational.
 
-> **Re-verified 2026-08-24.** Because this claim is load-bearing for every battery-monitoring and runtime figure on this page, it was deliberately re-tested in a later pass that treated *"the divider actually senses VBAT"* as the hypothesis to beat. **It does not.** The divider's top net label was read at 600× magnification and is unambiguously two glyphs — **`5V`**, not `VBAT` and not `VSYS`. The resistor legends read `R62`/`10K` and `R63`/`10K`, and the mid-node carries a junction dot with a wire running left to the net label `BATT_ADC`. **The reading above stands unchanged, and no runtime estimate on this page needed revision.**
+> **Re-verified 2026-08-24.** Because this claim is load-bearing for every battery-monitoring and runtime figure on this page, it was deliberately re-tested in a later pass that treated _"the divider actually senses VBAT"_ as the hypothesis to beat. **It does not.** The divider's top net label was read at 600× magnification and is unambiguously two glyphs — **`5V`**, not `VBAT` and not `VSYS`. The resistor legends read `R62`/`10K` and `R63`/`10K`, and the mid-node carries a junction dot with a wire running left to the net label `BATT_ADC`. **The reading above stands unchanged, and no runtime estimate on this page needed revision.**
 
 The vendor demo reads it correctly and, to its credit, labels the result honestly **[SRC `adc_bsp.c`]**:
 
@@ -111,15 +111,15 @@ and prints it as `"system voltage"`, not "battery voltage".
 
 **What this means in practice:**
 
-| Question | Answerable from GPIO1? |
-|---|---|
-| What is the 5 V rail sitting at? | **Yes**, accurately, with calibration |
-| Is USB connected? | **Probably** — a USB-powered 5 V rail reads near 5.0 V |
-| What is the battery voltage? | **Only indirectly, and only if you know the power-path topology — which is unknown.** See [charger-power-path](../charger-power-path/README.md) |
-| What is the state of charge? | **No.** Not without a battery-terminal measurement |
-| Is the battery charging? | **No.** No `CHG`/`STAT` signal reaches either MCU **[SCH]** |
+| Question                         | Answerable from GPIO1?                                                                                                                          |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| What is the 5 V rail sitting at? | **Yes**, accurately, with calibration                                                                                                           |
+| Is USB connected?                | **Probably** — a USB-powered 5 V rail reads near 5.0 V                                                                                          |
+| What is the battery voltage?     | **Only indirectly, and only if you know the power-path topology — which is unknown.** See [charger-power-path](../charger-power-path/README.md) |
+| What is the state of charge?     | **No.** Not without a battery-terminal measurement                                                                                              |
+| Is the battery charging?         | **No.** No `CHG`/`STAT` signal reaches either MCU **[SCH]**                                                                                     |
 
-**[INF]** If the power path is a simple ideal-diode OR (the common Waveshare arrangement), then on battery power the "5 V" net would actually sit at the *boosted* output, or at the cell voltage if there is no boost — either way, the reading would move with the battery and could be *calibrated* into a rough state-of-charge estimate. **But that requires knowing the topology, and the topology is not established.** Do not ship a fuel gauge based on this ADC without first characterising it against a bench supply and a real cell.
+**[INF]** If the power path is a simple ideal-diode OR (the common Waveshare arrangement), then on battery power the "5 V" net would actually sit at the _boosted_ output, or at the cell voltage if there is no boost — either way, the reading would move with the battery and could be _calibrated_ into a rough state-of-charge estimate. **But that requires knowing the topology, and the topology is not established.** Do not ship a fuel gauge based on this ADC without first characterising it against a bench supply and a real cell.
 
 The divider also costs **165 µA continuously** from the 5 V rail (`5 V / 20 kΩ`) — it is unswitched **[SCH]**. Small, but it is a permanent parasitic that a JFET or a switched divider would have avoided.
 
@@ -129,16 +129,16 @@ Here is where the picture gets interesting, because **the dominant term is not t
 
 ### 5.1 The current draws that matter
 
-| Load | Current | Evidence |
-|---|---:|---|
-| **ESP32-U4WDH running stock firmware, idle** | **~50 mA continuous** | **[SRC]** community measurement, `svwhisper/lyngdorf-secondary-sleep`, quoted in [development.md](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/development.md#the-secondary-mcu-costs-50-ma-if-you-leave-it-alone) |
-| **ESP32-U4WDH after flashing a deep-sleep stub** | **~10 µA** | **[SRC]** same source |
-| ESP32-S3, active, radio idle | ~40–50 mA | [DOC] |
-| ESP32-S3, Wi-Fi connected, light traffic | ~80–120 mA avg | [DOC, INF] |
-| Backlight at 100% | ~30–110 mA | **[INF]** — see [tlv62569dbvt §4](../../texas-instruments/tlv62569dbvt/README.md#4--the-backlight-is-the-load-to-worry-about) |
-| Display + touch + panel logic | ~15–30 mA | [INF] |
-| Everything else idle (flash, mic, haptic quiescent, pull-ups) | ~10 mA | [INF] |
-| `BATT_ADC` divider | 0.165 mA | [SCH] arithmetic |
+| Load                                                          |               Current | Evidence                                                                                                                                                                                                                     |
+| ------------------------------------------------------------- | --------------------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ESP32-U4WDH running stock firmware, idle**                  | **~50 mA continuous** | **[SRC]** community measurement, `svwhisper/lyngdorf-secondary-sleep`, quoted in [development.md](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/development.md#the-secondary-mcu-costs-50-ma-if-you-leave-it-alone) |
+| **ESP32-U4WDH after flashing a deep-sleep stub**              |            **~10 µA** | **[SRC]** same source                                                                                                                                                                                                        |
+| ESP32-S3, active, radio idle                                  |             ~40–50 mA | [DOC]                                                                                                                                                                                                                        |
+| ESP32-S3, Wi-Fi connected, light traffic                      |        ~80–120 mA avg | [DOC, INF]                                                                                                                                                                                                                   |
+| Backlight at 100%                                             |            ~30–110 mA | **[INF]** — see [tlv62569dbvt §4](../../texas-instruments/tlv62569dbvt/README.md#4--the-backlight-is-the-load-to-worry-about)                                                                                                |
+| Display + touch + panel logic                                 |             ~15–30 mA | [INF]                                                                                                                                                                                                                        |
+| Everything else idle (flash, mic, haptic quiescent, pull-ups) |                ~10 mA | [INF]                                                                                                                                                                                                                        |
+| `BATT_ADC` divider                                            |              0.165 mA | [SCH] arithmetic                                                                                                                                                                                                             |
 
 ### 5.2 The headline finding
 
@@ -152,17 +152,17 @@ The fix is firmware, not hardware: flash the U4WDH with an image whose `app_main
 
 Assuming **500 mAh [INF]**, and accounting for the buck's ~90% efficiency stepping the battery-derived rail down (plus whatever the unknown boost/power-path costs — call the combined efficiency 85%, which makes these **optimistic**):
 
-| Scenario | 3V3 draw | Battery draw at 3.7 V, 85% end-to-end | **Runtime from 500 mAh** |
-|---|---:|---:|---:|
-| **Screen on, Wi-Fi active, U4WDH stock** | ~250 mA | ~265 mA | **~1.9 h** |
-| Screen on, Wi-Fi active, **U4WDH slept** | ~200 mA | ~212 mA | **~2.4 h** |
-| Screen on, radios idle, U4WDH stock | ~180 mA | ~191 mA | **~2.6 h** |
-| Screen on, radios idle, **U4WDH slept** | ~130 mA | ~138 mA | **~3.6 h** |
-| **Screen off**, S3 awake polling knobs, U4WDH stock | ~110 mA | ~117 mA | **~4.3 h** |
-| Screen off, S3 awake, **U4WDH slept** | ~60 mA | ~64 mA | **~7.8 h** |
-| S3 in **light sleep**, screen off, U4WDH stock | ~52 mA | ~55 mA | **~9.1 h** |
-| S3 in light sleep, screen off, **U4WDH slept** | ~2 mA | ~2.1 mA | **~10 days** |
-| S3 in **deep sleep**, U4WDH slept | ~0.3 mA | ~0.3 mA | **~2 months** |
+| Scenario                                            | 3V3 draw | Battery draw at 3.7 V, 85% end-to-end | **Runtime from 500 mAh** |
+| --------------------------------------------------- | -------: | ------------------------------------: | -----------------------: |
+| **Screen on, Wi-Fi active, U4WDH stock**            |  ~250 mA |                               ~265 mA |               **~1.9 h** |
+| Screen on, Wi-Fi active, **U4WDH slept**            |  ~200 mA |                               ~212 mA |               **~2.4 h** |
+| Screen on, radios idle, U4WDH stock                 |  ~180 mA |                               ~191 mA |               **~2.6 h** |
+| Screen on, radios idle, **U4WDH slept**             |  ~130 mA |                               ~138 mA |               **~3.6 h** |
+| **Screen off**, S3 awake polling knobs, U4WDH stock |  ~110 mA |                               ~117 mA |               **~4.3 h** |
+| Screen off, S3 awake, **U4WDH slept**               |   ~60 mA |                                ~64 mA |               **~7.8 h** |
+| S3 in **light sleep**, screen off, U4WDH stock      |   ~52 mA |                                ~55 mA |               **~9.1 h** |
+| S3 in light sleep, screen off, **U4WDH slept**      |    ~2 mA |                               ~2.1 mA |             **~10 days** |
+| S3 in **deep sleep**, U4WDH slept                   |  ~0.3 mA |                               ~0.3 mA |            **~2 months** |
 
 **[INF]** — arithmetic ours, from the §5.1 current figures. Two of those figures (the 50 mA and 10 µA for the U4WDH) are measured by a third party; the rest are datasheet-derived or estimated. **Treat the table as showing ratios, not absolute hours.**
 
@@ -182,15 +182,15 @@ Read the last four rows against the first four. **The two biggest levers are the
 
 Consequently **all of the following are unknown**:
 
-| Unknown | Why it matters |
-|---|---|
-| Charge current | Determines charge time, and whether the cell is being charged within its C-rate |
-| Termination voltage | 4.2 V is standard; 4.35 V high-voltage cells exist. Wrong pairing shortens life or is unsafe |
-| Pre-charge / trickle behaviour for deeply discharged cells | Whether a flat cell recovers |
-| Temperature qualification (NTC) | Whether charging is inhibited when hot or cold. **Most low-cost single-cell chargers omit this** |
-| Charge-status output | None reaches either MCU **[SCH]** — see §4 |
-| Over-discharge cut-off | Usually in the cell's own protection PCM, not on the board |
-| Power-path behaviour (charge-while-running) | Whether the load is fed from the charger or from the cell |
+| Unknown                                                    | Why it matters                                                                                   |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Charge current                                             | Determines charge time, and whether the cell is being charged within its C-rate                  |
+| Termination voltage                                        | 4.2 V is standard; 4.35 V high-voltage cells exist. Wrong pairing shortens life or is unsafe     |
+| Pre-charge / trickle behaviour for deeply discharged cells | Whether a flat cell recovers                                                                     |
+| Temperature qualification (NTC)                            | Whether charging is inhibited when hot or cold. **Most low-cost single-cell chargers omit this** |
+| Charge-status output                                       | None reaches either MCU **[SCH]** — see §4                                                       |
+| Over-discharge cut-off                                     | Usually in the cell's own protection PCM, not on the board                                       |
+| Power-path behaviour (charge-while-running)                | Whether the load is fed from the charger or from the cell                                        |
 
 See [generic/charger-power-path](../charger-power-path/README.md) for the identification strategy.
 
@@ -211,16 +211,16 @@ Standard single-cell LiPo practice, with the board-specific points called out:
 
 ## 8. Open questions
 
-| Question | Status | How to close it |
-|---|---|---|
-| **Capacity in mAh** | **Unknown.** §2 uses 500 mAh as a working figure only | Read the label on a supplied cell |
-| **Thickness: 1.0 mm or 10 mm** | **Unresolved.** §2. Inference favours 10 mm | Measure a supplied cell |
-| Cell maker and datasheet | **Unknown** | Cell label |
-| Connector family and **polarity** | **Conflicting** — PH1.25 vs MX1.25. §3 | Measure the pitch and the polarity on the board |
-| Charger IC, charge current, termination voltage | **Unknown.** §6 | [charger-power-path](../charger-power-path/README.md) |
-| Whether `BATT_ADC` can be calibrated into a state-of-charge estimate | **Unknown** — depends on the power-path topology. §4 | Characterise against a bench supply and a real cell |
-| Measured runtimes | **Unknown.** §5.3 is arithmetic, not measurement | Run the board down with a coulomb counter inline |
-| Presence of an NTC on the battery connector | **Unknown** — the connector is not drawn with a legible pin count | Continuity-check the connector |
+| Question                                                             | Status                                                            | How to close it                                       |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------- |
+| **Capacity in mAh**                                                  | **Unknown.** §2 uses 500 mAh as a working figure only             | Read the label on a supplied cell                     |
+| **Thickness: 1.0 mm or 10 mm**                                       | **Unresolved.** §2. Inference favours 10 mm                       | Measure a supplied cell                               |
+| Cell maker and datasheet                                             | **Unknown**                                                       | Cell label                                            |
+| Connector family and **polarity**                                    | **Conflicting** — PH1.25 vs MX1.25. §3                            | Measure the pitch and the polarity on the board       |
+| Charger IC, charge current, termination voltage                      | **Unknown.** §6                                                   | [charger-power-path](../charger-power-path/README.md) |
+| Whether `BATT_ADC` can be calibrated into a state-of-charge estimate | **Unknown** — depends on the power-path topology. §4              | Characterise against a bench supply and a real cell   |
+| Measured runtimes                                                    | **Unknown.** §5.3 is arithmetic, not measurement                  | Run the board down with a coulomb counter inline      |
+| Presence of an NTC on the battery connector                          | **Unknown** — the connector is not drawn with a legible pin count | Continuity-check the connector                        |
 
 ## Used By
 
@@ -237,14 +237,14 @@ Standard single-cell LiPo practice, with the board-specific points called out:
 
 ## Authoritative sources
 
-| Title | URL | Retrieved | Local artifact |
-|---|---|---:|---|
-| Waveshare product page — the "3.7 V 102035 LiPo" option and the connector wording | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/source-snapshots/waveshare-product-31623.html` |
-| Waveshare wiki — battery imagery and the conflicting connector description | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8 | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-wiki-current.html` |
-| Board schematic sheet 4 — the `BATT_ADC` divider `R62`/`R63` **on the 5 V net** | — | 2026-08-21 | `.../artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/4_OTHER.png` |
-| Board schematic sheet 1 — the 5 V rail and `CN1` | — | 2026-08-21 | `.../artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png` |
-| Waveshare demo `01_ADC_Test` — `adc_bsp.c`, the "system voltage" reading | — | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/examples/01_ADC_Test/` |
-| Community measurement of the ESP32-U4WDH's ~50 mA idle / ~10 µA slept draw | `svwhisper/lyngdorf-secondary-sleep`, catalogued in [examples/catalog.md](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/examples/catalog.md) | 2026-08-23 | retained under `.../examples/selected/` |
-| ESP32-S3 datasheet (current figures in §5.1) | https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf | 2026-08-21 | `../../espressif/esp32-s3r8/artifacts/esp32-s3-datasheet.pdf` |
-| ESP32 datasheet (ESP32-U4WDH current figures) | https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf | 2026-08-21 | `../../espressif/esp32-u4wdh/artifacts/esp32-datasheet.pdf` |
-| ESP-IDF v5.3.2 ADC oneshot + calibration drivers | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/adc_oneshot.html | 2026-08-23 | closest archived PDF: `../../espressif/esp32-s3r8/artifacts/esp-idf-programming-guide-v5.2.5-esp32s3.pdf` |
+| Title                                                                             | URL                                                                                                                                                   |  Retrieved | Local artifact                                                                                                   |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------: | ---------------------------------------------------------------------------------------------------------------- |
+| Waveshare product page — the "3.7 V 102035 LiPo" option and the connector wording | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm                                                                                             | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/source-snapshots/waveshare-product-31623.html` |
+| Waveshare wiki — battery imagery and the conflicting connector description        | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8                                                                                            | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-wiki-current.html`                                                     |
+| Board schematic sheet 4 — the `BATT_ADC` divider `R62`/`R63` **on the 5 V net**   | —                                                                                                                                                     | 2026-08-21 | `.../artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/4_OTHER.png`                                      |
+| Board schematic sheet 1 — the 5 V rail and `CN1`                                  | —                                                                                                                                                     | 2026-08-21 | `.../artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png`                                  |
+| Waveshare demo `01_ADC_Test` — `adc_bsp.c`, the "system voltage" reading          | —                                                                                                                                                     | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/examples/01_ADC_Test/`                              |
+| Community measurement of the ESP32-U4WDH's ~50 mA idle / ~10 µA slept draw        | `svwhisper/lyngdorf-secondary-sleep`, catalogued in [examples/catalog.md](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/examples/catalog.md) | 2026-08-23 | retained under `.../examples/selected/`                                                                          |
+| ESP32-S3 datasheet (current figures in §5.1)                                      | https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf                                                                 | 2026-08-21 | `../../espressif/esp32-s3r8/artifacts/esp32-s3-datasheet.pdf`                                                    |
+| ESP32 datasheet (ESP32-U4WDH current figures)                                     | https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf                                                                    | 2026-08-21 | `../../espressif/esp32-u4wdh/artifacts/esp32-datasheet.pdf`                                                      |
+| ESP-IDF v5.3.2 ADC oneshot + calibration drivers                                  | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/adc_oneshot.html                                              | 2026-08-23 | closest archived PDF: `../../espressif/esp32-s3r8/artifacts/esp-idf-programming-guide-v5.2.5-esp32s3.pdf`        |

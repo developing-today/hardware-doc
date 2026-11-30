@@ -7,8 +7,8 @@ sidebar_position: 1
 last_update:
   date: 10/17/2024
   author: Evelyn Chen
-createdAt: '2024-10-17'
-updatedAt: '2025-09-04'
+createdAt: "2024-10-17"
+updatedAt: "2025-09-04"
 url: https://wiki.seeedstudio.com/wio_sx1262_xiao_esp32s3_LNS_TTN/
 ---
 
@@ -74,7 +74,7 @@ There is a more [detailed instruction](https://files.seeedstudio.com/products/Se
 
 Register an end device.
 
-**Step 1**. Select the end device type and fill in JoinEUI(AppEUI from sensecraft). Then click *Confirm*.
+**Step 1**. Select the end device type and fill in JoinEUI(AppEUI from sensecraft). Then click _Confirm_.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/42.png" alt="pir" width={600} height="auto" /></p>
 

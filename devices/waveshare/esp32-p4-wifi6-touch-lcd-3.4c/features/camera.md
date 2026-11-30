@@ -18,15 +18,15 @@ camera module --MIPI-CSI 2 lane--> ESP32-P4 ISP --> H.264 / JPEG encoder
                                         +--> MIPI-DSI --> round LCD
 ```
 
-| Item | Value | Evidence |
-|---|---|---|
-| Interface | MIPI-CSI, **2 lane** | Wiki hardware description |
-| Connector | **15-pin, 1.0 mm pitch FPC** | Wiki |
-| Demo lane rate | 200 Mbps | `12_camera_dsi` `EXAMPLE_MIPI_CSI_LANE_BITRATE_MBPS` |
-| Claimed capture | 1080p30, H.264 + JPEG | Wiki |
-| ISP | Integrated in ESP32-P4 | Wiki |
-| Sensors named on wiki | **SC2336**, **OV5647** | Wiki |
-| Camera included? | **Unclear** — see below | — |
+| Item                  | Value                        | Evidence                                             |
+| --------------------- | ---------------------------- | ---------------------------------------------------- |
+| Interface             | MIPI-CSI, **2 lane**         | Wiki hardware description                            |
+| Connector             | **15-pin, 1.0 mm pitch FPC** | Wiki                                                 |
+| Demo lane rate        | 200 Mbps                     | `12_camera_dsi` `EXAMPLE_MIPI_CSI_LANE_BITRATE_MBPS` |
+| Claimed capture       | 1080p30, H.264 + JPEG        | Wiki                                                 |
+| ISP                   | Integrated in ESP32-P4       | Wiki                                                 |
+| Sensors named on wiki | **SC2336**, **OV5647**       | Wiki                                                 |
+| Camera included?      | **Unclear** — see below      | —                                                    |
 
 The 200 Mbps figure is what the shipped passthrough demo configures, **not** a ceiling. It is
 below what 1080p30 would require, which suggests the demo runs a lower resolution or the sensor
@@ -42,14 +42,14 @@ labels could not be extracted. A camera module is the most likely differentiator
 Two sensors are named on the wiki, **SC2336** and **OV5647**, implying more than one module is
 supported. Which one any given bundle ships — if any — is unknown. The OV5647 is the Raspberry Pi
 Camera v1 sensor, so a common 15-pin 1.0 mm FPC Pi camera may be physically compatible; whether it
-is *electrically and software* compatible here was **not verified**.
+is _electrically and software_ compatible here was **not verified**.
 
 ## Software
 
 ```yaml
 dependencies:
-  esp_video:            # capture
-  espressif/esp_h264:   # hardware H.264 encode
+  esp_video: # capture
+  espressif/esp_h264: # hardware H.264 encode
 ```
 
 Reference project:
@@ -65,11 +65,11 @@ CSI in, ISP, and DSI out together, so if it runs, the whole video pipeline is fu
 
 ## Resource conflicts
 
-| Resource | Shared with | Note |
-|---|---|---|
-| MIPI-CSI PHY | — | Dedicated |
-| ISP / H.264 encoder | — | Dedicated blocks |
-| **PSRAM bandwidth** | **Display, LVGL** | The real constraint |
+| Resource                  | Shared with               | Note                                           |
+| ------------------------- | ------------------------- | ---------------------------------------------- |
+| MIPI-CSI PHY              | —                         | Dedicated                                      |
+| ISP / H.264 encoder       | —                         | Dedicated blocks                               |
+| **PSRAM bandwidth**       | **Display, LVGL**         | The real constraint                            |
 | I²C (SCCB sensor control) | **Touch, ES8311, ES7210** | **Confirmed shared** — GPIO7/8, schematic `J5` |
 
 PSRAM bandwidth is where camera work actually collides with everything else. A 1080p frame plus an
@@ -89,12 +89,12 @@ in principle. No number appears here because none was measured.
 
 ## Limits
 
-| Limit | Value | Kind |
-|---|---|---|
-| CSI lanes | 2 | Board (FPC) |
-| Demo lane rate | 200 Mbps | Vendor-configured |
-| Claimed capture | 1080p30 H.264/JPEG | **Vendor claim, unverified** |
-| Achieved frame rate | **Unknown — not measured** | — |
+| Limit               | Value                      | Kind                         |
+| ------------------- | -------------------------- | ---------------------------- |
+| CSI lanes           | 2                          | Board (FPC)                  |
+| Demo lane rate      | 200 Mbps                   | Vendor-configured            |
+| Claimed capture     | 1080p30 H.264/JPEG         | **Vendor claim, unverified** |
+| Achieved frame rate | **Unknown — not measured** | —                            |
 
 ## Pitfalls
 

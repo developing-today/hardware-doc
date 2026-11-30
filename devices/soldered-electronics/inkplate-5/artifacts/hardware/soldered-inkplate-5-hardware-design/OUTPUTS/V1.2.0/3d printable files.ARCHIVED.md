@@ -7,36 +7,36 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/soldered-electronics/inkplate-5/artifacts/hardware/soldered-inkplate-5-hardware-design/OUTPUTS/V1.2.0/3d printable files` |
-| Archived to | `archive/devices/soldered-electronics/inkplate-5/artifacts/hardware/soldered-inkplate-5-hardware-design/OUTPUTS/V1.2.0/3d printable files` |
-| Type | directory |
-| Size | 15,748,484 B (15.02 MiB) |
-| File count | 1 |
-| Last modified (mtime) | 2026-08-24 19:12:49Z |
-| Upstream repository | SolderedElectronics/Soldered-Inkplate-5-hardware-design |
-| Commit | `80c0d0fe0f14ae7d1e342221ae08a43a4c976611` |
-| Author / committer | Đuro the Soldered Bot <bot@soldered.com> |
-| Commit date | 2024-10-20T19:51:27Z |
-| License | NOASSERTION |
-| Path within upstream repo | `OUTPUTS/V1.2.0/3d printable files` |
+| Field                     | Value                                                                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/soldered-electronics/inkplate-5/artifacts/hardware/soldered-inkplate-5-hardware-design/OUTPUTS/V1.2.0/3d printable files`         |
+| Archived to               | `archive/devices/soldered-electronics/inkplate-5/artifacts/hardware/soldered-inkplate-5-hardware-design/OUTPUTS/V1.2.0/3d printable files` |
+| Type                      | directory                                                                                                                                  |
+| Size                      | 15,748,484 B (15.02 MiB)                                                                                                                   |
+| File count                | 1                                                                                                                                          |
+| Last modified (mtime)     | 2026-08-24 19:12:49Z                                                                                                                       |
+| Upstream repository       | SolderedElectronics/Soldered-Inkplate-5-hardware-design                                                                                    |
+| Commit                    | `80c0d0fe0f14ae7d1e342221ae08a43a4c976611`                                                                                                 |
+| Author / committer        | Đuro the Soldered Bot <bot@soldered.com>                                                                                                   |
+| Commit date               | 2024-10-20T19:51:27Z                                                                                                                       |
+| License                   | NOASSERTION                                                                                                                                |
+| Path within upstream repo | `OUTPUTS/V1.2.0/3d printable files`                                                                                                        |
 
 ## Contents
 
-| File | Bytes | SHA-256 |
-|---|---:|---|
+| File                                   |      Bytes | SHA-256                                                            |
+| -------------------------------------- | ---------: | ------------------------------------------------------------------ |
 | `Soldered Inkplate 5 v1.2.0. Case.stl` | 15,748,484 | `358bf2737cdf0566974a7e6fa7f329343fae0624da545b568f2cdfc46e579514` |
 
 ## Derived from a common base
 
 This material is **not standalone**. It is part of a snapshot of [`SolderedElectronics/Soldered-Inkplate-5-hardware-design`](https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design) taken at a single pinned commit; re-acquiring it means fetching that commit, not hunting the file individually.
 
-| Field | Value |
-| --- | --- |
-| Base repository | [`SolderedElectronics/Soldered-Inkplate-5-hardware-design`](https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design) |
-| Base commit | [`80c0d0fe0f14ae7d1e342221ae08a43a4c976611`](https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design/tree/80c0d0fe0f14ae7d1e342221ae08a43a4c976611) |
-| Tree at that commit | <https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design/tree/80c0d0fe0f14ae7d1e342221ae08a43a4c976611> |
+| Field               | Value                                                                                                                                                                  |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Base repository     | [`SolderedElectronics/Soldered-Inkplate-5-hardware-design`](https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design)                                |
+| Base commit         | [`80c0d0fe0f14ae7d1e342221ae08a43a4c976611`](https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design/tree/80c0d0fe0f14ae7d1e342221ae08a43a4c976611) |
+| Tree at that commit | <https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design/tree/80c0d0fe0f14ae7d1e342221ae08a43a4c976611>                                             |
 
 ```bash
 git clone https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design
@@ -64,7 +64,6 @@ Independent recovery URLs, most reliable first:
 - additional mirror:  
   <https://github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design>
 
-
 Restore from the local archive:
 
 ```bash
@@ -75,4 +74,3 @@ mv "archive/devices/soldered-electronics/inkplate-5/artifacts/hardware/soldered-
 If every URL above is dead, try the Wayback Machine:
 
     https://web.archive.org/web/2/https://codeload.github.com/SolderedElectronics/Soldered-Inkplate-5-hardware-design/tar.gz/80c0d0fe0f14ae7d1e342221ae08a43a4c976611
-

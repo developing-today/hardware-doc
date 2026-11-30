@@ -6,18 +6,18 @@
 
 ## Where it went
 
-| | |
-|---|---|
-| Was | `scratch/xiao-esp32s3-sense/` |
-| Now | `archive/devices/seeed-studio/xiao-esp32s3-sense/artifacts/research-scratch/` |
+|                    |                                                                                                                                                                        |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Was                | `scratch/xiao-esp32s3-sense/`                                                                                                                                          |
+| Now                | `archive/devices/seeed-studio/xiao-esp32s3-sense/artifacts/research-scratch/`                                                                                          |
 | Destination README | [`devices/seeed-studio/xiao-esp32s3-sense/artifacts/research-scratch/README`](../../../../archive/devices/seeed-studio/xiao-esp32s3-sense/artifacts/research-scratch/) |
-| Files | 18 |
-| Directories | 1 |
-| Symlinks | 0 |
-| Bytes | 3,379,521 |
-| Tree digest | `a2ce92fcc9b070a7e85b7e37f0b0b46d3db472a26468b5b890a7d99687ffbe68` |
-| Move method | `mv` only — no copy, no delete, no rename |
-| Verification | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical** |
+| Files              | 18                                                                                                                                                                     |
+| Directories        | 1                                                                                                                                                                      |
+| Symlinks           | 0                                                                                                                                                                      |
+| Bytes              | 3,379,521                                                                                                                                                              |
+| Tree digest        | `a2ce92fcc9b070a7e85b7e37f0b0b46d3db472a26468b5b890a7d99687ffbe68`                                                                                                     |
+| Move method        | `mv` only — no copy, no delete, no rename                                                                                                                              |
+| Verification       | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical**                                                             |
 
 `archive/` is a tracked symlink to this repository's slice of the sibling `repo-archive`
 checkout. **It is machine-local — a fresh clone will not have it.** The destination README
@@ -26,12 +26,12 @@ carries the per-item provenance needed to reacquire the content without it.
 Contains **four more HTML-under-a-misleading-extension specimens**, kept under their original
 names and verified by magic bytes:
 
-| File | Bytes | Real content |
-|---|---:|---|
-| `p.bin` | 905,450 | HTML |
-| `sib.pdf` | 905,450 | HTML |
-| `ms.pdf` | 66,656 | HTML |
-| `t.bin` | 66,656 | HTML |
+| File      |   Bytes | Real content |
+| --------- | ------: | ------------ |
+| `p.bin`   | 905,450 | HTML         |
+| `sib.pdf` | 905,450 | HTML         |
+| `ms.pdf`  |  66,656 | HTML         |
+| `t.bin`   |  66,656 | HTML         |
 
 `ms.pdf` and `t.bin` **are** byte-identical. `p.bin` and `sib.pdf` are the **same size but
 different bytes** — checked by SHA-256, not assumed from the size. All four retained.

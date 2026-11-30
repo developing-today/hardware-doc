@@ -3,8 +3,8 @@
 - **URL:** https://synthical.com/
 - **Operator:** **Fast Flash Corporation** ("Made in France and the US", per the site's own
   footer, S1) [WEB]
-- **Discipline scope:** *as advertised by Wikipedia* — computer science, mathematics,
-  economics, physics, cryptography, biology, chemistry. *As actually operated* — a reader
+- **Discipline scope:** _as advertised by Wikipedia_ — computer science, mathematics,
+  economics, physics, cryptography, biology, chemistry. _As actually operated_ — a reader
   interface over arXiv, bioRxiv, medRxiv and ChemRxiv (§1).
 - **Launched:** 2023 (first Wayback capture 2023-07-25, S2; site footer "at 2023", S1)
   [WEB] · **Status:** **unreachable from this host on 2026-09-01** (§5)
@@ -15,8 +15,8 @@
 > **Headline finding: Synthical is not a preprint repository.** It is an AI-assisted
 > reader and aggregator over other people's preprint servers. It hosts no original
 > deposits, mints no identifiers, and is not registered with any DOI agency. The Wikipedia
-> characterisation is **misleading** and its ">1,000,000" figure counts *harvested
-> third-party articles*, not deposits. Detail and evidence below.
+> characterisation is **misleading** and its ">1,000,000" figure counts _harvested
+> third-party articles_, not deposits. Detail and evidence below.
 
 ## 1. What it actually is
 
@@ -52,16 +52,16 @@ bioRxiv's own category names**. Synthical did not define a taxonomy; it inherite
 A repository that issues citable records must register identifiers with an agency. Synthical
 does not. Retrieved 2026-09-01 (S3) [API]:
 
-| Registry probe | Result |
-|---|---|
-| Crossref members matching `synthical` | **0** |
-| DataCite clients matching `synthical` | **0** |
-| Crossref works with `synthical` in bibliographic metadata | **0** |
+| Registry probe                                            | Result |
+| --------------------------------------------------------- | ------ |
+| Crossref members matching `synthical`                     | **0**  |
+| DataCite clients matching `synthical`                     | **0**  |
+| Crossref works with `synthical` in bibliographic metadata | **0**  |
 
 Cross-checked against method controls used elsewhere in this collection: the Crossref prefix
 endpoint returns a clean **HTTP 404** for a nonexistent prefix (`10.99999`), and returns real
 counts for genuine preprint platforms (TechRxiv 30,954; ChemRxiv 55,400; Authorea 80,599)
-(S3) [API]. So these registry APIs *do* answer correctly for real preprint hosts — the zeros
+(S3) [API]. So these registry APIs _do_ answer correctly for real preprint hosts — the zeros
 for Synthical are informative, not an artefact of a broken query.
 
 **Conclusion [INF, well-supported]:** Synthical issues no DOIs and therefore hosts no
@@ -76,14 +76,14 @@ or ChemRxiv.
 
 ## 3. Size — what the ">1,000,000" actually counts
 
-Wikipedia's *List of preprint repositories* records (S4) [WEB]:
+Wikipedia's _List of preprint repositories_ records (S4) [WEB]:
 
-| Field | Wikipedia value |
-|---|---|
+| Field       | Wikipedia value                                                                                                               |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Description | "Open access preprint repository for computer science, mathematics, economics, physics, cryptography, biology, and chemistry" |
-| Size | **">1,000,000"** |
-| Year | 2023 |
-| Operator | "Synthical" |
+| Size        | **">1,000,000"**                                                                                                              |
+| Year        | 2023                                                                                                                          |
+| Operator    | "Synthical"                                                                                                                   |
 
 Three problems.
 
@@ -91,7 +91,7 @@ Three problems.
    `https://synthical.com/?is_viewing=true` — the vendor's own homepage (S4) [WEB]. It is
    marketing copy, not an audited count.
 2. **It counts other servers' content.** Synthical's own claim at the same period was "3
-   million articles… assembled *from* Arxiv, Biorxiv, Medrxiv, and Chemrxiv" (S1) [WEB].
+   million articles… assembled _from_ Arxiv, Biorxiv, Medrxiv, and Chemrxiv" (S1) [WEB].
    Whatever the number, it is a measure of **how much of arXiv et al. Synthical has
    ingested**, not of anything deposited with Synthical. Listing it in a table beside
    arXiv's own count double-counts the same documents.
@@ -107,7 +107,7 @@ Not applicable in the repository sense: with no deposit pathway there is nothing
 Whatever editorial screening applies to a given article was applied by **arXiv, bioRxiv,
 medRxiv or ChemRxiv** before Synthical ingested it.
 
-The AI layer introduces a *different* risk that no upstream moderation covers: Synthical's
+The AI layer introduces a _different_ risk that no upstream moderation covers: Synthical's
 "Simple" mode presents a machine-generated rewrite alongside the "Original" (S1) [WEB]. A
 simplified restatement is a derivative work that may drop hedges, conditions or scope
 limits. **Never cite a Synthical "Simple" rendering as the content of a paper.** Go to the
@@ -117,14 +117,14 @@ original. [INF]
 
 **Synthical did not respond on 2026-09-01.** Probe results (S5) [WEB/API]:
 
-| Probe | Result |
-|---|---|
-| DNS `synthical.com` | resolves to **162.55.17.19** (also `www.synthical.com`) |
-| `https://synthical.com/` via curl, Chrome UA, 30 s | **connection timed out** |
-| Same, IPv4-forced, 45 s | **connection timed out**, `time_connect = 0.000000` |
-| Independent fetch tool, 60 s | **request timed out** |
-| Raw TCP to 162.55.17.19:443 | `TimeoutError` |
-| Raw TCP to 162.55.17.19:80 | `TimeoutError` |
+| Probe                                              | Result                                                  |
+| -------------------------------------------------- | ------------------------------------------------------- |
+| DNS `synthical.com`                                | resolves to **162.55.17.19** (also `www.synthical.com`) |
+| `https://synthical.com/` via curl, Chrome UA, 30 s | **connection timed out**                                |
+| Same, IPv4-forced, 45 s                            | **connection timed out**, `time_connect = 0.000000`     |
+| Independent fetch tool, 60 s                       | **request timed out**                                   |
+| Raw TCP to 162.55.17.19:443                        | `TimeoutError`                                          |
+| Raw TCP to 162.55.17.19:80                         | `TimeoutError`                                          |
 
 DNS still resolves, but **no TCP connection is established on either port** — packets are
 dropped rather than refused. Control comparison: `zenodo.org` resolved and served requests
@@ -135,10 +135,10 @@ earliest captures return HTTP 200 with real HTML (10,656 bytes on 2023-07-25); c
 from late 2023 onward are predominantly **307/308 redirects** rather than 200s, and the last
 capture of any kind is **2026-02-04**.
 
-**What I can and cannot conclude.** I *cannot* declare Synthical dead: an unreachable host
+**What I can and cannot conclude.** I _cannot_ declare Synthical dead: an unreachable host
 from one network on one day may be a firewall, a geo-block, an outage, or a transient
 failure, and this repository's method does not permit upgrading that to "defunct". What I
-*can* say is that **the site was not reachable by any means available to me, no capture
+_can_ say is that **the site was not reachable by any means available to me, no capture
 exists after February 2026, and no independent liveness confirmation was obtained.** Status
 is recorded as **unreachable**, not defunct. **[NOT-VERIFIED]** either way.
 
@@ -146,7 +146,7 @@ is recorded as **unreachable**, not defunct. **[NOT-VERIFIED]** either way.
 disappeared tomorrow, **no research record would be lost** — every document it displayed
 remains at arXiv, bioRxiv, medRxiv or ChemRxiv under its canonical identifier. That is the
 one genuinely reassuring property of a pure aggregator, and it is the direct inverse of the
-Authorea situation, where a platform migration *did* put an 80,000-work corpus at the mercy
+Authorea situation, where a platform migration _did_ put an 80,000-work corpus at the mercy
 of a corporate roadmap.
 
 The real durability risk here is to **users, not content**: reading lists, team workspaces,
@@ -231,7 +231,7 @@ relicense them. AI-generated "Simple" renderings are derivative works whose stat
   `https://api.crossref.org/prefixes/10.99999` (HTTP 404) and prefix counts for
   `10.36227` / `10.26434` / `10.22541`. Retrieved 2026-09-01. Supports: §2, zero identifier
   registration and the validity of the comparison.
-- **S4** — Wikipedia, *List of preprint repositories*, wikitext retrieved via the MediaWiki
+- **S4** — Wikipedia, _List of preprint repositories_, wikitext retrieved via the MediaWiki
   API, 2026-09-01. Supports: the ">1,000,000" size claim and its self-citation to
   `synthical.com/?is_viewing=true`, the 2023 year, the "Synthical" operator field, and the
   disciplinary description quoted in §3.

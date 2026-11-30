@@ -1,11 +1,6 @@
-
-
-
 ## Steps to reproduce on-device-ai experiment 1
 
-
-1.Copy files in "for-sd-card to the micro sd card
-2. Load irmware.ino after changing the lines
+1.Copy files in "for-sd-card to the micro sd card 2. Load irmware.ino after changing the lines
 
 ```
 #define NUM_CLASSES 2
@@ -19,7 +14,6 @@ Using serial monitor or touch pin A0, triple tap to enter menu "L" on serial mon
 Train
 
 Infer
-
 
 Here is the full serial print for 4 training runs live
 

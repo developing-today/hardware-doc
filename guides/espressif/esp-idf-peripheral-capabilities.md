@@ -2,19 +2,19 @@
 
 - **Purpose:** cross-target comparison of the three Espressif SoCs documented in this knowledge base, extracted from the target-specific ESP-IDF Programming Guide PDF builds before those PDFs were archived.
 - **Extracted:** 2026-08-24
-- **Scope note:** this page records what the *ESP-IDF Programming Guide* states. It is a **software** document. Where it defers to the chip TRM, this page says so rather than inventing a number.
+- **Scope note:** this page records what the _ESP-IDF Programming Guide_ states. It is a **software** document. Where it defers to the chip TRM, this page says so rather than inventing a number.
 
 ## Sources
 
 Every fact below cites one of these. All three were target-specific PDF builds (Espressif renders a separate PDF per chip target, so prose such as "ESP32-P4 contains 3 TWAI controller(s)" is generated from that target's SOC capability header).
 
-| Key | Document | Version / build | Pages | Regenerate from |
-|---|---|---|---|---|
-| **IDF-32** | ESP-IDF Programming Guide, target `esp32` | v5.1.4, built 2024-05-09 | 3006 | `https://docs.espressif.com/projects/esp-idf/en/v5.1.4/esp32/esp-idf-en-v5.1.4-esp32.pdf` |
-| **IDF-32b** | ESP-IDF Programming Guide, target `esp32` | v5.2.5, built 2025-02-26 | 3292 | `https://docs.espressif.com/projects/esp-idf/en/v5.2.5/esp32/esp-idf-en-v5.2.5-esp32.pdf` |
-| **IDF-S3** | ESP-IDF Programming Guide, target `esp32s3` | v5.2.5, built 2025-02-26 | 3244 | `https://docs.espressif.com/projects/esp-idf/en/v5.2.5/esp32s3/esp-idf-en-v5.2.5-esp32s3.pdf` |
-| **IDF-S3a** | ESP-IDF Programming Guide, target `esp32s3` | v5.1.4, built 2024-05-09 | 2870 | `https://docs.espressif.com/projects/esp-idf/en/v5.1.4/esp32s3/esp-idf-en-v5.1.4-esp32s3.pdf` |
-| **IDF-P4** | ESP-IDF Programming Guide, target `esp32p4` | v5.3.2, built 2024-12-05 | 2262 | `https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32p4/esp-idf-en-v5.3.2-esp32p4.pdf` |
+| Key         | Document                                    | Version / build          | Pages | Regenerate from                                                                               |
+| ----------- | ------------------------------------------- | ------------------------ | ----- | --------------------------------------------------------------------------------------------- |
+| **IDF-32**  | ESP-IDF Programming Guide, target `esp32`   | v5.1.4, built 2024-05-09 | 3006  | `https://docs.espressif.com/projects/esp-idf/en/v5.1.4/esp32/esp-idf-en-v5.1.4-esp32.pdf`     |
+| **IDF-32b** | ESP-IDF Programming Guide, target `esp32`   | v5.2.5, built 2025-02-26 | 3292  | `https://docs.espressif.com/projects/esp-idf/en/v5.2.5/esp32/esp-idf-en-v5.2.5-esp32.pdf`     |
+| **IDF-S3**  | ESP-IDF Programming Guide, target `esp32s3` | v5.2.5, built 2025-02-26 | 3244  | `https://docs.espressif.com/projects/esp-idf/en/v5.2.5/esp32s3/esp-idf-en-v5.2.5-esp32s3.pdf` |
+| **IDF-S3a** | ESP-IDF Programming Guide, target `esp32s3` | v5.1.4, built 2024-05-09 | 2870  | `https://docs.espressif.com/projects/esp-idf/en/v5.1.4/esp32s3/esp-idf-en-v5.1.4-esp32s3.pdf` |
+| **IDF-P4**  | ESP-IDF Programming Guide, target `esp32p4` | v5.3.2, built 2024-12-05 | 2262  | `https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32p4/esp-idf-en-v5.3.2-esp32p4.pdf` |
 
 Archive record and checksums: [ARCHIVED-FRAMEWORK-GUIDES.md in esp32-u4wdh](../../components/espressif/esp32-u4wdh/artifacts/ARCHIVED-FRAMEWORK-GUIDES.md), [in esp32-s3r8](../../components/espressif/esp32-s3r8/artifacts/ARCHIVED-FRAMEWORK-GUIDES.md), [in esp32-p4](../../components/espressif/esp32-p4/artifacts/ARCHIVED-FRAMEWORK-GUIDES.md).
 
@@ -22,18 +22,18 @@ Archive record and checksums: [ARCHIVED-FRAMEWORK-GUIDES.md in esp32-u4wdh](../.
 
 ## 1. ⚠ Read this before using this page for peripheral counts
 
-**The ESP-IDF Programming Guide is not a reliable source for peripheral instance counts.** It renders capability macros *symbolically*, not numerically. Representative example, identical in all three targets' builds:
+**The ESP-IDF Programming Guide is not a reliable source for peripheral instance counts.** It renders capability macros _symbolically_, not numerically. Representative example, identical in all three targets' builds:
 
 > "`mcpwm_timer_config_t::group_id` specifies the MCPWM group ID. The ID should belong to **[0, SOC_MCPWM_GROUPS - 1]** range."
-> — IDF-32 § *MCPWM*, p. 1218; same wording in IDF-S3 and IDF-P4
+> — IDF-32 § _MCPWM_, p. 1218; same wording in IDF-S3 and IDF-P4
 
-The same applies to `SOC_PCNT_UNITS_PER_GROUP`, `SOC_PCNT_CHANNELS_PER_UNIT`, `SOC_LEDC_TIMER_BIT_WIDTH`, `SOC_TIMER_GROUP_TOTAL_TIMERS`, `SOC_SPI_MAXIMUM_BUFFER_SIZE` and `SOC_RSA_MAX_BIT_LEN`. The guide additionally states the counts explicitly *do not* live in it:
+The same applies to `SOC_PCNT_UNITS_PER_GROUP`, `SOC_PCNT_CHANNELS_PER_UNIT`, `SOC_LEDC_TIMER_BIT_WIDTH`, `SOC_TIMER_GROUP_TOTAL_TIMERS`, `SOC_SPI_MAXIMUM_BUFFER_SIZE` and `SOC_RSA_MAX_BIT_LEN`. The guide additionally states the counts explicitly _do not_ live in it:
 
 > "Different ESP chip series might have different number of PCNT units and channels. **Please refer to the [TRM] for details.** The driver does not forbid you from applying for more PCNT units and channels, but it returns error when all available hardware resources are used up."
-> — IDF-S3 § *Pulse Counter (PCNT)*, footnote 1, p. 1224
+> — IDF-S3 § _Pulse Counter (PCNT)_, footnote 1, p. 1224
 
 > "Different ESP chips might have different numbers of independent timer groups, and within each group, there might be several independent timers."
-> — IDF-P4 § *GPTimer* → *Resource Allocation*
+> — IDF-P4 § _GPTimer_ → _Resource Allocation_
 
 **Therefore:** for RMT channel counts, PCNT unit/channel counts, MCPWM group counts and timer-group counts, the authoritative local documents are the **Technical Reference Manuals and datasheets, which this knowledge base retains**:
 
@@ -41,7 +41,7 @@ The same applies to `SOC_PCNT_UNITS_PER_GROUP`, `SOC_PCNT_CHANNELS_PER_UNIT`, `S
 - [`components/espressif/esp32-s3r8/artifacts/esp32-s3-technical-reference-manual.pdf`](../../components/espressif/esp32-s3r8/artifacts/esp32-s3-technical-reference-manual.pdf)
 - [`components/espressif/esp32-p4/artifacts/esp32-p4-technical-reference-manual.pdf`](../../components/espressif/esp32-p4/artifacts/esp32-p4-technical-reference-manual.pdf)
 
-This is itself a useful finding: it is *why* the TRMs are the scarce, high-value documents here and the framework guides were not.
+This is itself a useful finding: it is _why_ the TRMs are the scarce, high-value documents here and the framework guides were not.
 
 The rest of this page records the counts and limits the guide **does** state numerically in prose, plus the target differences and gotchas — which is where the guide genuinely adds value over the TRM.
 
@@ -51,20 +51,20 @@ The rest of this page records the counts and limits the guide **does** state num
 
 Counts below are quoted verbatim from each target's own build. A blank cell means that target's build does not state the number in prose (consult the TRM).
 
-| Peripheral | ESP32 | ESP32-S3 | ESP32-P4 | Citations |
-|---|---|---|---|---|
-| **I2C controllers ("ports")** | **2** | **2** | **2** | IDF-32 p. 1127 · IDF-S3 p. 1046 · IDF-P4 p. 382 |
-| **I2S peripherals** | **2** | **2** | **1** | IDF-32 p. 1145 · IDF-S3 p. 1071 · IDF-P4 p. 407 |
-| **SPI peripherals** | **3** ("ESP32 integrates 3 SPI peripherals") | — (enumerates `SPI2_HOST`, `SPI3_HOST`) | — (enumerates `SPI2_HOST`, `SPI3_HOST`) | IDF-32 p. 1370 · IDF-S3 p. 1328 · IDF-P4 p. 731 |
-| **TWAI (CAN) controllers** | **1** | **1** | **3** | IDF-32 p. 1421 · IDF-S3 p. 1390 · IDF-P4 p. 794 |
-| **UART controllers** | **3** | **3** | **5** regular **+ 1 LP UART** | IDF-32 p. 1439 · IDF-S3 p. 1413 · IDF-P4 p. 817 |
-| **ADC units** | **2** | **2** | **2** | IDF-32 p. 1046 · IDF-S3 p. 959 · IDF-P4 p. 259 |
-| **DAC channels** | **2** | *none* | *none* | IDF-32 p. 1080 (DAC chapter absent from S3/P4 builds) |
-| **Analog comparator units** | — | — | **2** | IDF-P4 p. 281 |
-| **SDMMC host slots** | **2** (slot 0 = 8-bit, slot 1 = 4-bit) | **2** (both 1/4/8-line) | **2** (both 1/4/8-line) | IDF-32 p. 1314 · IDF-S3 p. 1268 · IDF-P4 p. 672 |
-| **USB-OTG controllers** | *none* | **1** (Full-Speed) | **2** — one **HS**, one **FS** | IDF-S3 p. 2626 · IDF-P4 p. 850 |
-| **USB Serial/JTAG controller** | *none* | **1** | **1** | IDF-S3 p. 2808 · IDF-P4 p. 2008 |
-| **LEDC timers per speed mode** | **4** | **4** | **4** | IDF-32 p. 1205 · IDF-S3 p. 1158 · IDF-P4 p. 525 |
+| Peripheral                     | ESP32                                        | ESP32-S3                                | ESP32-P4                                | Citations                                             |
+| ------------------------------ | -------------------------------------------- | --------------------------------------- | --------------------------------------- | ----------------------------------------------------- |
+| **I2C controllers ("ports")**  | **2**                                        | **2**                                   | **2**                                   | IDF-32 p. 1127 · IDF-S3 p. 1046 · IDF-P4 p. 382       |
+| **I2S peripherals**            | **2**                                        | **2**                                   | **1**                                   | IDF-32 p. 1145 · IDF-S3 p. 1071 · IDF-P4 p. 407       |
+| **SPI peripherals**            | **3** ("ESP32 integrates 3 SPI peripherals") | — (enumerates `SPI2_HOST`, `SPI3_HOST`) | — (enumerates `SPI2_HOST`, `SPI3_HOST`) | IDF-32 p. 1370 · IDF-S3 p. 1328 · IDF-P4 p. 731       |
+| **TWAI (CAN) controllers**     | **1**                                        | **1**                                   | **3**                                   | IDF-32 p. 1421 · IDF-S3 p. 1390 · IDF-P4 p. 794       |
+| **UART controllers**           | **3**                                        | **3**                                   | **5** regular **+ 1 LP UART**           | IDF-32 p. 1439 · IDF-S3 p. 1413 · IDF-P4 p. 817       |
+| **ADC units**                  | **2**                                        | **2**                                   | **2**                                   | IDF-32 p. 1046 · IDF-S3 p. 959 · IDF-P4 p. 259        |
+| **DAC channels**               | **2**                                        | _none_                                  | _none_                                  | IDF-32 p. 1080 (DAC chapter absent from S3/P4 builds) |
+| **Analog comparator units**    | —                                            | —                                       | **2**                                   | IDF-P4 p. 281                                         |
+| **SDMMC host slots**           | **2** (slot 0 = 8-bit, slot 1 = 4-bit)       | **2** (both 1/4/8-line)                 | **2** (both 1/4/8-line)                 | IDF-32 p. 1314 · IDF-S3 p. 1268 · IDF-P4 p. 672       |
+| **USB-OTG controllers**        | _none_                                       | **1** (Full-Speed)                      | **2** — one **HS**, one **FS**          | IDF-S3 p. 2626 · IDF-P4 p. 850                        |
+| **USB Serial/JTAG controller** | _none_                                       | **1**                                   | **1**                                   | IDF-S3 p. 2808 · IDF-P4 p. 2008                       |
+| **LEDC timers per speed mode** | **4**                                        | **4**                                   | **4**                                   | IDF-32 p. 1205 · IDF-S3 p. 1158 · IDF-P4 p. 525       |
 
 > **ESP32 has no USB peripheral of any kind.** The DAC and USB rows above are the clearest illustration of why the U4WDH board fits a separate USB-UART bridge, and why the ESP32-S3 cannot drive an analogue output without an external codec.
 
@@ -75,7 +75,7 @@ Counts below are quoted verbatim from each target's own build. A blank cell mean
 ### 3.1 LEDC — the ESP32 high-speed mode is unique
 
 > "LEDC channels are divided into two groups of 8 channels each. One group of LEDC channels operates in high speed mode…"
-> — IDF-32 § *LED Control (LEDC)*, p. 1198
+> — IDF-32 § _LED Control (LEDC)_, p. 1198
 
 On **ESP32** there are therefore **16 LEDC channels in two speed-mode groups** (high-speed and low-speed), each group with its own 4 timers. High-speed channels change duty automatically in hardware.
 
@@ -88,21 +88,21 @@ On **ESP32-S3** and **ESP32-P4** the guide states flatly:
 
 ### 3.2 SDMMC — the slots differ substantially in kind
 
-| | ESP32 | ESP32-S3 | ESP32-P4 |
-|---|---|---|---|
-| Slot 0 | **8-bit**, uses `HS1_*` pins in the **PIN MUX** (fixed pins) | 1/4/8-line, via **GPIO matrix** | **Dedicated to UHS-I**, *"not yet supported in the driver"* |
-| Slot 1 | **4-bit**, uses `HS2_*` pins in the PIN MUX (fixed pins) | 1/4/8-line, via GPIO matrix | 1/4/8-line via GPIO matrix, **non-UHS-I usage** |
-| Pin routing | **Fixed** — no GPIO matrix | **Any GPIO** | **Any GPIO** (slot 1) |
+|             | ESP32                                                        | ESP32-S3                        | ESP32-P4                                                    |
+| ----------- | ------------------------------------------------------------ | ------------------------------- | ----------------------------------------------------------- |
+| Slot 0      | **8-bit**, uses `HS1_*` pins in the **PIN MUX** (fixed pins) | 1/4/8-line, via **GPIO matrix** | **Dedicated to UHS-I**, _"not yet supported in the driver"_ |
+| Slot 1      | **4-bit**, uses `HS2_*` pins in the PIN MUX (fixed pins)     | 1/4/8-line, via GPIO matrix     | 1/4/8-line via GPIO matrix, **non-UHS-I usage**             |
+| Pin routing | **Fixed** — no GPIO matrix                                   | **Any GPIO**                    | **Any GPIO** (slot 1)                                       |
 
 ESP32 carries an explicit hardware warning:
 
 > "Pins used by Slot 0 (`HS1_*`) are also used to connect the SPI flash chip in ESP32-WROOM and ESP32-WROVER modules. These pins cannot be shared… To use Slot 0, connect SPI flash to different pins and set eFuses accordingly."
-> — IDF-32 § *SDMMC Host Driver*, p. 1315
+> — IDF-32 § _SDMMC Host Driver_, p. 1315
 
 **Consequence:** on ESP32, slot 0 is effectively unusable on any standard module — you get one 4-bit slot on fixed pins. On S3/P4 the GPIO matrix removes the pin constraint entirely. On **P4**, note additionally:
 
 > "On ESP32-P4, SDMMC host requires an **external power supply for the IO voltage**."
-> — IDF-P4 § *SDMMC Host Driver*, p. 672
+> — IDF-P4 § _SDMMC Host Driver_, p. 672
 
 Supported speed modes are identical in wording on S3 and P4: Default Speed (20 MHz), High Speed (40 MHz), and High Speed DDR (40 MHz, 4-line, 3.3 V eMMC only) — IDF-S3 p. 1268.
 
@@ -116,7 +116,7 @@ Since **ESP32-P4 has only one I2S peripheral**, this is not a constraint there; 
 ### 3.4 ESP32-P4 has no radio — `esp_wifi_remote`
 
 > "ESP32-P4 does not support Wi-Fi functionality natively, but it is possible to use the same Wi-Fi API and features using Wi-Fi expansion. The principle of Wi-Fi Expansion operation is to add another ESP32 series, Wi-Fi capable, target connected to the ESP32-P4 in a pre-defined way."
-> — IDF-P4 § 4.27 *Wi-Fi Expansion*, p. 2010
+> — IDF-P4 § 4.27 _Wi-Fi Expansion_, p. 2010
 
 Entry point is a managed component, not a built-in:
 
@@ -153,18 +153,18 @@ JTAG only. Relevant when selecting a debug probe.
 
 This is where the three chips differ most, and it is genuinely well documented in the guide (the TRM does not cover the software configuration).
 
-| | ESP32 | ESP32-S3 | ESP32-P4 |
-|---|---|---|---|
-| Line mode (`CONFIG_SPIRAM_MODE`) | Quad (QPI only) | **Quad** or **Octal** (`_QUAD` / `_OCT`) | **16-line / HEX only** (`CONFIG_SPIRAM_MODE_HEX`) |
-| Clock speeds offered | 40 / 80 MHz | **40 / 80 / 120 MHz** | **20 / 200 MHz** |
-| Power | Shares flash rail; **1.8 V vs 3.3 V must match flash** | Shares flash rail | **Internal LDO channel 2**, 1.9 V domain |
-| ECC | — | `CONFIG_SPIRAM_ECC_ENABLE` — costs **1/16 of total PSRAM** | — |
-| XiP from PSRAM | — | — | `CONFIG_SPIRAM_XIP_FROM_PSRAM` |
+|                                  | ESP32                                                  | ESP32-S3                                                   | ESP32-P4                                          |
+| -------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------- | ------------------------------------------------- |
+| Line mode (`CONFIG_SPIRAM_MODE`) | Quad (QPI only)                                        | **Quad** or **Octal** (`_QUAD` / `_OCT`)                   | **16-line / HEX only** (`CONFIG_SPIRAM_MODE_HEX`) |
+| Clock speeds offered             | 40 / 80 MHz                                            | **40 / 80 / 120 MHz**                                      | **20 / 200 MHz**                                  |
+| Power                            | Shares flash rail; **1.8 V vs 3.3 V must match flash** | Shares flash rail                                          | **Internal LDO channel 2**, 1.9 V domain          |
+| ECC                              | —                                                      | `CONFIG_SPIRAM_ECC_ENABLE` — costs **1/16 of total PSRAM** | —                                                 |
+| XiP from PSRAM                   | —                                                      | —                                                          | `CONFIG_SPIRAM_XIP_FROM_PSRAM`                    |
 
 ### 4.1 ESP32 — the 1.8 V trap (can destroy hardware)
 
 > "Some PSRAM chips are 1.8 V devices and some are 3.3 V. **The working voltage of the PSRAM chip must match the working voltage of the flash component.** … For a 1.8 V PSRAM chip, make sure to either set the **MTDI pin to a high signal level on bootup**, or program ESP32 eFuses to always use the VDD_SIO level of 1.8 V. **Not doing this can damage the PSRAM and/or flash chip.**"
-> — IDF-32 § *Support for External RAM*, p. 2443
+> — IDF-32 § _Support for External RAM_, p. 2443
 
 ### 4.2 ESP32 — the 64 Mbit PSRAM silicon bug and 2T mode
 
@@ -175,7 +175,7 @@ So the ESP-PSRAM64 workaround **halves usable PSRAM**. Also: ESP-IDF "only suppo
 
 ### 4.3 ESP32-S3 — 120 MHz Octal PSRAM is temperature-fragile
 
-> "**Quad PSRAM 120 MHz is stable.** **Octal PSRAM 120 MHz is an experimental feature**, it works when the temperature is stable. *Risks: If your chip powers on at a certain temperature, then after the temperature increases or decreases by approximately **20 Celsius degrees** (depending on the chip), the accesses to / from PSRAM will **crash randomly**.*"
+> "**Quad PSRAM 120 MHz is stable.** **Octal PSRAM 120 MHz is an experimental feature**, it works when the temperature is stable. _Risks: If your chip powers on at a certain temperature, then after the temperature increases or decreases by approximately **20 Celsius degrees** (depending on the chip), the accesses to / from PSRAM will **crash randomly**._"
 > — IDF-S3 `CONFIG_SPIRAM_SPEED`, p. 1686
 
 This directly concerns the **ESP32-S3R8**, whose 8 MB in-package PSRAM is octal. Running it at 120 MHz is not a safe default for a product that sees ambient swings. `CONFIG_SPIRAM_ECC_ENABLE` is the mitigation, at the cost of 1/16 of the array (S3 p. 1686).
@@ -201,7 +201,7 @@ Benchmarks in the P4 build were run "at a CPU frequency of **360 MHz** and a SPI
 ## 5. Flash operation constraints (all targets)
 
 > "In a **single-core** setup, the SDK needs to disable interrupts or scheduler before performing the flash operation. In a **dual-core** setup, the SDK needs to make sure that **both CPUs are not running any code from flash**."
-> — IDF-S3 § *SPI Flash API* → *Concurrency Constraints*, p. 1297
+> — IDF-S3 § _SPI Flash API_ → _Concurrency Constraints_, p. 1297
 
 This is the root cause of the familiar "cache disabled" class of crashes: any ISR that must run during a flash write has to be in IRAM (`ESP_INTR_FLAG_IRAM` + `IRAM_ATTR`), or on P4, moved to PSRAM via XiP (§ 4.4).
 
@@ -211,31 +211,31 @@ This is the root cause of the familiar "cache disabled" class of crashes: any IS
 
 Component/header names as given in the guides. These are stable across v5.1–v5.3 unless noted.
 
-| Peripheral | Header(s) | Notes |
-|---|---|---|
-| I2S standard | `driver/i2s_std.h` | New (v5.x) driver; `i2s_common.h` for channel alloc |
-| I2S PDM | `driver/i2s_pdm.h` | TX restricted to I2S0, 16-bit (§ 3.3) |
-| I2S TDM | `driver/i2s_tdm.h` | |
-| GPTimer | `driver/gptimer.h` | Replaces the legacy timer-group driver |
-| PCNT | `driver/pulse_cnt.h` | Units + channels; per-unit **glitch filter**; watch points |
-| MCPWM | `driver/mcpwm_prelude.h` | Timer / operator / comparator / generator objects, all group-scoped |
-| RMT | `driver/rmt_tx.h`, `driver/rmt_rx.h` | Channels independently configurable TX **or** RX |
-| LEDC | `driver/ledc.h` | See § 3.1 for the speed-mode divergence |
-| SDMMC | `driver/sdmmc_host.h`, `sdmmc_cmd.h` | `SDMMC_HOST_SLOT_0` / `_1` |
-| SPI master | `driver/spi_master.h` | `SPI2_HOST`, `SPI3_HOST` |
-| TWAI | `driver/twai.h` | Standard (11-bit) + Extended (29-bit) frame formats, all targets |
-| ADC oneshot | `esp_adf`-independent: `esp_adc/adc_oneshot.h` | `ADC_BITWIDTH_9` … `ADC_BITWIDTH_13` enumerated |
-| ADC continuous | `esp_adc/adc_continuous.h` | |
-| DAC (ESP32 only) | `driver/dac_oneshot.h`, `dac_continuous.h`, `dac_cosine.h` | "The DAC on ESP32 has two channels… separate soft-…" IDF-32 p. 1079 |
-| Async memcpy (DMA) | `esp_private/esp_async_memcpy.h` → public `esp_async_memcpy.h` | See § 3.5 on coherency |
-| Wi-Fi on P4 | `esp_wifi_remote` (managed component) | § 3.4 |
+| Peripheral         | Header(s)                                                      | Notes                                                               |
+| ------------------ | -------------------------------------------------------------- | ------------------------------------------------------------------- |
+| I2S standard       | `driver/i2s_std.h`                                             | New (v5.x) driver; `i2s_common.h` for channel alloc                 |
+| I2S PDM            | `driver/i2s_pdm.h`                                             | TX restricted to I2S0, 16-bit (§ 3.3)                               |
+| I2S TDM            | `driver/i2s_tdm.h`                                             |                                                                     |
+| GPTimer            | `driver/gptimer.h`                                             | Replaces the legacy timer-group driver                              |
+| PCNT               | `driver/pulse_cnt.h`                                           | Units + channels; per-unit **glitch filter**; watch points          |
+| MCPWM              | `driver/mcpwm_prelude.h`                                       | Timer / operator / comparator / generator objects, all group-scoped |
+| RMT                | `driver/rmt_tx.h`, `driver/rmt_rx.h`                           | Channels independently configurable TX **or** RX                    |
+| LEDC               | `driver/ledc.h`                                                | See § 3.1 for the speed-mode divergence                             |
+| SDMMC              | `driver/sdmmc_host.h`, `sdmmc_cmd.h`                           | `SDMMC_HOST_SLOT_0` / `_1`                                          |
+| SPI master         | `driver/spi_master.h`                                          | `SPI2_HOST`, `SPI3_HOST`                                            |
+| TWAI               | `driver/twai.h`                                                | Standard (11-bit) + Extended (29-bit) frame formats, all targets    |
+| ADC oneshot        | `esp_adf`-independent: `esp_adc/adc_oneshot.h`                 | `ADC_BITWIDTH_9` … `ADC_BITWIDTH_13` enumerated                     |
+| ADC continuous     | `esp_adc/adc_continuous.h`                                     |                                                                     |
+| DAC (ESP32 only)   | `driver/dac_oneshot.h`, `dac_continuous.h`, `dac_cosine.h`     | "The DAC on ESP32 has two channels… separate soft-…" IDF-32 p. 1079 |
+| Async memcpy (DMA) | `esp_private/esp_async_memcpy.h` → public `esp_async_memcpy.h` | See § 3.5 on coherency                                              |
+| Wi-Fi on P4        | `esp_wifi_remote` (managed component)                          | § 3.4                                                               |
 
 ### PCNT capability summary (software view)
 
 The guide describes the PCNT programming model even though it withholds the counts:
 
 > "Each unit is in effect an independent counter with multiple channels… **By combining the usage of both edge and level signals, a PCNT unit can act as a quadrature decoder.** Besides that, PCNT unit is equipped with a **separate glitch filter**, which is helpful to remove noise from the signal."
-> — IDF-S3 § *Pulse Counter (PCNT)*, p. 1224
+> — IDF-S3 § _Pulse Counter (PCNT)_, p. 1224
 
 Documented sub-features: Resource Allocation, **Watch Points** (trigger an event when the count reaches a set value), glitch filter, and explicit Enable/Disable of the unit. This matters for the knob board — see [ESP-IoT-Solution components § Knob](esp-iot-solution-components.md#3-knob--software-pcnt-for-rotary-encoders) for when to use hardware PCNT versus the software `iot_knob` component.
 

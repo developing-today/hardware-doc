@@ -8,15 +8,15 @@
 
 ## Identity
 
-| | | Source |
-|---|---|---|
-| Format | a **USB-A dongle**: the board *is* the plug | store, repo |
-| Description | *"An ESP32S3 development board that can freely use WIFI, BLE, TF, LED, TFT_LCD functions."* | repo description |
-| Display | **0.96″ 80 × 160 ST7735** on SPI | `TFT_eSPI` `Setup209_LilyGo_T_Dongle_S3.h` ships in the T-Display-S3 repo's vendored TFT_eSPI |
-| Storage | **microSD on board** — unlike the T-Display-S3 | repo description |
-| RGB LED | APA102/WS2812-class, driven by the vendored `FastLED` | tree listing |
-| IR | `IRremoteESP8266` vendored | tree listing |
-| Board variants | `boards/dongles3.json`, `dongles3-plus.json`, `dongles3-dual.json` — **three** PlatformIO board definitions in one repo | tree listing @ `f279831` |
+|                |                                                                                                                         | Source                                                                                        |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Format         | a **USB-A dongle**: the board _is_ the plug                                                                             | store, repo                                                                                   |
+| Description    | _"An ESP32S3 development board that can freely use WIFI, BLE, TF, LED, TFT_LCD functions."_                             | repo description                                                                              |
+| Display        | **0.96″ 80 × 160 ST7735** on SPI                                                                                        | `TFT_eSPI` `Setup209_LilyGo_T_Dongle_S3.h` ships in the T-Display-S3 repo's vendored TFT_eSPI |
+| Storage        | **microSD on board** — unlike the T-Display-S3                                                                          | repo description                                                                              |
+| RGB LED        | APA102/WS2812-class, driven by the vendored `FastLED`                                                                   | tree listing                                                                                  |
+| IR             | `IRremoteESP8266` vendored                                                                                              | tree listing                                                                                  |
+| Board variants | `boards/dongles3.json`, `dongles3-plus.json`, `dongles3-dual.json` — **three** PlatformIO board definitions in one repo | tree listing @ `f279831`                                                                      |
 
 ## Relationship to the T-Display-S3
 

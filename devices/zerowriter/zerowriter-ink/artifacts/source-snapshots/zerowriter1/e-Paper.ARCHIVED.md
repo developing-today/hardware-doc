@@ -22,28 +22,28 @@ repository** as patches plus a written analysis:
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter1/e-Paper` |
-| Archived to | `archive/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter1/e-Paper` |
-| Type | directory |
-| Size | **32,575,902 B (31.07 MiB)** |
-| File count | **272** (in 16 directories) |
-| Extracted-tree digest (`LC_ALL=C`) | `4148d90638b2ec989fae68a070d1b8712c3184134aa322be026a7bc940ecf75b` |
-| Same digest under `en_US.UTF-8` (non-canonical) | `91efa3c9e739f660239c14984f4d42f45fc351d1350d99f576ea539e887dba0d` |
-| `RaspberryPi_JetsonNano/python` subtree digest (`LC_ALL=C`) | `241c11cb9d7f13296b508a4e7826b6d05a5f13e70998f38e35ef3fbea72d9385` |
-| Last modified (mtime) | 2026-05-19 |
-| Vendoring repository | `zerowriter/zerowriter1`, branch `main` |
-| Vendoring commit | `e476d0567ac89104df62815f7bd2c807b8a3e140` ("Add MIT License to the project") |
-| Vendoring author / date | Zerowriter `<152807354+zerowriter@users.noreply.github.com>` · 2026-05-19T14:58:55-04:00 |
-| Last commit touching `e-Paper/` | `e94940ff9004d0d32ef7706006629dc65b4dd12e` · 2023-12-19 |
-| Original upstream repository | `waveshareteam/e-Paper` |
-| Original upstream commit | `fc4f54334d087dae440e3e9ac2bf8d809dfcfb53` ("e-Paper") |
-| Original upstream author / date | shhds `<1873145421@qq.com>` · 2023-06-12T15:10:45+08:00 |
-| Upstream state date | 2023-06-12 (last `Version_EN.txt` entry 2023-05-29) |
-| License | **MIT** — per-file header in every source file; also MIT at the zerowriter1 repo level. No repo-level `LICENSE` in `waveshareteam/e-Paper`. |
-| Redistribution status | allowed (MIT) |
-| Digest before/after extraction | Not applicable — this was a plain directory, never a compressed archive. |
+| Field                                                       | Value                                                                                                                                       |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original repo path                                          | `devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter1/e-Paper`                                                          |
+| Archived to                                                 | `archive/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter1/e-Paper`                                                  |
+| Type                                                        | directory                                                                                                                                   |
+| Size                                                        | **32,575,902 B (31.07 MiB)**                                                                                                                |
+| File count                                                  | **272** (in 16 directories)                                                                                                                 |
+| Extracted-tree digest (`LC_ALL=C`)                          | `4148d90638b2ec989fae68a070d1b8712c3184134aa322be026a7bc940ecf75b`                                                                          |
+| Same digest under `en_US.UTF-8` (non-canonical)             | `91efa3c9e739f660239c14984f4d42f45fc351d1350d99f576ea539e887dba0d`                                                                          |
+| `RaspberryPi_JetsonNano/python` subtree digest (`LC_ALL=C`) | `241c11cb9d7f13296b508a4e7826b6d05a5f13e70998f38e35ef3fbea72d9385`                                                                          |
+| Last modified (mtime)                                       | 2026-05-19                                                                                                                                  |
+| Vendoring repository                                        | `zerowriter/zerowriter1`, branch `main`                                                                                                     |
+| Vendoring commit                                            | `e476d0567ac89104df62815f7bd2c807b8a3e140` ("Add MIT License to the project")                                                               |
+| Vendoring author / date                                     | Zerowriter `<152807354+zerowriter@users.noreply.github.com>` · 2026-05-19T14:58:55-04:00                                                    |
+| Last commit touching `e-Paper/`                             | `e94940ff9004d0d32ef7706006629dc65b4dd12e` · 2023-12-19                                                                                     |
+| Original upstream repository                                | `waveshareteam/e-Paper`                                                                                                                     |
+| Original upstream commit                                    | `fc4f54334d087dae440e3e9ac2bf8d809dfcfb53` ("e-Paper")                                                                                      |
+| Original upstream author / date                             | shhds `<1873145421@qq.com>` · 2023-06-12T15:10:45+08:00                                                                                     |
+| Upstream state date                                         | 2023-06-12 (last `Version_EN.txt` entry 2023-05-29)                                                                                         |
+| License                                                     | **MIT** — per-file header in every source file; also MIT at the zerowriter1 repo level. No repo-level `LICENSE` in `waveshareteam/e-Paper`. |
+| Redistribution status                                       | allowed (MIT)                                                                                                                               |
+| Digest before/after extraction                              | Not applicable — this was a plain directory, never a compressed archive.                                                                    |
 
 ### Difference from upstream (complete)
 
@@ -58,11 +58,11 @@ by ZeroWriter; `build/`, `dist/`, `*.egg-info/`, `examples/waveshare_epd/`, `__p
 
 This material is **not standalone**. It is part of a snapshot of [`zerowriter/zerowriter1`](https://github.com/zerowriter/zerowriter1) taken at a single pinned commit; re-acquiring it means fetching that commit, not hunting the file individually.
 
-| Field | Value |
-| --- | --- |
-| Base repository | [`zerowriter/zerowriter1`](https://github.com/zerowriter/zerowriter1) |
-| Base commit | [`e476d0567ac89104df62815f7bd2c807b8a3e140`](https://github.com/zerowriter/zerowriter1/tree/e476d0567ac89104df62815f7bd2c807b8a3e140) |
-| Tree at that commit | <https://github.com/zerowriter/zerowriter1/tree/e476d0567ac89104df62815f7bd2c807b8a3e140> |
+| Field               | Value                                                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Base repository     | [`zerowriter/zerowriter1`](https://github.com/zerowriter/zerowriter1)                                                                 |
+| Base commit         | [`e476d0567ac89104df62815f7bd2c807b8a3e140`](https://github.com/zerowriter/zerowriter1/tree/e476d0567ac89104df62815f7bd2c807b8a3e140) |
+| Tree at that commit | <https://github.com/zerowriter/zerowriter1/tree/e476d0567ac89104df62815f7bd2c807b8a3e140>                                             |
 
 ```bash
 git clone https://github.com/zerowriter/zerowriter1

@@ -9,8 +9,8 @@ slug: /geolocation_tracker_with_XIAO_ESP32S3
 last_update:
   date: 06/14/2023
   author: Citric
-createdAt: '2023-06-14'
-updatedAt: '2025-09-11'
+createdAt: "2023-06-14"
+updatedAt: "2025-09-11"
 url: https://wiki.seeedstudio.com/geolocation_tracker_with_XIAO_ESP32S3/
 ---
 
@@ -635,8 +635,8 @@ Finally, the full program code for obtaining positioning via the WFPS method is 
 ## Resources
 
 - **[GITHUB]** [Source Code](https://github.com/limengdu/XIAO-ESP32S3-Geolocation)
-- **[STP]** [XIAO ESP32S3 Sense housing design (top)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp)
-- **[STP]** [XIAO ESP32S3 Sense housing design (bottom)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp)
+- **[STP]** [XIAO ESP32S3 Sense housing design (top)](<https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp>)
+- **[STP]** [XIAO ESP32S3 Sense housing design (bottom)](<https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp>)
 
 ## Troubleshooting
 

@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `components/m5stack/stamp-s3a/artifacts/certification/2AN3WM5STAMPS3A-aitdg-241205002w1-test-report-ble.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/components/m5stack/stamp-s3a/artifacts/certification/2AN3WM5STAMPS3A-aitdg-241205002w1-test-report-ble.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 959,274 B (0.91 MiB) |
-| SHA-256 | `027dd133c4ac00b6223a7c52ef2bf5e7831e00cfcfb4188e5e0bd872263082f0` |
-| FCC ID | **`2AN3WM5STAMPS3A`** |
-| Exhibit type | **Test Report** |
-| Exhibit title, as filed | AiTDG-241205002W1-Test Report BLE |
-| FCC document id | 8045263 |
-| Upstream publication date | 2025-02-13 |
-| Grant date | 2025-02-13 |
-| Equipment class | M5StampS3A, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Dongguan Yaxu (AiT) Technology Limited |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `components/m5stack/stamp-s3a/artifacts/certification/2AN3WM5STAMPS3A-aitdg-241205002w1-test-report-ble.pdf`                                                             |
+| Archived to               | `/home/user/repo-archive/hardware-doc/components/m5stack/stamp-s3a/artifacts/certification/2AN3WM5STAMPS3A-aitdg-241205002w1-test-report-ble.pdf`                        |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 959,274 B (0.91 MiB)                                                                                                                                                     |
+| SHA-256                   | `027dd133c4ac00b6223a7c52ef2bf5e7831e00cfcfb4188e5e0bd872263082f0`                                                                                                       |
+| FCC ID                    | **`2AN3WM5STAMPS3A`**                                                                                                                                                    |
+| Exhibit type              | **Test Report**                                                                                                                                                          |
+| Exhibit title, as filed   | AiTDG-241205002W1-Test Report BLE                                                                                                                                        |
+| FCC document id           | 8045263                                                                                                                                                                  |
+| Upstream publication date | 2025-02-13                                                                                                                                                               |
+| Grant date                | 2025-02-13                                                                                                                                                               |
+| Equipment class           | M5StampS3A, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                 |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Dongguan Yaxu (AiT) Technology Limited                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

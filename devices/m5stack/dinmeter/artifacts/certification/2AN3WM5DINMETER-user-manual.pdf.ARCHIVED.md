@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/dinmeter/artifacts/certification/2AN3WM5DINMETER-user-manual.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/m5stack/dinmeter/artifacts/certification/2AN3WM5DINMETER-user-manual.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 2,021,122 B (1.93 MiB) |
-| SHA-256 | `b472ab81821318a605ad749b318b9ec0626926669b567d756dd8b2378898015e` |
-| FCC ID | **`2AN3WM5DINMETER`** |
-| Exhibit type | **Users Manual** |
-| Exhibit title, as filed | User Manual |
-| FCC document id | 7497882 |
-| Upstream publication date | 2024-07-23 |
-| Grant date | 2024-07-23 |
-| Equipment class | M5DinMeter, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Dongguan Yaxu (AiT) Technology Limited |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/dinmeter/artifacts/certification/2AN3WM5DINMETER-user-manual.pdf`                                                                                       |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/m5stack/dinmeter/artifacts/certification/2AN3WM5DINMETER-user-manual.pdf`                                                  |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 2,021,122 B (1.93 MiB)                                                                                                                                                   |
+| SHA-256                   | `b472ab81821318a605ad749b318b9ec0626926669b567d756dd8b2378898015e`                                                                                                       |
+| FCC ID                    | **`2AN3WM5DINMETER`**                                                                                                                                                    |
+| Exhibit type              | **Users Manual**                                                                                                                                                         |
+| Exhibit title, as filed   | User Manual                                                                                                                                                              |
+| FCC document id           | 7497882                                                                                                                                                                  |
+| Upstream publication date | 2024-07-23                                                                                                                                                               |
+| Grant date                | 2024-07-23                                                                                                                                                               |
+| Equipment class           | M5DinMeter, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                 |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Dongguan Yaxu (AiT) Technology Limited                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

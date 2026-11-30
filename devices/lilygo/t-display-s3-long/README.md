@@ -11,16 +11,16 @@
 
 ## Identity
 
-| | |
-|---|---|
-| Panel | 3.4″ bar, **180 × 640** |
-| Controller | **AXS15231B** — **display driver and touch controller in one die**, QSPI + I²C |
-| Manufacturer | **AXS Technology Corp.** (established from the datasheet cover, not guessed) |
-| Alternate touch | later boards add/substitute a discrete **Hynitron CST3530** — see below |
-| SoC | ESP32-S3R8, 16 MB flash, 8 MB OPI PSRAM |
-| PMIC | **Silergy SY6970** (`U6`) — a real I²C charger/PMIC, unlike the base board's dumb linear charger |
-| Backlight | **PT4103B23F** boost (`U5`) |
-| Unique feature | a **hardware slide switch** (`SW1` = `MSK12C02-HB`) — the only board in the family with a physical power switch |
+|                   |                                                                                                                                                                                                                                                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Panel             | 3.4″ bar, **180 × 640**                                                                                                                                                                                                                                                                                       |
+| Controller        | **AXS15231B** — **display driver and touch controller in one die**, QSPI + I²C                                                                                                                                                                                                                                |
+| Manufacturer      | **AXS Technology Corp.** (established from the datasheet cover, not guessed)                                                                                                                                                                                                                                  |
+| Alternate touch   | later boards add/substitute a discrete **Hynitron CST3530** — see below                                                                                                                                                                                                                                       |
+| SoC               | ESP32-S3R8, 16 MB flash, 8 MB OPI PSRAM                                                                                                                                                                                                                                                                       |
+| PMIC              | **Silergy SY6970** (`U6`) — a real I²C charger/PMIC, unlike the base board's dumb linear charger                                                                                                                                                                                                              |
+| Backlight         | **PT4103B23F** boost (`U5`)                                                                                                                                                                                                                                                                                   |
+| Unique feature    | a **hardware slide switch** (`SW1` = `MSK12C02-HB`) — the only board in the family with a physical power switch                                                                                                                                                                                               |
 | Component records | [`axs-technology/axs15231b`](../../../components/axs-technology/axs15231b/README.md) · [`hynitron/cst3530`](../../../components/hynitron/cst3530/README.md) · [`silergy/sy6970`](../../../components/silergy/sy6970/README.md) · [`espressif/esp32-s3r8`](../../../components/espressif/esp32-s3r8/README.md) |
 
 ## Why this board is interesting
@@ -43,16 +43,16 @@ finger count and event code `0x08`**, not either alone.
 
 From `examples/factory/pins_config.h` @ `37a7e83`:
 
-| Signal | GPIO |
-|---|---|
-| `TFT_QSPI_CS` / `SCK` | 12 / 17 |
-| `TFT_QSPI_D0..D3` | 13, 18, 21, 14 |
-| `TFT_QSPI_RST` | 16 |
-| `TFT_BL` | 1 |
-| `TP_RST` / `TP_IRQ` | 2 / 11 |
-| `I2C_SDA` / `I2C_SCL` | 15 / 10 |
+| Signal                     | GPIO              |
+| -------------------------- | ----------------- |
+| `TFT_QSPI_CS` / `SCK`      | 12 / 17           |
+| `TFT_QSPI_D0..D3`          | 13, 18, 21, 14    |
+| `TFT_QSPI_RST`             | 16                |
+| `TFT_BL`                   | 1                 |
+| `TP_RST` / `TP_IRQ`        | 2 / 11            |
+| `I2C_SDA` / `I2C_SCL`      | 15 / 10           |
 | `SPI_SD_CS/MOSI/MISO/SCLK` | 38 / 39 / 41 / 40 |
-| `PIN_BUTTON_1` | 0 |
+| `PIN_BUTTON_1`             | 0                 |
 
 SPI clock **32 MHz**; `SEND_BUF_SIZE 28800/2` (RGB565).
 
@@ -76,9 +76,9 @@ fuel-gauge-adjacent path with charge status, input current limit and OTG control
 The repository's **default branch is `T-Display-S3-Long-cst3530`** and it ships **two factory
 images**:
 
-| Image | Bytes |
-|---|---|
-| `firmware/factory.bin` | 1 815 872 |
+| Image                          | Bytes     |
+| ------------------------------ | --------- |
+| `firmware/factory.bin`         | 1 815 872 |
 | `firmware/factory-cst3530.bin` | 2 158 624 |
 
 plus `examples/cst3530_touch/` beside the original AXS15231B touch path, and a
@@ -90,12 +90,12 @@ than merging. **How to tell:** flash `factory.bin`; if touch does not respond, f
 
 ## Software
 
-| Route | Status |
-|---|---|
-| **`Arduino_GFX`** | LilyGO's own choice; the repo vendors `Arduino_GFX-1.3.7` |
-| `TFT_eSPI` | **cannot drive it** — QSPI |
-| ESPHome | **no model for this board** in `mipi_spi` as of 2026-09-07. AMOLED, base and Pro have models; Long does not |
-| LVGL | `examples/lvgl_demo` |
+| Route             | Status                                                                                                      |
+| ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| **`Arduino_GFX`** | LilyGO's own choice; the repo vendors `Arduino_GFX-1.3.7`                                                   |
+| `TFT_eSPI`        | **cannot drive it** — QSPI                                                                                  |
+| ESPHome           | **no model for this board** in `mipi_spi` as of 2026-09-07. AMOLED, base and Pro have models; Long does not |
+| LVGL              | `examples/lvgl_demo`                                                                                        |
 
 ## Power and current
 

@@ -3,7 +3,7 @@
 > Schematic value on the M5Stack Cardputer boards: **`CN809J`** (designator U3).
 > Record created **2026-09-04**. The `CN809` family is a MicroPower voltage-detector /
 > reset-generator commonly attributed to **Consonance Electronic** (上海如韵 / Consonance
-> Electronic Inc.); the exact manufacturer of the fitted part is **not established** — see *Gaps*.
+> Electronic Inc.); the exact manufacturer of the fitted part is **not established** — see _Gaps_.
 
 ## Function
 
@@ -16,20 +16,20 @@ sags under load, rather than letting the MCU run at an undefined voltage.
 
 ## Key capabilities
 
-| Property | Value | Evidence |
-|---|---|---|
-| Package | 3-pin SOT-23-class | schematic symbol: `VCC` (3), `GND` (1), `RESET` (2) |
-| Threshold | selected by the suffix; **`J` variant** | value string; **threshold voltage not established** |
-| Reset output | push-pull or open-drain depending on the family member | **not established** |
-| Reset timeout | fixed, typically ~140–240 ms in this family | **not established** |
+| Property      | Value                                                  | Evidence                                            |
+| ------------- | ------------------------------------------------------ | --------------------------------------------------- |
+| Package       | 3-pin SOT-23-class                                     | schematic symbol: `VCC` (3), `GND` (1), `RESET` (2) |
+| Threshold     | selected by the suffix; **`J` variant**                | value string; **threshold voltage not established** |
+| Reset output  | push-pull or open-drain depending on the family member | **not established**                                 |
+| Reset timeout | fixed, typically ~140–240 ms in this family            | **not established**                                 |
 
 ## Pinout as drawn
 
-| Pin | Name | Net on the Cardputer |
-|---|---|---|
-| 1 | `GND` | GND |
-| 2 | `RESET` | via **R7 100 kΩ** to GND; also to the Q1 gate network |
-| 3 | `VCC` | **`+5VIN`** |
+| Pin | Name    | Net on the Cardputer                                  |
+| --- | ------- | ----------------------------------------------------- |
+| 1   | `GND`   | GND                                                   |
+| 2   | `RESET` | via **R7 100 kΩ** to GND; also to the Q1 gate network |
+| 3   | `VCC`   | **`+5VIN`**                                           |
 
 Read from a rendered crop of Cardputer ADV schematic sheet 1.
 
@@ -47,8 +47,8 @@ from `ESP_EN` on the Stamp module, through its own RC and 10 kΩ pull-up.)
 **Practical consequence for firmware:** none directly. The part is invisible to software. It
 matters for two things a developer will meet:
 
-* The device's behaviour when USB is connected or removed while running, and
-* the interaction with M5Stack's repeated instruction that **the power switch must be ON to
+- The device's behaviour when USB is connected or removed while running, and
+- the interaction with M5Stack's repeated instruction that **the power switch must be ON to
   charge** — the charge path, the supervisor and the switch are all in the same block.
 
 ### M5Stack Cardputer v1.0 (K132) and v1.1 (K132-V11)
@@ -63,16 +63,16 @@ that the ADV's power train is carried over unchanged from the earlier boards. Th
 
 ## Substitutes
 
-| Part | Note |
-|---|---|
-| MAX809 / MAX810 | the parts the CN809 family is pin- and function-compatible with by design |
-| APX809, SGM809, HT7XXX | common second sources; **check the threshold suffix**, which is not standardised across vendors |
-| MCU internal brown-out detector | free, but does not gate the power path |
+| Part                            | Note                                                                                            |
+| ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| MAX809 / MAX810                 | the parts the CN809 family is pin- and function-compatible with by design                       |
+| APX809, SGM809, HT7XXX          | common second sources; **check the threshold suffix**, which is not standardised across vendors |
+| MCU internal brown-out detector | free, but does not gate the power path                                                          |
 
 ## Gaps
 
-* **No datasheet retrieved.** The threshold voltage the `J` suffix selects, the reset timeout,
+- **No datasheet retrieved.** The threshold voltage the `J` suffix selects, the reset timeout,
   the output structure (push-pull vs open-drain) and the supply range are all **unknown**.
-* **Manufacturer not confirmed.** `CN809` is used by more than one vendor; the directory is named
+- **Manufacturer not confirmed.** `CN809` is used by more than one vendor; the directory is named
   for the most commonly attributed one and this uncertainty is recorded rather than hidden.
-* No board photograph, so the top marking has not been checked against the schematic value.
+- No board photograph, so the top marking has not been checked against the schematic value.

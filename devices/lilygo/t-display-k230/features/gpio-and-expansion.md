@@ -1,13 +1,13 @@
 # GPIO and the 40-pin expansion header
 
-**Question:** *What can I actually attach, and which pins are genuinely free?*
+**Question:** _What can I actually attach, and which pins are genuinely free?_
 
-| | |
-|---|---|
-| Header | 2 × 20, 40 pins |
-| SoC | [K230](../../../../components/canaan/k230/README.md): **64 GPIO + 8 PMU GPIO**, 5 UART, 5 I²C, 6 PWM, 3 SPI |
-| Tools on board | `linux-tools-gpio` (`gpioinfo`, `gpioget`, `gpioset`), `evtest`, launcher I²C scanner |
-| Evidence | `reported-working` for the map; electrical characteristics **unverified** |
+|                |                                                                                                             |
+| -------------- | ----------------------------------------------------------------------------------------------------------- |
+| Header         | 2 × 20, 40 pins                                                                                             |
+| SoC            | [K230](../../../../components/canaan/k230/README.md): **64 GPIO + 8 PMU GPIO**, 5 UART, 5 I²C, 6 PWM, 3 SPI |
+| Tools on board | `linux-tools-gpio` (`gpioinfo`, `gpioget`, `gpioset`), `evtest`, launcher I²C scanner                       |
+| Evidence       | `reported-working` for the map; electrical characteristics **unverified**                                   |
 
 ## Read this first: most of the header is already spoken for
 
@@ -84,10 +84,10 @@ easy to miss.
 
 ## Limits
 
-| Limit | Value | Class |
-|---|---|---|
-| Free digital pins on a full kit | ~10 | board |
-| ADC characteristics | **unknown** | unknown |
-| Header current limits | **unpublished** | unknown |
-| Max GPIO toggle rate | **unmeasured** | unmeasured |
-| PMU GPIO (8 of them, ≤ 25 MHz) | not exposed on the header | board |
+| Limit                           | Value                     | Class      |
+| ------------------------------- | ------------------------- | ---------- |
+| Free digital pins on a full kit | ~10                       | board      |
+| ADC characteristics             | **unknown**               | unknown    |
+| Header current limits           | **unpublished**           | unknown    |
+| Max GPIO toggle rate            | **unmeasured**            | unmeasured |
+| PMU GPIO (8 of them, ≤ 25 MHz)  | not exposed on the header | board      |

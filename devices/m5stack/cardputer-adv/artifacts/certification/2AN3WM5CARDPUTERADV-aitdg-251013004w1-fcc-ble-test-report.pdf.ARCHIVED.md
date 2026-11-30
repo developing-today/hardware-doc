@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/cardputer-adv/artifacts/certification/2AN3WM5CARDPUTERADV-aitdg-251013004w1-fcc-ble-test-report.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/m5stack/cardputer-adv/artifacts/certification/2AN3WM5CARDPUTERADV-aitdg-251013004w1-fcc-ble-test-report.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 987,894 B (0.94 MiB) |
-| SHA-256 | `5023c54591ee8a5f7029b8291668e442e33a6ab0da65cbe0681fc3b6cd5bfa13` |
-| FCC ID | **`2AN3WM5CARDPUTERADV`** |
-| Exhibit type | **Test Report** |
-| Exhibit title, as filed | AiTDG-251013004W1-FCC BLE test report |
-| FCC document id | 8755018 |
-| Upstream publication date | 2025-11-19 |
-| Grant date | 2025-11-19 |
-| Equipment class | M5Cardputer Adv, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Dongguan Yaxu (AiT) Technology Limited |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/cardputer-adv/artifacts/certification/2AN3WM5CARDPUTERADV-aitdg-251013004w1-fcc-ble-test-report.pdf`                                                    |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/m5stack/cardputer-adv/artifacts/certification/2AN3WM5CARDPUTERADV-aitdg-251013004w1-fcc-ble-test-report.pdf`               |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 987,894 B (0.94 MiB)                                                                                                                                                     |
+| SHA-256                   | `5023c54591ee8a5f7029b8291668e442e33a6ab0da65cbe0681fc3b6cd5bfa13`                                                                                                       |
+| FCC ID                    | **`2AN3WM5CARDPUTERADV`**                                                                                                                                                |
+| Exhibit type              | **Test Report**                                                                                                                                                          |
+| Exhibit title, as filed   | AiTDG-251013004W1-FCC BLE test report                                                                                                                                    |
+| FCC document id           | 8755018                                                                                                                                                                  |
+| Upstream publication date | 2025-11-19                                                                                                                                                               |
+| Grant date                | 2025-11-19                                                                                                                                                               |
+| Equipment class           | M5Cardputer Adv, 2402-2480 MHz, 2412-2462 MHz                                                                                                                            |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Dongguan Yaxu (AiT) Technology Limited                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

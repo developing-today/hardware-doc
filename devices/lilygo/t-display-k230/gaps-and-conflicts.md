@@ -7,9 +7,9 @@ evidence would settle it**. None is resolved by preference.
 
 ## `GC-1` — Which K230 core runs Linux
 
-| Source | Claim |
-|---|---|
-| **Canaan K230 brief datasheet** (primary) | "CPU 1 … 1.6 GHz … **runs RTOS system**"; "CPU 0 … 800 MHz … **runs LINUX system**" |
+| Source                                          | Claim                                                                                            |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Canaan K230 brief datasheet** (primary)       | "CPU 1 … 1.6 GHz … **runs RTOS system**"; "CPU 0 … 800 MHz … **runs LINUX system**"              |
 | **LilyGO wiki**, T-Display K230 Quick Start FAQ | "the dual-core architecture — **big core runs Linux, little core runs RT-Thread** or bare-metal" |
 
 **Assessment.** Canaan's document is primary and matches the SDK's own configuration naming.
@@ -21,19 +21,19 @@ running RT-Smart at all.
 
 ---
 
-## `GC-2` — The claimed ESP32-S3-R8 co-processor  ⚠ most consequential
+## `GC-2` — The claimed ESP32-S3-R8 co-processor ⚠ most consequential
 
-| Source | Claim |
-|---|---|
-| **LilyGO wiki**, T-Display K230 page | Board is "combined with **ESP32-S3-R8** (16 MB Flash, 8 MB PSRAM) for Wi-Fi/Bluetooth connectivity"; lists "Bluetooth 5.0 LE (ESP32-S3)"; gives PlatformIO and Arduino build instructions for "the ESP32-S3 co-processor" |
-| **LilyGO shop**, T-Display K230 Kit | "Wi-Fi Module \| 2.4G, Name: **RTL8189**, IEEE 802.11 b/g/n 2.4GHz". No Bluetooth row at all. |
-| **LilyGO BSP** at `bb831ab…` | `BR2_PACKAGE_RTL8189FS=y`. Bluetooth via `BT_HCIBTUSB` + two **CSR8510/8891 USB dongle** patches. A regex sweep for every Espressif identifier across the whole repository returns **zero matches**. |
-| **LilyGO wiki**, Cased Version page | "Supports 2.4GHz Wi-Fi, BLE" — **names no chip** |
-| **Community**, r/meshtastic 2025-07-08 | "I don't see BT labels on the board, and the K230 page does not mention Bluetooth" |
+| Source                                 | Claim                                                                                                                                                                                                                     |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **LilyGO wiki**, T-Display K230 page   | Board is "combined with **ESP32-S3-R8** (16 MB Flash, 8 MB PSRAM) for Wi-Fi/Bluetooth connectivity"; lists "Bluetooth 5.0 LE (ESP32-S3)"; gives PlatformIO and Arduino build instructions for "the ESP32-S3 co-processor" |
+| **LilyGO shop**, T-Display K230 Kit    | "Wi-Fi Module \| 2.4G, Name: **RTL8189**, IEEE 802.11 b/g/n 2.4GHz". No Bluetooth row at all.                                                                                                                             |
+| **LilyGO BSP** at `bb831ab…`           | `BR2_PACKAGE_RTL8189FS=y`. Bluetooth via `BT_HCIBTUSB` + two **CSR8510/8891 USB dongle** patches. A regex sweep for every Espressif identifier across the whole repository returns **zero matches**.                      |
+| **LilyGO wiki**, Cased Version page    | "Supports 2.4GHz Wi-Fi, BLE" — **names no chip**                                                                                                                                                                          |
+| **Community**, r/meshtastic 2025-07-08 | "I don't see BT labels on the board, and the K230 page does not mention Bluetooth"                                                                                                                                        |
 
 **Assessment.** The BSP is the strongest evidence and it is unambiguous: SDIO Realtek Wi-Fi, USB
 Bluetooth, no Espressif part. The wiki paragraph reads like copy-paste from a sibling T-Display
-product. But the wiki is a *primary vendor source*, and a later hardware revision adding an
+product. But the wiki is a _primary vendor source_, and a later hardware revision adding an
 ESP32-S3 cannot be excluded — one owner wrote on 2026-08-28 "now that you have the keyboard and
 **the esp** I might purchase again", which may reflect a newer variant or may reflect the wiki.
 
@@ -47,13 +47,13 @@ has **not** been given a Used-By entry for this board.
 
 ## `GC-3` — What drives the RJ45
 
-| Source | Claim |
-|---|---|
-| **LilyGO wiki** (both pages) | "**RTL8152B** 100 Mbps Ethernet (IEEE 802.3u)" |
-| **LilyGO shop**, Kit | "Ethernet Module \| Name: **RC01812** \| Connector: RJ45" |
-| **Canaan K230 datasheet** | **No Ethernet MAC.** Full-text search for `ethernet`, `gmac`, `rmii` across the full and brief datasheets: **zero matches.** |
+| Source                          | Claim                                                                                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **LilyGO wiki** (both pages)    | "**RTL8152B** 100 Mbps Ethernet (IEEE 802.3u)"                                                                                             |
+| **LilyGO shop**, Kit            | "Ethernet Module \| Name: **RC01812** \| Connector: RJ45"                                                                                  |
+| **Canaan K230 datasheet**       | **No Ethernet MAC.** Full-text search for `ethernet`, `gmac`, `rmii` across the full and brief datasheets: **zero matches.**               |
 | **LilyGO BSP** `linux.fragment` | Enables `USB_USBNET`, `CDCETHER`, `CDC_NCM`, `CDC_MBIM`, `RNDIS_HOST`, `QMI_WWAN`, `CDC_SUBSET`. **Does not enable `CONFIG_USB_RTL8152`.** |
-| **Launcher** | Manages `eth0` with `ifconfig`/`udhcpc`; driver-agnostic |
+| **Launcher**                    | Manages `eth0` with `ifconfig`/`udhcpc`; driver-agnostic                                                                                   |
 
 **Assessment.** The RJ45 is definitely USB-attached, because the SoC has no MAC. `RC01812`
 matches no known Ethernet controller and is most consistent with an **RJ45 jack with magnetics**
@@ -79,7 +79,7 @@ part in either shop listing**.
 ## `GC-5` — No schematic exists publicly
 
 LilyGO's wiki page has a `#schematic` heading with **no link or file beneath it** (verified
-2026-09-04). Same for `#dimension-diagram` on the bare-board page. This is a *soft* gap: no 404,
+2026-09-04). Same for `#dimension-diagram` on the bare-board page. This is a _soft_ gap: no 404,
 no broken link, nothing for a link checker to catch.
 
 Consequence: the pin map is **unverifiable**, and the PMIC, speaker amplifier and microphone
@@ -154,4 +154,4 @@ Recorded so they are not re-investigated:
 - **No clone of this board was found** on any marketplace searched.
 - **No independent benchmark of this board exists** in any source searched.
 - **Canaan's `en/` documentation tree contains no binary hardware artifacts; the `zh/` tree
-  does.** This is a *correction* to the natural assumption, verified by full tree listing.
+  does.** This is a _correction_ to the natural assumption, verified by full tree listing.

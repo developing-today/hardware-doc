@@ -22,23 +22,23 @@ human-interface and biometric ICs. They became globally significant by winning u
 fingerprint sensing in Android flagships, and they are one of the few Chinese fabless companies
 operating at genuine scale in the West.
 
-Goodix is a *component* vendor.
+Goodix is a _component_ vendor.
 
 ---
 
 ## 2. Product lines
 
-| Line | What it is | Relevance here |
-|---|---|---|
+| Line                         | What it is                                    | Relevance here                                                                              |
+| ---------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | **`GT` — touch controllers** | Capacitive touch, single- through multi-point | **`GT911`, `GT9xx` — the direct competitor to [Hynitron `CST816x`](../hynitron/README.md)** |
-| **Fingerprint** | Optical under-display, capacitive | Their flagship business |
-| **Audio** | Smart PA, codecs | |
-| **Bluetooth / NFC** | Connectivity SoCs | |
-| **Health sensors** | PPG, heart rate | |
-| **Automotive HMI** | Touch and sensing for cars | Growing |
+| **Fingerprint**              | Optical under-display, capacitive             | Their flagship business                                                                     |
+| **Audio**                    | Smart PA, codecs                              |                                                                                             |
+| **Bluetooth / NFC**          | Connectivity SoCs                             |                                                                                             |
+| **Health sensors**           | PPG, heart rate                               |                                                                                             |
+| **Automotive HMI**           | Touch and sensing for cars                    | Growing                                                                                     |
 
-**How they fit together:** Goodix's organising idea is *"the interface between a human and a
-device"* — touch, fingerprint, voice, biometrics. That is a coherent portfolio, and it means a
+**How they fit together:** Goodix's organising idea is _"the interface between a human and a
+device"_ — touch, fingerprint, voice, biometrics. That is a coherent portfolio, and it means a
 Goodix part will usually be found at the point where a user's finger meets the product.
 
 ---
@@ -78,13 +78,13 @@ GT 911
 
 ## 5. Documentation: URL patterns
 
-| Document class | Pattern | Status |
-|---|---|---|
-| Document centre | `https://www.goodix.com/en/document/center` | ✅ verified 2026-08-24 (S2) |
-| Product category | `https://www.goodix.com/en/product/<category>` — e.g. `touch` | ✅ verified (S4) |
-| Product index (singular, no category) | `https://www.goodix.com/en/product` | ❌ **HTTP 404** (S3) |
-| Developer kits | `https://www.goodix.com/en/kit` | **[unverified]** — observed as a link on the homepage, not probed |
-| Chinese site | `https://www.goodix.com/zh/...` | **[unverified]** |
+| Document class                        | Pattern                                                       | Status                                                            |
+| ------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Document centre                       | `https://www.goodix.com/en/document/center`                   | ✅ verified 2026-08-24 (S2)                                       |
+| Product category                      | `https://www.goodix.com/en/product/<category>` — e.g. `touch` | ✅ verified (S4)                                                  |
+| Product index (singular, no category) | `https://www.goodix.com/en/product`                           | ❌ **HTTP 404** (S3)                                              |
+| Developer kits                        | `https://www.goodix.com/en/kit`                               | **[unverified]** — observed as a link on the homepage, not probed |
+| Chinese site                          | `https://www.goodix.com/zh/...`                               | **[unverified]**                                                  |
 
 ### Where `GT911` documentation actually comes from
 
@@ -104,12 +104,12 @@ outrank the vendor**:
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
-| Mouser / Digi-Key | ❌ Essentially none |
-| LCSC | ⚠️ Some `GT911`; more often you buy it bonded to a panel |
-| **Panel module houses** | ✅ The real channel |
-| AliExpress / Taobao | ✅ As touch panel modules and as loose `GT911` for repair |
+| Channel                 | Availability                                              |
+| ----------------------- | --------------------------------------------------------- |
+| Mouser / Digi-Key       | ❌ Essentially none                                       |
+| LCSC                    | ⚠️ Some `GT911`; more often you buy it bonded to a panel  |
+| **Panel module houses** | ✅ The real channel                                       |
+| AliExpress / Taobao     | ✅ As touch panel modules and as loose `GT911` for repair |
 
 ---
 
@@ -135,12 +135,12 @@ outrank the vendor**:
 
 **No README record yet — but we do hold the GT911 datasheet.**
 
-| Part | Artifact | Bytes | Record |
-|---|---|---|---|
+| Part                                            | Artifact                                                                                                                               | Bytes     | Record         |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------- |
 | **GT911** (5-point capacitive touch controller) | [`components/goodix/gt911/artifacts/gt911-datasheet-rev-1.0.pdf`](../../components/goodix/gt911/artifacts/gt911-datasheet-rev-1.0.pdf) | 1,467,494 | ❌ **missing** |
 
 This materially improves on §5: **we have Rev. 1.0 of the datasheet locally**, so the ranked
-source list above is the procedure for obtaining *another* Goodix part, not for this one.
+source list above is the procedure for obtaining _another_ Goodix part, not for this one.
 
 **Provenance:** the PDF shipped inside `SensorLib/datasheet/` in the vendored
 [`lewisxhe/SensorLib`](https://github.com/lewisxhe/SensorLib) copy in the Waveshare demo archive.
@@ -150,20 +150,21 @@ source list above is the procedure for obtaining *another* Goodix part, not for 
 
 Writing the `components/goodix/gt911/README.md` record is **outstanding work** — and it would let
 §7's dual-address and configuration-blob claims be upgraded from recollection to **[DOC]**.
+
 ---
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | Goodix corporate site | primary | https://www.goodix.com/ | 2026-08-24 | HTTP 200; English site at `/en/`; navigation structure |
-| S2 | Goodix document centre | primary | https://www.goodix.com/en/document/center | 2026-08-24 | **HTTP 200, 115,480 bytes of real HTML** — a genuine portal, not a shell |
-| S3 | **Negative probe** | probe | https://www.goodix.com/en/product | 2026-08-24 | **HTTP 404** — the bare product path does not exist |
-| S4 | Touch product category | primary | https://www.goodix.com/en/product/touch | 2026-08-24 | HTTP 200 — the `<category>` segment is required |
-| S5 | CST816D record, controller comparison table | secondary (internal) | [`components/hynitron/cst816d/README.md`](../../components/hynitron/cst816d/README.md) | 2026-08-21 | `GT911` address `0x5D`/`0x14`, 5-point, incompatible register map |
+| ID  | Title                                       | Class                | URL                                                                                    | Retrieved  | Establishes                                                              |
+| --- | ------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------ |
+| S1  | Goodix corporate site                       | primary              | https://www.goodix.com/                                                                | 2026-08-24 | HTTP 200; English site at `/en/`; navigation structure                   |
+| S2  | Goodix document centre                      | primary              | https://www.goodix.com/en/document/center                                              | 2026-08-24 | **HTTP 200, 115,480 bytes of real HTML** — a genuine portal, not a shell |
+| S3  | **Negative probe**                          | probe                | https://www.goodix.com/en/product                                                      | 2026-08-24 | **HTTP 404** — the bare product path does not exist                      |
+| S4  | Touch product category                      | primary              | https://www.goodix.com/en/product/touch                                                | 2026-08-24 | HTTP 200 — the `<category>` segment is required                          |
+| S5  | CST816D record, controller comparison table | secondary (internal) | [`components/hynitron/cst816d/README.md`](../../components/hynitron/cst816d/README.md) | 2026-08-21 | `GT911` address `0x5D`/`0x14`, 5-point, incompatible register map        |
 
 > **Evidence boundary.** S1–S4 are **HTTP probes performed 2026-08-24** establishing which paths
-> resolve — the portal's *contents* were **not enumerated**, so the claim that register manuals are
+> resolve — the portal's _contents_ were **not enumerated**, so the claim that register manuals are
 > absent from it is **not verified**. §2, §3, §4 and §7 are **general knowledge and inference**, not
 > read from a Goodix document; in particular the `GT911` dual-address and configuration-blob claims
 > in §7 are **recalled from community driver behaviour, not confirmed against a vendor datasheet**.

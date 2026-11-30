@@ -40,13 +40,14 @@ void loop() {
     delay(500);
 }
 ```
+
 `DinMeter.Rtc` is a reference to `M5.Rtc`, an `RTC8563_Class` (`M5DinMeter.h:23`).
 `reported-working` — the full NTP-synchronising version is
 `M5DinMeter/examples/Basic/rtc/rtc.ino`, which is worth reading for its handling of the
 `esp_sntp.h` / `sntp.h` header split across IDF versions.
 
-**Keep the RTC in UTC.** The vendor example says so explicitly: *"It is recommended to set UTC
-for the RTC and ESP32 internal clocks."* Do timezone conversion with `configTzTime` +
+**Keep the RTC in UTC.** The vendor example says so explicitly: _"It is recommended to set UTC
+for the RTC and ESP32 internal clocks."_ Do timezone conversion with `configTzTime` +
 `localtime()`, not by storing local time in the RTC.
 
 ### NTP sync, condensed from the vendor example
@@ -64,13 +65,14 @@ DinMeter.Rtc.setDateTime(gmtime(&t));
 
 This is the interesting part. The BM8563's open-drain `INT` is wired into the **power-latch wake
 path**, so an alarm can bring the device back from a fully latched-off state — not from a sleep
-mode, from *off*.
+mode, from _off_.
 
 ```cpp
 DinMeter.Power.timerSleep(60);                     // wake in 60 s
 DinMeter.Power.timerSleep(rtc_time_t{7, 30, 0});   // wake at 07:30
 DinMeter.Power.timerSleep(rtc_date_t{...}, rtc_time_t{...});
 ```
+
 `reported-working` (`examples/Basic/wakeup/wakeup.ino`). Internally these programme the BM8563
 alarm/timer and then release GPIO46.
 
@@ -80,8 +82,8 @@ Lower-level: `M5.Rtc.setAlarmIRQ(...)` and `M5.Rtc.clearIRQ()` in `RTC8563_Class
 
 **There is no ESP-IDF driver for the BM8563**, and Espressif's board definition says so:
 
-> *"Not modeled: BM8563 RTC (I2C 7-bit 0x51): no bmgr device type; the `i2c_master` above is its
-> bus"*
+> _"Not modeled: BM8563 RTC (I2C 7-bit 0x51): no bmgr device type; the `i2c_master` above is its
+> bus"_
 
 You get the bus (port 0, SDA 11, SCL 12) and write the register access yourself, or port
 `I2C_BM8563` — which M5Stack vendors into its own factory-firmware project at
@@ -91,15 +93,15 @@ PCF8563's.
 
 ## BM8563 essentials
 
-| Property | Value |
-|---|---|
-| Address | write `0xA2` / read `0xA3` → **7-bit `0x51`** |
-| Bus speed | ≤ 400 kbit/s |
-| Supply | 1.5 – 5.5 V (here 3.3 V) |
-| Sleep current | typ. 0.25 µA @ 3.0 V |
-| `INT` | **open drain** — needs a pull-up (the schematic shows a 10 kΩ at the `R20` position) |
-| `CLKOUT` | programmable 32.768 kHz / 1024 / 32 / 1 Hz — **not wired on this board** |
-| Century flag | present; the driver handles it |
+| Property      | Value                                                                                |
+| ------------- | ------------------------------------------------------------------------------------ |
+| Address       | write `0xA2` / read `0xA3` → **7-bit `0x51`**                                        |
+| Bus speed     | ≤ 400 kbit/s                                                                         |
+| Supply        | 1.5 – 5.5 V (here 3.3 V)                                                             |
+| Sleep current | typ. 0.25 µA @ 3.0 V                                                                 |
+| `INT`         | **open drain** — needs a pull-up (the schematic shows a 10 kΩ at the `R20` position) |
+| `CLKOUT`      | programmable 32.768 kHz / 1024 / 32 / 1 Hz — **not wired on this board**             |
+| Century flag  | present; the driver handles it                                                       |
 
 ⚠ The datasheet M5Stack mirrors carries a stray `MAX1937` string in its header — a sign it was
 derived by editing another part's document. The address and register information is corroborated
@@ -114,13 +116,13 @@ encoder, Wi-Fi and both Grove ports.
 
 ## Pitfalls
 
-| Symptom | Cause |
-|---|---|
-| `isEnabled()` false | Wrong bus — you used `Ex_I2C` (GPIO13/15) instead of `In_I2C` (GPIO11/12) |
-| Time resets on power loss | The `+3.3V` rail comes from `VBAT_IN`; with **no battery fitted** and no USB/DC, the RTC has no supply |
-| Alarm never fires | Alarm flag not cleared from the previous event; call `clearIRQ()` |
-| Time drifts | Crystal is ±20 ppm ≈ ±1.7 s/day worst case. Re-sync from NTP |
-| Local time stored in RTC then wrong after DST | Store UTC |
+| Symptom                                       | Cause                                                                                                  |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `isEnabled()` false                           | Wrong bus — you used `Ex_I2C` (GPIO13/15) instead of `In_I2C` (GPIO11/12)                              |
+| Time resets on power loss                     | The `+3.3V` rail comes from `VBAT_IN`; with **no battery fitted** and no USB/DC, the RTC has no supply |
+| Alarm never fires                             | Alarm flag not cleared from the previous event; call `clearIRQ()`                                      |
+| Time drifts                                   | Crystal is ±20 ppm ≈ ±1.7 s/day worst case. Re-sync from NTP                                           |
+| Local time stored in RTC then wrong after DST | Store UTC                                                                                              |
 
 ## Unresolved
 

@@ -10,7 +10,7 @@
 ## What it is — resolved
 
 **A blank, user-writable passive NFC tag embedded in the device.** It is
-*not* an NFC reader, and it is **electrically independent of the ESP32-C3**.
+_not_ an NFC reader, and it is **electrically independent of the ESP32-C3**.
 
 The decisive statement is from **uxjulia**, maintainer of the CrossInk firmware,
 on the CrossPoint Reader discussion board:
@@ -19,18 +19,18 @@ on the CrossPoint Reader discussion board:
 > read/write from it because of the type of NFC chip that's being used, but you
 > can use Apple's Shortcuts app to **detect** the NFC tag and run an automation.
 > **Android phones seem to have no problem reading/writing to it** though."
-> — [`crosspoint-reader/crosspoint-reader` discussion #2259](https://github.com/crosspoint-reader/crosspoint-reader/discussions/2259), 2026-06-03 · *informed maintainer statement*
+> — [`crosspoint-reader/crosspoint-reader` discussion #2259](https://github.com/crosspoint-reader/crosspoint-reader/discussions/2259), 2026-06-03 · _informed maintainer statement_
 
 Corroborating firsthand owner reports, all from
 [r/xteinkereader `1vit43t`](https://old.reddit.com/r/xteinkereader/comments/1vit43t/) (2026-08-08):
 
-| Report | Type |
-|---|---|
-| *"It's not an NFC reader afaik. Just a **writeable nfc tag, like an embedded NFC sticker**"* | informed interpretation |
-| *"**By default there is no data in the nfc tag** of the xteink3"* | **firsthand ownership** |
-| *"In my case, I **wrote my contact infos**, in case it get lost… Used an NFC writer app on my Android phone, created a contact card format and used it as payload"* | **firsthand ownership, demonstrated** |
-| *"I made a post how I use NFC so when I **tap my phone to it it automatically joins the X3 WiFi and opens the crosspoint manager** in the browser! I use it every time when I want to load up a new book."* | **firsthand, demonstrable project** |
-| *"I knew it could **clone NFC cards**, not encrypted of course"* | hearsay — **unverified**, and implausible for a passive tag |
+| Report                                                                                                                                                                                                      | Type                                                        |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| _"It's not an NFC reader afaik. Just a **writeable nfc tag, like an embedded NFC sticker**"_                                                                                                                | informed interpretation                                     |
+| _"**By default there is no data in the nfc tag** of the xteink3"_                                                                                                                                           | **firsthand ownership**                                     |
+| _"In my case, I **wrote my contact infos**, in case it get lost… Used an NFC writer app on my Android phone, created a contact card format and used it as payload"_                                         | **firsthand ownership, demonstrated**                       |
+| _"I made a post how I use NFC so when I **tap my phone to it it automatically joins the X3 WiFi and opens the crosspoint manager** in the browser! I use it every time when I want to load up a new book."_ | **firsthand, demonstrable project**                         |
+| _"I knew it could **clone NFC cards**, not encrypted of course"_                                                                                                                                            | hearsay — **unverified**, and implausible for a passive tag |
 
 A second demonstrated use, from the same GitHub discussion: a user built an iOS
 Shortcuts automation to **open `http://crosspoint.local/` when the tag is
@@ -42,13 +42,13 @@ the owner to write something to it.
 
 ## What is still unknown
 
-| Unknown | Note |
-|---|---|
-| **Part number** | Never read from any photograph |
-| **Tag type** | Some type that **iOS can detect but not read or write**, while Android can do both. That asymmetry is a strong clue — it suggests a tag outside iOS's supported NDEF-formatted set, or an unformatted tag — but no source names the type |
-| **Capacity** | Unknown |
-| **Antenna location** | Not identified in either teardown |
-| **Whether the X3 is the only model with it** | No X4/X4 Pro/X4C owner report of NFC was found, and no board profile mentions it |
+| Unknown                                      | Note                                                                                                                                                                                                                                     |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Part number**                              | Never read from any photograph                                                                                                                                                                                                           |
+| **Tag type**                                 | Some type that **iOS can detect but not read or write**, while Android can do both. That asymmetry is a strong clue — it suggests a tag outside iOS's supported NDEF-formatted set, or an unformatted tag — but no source names the type |
+| **Capacity**                                 | Unknown                                                                                                                                                                                                                                  |
+| **Antenna location**                         | Not identified in either teardown                                                                                                                                                                                                        |
+| **Whether the X3 is the only model with it** | No X4/X4 Pro/X4C owner report of NFC was found, and no board profile mentions it                                                                                                                                                         |
 
 ## Why firmware cannot help
 
@@ -85,7 +85,7 @@ distinct device with an NFC-powered display, not this embedded tag. See
 ### [Xteink X3](../../../../devices/xteink/x3/README.md)
 
 Fitted; **not on any bus**; blank from the factory. Advertised by the vendor at
-launch as *"NFC support"*
+launch as _"NFC support"_
 ([r/xteinkereader `1pi6ezd`](https://old.reddit.com/r/xteinkereader/comments/1pi6ezd/), 2025-12-09)
 and listed in the Chinese teardown BOM as `***ISO/IEC 14443a NFC Tag`, asterisked
 by that author as notable.

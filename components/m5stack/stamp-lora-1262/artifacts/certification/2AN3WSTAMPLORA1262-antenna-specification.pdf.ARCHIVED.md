@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `components/m5stack/stamp-lora-1262/artifacts/certification/2AN3WSTAMPLORA1262-antenna-specification.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/components/m5stack/stamp-lora-1262/artifacts/certification/2AN3WSTAMPLORA1262-antenna-specification.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 581,354 B (0.55 MiB) |
-| SHA-256 | `d8263843c67437b08c04ea13138872b1c652d3a45f500063dc71c924f34319d7` |
-| FCC ID | **`2AN3WSTAMPLORA1262`** |
-| Exhibit type | **Test Report** |
-| Exhibit title, as filed | Antenna Specification |
-| FCC document id | 9132667 |
-| Upstream publication date | 2026-03-12 |
-| Grant date | 2026-03-12 |
-| Equipment class | M5Stamp LoRa-1262, 903-914.9 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Shenzhen Accurate Technology Co., Ltd. |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `components/m5stack/stamp-lora-1262/artifacts/certification/2AN3WSTAMPLORA1262-antenna-specification.pdf`                                                                |
+| Archived to               | `/home/user/repo-archive/hardware-doc/components/m5stack/stamp-lora-1262/artifacts/certification/2AN3WSTAMPLORA1262-antenna-specification.pdf`                           |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 581,354 B (0.55 MiB)                                                                                                                                                     |
+| SHA-256                   | `d8263843c67437b08c04ea13138872b1c652d3a45f500063dc71c924f34319d7`                                                                                                       |
+| FCC ID                    | **`2AN3WSTAMPLORA1262`**                                                                                                                                                 |
+| Exhibit type              | **Test Report**                                                                                                                                                          |
+| Exhibit title, as filed   | Antenna Specification                                                                                                                                                    |
+| FCC document id           | 9132667                                                                                                                                                                  |
+| Upstream publication date | 2026-03-12                                                                                                                                                               |
+| Grant date                | 2026-03-12                                                                                                                                                               |
+| Equipment class           | M5Stamp LoRa-1262, 903-914.9 MHz                                                                                                                                         |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Shenzhen Accurate Technology Co., Ltd.                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

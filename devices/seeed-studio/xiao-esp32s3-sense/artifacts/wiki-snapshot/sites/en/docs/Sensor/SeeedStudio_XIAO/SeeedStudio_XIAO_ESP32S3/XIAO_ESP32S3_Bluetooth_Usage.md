@@ -11,8 +11,8 @@ slug: /xiao_esp32s3_bluetooth
 last_update:
   date: 04/03/2023
   author: Citric
-createdAt: '2022-11-15'
-updatedAt: '2025-09-11'
+createdAt: "2022-11-15"
+updatedAt: "2025-09-11"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_bluetooth/
 ---
 
@@ -179,8 +179,8 @@ void loop() {
 :::tip
 If you have already upgrade your ESP32 development board to version 3.0.0 above, you need to change some code to compatible with it.
 
-1. ```BLEScanResults foundDevices = pBLEScan->start(scanTime, false);``` change to ```BLEScanResults* foundDevices = pBLEScan->start(scanTime, false);```
-2. ```Serial.println(foundDevices.getCount());``` change to ```Serial.println(foundDevices->getCount());```
+1. `BLEScanResults foundDevices = pBLEScan->start(scanTime, false);` change to `BLEScanResults* foundDevices = pBLEScan->start(scanTime, false);`
+2. `Serial.println(foundDevices.getCount());` change to `Serial.println(foundDevices->getCount());`
 
 :::
 
@@ -446,7 +446,7 @@ void loop() {
 :::tip
 If you have already upgrade your ESP32 development board to version 3.0.0 above, you need to change some code to compatible with it.
 
-1. ```std::string value = pRemoteCharacteristic->readValue();``` change to ```String value = pRemoteCharacteristic->readValue();```
+1. `std::string value = pRemoteCharacteristic->readValue();` change to `String value = pRemoteCharacteristic->readValue();`
 
 :::
 

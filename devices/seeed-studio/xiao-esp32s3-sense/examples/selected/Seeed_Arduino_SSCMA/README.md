@@ -10,16 +10,19 @@ The Seeed_Arduino_SSCMA library is designed to enable Arduino hosts to communica
 ## Usage
 
 1. Include the library in your Arduino sketch:
+
    ```c++
    #include <Seeed_Arduino_SSCMA.h>
    ```
 
 2. Create an instance of the SSCMA object:
+
    ```c++
    SSCMA mySensor;
    ```
 
 3. Initialize the sensor in your `setup()` function:
+
    ```c++
    void setup() {
        mySensor.begin();

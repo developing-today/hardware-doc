@@ -24,7 +24,7 @@ been removed; nothing unique was lost, because its bytes are still present as th
 
 ## What this document actually is
 
-OmniVision's *OV2640 Camera Module Software Application Notes* is a separate publication from the
+OmniVision's _OV2640 Camera Module Software Application Notes_ is a separate publication from the
 datasheet. It covers what the datasheet largely omits and what people usually need:
 
 - Recommended initialisation register sequences for common resolutions
@@ -32,8 +32,8 @@ datasheet. It covers what the datasheet largely omits and what people usually ne
 - Windowing, scaling and the DSP register bank
 - Auto-exposure / auto-white-balance tuning guidance
 
-The datasheet documents the register *map*; the application notes document the register
-*sequences*. Anything in this repository describing OV2640 initialisation ordering is therefore
+The datasheet documents the register _map_; the application notes document the register
+_sequences_. Anything in this repository describing OV2640 initialisation ordering is therefore
 **not** sourced from an OmniVision application note held here.
 
 ## Reacquisition
@@ -63,6 +63,6 @@ against the vendor's own recommendations.
 
 ## Related
 
-- [`ov2640-datasheet-v2.2.pdf`](ov2640-datasheet-v2.2.pdf) — the document that *is* held
+- [`ov2640-datasheet-v2.2.pdf`](ov2640-datasheet-v2.2.pdf) — the document that _is_ held
 - [`../README.md`](../README.md) — the OV2640 component record
 - [`components/omnivision/ov5640/artifacts/ov5640-software-application-notes.pdf`](../../ov5640/artifacts/ov5640-software-application-notes.pdf) — the equivalent OV5640 document, which **is** genuinely held, and is a useful model for what the OV2640 one would contain

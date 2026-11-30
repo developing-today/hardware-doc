@@ -8,32 +8,32 @@
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[DS]** | `1N5817WS – 1N5819WS` datasheet (Guangdong Hottech), local copy `artifacts/1n5819ws-guangdong-hottech-lcsc-mirror.pdf` | `not-tested` |
-| **[CAT]** | LCSC / JLCPCB catalogue entries `C191023`, `C369937`, retrieved 2026-09-01 | `not-tested` |
-| **[SCH-V]** | Read off sheet 4 rendered to PNG at 200 dpi | `executed-success` for the reading |
-| **[MAN]** | DKE **EPD Module User Manual** §7.4, held under the [panel record](../../dke/depg0397bbs770f3/README.md) | `not-tested` |
-| **[INF]** | Inference, flagged as such | `inferred` |
+| Marker      | Meaning                                                                                                                | Status                             |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| **[DS]**    | `1N5817WS – 1N5819WS` datasheet (Guangdong Hottech), local copy `artifacts/1n5819ws-guangdong-hottech-lcsc-mirror.pdf` | `not-tested`                       |
+| **[CAT]**   | LCSC / JLCPCB catalogue entries `C191023`, `C369937`, retrieved 2026-09-01                                             | `not-tested`                       |
+| **[SCH-V]** | Read off sheet 4 rendered to PNG at 200 dpi                                                                            | `executed-success` for the reading |
+| **[MAN]**   | DKE **EPD Module User Manual** §7.4, held under the [panel record](../../dke/depg0397bbs770f3/README.md)               | `not-tested`                       |
+| **[INF]**   | Inference, flagged as such                                                                                             | `inferred`                         |
 
 ---
 
 ## 1. Identity and ratings
 
-| Property | Value | Evidence |
-|---|---|---|
-| Value string on the schematic | **`1N5819WS`** | **[SCH-V]** |
-| Manufacturer | **not specified** — §1.1 | — |
-| Function | Schottky barrier rectifier | **[DS]** |
-| Package | **SOD-323** (Hottech) or **SOD-323F** (KEXIN) — §1.1 | **[CAT]** |
-| Case material | moulded plastic, UL94V-0 | **[DS]** |
-| Weight | ≈ 0.005 g | **[DS]** |
-| **V<sub>RRM</sub>** | **40 V** | **[DS]** |
-| I<sub>O</sub> | **1 A** | **[CAT]** |
-| I<sub>FSM</sub> | **25 A** | **[CAT]** |
-| **V<sub>F</sub>** | **600 mV @ 1 A** | **[CAT]** |
-| I<sub>R</sub> | 500 µA @ 40 V (Hottech) / 1 mA @ 40 V (KEXIN) | **[CAT]** |
-| Vendor applications | *"low voltage high frequency inverters and polarity protection"* | **[DS]** |
+| Property                      | Value                                                            | Evidence    |
+| ----------------------------- | ---------------------------------------------------------------- | ----------- |
+| Value string on the schematic | **`1N5819WS`**                                                   | **[SCH-V]** |
+| Manufacturer                  | **not specified** — §1.1                                         | —           |
+| Function                      | Schottky barrier rectifier                                       | **[DS]**    |
+| Package                       | **SOD-323** (Hottech) or **SOD-323F** (KEXIN) — §1.1             | **[CAT]**   |
+| Case material                 | moulded plastic, UL94V-0                                         | **[DS]**    |
+| Weight                        | ≈ 0.005 g                                                        | **[DS]**    |
+| **V<sub>RRM</sub>**           | **40 V**                                                         | **[DS]**    |
+| I<sub>O</sub>                 | **1 A**                                                          | **[CAT]**   |
+| I<sub>FSM</sub>               | **25 A**                                                         | **[CAT]**   |
+| **V<sub>F</sub>**             | **600 mV @ 1 A**                                                 | **[CAT]**   |
+| I<sub>R</sub>                 | 500 µA @ 40 V (Hottech) / 1 mA @ 40 V (KEXIN)                    | **[CAT]**   |
+| Vendor applications           | _"low voltage high frequency inverters and polarity protection"_ | **[DS]**    |
 
 The datasheet is a **family document covering `1N5817WS` (20 V), `1N5818WS`
 (30 V) and `1N5819WS` (40 V)** — the same die at three reverse ratings. Reading
@@ -46,14 +46,14 @@ Like the [`1N4148WS`](../1n4148ws/README.md) on the same sheet, this is a
 second-sourced industry type and the schematic prints only the type number. LCSC
 lists at least:
 
-| Maker | LCSC | Package | I<sub>R</sub> @ 40 V |
-|---|---|---|---|
-| **Guangdong Hottech** | `C191023` | **SOD-323** | 500 µA |
-| KEXIN | `C369937` | **SOD-323F** | 1 mA |
+| Maker                 | LCSC      | Package      | I<sub>R</sub> @ 40 V |
+| --------------------- | --------- | ------------ | -------------------- |
+| **Guangdong Hottech** | `C191023` | **SOD-323**  | 500 µA               |
+| KEXIN                 | `C369937` | **SOD-323F** | 1 mA                 |
 
 **[CAT]**
 
-**Note the package difference.** SOD-323 and SOD-323**F** are *not* the same
+**Note the package difference.** SOD-323 and SOD-323**F** are _not_ the same
 footprint — the `F` variant is a flat-lead version with a different land pattern.
 That matters for a rework or a respin far more than the leakage spread does. **No
 maker is asserted here**; the Hottech document is retained as representative
@@ -68,11 +68,11 @@ What would resolve it: the top marking on a board, or M5Stack's BOM.
 
 → [M5Stack PaperMono (C153)](../../../devices/m5stack/papermono/README.md).
 
-| Ref | Role in the e-paper bias generator |
-|---|---|
-| **`D4`** | **boost rectifier** — switch node → `PREVGH` |
+| Ref      | Role in the e-paper bias generator                               |
+| -------- | ---------------------------------------------------------------- |
+| **`D4`** | **boost rectifier** — switch node → `PREVGH`                     |
 | **`D5`** | **charge-pump rectifier** — `PREVGL` → the flying-capacitor node |
-| **`D6`** | **charge-pump clamp** — flying-capacitor node → GND |
+| **`D6`** | **charge-pump clamp** — flying-capacitor node → GND              |
 
 **On the [PaperMono-Lite](../../../devices/m5stack/papermono-lite/README.md):**
 `inferred` **yes, all three**. Both SKUs carry the identical
@@ -161,12 +161,12 @@ here. Two rectifiers, two different trade-offs, both defensible.
 Required: **Schottky**, V<sub>RRM</sub> ≥ 40 V, I<sub>O</sub> ≥ 1 A, low
 V<sub>F</sub> (§3.2), **SOD-323 — check `F` vs plain** (§1.1).
 
-| Alternative | Note |
-|---|---|
-| **`1N5819HW`**, `SS14`, `B5819W` | Same class, common second sources |
-| **`1N5818WS`** (30 V) | ⚠ Same family, **less margin**; the datasheet's middle column |
-| **`1N5817WS`** (20 V) | ⚠ **Do not** — 20 V is inadequate here (§3.1) |
-| **`BAT54`** family | ⚠ 30 V and **200 mA** — far too little current |
+| Alternative                                           | Note                                                                           |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------ |
+| **`1N5819HW`**, `SS14`, `B5819W`                      | Same class, common second sources                                              |
+| **`1N5818WS`** (30 V)                                 | ⚠ Same family, **less margin**; the datasheet's middle column                 |
+| **`1N5817WS`** (20 V)                                 | ⚠ **Do not** — 20 V is inadequate here (§3.1)                                 |
+| **`BAT54`** family                                    | ⚠ 30 V and **200 mA** — far too little current                                |
 | [`RB162VAM-20TR`](../../rohm/rb162vam-20tr/README.md) | ⚠ The board's other Schottky, but **20 V** — not a substitute in this circuit |
 
 **Do not substitute a standard silicon rectifier** (`1N4148WS`, `1N4007`): the
@@ -238,18 +238,18 @@ this board. This belongs in
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|
-| D1 | `1N5817WS – 1N5819WS` Schottky Barrier Diode | Guangdong Hottech (via LCSC CDN) | representative primary, via distributor mirror | <https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2409300937_Guangdong-Hottech-1N5819WS_C191023.pdf> | 2026-09-01 | undated, 4 pp | **40 V** V<sub>RRM</sub> for the `WS` suffix, SOD-323, UL94V-0, 0.005 g, the family's three-part structure — **for the Hottech part, not confirmed as the fitted one** (§1.1) | `artifacts/1n5819ws-guangdong-hottech-lcsc-mirror.pdf` |
-| C1 | LCSC entries `C191023`, `C369937` | LCSC / JLCPCB | distributor | JLCPCB SMT parts API, keyword `1N5819WS` | 2026-09-01 | — | the §1.1 multi-vendor spread including the **SOD-323 vs SOD-323F** package difference; 1 A, 25 A, 600 mV, leakage | — |
-| S1 | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack | primary | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | V0.6.2, 6 sheets | all three instances; the §3 topology and every diode orientation; `L8`, `R58`, `R59`, `C67`, `C72`, `C73`; the `J5`.2/.3/.21/.23 connections | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
-| M1 | EPD Module User Manual §7.4 | DKE | primary | see the [panel record](../../dke/depg0397bbs770f3/README.md#12-authoritative-sources) | 2026-09-01 | 30 pp | independent confirmation of the §3 topology | `../../dke/depg0397bbs770f3/artifacts/depg0397bbs770f3-epd-module-user-manual.pdf` |
+| ID  | Title                                        | Publisher                        | Class                                          | URL                                                                                                    | Retrieved  | Version          | Establishes                                                                                                                                                                   | Local path                                                                                 |
+| --- | -------------------------------------------- | -------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ---------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| D1  | `1N5817WS – 1N5819WS` Schottky Barrier Diode | Guangdong Hottech (via LCSC CDN) | representative primary, via distributor mirror | <https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2409300937_Guangdong-Hottech-1N5819WS_C191023.pdf> | 2026-09-01 | undated, 4 pp    | **40 V** V<sub>RRM</sub> for the `WS` suffix, SOD-323, UL94V-0, 0.005 g, the family's three-part structure — **for the Hottech part, not confirmed as the fitted one** (§1.1) | `artifacts/1n5819ws-guangdong-hottech-lcsc-mirror.pdf`                                     |
+| C1  | LCSC entries `C191023`, `C369937`            | LCSC / JLCPCB                    | distributor                                    | JLCPCB SMT parts API, keyword `1N5819WS`                                                               | 2026-09-01 | —                | the §1.1 multi-vendor spread including the **SOD-323 vs SOD-323F** package difference; 1 A, 25 A, 600 mV, leakage                                                             | —                                                                                          |
+| S1  | `PaperMono_SCH_V0.6.2_20260522.pdf`          | M5Stack                          | primary                                        | <https://docs.m5stack.com/en/core/PaperMono>                                                           | 2026-09-01 | V0.6.2, 6 sheets | all three instances; the §3 topology and every diode orientation; `L8`, `R58`, `R59`, `C67`, `C72`, `C73`; the `J5`.2/.3/.21/.23 connections                                  | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
+| M1  | EPD Module User Manual §7.4                  | DKE                              | primary                                        | see the [panel record](../../dke/depg0397bbs770f3/README.md#12-authoritative-sources)                  | 2026-09-01 | 30 pp            | independent confirmation of the §3 topology                                                                                                                                   | `../../dke/depg0397bbs770f3/artifacts/depg0397bbs770f3-epd-module-user-manual.pdf`         |
 
 **Local artifacts**
 
-| File | Bytes | SHA-256 | Pages |
-|---|---:|---|---:|
-| `artifacts/1n5819ws-guangdong-hottech-lcsc-mirror.pdf` | 1 157 833 | `609a5bc2fcd5bbb36f47f802b11102f1e140eae519c74b067cb615b4d52d0a4f` | 4 |
+| File                                                   |     Bytes | SHA-256                                                            | Pages |
+| ------------------------------------------------------ | --------: | ------------------------------------------------------------------ | ----: |
+| `artifacts/1n5819ws-guangdong-hottech-lcsc-mirror.pdf` | 1 157 833 | `609a5bc2fcd5bbb36f47f802b11102f1e140eae519c74b067cb615b4d52d0a4f` |     4 |
 
 **Method note.** D1 validated as `%PDF` (`executed-success`) with an intact text
 layer. The **orientation of all three diodes** — which is what distinguishes a

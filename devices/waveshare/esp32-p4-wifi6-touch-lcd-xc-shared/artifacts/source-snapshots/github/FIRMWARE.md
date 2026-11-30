@@ -12,10 +12,10 @@ source layout and adapted for the XC board; it is not a routine example under
 The firmware is built only for ESP32-P4 rev3.x and 32 MB flash. Its two display
 profiles are independent builds:
 
-| Profile | Display | Expected FactoryOnly combine-bin name |
-| --- | --- | --- |
-| `3_4c` | 3.4C, 800 × 800 | `ESP32-P4-WIFI6-Touch-LCD-3.4C-FactoryOnly-260821.bin` |
-| `4c` | 4C, 720 × 720 | `ESP32-P4-WIFI6-Touch-LCD-4C-FactoryOnly-260821.bin` |
+| Profile | Display         | Expected FactoryOnly combine-bin name                  |
+| ------- | --------------- | ------------------------------------------------------ |
+| `3_4c`  | 3.4C, 800 × 800 | `ESP32-P4-WIFI6-Touch-LCD-3.4C-FactoryOnly-260821.bin` |
+| `4c`    | 4C, 720 × 720   | `ESP32-P4-WIFI6-Touch-LCD-4C-FactoryOnly-260821.bin`   |
 
 There is no firmware `rev1_3` build profile. ESP32-P4 pre-v3 uses the legacy
 PLL_F20M DSI PHY reference, while rev3.x uses XTAL. The XC firmware and managed

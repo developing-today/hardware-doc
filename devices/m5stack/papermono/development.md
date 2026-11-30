@@ -15,13 +15,13 @@ This is the §9 development-and-recovery record: what to build with, what versio
 flash, through which port, how to put the factory image back, and what can leave you with a
 board you cannot talk to. It **consolidates and cross-links** rather than repeats:
 
-| For | Go to |
-|---|---|
-| Port wiring, USB-PD absence, console behaviour, debugging symptoms | [`features/usb-and-serial.md`](features/usb-and-serial.md) |
-| The verbatim command ledger with tool versions and execution status | [`commands.md`](commands.md) |
-| What is inside the shipped images, and the restore evidence | [`factory-firmware.md`](factory-firmware.md) |
-| GPIO map, strapping pins, bus ownership | [`pinouts-and-buses.md`](pinouts-and-buses.md) · [`resources-and-conflicts.md`](resources-and-conflicts.md) |
-| Per-capability API guides | [`features/`](features/README.md) |
+| For                                                                 | Go to                                                                                                       |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Port wiring, USB-PD absence, console behaviour, debugging symptoms  | [`features/usb-and-serial.md`](features/usb-and-serial.md)                                                  |
+| The verbatim command ledger with tool versions and execution status | [`commands.md`](commands.md)                                                                                |
+| What is inside the shipped images, and the restore evidence         | [`factory-firmware.md`](factory-firmware.md)                                                                |
+| GPIO map, strapping pins, bus ownership                             | [`pinouts-and-buses.md`](pinouts-and-buses.md) · [`resources-and-conflicts.md`](resources-and-conflicts.md) |
+| Per-capability API guides                                           | [`features/`](features/README.md)                                                                           |
 
 ## Contents
 
@@ -39,18 +39,18 @@ board you cannot talk to. It **consolidates and cross-links** rather than repeat
 
 ## 1. Supported frameworks and exact versions
 
-| Framework | Minimum / recommended | Evidence | Status |
-|---|---|---|---|
-| **ESP-IDF** | **5.5.1** | `M5PaperMono-UserDemo/dependencies.lock` (`idf: version: 5.5.1`); `M5PaperMono-OTP-Demo/README.md` states "ESP-IDF v5.5.1"; the shipped binary's `esp_app_desc_t` reports `idf_version v5.5.1` — **three independent confirmations** (S41, S42, S38) | `reported-working` |
-| **arduino-esp32** | **3.3.10** as an ESP-IDF managed component | `M5PaperMono-UserDemo/dependencies.lock` (S41) | `reported-working` |
-| **arduino-esp32** | **3.3.9** is the earliest core in evidence that carries the board variant | `tanakamasayuki/M5Stack-Arduino-Check` contains `3.3.9/variants/m5stack_papermono/pins_arduino.h` (S96) | `inferred` |
-| **PlatformIO** | `platform = espressif32@6.12.0`, `framework = arduino` | vendor product page (S01), reproduced verbatim in §3 | `reported-working` |
-| **Arduino IDE** | **no version stated anywhere** | S07 names no IDE version and no board-package version | gap |
-| **UiFlow2** | **advertised, undocumented** | S09 states no required firmware version, no block list, no limitations — established by full-text search of the retrieved page, so this is a documentation gap, not a retrieval failure ([G4](gaps-and-conflicts.md#g4--uiflow2-support-is-advertised-but-undocumented)) | gap |
+| Framework         | Minimum / recommended                                                     | Evidence                                                                                                                                                                                                                                                                 | Status             |
+| ----------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| **ESP-IDF**       | **5.5.1**                                                                 | `M5PaperMono-UserDemo/dependencies.lock` (`idf: version: 5.5.1`); `M5PaperMono-OTP-Demo/README.md` states "ESP-IDF v5.5.1"; the shipped binary's `esp_app_desc_t` reports `idf_version v5.5.1` — **three independent confirmations** (S41, S42, S38)                     | `reported-working` |
+| **arduino-esp32** | **3.3.10** as an ESP-IDF managed component                                | `M5PaperMono-UserDemo/dependencies.lock` (S41)                                                                                                                                                                                                                           | `reported-working` |
+| **arduino-esp32** | **3.3.9** is the earliest core in evidence that carries the board variant | `tanakamasayuki/M5Stack-Arduino-Check` contains `3.3.9/variants/m5stack_papermono/pins_arduino.h` (S96)                                                                                                                                                                  | `inferred`         |
+| **PlatformIO**    | `platform = espressif32@6.12.0`, `framework = arduino`                    | vendor product page (S01), reproduced verbatim in §3                                                                                                                                                                                                                     | `reported-working` |
+| **Arduino IDE**   | **no version stated anywhere**                                            | S07 names no IDE version and no board-package version                                                                                                                                                                                                                    | gap                |
+| **UiFlow2**       | **advertised, undocumented**                                              | S09 states no required firmware version, no block list, no limitations — established by full-text search of the retrieved page, so this is a documentation gap, not a retrieval failure ([G4](gaps-and-conflicts.md#g4--uiflow2-support-is-advertised-but-undocumented)) | gap                |
 
 **Both arduino-esp32 rows are true, and they are not in conflict.** 3.3.10 is what the vendor's
 own ESP-IDF project pins as a managed component and is therefore what built the shipped image;
-3.3.9 is the earliest *Arduino core* release in which a third-party inventory shows the
+3.3.9 is the earliest _Arduino core_ release in which a third-party inventory shows the
 `m5stack_papermono` variant directory existing. They are statements about two different
 artifacts, recorded separately so a later pass does not "resolve" one of them as an error —
 see [C17](gaps-and-conflicts.md#c17--arduino-esp32-version-differs-between-sources).
@@ -62,13 +62,13 @@ only version M5Stack pins.**
 
 ## 2. Board target and profile
 
-| Layer | Identifier | Where it comes from |
-|---|---|---|
-| Arduino IDE board menu | **`M5PaperMono`** | S07; independently corroborated by the string `[Autodetect] board_M5PaperMono` in the shipped binary (S38) |
-| arduino-esp32 variant directory | **`m5stack_papermono`** | S96 (`3.3.9/variants/…/pins_arduino.h`) |
-| M5Unified / M5GFX board enum | **`board_M5PaperMono`** (`= 29` in M5Unified) | S46, S47 |
-| PlatformIO board | **`esp32-s3-devkitm-1`** — a generic devkit, reconfigured by flags | S01 |
-| ESP-IDF target | `esp32s3` | both `sdkconfig.defaults` and `dependencies.lock` (S41, S42) |
+| Layer                           | Identifier                                                         | Where it comes from                                                                                        |
+| ------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Arduino IDE board menu          | **`M5PaperMono`**                                                  | S07; independently corroborated by the string `[Autodetect] board_M5PaperMono` in the shipped binary (S38) |
+| arduino-esp32 variant directory | **`m5stack_papermono`**                                            | S96 (`3.3.9/variants/…/pins_arduino.h`)                                                                    |
+| M5Unified / M5GFX board enum    | **`board_M5PaperMono`** (`= 29` in M5Unified)                      | S46, S47                                                                                                   |
+| PlatformIO board                | **`esp32-s3-devkitm-1`** — a generic devkit, reconfigured by flags | S01                                                                                                        |
+| ESP-IDF target                  | `esp32s3`                                                          | both `sdkconfig.defaults` and `dependencies.lock` (S41, S42)                                               |
 
 **There is no PlatformIO board definition for the PaperMono.** The vendor uses a generic
 ESP32-S3 devkit profile and fixes it up with `board_build.*` and `build_flags`. Practical
@@ -78,7 +78,7 @@ getting the PSRAM one wrong produces a board that looks dead (§8).
 
 **M5GFX cannot tell a C153 from a C153-LITE.** Both map to the single enum
 `board_M5PaperMono`, with NFC masked out of the detection test (`M5GFX.cpp:1945`). Variant
-detection is an *application-layer* job: the factory firmware powers the NFC rail through
+detection is an _application-layer_ job: the factory firmware powers the NFC rail through
 M5IOE1 `PYG4` and reads the ST25R3916 identity register, declaring `Lite` if either step
 fails (`hal_board.cpp:160–172`, S41). If your code needs to know which SKU it is running on,
 you must do the same thing yourself. `inferred` from source; `not-tested`.
@@ -118,13 +118,13 @@ environment is `[env:m5stack-papermono-lite]`, and `M5Unit-NFC` and `RadioLib` a
 
 ### Five things to change or know about this block
 
-| # | Line | What is wrong or worth knowing |
-|---|---|---|
-| 1 | `board_build.arduino.memory_type = qio_opi` | **Do not remove this.** The `opi` half is load-bearing (§8.1). The `qio` half is cosmetic on this board: the shipped binaries report **DIO** in their image headers, `sdkconfig.defaults` pins no flash mode, and the hardware supports QIO either way — [R2](gaps-and-conflicts.md#r2--qio-versus-dio-flash--resolved) |
-| 2 | `M5Unified#develop` | **Stale.** `board_M5PaperMono` is byte-identical on `master` and `develop` and ships in released tags M5Unified 0.2.21 / M5GFX 0.2.28 — [R5](gaps-and-conflicts.md#r5--m5unifieddevelop-requirement--resolved-the-instruction-is-stale). Use the release |
-| 3 | `M5UnitUnified` absent | The Arduino quick-start page (S07) lists it among seven required libraries; this block omits it. If you follow the Arduino page and the PlatformIO block at once you get two different dependency sets |
-| 4 | `-DCORE_DEBUG_LEVEL=0` | Compiles out the diagnostics you need — including M5GFX's `"M5PaperMono need OPI-PSRAM enabled"`. **Raise it to 3 or 4 while bringing a board up** |
-| 5 | `board_build.partitions = default_16MB.csv` | This is the *Arduino* default 16 MB scheme, which has **two OTA app slots**. It is **not** the layout the factory image uses (a single 15 MiB `factory` app, no OTA). The two vendor projects and the vendor build block disagree about the flash map — see [`factory-firmware.md` §4](factory-firmware.md#4-partition-maps--three-different-layouts-are-in-evidence) |
+| #   | Line                                        | What is wrong or worth knowing                                                                                                                                                                                                                                                                                                                                        |
+| --- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `board_build.arduino.memory_type = qio_opi` | **Do not remove this.** The `opi` half is load-bearing (§8.1). The `qio` half is cosmetic on this board: the shipped binaries report **DIO** in their image headers, `sdkconfig.defaults` pins no flash mode, and the hardware supports QIO either way — [R2](gaps-and-conflicts.md#r2--qio-versus-dio-flash--resolved)                                               |
+| 2   | `M5Unified#develop`                         | **Stale.** `board_M5PaperMono` is byte-identical on `master` and `develop` and ships in released tags M5Unified 0.2.21 / M5GFX 0.2.28 — [R5](gaps-and-conflicts.md#r5--m5unifieddevelop-requirement--resolved-the-instruction-is-stale). Use the release                                                                                                              |
+| 3   | `M5UnitUnified` absent                      | The Arduino quick-start page (S07) lists it among seven required libraries; this block omits it. If you follow the Arduino page and the PlatformIO block at once you get two different dependency sets                                                                                                                                                                |
+| 4   | `-DCORE_DEBUG_LEVEL=0`                      | Compiles out the diagnostics you need — including M5GFX's `"M5PaperMono need OPI-PSRAM enabled"`. **Raise it to 3 or 4 while bringing a board up**                                                                                                                                                                                                                    |
+| 5   | `board_build.partitions = default_16MB.csv` | This is the _Arduino_ default 16 MB scheme, which has **two OTA app slots**. It is **not** the layout the factory image uses (a single 15 MiB `factory` app, no OTA). The two vendor projects and the vendor build block disagree about the flash map — see [`factory-firmware.md` §4](factory-firmware.md#4-partition-maps--three-different-layouts-are-in-evidence) |
 
 Point 5 is the one that is easy to miss and hard to debug later. Nothing breaks at build time;
 you simply end up with a different flash geometry from the shipped product, which matters the
@@ -136,24 +136,24 @@ The vendor names libraries without versions in every place it names them. The ve
 come from the release tags and, where the shipped firmware is concerned, from the exact commits
 pinned in `M5PaperMono-UserDemo/repos.json` (S41).
 
-| Library | Release tag (2026-09-01) | Commit pinned by the factory firmware | Role |
-|---|---|---|---|
-| **M5Unified** | **0.2.21** (2026-08-26) | `develop` @ `2fe93c0c64f12f916e73a0605c86bf1241c06a6b` | Board abstraction, I²C bring-up, button/RTC/IMU wrappers |
-| **M5GFX** | **0.2.28** (2026-08-25) | `develop` @ `02107b828acb3eb782fccd747863638d64c876d7` | Panel driver, expander bring-up, frontlight PWM |
-| **M5PM1** | **1.0.7** (repo HEAD `be9a5456c007c333e7ac963f33bfde1ffa5d82ee`) | registry `m5stack/m5pm1` 1.0.7 | Power manager — rails, wake, shutdown, PWM |
-| **M5IOE1** | **1.0.9** (repo HEAD `846eec7d05e25c09013be2acdb8804487f48a62e`) | registry `m5stack/m5ioe1` 1.0.9 | I/O expander — panel/touch/SD/mic power, resets, LEDs |
-| **M5Unit-NFC** | no release tag located | `0.1.0` @ `93745b547364f310cd64b5155a870103a7800a5d` | ST25R3916 driver (C153 only) |
-| **RadioLib** | **7.2.1** | `7.2.1` @ `b91c6af112e423dcb14529ade5827802a14e1015` | SX1262 LoRa stack (C153 only) |
-| M5UnitUnified | — | `0.5.5` @ `bf711f370047cf16355b00005450ef615fab36e2` | Required by S07, absent from the PlatformIO block |
-| M5Utility | — | `0.1.0` @ `5b5ed9626bc4c1cf81ec6039a34e33c901b5b68f` | transitive |
-| M5HAL | — | `0.1.2` @ `0f06f9d3134706ce030fd5515601cce65a267233` | transitive |
-| mooncake | — | `v2.3.3` @ `572a7e488641f1c3f22e85d65c27f095ecf27d12` | App framework used by the factory demo |
-| LGFX_Fonts | — | `1.1.2` @ `253cf549fe0b1aa932be68fe06a13c3077918d61` | Fonts |
-| Arduino_BMI270_BMM150 | — | `1.2.3` @ `a599119044554015e06735f9d7187fc56295b9b6` | A *third* BMI270 driver in the same tree |
+| Library               | Release tag (2026-09-01)                                         | Commit pinned by the factory firmware                  | Role                                                     |
+| --------------------- | ---------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------- |
+| **M5Unified**         | **0.2.21** (2026-08-26)                                          | `develop` @ `2fe93c0c64f12f916e73a0605c86bf1241c06a6b` | Board abstraction, I²C bring-up, button/RTC/IMU wrappers |
+| **M5GFX**             | **0.2.28** (2026-08-25)                                          | `develop` @ `02107b828acb3eb782fccd747863638d64c876d7` | Panel driver, expander bring-up, frontlight PWM          |
+| **M5PM1**             | **1.0.7** (repo HEAD `be9a5456c007c333e7ac963f33bfde1ffa5d82ee`) | registry `m5stack/m5pm1` 1.0.7                         | Power manager — rails, wake, shutdown, PWM               |
+| **M5IOE1**            | **1.0.9** (repo HEAD `846eec7d05e25c09013be2acdb8804487f48a62e`) | registry `m5stack/m5ioe1` 1.0.9                        | I/O expander — panel/touch/SD/mic power, resets, LEDs    |
+| **M5Unit-NFC**        | no release tag located                                           | `0.1.0` @ `93745b547364f310cd64b5155a870103a7800a5d`   | ST25R3916 driver (C153 only)                             |
+| **RadioLib**          | **7.2.1**                                                        | `7.2.1` @ `b91c6af112e423dcb14529ade5827802a14e1015`   | SX1262 LoRa stack (C153 only)                            |
+| M5UnitUnified         | —                                                                | `0.5.5` @ `bf711f370047cf16355b00005450ef615fab36e2`   | Required by S07, absent from the PlatformIO block        |
+| M5Utility             | —                                                                | `0.1.0` @ `5b5ed9626bc4c1cf81ec6039a34e33c901b5b68f`   | transitive                                               |
+| M5HAL                 | —                                                                | `0.1.2` @ `0f06f9d3134706ce030fd5515601cce65a267233`   | transitive                                               |
+| mooncake              | —                                                                | `v2.3.3` @ `572a7e488641f1c3f22e85d65c27f095ecf27d12`  | App framework used by the factory demo                   |
+| LGFX_Fonts            | —                                                                | `1.1.2` @ `253cf549fe0b1aa932be68fe06a13c3077918d61`   | Fonts                                                    |
+| Arduino_BMI270_BMM150 | —                                                                | `1.2.3` @ `a599119044554015e06735f9d7187fc56295b9b6`   | A _third_ BMI270 driver in the same tree                 |
 
 **Two things about this table matter more than the numbers.**
 
-*The factory firmware does not build from released libraries.* It pins `develop` branch commits
+_The factory firmware does not build from released libraries._ It pins `develop` branch commits
 of M5Unified and M5GFX, fetches ten repositories with `fetch_repos.py` rather than vendoring
 them, and applies eight local patches. Those patches were read in full: they are **build
 plumbing only** — `arduino-esp32` → `espressif__arduino-esp32` in CMake, plus dropping a
@@ -163,7 +163,7 @@ M5GFX/M5Unified, none of it is private to the firmware, so a release-tag build h
 board support the factory image does. Recorded also in
 [`compatibility-and-status.md` §3.2](compatibility-and-status.md#32--version-specific-report-the-factory-firmware-is-not-built-from-released-libraries).
 
-*RadioLib's licence is not MIT.* The demo repositories are MIT, but RadioLib is LGPL-3.0
+_RadioLib's licence is not MIT._ The demo repositories are MIT, but RadioLib is LGPL-3.0
 upstream and is fetched into `components/` rather than vendored. Nobody in this pass verified
 what obligations that creates for a derived binary; it is flagged, `not-tested`, and it is the
 one licence question on this board that could actually matter to a product.
@@ -248,20 +248,20 @@ PaperMono-Lite pages, and it lives under PaperMono's asset folder `1267/`, not t
 Full wiring, the USB-PD analysis and the debugging symptom table are in
 [`features/usb-and-serial.md`](features/usb-and-serial.md). The selection decision in short:
 
-| Port | Pins | Use it when |
-|---|---|---|
-| **Native USB** (CDC) | **GPIO19 D− / GPIO20 D+**, via the `FT1` common-mode filter | Normal flashing and console. This is what `-DARDUINO_USB_CDC_ON_BOOT=1` makes `Serial` |
-| **UART0** | **GPIO43 TX (499 Ω series `R30`) / GPIO44 RX** | Boot-time and crash debugging. **Not brought out to any connector** — using it means probing the board |
-| External JTAG (MTDI/MTCK/MTMS/MTDO) | GPIO39–42 | **Unavailable.** Those pins carry LoRa SPI CLK/MISO/NSS and the buzzer |
-| USB-Serial/JTAG (built into the ESP32-S3, on the native USB pins) | GPIO19/20 | Probably available, and the only debug path that does not require desoldering. **`inferred`, unverified** |
+| Port                                                              | Pins                                                        | Use it when                                                                                               |
+| ----------------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **Native USB** (CDC)                                              | **GPIO19 D− / GPIO20 D+**, via the `FT1` common-mode filter | Normal flashing and console. This is what `-DARDUINO_USB_CDC_ON_BOOT=1` makes `Serial`                    |
+| **UART0**                                                         | **GPIO43 TX (499 Ω series `R30`) / GPIO44 RX**              | Boot-time and crash debugging. **Not brought out to any connector** — using it means probing the board    |
+| External JTAG (MTDI/MTCK/MTMS/MTDO)                               | GPIO39–42                                                   | **Unavailable.** Those pins carry LoRa SPI CLK/MISO/NSS and the buzzer                                    |
+| USB-Serial/JTAG (built into the ESP32-S3, on the native USB pins) | GPIO19/20                                                   | Probably available, and the only debug path that does not require desoldering. **`inferred`, unverified** |
 
 **Neither USB nor UART0 appears on the vendor's product-page pin tables.** Both are established
 from the schematic alone (S14). That omission is recorded in
 [R6](gaps-and-conflicts.md#r6--the-vendor-product-pages-pin-tables-are-accurate--confirmed-correct).
 
-**On the JTAG row, be precise about what is and is not established.** The *external* JTAG pin
+**On the JTAG row, be precise about what is and is not established.** The _external_ JTAG pin
 group is definitively consumed — GPIO39/40/41 are LoRa SPI and GPIO42 is the buzzer, read from
-the schematic. The *internal* USB-Serial/JTAG controller is a documented ESP32-S3 peripheral on
+the schematic. The _internal_ USB-Serial/JTAG controller is a documented ESP32-S3 peripheral on
 the same GPIO19/20 pads, and the vendor's `-DARDUINO_USB_MODE=1` flag is what selects the
 hardware CDC/JTAG path rather than TinyUSB in arduino-esp32 — but **that mapping was not
 verified against arduino-esp32's own board definitions in this pass**, and no debug session has
@@ -280,14 +280,14 @@ probe wires when something fails before `app_main`.
 From parsing the shipped image (`executed-success` as a static analysis — [`commands.md` §5](commands.md#5-firmware-image-inspection)) and from `partitions.csv` in both vendor projects
 (S41, S42):
 
-| Region | Offset | Size | Contents |
-|---|---|---|---|
-| Second-stage bootloader | `0x0000` | — | ESP32-S3 image, magic `0xE9`, 3 segments, entry `0x403c8924` |
-| Partition table | `0x8000` | — | 3 entries |
-| `nvs` (data/nvs) | `0x9000` | `0x6000` (24 K) | Wi-Fi credentials, NTP and timezone settings |
-| `phy_init` (data/phy) | `0xF000` | `0x1000` (4 K) | RF calibration |
-| `factory` (app/factory) | `0x10000` | `0xF00000` (15 360 K) | The application |
-| *(unallocated)* | `0xF10000` | ~960 K | Free to the end of the 16 MB device |
+| Region                  | Offset     | Size                  | Contents                                                     |
+| ----------------------- | ---------- | --------------------- | ------------------------------------------------------------ |
+| Second-stage bootloader | `0x0000`   | —                     | ESP32-S3 image, magic `0xE9`, 3 segments, entry `0x403c8924` |
+| Partition table         | `0x8000`   | —                     | 3 entries                                                    |
+| `nvs` (data/nvs)        | `0x9000`   | `0x6000` (24 K)       | Wi-Fi credentials, NTP and timezone settings                 |
+| `phy_init` (data/phy)   | `0xF000`   | `0x1000` (4 K)        | RF calibration                                               |
+| `factory` (app/factory) | `0x10000`  | `0xF00000` (15 360 K) | The application                                              |
+| _(unallocated)_         | `0xF10000` | ~960 K                | Free to the end of the 16 MB device                          |
 
 `esp_app_desc_t` sits at `0x10020`, i.e. 0x20 into the app image, which is where the version,
 project name, build date and IDF version were read from.
@@ -301,7 +301,7 @@ app header at `0x10000` inside the one file; the vendor's own object name ends `
 
 **Authoritative route** (`reported-working` — this is what the vendor supports):
 
-> Use **M5Burner** or the **EasyLoader** executable, select the *PaperMono UserDemo* firmware,
+> Use **M5Burner** or the **EasyLoader** executable, select the _PaperMono UserDemo_ firmware,
 > put the board in download mode (§6.3 / [`features/usb-and-serial.md` §3](features/usb-and-serial.md#3--download-mode-is-the-power-button--there-is-no-reset-button)),
 > and flash. This is the only restore path M5Stack documents.
 
@@ -322,11 +322,11 @@ silently omitted — not because it has been validated.
 
 ### 7.3 What "factory reset" does and does not mean here
 
-| Claim | Reality |
-|---|---|
-| The vendor link is labelled "PaperMono **Factory Reset** Firmware" | It resolves to a M5Burner record named **"PaperMono UserDemo"** — the same image, differently labelled ([C11](gaps-and-conflicts.md#c11--mislabelled-firmware-link)) |
-| Flashing it "resets" the device | It replaces the application. Whether `nvs` (Wi-Fi credentials, timezone) survives depends on the tool and offsets used; a whole-flash write at `0x0` includes the image's own `nvs` region and would overwrite it. `inferred` |
-| It restores the M5PM1 | **No.** The power manager runs its own firmware in its own part and is not touched by anything you flash into the ESP32-S3 (§8.3) |
+| Claim                                                              | Reality                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The vendor link is labelled "PaperMono **Factory Reset** Firmware" | It resolves to a M5Burner record named **"PaperMono UserDemo"** — the same image, differently labelled ([C11](gaps-and-conflicts.md#c11--mislabelled-firmware-link))                                                          |
+| Flashing it "resets" the device                                    | It replaces the application. Whether `nvs` (Wi-Fi credentials, timezone) survives depends on the tool and offsets used; a whole-flash write at `0x0` includes the image's own `nvs` region and would overwrite it. `inferred` |
+| It restores the M5PM1                                              | **No.** The power manager runs its own firmware in its own part and is not touched by anything you flash into the ESP32-S3 (§8.3)                                                                                             |
 
 ## 8. Known bricking and bootstrapping risks
 
@@ -350,12 +350,12 @@ message out. **The default configuration hides the message that explains the sym
 
 ### 8.2 GPIO3, GPIO45 and GPIO46 are strapping pins carrying user-facing signals
 
-| GPIO | Strap function | Also carries | Who drives it |
-|---|---|---|---|
-| **GPIO0** | boot mode select | M5PM1 `BOOT_OUT_OD` | the power manager — by design |
-| **GPIO3** | JTAG source select strap | **User button B** (`G3_KEY2`) | the user's finger |
-| **GPIO45** | `VDD_SPI` voltage select strap | **PDM microphone clock** | the ESP32-S3 itself |
-| **GPIO46** | boot-message routing strap | **PDM microphone data** | the microphone, whenever `PDM_VDD` is up |
+| GPIO       | Strap function                 | Also carries                  | Who drives it                            |
+| ---------- | ------------------------------ | ----------------------------- | ---------------------------------------- |
+| **GPIO0**  | boot mode select               | M5PM1 `BOOT_OUT_OD`           | the power manager — by design            |
+| **GPIO3**  | JTAG source select strap       | **User button B** (`G3_KEY2`) | the user's finger                        |
+| **GPIO45** | `VDD_SPI` voltage select strap | **PDM microphone clock**      | the ESP32-S3 itself                      |
+| **GPIO46** | boot-message routing strap     | **PDM microphone data**       | the microphone, whenever `PDM_VDD` is up |
 
 **Holding user button B across a reset perturbs a strapping pin**, and a microphone that is
 still powered and clocking across a reset perturbs two more. The vendor firmware does explicitly
@@ -405,12 +405,12 @@ see [`factory-firmware.md` §4](factory-firmware.md#4-partition-maps--three-diff
 
 ### 8.5 The `PYG3` collision can silently cut panel power
 
-`PYG3` denotes **M5IOE1 pin 3** (`PYB_EPD_EN`, the e-paper 3.3 V rail enable) *and* **M5PM1 G3**
+`PYG3` denotes **M5IOE1 pin 3** (`PYB_EPD_EN`, the e-paper 3.3 V rail enable) _and_ **M5PM1 G3**
 (`PYG3_BL_PWM`, the frontlight PWM). The vendor documentation uses the same token for both, on
 the same page. Writing a "frontlight" value to the wrong chip switches off the display's power
 rail. Compounding it, the M5IOE1 library's pin labels are 1-based while its enum values are
 0-based (`M5IOE1_PIN_3 = 2`), so passing a documentation `PYG<n>` straight into the API reaches
-pin *n+1*.
+pin _n+1_.
 
 **Read [`pin-naming-and-the-pyg-ambiguity.md`](pin-naming-and-the-pyg-ambiguity.md) before
 writing any expander or PMIC code.** This is recoverable in software, but the symptom is a
@@ -427,7 +427,7 @@ ten partial refreshes**.
 Two things make this more than boilerplate:
 
 - **M5Stack says its own M5GFX waveforms are "currently unstable"** and recommends the panel
-  maker's OTP example instead. That is corroborated in-tree: M5GFX `develop` has *replaced* the
+  maker's OTP example instead. That is corroborated in-tree: M5GFX `develop` has _replaced_ the
   LUTs, leaving 17 lines of the previous `lut_quality` commented out.
 - **M5GFX drives the panel at 40 MHz** while both the SSD1677 datasheet (§12.1) and the DKE
   panel manual (p. 16) independently state a **20 MHz** maximum write clock, and the vendor's
@@ -465,9 +465,9 @@ non-obvious, not because they are proven.
 > 「`espflash monitor` / `espflash reset` の USB-JTAG リセットは PM1 管理のダウンロード
 > モード（`boot:0x21`）に落ち、本体ボタンを押すまで復帰しない。」
 
-*"The USB-JTAG reset of `espflash monitor` / `espflash reset` drops into the
+_"The USB-JTAG reset of `espflash monitor` / `espflash reset` drops into the
 PM1-managed download mode (`boot:0x21`) and does not recover until you press the
-device's physical button."*
+device's physical button."_
 
 **Practical consequence:** after flashing, reboot with the **physical button**,
 and read logs with a serial reader that **does not touch DTR/RTS**. This is
@@ -482,10 +482,10 @@ recorded as C-5 in [`compatibility-and-status.md`](compatibility-and-status.md).
 > アクセスが部分的に失敗する。`main.rs` の `recover_i2c_speed` が 400 kHz で SPD を戻す。
 > `I2C_CFG` 書き込み直後は 5 ms 待つ（次トランザクションが NACK になる）。」
 
-*"Because PM1/IOE1 are permanently powered, the SPD bit (400 kHz) persists even
+_"Because PM1/IOE1 are permanently powered, the SPD bit (400 kHz) persists even
 after an ESP32 reset, and 100 kHz access partially fails. `recover_i2c_speed` in
 `main.rs` restores SPD at 400 kHz. Wait 5 ms immediately after writing `I2C_CFG`
-(the next transaction will NACK)."*
+(the next transaction will NACK)."_
 
 This is the more insidious of the two. The bus starts at 100 kHz and is raised to
 400 kHz after bring-up (needed to meet the NFC tag-emulation response deadline).
@@ -494,8 +494,8 @@ bit across a host reset — so a fresh boot's 100 kHz probing **partially** fail
 Partially, which is the worst kind.
 
 **⚠ The source never says where the SPD bit is.** Its register maps list
-M5IOE1 `I2C_CFG (0x23)` and M5PM1 `I2C_CFG (0x09)` documenting only *"low 4 bits
-= sleep"* / *"sleep timeout"*. No address or bit index for SPD appears anywhere
+M5IOE1 `I2C_CFG (0x23)` and M5PM1 `I2C_CFG (0x09)` documenting only _"low 4 bits
+= sleep"_ / _"sleep timeout"_. No address or bit index for SPD appears anywhere
 in the document, and `pm1.rs` / `ioe1.rs` were not captured. **A porter cannot
 act on this without reading that source.** Recorded as a lead, not a recipe.
 

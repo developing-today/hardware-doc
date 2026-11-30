@@ -7,23 +7,23 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/nicolai-electronics/tanmatsu/artifacts/mechanical/tanmatsu.step` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/nicolai-electronics/tanmatsu/artifacts/mechanical/tanmatsu.step` |
-| Type | file |
-| Size | 34,064,711 B (32.49 MiB) |
-| SHA-256 | `3f55bb03113bc3892beef414be17a8826d462646e5252bb238aef936b4af8de2` |
-| Last modified (mtime) | 2026-08-26 15:01:51Z |
-| Upstream repository | Nicolai-Electronics/tanmatsu-mechanical |
-| Commit | `c623cd548c9cafb95773624fe775001984449a89` |
-| Tag / release | `release-5-3-gc623cd5` |
-| Author / committer | Renze Nicolai <renze@rnplus.nl> |
-| Commit date | 2026-07-03T21:42:07+02:00 |
-| Retrieved | 2026-08-26 |
-| License | CERN-OHL-P (repository LICENSE); branding/artwork explicitly excluded |
-| Path within upstream repo | `tanmatsu.step` |
-| Difficulty to re-obtain | easy - public GitHub repository, permissively licensed |
+| Field                     | Value                                                                                                          |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Original repo path        | `devices/nicolai-electronics/tanmatsu/artifacts/mechanical/tanmatsu.step`                                      |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/nicolai-electronics/tanmatsu/artifacts/mechanical/tanmatsu.step` |
+| Type                      | file                                                                                                           |
+| Size                      | 34,064,711 B (32.49 MiB)                                                                                       |
+| SHA-256                   | `3f55bb03113bc3892beef414be17a8826d462646e5252bb238aef936b4af8de2`                                             |
+| Last modified (mtime)     | 2026-08-26 15:01:51Z                                                                                           |
+| Upstream repository       | Nicolai-Electronics/tanmatsu-mechanical                                                                        |
+| Commit                    | `c623cd548c9cafb95773624fe775001984449a89`                                                                     |
+| Tag / release             | `release-5-3-gc623cd5`                                                                                         |
+| Author / committer        | Renze Nicolai <renze@rnplus.nl>                                                                                |
+| Commit date               | 2026-07-03T21:42:07+02:00                                                                                      |
+| Retrieved                 | 2026-08-26                                                                                                     |
+| License                   | CERN-OHL-P (repository LICENSE); branding/artwork explicitly excluded                                          |
+| Path within upstream repo | `tanmatsu.step`                                                                                                |
+| Difficulty to re-obtain   | easy - public GitHub repository, permissively licensed                                                         |
 
 ## How to get it back
 
@@ -63,4 +63,3 @@ echo "3f55bb03113bc3892beef414be17a8826d462646e5252bb238aef936b4af8de2  tanmatsu
 If every URL above is dead, try the Wayback Machine:
 
     https://web.archive.org/web/2/https://raw.githubusercontent.com/Nicolai-Electronics/tanmatsu-mechanical/c623cd548c9cafb95773624fe775001984449a89/tanmatsu.step
-

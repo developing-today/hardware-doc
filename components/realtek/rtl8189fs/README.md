@@ -7,14 +7,14 @@
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part | **RTL8189FS** (SDIO variant of the RTL8189F) | S1 |
-| Standard | 802.11 **b/g/n**, 2.4 GHz only | S2 |
-| Host interface | **SDIO** | S1 |
-| Bluetooth | **none** — the 8189 family is Wi-Fi only | S1 (see below) |
-| Buildroot package | `BR2_PACKAGE_RTL8189FS=y` | S3 |
-| Linux interface name | `wlan0` | S4 |
+| Property             | Value                                        | Evidence       |
+| -------------------- | -------------------------------------------- | -------------- |
+| Part                 | **RTL8189FS** (SDIO variant of the RTL8189F) | S1             |
+| Standard             | 802.11 **b/g/n**, 2.4 GHz only               | S2             |
+| Host interface       | **SDIO**                                     | S1             |
+| Bluetooth            | **none** — the 8189 family is Wi-Fi only     | S1 (see below) |
+| Buildroot package    | `BR2_PACKAGE_RTL8189FS=y`                    | S3             |
+| Linux interface name | `wlan0`                                      | S4             |
 
 ## 2. The Bluetooth trap on this family
 
@@ -28,8 +28,8 @@ pin map states the constraint plainly:
 And the board's Bluetooth is in fact **USB**: the kernel fragment enables `BT_HCIBTUSB` with
 `BT_HCIBTUSB_RTL`, and two downstream patches exist specifically for a **CSR8510/8891 USB
 dongle** (`0056-bluetooth-btusb-force-csr8510-8891-workaround.patch`,
-`0057-bluetooth-csr8510-8891-hci-init-experimental.patch`). Both are labelled *workaround* and
-*experimental* by their own filenames.
+`0057-bluetooth-csr8510-8891-hci-init-experimental.patch`). Both are labelled _workaround_ and
+_experimental_ by their own filenames.
 
 Two Wi-Fi module options being compiled simultaneously is itself a finding: it means the
 fitted module is **not guaranteed identical across production runs**. Verify by
@@ -47,7 +47,7 @@ fitted module is **not guaranteed identical across production runs**. Verify by
 
 ## 4. Used By
 
-### [LilyGO T-Display K230 / Kit](../../../devices/lilygo/t-display-k230/README.md) — *added 2026-09-04*
+### [LilyGO T-Display K230 / Kit](../../../devices/lilygo/t-display-k230/README.md) — _added 2026-09-04_
 
 The board's only Wi-Fi. Attached over **SDIO** (the K230's second SD/MMC controller; the first
 carries the boot microSD on `GPIO54–59`). Enumerates as `wlan0`. LilyGO's kit specification
@@ -60,10 +60,10 @@ the launcher source references an ESP32 of any kind. Recorded as conflict `GC-2`
 
 ## 5. Sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|---|---|
-| S1 | `k230_bsp/docs/HARDWARE_PINMAP.md` and `README.MD` | LILYGO | primary | repository doc | `https://github.com/Xinyuan-LilyGO/T-Display-K230/tree/bb831ab358b66f5bd9a87ecd7c580fee4537492e` | 2026-09-04 | "RTL8189FS SDIO Wi-Fi"; SDIO covers Wi-Fi only |
-| S2 | T-Display K230 Kit product page | LILYGO | primary | store listing | `https://lilygo.cc/products/t-display-k230-kit` | 2026-09-04 | "RTL8189, IEEE 802.11 b/g/n 2.4GHz" |
-| S3 | `k230_canmv_t_display_rm69a10_defconfig` | LILYGO | primary | source | same repo | 2026-09-04 | `BR2_PACKAGE_RTL8189FS/RTL8723DS/RTL8723DS_BT` |
-| S4 | `k230_launcher/k230_phone_ui/src/ui_common.h` | LILYGO | primary | source | same repo | 2026-09-04 | `NET_WIFI_IFACE "wlan0"` |
-| S5 | r/LilyGO comment by u/meremale | Reddit | community | forum (opinion) | `https://old.reddit.com/r/LilyGO/comments/1vtcjuj/` | 2026-09-04 | Expectation about Wi-Fi quality vs T-Deck Plus |
+| ID  | Title                                              | Publisher | Class     | Medium          | URL                                                                                              | Retrieved  | Establishes                                    |
+| --- | -------------------------------------------------- | --------- | --------- | --------------- | ------------------------------------------------------------------------------------------------ | ---------- | ---------------------------------------------- |
+| S1  | `k230_bsp/docs/HARDWARE_PINMAP.md` and `README.MD` | LILYGO    | primary   | repository doc  | `https://github.com/Xinyuan-LilyGO/T-Display-K230/tree/bb831ab358b66f5bd9a87ecd7c580fee4537492e` | 2026-09-04 | "RTL8189FS SDIO Wi-Fi"; SDIO covers Wi-Fi only |
+| S2  | T-Display K230 Kit product page                    | LILYGO    | primary   | store listing   | `https://lilygo.cc/products/t-display-k230-kit`                                                  | 2026-09-04 | "RTL8189, IEEE 802.11 b/g/n 2.4GHz"            |
+| S3  | `k230_canmv_t_display_rm69a10_defconfig`           | LILYGO    | primary   | source          | same repo                                                                                        | 2026-09-04 | `BR2_PACKAGE_RTL8189FS/RTL8723DS/RTL8723DS_BT` |
+| S4  | `k230_launcher/k230_phone_ui/src/ui_common.h`      | LILYGO    | primary   | source          | same repo                                                                                        | 2026-09-04 | `NET_WIFI_IFACE "wlan0"`                       |
+| S5  | r/LilyGO comment by u/meremale                     | Reddit    | community | forum (opinion) | `https://old.reddit.com/r/LilyGO/comments/1vtcjuj/`                                              | 2026-09-04 | Expectation about Wi-Fi quality vs T-Deck Plus |

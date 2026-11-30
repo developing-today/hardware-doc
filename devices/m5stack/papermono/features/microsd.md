@@ -15,16 +15,16 @@ ESP32-S3  ──4-bit SDMMC, GPIO8-13──▶  microSD slot
               card-detect switch ─────────┘ sensed by M5IOE1 IO1 (LOW = inserted)
 ```
 
-| Signal | GPIO | Note |
-|---|---|---|
-| `DAT3` | **GPIO8** | |
-| `DAT2` | **GPIO9** | |
-| `DAT1` | **GPIO10** | |
-| `DAT0` | **GPIO11** | |
-| `CMD` | **GPIO12** | |
-| `CLK` | **GPIO13** | 22 Ω series (`R35`) |
-| Power enable | M5IOE1 **`IO14`** | `TF_EN` |
-| Card detect | M5IOE1 **`IO1`** | `TF_DET`, **low = inserted** |
+| Signal       | GPIO              | Note                         |
+| ------------ | ----------------- | ---------------------------- |
+| `DAT3`       | **GPIO8**         |                              |
+| `DAT2`       | **GPIO9**         |                              |
+| `DAT1`       | **GPIO10**        |                              |
+| `DAT0`       | **GPIO11**        |                              |
+| `CMD`        | **GPIO12**        |                              |
+| `CLK`        | **GPIO13**        | 22 Ω series (`R35`)          |
+| Power enable | M5IOE1 **`IO14`** | `TF_EN`                      |
+| Card detect  | M5IOE1 **`IO1`**  | `TF_DET`, **low = inserted** |
 
 Confirmed by two independent sources: `M5PaperMono-UserDemo/main/hal/hal_tf_card.cpp:17–22`
 and `M5Unified/src/M5Unified.cpp:216` (the `board_M5PaperMono` SD pin set, identical on
@@ -40,7 +40,7 @@ M5Stack, on the product page:
 > "`TF_DET` is pulled up by the microSD power domain. When the card slot switch is closed,
 > the detection pin is pulled low to identify microSD card insertion."
 
-Two consequences that follow from *"pulled up by the microSD power domain"*:
+Two consequences that follow from _"pulled up by the microSD power domain"_:
 
 - **Card detect only works while `TF_3V3_L3B` is on.** If you drop the card's power to
   save current, you also lose the ability to see whether a card is present.
@@ -67,13 +67,13 @@ card rail may or may not already be on. Check, do not assume.
 
 ## 3. Prerequisites
 
-| Item | Value |
-|---|---|
-| ESP-IDF | 5.5.1 — `driver/sdmmc_host.h`, `esp_vfs_fat.h`, `sdmmc_cmd.h` |
-| M5Unified | 0.2.21 |
-| M5IOE1 | 1.0.9 |
+| Item         | Value                                                                                                                                                                |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ESP-IDF      | 5.5.1 — `driver/sdmmc_host.h`, `esp_vfs_fat.h`, `sdmmc_cmd.h`                                                                                                        |
+| M5Unified    | 0.2.21                                                                                                                                                               |
+| M5IOE1       | 1.0.9                                                                                                                                                                |
 | FATFS config | The vendor's `sdkconfig.defaults` sets `CONFIG_FATFS_LFN_HEAP=y`, `CONFIG_FATFS_MAX_LFN=255`, `CONFIG_FATFS_API_ENCODING_UTF_8=y`, `CONFIG_FATFS_CODEPAGE_DYNAMIC=y` |
-| Power state | **L3B** |
+| Power state  | **L3B**                                                                                                                                                              |
 
 The UTF-8 / long-filename settings are worth copying: they are why the factory firmware
 handles CJK filenames, and their absence is a common cause of "the file is there but I
@@ -81,14 +81,14 @@ cannot open it".
 
 ## 4. Resources consumed
 
-| Resource | Value |
-|---|---|
-| ESP32-S3 GPIO | **six**: GPIO8–GPIO13 |
-| Peripheral | **SDMMC host**, slot config `width = 4` |
-| Expander pins | `IO14` power, `IO1` detect |
-| Rail | `TF_3V3_L3B` (state L3B) |
-| Mount point | `/sdcard` in the factory firmware |
-| Heap | `max_files = 8`, `allocation_unit_size = 16 * 1024` |
+| Resource      | Value                                               |
+| ------------- | --------------------------------------------------- |
+| ESP32-S3 GPIO | **six**: GPIO8–GPIO13                               |
+| Peripheral    | **SDMMC host**, slot config `width = 4`             |
+| Expander pins | `IO14` power, `IO1` detect                          |
+| Rail          | `TF_3V3_L3B` (state L3B)                            |
+| Mount point   | `/sdcard` in the factory firmware                   |
+| Heap          | `max_files = 8`, `allocation_unit_size = 16 * 1024` |
 
 **Six GPIOs is the largest single GPIO allocation on the board.** Dropping to 1-bit mode
 would free GPIO8–GPIO10, but there is no header to expose them on, so there is nothing to
@@ -131,14 +131,14 @@ Remember the [expander off-by-one](io-expander.md#2--trap-1-m5ioe1_pin_3--2): us
 
 ## 6. Silicon / board / framework / observed limits
 
-| Class | Limit |
-|---|---|
-| **Silicon (ESP32-S3)** | One SDMMC host; 4-bit mode uses six pins |
-| **Board** | Power and detect both behind I²C. **No I²C, no card** |
-| **Board** | 22 Ω series on `CLK` only |
-| **Framework** | `SDMMC_HOST_DEFAULT()` — the vendor does **not** override `max_freq_khz`, so the card runs at the IDF default |
-| **Framework** | `format_if_mount_failed = false` in vendor code |
-| **Observed** | **Nothing.** No throughput figure, no capacity limit, no filesystem compatibility report exists from anyone |
+| Class                  | Limit                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Silicon (ESP32-S3)** | One SDMMC host; 4-bit mode uses six pins                                                                      |
+| **Board**              | Power and detect both behind I²C. **No I²C, no card**                                                         |
+| **Board**              | 22 Ω series on `CLK` only                                                                                     |
+| **Framework**          | `SDMMC_HOST_DEFAULT()` — the vendor does **not** override `max_freq_khz`, so the card runs at the IDF default |
+| **Framework**          | `format_if_mount_failed = false` in vendor code                                                               |
+| **Observed**           | **Nothing.** No throughput figure, no capacity limit, no filesystem compatibility report exists from anyone   |
 
 **No card capacity or filesystem limit is documented by M5Stack anywhere.** The usual
 ESP-IDF FATFS constraints apply — exFAT is not supported by the stock driver, so cards
@@ -147,35 +147,35 @@ statement, `inferred`, not a PaperMono finding.
 
 ## 7. Conflicts and simultaneous use
 
-| Combination | Verdict | Mechanism |
-|---|---|---|
-| microSD + [display](epaper-display.md) | ✅ no pin conflict | SDMMC GPIO8–13, panel GPIO14–18. Both in L3B; both power enables are expander pins |
+| Combination                                            | Verdict                                   | Mechanism                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| microSD + [display](epaper-display.md)                 | ✅ no pin conflict                        | SDMMC GPIO8–13, panel GPIO14–18. Both in L3B; both power enables are expander pins                                                                                                                                                                                                                                        |
 | **microSD + display + [Wi-Fi](wifi-and-bluetooth.md)** | ⚠ **untested, and the interesting case** | No pin conflict at all. The pressure is on GDMA, PSRAM bandwidth and the L3B rail simultaneously: a full e-paper refresh is seconds of SPI DMA, SDMMC is a second DMA client, and Wi-Fi is a third plus an RF current draw. **Nobody has run this.** See [`../resources-and-conflicts.md`](../resources-and-conflicts.md) |
-| microSD + [LoRa](lora.md) | ✅ | Different SPI host; LoRa is on `SPI3_HOST`, SD is not on SPI at all |
-| microSD + [sleep](power-and-sleep.md) | ⚠ **unmount first** | The rail is L3B. Dropping it under an open file is a corruption path |
-| microSD + card removal | ⚠ | Detect is polled, not interrupt-driven, in vendor code. Hot-removal during a write is not protected |
-| microSD + [charger](battery-and-charging.md) access | ⚠ | Unrelated buses, but both need the expander; do not gate the charger inside a mount sequence |
+| microSD + [LoRa](lora.md)                              | ✅                                        | Different SPI host; LoRa is on `SPI3_HOST`, SD is not on SPI at all                                                                                                                                                                                                                                                       |
+| microSD + [sleep](power-and-sleep.md)                  | ⚠ **unmount first**                      | The rail is L3B. Dropping it under an open file is a corruption path                                                                                                                                                                                                                                                      |
+| microSD + card removal                                 | ⚠                                        | Detect is polled, not interrupt-driven, in vendor code. Hot-removal during a write is not protected                                                                                                                                                                                                                       |
+| microSD + [charger](battery-and-charging.md) access    | ⚠                                        | Unrelated buses, but both need the expander; do not gate the charger inside a mount sequence                                                                                                                                                                                                                              |
 
 ## 8. Debugging
 
-| Symptom | Cause |
-|---|---|
-| Card never detected | `TF_EN` (`IO14`) is low — the vendor's own init leaves it off |
-| Detect reads "inserted" with no card | Card rail off, so the pull-up domain is dead; or you inverted the sense (**low = inserted**) |
-| Mount fails | Card not FAT32; `format_if_mount_failed = false` so it will not silently reformat |
-| Filenames with non-ASCII characters fail | Missing `CONFIG_FATFS_API_ENCODING_UTF_8` / `CONFIG_FATFS_MAX_LFN=255` |
-| Card works under one library, not another | M5GFX drives `IO14` high at bring-up; the factory HAL drives it low. Check who initialised |
-| Corruption after sleep | Rail dropped with files open |
-| SD power behaves differently between builds | M5Unified `develop` removed an SD power-on block relative to `master` |
+| Symptom                                     | Cause                                                                                        |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Card never detected                         | `TF_EN` (`IO14`) is low — the vendor's own init leaves it off                                |
+| Detect reads "inserted" with no card        | Card rail off, so the pull-up domain is dead; or you inverted the sense (**low = inserted**) |
+| Mount fails                                 | Card not FAT32; `format_if_mount_failed = false` so it will not silently reformat            |
+| Filenames with non-ASCII characters fail    | Missing `CONFIG_FATFS_API_ENCODING_UTF_8` / `CONFIG_FATFS_MAX_LFN=255`                       |
+| Card works under one library, not another   | M5GFX drives `IO14` high at bring-up; the factory HAL drives it low. Check who initialised   |
+| Corruption after sleep                      | Rail dropped with files open                                                                 |
+| SD power behaves differently between builds | M5Unified `develop` removed an SD power-on block relative to `master`                        |
 
 ## 9. Alternatives for storage
 
-| Option | Size | Use when |
-|---|---|---|
-| **microSD** | unspecified by the vendor | Bulk data, book files, logs |
-| **NVS** | 24 KB partition at `0x9000` | Settings, credentials |
-| Flash free space | ~960 KB unallocated above the app | Nothing uses it as shipped |
-| PSRAM | 8 MB octal | Volatile buffers only — and the display needs it |
+| Option           | Size                              | Use when                                         |
+| ---------------- | --------------------------------- | ------------------------------------------------ |
+| **microSD**      | unspecified by the vendor         | Bulk data, book files, logs                      |
+| **NVS**          | 24 KB partition at `0x9000`       | Settings, credentials                            |
+| Flash free space | ~960 KB unallocated above the app | Nothing uses it as shipped                       |
+| PSRAM            | 8 MB octal                        | Volatile buffers only — and the display needs it |
 
 > **There is no SPIFFS, no FATFS-in-flash and no OTA slot** in either vendor project. The
 > partition table is three entries: `nvs` 24 KB, `phy_init` 4 KB, and a single
@@ -186,13 +186,13 @@ statement, `inferred`, not a PaperMono finding.
 
 ## Applicability
 
-| Field | Value |
-|---|---|
-| Hardware revision | **V0.6.2**; microSD is fitted on both C153 and C153-LITE |
-| Framework range | ESP-IDF 5.5.1 · M5Unified 0.2.21 · M5IOE1 1.0.9 |
-| Evidence | Pin map: **two independent sources** (`hal_tf_card.cpp`, `M5Unified.cpp:216`), `executed-success` read. Detect semantics: **vendor-documented**. Mount sketch: **`inferred`** |
-| Confidence | High on wiring; **no performance evidence at all** |
-| Last verified | **2026-09-01** |
+| Field             | Value                                                                                                                                                                         |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hardware revision | **V0.6.2**; microSD is fitted on both C153 and C153-LITE                                                                                                                      |
+| Framework range   | ESP-IDF 5.5.1 · M5Unified 0.2.21 · M5IOE1 1.0.9                                                                                                                               |
+| Evidence          | Pin map: **two independent sources** (`hal_tf_card.cpp`, `M5Unified.cpp:216`), `executed-success` read. Detect semantics: **vendor-documented**. Mount sketch: **`inferred`** |
+| Confidence        | High on wiring; **no performance evidence at all**                                                                                                                            |
+| Last verified     | **2026-09-01**                                                                                                                                                                |
 
 ## Related
 

@@ -40,22 +40,22 @@ Of fourteen named, actively-discussed derivatives, **only five are GitHub forks*
 (`fork: true` with a `parent`). The other nine were re-uploaded as fresh
 repositories and are **detached**: `fork: false`, `parent: null`.
 
-| Repository | ★ | GitHub fork? | Pushed |
-|---|---|---|---|
-| `uxjulia/CrossInk` | 1,451 | **yes** → crosspoint-reader | 2026-09-03 |
-| `yattsu/biscuit` | 463 | **yes** | 2026-04-08 |
-| `0x1abin/crossmux` | 164 | **yes** | 2026-09-04 |
-| `ma-r-s/crossplay` | 17 | **yes** | 2026-09-04 |
-| `MarsTechHAN/crosspoint-reader-mono` | 1 | **yes** | 2026-08-12 |
-| `imshentastic/CrumBLE` | 88 | **no — detached** | 2026-08-07 |
-| `aBER0724/crosspoint-reader-cjk` | 75 | **no — detached** | 2026-09-04 |
-| `yokki-vans/InkPointX` | 74 | **no — detached** | 2026-08-30 |
-| `juicecultus/crosspoint-reader-papers3` | 67 | **no — detached** | 2026-05-23 |
-| `Sichroteph/YACP` | 59 | **no — detached** | 2026-09-03 |
-| `tweakerinc/casper` | 25 | **no — detached** | 2026-09-03 |
-| `0xKnowles/CrossPlant` | 7 | **no — detached** | 2026-07-25 |
-| `dito94/CrossDiTo` | 5 | **no — detached** | 2026-08-21 |
-| `samfoy/CrossInk` | 1 | **no — detached** | 2026-08-24 |
+| Repository                              | ★     | GitHub fork?                | Pushed     |
+| --------------------------------------- | ----- | --------------------------- | ---------- |
+| `uxjulia/CrossInk`                      | 1,451 | **yes** → crosspoint-reader | 2026-09-03 |
+| `yattsu/biscuit`                        | 463   | **yes**                     | 2026-04-08 |
+| `0x1abin/crossmux`                      | 164   | **yes**                     | 2026-09-04 |
+| `ma-r-s/crossplay`                      | 17    | **yes**                     | 2026-09-04 |
+| `MarsTechHAN/crosspoint-reader-mono`    | 1     | **yes**                     | 2026-08-12 |
+| `imshentastic/CrumBLE`                  | 88    | **no — detached**           | 2026-08-07 |
+| `aBER0724/crosspoint-reader-cjk`        | 75    | **no — detached**           | 2026-09-04 |
+| `yokki-vans/InkPointX`                  | 74    | **no — detached**           | 2026-08-30 |
+| `juicecultus/crosspoint-reader-papers3` | 67    | **no — detached**           | 2026-05-23 |
+| `Sichroteph/YACP`                       | 59    | **no — detached**           | 2026-09-03 |
+| `tweakerinc/casper`                     | 25    | **no — detached**           | 2026-09-03 |
+| `0xKnowles/CrossPlant`                  | 7     | **no — detached**           | 2026-07-25 |
+| `dito94/CrossDiTo`                      | 5     | **no — detached**           | 2026-08-21 |
+| `samfoy/CrossInk`                       | 1     | **no — detached**           | 2026-08-24 |
 
 **Two consequences, pulling in opposite directions:**
 
@@ -77,13 +77,13 @@ shared history to compare against — which is why several rows below are blank.
 Comparing each true fork against upstream `develop`, the additions-to-deletions
 ratio separates them cleanly.
 
-| Fork | Ahead | Behind | Pattern |
-|---|---|---|---|
-| `ma-r-s/crossplay` | **+2,610** | −2 | **Additive** |
-| `0x1abin/crossmux` | +559 | −4 | **Additive** |
-| `uxjulia/CrossInk` | +616 | −285 | **Divergent** |
-| `trilwu/crosspet` | +309 | −536 | **Divergent + drifting** |
-| `yattsu/biscuit` | +52 | **−603** | **Stale** |
+| Fork               | Ahead      | Behind   | Pattern                  |
+| ------------------ | ---------- | -------- | ------------------------ |
+| `ma-r-s/crossplay` | **+2,610** | −2       | **Additive**             |
+| `0x1abin/crossmux` | +559       | −4       | **Additive**             |
+| `uxjulia/CrossInk` | +616       | −285     | **Divergent**            |
+| `trilwu/crosspet`  | +309       | −536     | **Divergent + drifting** |
+| `yattsu/biscuit`   | +52        | **−603** | **Stale**                |
 
 **Additive** — thousands of commits ahead, almost nothing behind, and crucially
 **near-zero deletions**. New code lives in new files; upstream is merged
@@ -133,9 +133,9 @@ than absorbing them. The fork count is the governance model working, not
 fragmentation.
 
 CrossPlay states the downstream half of the same bargain in `LOCAL_SCOPE.md`:
-*"Reading stays the primary purpose… the reading experience is upstream's to own.
+_"Reading stays the primary purpose… the reading experience is upstream's to own.
 We do not fork it, improve it, or diverge from it. Anything that makes reading
-better belongs upstream, so send it there."*
+better belongs upstream, so send it there."_
 
 That is a healthier arrangement than it looks from the raw fork number, and it
 explains the additive divergence pattern: forks that only add features have no
@@ -143,19 +143,19 @@ reason to touch upstream code.
 
 ## Finding 5 — patch portability, worked
 
-The interesting question is whether a fork's changes *need* to be a fork.
+The interesting question is whether a fork's changes _need_ to be a fork.
 CrossPlay is the only derivative that documents its own answer, so it is the one
 case that can be assessed rather than guessed. From its `LOCAL_SCOPE.md`:
 
 **28 upstream files touched**, of which roughly half are identity (README,
 LICENSE, workflows, templates) and ~15 are genuine code seams.
 
-| Class | Examples | Portability |
-|---|---|---|
-| **Append-only** | Two values appended to a `UIIcon` enum; two switch cases; 3 `.gitignore` lines; one `platformio.ini` include | **Trivial.** Appending to an enum preserves every value below it; a new switch case is a pure addition. These merge indefinitely |
-| **Bug fixes that belong upstream** | Thick-line direction fix in `GfxRenderer`; `openFileForAppend()` (upstream's write carries `O_TRUNC`, so nothing could append); `…FitWithin()` contain-vs-cover; `getScreenSafeArea()` bezel insets | **Should be PRs.** The bezel-inset one is a *correctness* issue affecting stock upstream on bezelled devices — upstream screens draw under the glass without it |
-| **Genuinely conflict-prone** | `HomeActivity.{cpp,h}` — 4 hooks plus a method in a file upstream actively develops | **The one real seam.** Mitigated by appending after upstream's rows so indices never shift |
-| **Cannot be upstreamed** | OTA release URL (pointing at upstream would flash a C3 image onto an S3); identity files | Inherent to forking |
+| Class                              | Examples                                                                                                                                                                                            | Portability                                                                                                                                                     |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Append-only**                    | Two values appended to a `UIIcon` enum; two switch cases; 3 `.gitignore` lines; one `platformio.ini` include                                                                                        | **Trivial.** Appending to an enum preserves every value below it; a new switch case is a pure addition. These merge indefinitely                                |
+| **Bug fixes that belong upstream** | Thick-line direction fix in `GfxRenderer`; `openFileForAppend()` (upstream's write carries `O_TRUNC`, so nothing could append); `…FitWithin()` contain-vs-cover; `getScreenSafeArea()` bezel insets | **Should be PRs.** The bezel-inset one is a _correctness_ issue affecting stock upstream on bezelled devices — upstream screens draw under the glass without it |
+| **Genuinely conflict-prone**       | `HomeActivity.{cpp,h}` — 4 hooks plus a method in a file upstream actively develops                                                                                                                 | **The one real seam.** Mitigated by appending after upstream's rows so indices never shift                                                                      |
+| **Cannot be upstreamed**           | OTA release URL (pointing at upstream would flash a C3 image onto an S3); identity files                                                                                                            | Inherent to forking                                                                                                                                             |
 
 **Verdict for CrossPlay: ~90 % new files plus about a dozen small, mostly
 append-only seams.** It is far closer to "a patch series plus a large additive
@@ -206,8 +206,8 @@ therefore all-rights-reserved by default. See the
   on a PaperMono.
 - **A plugin could not add NFC or LoRa.** Per carried-over analysis, the plugin
   system runs browser JavaScript with no MCU-side execution and no peripheral
-  access — radios need a fork or an upstream feature. *Flagged for
-  re-verification; not confirmed in this pass.*
+  access — radios need a fork or an upstream feature. _Flagged for
+  re-verification; not confirmed in this pass._
 
 ## Method and limits
 
@@ -223,6 +223,6 @@ authenticated. Divergence: `GET /repos/{upstream}/compare/develop...{owner}:{rep
 - Detached forks cannot be compared at all.
 - Only CrossPlay's changes were examined at file level; the other classifications
   rest on aggregate add/delete ratios, which is weaker evidence.
-- Star and fork counts moved measurably *during* this research window
+- Star and fork counts moved measurably _during_ this research window
   (CrossPoint 7,488 → 7,538; CrossInk 1,431 → 1,451). Figures are a snapshot, not
   a constant.

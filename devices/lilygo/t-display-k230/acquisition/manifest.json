@@ -209,9 +209,7 @@
       "image_role": "application (UF2)",
       "uf2_family_id": "0xADA52840",
       "flash_offset": "handled by the UF2 bootloader",
-      "companion_images": [
-        "nrf52840-bootloader-hex"
-      ],
+      "companion_images": ["nrf52840-bootloader-hex"],
       "license": "NONE DECLARED",
       "redistribution_status": "unknown",
       "disposition": "repository",

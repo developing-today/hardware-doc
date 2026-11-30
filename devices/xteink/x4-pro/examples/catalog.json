@@ -30,10 +30,7 @@
         "power-rails",
         "sleep"
       ],
-      "dependencies": [
-        "SdFat",
-        "Arduino-ESP32"
-      ],
+      "dependencies": ["SdFat", "Arduino-ESP32"],
       "license": "unknown (LICENSE present, not read)",
       "license_evidence": "LICENSE file exists in tree; contents not read this session",
       "build_status": "not-attempted",
@@ -66,21 +63,13 @@
       "hw_revision": "unknown",
       "framework": "Arduino-ESP32 / PlatformIO",
       "board": "per SDK env",
-      "features": [
-        "display",
-        "storage",
-        "reader-ui"
-      ],
-      "dependencies": [
-        "freeink-sdk"
-      ],
+      "features": ["display", "storage", "reader-ui"],
+      "dependencies": ["freeink-sdk"],
       "license": "MIT",
       "license_evidence": "GitHub API license field",
       "build_status": "not-attempted",
       "test_env": null,
-      "strengths": [
-        "Smallest real application on the SDK"
-      ],
+      "strengths": ["Smallest real application on the SDK"],
       "pitfalls": [
         "Less actively maintained than the mainlines",
         "Makes no X4 Pro-specific claim"
@@ -116,9 +105,7 @@
         "ble",
         "ota"
       ],
-      "dependencies": [
-        "freeink-sdk (submodule)"
-      ],
+      "dependencies": ["freeink-sdk (submodule)"],
       "license": "MIT",
       "license_evidence": "GitHub API license field",
       "build_status": "not-attempted",
@@ -151,15 +138,8 @@
       "hw_revision": "unknown",
       "framework": "Arduino-ESP32 / PlatformIO",
       "board": "varies",
-      "features": [
-        "display",
-        "touch",
-        "reader-ui",
-        "reading-stats"
-      ],
-      "dependencies": [
-        "freeink-sdk"
-      ],
+      "features": ["display", "touch", "reader-ui", "reading-stats"],
+      "dependencies": ["freeink-sdk"],
       "license": "MIT",
       "license_evidence": "GitHub API license field",
       "build_status": "not-attempted",
@@ -168,9 +148,7 @@
         "Independent lineage, not a CrossPoint fork",
         "Ships an SDL simulator - the only way to exercise UI code without hardware"
       ],
-      "pitfalls": [
-        "Less documented than CrossPoint"
-      ],
+      "pitfalls": ["Less documented than CrossPoint"],
       "lineage": "independent",
       "decision": "SELECTED - distinct approach",
       "local_path": "scratch/eink-software/repos/CrossInk"
@@ -196,9 +174,7 @@
         "ghost-budget",
         "display"
       ],
-      "dependencies": [
-        "freeink-sdk (fork)"
-      ],
+      "dependencies": ["freeink-sdk (fork)"],
       "license": "MIT",
       "license_evidence": "GitHub API license field",
       "build_status": "not-attempted",
@@ -228,16 +204,8 @@
       "hw_revision": "unknown",
       "framework": "Arduino-ESP32 / PlatformIO",
       "board": "ESP32-S3",
-      "features": [
-        "display",
-        "touch",
-        "buttons",
-        "apps",
-        "games"
-      ],
-      "dependencies": [
-        "freeink-sdk (fork: x4pro-measured-insets)"
-      ],
+      "features": ["display", "touch", "buttons", "apps", "games"],
+      "dependencies": ["freeink-sdk (fork: x4pro-measured-insets)"],
       "license": "MIT",
       "license_evidence": "GitHub API license field",
       "build_status": "not-attempted",
@@ -271,14 +239,8 @@
       "hw_revision": "unknown",
       "framework": "ESPHome",
       "board": "varies",
-      "features": [
-        "display",
-        "non-reader-use",
-        "home-automation"
-      ],
-      "dependencies": [
-        "freeink-sdk (vendored under components/xteink/sdk/)"
-      ],
+      "features": ["display", "non-reader-use", "home-automation"],
+      "dependencies": ["freeink-sdk (vendored under components/xteink/sdk/)"],
       "license": "MIT",
       "license_evidence": "GitHub API license field",
       "build_status": "not-attempted",
@@ -286,9 +248,7 @@
       "strengths": [
         "Demonstrates the device as a general ESP32-S3 e-paper platform, not only a reader"
       ],
-      "pitfalls": [
-        "Vendors the whole SDK - staleness risk"
-      ],
+      "pitfalls": ["Vendors the whole SDK - staleness risk"],
       "lineage": "independent",
       "decision": "SELECTED - non-reader use",
       "local_path": null
@@ -308,13 +268,8 @@
       "hw_revision": "unknown",
       "framework": "PlatformIO",
       "board": "ESP32-S3",
-      "features": [
-        "display",
-        "reader-ui"
-      ],
-      "dependencies": [
-        "freeink-sdk"
-      ],
+      "features": ["display", "reader-ui"],
+      "dependencies": ["freeink-sdk"],
       "license": "unknown",
       "license_evidence": "no license field returned by the API",
       "build_status": "not-attempted",
@@ -323,10 +278,7 @@
         "From-scratch rather than a fork",
         "Most recently active X4 Pro-specific project"
       ],
-      "pitfalls": [
-        "New; maturity unknown",
-        "Licence unknown"
-      ],
+      "pitfalls": ["New; maturity unknown", "Licence unknown"],
       "lineage": "independent",
       "decision": "SELECTED - from-scratch alternative",
       "local_path": null
@@ -346,13 +298,8 @@
       "hw_revision": "unknown",
       "framework": "Python (host tool)",
       "board": null,
-      "features": [
-        "recovery",
-        "ota"
-      ],
-      "dependencies": [
-        "esptool"
-      ],
+      "features": ["recovery", "ota"],
+      "dependencies": ["esptool"],
       "license": "MIT",
       "license_evidence": "GitHub API license field",
       "build_status": "not-attempted",
@@ -383,15 +330,8 @@
       "hw_revision": "unknown",
       "framework": "Shell + submodules",
       "board": null,
-      "features": [
-        "sd-install",
-        "dual-boot",
-        "usb-lock-workaround"
-      ],
-      "dependencies": [
-        "MicroSlate",
-        "CrossInk"
-      ],
+      "features": ["sd-install", "dual-boot", "usb-lock-workaround"],
+      "dependencies": ["MicroSlate", "CrossInk"],
       "license": "unknown",
       "license_evidence": "no license field",
       "build_status": "not-attempted",
@@ -421,23 +361,14 @@
       "hw_revision": "unknown",
       "framework": "Shell (host tool)",
       "board": null,
-      "features": [
-        "flash-backup",
-        "storage"
-      ],
-      "dependencies": [
-        "esptool"
-      ],
+      "features": ["flash-backup", "storage"],
+      "dependencies": ["esptool"],
       "license": "MIT",
       "license_evidence": "GitHub API license field",
       "build_status": "not-attempted",
       "test_env": null,
-      "strengths": [
-        "The only X4 Pro-specific flash/backup tool located"
-      ],
-      "pitfalls": [
-        "Not inspected in depth this session"
-      ],
+      "strengths": ["The only X4 Pro-specific flash/backup tool located"],
+      "pitfalls": ["Not inspected in depth this session"],
       "lineage": "independent",
       "decision": "SELECTED - backup tooling",
       "local_path": null
@@ -457,15 +388,8 @@
       "hw_revision": "unknown",
       "framework": "Arduino-ESP32",
       "board": "ESP32-S3",
-      "features": [
-        "display",
-        "touch",
-        "frontlight",
-        "reader-ui"
-      ],
-      "dependencies": [
-        "crosspoint-reader"
-      ],
+      "features": ["display", "touch", "frontlight", "reader-ui"],
+      "dependencies": ["crosspoint-reader"],
       "license": "MIT",
       "license_evidence": "GitHub API license field",
       "build_status": "not-attempted",
@@ -495,21 +419,14 @@
       "hw_revision": "unknown",
       "framework": "PlatformIO",
       "board": null,
-      "features": [
-        "display",
-        "grayscale"
-      ],
+      "features": ["display", "grayscale"],
       "dependencies": [],
       "license": "unknown",
       "license_evidence": "LICENSE present, not read",
       "build_status": "not-attempted",
       "test_env": null,
-      "strengths": [
-        "Grayscale preconditioning work"
-      ],
-      "pitfalls": [
-        "X3-focused, not X4 Pro"
-      ],
+      "strengths": ["Grayscale preconditioning work"],
+      "pitfalls": ["X3-focused, not X4 Pro"],
       "lineage": "independent",
       "decision": "CATALOGED - adjacent",
       "local_path": "scratch/eink-software/repos/community-sdk"

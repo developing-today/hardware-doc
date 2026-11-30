@@ -83,18 +83,62 @@
   },
 
   "wanted": [
-    { "shows": "pcb-front",         "priority": 1,  "settles": "Confirms the fitted BOM against a schematic whose connectivity was recovered from invisible Altium marker text by spatial adjacency - text adjacency, not electrical connectivity" },
-    { "shows": "pcb-back",          "priority": 1,  "settles": "Same" },
-    { "shows": "component-close-up","priority": 2,  "settles": "Top markings of CN4040M000157A530001 (crystal), LMD4737T261-AC02 (PDM microphone) and RS-C1415MBAR (RGB LED) - three parts with no obtainable datasheet anywhere (gaps-and-conflicts.md G6)" },
-    { "shows": "pcb-front",         "priority": 3,  "settles": "NFC sub-board, both faces - schematic sheet 1 of 2 is unpublished (G1); a photograph is the only available substitute" },
-    { "shows": "component-close-up","priority": 4,  "settles": "Stamp-LoRa-1262-mini module - could settle TCXO versus XTAL, which no datasheet anywhere establishes (G5)" },
-    { "shows": "back",              "priority": 5,  "settles": "Any regulatory label. M5Stack publishes no certification identifier for this board (G2), so the enclosure is the only possible source" },
-    { "shows": "enclosure-open",    "priority": 6,  "settles": "The three-PCB-plus-three-FPC construction, currently asserted from title blocks and connector lists and never verified" },
-    { "shows": "revision-marking",  "priority": 7,  "settles": "There is currently no way to distinguish hardware revisions in hand; only V0.6.2 is in evidence, from a schematic filename" },
-    { "shows": "other",             "priority": 8,  "settles": "Panel at 1, 2 and 4 grey levels under fixed lighting with a grey step wedge - bears on C1, the 4-grey-versus-2-grey conflict" },
-    { "shows": "other",             "priority": 9,  "settles": "Ghosting series after 1, 5, 10, 20, 50 partial refreshes, with and without the vendor's 1-in-10 full refresh" },
-    { "shows": "other",             "priority": 10, "settles": "Frontlight on and off, same scene and exposure - nothing shows what the frontlight actually does" },
-    { "shows": "front",             "priority": 11, "settles": "Basic identification. Requires either a licence grant from M5Stack or independent photography" }
+    {
+      "shows": "pcb-front",
+      "priority": 1,
+      "settles": "Confirms the fitted BOM against a schematic whose connectivity was recovered from invisible Altium marker text by spatial adjacency - text adjacency, not electrical connectivity"
+    },
+    { "shows": "pcb-back", "priority": 1, "settles": "Same" },
+    {
+      "shows": "component-close-up",
+      "priority": 2,
+      "settles": "Top markings of CN4040M000157A530001 (crystal), LMD4737T261-AC02 (PDM microphone) and RS-C1415MBAR (RGB LED) - three parts with no obtainable datasheet anywhere (gaps-and-conflicts.md G6)"
+    },
+    {
+      "shows": "pcb-front",
+      "priority": 3,
+      "settles": "NFC sub-board, both faces - schematic sheet 1 of 2 is unpublished (G1); a photograph is the only available substitute"
+    },
+    {
+      "shows": "component-close-up",
+      "priority": 4,
+      "settles": "Stamp-LoRa-1262-mini module - could settle TCXO versus XTAL, which no datasheet anywhere establishes (G5)"
+    },
+    {
+      "shows": "back",
+      "priority": 5,
+      "settles": "Any regulatory label. M5Stack publishes no certification identifier for this board (G2), so the enclosure is the only possible source"
+    },
+    {
+      "shows": "enclosure-open",
+      "priority": 6,
+      "settles": "The three-PCB-plus-three-FPC construction, currently asserted from title blocks and connector lists and never verified"
+    },
+    {
+      "shows": "revision-marking",
+      "priority": 7,
+      "settles": "There is currently no way to distinguish hardware revisions in hand; only V0.6.2 is in evidence, from a schematic filename"
+    },
+    {
+      "shows": "other",
+      "priority": 8,
+      "settles": "Panel at 1, 2 and 4 grey levels under fixed lighting with a grey step wedge - bears on C1, the 4-grey-versus-2-grey conflict"
+    },
+    {
+      "shows": "other",
+      "priority": 9,
+      "settles": "Ghosting series after 1, 5, 10, 20, 50 partial refreshes, with and without the vendor's 1-in-10 full refresh"
+    },
+    {
+      "shows": "other",
+      "priority": 10,
+      "settles": "Frontlight on and off, same scene and exposure - nothing shows what the frontlight actually does"
+    },
+    {
+      "shows": "front",
+      "priority": 11,
+      "settles": "Basic identification. Requires either a licence grant from M5Stack or independent photography"
+    }
   ],
 
   "leads_not_requiring_hardware": [

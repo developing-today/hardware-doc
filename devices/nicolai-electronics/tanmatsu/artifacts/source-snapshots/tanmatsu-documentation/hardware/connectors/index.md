@@ -14,21 +14,23 @@ external-add-on-port/index
 Hidden under the front panel a board to board connector connects the display to the main board. The display is pre-installed from the factory so normally you should not need to do anything with this connector.
 
 The connector has the following signals:
- - Three MIPI DSI differential pairs (two for data and one for clock)
- - 3.3v power for the digital logic in the display
- - a 20mA at around 24v supply rail for the backlight LEDs
 
- The output current of the power regulator for the display backlight is controlled by the coprocessor with a PWM signal. You can set the backlight brightness by writing the display backlight brightness register exposed by the coprocessor on the internal I2C bus.
+- Three MIPI DSI differential pairs (two for data and one for clock)
+- 3.3v power for the digital logic in the display
+- a 20mA at around 24v supply rail for the backlight LEDs
+
+The output current of the power regulator for the display backlight is controlled by the coprocessor with a PWM signal. You can set the backlight brightness by writing the display backlight brightness register exposed by the coprocessor on the internal I2C bus.
 
 ## Camera connector
 
 The camera connector is used to connect a CSI camera module. It is pinout-compatible with the camera connector on the Raspberry Pi Zero and 5. Note that software support is limited to a subset of Raspberry Pi compatible camera module sensor chips such as OV5647.
 
 The connector has the following signals:
- - Three MIPI CSI differential pairs (two for data and one for clock)
- - 3.3v power for the camera module
- - Enable signal (shared with the enable signal for the ESP32-C6 radio module)
- - LED control signal (shared with internal expansion port pin `E2`)
+
+- Three MIPI CSI differential pairs (two for data and one for clock)
+- 3.3v power for the camera module
+- Enable signal (shared with the enable signal for the ESP32-C6 radio module)
+- LED control signal (shared with internal expansion port pin `E2`)
 
 ## USB-C device port
 
@@ -36,9 +38,9 @@ This port is used to charge the battery, to program and debug the ESP32-P4 and E
 
 It is connected to a USB hub chip which splits the USB port into three interfaces:
 
- - ESP32-P4 FS (12Mbit) USB port 1 (by default USB serial / JTAG)
- - ESP32-C6 USB serial / JTAG port
- - The internal expansion header
+- ESP32-P4 FS (12Mbit) USB port 1 (by default USB serial / JTAG)
+- ESP32-C6 USB serial / JTAG port
+- The internal expansion header
 
 By default the ESP32-P4 exposes a USB serial/JTAG debugging peripheral via the USB-C port. This allows for flashing the ESP32-P4 even if no valid firmware is installed.
 
@@ -65,8 +67,8 @@ Accepts micro SD memory cards including modern high speed SDIO 3.0 cards.
 Allows for connecting a single cell Lithium Polymer or Lithium Ion battery cell. Using a protected cell is mandatory. Unprotected cells could potentially be drained below their lowest allowable voltage, which causes damage to the battery. Current control, over voltage protection and proper constant voltage/current charge control are is built-in into the Tanmatsu main board.
 
 ## Sensor connector
-Can be used to connect an optional sensor module.
 
+Can be used to connect an optional sensor module.
 
 ## WiFi, BLE and IEEE802.15.4 radio module
 

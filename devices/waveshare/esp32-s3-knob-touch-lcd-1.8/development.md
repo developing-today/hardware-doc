@@ -6,26 +6,26 @@ Retrieved: 2026-08-21; dual-MCU toolchain guidance added 2026-08-22; **toolchain
 
 Every version Waveshare states, in one place, from wiki revision 111069 (§3 Development Tools, §5.1 Arduino environment setup, §6.1 ESP-IDF environment setup, §8.6 Software Tools). **[SRC]** unless marked.
 
-| Component | Vendor's requirement | Where stated | Held locally |
-|---|---|---|---|
-| **Arduino IDE** | **no version specified** — "select the corresponding system and system bit to download", install defaults | §5.1.1 | link only |
-| **`esp32` by Espressif Systems** board package | **≥ 3.2.0** — "Install Offline" / "Install Online" | §5.1.2 table | — |
-| **LVGL** | **v8.4.0**, *"Install **Offline**"* — mandatory, not optional | §5.1.3 table | bundled in demo ZIP |
-| **SensorLib** | **v0.3.1**, "Install Online" or "Install Offline" | §5.1.3 table | bundled in demo ZIP |
-| **ESP-IDF** | **v5.1.4** — the only pinned IDF version anywhere on the page | §6.1.1 `{{Note}}`, via the `esp-idf/en/**v5.1.4**/esp32s3/get-started/` URL | — |
-| **Visual Studio Code** | no version specified | §6.1.1, §8.6.2 | link only |
-| **Espressif IDF VS Code plugin** | no version; "generally recommended to use Install Online" | §6.1.2 | — |
-| **Flash Download Tool** | no version at the link; the archive currently contains **3.9.11** | §8.6.3 | ✅ `artifacts/tools/flash_download_tool.zip` |
-| **FFmpeg** (MJPEG converter) | Waveshare's **"v2.1"** wrapper bundle, FFmpeg binaries dated 2024-09-14 | §8.6.4 | ✅ `artifacts/tools/mjpeg_Conversion_tool_V2.1.zip` |
-| **esptool** | no version; §7 screenshots show Python 3.11.9 / pip 24.0 | §7 | — |
-| **MicroPython** | **not offered** — the entry exists in the wikitext but is HTML-commented-out and does not render | §3.1 source | — |
-| SSCOM serial terminal | **commented out**, does not render | §8.6 source | ✅ `artifacts/tools/Sscom5.13.1.zip` |
+| Component                                      | Vendor's requirement                                                                                      | Where stated                                                                | Held locally                                        |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------- |
+| **Arduino IDE**                                | **no version specified** — "select the corresponding system and system bit to download", install defaults | §5.1.1                                                                      | link only                                           |
+| **`esp32` by Espressif Systems** board package | **≥ 3.2.0** — "Install Offline" / "Install Online"                                                        | §5.1.2 table                                                                | —                                                   |
+| **LVGL**                                       | **v8.4.0**, _"Install **Offline**"_ — mandatory, not optional                                             | §5.1.3 table                                                                | bundled in demo ZIP                                 |
+| **SensorLib**                                  | **v0.3.1**, "Install Online" or "Install Offline"                                                         | §5.1.3 table                                                                | bundled in demo ZIP                                 |
+| **ESP-IDF**                                    | **v5.1.4** — the only pinned IDF version anywhere on the page                                             | §6.1.1 `{{Note}}`, via the `esp-idf/en/**v5.1.4**/esp32s3/get-started/` URL | —                                                   |
+| **Visual Studio Code**                         | no version specified                                                                                      | §6.1.1, §8.6.2                                                              | link only                                           |
+| **Espressif IDF VS Code plugin**               | no version; "generally recommended to use Install Online"                                                 | §6.1.2                                                                      | —                                                   |
+| **Flash Download Tool**                        | no version at the link; the archive currently contains **3.9.11**                                         | §8.6.3                                                                      | ✅ `artifacts/tools/flash_download_tool.zip`        |
+| **FFmpeg** (MJPEG converter)                   | Waveshare's **"v2.1"** wrapper bundle, FFmpeg binaries dated 2024-09-14                                   | §8.6.4                                                                      | ✅ `artifacts/tools/mjpeg_Conversion_tool_V2.1.zip` |
+| **esptool**                                    | no version; §7 screenshots show Python 3.11.9 / pip 24.0                                                  | §7                                                                          | —                                                   |
+| **MicroPython**                                | **not offered** — the entry exists in the wikitext but is HTML-commented-out and does not render          | §3.1 source                                                                 | —                                                   |
+| SSCOM serial terminal                          | **commented out**, does not render                                                                        | §8.6 source                                                                 | ✅ `artifacts/tools/Sscom5.13.1.zip`                |
 
 Library files for offline installation live inside the demo archive at:
 
-~~~
+```
 ..\ESP32-S3-Knob-Touch-LCD-1.8-Demo\Arduino\libraries
-~~~
+```
 
 Full URL inventory including the tutorial pages: [wiki-resource-links.md](wiki-resource-links.md).
 
@@ -33,52 +33,52 @@ Full URL inventory including the tutorial pages: [wiki-resource-links.md](wiki-r
 
 Discrepancies found by this audit, and how they are resolved:
 
-| Issue | Finding | Resolution |
-|---|---|---|
-| **ESP-IDF 5.1.4 vs the factory ESP32 image** | The wiki pins **5.1.4** for the S3. The **ESP32-U4WDH** factory image was built with **ESP-IDF v5.4-727-g5cbd2a3877**. | **Not a conflict.** The two MCUs are independent; there is no requirement for matching IDF versions. 5.1.4 applies to the eight S3 examples only, and Waveshare ships nothing at all for the U4WDH. Stated correctly below. |
-| **"ESP-IDF 5.1.4" is never stated in prose** | It appears *only* inside a documentation URL in a `{{Note}}` box. There is no version table for ESP-IDF equivalent to the Arduino one. | Treat 5.1.4 as **the version Waveshare tested**, not a hard floor. The demo `sdkconfig` files are the authority for what actually builds. |
-| **LVGL docs link vs bundled LVGL** | The wiki links `docs.lvgl.io/**master**` (LVGL 9.x) in §8.7 and twice more in `{{Note}}` boxes, while requiring **8.4.0**. | **Vendor error.** Use <https://docs.lvgl.io/8.4/>. LVGL 9 is not API-compatible; the Library Manager will offer it and it will not build. |
-| **Arduino core ≥ 3.2.0, no upper bound** | Open-ended. | The 2.x→3.x boundary is the one that matters (different underlying IDF, large peripheral-API break). A 2.x core will not build these examples. |
-| **"Arduino IDE" version unspecified** | Only 2.x is currently distributed. | Use current 2.x. The 1.8.x legacy IDE is not a sensible target for an ESP32-S3 core ≥ 3.2.0. |
-| **Offline board package hosted on Google Drive** | §8.6.1 links a **personal Google Drive folder** for the offline Arduino-ESP32 package — unversioned, unchecksummed, third-party-controlled. | **Not retained, and not recommended.** Prefer online installation from Espressif. See [wiki-resource-links.md §8.6.1](wiki-resource-links.md). |
-| **Flash Download Tool vs the wiki's own procedure** | §8.6.3 links Espressif's Windows GUI flasher, but §7 "BIN File Flashing" walks through **command-line `esptool`**. | Prefer `esptool` — cross-platform, scriptable, and what every community project uses. The GUI is Windows-only. |
-| **Vendor MJPEG tool vs plain FFmpeg** | The "FFmpeg" download is an 82 MB Windows .NET wrapper, not FFmpeg. | Unnecessary. The wiki states the target parameters, so plain FFmpeg works on any platform — command in [factory-demo-apps.md §4](factory-demo-apps.md). |
-| **PlatformIO not mentioned** | The wiki documents only Arduino IDE and ESP-IDF. | A community PlatformIO board definition exists (`boards/waveshare_knob_18.json` in `IngoDuesentrieb/esp32-s3-knob-hardware-explorer`, MIT). Several projects use PlatformIO successfully. See [examples/catalog.md](examples/catalog.md). |
-| **SquareLine Studio has no board profile** | FAQ 11 links only a generic Waveshare tutorial. | Create a 360×360, LVGL **8.x** project. A complete working SquareLine project ships in `joshuacant/BlueKnob` (Apache-2.0, retained locally). |
+| Issue                                               | Finding                                                                                                                                     | Resolution                                                                                                                                                                                                                                |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ESP-IDF 5.1.4 vs the factory ESP32 image**        | The wiki pins **5.1.4** for the S3. The **ESP32-U4WDH** factory image was built with **ESP-IDF v5.4-727-g5cbd2a3877**.                      | **Not a conflict.** The two MCUs are independent; there is no requirement for matching IDF versions. 5.1.4 applies to the eight S3 examples only, and Waveshare ships nothing at all for the U4WDH. Stated correctly below.               |
+| **"ESP-IDF 5.1.4" is never stated in prose**        | It appears _only_ inside a documentation URL in a `{{Note}}` box. There is no version table for ESP-IDF equivalent to the Arduino one.      | Treat 5.1.4 as **the version Waveshare tested**, not a hard floor. The demo `sdkconfig` files are the authority for what actually builds.                                                                                                 |
+| **LVGL docs link vs bundled LVGL**                  | The wiki links `docs.lvgl.io/**master**` (LVGL 9.x) in §8.7 and twice more in `{{Note}}` boxes, while requiring **8.4.0**.                  | **Vendor error.** Use <https://docs.lvgl.io/8.4/>. LVGL 9 is not API-compatible; the Library Manager will offer it and it will not build.                                                                                                 |
+| **Arduino core ≥ 3.2.0, no upper bound**            | Open-ended.                                                                                                                                 | The 2.x→3.x boundary is the one that matters (different underlying IDF, large peripheral-API break). A 2.x core will not build these examples.                                                                                            |
+| **"Arduino IDE" version unspecified**               | Only 2.x is currently distributed.                                                                                                          | Use current 2.x. The 1.8.x legacy IDE is not a sensible target for an ESP32-S3 core ≥ 3.2.0.                                                                                                                                              |
+| **Offline board package hosted on Google Drive**    | §8.6.1 links a **personal Google Drive folder** for the offline Arduino-ESP32 package — unversioned, unchecksummed, third-party-controlled. | **Not retained, and not recommended.** Prefer online installation from Espressif. See [wiki-resource-links.md §8.6.1](wiki-resource-links.md).                                                                                            |
+| **Flash Download Tool vs the wiki's own procedure** | §8.6.3 links Espressif's Windows GUI flasher, but §7 "BIN File Flashing" walks through **command-line `esptool`**.                          | Prefer `esptool` — cross-platform, scriptable, and what every community project uses. The GUI is Windows-only.                                                                                                                            |
+| **Vendor MJPEG tool vs plain FFmpeg**               | The "FFmpeg" download is an 82 MB Windows .NET wrapper, not FFmpeg.                                                                         | Unnecessary. The wiki states the target parameters, so plain FFmpeg works on any platform — command in [factory-demo-apps.md §4](factory-demo-apps.md).                                                                                   |
+| **PlatformIO not mentioned**                        | The wiki documents only Arduino IDE and ESP-IDF.                                                                                            | A community PlatformIO board definition exists (`boards/waveshare_knob_18.json` in `IngoDuesentrieb/esp32-s3-knob-hardware-explorer`, MIT). Several projects use PlatformIO successfully. See [examples/catalog.md](examples/catalog.md). |
+| **SquareLine Studio has no board profile**          | FAQ 11 links only a generic Waveshare tutorial.                                                                                             | Create a 360×360, LVGL **8.x** project. A complete working SquareLine project ships in `joshuacant/BlueKnob` (Apache-2.0, retained locally).                                                                                              |
 
 ### Arduino IDE Tools settings
 
 The wiki shows these only as a screenshot (`ESP32-S3-LCD-1.3-1013.png`) and its FAQ says merely "check if Arduino IDE → Tools is correctly configured". The settings that matter, corroborated against community projects:
 
-| Setting | Value |
-|---|---|
-| Board | **ESP32S3 Dev Module** — *not* "ESP32 Dev Module", which is the other chip |
-| Flash Size | 16 MB (128 Mb) |
-| PSRAM | **OPI PSRAM** — omitting this is the classic cause of LVGL allocation failures |
-| Flash Mode | QIO 80 MHz |
-| USB CDC On Boot | Enabled, if using the S3's native USB for the serial monitor |
-| Upload Speed | 921600 |
-| Partition Scheme | one with ≥ 4 MB app for large sketches |
+| Setting          | Value                                                                          |
+| ---------------- | ------------------------------------------------------------------------------ |
+| Board            | **ESP32S3 Dev Module** — _not_ "ESP32 Dev Module", which is the other chip     |
+| Flash Size       | 16 MB (128 Mb)                                                                 |
+| PSRAM            | **OPI PSRAM** — omitting this is the classic cause of LVGL allocation failures |
+| Flash Mode       | QIO 80 MHz                                                                     |
+| USB CDC On Boot  | Enabled, if using the S3's native USB for the serial monitor                   |
+| Upload Speed     | 921600                                                                         |
+| Partition Scheme | one with ≥ 4 MB app for large sketches                                         |
 
 ## Two MCUs, two toolchain targets
 
 Before anything else: this board has **two independent MCUs** and you must know which one you are targeting. See [dual-MCU architecture](README.md#dual-mcu-architecture).
 
-| | ESP32-S3R8 (`U2`) | [ESP32-U4WDH](../../../components/espressif/esp32-u4wdh/README.md) (`U14`) |
-|---|---|---|
-| ESP-IDF target | `esp32s3` | **`esp32`** |
-| Arduino board selection | ESP32S3 Dev Module | **ESP32 Dev Module** |
-| `esptool --chip` | `esp32s3` | **`esp32`** |
-| USB path | S3 **native USB** (GPIO19/20) | external **UART bridge `U10`** |
-| USB-C plug orientation | one way | **the other way** |
-| Owns | LCD, touch, SD, mic, haptics, knob 1, Wi-Fi, BLE 5, CH445P mux select | Bluetooth **Classic**, BLE 4.2, knob 2, I2S to DAC, DAC mute |
-| Official examples exist? | Yes, eight | **No — none** |
+|                          | ESP32-S3R8 (`U2`)                                                     | [ESP32-U4WDH](../../../components/espressif/esp32-u4wdh/README.md) (`U14`) |
+| ------------------------ | --------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| ESP-IDF target           | `esp32s3`                                                             | **`esp32`**                                                                |
+| Arduino board selection  | ESP32S3 Dev Module                                                    | **ESP32 Dev Module**                                                       |
+| `esptool --chip`         | `esp32s3`                                                             | **`esp32`**                                                                |
+| USB path                 | S3 **native USB** (GPIO19/20)                                         | external **UART bridge `U10`**                                             |
+| USB-C plug orientation   | one way                                                               | **the other way**                                                          |
+| Owns                     | LCD, touch, SD, mic, haptics, knob 1, Wi-Fi, BLE 5, CH445P mux select | Bluetooth **Classic**, BLE 4.2, knob 2, I2S to DAC, DAC mute               |
+| Official examples exist? | Yes, eight                                                            | **No — none**                                                              |
 
 **Always confirm the target before flashing:**
 
-~~~sh
+```sh
 esptool --port PORT chip_id
-~~~
+```
 
 If it names the wrong chip, or no port appears at all, **unplug, rotate the USB-C plug 180°, and reconnect.** Plug orientation selects the MCU. This is the single most common problem people hit with this board.
 
@@ -100,36 +100,36 @@ Official setup guidance references **ESP-IDF 5.1.4**. Install that release and t
 
 **Waveshare ships no example, no BSP and no documentation for this chip.** The demo archive contains nothing that builds for `esp32` — verified 2026-08-22 by searching the entire Arduino and ESP-IDF trees. You start from Espressif's own examples.
 
-~~~sh
+```sh
 idf.py set-target esp32
 idf.py menuconfig      # enable Bluedroid + Classic Bluetooth
 idf.py build
 idf.py -p PORT flash monitor
-~~~
+```
 
 The factory image for this chip was built with **ESP-IDF v5.4-727-g5cbd2a3877** (project `TAIJI_KNOB_32`, 2025-04-18). That is a later IDF than the 5.1.4 Waveshare documents for the S3 side; the two MCUs are independent, so there is no requirement to use matching IDF versions.
 
 Useful starting points in the ESP-IDF tree:
 
-| Example | Maps onto |
-|---|---|
-| `examples/bluetooth/bluedroid/classic_bt/a2dp_sink` | Board as a Bluetooth speaker, closest to the factory behaviour |
-| `examples/bluetooth/bluedroid/classic_bt/a2dp_source` | Board streaming audio out |
-| `examples/bluetooth/bluedroid/classic_bt/bt_spp_acceptor` | Bluetooth serial |
-| `examples/bluetooth/esp_hid_device` | Media-key / HID remote behaviour |
-| `examples/peripherals/i2s/i2s_basic/i2s_std` | I2S output to the PCM5100A |
+| Example                                                   | Maps onto                                                      |
+| --------------------------------------------------------- | -------------------------------------------------------------- |
+| `examples/bluetooth/bluedroid/classic_bt/a2dp_sink`       | Board as a Bluetooth speaker, closest to the factory behaviour |
+| `examples/bluetooth/bluedroid/classic_bt/a2dp_source`     | Board streaming audio out                                      |
+| `examples/bluetooth/bluedroid/classic_bt/bt_spp_acceptor` | Bluetooth serial                                               |
+| `examples/bluetooth/esp_hid_device`                       | Media-key / HID remote behaviour                               |
+| `examples/peripherals/i2s/i2s_basic/i2s_std`              | I2S output to the PCM5100A                                     |
 
 Board pin configuration for this chip (full table in [pinouts and buses](pinouts-and-buses.md)):
 
-| Function | GPIO |
-|---|---:|
-| I2S BCLK | 25 |
-| I2S WS/LRCK | 27 |
-| I2S DOUT | 26 |
-| I2S MCLK | **none — disable it** |
-| PCM5100A `XSMT` mute | 32 (**high = un-muted**) |
-| Knob 2 A / B | 19 / 22 (active low, 10 k pull-ups) |
-| Inter-MCU UART1 TX / RX | 23 / 18 |
+| Function                |                                GPIO |
+| ----------------------- | ----------------------------------: |
+| I2S BCLK                |                                  25 |
+| I2S WS/LRCK             |                                  27 |
+| I2S DOUT                |                                  26 |
+| I2S MCLK                |               **none — disable it** |
+| PCM5100A `XSMT` mute    |            32 (**high = un-muted**) |
+| Knob 2 A / B            | 19 / 22 (active low, 10 k pull-ups) |
+| Inter-MCU UART1 TX / RX |                             23 / 18 |
 
 **Two things to do before writing real code:**
 
@@ -150,16 +150,16 @@ A full walkthrough of Bluetooth Classic development on this chip, including menu
 
 ## Official examples (ESP32-S3 only)
 
-| Example | Purpose | Key interfaces |
-|---|---|---|
-| 01_ADC_Test | Read system/battery-divider voltage | S3 ADC1 channel 0 / GPIO1 |
-| 02_SD_Card | Mount/read/write FAT card | 4-bit SDMMC GPIO2-6,42 |
-| 03_DRV2605_Test | Cycle haptic waveform effects | I2C GPIO11/12, address 0x5A, SensorLib |
-| 04_Encoder_Test | Count knob direction/events | S3 GPIO8/7 — **knob 1 only**; knob 2 is on the other MCU |
-| 05_WIFI_AP | Run Wi-Fi access point | ESP32-S3 radio |
-| 06_WIFI_STA | Join Wi-Fi network | ESP32-S3 radio |
-| 07_Audio_Test | PDM microphone to I2S DAC loop/playback | GPIO45/46 PDM; GPIO39/40/41 I2S; external output device. **Depends on the DAC being un-muted by the other MCU** — see [gaps and conflicts](gaps-and-conflicts.md) |
-| 08_LVGL_Test | Display/touch GUI and optional backlight test | QSPI LCD, CST816 I2C, LVGL 8.4.0 |
+| Example         | Purpose                                       | Key interfaces                                                                                                                                                    |
+| --------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01_ADC_Test     | Read system/battery-divider voltage           | S3 ADC1 channel 0 / GPIO1                                                                                                                                         |
+| 02_SD_Card      | Mount/read/write FAT card                     | 4-bit SDMMC GPIO2-6,42                                                                                                                                            |
+| 03_DRV2605_Test | Cycle haptic waveform effects                 | I2C GPIO11/12, address 0x5A, SensorLib                                                                                                                            |
+| 04_Encoder_Test | Count knob direction/events                   | S3 GPIO8/7 — **knob 1 only**; knob 2 is on the other MCU                                                                                                          |
+| 05_WIFI_AP      | Run Wi-Fi access point                        | ESP32-S3 radio                                                                                                                                                    |
+| 06_WIFI_STA     | Join Wi-Fi network                            | ESP32-S3 radio                                                                                                                                                    |
+| 07_Audio_Test   | PDM microphone to I2S DAC loop/playback       | GPIO45/46 PDM; GPIO39/40/41 I2S; external output device. **Depends on the DAC being un-muted by the other MCU** — see [gaps and conflicts](gaps-and-conflicts.md) |
+| 08_LVGL_Test    | Display/touch GUI and optional backlight test | QSPI LCD, CST816 I2C, LVGL 8.4.0                                                                                                                                  |
 
 **There is no Bluetooth Classic example, no Bluetooth-audio example and no inter-MCU UART example anywhere in the archive.**
 
@@ -171,7 +171,7 @@ Both Arduino and ESP-IDF trees are retained completely. The archive includes muc
 
 > Full treatment: [Dual-MCU architecture §2](dual-mcu-architecture.md#2-the-inter-mcu-link-a-two-wire-uart) — bandwidth arithmetic, flow-control consequences, protocol reconstruction with explicit unknowns, and a working `uart_param_config` skeleton for both ends.
 
-If your project needs the two MCUs to talk, note that **the factory protocol is undocumented and no example uses the link**. The physical layer is two wires (S3 GPIO38 → ESP32 GPIO18, ESP32 GPIO23 → S3 GPIO48, both sides on UART1), cross-connected so the link is **full duplex** — but with **no RTS/CTS wires**, so flow control must be implemented in software. **The configured baud rate is unknown**: every baud literal in the demo tree is a *console* baud in an `sdkconfig`, and the value is not recoverable from firmware strings. What is known about the stock framing — reconstructed from log strings in both factory binaries — is in [section 6 of the ESP32-U4WDH component page](../../../components/espressif/esp32-u4wdh/README.md#6-the-inter-mcu-uart-link) and [Dual-MCU architecture §2.4](dual-mcu-architecture.md#24-the-protocol--what-is-known-and-what-is-not).
+If your project needs the two MCUs to talk, note that **the factory protocol is undocumented and no example uses the link**. The physical layer is two wires (S3 GPIO38 → ESP32 GPIO18, ESP32 GPIO23 → S3 GPIO48, both sides on UART1), cross-connected so the link is **full duplex** — but with **no RTS/CTS wires**, so flow control must be implemented in software. **The configured baud rate is unknown**: every baud literal in the demo tree is a _console_ baud in an `sdkconfig`, and the value is not recoverable from firmware strings. What is known about the stock framing — reconstructed from log strings in both factory binaries — is in [section 6 of the ESP32-U4WDH component page](../../../components/espressif/esp32-u4wdh/README.md#6-the-inter-mcu-uart-link) and [Dual-MCU architecture §2.4](dual-mcu-architecture.md#24-the-protocol--what-is-known-and-what-is-not).
 
 Sizing rule of thumb: at 8N1, `bytes/sec = baud/10`. Even at the ESP32's 5 Mbaud silicon ceiling that is 500 kB/s — ample for metadata and album-art JPEGs, **arithmetically impossible for video or uncompressed audio**. This is a control channel, not a data bus.
 

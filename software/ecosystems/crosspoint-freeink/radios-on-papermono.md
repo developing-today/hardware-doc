@@ -16,33 +16,33 @@ exactly this for ESP-NOW** — so there is a working precedent in the ecosystem 
 bypassing the capability system entirely.
 
 The SDK abstraction is a convenience layer, not a gatekeeper. That is the
-opposite of the *plugin* boundary, which is enforced at link time.
+opposite of the _plugin_ boundary, which is enforced at link time.
 
-| Layer | Can it reach a bus? | Enforcement |
-|---|---|---|
-| **Plugin** (native ELF, `mekhontsev`) | **No** | Hard. 81-symbol allow-list; **the link fails** |
-| **Plugin** (upstream JS) | **No** | Absolute — no MCU-side execution at all |
-| **Firmware source** (any fork) | **Yes** | None. `#include <Wire.h>` and go |
+| Layer                                 | Can it reach a bus? | Enforcement                                    |
+| ------------------------------------- | ------------------- | ---------------------------------------------- |
+| **Plugin** (native ELF, `mekhontsev`) | **No**              | Hard. 81-symbol allow-list; **the link fails** |
+| **Plugin** (upstream JS)              | **No**              | Absolute — no MCU-side execution at all        |
+| **Firmware source** (any fork)        | **Yes**             | None. `#include <Wire.h>` and go               |
 
 ## 1. Does CrossInk look receptive to radio work?
 
 **Its stated scope says no. Its shipped code says it already did it.**
 
-`README.md`: *"a **personal fork** … with a focus on **improved fonts and minimal
-reading stats**"*, and *"keeping the underlying system stable while layering in a
-few 'nice-to-have' features."*
+`README.md`: _"a **personal fork** … with a focus on **improved fonts and minimal
+reading stats**"_, and _"keeping the underlying system stable while layering in a
+few 'nice-to-have' features."_
 
 `SCOPE.md` inherits upstream's anti-kitchen-sink mission verbatim and adds:
-*"If you have a major feature request, it should first be directed at the main
-project since this is a downstream project that consumes their updates."*
+_"If you have a major feature request, it should first be directed at the main
+project since this is a downstream project that consumes their updates."_
 
 **But it has already shipped two radio features**, and they are the key evidence
 for this whole assessment:
 
-| File | What it does |
-|---|---|
+| File                                                       | What it does                                      |
+| ---------------------------------------------------------- | ------------------------------------------------- |
 | `src/activities/reader/NearbyBookPositionSyncActivity.cpp` | ESP-NOW reading-position sync between two readers |
-| `src/activities/network/NearbyStatsSyncActivity.cpp` | ESP-NOW stats transfer |
+| `src/activities/network/NearbyStatsSyncActivity.cpp`       | ESP-NOW stats transfer                            |
 
 These `#include <esp_now.h>` and call `esp_now_init()`,
 `esp_now_register_recv_cb()`, `esp_now_send()`, `esp_wifi_set_ps()` **straight
@@ -65,13 +65,13 @@ init, and inline I²C read/write helpers, all PaperMono-aware.
 
 `M5Pm1.h` even handles the board difference correctly:
 
-> *"PaperColor: SDA3/SCL2. Paper Mono: SDA47/SCL48 … its GPIO2/3 are KEY1/KEY2,
+> _"PaperColor: SDA3/SCL2. Paper Mono: SDA47/SCL48 … its GPIO2/3 are KEY1/KEY2,
 > so the PaperColor default there would put Wire on button pins and kill the
-> whole bus."*
+> whole bus."_
 
 ### What is missing is only the pin constants
 
-`M5Ioe1.h` defines named masks for exactly the pins the *reader* needs:
+`M5Ioe1.h` defines named masks for exactly the pins the _reader_ needs:
 
 ```
 PIN_TF_DETECT (IO1) · PIN_EPD_POWER (IO3) · PIN_EPD_RESET (IO5)
@@ -81,12 +81,12 @@ PIN_MIC_POWER (IO12) · PIN_TOUCH_POWER (IO13) · PIN_SD_POWER (IO14)
 
 **Absent — and they are precisely the radio pins:**
 
-| Pin | Net | Function | In SDK? |
-|---|---|---|---|
-| IO2 | `PYB_LoRa_ANT_SW` | LoRa antenna switch | **no** |
-| IO4 | `PYB_NFC_EN` | **NFC power enable** | **no** |
-| IO10 | `PYB_LoRa_RST` | **LoRa reset** | **no** |
-| IO11 | `PYB_CHG_IIC` | charger I²C gate | no |
+| Pin  | Net               | Function             | In SDK? |
+| ---- | ----------------- | -------------------- | ------- |
+| IO2  | `PYB_LoRa_ANT_SW` | LoRa antenna switch  | **no**  |
+| IO4  | `PYB_NFC_EN`      | **NFC power enable** | **no**  |
+| IO10 | `PYB_LoRa_RST`    | **LoRa reset**       | **no**  |
+| IO11 | `PYB_CHG_IIC`     | charger I²C gate     | no      |
 
 Similarly `M5Pm1.h` names only **`GPIO0`** (EPD_EN). The PaperMono's **`G2` =
 `PYG2_LoRa_EN`**, which enables the `3V3_L2_LoRa` rail through an SSP7615 LDO, has
@@ -107,7 +107,7 @@ constexpr uint8_t GPIO2 = 1 << 2;               // PYG2_LoRa_EN -> 3V3_L2_LoRa
 ```
 
 **Verify the bit positions against the schematic before use** — the masks above
-are derived from the device record's pin table (IO*n* → bit *n−1*, matching the
+are derived from the device record's pin table (IO*n* → bit _n−1_, matching the
 existing entries), not read from a datasheet. `inferred`.
 
 ## 3. Talking to the radios
@@ -167,15 +167,15 @@ with touch responsiveness and RTC reads. See
 
 ## 4. Prototype now, upstream later — and they are different jobs
 
-| | Prototype (fork) | Upstreamable (SDK) |
-|---|---|---|
-| Pin constants | hardcode in the Activity | `M5Ioe1.h` / `M5Pm1.h` additions |
-| Rail control | call the inline helpers directly | same, via named constants |
-| Driver | RadioLib in `src/activities/` | a `LoRaManager` peer to `Rtc`/`Imu` |
-| Capability gating | none | `FREEINK_CAP_LORA`, `FREEINK_CAP_NFC` |
-| Board profile | untouched | new radio struct fields |
-| Other boards | ignored | LilyGO T5S3 already has LoRa pins defined |
-| Effort | **days** | **weeks**, plus review |
+|                   | Prototype (fork)                 | Upstreamable (SDK)                        |
+| ----------------- | -------------------------------- | ----------------------------------------- |
+| Pin constants     | hardcode in the Activity         | `M5Ioe1.h` / `M5Pm1.h` additions          |
+| Rail control      | call the inline helpers directly | same, via named constants                 |
+| Driver            | RadioLib in `src/activities/`    | a `LoRaManager` peer to `Rtc`/`Imu`       |
+| Capability gating | none                             | `FREEINK_CAP_LORA`, `FREEINK_CAP_NFC`     |
+| Board profile     | untouched                        | new radio struct fields                   |
+| Other boards      | ignored                          | LilyGO T5S3 already has LoRa pins defined |
+| Effort            | **days**                         | **weeks**, plus review                    |
 
 **Start with the prototype.** It answers the question that actually matters — does
 the hardware work, are the rails right, does the antenna switch behave — without
@@ -191,9 +191,8 @@ LoRa board exists to justify a real abstraction — that is the argument for
 
 **Upstream CrossPoint, not CrossInk.** It already has `[env:papermono]` and pins
 the SDK commit containing PaperMono support. CrossInk would cost a **136-commit
-SDK bump** *plus* a **294-commit merge into 224 modified `lib/` files**, for no
+SDK bump** _plus_ a **294-commit merge into 224 modified `lib/` files**, for no
 benefit — see [the fork network](fork-network.md).
-
 
 ## Update 2026-09-07 — NFC is now demonstrated on this board
 

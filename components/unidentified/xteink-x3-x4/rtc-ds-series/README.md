@@ -8,11 +8,11 @@
 
 ## The conflict
 
-| Source | Class | Claim |
-|---|---|---|
-| FreeInk SDK `BoardConfig.h:915` | firmware driven in production | **`RtcType::Ds3231`** |
-| [Imgur X3 teardown](../../../../devices/xteink/x3/media.md), image 13 | firsthand photograph of the marking | **"DS1307 RTC"** |
-| [`sunwoods/Xteink-X3`](https://github.com/sunwoods/Xteink-X3) BOM | firsthand teardown, Chinese | **"DS系列RTC时钟芯片"** — *DS-series*, **deliberately not narrowed** |
+| Source                                                                | Class                               | Claim                                                                |
+| --------------------------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------- |
+| FreeInk SDK `BoardConfig.h:915`                                       | firmware driven in production       | **`RtcType::Ds3231`**                                                |
+| [Imgur X3 teardown](../../../../devices/xteink/x3/media.md), image 13 | firsthand photograph of the marking | **"DS1307 RTC"**                                                     |
+| [`sunwoods/Xteink-X3`](https://github.com/sunwoods/Xteink-X3) BOM     | firsthand teardown, Chinese         | **"DS系列RTC时钟芯片"** — _DS-series_, **deliberately not narrowed** |
 
 **All three are consistent with I²C address 0x68**, which the DS1307 and the
 DS3231 both use. The address does not discriminate.
@@ -21,7 +21,7 @@ DS3231 both use. The address does not discriminate.
 
 `XteinkDetect` probes the RTC by reading `DS3231_SEC_REG = 0x00` — the **seconds
 register, which is byte-identical on both parts**. So the code that appears to
-confirm a DS3231 confirms only *"something with a DS-family register 0"*.
+confirm a DS3231 confirms only _"something with a DS-family register 0"_.
 
 The SDK's `Ds3231` label may itself be an unfalsified assumption. A working
 driver is **not** proof of part identity when the two candidates share the
@@ -29,16 +29,16 @@ registers the driver touches.
 
 ## Why it matters
 
-| | DS1307 | DS3231 |
-|---|---|---|
-| Timekeeping registers `0x00`–`0x06` | same layout | same |
-| Oscillator | external 32.768 kHz crystal, **uncompensated** | **integrated TCXO**, ±2 ppm |
-| Temperature registers | **none** | `0x11` / `0x12` |
-| Alarms | none | two |
-| Nominal supply | 5 V part | 2.3–5.5 V |
+|                                     | DS1307                                         | DS3231                      |
+| ----------------------------------- | ---------------------------------------------- | --------------------------- |
+| Timekeeping registers `0x00`–`0x06` | same layout                                    | same                        |
+| Oscillator                          | external 32.768 kHz crystal, **uncompensated** | **integrated TCXO**, ±2 ppm |
+| Temperature registers               | **none**                                       | `0x11` / `0x12`             |
+| Alarms                              | none                                           | two                         |
+| Nominal supply                      | 5 V part                                       | 2.3–5.5 V                   |
 
 Drift is user-visible on a device that displays a clock — and the X3's launch
-announcement explicitly advertises *"Time display and battery percentage"*.
+announcement explicitly advertises _"Time display and battery percentage"_.
 A 5 V-nominal part on a 3.3 V board would also be an unusual design choice worth
 knowing about.
 
@@ -60,8 +60,8 @@ the image. **That has not been done.**
 
 ## Filed under `unidentified/` deliberately
 
-Per the research method: *"Do not assign a guessed part number. Create an
-unidentified/generic record and explain what evidence would resolve it."*
+Per the research method: _"Do not assign a guessed part number. Create an
+unidentified/generic record and explain what evidence would resolve it."_
 Filing this under `maxim/ds3231` or `maxim/ds1307` would launder a conflict into
 a fact.
 

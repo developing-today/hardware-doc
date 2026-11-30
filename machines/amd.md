@@ -4,6 +4,7 @@
 - Machine-readable record: `amd.json` (schema: `inventory-record.schema.json`)
 
 ## System
+
 - Vendor: Framework
 - Product: Laptop 13 (AMD Ryzen 7040Series) (A7)
 - Board: Framework FRANMDCP07 (A7)
@@ -11,21 +12,27 @@
 - Serial: unknown — see JSON record
 
 ## CPU
-- AMD Ryzen 7 7840U w/ Radeon  780M Graphics — 8 cores / 16 threads
+
+- AMD Ryzen 7 7840U w/ Radeon 780M Graphics — 8 cores / 16 threads
 
 ## Memory
+
 - Total: 132752572416 bytes (slots/ECC detail: see JSON record unknowns if absent)
 
 ## Drives
+
 - /dev/nvme0n1: Samsung SSD 990 PRO 4TB (4000787030016 bytes, nvme), serial S7KGNU0X603846F
 
 ## Network
+
 - wlp1s0: MEDIATEK Corp. MT7922 802.11ax PCI Express Wireless Network Adapter (wireless), MAC 44:fa:66:08:b6:5d
 
 ## GPU
+
 - Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 (rev c4)
 
 ## Unknowns (unreadable on this run)
+
 - `nics[wlp1s0].speed_mbps` — link speed not exposed via sysfs for this interface (wireless or driver does not report it)
 - `gpus[].integrated` — integration (discrete vs APU/iGPU) is not reported by lspci; confirm manually if it matters
 - `system.serial_number` — /sys/class/dmi/id/product_serial is not readable by an unprivileged user on this machine

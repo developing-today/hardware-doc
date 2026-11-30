@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t-dongle-s3/artifacts/certification/2ASYE-T-DONGLE-S3-atn-test-report.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-dongle-s3/artifacts/certification/2ASYE-T-DONGLE-S3-atn-test-report.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 1,762,022 B (1.68 MiB) |
-| SHA-256 | `36babccf0bc6ff3b44f038a6b7ac85abcaca84b23ae0a9d6fe9a7c87abea9a2f` |
-| FCC ID | **`2ASYE-T-DONGLE-S3`** |
-| Exhibit type | **Test Report** |
-| Exhibit title, as filed | ATN Test Report |
-| FCC document id | 6952910 |
-| Upstream publication date | 2023-11-30 |
-| Grant date | 2023-11-30 |
-| Equipment class | T-Dongle-S3, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN) |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t-dongle-s3/artifacts/certification/2ASYE-T-DONGLE-S3-atn-test-report.pdf`                                                                               |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-dongle-s3/artifacts/certification/2ASYE-T-DONGLE-S3-atn-test-report.pdf`                                          |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 1,762,022 B (1.68 MiB)                                                                                                                                                   |
+| SHA-256                   | `36babccf0bc6ff3b44f038a6b7ac85abcaca84b23ae0a9d6fe9a7c87abea9a2f`                                                                                                       |
+| FCC ID                    | **`2ASYE-T-DONGLE-S3`**                                                                                                                                                  |
+| Exhibit type              | **Test Report**                                                                                                                                                          |
+| Exhibit title, as filed   | ATN Test Report                                                                                                                                                          |
+| FCC document id           | 6952910                                                                                                                                                                  |
+| Upstream publication date | 2023-11-30                                                                                                                                                               |
+| Grant date                | 2023-11-30                                                                                                                                                               |
+| Equipment class           | T-Dongle-S3, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN)                                                                                                                              |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

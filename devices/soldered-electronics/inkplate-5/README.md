@@ -1,6 +1,6 @@
 # Soldered Electronics — Inkplate 5 and Inkplate 5 Gen 2
 
-> 5.2" Wi-Fi/BLE e-paper development boards with an ESP32-WROVER, from **Soldered Electronics** (Osijek, Croatia — formerly *e-radionica*).
+> 5.2" Wi-Fi/BLE e-paper development boards with an ESP32-WROVER, from **Soldered Electronics** (Osijek, Croatia — formerly _e-radionica_).
 > Research snapshot **2026-08-24**. Design data: **TAPR Open Hardware License** — redistribution permitted.
 
 ---
@@ -9,20 +9,20 @@
 
 This is the headline result of comparing the two official KiCad BOMs, and it is not clearly stated on either product page.
 
-| | **Inkplate 5** | **Inkplate 5 Gen 2** |
-|---|---|---|
-| Hardware design rev | **V1.2.0** | **V1.1.0** |
-| E-paper panel | **`ED052TC2`** *(no component record — see [gaps §6](gaps-and-conflicts.md#6-no-e-ink-panel-datasheet))* | **[`ED052TC4`](../../../components/e-ink/ed052tc4/README.md)** |
-| **Resolution** | **960 × 540** | **1280 × 720** |
-| Diagonal | 5.2" | 5.2" |
-| Processor | [ESP32-WROVER](../../../components/espressif/esp32-wrover/README.md) | [ESP32-WROVER](../../../components/espressif/esp32-wrover/README.md) |
-| EPD PMIC | [TPS65186RGZ](../../../components/texas-instruments/tps65186/README.md) | [TPS65186RGZ](../../../components/texas-instruments/tps65186/README.md) |
-| I/O expander | [PCAL6416AHF](../../../components/nxp/pcal6416a/README.md) | [PCAL6416AHF](../../../components/nxp/pcal6416a/README.md) |
-| RTC | [PCF85063A](../../../components/nxp/pcf85063a/README.md) | [PCF85063A](../../../components/nxp/pcf85063a/README.md) |
-| USB-UART | [CH340C](../../../components/wch/ch340c/README.md) | [CH340C](../../../components/wch/ch340c/README.md) |
-| Charger | MCP73831T *(no component record)* | MCP73831T *(no component record)* |
-| Arduino board define | `ARDUINO_INKPLATE5` | `ARDUINO_INKPLATE5V2` |
-| Hardware repo | `Soldered-Inkplate-5-hardware-design` | `Soldered-Inkplate-5-Gen2-hardware-design` |
+|                      | **Inkplate 5**                                                                                           | **Inkplate 5 Gen 2**                                                    |
+| -------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Hardware design rev  | **V1.2.0**                                                                                               | **V1.1.0**                                                              |
+| E-paper panel        | **`ED052TC2`** _(no component record — see [gaps §6](gaps-and-conflicts.md#6-no-e-ink-panel-datasheet))_ | **[`ED052TC4`](../../../components/e-ink/ed052tc4/README.md)**          |
+| **Resolution**       | **960 × 540**                                                                                            | **1280 × 720**                                                          |
+| Diagonal             | 5.2"                                                                                                     | 5.2"                                                                    |
+| Processor            | [ESP32-WROVER](../../../components/espressif/esp32-wrover/README.md)                                     | [ESP32-WROVER](../../../components/espressif/esp32-wrover/README.md)    |
+| EPD PMIC             | [TPS65186RGZ](../../../components/texas-instruments/tps65186/README.md)                                  | [TPS65186RGZ](../../../components/texas-instruments/tps65186/README.md) |
+| I/O expander         | [PCAL6416AHF](../../../components/nxp/pcal6416a/README.md)                                               | [PCAL6416AHF](../../../components/nxp/pcal6416a/README.md)              |
+| RTC                  | [PCF85063A](../../../components/nxp/pcf85063a/README.md)                                                 | [PCF85063A](../../../components/nxp/pcf85063a/README.md)                |
+| USB-UART             | [CH340C](../../../components/wch/ch340c/README.md)                                                       | [CH340C](../../../components/wch/ch340c/README.md)                      |
+| Charger              | MCP73831T _(no component record)_                                                                        | MCP73831T _(no component record)_                                       |
+| Arduino board define | `ARDUINO_INKPLATE5`                                                                                      | `ARDUINO_INKPLATE5V2`                                                   |
+| Hardware repo        | `Soldered-Inkplate-5-hardware-design`                                                                    | `Soldered-Inkplate-5-Gen2-hardware-design`                              |
 
 **Everything else is the same silicon.** Same module, same power architecture, same expander, same RTC, same bridge. Gen 2 is a panel upgrade — a 78 % pixel increase (518,400 → 921,600 px) at the same physical size, so ~1.78× the pixel density.
 
@@ -46,33 +46,33 @@ Note the library calls it **`Inkplate5V2`** while the store and repository call 
 
 Parsed from Soldered's own `OUTPUTS/V1.2.0/Soldered Inkplate 5 BOM.csv`.
 
-| Ref | Part | Function |
-|---|---|---|
-| **U10** *(U11 on Gen 2)* | **[ESP32-WROVER](../../../components/espressif/esp32-wrover/README.md)** | Dual-core ESP32 module with PSRAM. PSRAM is essential — a 1280×720 framebuffer does not fit in internal RAM |
-| **U11** *(U9 on Gen 2)* | **`ED052TC2`** / **[`ED052TC4`](../../../components/e-ink/ed052tc4/README.md)** | E Ink panel. Only the Gen 2's `ED052TC4` has a component record; **no record exists for the `ED052TC2`**, and no manufacturer datasheet exists for either — [gaps §6](gaps-and-conflicts.md#6-no-e-ink-panel-datasheet) |
-| **U1** | **[TPS65186RGZ](../../../components/texas-instruments/tps65186/README.md)** (VQFN-49) | E-paper PMIC — generates the ±15 V / ±22 V and VCOM rails |
-| **U9** *(U10 on Gen 2)* | **[PCAL6416AHF](../../../components/nxp/pcal6416a/README.md)** | 16-bit I²C GPIO expander @ **0x20** — carries the EPD control lines and SD power |
-| **U7** | **[PCF85063A](../../../components/nxp/pcf85063a/README.md)** | RTC (with `X1` = 32.768 kHz ABS07AIG) |
-| **U3** | **[CH340C](../../../components/wch/ch340c/README.md)** (SOP-16) | [USB-UART bridge](../../../components/wch/ch340x/README.md) |
-| **U4** | **MCP73831T** *(no component record)* | Linear LiPo charger — see [charger and power path](../../../components/generic/charger-power-path/README.md) for the generic interface |
-| **U6** | **TPS7A2633DRVR** *(no component record)* | 3.3 V LDO |
-| **U2** | **TPS3840PL27DBVR** *(no component record)* | Voltage supervisor |
-| **U8** | **SN74LVC1G34DBV** *(no component record)* | Single buffer |
-| **U5** | **MC14093BDTR2G** *(no component record)* | Quad Schmitt NAND |
-| **R2** | **NCP18XH103F03RB** NTC *(no component record)* | Panel temperature sense — e-paper waveforms are temperature-dependent |
-| L1 / L2 | LQH44PN4R7MP0L / NR4012T2R2M | TPS65186 boost inductors |
-| F1 | 1206, 500 mA | Fuse |
-| **K11** | HYC77-TF09-200 | [microSD socket](../../../components/generic/micro-sd-sdmmc/README.md) |
-| **K10** | **CR2032-BS-6-1** | **RTC backup coin-cell holder — footprint present, [ships unpopulated](features/rtc-backup-battery.md)** |
-| SW1/SW2/SW3 | — | Reset / wake / user buttons |
-| D9, D8 | — | Status LEDs |
-| Q1 | **DNP** | Unpopulated |
+| Ref                      | Part                                                                                  | Function                                                                                                                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **U10** _(U11 on Gen 2)_ | **[ESP32-WROVER](../../../components/espressif/esp32-wrover/README.md)**              | Dual-core ESP32 module with PSRAM. PSRAM is essential — a 1280×720 framebuffer does not fit in internal RAM                                                                                                             |
+| **U11** _(U9 on Gen 2)_  | **`ED052TC2`** / **[`ED052TC4`](../../../components/e-ink/ed052tc4/README.md)**       | E Ink panel. Only the Gen 2's `ED052TC4` has a component record; **no record exists for the `ED052TC2`**, and no manufacturer datasheet exists for either — [gaps §6](gaps-and-conflicts.md#6-no-e-ink-panel-datasheet) |
+| **U1**                   | **[TPS65186RGZ](../../../components/texas-instruments/tps65186/README.md)** (VQFN-49) | E-paper PMIC — generates the ±15 V / ±22 V and VCOM rails                                                                                                                                                               |
+| **U9** _(U10 on Gen 2)_  | **[PCAL6416AHF](../../../components/nxp/pcal6416a/README.md)**                        | 16-bit I²C GPIO expander @ **0x20** — carries the EPD control lines and SD power                                                                                                                                        |
+| **U7**                   | **[PCF85063A](../../../components/nxp/pcf85063a/README.md)**                          | RTC (with `X1` = 32.768 kHz ABS07AIG)                                                                                                                                                                                   |
+| **U3**                   | **[CH340C](../../../components/wch/ch340c/README.md)** (SOP-16)                       | [USB-UART bridge](../../../components/wch/ch340x/README.md)                                                                                                                                                             |
+| **U4**                   | **MCP73831T** _(no component record)_                                                 | Linear LiPo charger — see [charger and power path](../../../components/generic/charger-power-path/README.md) for the generic interface                                                                                  |
+| **U6**                   | **TPS7A2633DRVR** _(no component record)_                                             | 3.3 V LDO                                                                                                                                                                                                               |
+| **U2**                   | **TPS3840PL27DBVR** _(no component record)_                                           | Voltage supervisor                                                                                                                                                                                                      |
+| **U8**                   | **SN74LVC1G34DBV** _(no component record)_                                            | Single buffer                                                                                                                                                                                                           |
+| **U5**                   | **MC14093BDTR2G** _(no component record)_                                             | Quad Schmitt NAND                                                                                                                                                                                                       |
+| **R2**                   | **NCP18XH103F03RB** NTC _(no component record)_                                       | Panel temperature sense — e-paper waveforms are temperature-dependent                                                                                                                                                   |
+| L1 / L2                  | LQH44PN4R7MP0L / NR4012T2R2M                                                          | TPS65186 boost inductors                                                                                                                                                                                                |
+| F1                       | 1206, 500 mA                                                                          | Fuse                                                                                                                                                                                                                    |
+| **K11**                  | HYC77-TF09-200                                                                        | [microSD socket](../../../components/generic/micro-sd-sdmmc/README.md)                                                                                                                                                  |
+| **K10**                  | **CR2032-BS-6-1**                                                                     | **RTC backup coin-cell holder — footprint present, [ships unpopulated](features/rtc-backup-battery.md)**                                                                                                                |
+| SW1/SW2/SW3              | —                                                                                     | Reset / wake / user buttons                                                                                                                                                                                             |
+| D9, D8                   | —                                                                                     | Status LEDs                                                                                                                                                                                                             |
+| Q1                       | **DNP**                                                                               | Unpopulated                                                                                                                                                                                                             |
 
 ⚠ **Designators shift between generations:** on the Inkplate 5 `K10` is the coin cell and `K11` the microSD; on the **Gen 2** `K11` is the coin cell. Read the silkscreen, not the other generation's table.
 
 Plus **34 × `HEADER_MALE_1X1_Inkplate`** — the broken-out GPIO/peripheral header pads along the board edge.
 
-Parts marked *(no component record)* are named in the BOM but have no entry under
+Parts marked _(no component record)_ are named in the BOM but have no entry under
 [`components/`](../../../components/README.md). They are power, supervisory and glue logic that no
 claim in this record depends on; creating records for them is an open follow-up.
 
@@ -97,20 +97,20 @@ setI2S1pin(27, I2S1O_DATA_OUT7_IDX, 0);   // D7
 
 ### Signal map
 
-| Signal | Where it lives | Detail |
-|---|---|---|
-| `D0`–`D7` | **GPIO 4, 5, 18, 19, 23, 25, 26, 27** | I2S1 parallel data out, DMA-fed |
-| `CL` (line clock) | **GPIO 0** | Bit-banged via `GPIO.out_w1ts/w1tc` = `0x01` |
-| `LE` (latch enable) | **GPIO 2** | `GPIO.out` bit `0x04` |
-| `CKV` | **GPIO 32** | `GPIO.out1` bit `0x01` |
-| `SPH` | **GPIO 33** | `GPIO.out1` bit `0x02` |
-| `OE` (output enable) | **expander pin 0** | via [PCAL6416A](../../../components/nxp/pcal6416a/README.md) |
-| `GMOD` | **expander pin 1** | via [PCAL6416A](../../../components/nxp/pcal6416a/README.md) |
-| `SPV` | **expander pin 2** | via [PCAL6416A](../../../components/nxp/pcal6416a/README.md) |
-| `WAKEUP` | **expander pin 3** | [TPS65186](../../../components/texas-instruments/tps65186/README.md) wake |
-| `PWRUP` | **expander pin 4** | [TPS65186](../../../components/texas-instruments/tps65186/README.md) power-up |
-| `VCOM` | **expander pin 5** | [TPS65186](../../../components/texas-instruments/tps65186/README.md) VCOM control |
-| [SD card](../../../components/generic/micro-sd-sdmmc/README.md) power MOSFET | **expander pin B2 (10)** | `SD_PMOS_PIN` — SD can be fully depowered for sleep |
+| Signal                                                                       | Where it lives                        | Detail                                                                            |
+| ---------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------- |
+| `D0`–`D7`                                                                    | **GPIO 4, 5, 18, 19, 23, 25, 26, 27** | I2S1 parallel data out, DMA-fed                                                   |
+| `CL` (line clock)                                                            | **GPIO 0**                            | Bit-banged via `GPIO.out_w1ts/w1tc` = `0x01`                                      |
+| `LE` (latch enable)                                                          | **GPIO 2**                            | `GPIO.out` bit `0x04`                                                             |
+| `CKV`                                                                        | **GPIO 32**                           | `GPIO.out1` bit `0x01`                                                            |
+| `SPH`                                                                        | **GPIO 33**                           | `GPIO.out1` bit `0x02`                                                            |
+| `OE` (output enable)                                                         | **expander pin 0**                    | via [PCAL6416A](../../../components/nxp/pcal6416a/README.md)                      |
+| `GMOD`                                                                       | **expander pin 1**                    | via [PCAL6416A](../../../components/nxp/pcal6416a/README.md)                      |
+| `SPV`                                                                        | **expander pin 2**                    | via [PCAL6416A](../../../components/nxp/pcal6416a/README.md)                      |
+| `WAKEUP`                                                                     | **expander pin 3**                    | [TPS65186](../../../components/texas-instruments/tps65186/README.md) wake         |
+| `PWRUP`                                                                      | **expander pin 4**                    | [TPS65186](../../../components/texas-instruments/tps65186/README.md) power-up     |
+| `VCOM`                                                                       | **expander pin 5**                    | [TPS65186](../../../components/texas-instruments/tps65186/README.md) VCOM control |
+| [SD card](../../../components/generic/micro-sd-sdmmc/README.md) power MOSFET | **expander pin B2 (10)**              | `SD_PMOS_PIN` — SD can be fully depowered for sleep                               |
 
 Three consequences that matter:
 
@@ -120,34 +120,34 @@ Three consequences that matter:
 
 ## Software
 
-| Project | Repo | Licence | Notes |
-|---|---|---|---|
+| Project                      | Repo                                                  | Licence      | Notes                                                                                       |
+| ---------------------------- | ----------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------- |
 | **Inkplate Arduino library** | `SolderedElectronics/Inkplate-Arduino-library` (306★) | **LGPL-3.0** | The main path. Covers Inkplate 2, 5, 5V2, 6, 6PLUS, 6COLOR, 6FLICK, 10, 4TEMPERA, 13SPECTRA |
-| MicroPython driver | `SolderedElectronics/Inkplate-micropython` (91★) | MIT | |
-| ESP-IDF component | `SolderedElectronics/Inkplate-ESP-IDF-component` | GPL-3.0 | |
-| ESPHome component | `SolderedElectronics/Soldered-Inkplate-ESPHome` | GPL-3.0 | External component, SPI Inkplates |
-| LVGL library | `SolderedElectronics/Inkplate-LVGL-Library` | GPL-3.0 | |
-| Documentation | `SolderedElectronics/Inkplate-documentation` | — | readthedocs source |
-| GUI Designer | `SolderedElectronics/Inkplate-GUI-Designer` | — | Web UI designer |
-| Image converter | `SolderedElectronics/Inkplate-image-converter` | — | Web tool |
+| MicroPython driver           | `SolderedElectronics/Inkplate-micropython` (91★)      | MIT          |                                                                                             |
+| ESP-IDF component            | `SolderedElectronics/Inkplate-ESP-IDF-component`      | GPL-3.0      |                                                                                             |
+| ESPHome component            | `SolderedElectronics/Soldered-Inkplate-ESPHome`       | GPL-3.0      | External component, SPI Inkplates                                                           |
+| LVGL library                 | `SolderedElectronics/Inkplate-LVGL-Library`           | GPL-3.0      |                                                                                             |
+| Documentation                | `SolderedElectronics/Inkplate-documentation`          | —            | readthedocs source                                                                          |
+| GUI Designer                 | `SolderedElectronics/Inkplate-GUI-Designer`           | —            | Web UI designer                                                                             |
+| Image converter              | `SolderedElectronics/Inkplate-image-converter`        | —            | Web tool                                                                                    |
 
 Notable third-party work: **[`turgu1/EPub-InkPlate`](https://github.com/turgu1/EPub-InkPlate)** (307★) — a full EPub reader, the highest-starred Inkplate application and the strongest evidence that the platform is viable for text-heavy devices. Also `turgu1/ESP-IDF-InkPlate` (ESP-IDF port) and `martinberlin/inkplate-platformio`.
 
 ## The Inkplate family
 
-| Model | Panel | Notes |
-|---|---|---|
-| Inkplate 2 | 2.13", colour | SPI panel, small |
-| **Inkplate 5** | 5.2" **960×540** | ESP32-WROVER |
-| **Inkplate 5 Gen 2 / V2** | 5.2" **1280×720** | ESP32-WROVER; used by ZeroWriter Ink |
-| Inkplate 6 | 5.83"/6" | The original, 1,312 % funded on Crowd Supply, 969 backers |
-| Inkplate 6PLUS | 6" + touch + frontlight | |
-| Inkplate 6COLOR | 6" colour | SPI panel |
-| Inkplate 6FLICK | 6" | |
-| Inkplate 10 | 9.7" | The large one |
-| Inkplate 4 TEMPERA | 4" + glass panel, sensors | |
-| Inkplate 13 SPECTRA | 13", Spectra colour | |
-| **Inkplate 6 MOTION** | 6" | Separate Arduino library (`Inkplate_Motion_Arduino_Library`) — a different architecture |
+| Model                     | Panel                     | Notes                                                                                   |
+| ------------------------- | ------------------------- | --------------------------------------------------------------------------------------- |
+| Inkplate 2                | 2.13", colour             | SPI panel, small                                                                        |
+| **Inkplate 5**            | 5.2" **960×540**          | ESP32-WROVER                                                                            |
+| **Inkplate 5 Gen 2 / V2** | 5.2" **1280×720**         | ESP32-WROVER; used by ZeroWriter Ink                                                    |
+| Inkplate 6                | 5.83"/6"                  | The original, 1,312 % funded on Crowd Supply, 969 backers                               |
+| Inkplate 6PLUS            | 6" + touch + frontlight   |                                                                                         |
+| Inkplate 6COLOR           | 6" colour                 | SPI panel                                                                               |
+| Inkplate 6FLICK           | 6"                        |                                                                                         |
+| Inkplate 10               | 9.7"                      | The large one                                                                           |
+| Inkplate 4 TEMPERA        | 4" + glass panel, sensors |                                                                                         |
+| Inkplate 13 SPECTRA       | 13", Spectra colour       |                                                                                         |
+| **Inkplate 6 MOTION**     | 6"                        | Separate Arduino library (`Inkplate_Motion_Arduino_Library`) — a different architecture |
 
 Board list taken from `src/boards/` in the Arduino library — the authoritative list of what is actually supported.
 
@@ -155,18 +155,18 @@ Board list taken from `src/boards/` in the Arduino library — the authoritative
 
 Soldered's own figures for the current (Soldered-era) boards, from `features.rst`:
 
-| | Inkplate 2 | **Inkplate 5** | **Inkplate 5 V2** | Inkplate 6 | 6COLOR | 6PLUS | 6FLICK | Inkplate 10 | 4TEMPERA |
-|---|---|---|---|---|---|---|---|---|---|
-| Screen | 2.13" | **5.2"** | **5.2"** | 6" | 5.8" | 6" | 6" | 9.7" | 3.8" |
-| Resolution | 202×104 | **960×540** | **1280×720** | 800×600 | 600×448 | 1024×758 | 1024×758 | 1200×825 | 600×600 |
-| Pixels | 21,008 | **518,400** | **921,600** | 480,000 | 268,800 | 776,192 | 776,192 | 990,000 | 360,000 |
-| Greyscale | – | **8** | **8** | 8 | – | 8 | 8 | 8 | 8 |
-| Colour | Yes | No | No | No | **Yes** | No | No | No | No |
-| Touchscreen | No | **No** | **No** | No | No | Yes | Yes | No | Yes |
-| Backlight | No | **No** | **No** | No | No | Yes | Yes | No | Yes |
-| microSD | No | **Yes** | **Yes** | Yes | Yes | Yes | Yes | Yes | Yes |
-| **Full refresh** | 21 s | **1.02 s** | **1.13 s** | 1.26 s | 12 s | 1.27 s | 1.55 s | 1.61 s | 0.86 s |
-| **Fast refresh** | – | **0.12 s** | **0.26 s** | 0.26 s | – | 0.64 s | 0.23 s | 0.62 s | 0.18 s |
+|                  | Inkplate 2 | **Inkplate 5** | **Inkplate 5 V2** | Inkplate 6 | 6COLOR  | 6PLUS    | 6FLICK   | Inkplate 10 | 4TEMPERA |
+| ---------------- | ---------- | -------------- | ----------------- | ---------- | ------- | -------- | -------- | ----------- | -------- |
+| Screen           | 2.13"      | **5.2"**       | **5.2"**          | 6"         | 5.8"    | 6"       | 6"       | 9.7"        | 3.8"     |
+| Resolution       | 202×104    | **960×540**    | **1280×720**      | 800×600    | 600×448 | 1024×758 | 1024×758 | 1200×825    | 600×600  |
+| Pixels           | 21,008     | **518,400**    | **921,600**       | 480,000    | 268,800 | 776,192  | 776,192  | 990,000     | 360,000  |
+| Greyscale        | –          | **8**          | **8**             | 8          | –       | 8        | 8        | 8           | 8        |
+| Colour           | Yes        | No             | No                | No         | **Yes** | No       | No       | No          | No       |
+| Touchscreen      | No         | **No**         | **No**            | No         | No      | Yes      | Yes      | No          | Yes      |
+| Backlight        | No         | **No**         | **No**            | No         | No      | Yes      | Yes      | No          | Yes      |
+| microSD          | No         | **Yes**        | **Yes**           | Yes        | Yes     | Yes      | Yes      | Yes         | Yes      |
+| **Full refresh** | 21 s       | **1.02 s**     | **1.13 s**        | 1.26 s     | 12 s    | 1.27 s   | 1.55 s   | 1.61 s      | 0.86 s   |
+| **Fast refresh** | –          | **0.12 s**     | **0.26 s**        | 0.26 s     | –       | 0.64 s   | 0.23 s   | 0.62 s      | 0.18 s   |
 
 Two things stand out. **The Inkplate 5 has the fastest refresh in the family** — 1.02 s full and 0.12 s fast, quicker than the physically smaller Inkplate 6. And the **Gen 2 costs surprisingly little for 78 % more pixels**: full refresh rises only 11 % (1.02 → 1.13 s), because full-refresh time is dominated by the e-paper waveform duration rather than data transfer. Fast refresh roughly doubles (0.12 → 0.26 s), where transfer time is a larger fraction of the total.
 
@@ -179,16 +179,16 @@ Colour boards (Inkplate 2, 6COLOR) pay enormously for colour: 12–21 s full ref
 Every fitted part with a reusable record under [`components/`](../../../components/README.md).
 Each links back here from its **Used By** section.
 
-| Part | Role on this board | Record |
-|---|---|---|
-| ESP32-WROVER | Main processor module (PSRAM essential for the framebuffer) | [`espressif/esp32-wrover`](../../../components/espressif/esp32-wrover/README.md) |
-| ED052TC4 | E Ink panel — **Gen 2 only**; the Inkplate 5's `ED052TC2` has no record | [`e-ink/ed052tc4`](../../../components/e-ink/ed052tc4/README.md) |
-| TPS65186RGZ | E-paper PMIC, ±15 V / ±22 V and VCOM rails | [`texas-instruments/tps65186`](../../../components/texas-instruments/tps65186/README.md) |
-| PCAL6416AHF | I²C GPIO expander @ 0x20 — EPD control lines and SD power gate | [`nxp/pcal6416a`](../../../components/nxp/pcal6416a/README.md) |
-| PCF85063A | Real-time clock | [`nxp/pcf85063a`](../../../components/nxp/pcf85063a/README.md) |
-| CH340C | USB-UART bridge | [`wch/ch340c`](../../../components/wch/ch340c/README.md) · generic: [`usb-uart-bridge`](../../../components/wch/ch340x/README.md) |
-| microSD socket | Power-switchable card slot | [`generic/micro-sd-sdmmc`](../../../components/generic/micro-sd-sdmmc/README.md) |
-| — | LiPo charging and power path (this board uses an MCP73831T; **[ZeroWriter's respin](../../zerowriter/zerowriter-ink/README.md) swaps in a [BQ25306](../../../components/texas-instruments/bq25306/README.md)**) | [`generic/charger-power-path`](../../../components/generic/charger-power-path/README.md) |
+| Part           | Role on this board                                                                                                                                                                                              | Record                                                                                                                            |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| ESP32-WROVER   | Main processor module (PSRAM essential for the framebuffer)                                                                                                                                                     | [`espressif/esp32-wrover`](../../../components/espressif/esp32-wrover/README.md)                                                  |
+| ED052TC4       | E Ink panel — **Gen 2 only**; the Inkplate 5's `ED052TC2` has no record                                                                                                                                         | [`e-ink/ed052tc4`](../../../components/e-ink/ed052tc4/README.md)                                                                  |
+| TPS65186RGZ    | E-paper PMIC, ±15 V / ±22 V and VCOM rails                                                                                                                                                                      | [`texas-instruments/tps65186`](../../../components/texas-instruments/tps65186/README.md)                                          |
+| PCAL6416AHF    | I²C GPIO expander @ 0x20 — EPD control lines and SD power gate                                                                                                                                                  | [`nxp/pcal6416a`](../../../components/nxp/pcal6416a/README.md)                                                                    |
+| PCF85063A      | Real-time clock                                                                                                                                                                                                 | [`nxp/pcf85063a`](../../../components/nxp/pcf85063a/README.md)                                                                    |
+| CH340C         | USB-UART bridge                                                                                                                                                                                                 | [`wch/ch340c`](../../../components/wch/ch340c/README.md) · generic: [`usb-uart-bridge`](../../../components/wch/ch340x/README.md) |
+| microSD socket | Power-switchable card slot                                                                                                                                                                                      | [`generic/micro-sd-sdmmc`](../../../components/generic/micro-sd-sdmmc/README.md)                                                  |
+| —              | LiPo charging and power path (this board uses an MCP73831T; **[ZeroWriter's respin](../../zerowriter/zerowriter-ink/README.md) swaps in a [BQ25306](../../../components/texas-instruments/bq25306/README.md)**) | [`generic/charger-power-path`](../../../components/generic/charger-power-path/README.md)                                          |
 
 Seven BOM parts have **no** component record — `MCP73831T`, `TPS7A2633DRVR`, `TPS3840PL27DBVR`,
 `SN74LVC1G34DBV`, `MC14093BDTR2G`, `NCP18XH103F03RB` and the `ED052TC2` panel. They are marked
@@ -235,6 +235,5 @@ Soldered ships **CE and UKCA compliance documents and multilingual safety sheets
 - [Component index](../../../components/README.md) · [Device index](../../README.md)
 - Store: <https://soldered.com> · Docs: <https://soldered.com/documentation/inkplate> · Community: <https://community.soldered.com>
 
-> ⚠ Two links carried by earlier versions of this page are no longer sound: `learn.soldered.com`
-> **no longer resolves in DNS** (checked 2026-08-28) and `inkplate.readthedocs.io` serves only a
+> ⚠ Two links carried by earlier versions of this page are no longer sound: `learn.soldered.com` > **no longer resolves in DNS** (checked 2026-08-28) and `inkplate.readthedocs.io` serves only a
 > JavaScript redirect. See [sources.md](sources.md) rows IP5-26 and IP5-27.

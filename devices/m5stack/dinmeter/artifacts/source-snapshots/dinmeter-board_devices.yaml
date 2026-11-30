@@ -31,7 +31,7 @@ devices:
       mirror_y: false
       x_max: 135
       y_max: 240
-      invert_color: true              # ST7789V2 panel on M5Stack needs inversion
+      invert_color: true # ST7789V2 panel on M5Stack needs inversion
       need_reset: true
       io_spi_config:
         cs_gpio_num: 7

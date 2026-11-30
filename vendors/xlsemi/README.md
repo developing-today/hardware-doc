@@ -19,17 +19,17 @@ Shanghai Xinlong Semiconductor Technology Co., Ltd. — 上海芯龙半导体技
 **XLSEMI** — is a Chinese fabless analog company specialising in **power management**: DC-DC
 converters, LED drivers and battery charging ICs. Listed on the Shanghai STAR Market.
 
-XLSEMI is a *component* vendor.
+XLSEMI is a _component_ vendor.
 
 ---
 
 ## 2. Product lines
 
-| Prefix | What it is | Notable parts |
-|---|---|---|
+| Prefix                      | What it is                                            | Notable parts                                             |
+| --------------------------- | ----------------------------------------------------- | --------------------------------------------------------- |
 | **`XL` — DC-DC converters** | Step-down (buck) and step-up (boost), typically 1–5 A | `XL4015` (5 A buck), `XL6009` (boost), `XL1509`, `XL4005` |
-| **`XL` — LED drivers** | Constant-current, for lighting and backlight | `XL6003`, `XL7015` |
-| **Battery charging** | Li-ion charger ICs | |
+| **`XL` — LED drivers**      | Constant-current, for lighting and backlight          | `XL6003`, `XL7015`                                        |
+| **Battery charging**        | Li-ion charger ICs                                    |                                                           |
 
 **How they fit together:** XLSEMI's catalogue is narrow and coherent — high-current switching
 regulators in through-hole and simple SMD packages, aimed at the cost-driven power-module market.
@@ -51,7 +51,7 @@ useful data point when reading a BOM: an XLSEMI part signals a cost-first power 
 Documentation quality is the weak point and the reason this guide exists: datasheets are typically
 **Chinese-only**, short, and light on the application detail (loop compensation, layout guidance,
 thermal derating curves) that a Western vendor would consider mandatory. The parts generally work as
-advertised; designing *robustly* with them requires more measurement and less reading.
+advertised; designing _robustly_ with them requires more measurement and less reading.
 
 **[unverified]** — the datasheet-quality characterisation is **recalled, not verified in this pass.**
 No XLSEMI datasheet was retrieved.
@@ -73,28 +73,28 @@ topology with no hint in the number** — you must look each part up. **[inferen
 
 ## 5. Documentation
 
-| Source | Status |
-|---|---|
-| Corporate site | `https://www.xlsemi.com/` (and `http://`) — ✅ HTTP 200, **Chinese-only** (S1) |
-| Product index | `https://www.xlsemi.com/products/` — ❌ **404** (S2); `https://www.xlsemi.com/product.html` — ❌ **404** (S3) |
-| English tree | **Not found** |
-| **LCSC mirror** | **[unverified]** but the **recommended first attempt** — the [MEMSensing pattern](../memsensing/README.md#5-documentation-where-it-actually-comes-from) |
-| Datasheet aggregators | Widely mirrored for the popular parts (`XL4015`, `XL6009`); provenance poor |
+| Source                | Status                                                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Corporate site        | `https://www.xlsemi.com/` (and `http://`) — ✅ HTTP 200, **Chinese-only** (S1)                                                                          |
+| Product index         | `https://www.xlsemi.com/products/` — ❌ **404** (S2); `https://www.xlsemi.com/product.html` — ❌ **404** (S3)                                           |
+| English tree          | **Not found**                                                                                                                                           |
+| **LCSC mirror**       | **[unverified]** but the **recommended first attempt** — the [MEMSensing pattern](../memsensing/README.md#5-documentation-where-it-actually-comes-from) |
+| Datasheet aggregators | Widely mirrored for the popular parts (`XL4015`, `XL6009`); provenance poor                                                                             |
 
 **Recommended procedure:** LCSC first, aggregators second, vendor site last — and expect to read
-Chinese when you get there. Machine translation of a datasheet's *parameter tables* is generally
-safe; machine translation of its *application notes* is not, because the technical idiom translates
+Chinese when you get there. Machine translation of a datasheet's _parameter tables_ is generally
+safe; machine translation of its _application notes_ is not, because the technical idiom translates
 badly. Where a translated claim matters, verify by measurement.
 
 ---
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
-| **LCSC / Taobao** | ✅ The primary channels |
-| AliExpress | ✅ Overwhelmingly as **finished buck/boost modules** rather than loose ICs |
-| Mouser / Digi-Key | ❌ Absent |
+| Channel           | Availability                                                               |
+| ----------------- | -------------------------------------------------------------------------- |
+| **LCSC / Taobao** | ✅ The primary channels                                                    |
+| AliExpress        | ✅ Overwhelmingly as **finished buck/boost modules** rather than loose ICs |
+| Mouser / Digi-Key | ❌ Absent                                                                  |
 
 ---
 
@@ -118,8 +118,8 @@ badly. Where a translated claim matters, verify by measurement.
 **No README record yet — but we hold an XL9555 datasheet**, which is fortunate given that the
 vendor's URL scheme was never determined (§5).
 
-| Part | Artifact | Bytes | Record |
-|---|---|---|---|
+| Part                                           | Artifact                                                                                                                                   | Bytes   | Record         |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------- | -------------- |
 | **XL9555** (16-bit I²C I/O expander), Rev. 2.3 | [`components/xlsemi/xl9555/artifacts/xl9555-datasheet-rev-2.3.pdf`](../../components/xlsemi/xl9555/artifacts/xl9555-datasheet-rev-2.3.pdf) | 589,855 | ❌ **missing** |
 
 ⚠️ **This corrects §2 of this guide.** The XL9555 is an **I/O expander**, not a power-management
@@ -133,16 +133,15 @@ numeric block carries no decodable topology hint.
 **The XL9555 is not fitted on the knob board.** See
 [vendored-deps § Datasheet disposition](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/vendored-deps/README.md#datasheet-disposition).
 
-Writing the `components/xlsemi/xl9555/README.md` record is **outstanding work**.
----
+## Writing the `components/xlsemi/xl9555/README.md` record is **outstanding work**.
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | XLSEMI corporate site | primary | https://www.xlsemi.com/ (and `http://www.xlsemi.com/`) | 2026-08-24 | HTTP 200 on both; title 上海芯龙半导体技术股份有限公司; Chinese-only |
-| S2 | **Negative probe** | probe | https://www.xlsemi.com/products/ | 2026-08-24 | **HTTP 404** |
-| S3 | **Negative probe** | probe | https://www.xlsemi.com/product.html | 2026-08-24 | **HTTP 404** |
+| ID  | Title                 | Class   | URL                                                    | Retrieved  | Establishes                                                          |
+| --- | --------------------- | ------- | ------------------------------------------------------ | ---------- | -------------------------------------------------------------------- |
+| S1  | XLSEMI corporate site | primary | https://www.xlsemi.com/ (and `http://www.xlsemi.com/`) | 2026-08-24 | HTTP 200 on both; title 上海芯龙半导体技术股份有限公司; Chinese-only |
+| S2  | **Negative probe**    | probe   | https://www.xlsemi.com/products/                       | 2026-08-24 | **HTTP 404**                                                         |
+| S3  | **Negative probe**    | probe   | https://www.xlsemi.com/product.html                    | 2026-08-24 | **HTTP 404**                                                         |
 
 > **Evidence boundary.** S1–S3 are **HTTP probes performed 2026-08-24**. Only the site's existence,
 > its language, and two negative path results are established. **No XLSEMI document has been

@@ -11,20 +11,20 @@ The panel is the **same 1.91″ 240 × 536 RM67162 AMOLED** as the
 [T-Display-S3 AMOLED](../t-display-s3-amoled/README.md). Everything behind it is different, and
 the differences are the reason to buy it.
 
-| Function | Part | Interface | Component record |
-|---|---|---|---|
-| SoC | ESP32-S3 | — | [`espressif/esp32-s3r8`](../../../components/espressif/esp32-s3r8/README.md) |
-| Flash `U3` | **W25Q128JV**, 16 MB | QSPI | [`winbond/w25q128jv`](../../../components/winbond/w25q128jv/README.md) |
-| Display | RM67162, 240×536 | QSPI | [`raydium/rm67162`](../../../components/raydium/rm67162/README.md) |
-| **Charger / PMIC `U6`** | **TI BQ25896** — I²C, buck charger with OTG boost, ADC, path management | I²C | [`texas-instruments/bq25896`](../../../components/texas-instruments/bq25896/README.md) |
-| **RTC `U7`** | **NXP PCF85063ATL** | I²C | [`nxp/pcf85063a`](../../../components/nxp/pcf85063a/README.md) |
-| **RTC backup cell `U8`** | **Seiko MS412FE-FL26E** rechargeable lithium coin | — | *(record pending)* |
-| Regulator `U5` | RT9080-33GJ5 LDO | — | *(record pending)* |
-| Display supply `U4` | `AXPM65611` — **unidentified** | — | [unidentified](../../../components/unidentified/lilygo-t-display-s3-family/axpm65611/README.md) |
-| **microSD `J1`** | `MISROSD/TF_SLOT` | SPI/SDMMC | [`generic/micro-sd-sdmmc`](../../../components/generic/micro-sd-sdmmc/README.md) |
-| Battery connectors | **two** — `CN4`, `CN5`, both 2P 2.5 mm | — | — |
-| Antenna | `P1` IPEX-1 | — | — |
-| Headers | `P4`, `P5` — 14-pin 2.54 mm | — | — |
+| Function                 | Part                                                                    | Interface | Component record                                                                                |
+| ------------------------ | ----------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------- |
+| SoC                      | ESP32-S3                                                                | —         | [`espressif/esp32-s3r8`](../../../components/espressif/esp32-s3r8/README.md)                    |
+| Flash `U3`               | **W25Q128JV**, 16 MB                                                    | QSPI      | [`winbond/w25q128jv`](../../../components/winbond/w25q128jv/README.md)                          |
+| Display                  | RM67162, 240×536                                                        | QSPI      | [`raydium/rm67162`](../../../components/raydium/rm67162/README.md)                              |
+| **Charger / PMIC `U6`**  | **TI BQ25896** — I²C, buck charger with OTG boost, ADC, path management | I²C       | [`texas-instruments/bq25896`](../../../components/texas-instruments/bq25896/README.md)          |
+| **RTC `U7`**             | **NXP PCF85063ATL**                                                     | I²C       | [`nxp/pcf85063a`](../../../components/nxp/pcf85063a/README.md)                                  |
+| **RTC backup cell `U8`** | **Seiko MS412FE-FL26E** rechargeable lithium coin                       | —         | _(record pending)_                                                                              |
+| Regulator `U5`           | RT9080-33GJ5 LDO                                                        | —         | _(record pending)_                                                                              |
+| Display supply `U4`      | `AXPM65611` — **unidentified**                                          | —         | [unidentified](../../../components/unidentified/lilygo-t-display-s3-family/axpm65611/README.md) |
+| **microSD `J1`**         | `MISROSD/TF_SLOT`                                                       | SPI/SDMMC | [`generic/micro-sd-sdmmc`](../../../components/generic/micro-sd-sdmmc/README.md)                |
+| Battery connectors       | **two** — `CN4`, `CN5`, both 2P 2.5 mm                                  | —         | —                                                                                               |
+| Antenna                  | `P1` IPEX-1                                                             | —         | —                                                                                               |
+| Headers                  | `P4`, `P5` — 14-pin 2.54 mm                                             | —         | —                                                                                               |
 
 Derived from `schematic/T-Display-S3-AMOLED-Plus.pdf` @ `6d1dc00`
 (468 313 B, SHA-256 `ec4a97b697dd14413c88ea98d9bedaf601fa98ef24d88c9b0d7bf3fd0c2d046f`,
@@ -62,12 +62,12 @@ finding: do not assume RM67162 code ports between them.
 
 ## Sources
 
-| ID | Source | Class | Retrieved |
-|---|---|---|---|
-| PL1 | `LilyGo-AMOLED-Series` README.MD § *Support Product* @ `6d1dc00` | primary | 2026-09-07 |
-| PL2 | `schematic/T-Display-S3-AMOLED-Plus.pdf` @ `6d1dc00` | primary | 2026-09-07 |
-| PL3 | `esphome/components/mipi_spi/models/amoled.py`, `dev` | primary (third-party) | 2026-09-07 |
-| PL4 | LilyGO store feed | primary | 2026-09-07 |
+| ID  | Source                                                           | Class                 | Retrieved  |
+| --- | ---------------------------------------------------------------- | --------------------- | ---------- |
+| PL1 | `LilyGo-AMOLED-Series` README.MD § _Support Product_ @ `6d1dc00` | primary               | 2026-09-07 |
+| PL2 | `schematic/T-Display-S3-AMOLED-Plus.pdf` @ `6d1dc00`             | primary               | 2026-09-07 |
+| PL3 | `esphome/components/mipi_spi/models/amoled.py`, `dev`            | primary (third-party) | 2026-09-07 |
+| PL4 | LilyGO store feed                                                | primary               | 2026-09-07 |
 
 ## Gaps
 

@@ -14,15 +14,15 @@ v0.2). Replaced by an [Awinic AW35122FDR](../../awinic/aw35122/README.md) on the
 
 ## 1. What is established
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part string | **`SGM2578`** | `Sch_M5StampS3_v0.2.pdf`, value text at (520.5, 121.4), associated with `U2` |
-| Second value string | **`WS4622C-4/TR`** | same symbol, at (528.4, 121.4)+ — an alternate/second-source part in the same Altium parameter block |
-| Balls/pins seen | `A1` (VOUT), `A2` (VIN), `B1`, `B2` (EN) | `PIU20A1`, `PIU20A2`, `PIU20B1`, `PIU20B2` |
-| Input | `VDD_3V3` | schematic |
-| Enable | `DISP_BL` = ESP32-S3 **GPIO38** (`U1` pad 43) | schematic |
-| Output | rear LCD-FPC backlight rail | schematic |
-| Decoupling | `C3` 100 nF/25 V | schematic |
+| Property            | Value                                         | Evidence                                                                                             |
+| ------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Part string         | **`SGM2578`**                                 | `Sch_M5StampS3_v0.2.pdf`, value text at (520.5, 121.4), associated with `U2`                         |
+| Second value string | **`WS4622C-4/TR`**                            | same symbol, at (528.4, 121.4)+ — an alternate/second-source part in the same Altium parameter block |
+| Balls/pins seen     | `A1` (VOUT), `A2` (VIN), `B1`, `B2` (EN)      | `PIU20A1`, `PIU20A2`, `PIU20B1`, `PIU20B2`                                                           |
+| Input               | `VDD_3V3`                                     | schematic                                                                                            |
+| Enable              | `DISP_BL` = ESP32-S3 **GPIO38** (`U1` pad 43) | schematic                                                                                            |
+| Output              | rear LCD-FPC backlight rail                   | schematic                                                                                            |
+| Decoupling          | `C3` 100 nF/25 V                              | schematic                                                                                            |
 
 Current rating, on-resistance, slew control, reverse-current blocking and quiescent current are
 **unknown**. No chip-marking confirmation.

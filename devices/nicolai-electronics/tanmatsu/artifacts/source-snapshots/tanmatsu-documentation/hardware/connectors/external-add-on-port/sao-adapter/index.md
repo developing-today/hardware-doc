@@ -19,7 +19,7 @@ The recommended method for assembling the adapter board is to start with the mal
 ## Pinout
 
 | CATT | SAO | Description |
-|------|-----|-------------|
+| ---- | --- | ----------- |
 | 1    |     |             |
 | 2    |     |             |
 | 3    |     |             |

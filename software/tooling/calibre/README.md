@@ -19,14 +19,14 @@ Each has different tooling and very different legal and maintenance risk.
 
 ## Installing Calibre
 
-| Platform | Command | Notes |
-|---|---|---|
-| Debian / Ubuntu | `sudo apt install calibre` | Distribution builds lag upstream, sometimes by a lot |
-| **Arch** | `sudo pacman -S calibre` | Well-maintained, close to upstream |
-| **NixOS** | `environment.systemPackages = [ pkgs.calibre ];` | Declarative; see caveat below |
-| Any Linux | `sudo -v && wget -nv -O- https://download.calibre-ebook.com/linux-installer.sh \| sudo sh /dev/stdin` | Upstream's own installer — newest version, but installs outside the package manager |
-| macOS | `brew install --cask calibre` | |
-| Windows | `winget install calibre.calibre` | |
+| Platform        | Command                                                                                               | Notes                                                                               |
+| --------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Debian / Ubuntu | `sudo apt install calibre`                                                                            | Distribution builds lag upstream, sometimes by a lot                                |
+| **Arch**        | `sudo pacman -S calibre`                                                                              | Well-maintained, close to upstream                                                  |
+| **NixOS**       | `environment.systemPackages = [ pkgs.calibre ];`                                                      | Declarative; see caveat below                                                       |
+| Any Linux       | `sudo -v && wget -nv -O- https://download.calibre-ebook.com/linux-installer.sh \| sudo sh /dev/stdin` | Upstream's own installer — newest version, but installs outside the package manager |
+| macOS           | `brew install --cask calibre`                                                                         |                                                                                     |
+| Windows         | `winget install calibre.calibre`                                                                      |                                                                                     |
 
 **NixOS caveat.** Calibre's plugin system writes into its configuration
 directory, not the Nix store, so **plugins do work** — but any plugin that
@@ -52,21 +52,21 @@ Two mechanisms, and the distinction matters for e-readers:
 For ESP32 e-readers the second is the default: **there is no USB mass-storage
 mode on most of these boards.** You take the microSD out, or you use the
 firmware's web server. That is why the CrossPoint Calibre plugins exist —
-they recognise a *CrossPoint-formatted SD card* rather than a USB device.
+they recognise a _CrossPoint-formatted SD card_ rather than a USB device.
 
 ## The CrossPoint Calibre plugins
 
-| Plugin | ★ | Licence | HEAD | Last push | What |
-|---|---|---|---|---|---|
-| [`crosspoint-reader/calibre-plugins`](https://github.com/crosspoint-reader/calibre-plugins) | **222** | **MIT** | `460c5308` | 2026-08-03 | **Official.** The one to use |
-| [`ChristianVaughn/Crosspoint-Calibre-Plugin`](https://github.com/ChristianVaughn/Crosspoint-Calibre-Plugin) | 4 | GPL-3.0 | `f58c2c1b` | 2026-06-05 | Third-party; auto-recognises a CrossPoint SD card |
-| [`yemM/crosspoint-reader-sd-calibre-plugins`](https://github.com/yemM/crosspoint-reader-sd-calibre-plugins) | 2 | **none** | `087d86da` | 2026-04-18 | Third-party device plugin for CrossPoint-formatted microSD (Xteink X4) |
+| Plugin                                                                                                      | ★       | Licence  | HEAD       | Last push  | What                                                                   |
+| ----------------------------------------------------------------------------------------------------------- | ------- | -------- | ---------- | ---------- | ---------------------------------------------------------------------- |
+| [`crosspoint-reader/calibre-plugins`](https://github.com/crosspoint-reader/calibre-plugins)                 | **222** | **MIT**  | `460c5308` | 2026-08-03 | **Official.** The one to use                                           |
+| [`ChristianVaughn/Crosspoint-Calibre-Plugin`](https://github.com/ChristianVaughn/Crosspoint-Calibre-Plugin) | 4       | GPL-3.0  | `f58c2c1b` | 2026-06-05 | Third-party; auto-recognises a CrossPoint SD card                      |
+| [`yemM/crosspoint-reader-sd-calibre-plugins`](https://github.com/yemM/crosspoint-reader-sd-calibre-plugins) | 2       | **none** | `087d86da` | 2026-04-18 | Third-party device plugin for CrossPoint-formatted microSD (Xteink X4) |
 
 The official plugin is actively maintained and MIT. The two third-party ones
 solve the same problem at much lower star counts; `yemM`'s has **no licence
 file**, so it is all-rights-reserved by default.
 
-**Installing a Calibre plugin:** *Preferences → Plugins → Load plugin from file*,
+**Installing a Calibre plugin:** _Preferences → Plugins → Load plugin from file_,
 pointing at the `.zip`. Calibre must be restarted. Plugins live in Calibre's
 config directory (`~/.config/calibre/plugins` on Linux), not in the package.
 
@@ -101,7 +101,6 @@ So "Libby → Calibre → e-reader" works end-to-end only for unprotected titles
 unless a DRM step is inserted — which is the next section, and it is where the
 legal picture changes.
 
-
 > ⚠ **CORRECTION 2026-09-11 — the claim below that no CrossPoint firmware has a
 > DRM client is WRONG.** The `feat-sd-plugins` branch carries
 > `lib/Epub/ContentProtection.cpp`, which reads a `<book>.epub.rights` sidecar
@@ -116,10 +115,10 @@ legal picture changes.
 
 **DeDRM** is the well-known Calibre plugin for stripping e-book DRM.
 
-| Repository | ★ | Licence | HEAD | Last push |
-|---|---|---|---|---|
+| Repository                                                                        | ★          | Licence       | HEAD       | Last push      |
+| --------------------------------------------------------------------------------- | ---------- | ------------- | ---------- | -------------- |
 | [`apprenticeharper/DeDRM_tools`](https://github.com/apprenticeharper/DeDRM_tools) | **15,323** | none detected | `776f146c` | **2024-08-20** |
-| [`noDRM/DeDRM_tools`](https://github.com/noDRM/DeDRM_tools) | 10,300 | none detected | `7379b453` | **2024-11-10** |
+| [`noDRM/DeDRM_tools`](https://github.com/noDRM/DeDRM_tools)                       | 10,300     | none detected | `7379b453` | **2024-11-10** |
 
 **Both are effectively dormant.** The original (`apprenticeharper`) has not been
 pushed since August 2024; the active fork (`noDRM`) since November 2024. That is
@@ -170,11 +169,11 @@ Format notes for CrossPoint-class firmware:
 
 ## Related tooling
 
-| Tool | ★ | Licence | HEAD | What |
-|---|---|---|---|---|
-| [`shakogegia/xtlibre`](https://github.com/shakogegia/xtlibre) | 81 | MIT | `9d2c47a3` | Self-hosted companion app for Xteink and CrossPoint readers |
-| [`crosspoint-reader/crosspoint-sync`](https://github.com/crosspoint-reader/crosspoint-sync) | 42 | MIT | `a986b3ce` | Lightweight **KoSync** server — syncs reading progress and stats across devices |
-| `uxjulia/auto-epub-optimizer` | 25 | — | — | Pre-processes EPUBs for constrained readers |
+| Tool                                                                                        | ★   | Licence | HEAD       | What                                                                            |
+| ------------------------------------------------------------------------------------------- | --- | ------- | ---------- | ------------------------------------------------------------------------------- |
+| [`shakogegia/xtlibre`](https://github.com/shakogegia/xtlibre)                               | 81  | MIT     | `9d2c47a3` | Self-hosted companion app for Xteink and CrossPoint readers                     |
+| [`crosspoint-reader/crosspoint-sync`](https://github.com/crosspoint-reader/crosspoint-sync) | 42  | MIT     | `a986b3ce` | Lightweight **KoSync** server — syncs reading progress and stats across devices |
+| `uxjulia/auto-epub-optimizer`                                                               | 25  | —       | —          | Pre-processes EPUBs for constrained readers                                     |
 
 `crosspoint-sync` implementing **KoSync** is worth noting: that is KOReader's
 sync protocol, so the ecosystem deliberately reuses an existing standard rather
@@ -193,7 +192,7 @@ are given at first mention and are the identity to cite — branch names move.
   unknown here.
 - The official CrossPoint Calibre plugin's actual capabilities were read from its
   description, not its source.
-- **`ruqqq/crosspoint-plugins`** (the on-device plugin store) is a *different
-  thing* from Calibre plugins and is covered separately — see
+- **`ruqqq/crosspoint-plugins`** (the on-device plugin store) is a _different
+  thing_ from Calibre plugins and is covered separately — see
   [the CrossPoint plugin systems record](../../applications/crosspoint-reader/plugins/README.md).
 - No format-conversion benchmark or file-size guidance is measured here.

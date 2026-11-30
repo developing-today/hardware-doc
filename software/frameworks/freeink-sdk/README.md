@@ -25,13 +25,13 @@ cheap relative to CrossPoint's older approach.
 
 ### What ships in it
 
-| Layer | Contents |
-|---|---|
-| **Panel drivers** | SSD1677, UC8179, UC8253, UC8279, ED2208, IT8951, plus external-library-backed panels |
-| **Board profiles + capability gates** | display, input, touch, SD, frontlight, audio, microphone, RTC, sensors, buzzer, LEDs, TLS networking |
-| **Device managers** | input, battery, SD, frontlight, LEDs, audio, microphone, RTC, sensors, IMU |
-| **FreeInkUI** | optional immediate-mode UI layer — screens, dialogs, settings, keyboards, library views |
-| **FreeInkBook** | a complete EPUB engine: streaming parse, CSS, UAX #14 layout with hyphenation/justification/ligatures, page caching with exact position anchors, TTF with per-codepoint fallback, image dithering, links/footnotes. Freestanding, arena-allocated, host-tested |
+| Layer                                 | Contents                                                                                                                                                                                                                                                       |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Panel drivers**                     | SSD1677, UC8179, UC8253, UC8279, ED2208, IT8951, plus external-library-backed panels                                                                                                                                                                           |
+| **Board profiles + capability gates** | display, input, touch, SD, frontlight, audio, microphone, RTC, sensors, buzzer, LEDs, TLS networking                                                                                                                                                           |
+| **Device managers**                   | input, battery, SD, frontlight, LEDs, audio, microphone, RTC, sensors, IMU                                                                                                                                                                                     |
+| **FreeInkUI**                         | optional immediate-mode UI layer — screens, dialogs, settings, keyboards, library views                                                                                                                                                                        |
+| **FreeInkBook**                       | a complete EPUB engine: streaming parse, CSS, UAX #14 layout with hyphenation/justification/ligatures, page caching with exact position anchors, TTF with per-codepoint fallback, image dithering, links/footnotes. Freestanding, arena-allocated, host-tested |
 
 **FreeInkBook is the surprising part.** A full EPUB layout engine with UAX #14
 line breaking and hyphenation, written freestanding and arena-allocated so it can
@@ -85,12 +85,12 @@ authoritative for a given panel.
 
 ## Who consumes it
 
-| Consumer | Relationship |
-|---|---|
+| Consumer                                                              | Relationship                                                                                        |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | [`crosspoint-reader`](../../applications/crosspoint-reader/README.md) | **git submodule** — `.gitmodules` pins `https://github.com/Free-Ink/freeink-sdk.git`, branch `main` |
-| [`CrossPlay`](../../applications/crossplay/README.md) | consumes a **fork**, `ma-r-s/freeink-sdk`, branch `x4pro-measured-insets` |
-| `Free-Ink/freeink-reader` | the SDK authors' own minimal reference reader |
-| 95 forks | see the fork discussion in the CrossPlay record |
+| [`CrossPlay`](../../applications/crossplay/README.md)                 | consumes a **fork**, `ma-r-s/freeink-sdk`, branch `x4pro-measured-insets`                           |
+| `Free-Ink/freeink-reader`                                             | the SDK authors' own minimal reference reader                                                       |
+| 95 forks                                                              | see the fork discussion in the CrossPlay record                                                     |
 
 **Drop-in compatibility** is claimed with firmware written against the original
 `EInkDisplay` / `InputManager` / `BatteryMonitor` / `SDCardManager` / `BoardConfig`
@@ -115,14 +115,14 @@ treat it as `reported-working` from the prior analysis, not as measured today.
 
 ## Porting a new device
 
-The SDK's design intent is that a port is *data*, not code. From the prior
+The SDK's design intent is that a port is _data_, not code. From the prior
 analysis in this project (`reported-working`, measured on real ports):
 
-| Port | Files touched | Lines |
-|---|---|---|
-| Xteink X4C | 7 | +295 |
-| M5Stack PaperS3 | 10 | +397 |
-| OnePage (a new MCU) | 8 | +245 |
+| Port                | Files touched | Lines |
+| ------------------- | ------------- | ----- |
+| Xteink X4C          | 7             | +295  |
+| M5Stack PaperS3     | 10            | +397  |
+| OnePage (a new MCU) | 8             | +245  |
 
 So a typical port is **7–10 files, 250–400 lines**. Order matters: the SDK port
 comes first, then the consuming firmware's build environment — CrossPoint's
@@ -143,13 +143,13 @@ tests noticing.
 
 ## Sources
 
-| ID | What | URL | Retrieved |
-|---|---|---|---|
-| FI01 | Repository metadata | `api.github.com/repos/Free-Ink/freeink-sdk` | 2026-09-04 |
-| FI02 | `README.md` | `raw.githubusercontent.com/Free-Ink/freeink-sdk/main/README.md` | 2026-09-02 |
-| FI03 | `NOTICE` — lineage and attribution | same host | 2026-09-02 |
-| FI04 | `LICENSE` — MIT | same host | 2026-09-02 |
-| FI05 | Root tree listing | `api.github.com/.../git/trees/main` | 2026-09-04 |
+| ID   | What                                           | URL                                                                                 | Retrieved  |
+| ---- | ---------------------------------------------- | ----------------------------------------------------------------------------------- | ---------- |
+| FI01 | Repository metadata                            | `api.github.com/repos/Free-Ink/freeink-sdk`                                         | 2026-09-04 |
+| FI02 | `README.md`                                    | `raw.githubusercontent.com/Free-Ink/freeink-sdk/main/README.md`                     | 2026-09-02 |
+| FI03 | `NOTICE` — lineage and attribution             | same host                                                                           | 2026-09-02 |
+| FI04 | `LICENSE` — MIT                                | same host                                                                           | 2026-09-02 |
+| FI05 | Root tree listing                              | `api.github.com/.../git/trees/main`                                                 | 2026-09-04 |
 | FI06 | CrossPoint `.gitmodules` proving the submodule | `raw.githubusercontent.com/crosspoint-reader/crosspoint-reader/develop/.gitmodules` | 2026-09-04 |
 
 ## Open questions
@@ -168,12 +168,12 @@ record was citing as "prior analysis" was promoted into the tree as
   FreeInk", but one person does three-quarters of the work.
 - ~~**Which board profiles ship today was not enumerated file-by-file.**~~ **Closed.**
   **15** device flags at `BoardConfig.h:33-77`; the README table documents only **13**
-  (`MURPHY_M4` and `EEGO_A4` have flags and a support doc but no table row — *conflict
-  recorded, the table lags the macro list*). Full enumeration in
+  (`MURPHY_M4` and `EEGO_A4` have flags and a support doc but no table row — _conflict
+  recorded, the table lags the macro list_). Full enumeration in
   [`architecture.md` §9](architecture.md#9-devices-supported-today).
 - **The drop-in-compatibility claim is still untested.** It is corroborated but not
-  proven: CrossPoint's own migration commit `ebebc6f2` states *"Out of the box there
-  are NO changes needed in the firmware to support this swap"*, which is consistent
+  proven: CrossPoint's own migration commit `ebebc6f2` states _"Out of the box there
+  are NO changes needed in the firmware to support this swap"_, which is consistent
   with the `EInkDisplay` compat shim — but nobody here has compiled a
   `community-sdk`-era firmware against FreeInk.
 
@@ -187,7 +187,7 @@ Newly opened:
   (`README.md:371-372` upstream). A portrait-mounted landscape panel needs a software
   transpose that does not exist.
 - `libs/hardware/XteinkDetect` ships `freeink::selectXteinkDevice()`, which **softly
-  contradicts** the README's *"the SDK doesn't ship a detector"*. Recorded, not resolved.
+  contradicts** the README's _"the SDK doesn't ship a detector"_. Recorded, not resolved.
 
 ## See also
 

@@ -5,15 +5,14 @@
 > Manufacturer, read from the drawing's own title block: **宁波地博电气有限公司 /
 > Ningbo Dorabo Electric CO., Ltd**, brand **DORABO** **[DWG]**.
 > Document: `DB2EK-2.54-XXP-C-S` **customer drawing**, rev **T0-1**, sheet 1/1, A4, scale 1:1,
-> drawn *Steven Lu* / checked *Duck Mao* / approved *JTing Chen*, all dated **2022-04-23**
-> **[DWG]**.
+> drawn _Steven Lu_ / checked _Duck Mao_ / approved _JTing Chen_, all dated **2022-04-23** > **[DWG]**.
 
 **Evidence codes.** **[DWG]** = this drawing · **[SCH]** = DinMeter schematic ·
 **[DOC]** = M5Stack DinMeter product/doc page.
 
 > ⚠ **Naming correction.** Existing DinMeter records romanise the manufacturer as
-> *"Ningbo Dibo Electric"*. The company's **own English name on its own drawing** is
-> **Ningbo Dorabo Electric CO., Ltd**, with the brand rendered `DORABO`. *Dibo* is a plausible
+> _"Ningbo Dibo Electric"_. The company's **own English name on its own drawing** is
+> **Ningbo Dorabo Electric CO., Ltd**, with the brand rendered `DORABO`. _Dibo_ is a plausible
 > pinyin transliteration of 地博 but it is not what the vendor calls itself. Use **Dorabo** —
 > it is also the only spelling that will find the company in a search.
 
@@ -37,7 +36,7 @@ Colour codes: `1` Green · `2` Black · `3` Blue · `4` Clear · `5` Gray · `6`
 > as `DB2EK-2.54-2P-GN-S.pdf` — `GN` where the vendor's decode expects the numeral `1` for green.
 > The correct vendor ordering code for the fitted part is therefore **`DB2EK-2.54-02P-1-S`**, and
 > `DB2EK-2.54-2P-GN-S` is M5Stack's own descriptive shorthand, not an orderable part number.
-> *(inferred from the decode block; no vendor price list was consulted.)*
+> _(inferred from the decode block; no vendor price list was consulted.)_
 
 **The drawing is generic across the series.** It covers **02–24 poles**; nothing on the sheet is
 specific to the 2-pole variant. Every dimension below is either a constant or a formula in `N`.
@@ -49,43 +48,43 @@ it is not a defect: they are different standards with different derating philoso
 
 **UL/CUL** (`UL` mark on the sheet) **[DWG]**:
 
-| Use group | B | C | D |
-|---|---:|---:|---:|
-| Rated voltage | **150 V** | — | — |
-| Rated current | **5 A** | — | — |
+| Use group     |         B |   C |   D |
+| ------------- | --------: | --: | --: |
+| Rated voltage | **150 V** |   — |   — |
+| Rated current |   **5 A** |   — |   — |
 
 **IEC** (`VDE` mark on the sheet) **[DWG]**:
 
-| | III | III | II |
-|---|---:|---:|---:|
-| Overvoltage category | III | III | II |
-| Pollution degree | 3 | 2 | 2 |
-| Rated voltage | **100 V** | **130 V** | **320 V** |
-| Rated current | **5 A** | **5 A** | **5 A** |
-| Rated impulse withstand | 1.5 kV | 1.5 kV | 1.5 kV |
+|                         |       III |       III |        II |
+| ----------------------- | --------: | --------: | --------: |
+| Overvoltage category    |       III |       III |        II |
+| Pollution degree        |         3 |         2 |         2 |
+| Rated voltage           | **100 V** | **130 V** | **320 V** |
+| Rated current           |   **5 A** |   **5 A** |   **5 A** |
+| Rated impulse withstand |    1.5 kV |    1.5 kV |    1.5 kV |
 
 Withstanding voltage **1300 V for 1 minute** **[DWG]**.
 
-> **Read the voltage ratings as a set, not as a maximum.** 320 V is available *only* at
+> **Read the voltage ratings as a set, not as a maximum.** 320 V is available _only_ at
 > overvoltage category II and pollution degree 2 — i.e. a clean, mains-isolated enclosure. In a
 > dirtier environment (pollution degree 3) the same part is a **100 V** connector. The current
 > rating is **5 A in every case**.
 
 ## 3. Wire, mechanical and material
 
-| Property | Value | **[DWG]** |
-|---|---|---|
-| Wire range | **26–20 AWG**, solid or stranded | |
-| Conductor cross-section | **0.5 mm²** | |
-| **Stripping length** | **5–6 mm** | |
-| **Screw torque (max)** | **M1.6 / 0.1 N·m** | |
-| Pitch | **2.54 mm** | |
-| Poles available | **02–24** | |
-| Insulation material | **PA66** | |
-| Flammability | **UL94V-0** | |
-| Contact material | **copper alloy**, **nickel plated** | |
-| Operating temperature | **−40 to +105 °C** | |
-| Pin dimensions / PCB hole diameter | **listed as "–"** — not specified on this sheet | |
+| Property                           | Value                                           | **[DWG]** |
+| ---------------------------------- | ----------------------------------------------- | --------- |
+| Wire range                         | **26–20 AWG**, solid or stranded                |           |
+| Conductor cross-section            | **0.5 mm²**                                     |           |
+| **Stripping length**               | **5–6 mm**                                      |           |
+| **Screw torque (max)**             | **M1.6 / 0.1 N·m**                              |           |
+| Pitch                              | **2.54 mm**                                     |           |
+| Poles available                    | **02–24**                                       |           |
+| Insulation material                | **PA66**                                        |           |
+| Flammability                       | **UL94V-0**                                     |           |
+| Contact material                   | **copper alloy**, **nickel plated**             |           |
+| Operating temperature              | **−40 to +105 °C**                              |           |
+| Pin dimensions / PCB hole diameter | **listed as "–"** — not specified on this sheet |           |
 
 Body dimensions **[DWG]**: width **N × 2.54 + 0.60 mm** (so **5.68 mm** for 2 poles), height
 **13.15 mm**, depth **10.50 mm**, with a **5.85 mm** dimension to the wire-entry face.
@@ -135,15 +134,15 @@ the v1.0 bundle lists a "DC-JACK terminal" **[DOC]**. Same part, different bundl
 > either limit, so the connector is not a design risk here — but it is also **not a power
 > terminal**, and it should not be repurposed as one.
 
-> ⚠ **Strain relief.** The DinMeter's own feature guide already warns that this is *"a screw
-> terminal on a small body"*
+> ⚠ **Strain relief.** The DinMeter's own feature guide already warns that this is _"a screw
+> terminal on a small body"_
 > ([`features/din-mounting-and-mechanical.md`](../../../devices/m5stack/dinmeter/features/din-mounting-and-mechanical.md)).
 > §3 gives the number behind that warning: **M1.6 screws at 0.1 N·m**.
 
 ## Artifacts
 
-| File | Bytes | SHA-256 | Notes |
-|---|---:|---|---|
+| File                                                                                                                                                     |   Bytes | SHA-256                                                            | Notes                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
 | [`artifacts/db2ek-2.54-xxp-c-s-customer-drawing-rev-t0-1-m5stack-mirror.pdf`](artifacts/db2ek-2.54-xxp-c-s-customer-drawing-rev-t0-1-m5stack-mirror.pdf) | 383 085 | `ed6e82d9ca0d69f082dd0313a0d5d57220c072061d6a4bffaf8a18cd7977779d` | 1 page, A4, **page rotation 270°**. Retrieved **2026-09-04**, filed **2026-09-20** |
 
 Source URL (M5Stack mirror — note it is filed under **M5Dial's** path, not DinMeter's):
@@ -159,7 +158,7 @@ space-containing URL filename); bytes unchanged.
 `TYPE: CUSTOMER_DRAWING` with no licence or confidentiality notice · **Redistribution status**
 `unknown`.
 
-**Text-layer note.** The PDF was produced by *"Microsoft: Print To PDF"* from an AutoCAD model
+**Text-layer note.** The PDF was produced by _"Microsoft: Print To PDF"_ from an AutoCAD model
 (`Title: F:\0Z5P\DB2EK-2.54\DB2EK-2.54-XXP-C-S Model (1)`, `Author: 86134`, created
 2022-04-24). Its text layer yields only **ten lines** — the part-number decode block. **Every
 number in §2 and §3 was read from a 150 dpi render**, not from extracted text. The render was
@@ -178,14 +177,14 @@ board header, not by part number**, and the header is undocumented here (§4). B
 
 ## Gaps
 
-* **The mating PCB header is not identified and not documented** (§4). That is the piece a board
+- **The mating PCB header is not identified and not documented** (§4). That is the piece a board
   designer actually needs.
-* **No vendor sourcing guide** exists for Dorabo — no `vendors/dorabo/` record. The only copy of
+- **No vendor sourcing guide** exists for Dorabo — no `vendors/dorabo/` record. The only copy of
   this drawing held here came from M5Stack's bucket; Dorabo's own site was not reached in this
   pass, and no attempt is recorded.
-* **Mating cycles, insertion/withdrawal force and contact resistance are not on the sheet** and
+- **Mating cycles, insertion/withdrawal force and contact resistance are not on the sheet** and
   were not found elsewhere.
-* Whether the fitted part is genuinely a Dorabo part or a look-alike from another maker is
-  **unverified** — the identification rests on M5Stack having published *this* drawing for *this*
+- Whether the fitted part is genuinely a Dorabo part or a look-alike from another maker is
+  **unverified** — the identification rests on M5Stack having published _this_ drawing for _this_
   connector, not on a marking on the physical part.
-* Rev **T0-1** (2022-04-23) may not be current; no newer revision was sought.
+- Rev **T0-1** (2022-04-23) may not be current; no newer revision was sought.

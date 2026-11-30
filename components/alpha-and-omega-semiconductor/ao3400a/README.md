@@ -33,12 +33,12 @@
               Q1 source ──── GND
 ```
 
-| Element | Value | Purpose |
-|---|---|---|
-| `Q1` | **AO3400A**, SOT-23 | Low-side switch |
-| `R3` | **3.9 Ω** | Ballast for the LED string. **The only current-limiting element** |
-| `R4` | **10 kΩ** | Gate-to-source pull-down |
-| Gate net | `LCD_BLK` → **ESP32-S3 GPIO47** | PWM dimming |
+| Element  | Value                           | Purpose                                                           |
+| -------- | ------------------------------- | ----------------------------------------------------------------- |
+| `Q1`     | **AO3400A**, SOT-23             | Low-side switch                                                   |
+| `R3`     | **3.9 Ω**                       | Ballast for the LED string. **The only current-limiting element** |
+| `R4`     | **10 kΩ**                       | Gate-to-source pull-down                                          |
+| Gate net | `LCD_BLK` → **ESP32-S3 GPIO47** | PWM dimming                                                       |
 
 There is **no inductor, no constant-current LED driver and no current sense**. This is the simplest possible backlight: a resistor and a switch.
 
@@ -54,25 +54,25 @@ Without it, the gate's parasitic capacitance would hold charge and the backlight
 
 ## 2. Key specifications **[DOC, AO3400A rev. 3.1, July 2023]**
 
-| Parameter | Value | Unit |
-|---|---:|---|
-| `VDS` drain-source voltage | **30** | V |
-| `VGS` gate-source voltage | **±12** | V |
-| `ID` continuous drain current, `TA` = 25 °C | **5.7** | A |
-| `ID` continuous drain current, `TA` = 70 °C | 4.7 | A |
-| `IDM` pulsed drain current | 30 | A |
-| `RDS(on)` at `VGS` = **10 V** | < **26.5** | mΩ |
-| `RDS(on)` at `VGS` = **4.5 V** | < **32** | mΩ |
-| `RDS(on)` at `VGS` = **2.5 V** | < **48** | mΩ |
-| Power dissipation `PD`, `TA` = 25 °C, steady state | **1.4** | W |
-| Power dissipation `PD`, `TA` = 70 °C, steady state | 0.9 | W |
-| `RθJA` maximum junction-to-ambient, steady state | **125** | °C/W |
-| `RθJA` maximum junction-to-ambient, t ≤ 10 s | 90 | °C/W |
-| `RθJL` maximum junction-to-lead | 63 | °C/W |
-| Junction / storage temperature | −55 to 150 | °C |
-| Package | **SOT-23** (G/D/S) | — |
+| Parameter                                          |              Value | Unit |
+| -------------------------------------------------- | -----------------: | ---- |
+| `VDS` drain-source voltage                         |             **30** | V    |
+| `VGS` gate-source voltage                          |            **±12** | V    |
+| `ID` continuous drain current, `TA` = 25 °C        |            **5.7** | A    |
+| `ID` continuous drain current, `TA` = 70 °C        |                4.7 | A    |
+| `IDM` pulsed drain current                         |                 30 | A    |
+| `RDS(on)` at `VGS` = **10 V**                      |         < **26.5** | mΩ   |
+| `RDS(on)` at `VGS` = **4.5 V**                     |           < **32** | mΩ   |
+| `RDS(on)` at `VGS` = **2.5 V**                     |           < **48** | mΩ   |
+| Power dissipation `PD`, `TA` = 25 °C, steady state |            **1.4** | W    |
+| Power dissipation `PD`, `TA` = 70 °C, steady state |                0.9 | W    |
+| `RθJA` maximum junction-to-ambient, steady state   |            **125** | °C/W |
+| `RθJA` maximum junction-to-ambient, t ≤ 10 s       |                 90 | °C/W |
+| `RθJL` maximum junction-to-lead                    |                 63 | °C/W |
+| Junction / storage temperature                     |         −55 to 150 | °C   |
+| Package                                            | **SOT-23** (G/D/S) | —    |
 
-AOS's own summary: *"combines advanced trench MOSFET technology with a low resistance package to provide extremely low `RDS(ON)`. This device is suitable for use as a load switch or in PWM applications."* **[DOC]** — which is precisely how it is used here.
+AOS's own summary: _"combines advanced trench MOSFET technology with a low resistance package to provide extremely low `RDS(ON)`. This device is suitable for use as a load switch or in PWM applications."_ **[DOC]** — which is precisely how it is used here.
 
 ### 2.1 The specification that makes this the right part
 
@@ -111,17 +111,17 @@ Switching losses are similarly negligible at 50 kHz with a sub-nanocoulomb gate 
 
 The vendor's implementation is `lcd_bl_pwm_bsp.c` **[SRC, `Arduino/examples/08_LVGL_Test/`]**:
 
-| Setting | Value | Comment |
-|---|---|---|
-| Peripheral | **LEDC** (`driver/ledc.h`) | The right choice — hardware PWM, no CPU cost |
-| Speed mode | `LEDC_LOW_SPEED_MODE` | |
-| Timer | `LEDC_TIMER_3` | |
-| Channel | `LEDC_CHANNEL_1` | |
-| Duty resolution | `LEDC_TIMER_8_BIT` | **256 steps**, 0–255 |
-| **Frequency** | **50 kHz** (`50 * 1000`) | See §4.1 |
-| Clock source | `LEDC_SLOW_CLK_RC_FAST` | See §4.2 |
-| GPIO | `EXAMPLE_PIN_NUM_BK_LIGHT` = **47** | |
-| `hpoint` | 0 | Phase |
+| Setting         | Value                               | Comment                                      |
+| --------------- | ----------------------------------- | -------------------------------------------- |
+| Peripheral      | **LEDC** (`driver/ledc.h`)          | The right choice — hardware PWM, no CPU cost |
+| Speed mode      | `LEDC_LOW_SPEED_MODE`               |                                              |
+| Timer           | `LEDC_TIMER_3`                      |                                              |
+| Channel         | `LEDC_CHANNEL_1`                    |                                              |
+| Duty resolution | `LEDC_TIMER_8_BIT`                  | **256 steps**, 0–255                         |
+| **Frequency**   | **50 kHz** (`50 * 1000`)            | See §4.1                                     |
+| Clock source    | `LEDC_SLOW_CLK_RC_FAST`             | See §4.2                                     |
+| GPIO            | `EXAMPLE_PIN_NUM_BK_LIGHT` = **47** |                                              |
+| `hpoint`        | 0                                   | Phase                                        |
 
 ```c
 ledc_timer_config_t timer_conf = {
@@ -151,7 +151,7 @@ Set brightness with `ledc_set_duty()` then `ledc_update_duty()` — the vendor w
 - **Well above the camera-shutter range**, so the screen photographs without rolling bands.
 - **Low enough** that a SOT-23 FET's switching losses stay irrelevant and no gate driver is needed.
 
-There is one caveat: **50 kHz is above the audio band but its *envelope* is not.** If you dim the backlight by ramping duty cycle, the ramp itself is a low-frequency current modulation on the 3V3 rail — and the microphone is on that rail. See [memsensing/msm261d4030h1cpm §6](../../memsensing/msm261d4030h1cpm/README.md#6-power-and-noise). If you record audio while animating a brightness fade, expect to hear the fade.
+There is one caveat: **50 kHz is above the audio band but its _envelope_ is not.** If you dim the backlight by ramping duty cycle, the ramp itself is a low-frequency current modulation on the 3V3 rail — and the microphone is on that rail. See [memsensing/msm261d4030h1cpm §6](../../memsensing/msm261d4030h1cpm/README.md#6-power-and-noise). If you record audio while animating a brightness fade, expect to hear the fade.
 
 ### 4.2 ⚠ `LEDC_SLOW_CLK_RC_FAST` is a questionable choice
 
@@ -190,7 +190,7 @@ This is a firmware improvement, not a hardware limitation, but it is the differe
 
 ### 4.4 GPIO47 is not a strapping pin
 
-Unlike GPIO45 and GPIO46 (which carry the microphone and *are* strapping pins), **GPIO47 has no strapping function on the ESP32-S3** **[DOC ESP32-S3 datasheet]**. It is an ordinary GPIO with no boot-time constraints, which is a sensible place to put a backlight.
+Unlike GPIO45 and GPIO46 (which carry the microphone and _are_ strapping pins), **GPIO47 has no strapping function on the ESP32-S3** **[DOC ESP32-S3 datasheet]**. It is an ordinary GPIO with no boot-time constraints, which is a sensible place to put a backlight.
 
 ## 5. Pitfalls
 
@@ -204,24 +204,24 @@ Unlike GPIO45 and GPIO46 (which carry the microphone and *are* strapping pins), 
 
 ## 6. Alternatives
 
-| Part | Why you might |
-|---|---|
-| **AO3400A** (this) | 30 V, 5.7 A, ~32 mΩ at 4.5 V, SOT-23, extremely cheap and second-sourced everywhere. Correct choice |
-| AO3400 (no `A`) | Earlier revision of the same part. Broadly interchangeable; check the `RDS(on)` grade |
-| SI2302, 2N7002 | 2N7002 is **not** a good substitute — it is ~1–5 Ω, three orders of magnitude worse. SI2302 is fine |
-| DMG3414U, BSS138 | BSS138 has the same objection as 2N7002. DMG3414U is a reasonable logic-level equivalent |
+| Part                                                 | Why you might                                                                                                                   |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **AO3400A** (this)                                   | 30 V, 5.7 A, ~32 mΩ at 4.5 V, SOT-23, extremely cheap and second-sourced everywhere. Correct choice                             |
+| AO3400 (no `A`)                                      | Earlier revision of the same part. Broadly interchangeable; check the `RDS(on)` grade                                           |
+| SI2302, 2N7002                                       | 2N7002 is **not** a good substitute — it is ~1–5 Ω, three orders of magnitude worse. SI2302 is fine                             |
+| DMG3414U, BSS138                                     | BSS138 has the same objection as 2N7002. DMG3414U is a reasonable logic-level equivalent                                        |
 | A dedicated LED driver (e.g. constant-current boost) | Would fix the `Vf`-sensitivity problem in §5.1 and give proper brightness matching board-to-board. Costs an inductor and a part |
 
 Any SOT-23 N-FET with `RDS(on)` well under 100 mΩ at `VGS` = 2.5 V and `VDS` ≥ 20 V will work here. The margins are so large that the choice is essentially free.
 
 ## 7. Open questions
 
-| Question | Status |
-|---|---|
-| Actual backlight current, and the panel's LED `Vf` | **Unknown.** Depends on the unidentified panel — see [generic/lcd-panel-module](../../generic/lcd-panel-module/README.md). Measure across `R3` |
-| Whether the panel has one LED string or two in parallel | **Probably two** — the connector wires `LEDA` on two pins and `LEDK` on two pins **[SCH, INF]**, but this is not confirmed |
-| `R3` package/power rating | **Not stated** in the schematic |
-| `Q1` date code / lot | **Unknown** |
+| Question                                                | Status                                                                                                                                         |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actual backlight current, and the panel's LED `Vf`      | **Unknown.** Depends on the unidentified panel — see [generic/lcd-panel-module](../../generic/lcd-panel-module/README.md). Measure across `R3` |
+| Whether the panel has one LED string or two in parallel | **Probably two** — the connector wires `LEDA` on two pins and `LEDK` on two pins **[SCH, INF]**, but this is not confirmed                     |
+| `R3` package/power rating                               | **Not stated** in the schematic                                                                                                                |
+| `Q1` date code / lot                                    | **Unknown**                                                                                                                                    |
 
 ## Manufacturer
 
@@ -240,12 +240,12 @@ Any SOT-23 N-FET with `RDS(on)` well under 100 mΩ at `VGS` = 2.5 V and `VDS` �
 
 ## Authoritative sources
 
-| Title | URL | Retrieved | Local artifact |
-|---|---|---:|---|
-| AO3400A datasheet, rev. 3.1 (July 2023) — source of every figure in §2 | https://aosmd.com/res/data_sheets/AO3400A.pdf | 2026-08-21 | [artifacts/ao3400a-datasheet.pdf](artifacts/ao3400a-datasheet.pdf) |
-| AOS AO3400A product page | https://aosmd.com/products/mosfets/n-channel/AO3400A | 2026-08-21 | — |
-| Board schematic sheet 1 — `Q1`, `R3` 3.9 Ω, `R4` 10 kΩ, `LEDA`/`LEDK`, `LCD_BLK` | — | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png` |
-| Board schematic sheet 2 — `LCD_BLK` aliased to GPIO47 | — | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png` |
-| Waveshare demo `08_LVGL_Test` — `lcd_bl_pwm_bsp.c`, the LEDC configuration | — | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/examples/08_LVGL_Test/` |
-| ESP-IDF v5.3.2 LEDC driver | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/ledc.html | 2026-08-23 | closest archived PDF: `../../espressif/esp32-s3r8/artifacts/esp-idf-programming-guide-v5.2.5-esp32s3.pdf` |
-| ESP32-S3 datasheet (GPIO47 has no strapping function) | https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf | 2026-08-21 | `../../espressif/esp32-s3r8/artifacts/esp32-s3-datasheet.pdf` |
+| Title                                                                            | URL                                                                                               |  Retrieved | Local artifact                                                                                                                     |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------: | ---------------------------------------------------------------------------------------------------------------------------------- |
+| AO3400A datasheet, rev. 3.1 (July 2023) — source of every figure in §2           | https://aosmd.com/res/data_sheets/AO3400A.pdf                                                     | 2026-08-21 | [artifacts/ao3400a-datasheet.pdf](artifacts/ao3400a-datasheet.pdf)                                                                 |
+| AOS AO3400A product page                                                         | https://aosmd.com/products/mosfets/n-channel/AO3400A                                              | 2026-08-21 | —                                                                                                                                  |
+| Board schematic sheet 1 — `Q1`, `R3` 3.9 Ω, `R4` 10 kΩ, `LEDA`/`LEDK`, `LCD_BLK` | —                                                                                                 | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png` |
+| Board schematic sheet 2 — `LCD_BLK` aliased to GPIO47                            | —                                                                                                 | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png`                                                             |
+| Waveshare demo `08_LVGL_Test` — `lcd_bl_pwm_bsp.c`, the LEDC configuration       | —                                                                                                 | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/examples/08_LVGL_Test/`                                               |
+| ESP-IDF v5.3.2 LEDC driver                                                       | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/ledc.html | 2026-08-23 | closest archived PDF: `../../espressif/esp32-s3r8/artifacts/esp-idf-programming-guide-v5.2.5-esp32s3.pdf`                          |
+| ESP32-S3 datasheet (GPIO47 has no strapping function)                            | https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf             | 2026-08-21 | `../../espressif/esp32-s3r8/artifacts/esp32-s3-datasheet.pdf`                                                                      |

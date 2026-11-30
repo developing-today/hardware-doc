@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `components/espressif/esp32-s3-wroom-1/artifacts/certification/2AC7Z-ESPS3WROOM1-user-manual-6102626.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/components/espressif/esp32-s3-wroom-1/artifacts/certification/2AC7Z-ESPS3WROOM1-user-manual-6102626.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 886,672 B (0.85 MiB) |
-| SHA-256 | `f8d1d246c0c849a6d51681f716c959ae554a3597aa73e74767b5734bdbf2a301` |
-| FCC ID | **`2AC7Z-ESPS3WROOM1`** |
-| Exhibit type | **Users Manual** |
-| Exhibit title, as filed | User manual |
-| FCC document id | 6102626 |
-| Upstream publication date | 2022-09-08 |
-| Grant date | 2026-02-27 |
-| Equipment class | BrushBot, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | ESPRESSIF SYSTEMS (SHANGHAI) CO., LTD 🇨🇳 |
-| Test firm | SGS-CSTC Standards Technical Services Co., Ltd. |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `components/espressif/esp32-s3-wroom-1/artifacts/certification/2AC7Z-ESPS3WROOM1-user-manual-6102626.pdf`                                                                |
+| Archived to               | `/home/user/repo-archive/hardware-doc/components/espressif/esp32-s3-wroom-1/artifacts/certification/2AC7Z-ESPS3WROOM1-user-manual-6102626.pdf`                           |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 886,672 B (0.85 MiB)                                                                                                                                                     |
+| SHA-256                   | `f8d1d246c0c849a6d51681f716c959ae554a3597aa73e74767b5734bdbf2a301`                                                                                                       |
+| FCC ID                    | **`2AC7Z-ESPS3WROOM1`**                                                                                                                                                  |
+| Exhibit type              | **Users Manual**                                                                                                                                                         |
+| Exhibit title, as filed   | User manual                                                                                                                                                              |
+| FCC document id           | 6102626                                                                                                                                                                  |
+| Upstream publication date | 2022-09-08                                                                                                                                                               |
+| Grant date                | 2026-02-27                                                                                                                                                               |
+| Equipment class           | BrushBot, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                   |
+| Applicant                 | ESPRESSIF SYSTEMS (SHANGHAI) CO., LTD 🇨🇳                                                                                                                                 |
+| Test firm                 | SGS-CSTC Standards Technical Services Co., Ltd.                                                                                                                          |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

@@ -16,7 +16,7 @@
 >
 > It also confirms two documented gaps: `BSP_LCD_TOUCH_RST` and `BSP_LCD_TOUCH_INT` are both
 > `GPIO_NUM_NC` (C11), and there is **no define at all** for GPIO45 (SD power, C13) or GPIO33
-> (`BL_EN`, C12) — so those omissions are in the vendor's *library*, not merely its demos.
+> (`BL_EN`, C12) — so those omissions are in the vendor's _library_, not merely its demos.
 >
 > Waveshare's official `docs/HARDWARE.md` states the same values for I²C, LCD reset, backlight,
 > `TP_RST` → GPIO23 via `R62`, `TP_INT` → TP2 with no MCU route, SD on GPIO39–44, and audio on
@@ -43,27 +43,27 @@ which is why a plain text grep never produced the mapping.
 
 One FPC carries both the MIPI-DSI panel and the I²C touch controller.
 
-| P1 pin | Signal | Net | GPIO | Evidence |
-|---:|---|---|---:|---|
-| 1, 2 | CTP_VCI | `ESP_3V3` | — | Schematic |
-| 3 | CTP_RESET | `TP_RST` | **23** | Schematic (`R62`, 0 Ω) |
-| 4 | CTP_SCL | `ESP_I2C_SCL` | **8** | Schematic + demo source |
-| 5 | CTP_SDA | `ESP_I2C_SDA` | **7** | Schematic + demo source |
-| 6 | CTP_INT | `TP_INT` | **none — see below** | Schematic |
-| 7, 10, 13, 16, 19, 22 | GND | — | — | Schematic |
-| 8, 9 | MIPI_D1N / D1P | — | — | Schematic |
-| 11, 12 | MIPI_D2M / D2P | — | — | Schematic |
-| 14, 15 | CLKN / CLKP | `DSI_CLK_N/P` | — | Schematic |
-| 17, 18 | MIPI_D1N / D1P | `DSI_D1_N/P` | — | Schematic |
-| 20, 21 | MIPI_D0N / D0P | `DSI_D0_N/P` | — | Schematic |
-| 23 | PWM | — | — | Schematic |
-| 24 | TE (tearing effect) | — | — | Schematic |
-| 25 | RESET (panel) | `RESET` | **27** | Schematic (`R11`, 0 Ω) + demo source |
-| 26 | IOVCC | `ESP_3V3` | — | Schematic |
-| 27 | VCI | `ESP_3V3` | — | Schematic |
-| 28, 29 | LEDK | `VLED-` | — | Schematic |
-| 30 | LEDA | `VLED+` | — | Schematic |
-| 31, 32 | GND | — | — | Schematic |
+|                P1 pin | Signal              | Net           |                 GPIO | Evidence                             |
+| --------------------: | ------------------- | ------------- | -------------------: | ------------------------------------ |
+|                  1, 2 | CTP_VCI             | `ESP_3V3`     |                    — | Schematic                            |
+|                     3 | CTP_RESET           | `TP_RST`      |               **23** | Schematic (`R62`, 0 Ω)               |
+|                     4 | CTP_SCL             | `ESP_I2C_SCL` |                **8** | Schematic + demo source              |
+|                     5 | CTP_SDA             | `ESP_I2C_SDA` |                **7** | Schematic + demo source              |
+|                     6 | CTP_INT             | `TP_INT`      | **none — see below** | Schematic                            |
+| 7, 10, 13, 16, 19, 22 | GND                 | —             |                    — | Schematic                            |
+|                  8, 9 | MIPI_D1N / D1P      | —             |                    — | Schematic                            |
+|                11, 12 | MIPI_D2M / D2P      | —             |                    — | Schematic                            |
+|                14, 15 | CLKN / CLKP         | `DSI_CLK_N/P` |                    — | Schematic                            |
+|                17, 18 | MIPI_D1N / D1P      | `DSI_D1_N/P`  |                    — | Schematic                            |
+|                20, 21 | MIPI_D0N / D0P      | `DSI_D0_N/P`  |                    — | Schematic                            |
+|                    23 | PWM                 | —             |                    — | Schematic                            |
+|                    24 | TE (tearing effect) | —             |                    — | Schematic                            |
+|                    25 | RESET (panel)       | `RESET`       |               **27** | Schematic (`R11`, 0 Ω) + demo source |
+|                    26 | IOVCC               | `ESP_3V3`     |                    — | Schematic                            |
+|                    27 | VCI                 | `ESP_3V3`     |                    — | Schematic                            |
+|                28, 29 | LEDK                | `VLED-`       |                    — | Schematic                            |
+|                    30 | LEDA                | `VLED+`       |                    — | Schematic                            |
+|                31, 32 | GND                 | —             |                    — | Schematic                            |
 
 The panel reset on **GPIO27** independently confirms the value in Waveshare's demo code. That
 agreement between two unrelated sources is the strongest evidence in this record.
@@ -79,15 +79,15 @@ Touch must be polled.**
 
 This is a firm reading of the schematic, but it is an argument from absence, so treat it as
 **high confidence, not certainty**. If you need interrupt-driven touch, TP2 is where you would
-bodge a wire. Note the 0 Ω resistor is populated, so the net *is* driven — it simply has nowhere
+bodge a wire. Note the 0 Ω resistor is populated, so the net _is_ driven — it simply has nowhere
 to go.
 
 ## Backlight — two separate controls
 
-| Function | Net | GPIO | Evidence | Used by demo? |
-|---|---|---:|---|---|
-| Backlight **enable** | `BL_EN` | **33** | Schematic (`R61`, 0 Ω) | **No** |
-| Backlight **brightness** (PWM) | `LCD_BL_PWM` | **26** | Schematic (`R65`, 0 Ω) + demo source | Yes |
+| Function                       | Net          |   GPIO | Evidence                             | Used by demo? |
+| ------------------------------ | ------------ | -----: | ------------------------------------ | ------------- |
+| Backlight **enable**           | `BL_EN`      | **33** | Schematic (`R61`, 0 Ω)               | **No**        |
+| Backlight **brightness** (PWM) | `LCD_BL_PWM` | **26** | Schematic (`R65`, 0 Ω) + demo source | Yes           |
 
 The demo drives only **GPIO26**, active low. **GPIO33 (`BL_EN`) is never touched by any shipped
 demo.**
@@ -100,19 +100,19 @@ modulate GPIO26.
 
 ## microSD — connector `SD1`
 
-| SD1 pin | Signal | GPIO | Evidence |
-|---:|---|---:|---|
-| 1 | DAT2 | **41** | Schematic |
-| 2 | CD/DAT3 | **42** | Schematic |
-| 3 | CMD | **44** | Schematic |
-| 4 | VDD | `SD1_VDD` (switched) | Schematic |
-| 5 | CLK | **43** | Schematic |
-| 6 | VSS | GND | Schematic |
-| 7 | DAT0 | **39** | Schematic |
-| 8 | DAT1 | **40** | Schematic |
-| 9 | CD (card detect) | — | Schematic |
-| 10 | GND | — | Schematic |
-| — | **VDD power switch** | **45** | Schematic — gate of `Q1` (AO3401 P-MOSFET) |
+| SD1 pin | Signal               |                 GPIO | Evidence                                   |
+| ------: | -------------------- | -------------------: | ------------------------------------------ |
+|       1 | DAT2                 |               **41** | Schematic                                  |
+|       2 | CD/DAT3              |               **42** | Schematic                                  |
+|       3 | CMD                  |               **44** | Schematic                                  |
+|       4 | VDD                  | `SD1_VDD` (switched) | Schematic                                  |
+|       5 | CLK                  |               **43** | Schematic                                  |
+|       6 | VSS                  |                  GND | Schematic                                  |
+|       7 | DAT0                 |               **39** | Schematic                                  |
+|       8 | DAT1                 |               **40** | Schematic                                  |
+|       9 | CD (card detect)     |                    — | Schematic                                  |
+|      10 | GND                  |                    — | Schematic                                  |
+|       — | **VDD power switch** |               **45** | Schematic — gate of `Q1` (AO3401 P-MOSFET) |
 
 The card is on a **switched supply**: GPIO45 drives an AO3401 P-channel MOSFET that gates
 `SD1_VDD`. This is genuinely important and appears in **no** demo — you must power the card before
@@ -142,10 +142,10 @@ See [C1](./gaps-and-conflicts.md#c1--microsd-pin-assignment--resolved-2026-08-24
 
 ## I²C — one bus, three devices
 
-| Signal | GPIO | Evidence |
-|---|---:|---|
-| SDA | **7** | Schematic + demo source |
-| SCL | **8** | Schematic + demo source |
+| Signal |  GPIO | Evidence                |
+| ------ | ----: | ----------------------- |
+| SDA    | **7** | Schematic + demo source |
+| SCL    | **8** | Schematic + demo source |
 
 Devices: **GT911** touch (FPC pins 4/5), **ES8311** codec, **ES7210** echo-cancel ADC.
 
@@ -155,46 +155,46 @@ takes out touch **and** audio together.
 
 ## I²S — audio
 
-| Signal | GPIO | Evidence |
-|---|---:|---|
-| MCLK | **13** | Demo source (`CONFIG_IDF_TARGET_ESP32P4` branch) |
-| BCLK | **12** | Demo source |
-| WS / LRCK | **10** | Demo source |
-| DOUT (SoC → codec) | **9** | Demo source |
-| DIN (codec → SoC) | **11** | Demo source |
-| Amplifier enable | **53** | Demo source (`GPIO_OUTPUT_PA`) |
+| Signal             |   GPIO | Evidence                                         |
+| ------------------ | -----: | ------------------------------------------------ |
+| MCLK               | **13** | Demo source (`CONFIG_IDF_TARGET_ESP32P4` branch) |
+| BCLK               | **12** | Demo source                                      |
+| WS / LRCK          | **10** | Demo source                                      |
+| DOUT (SoC → codec) |  **9** | Demo source                                      |
+| DIN (codec → SoC)  | **11** | Demo source                                      |
+| Amplifier enable   | **53** | Demo source (`GPIO_OUTPUT_PA`)                   |
 
 Originally code-only, these are now **confirmed** by Waveshare's `docs/HARDWARE.md`, which states
-*"ES8311/ES7210 use I2S GPIO9..GPIO13 and PA enable GPIO53; this matches the BSP contract."*
+_"ES8311/ES7210 use I2S GPIO9..GPIO13 and PA enable GPIO53; this matches the BSP contract."_
 
 ## Complete verified GPIO map
 
-| GPIO | Function | Confidence |
-|---:|---|---|
-| 7 | I²C SDA | **Confirmed** — schematic + code |
-| 8 | I²C SCL | **Confirmed** — schematic + code |
-| 9 | I²S DOUT | **Confirmed** — code + vendor BSP contract |
-| 10 | I²S WS | **Confirmed** |
-| 11 | I²S DIN | **Confirmed** |
-| 12 | I²S BCLK | **Confirmed** |
-| 13 | I²S MCLK | **Confirmed** |
-| 23 | Touch reset (`TP_RST`) | **Schematic** |
-| 26 | Backlight PWM | **Confirmed** — schematic + code |
-| 27 | Panel reset | **Confirmed** — schematic + code |
-| 33 | Backlight enable (`BL_EN`) | **Schematic** — unused by demos |
-| 39 | SD DAT0 | **Schematic** |
-| 40 | SD DAT1 | **Schematic** |
-| 41 | SD DAT2 | **Schematic** |
-| 42 | SD CD/DAT3 | **Schematic** |
-| 43 | SD CLK | **Schematic** |
-| 44 | SD CMD | **Schematic** |
-| 45 | SD VDD power switch | **Schematic** — unused by demos |
-| 53 | Speaker amplifier enable | **Confirmed** — code + vendor BSP contract |
+| GPIO | Function                   | Confidence                                 |
+| ---: | -------------------------- | ------------------------------------------ |
+|    7 | I²C SDA                    | **Confirmed** — schematic + code           |
+|    8 | I²C SCL                    | **Confirmed** — schematic + code           |
+|    9 | I²S DOUT                   | **Confirmed** — code + vendor BSP contract |
+|   10 | I²S WS                     | **Confirmed**                              |
+|   11 | I²S DIN                    | **Confirmed**                              |
+|   12 | I²S BCLK                   | **Confirmed**                              |
+|   13 | I²S MCLK                   | **Confirmed**                              |
+|   23 | Touch reset (`TP_RST`)     | **Schematic**                              |
+|   26 | Backlight PWM              | **Confirmed** — schematic + code           |
+|   27 | Panel reset                | **Confirmed** — schematic + code           |
+|   33 | Backlight enable (`BL_EN`) | **Schematic** — unused by demos            |
+|   39 | SD DAT0                    | **Schematic**                              |
+|   40 | SD DAT1                    | **Schematic**                              |
+|   41 | SD DAT2                    | **Schematic**                              |
+|   42 | SD CD/DAT3                 | **Schematic**                              |
+|   43 | SD CLK                     | **Schematic**                              |
+|   44 | SD CMD                     | **Schematic**                              |
+|   45 | SD VDD power switch        | **Schematic** — unused by demos            |
+|   53 | Speaker amplifier enable   | **Confirmed** — code + vendor BSP contract |
 
 ## 40-pin expansion header `J8`
 
-Designator **`J8`**, 2.54 mm pitch. Waveshare: *"compatible with some Raspberry Pi HATs (**requires
-pin header adapter**)"*.
+Designator **`J8`**, 2.54 mm pitch. Waveshare: _"compatible with some Raspberry Pi HATs (**requires
+pin header adapter**)"_.
 
 ### Signal mapping
 
@@ -202,28 +202,28 @@ Derived from the schematic by coordinate pairing, spot-verified visually. The **
 method was validated against `J4` and `J6`**, whose small pinouts could be read directly and
 matched exactly.
 
-| Pin | Signal | Pin | Signal |
-|---:|---|---:|---|
-| 1 | **power/GND — not identified** | 2 | **power/GND — not identified** |
-| 3 | **power/GND — not identified** | 4 | GPIO30 |
-| 5 | GPIO47 | 6 | GPIO46 |
-| 7 | GPIO52 | 8 | GPIO31 |
-| 9 | GPIO48 | 10 | **power/GND — not identified** |
-| 11 | GPIO32 | 12 | GPIO34 |
-| 13 | GPIO51 | 14 | **power/GND — not identified** |
-| 15 | USB1P1_N | 16 | USB1P1_P |
-| 17 | **power/GND — not identified** | 18 | GPIO49 |
-| 19 | GPIO50 | 20 | GPIO36 |
-| 21 | GPIO2 | 22 | GPIO35 |
-| 23 | GPIO3 | 24 | **power/GND — not identified** |
-| 25 | **power/GND — not identified** | 26 | GPIO4 |
-| 27 | GPIO28 | 28 | GPIO5 |
-| 29 | GPIO20 | 30 | **power/GND — not identified** |
-| 31 | GPIO21 | 32 | GPIO22 |
-| 33 | **power/GND — not identified** | 34 | GPIO38 |
-| 35 | GPIO29 | 36 | GPIO37 |
-| 37 | ESP_I2C_SCL (GPIO8) | 38 | **power/GND — not identified** |
-| 39 | ESP_I2C_SDA (GPIO7) | 40 | **power/GND — not identified** |
+| Pin | Signal                         | Pin | Signal                         |
+| --: | ------------------------------ | --: | ------------------------------ |
+|   1 | **power/GND — not identified** |   2 | **power/GND — not identified** |
+|   3 | **power/GND — not identified** |   4 | GPIO30                         |
+|   5 | GPIO47                         |   6 | GPIO46                         |
+|   7 | GPIO52                         |   8 | GPIO31                         |
+|   9 | GPIO48                         |  10 | **power/GND — not identified** |
+|  11 | GPIO32                         |  12 | GPIO34                         |
+|  13 | GPIO51                         |  14 | **power/GND — not identified** |
+|  15 | USB1P1_N                       |  16 | USB1P1_P                       |
+|  17 | **power/GND — not identified** |  18 | GPIO49                         |
+|  19 | GPIO50                         |  20 | GPIO36                         |
+|  21 | GPIO2                          |  22 | GPIO35                         |
+|  23 | GPIO3                          |  24 | **power/GND — not identified** |
+|  25 | **power/GND — not identified** |  26 | GPIO4                          |
+|  27 | GPIO28                         |  28 | GPIO5                          |
+|  29 | GPIO20                         |  30 | **power/GND — not identified** |
+|  31 | GPIO21                         |  32 | GPIO22                         |
+|  33 | **power/GND — not identified** |  34 | GPIO38                         |
+|  35 | GPIO29                         |  36 | GPIO37                         |
+|  37 | ESP_I2C_SCL (GPIO8)            |  38 | **power/GND — not identified** |
+|  39 | ESP_I2C_SDA (GPIO7)            |  40 | **power/GND — not identified** |
 
 **28 of 40 pins carry a named signal. The other 12 do not, and are deliberately left
 unidentified.**
@@ -232,7 +232,7 @@ unidentified.**
 
 Ground and power connections are drawn as **schematic symbols, not text labels**, so they yield no
 token to pair against. Twelve pins — **1, 2, 3, 10, 14, 17, 24, 25, 30, 33, 38, 40** — are
-therefore known to be *power or ground*, but **which is 5 V, which is 3V3 and which is GND is not
+therefore known to be _power or ground_, but **which is 5 V, which is 3V3 and which is GND is not
 established**.
 
 The header does carry `VCC_5V`, `ESP_3V3` and nine `GND` connections; they simply cannot be
@@ -245,8 +245,8 @@ destroys hardware.
 
 Compare the power/GND positions:
 
-| | This board | Raspberry Pi |
-|---|---|---|
+|                | This board                                  | Raspberry Pi                              |
+| -------------- | ------------------------------------------- | ----------------------------------------- |
 | Power/GND pins | 1, 2, 3, 10, 14, 17, 24, 25, 30, 33, 38, 40 | 1, 2, 4, 6, 9, 14, 17, 20, 25, 30, 34, 39 |
 
 Only six of twelve coincide, and the mismatches are decisive: **pin 4 is a GPIO here but 5 V on a
@@ -266,8 +266,8 @@ or a stuck device takes out touch and audio too. Check addresses with `03_i2c_to
 
 Waveshare's **Chinese** storefront states:
 
-> 板上引出 2 * 20 排座，引出 **28** 个剩余可编程 GPIO 接口
-> *"The board brings out a 2 × 20 header, exposing **28** remaining programmable GPIO interfaces."*
+> 板上引出 2 _ 20 排座，引出 **28** 个剩余可编程 GPIO 接口
+> _"The board brings out a 2 × 20 header, exposing **28** remaining programmable GPIO interfaces."\*
 
 My schematic extraction found **exactly 28 named signal pins** (24 GPIO + I²C SDA/SCL + USB1P1_N/P)
 and 12 unlabelled power/GND pins. **28 + 12 = 40.**
@@ -289,11 +289,11 @@ remain an explicit gap.
 
 15-pin, 1.0 mm pitch FPC. Confirmed nets:
 
-| Signal group | Nets |
-|---|---|
-| Data lane 0 | `CSI_D0_N`, `CSI_D0_P` |
-| Data lane 1 | `CSI_D1_N`, `CSI_D1_P` |
-| Clock | `CSI_CLK_N`, `CSI_CLK_P` |
+| Signal group   | Nets                         |
+| -------------- | ---------------------------- |
+| Data lane 0    | `CSI_D0_N`, `CSI_D0_P`       |
+| Data lane 1    | `CSI_D1_N`, `CSI_D1_P`       |
+| Clock          | `CSI_CLK_N`, `CSI_CLK_P`     |
 | Sensor control | `ESP_I2C_SDA`, `ESP_I2C_SCL` |
 
 **This resolves an open question in the camera guide:** the camera's SCCB control **does** share
@@ -306,31 +306,31 @@ Two data lanes plus clock matches the documented "MIPI-2lane camera" support.
 
 SH1.0 4-pin. **Read directly from the schematic and visually confirmed.**
 
-| Pin | Signal |
-|---:|---|
-| 1 | `C6_U0TXD` |
-| 2 | `C6_U0RXD` |
-| 3 | `GND` |
-| 4 | `C6_IO9` |
+| Pin | Signal     |
+| --: | ---------- |
+|   1 | `C6_U0TXD` |
+|   2 | `C6_U0RXD` |
+|   3 | `GND`      |
+|   4 | `C6_IO9`   |
 
 This is the header for flashing the ESP32-C6 radio co-processor. **`C6_IO9` is the C6's strapping
 pin** — held low at reset to enter download mode, exactly as `GPIO9` works on other ESP32-C6
 designs. So the header exposes TX, RX, GND and the boot strap: everything needed to flash the C6
 with a standard USB-UART adapter.
 
-That materially narrows the "C6 firmware procedure unknown" gap: the *interface* is now understood
+That materially narrows the "C6 firmware procedure unknown" gap: the _interface_ is now understood
 even though Waveshare publish neither the image nor the offsets.
 
 ## I²C expansion header `J6`
 
 SH1.0 4-pin. **Read directly and visually confirmed.**
 
-| Pin | Signal |
-|---:|---|
-| 1 | `GND` |
-| 2 | `ESP_3V3` |
-| 3 | `ESP_I2C_SDA` (GPIO7) |
-| 4 | `ESP_I2C_SCL` (GPIO8) |
+| Pin | Signal                |
+| --: | --------------------- |
+|   1 | `GND`                 |
+|   2 | `ESP_3V3`             |
+|   3 | `ESP_I2C_SDA` (GPIO7) |
+|   4 | `ESP_I2C_SCL` (GPIO8) |
 
 A Qwiic/STEMMA-style breakout of the **shared** I²C bus — same caveat as `J8` pins 37/39.
 
@@ -339,25 +339,25 @@ A Qwiic/STEMMA-style breakout of the **shared** I²C bus — same caveat as `J8`
 Not on a connector — the internal bus between the P4 and the radio co-processor. Values from the
 `netseye/linux-waveshare-xc` port (**community, needs hardware validation**):
 
-| Signal | GPIO |
-|---|---|
-| C6 SDIO D0–D3 | **14, 15, 16, 17** |
-| C6 SDIO CLK | **18** |
-| C6 SDIO CMD | **19** |
-| C6 reset | **54**, active-**high** |
+| Signal        | GPIO                    |
+| ------------- | ----------------------- |
+| C6 SDIO D0–D3 | **14, 15, 16, 17**      |
+| C6 SDIO CLK   | **18**                  |
+| C6 SDIO CMD   | **19**                  |
+| C6 reset      | **54**, active-**high** |
 
 ### The microSD / Wi-Fi contention question — likely answered
 
 That project states plainly:
 
-> *"microSD — **Mutually exclusive with Wi-Fi/BT**. P4 exposes one DW-MMC host; this build selects
-> C6 SDIO slot 1 instead of card slot 0."*
+> _"microSD — **Mutually exclusive with Wi-Fi/BT**. P4 exposes one DW-MMC host; this build selects
+> C6 SDIO slot 1 instead of card slot 0."_
 
 This is the clearest answer yet to a question left open throughout this record. Read carefully, it
 says the P4 exposes **one** DW-MMC controller with two slots: **slot 0 = microSD**, **slot 1 = the
 C6 link**. Their build chooses one.
 
-**Caveats before treating it as settled.** It is (a) community evidence, (b) about a *Linux* port,
+**Caveats before treating it as settled.** It is (a) community evidence, (b) about a _Linux_ port,
 not ESP-IDF, and (c) explicitly unvalidated on hardware by its own author. ESP-IDF may drive the
 same silicon differently. But it is a specific, mechanism-level claim from someone who read the
 same schematic, and it matches the symptom to expect.
@@ -369,10 +369,10 @@ If anything, this raises the odds they genuinely conflict.
 
 2-pin connector. Read from the schematic 2026-08-24.
 
-| J1 pin | Net |
-|---:|---|
-| 1 | `ESP_VBAT` |
-| 2 | `GND` |
+| J1 pin | Net        |
+| -----: | ---------- |
+|      1 | `ESP_VBAT` |
+|      2 | `GND`      |
 
 Circuit:
 
@@ -384,11 +384,11 @@ ESP_3V3 ──┤>├── ESP_VBAT ──┬── J1 pin 1  (battery +)
                           GND
 ```
 
-| Ref | Part | Function |
-|---|---|---|
-| `D2` | **B5819WS** Schottky | Feeds `ESP_VBAT` from `ESP_3V3` when the board is powered |
-| `C39` | 1 µF | Decoupling on `ESP_VBAT` |
-| `J1` | 2-pin header | Battery connection |
+| Ref   | Part                 | Function                                                  |
+| ----- | -------------------- | --------------------------------------------------------- |
+| `D2`  | **B5819WS** Schottky | Feeds `ESP_VBAT` from `ESP_3V3` when the board is powered |
+| `C39` | 1 µF                 | Decoupling on `ESP_VBAT`                                  |
+| `J1`  | 2-pin header         | Battery connection                                        |
 
 `ESP_VBAT` is the ESP32-P4's **RTC backup supply**. With main power on, the rail is held up through
 `D2`; with main power off, the cell on `J1` maintains the RTC.

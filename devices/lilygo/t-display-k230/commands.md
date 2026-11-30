@@ -164,8 +164,8 @@ shown to work on this board.
 
 ## 7. Commands that failed — kept deliberately
 
-| Command | Failure | Diagnosis | Correct form |
-|---|---|---|---|
-| `curl .../products/t-display-series/t-display-k230-cased-version/` | **404** | Guessed the wiki URL shape; the Cased Version is a *child page*, not a sibling product | `.../t-display-series/t-display-k230/cased-version.html` |
-| Searching only `en/` in `k230_docs` for schematics | zero results | Wrong conclusion ("Canaan publishes no schematics"). The artifacts are in the **`zh/`** tree | list `zh/00_hardware/` as well |
-| First `k230_docs` listing missed `K230_brief_datasheet.md` | not in `00_hardware/` | The brief datasheet sits at the **tree root** (`en/`), not under `00_hardware/` | list the whole tree, filter afterwards |
+| Command                                                            | Failure               | Diagnosis                                                                                    | Correct form                                             |
+| ------------------------------------------------------------------ | --------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `curl .../products/t-display-series/t-display-k230-cased-version/` | **404**               | Guessed the wiki URL shape; the Cased Version is a _child page_, not a sibling product       | `.../t-display-series/t-display-k230/cased-version.html` |
+| Searching only `en/` in `k230_docs` for schematics                 | zero results          | Wrong conclusion ("Canaan publishes no schematics"). The artifacts are in the **`zh/`** tree | list `zh/00_hardware/` as well                           |
+| First `k230_docs` listing missed `K230_brief_datasheet.md`         | not in `00_hardware/` | The brief datasheet sits at the **tree root** (`en/`), not under `00_hardware/`              | list the whole tree, filter afterwards                   |

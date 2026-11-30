@@ -12,7 +12,7 @@
 ## Summary
 
 `UnitST25R3916::readFIFO()` **does** bounds-check — but against a size its
-*caller* supplies. In the NFC-A emulation `Active` handler the caller passes the
+_caller_ supplies. In the NFC-A emulation `Active` handler the caller passes the
 **FIFO length** where the function expects the **buffer capacity**, so the check
 compares a value against itself and passes. The read then proceeds into a 64-byte
 stack array.
@@ -215,10 +215,10 @@ and dropped it in `update_active` (← ST's `LM_STATE_ACTIVE_A`).**
 Two details make the consequence worse than a simple omission:
 
 1. **ST's `st25r3916ReadFifo` does not clamp internally, and documents that**
-   (`st25r3916_com.h`: *"This function doesn't check whether `length` is really
-   the number of available bytes in FIFO"*). ST relies entirely on the call-site
+   (`st25r3916_com.h`: _"This function doesn't check whether `length` is really
+   the number of available bytes in FIFO"_). ST relies entirely on the call-site
    `MIN`. M5Stack's `readFIFO` **does** clamp internally — a safer design — which
-   is exactly why passing the FIFO count as `buf_size` *silently* defeats it.
+   is exactly why passing the FIFO count as `buf_size` _silently_ defeats it.
    The safer API made the bug invisible.
 2. **In RFAL, `rxBuf`/`rxBufLen` are caller-supplied** to `rfalListenStart()`, so
    the bound is a real parameter the application owns. M5Stack replaced that with
@@ -231,14 +231,14 @@ The repository is MIT, `Copyright (c) 2025 M5Stack Technology CO LTD`, with **no
 `NOTICE`, no `THIRD-PARTY` file, and zero mentions of ST or RFAL in the README**
 (verified). ST's RFAL ships under ST's own licence, not MIT. The maintainer has
 publicly described the M5UnitUnified libraries as
-「新規に書き起こし」 — *"newly written from scratch"*
+「新規に書き起こし」 — _"newly written from scratch"_
 ([Qiita, 2024-12-11](https://qiita.com/GOB/items/b96a96ff5bbc112303df)).
 
 **Precision, since that quote is load-bearing.** The article is about the
 **M5UnitUnified framework** and is dated 2024-12-11 — it **predates `M5Unit-NFC`**
 (repository created 2025-10-27), lists M5Unit-RFID as not yet released, and
 contains **no NFC content whatsoever**. The statement is therefore about the
-*family's* authoring policy, not a specific claim about this library. It is quoted
+_family's_ authoring policy, not a specific claim about this library. It is quoted
 as context for the attribution question, **not** as a denial regarding
 `M5Unit-NFC`.
 
@@ -249,12 +249,12 @@ here**, and none should be read into it.
 
 The library has four emulation receive handlers. Three clamp correctly:
 
-| Layer | Handler | Buffer | Clamped? |
-|---|---|---|---|
-| NFC-A | `update_idle` (:375) | `rx[64]` | ✅ `std::min(bytes, sizeof(rx))` |
-| NFC-A | **`update_active` (:444)** | `rx[64]` | ❌ **`rx_len = bytes;`** |
-| NFC-F | `:357` | `rx[128]` | ✅ |
-| NFC-F | `:393` | `rx[128]` | ✅ |
+| Layer | Handler                    | Buffer    | Clamped?                         |
+| ----- | -------------------------- | --------- | -------------------------------- |
+| NFC-A | `update_idle` (:375)       | `rx[64]`  | ✅ `std::min(bytes, sizeof(rx))` |
+| NFC-A | **`update_active` (:444)** | `rx[64]`  | ❌ **`rx_len = bytes;`**         |
+| NFC-F | `:357`                     | `rx[128]` | ✅                               |
+| NFC-F | `:393`                     | `rx[128]` | ✅                               |
 
 The NFC-F sibling clamps in **both** of its handlers. A single outlier among four
 is much harder to read as intentional than one-of-two.
@@ -265,13 +265,13 @@ Also noted, unexplained: the `max_fifo_depth()` override that would return
 ## The same mistake was already found — and fixed — elsewhere in this library
 
 **PR #4** (`Sped0n`, an Espressif engineer, merged 2026-05-20) fixed the
-*identical semantic confusion* in the reader path:
+_identical semantic confusion_ in the reader path:
 
-> *"`nfcaReceive()` treated the caller-provided RX length as the expected frame
-> size. In practice that value is the RX buffer capacity."*
+> _"`nfcaReceive()` treated the caller-provided RX length as the expected frame
+> size. In practice that value is the RX buffer capacity."_
 
-The fix added the comment *"`rx_len_org` is the caller's buffer capacity, not an
-expected frame length."* **The audit was never generalised to the emulation
+The fix added the comment _"`rx_len_org` is the caller's buffer capacity, not an
+expected frame length."_ **The audit was never generalised to the emulation
 layer.** The project has therefore already recognised this exact class of error
 once, in code written by the same author, and the emulation site survived.
 
@@ -289,15 +289,15 @@ I/R/S block framing, automatic WTX extension, chaining and APDU status checking
 entirely on the host.
 
 **That seam sits immediately above the defect.** `transceive` is the boundary; the
-overflow is in the register/FIFO handling *below* it, in
+overflow is in the register/FIFO handling _below_ it, in
 `emulation_layer_a_ST25R3916.cpp`. A developer working on this project stated the
 division precisely:
 
 > 「**プロトコルロジックは実機不要でテスト可能**」… 「実機知見が必須なのは別レイヤー:
 > ST25R3916 のレジスタ/FIFO操作」
 >
-> *"The protocol logic is testable without hardware… What genuinely requires
-> hardware knowledge is a different layer: ST25R3916 register/FIFO manipulation."*
+> _"The protocol logic is testable without hardware… What genuinely requires
+> hardware knowledge is a different layer: ST25R3916 register/FIFO manipulation."_
 > — [`ippoan/alc-app-s3#107`](https://github.com/ippoan/alc-app-s3/issues/107)
 
 So the mocked tests **cannot reach this code by construction**, and the layer that
@@ -318,7 +318,7 @@ query), and GitHub issue search. **No discussion of this inconsistency anywhere.
 
 Two crash reports were examined and **excluded**:
 
-- `BruceDevices/firmware#2787` — *"ST25R3916 … Intermittent Freezes"*. Different
+- `BruceDevices/firmware#2787` — _"ST25R3916 … Intermittent Freezes"_. Different
   codebase (ST's RFAL directly, not `M5Unit-NFC`), its card-emulation path is not
   wired in, and the reporter self-diagnosed it as an I²C bus race.
 - `ippoan/alc-app-s3#96` — an ESP-IDF `abort()` at boot from a legacy/new I²C
@@ -330,17 +330,15 @@ reachability analysis below, and is not reassurance.
 ## Reachability — stated conservatively
 
 The shipped NFC-A emulation example emulates **MIFARE Ultralight / NTAG 213**,
-Type 2 tags whose *compliant* reader commands are ≤ 6 bytes plus CRC. **A
+Type 2 tags whose _compliant_ reader commands are ≤ 6 bytes plus CRC. **A
 standards-conforming reader will not produce a >64-byte frame here.** Triggering
 this requires either a non-compliant or deliberately hostile reader, or a spurious
 FIFO state.
 
 One point cuts the other way, and it matters: **the error branch at `:451` also
-reads unbounded**, and it runs on parity/CRC/framing errors — which *do* occur
+reads unbounded**, and it runs on parity/CRC/framing errors — which _do_ occur
 naturally with marginal antenna coupling. That path reads the FIFO purely to log
 `rx[0]`.
-
-
 
 - **Not tested.** Nothing was built, flashed, or exercised against a reader. No
   proof-of-concept exists and none was attempted.
@@ -353,13 +351,13 @@ naturally with marginal antenna coupling. That path reads the FIFO purely to log
   pass.
 - ~~Current upstream not checked~~ — **checked 2026-09-11: the defect is live on
   both branches.** `main` is `93745b5` (2026-06-10) and still has it. **`develop`
-  is under active development *today*** — HEAD `3b6ae05`, 2026-09-11 — and
+  is under active development _today_** — HEAD `3b6ae05`, 2026-09-11 — and
   `rx_len = bytes;` remains, at line 453. Only 5 commits have ever touched this
   file, none of them changing the clamp, and **no fork has modified it** (all four
   are byte-identical, one modulo line endings).
 
-  Worth noting for tone: `develop`'s HEAD commit is itself titled *"Check that a
-  capability container fits before trusting its block count"* — the maintainer is
+  Worth noting for tone: `develop`'s HEAD commit is itself titled _"Check that a
+  capability container fits before trusting its block count"_ — the maintainer is
   **actively hardening bounds checks in adjacent code right now**. This is a live,
   maintained project, not an abandoned one.
 

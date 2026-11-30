@@ -12,12 +12,12 @@ hardware-verified.
 It exists only on **two unmerged feature branches**. `develop` (the default branch, HEAD
 `e6139861`) contains **zero** plugin implementation files.
 
-**2. The hardware-reach answer: a plugin can reach *no* hardware.** There is no GPIO, no
+**2. The hardware-reach answer: a plugin can reach _no_ hardware.** There is no GPIO, no
 I²C, no SPI, no peripheral access of any kind — not curated, not sandboxed, simply absent.
 Plugins are **JavaScript executing in the user's browser** plus **declarative JSON
 manifests** interpreted by a fixed C++ activity. No plugin code ever executes on the MCU.
 
-**But** the boundary that *does* exist is weaker than the design implies: the plugin
+**But** the boundary that _does_ exist is weaker than the design implies: the plugin
 filesystem endpoints are **not confined to the plugin's own directory**, and the web server
 that hosts them has **no authentication**. Details in §5.
 
@@ -42,10 +42,10 @@ unrelated third-party thing:
 
 The implementation is on two branches:
 
-| Branch | HEAD | Date | Ahead / behind `develop` | Author of tip |
-|---|---|---|---|---|
-| `origin/feat-sd-plugins` | `a7844957` | 2026-08-30 | +18 / −26 | Lindsey Bligh |
-| `origin/feat-sd-web-plugins` | `bdbbbef7` | 2026-08-17 | +58 / −64 | Justin Mitchell |
+| Branch                       | HEAD       | Date       | Ahead / behind `develop` | Author of tip   |
+| ---------------------------- | ---------- | ---------- | ------------------------ | --------------- |
+| `origin/feat-sd-plugins`     | `a7844957` | 2026-08-30 | +18 / −26                | Lindsey Bligh   |
+| `origin/feat-sd-web-plugins` | `bdbbbef7` | 2026-08-17 | +58 / −64                | Justin Mitchell |
 
 `feat-sd-plugins` is the newer and more complete of the two (it adds `PluginEvents` and
 `PluginHttp`, which `feat-sd-web-plugins` lacks). All source citations below are from
@@ -86,7 +86,7 @@ Docs: `docs/sd-plugins.md` (389 lines), `docs/plugin-events.md` (171 lines).
 
 ---
 
-## 2. What a plugin *is*
+## 2. What a plugin _is_
 
 A folder on the SD card. `docs/sd-plugins.md:10-17`:
 
@@ -120,11 +120,11 @@ verification, no manifest hash. (`inferred` — no signature/verification code e
 This is the crux. There are **three** execution planes, and none of them runs plugin-authored
 native code on the device:
 
-| Surface | Where the plugin's logic runs | Language | Loaded how |
-|---|---|---|---|
-| `plugin.js` | **The user's web browser** | JavaScript | `<script>` injected into the reader's served web page |
-| `device.json` | **Nowhere** — it is data | JSON | Parsed by a fixed C++ activity |
-| Job queue | The browser again (`/plugins-run`) | JavaScript | Same as `plugin.js` |
+| Surface       | Where the plugin's logic runs      | Language   | Loaded how                                            |
+| ------------- | ---------------------------------- | ---------- | ----------------------------------------------------- |
+| `plugin.js`   | **The user's web browser**         | JavaScript | `<script>` injected into the reader's served web page |
+| `device.json` | **Nowhere** — it is data           | JSON       | Parsed by a fixed C++ activity                        |
+| Job queue     | The browser again (`/plugins-run`) | JavaScript | Same as `plugin.js`                                   |
 
 **No native code. No bytecode. No Lua, no WASM, no QuickJS, no Duktape, no Berry, no
 mruby.** Verified tree-wide (`executed-success`): grep for `lua.h|wasm3|quickjs|duk_config|
@@ -145,7 +145,7 @@ And `docs/sd-plugins.md:352-354`:
 ### ABI / stability story
 
 Because nothing is compiled against firmware headers, **there is no ABI**. Compatibility is
-a *schema* contract, and it is explicitly forward-tolerant. `src/util/PluginEvents.h:36-38`:
+a _schema_ contract, and it is explicitly forward-tolerant. `src/util/PluginEvents.h:36-38`:
 
 ```
 // Whitelist only: unknown names in a manifest are ignored with a log line, so
@@ -183,18 +183,18 @@ per `docs/sd-plugins.md:379-387`.
 Registered in `src/network/CrossPointWebServer.cpp:219-229`, declared with intent comments
 at `src/network/CrossPointWebServer.h:161-195`:
 
-| Endpoint | Handler | Purpose |
-|---|---|---|
-| `POST /api/relay` | `handleRelay()` :1769 | Device performs an outbound HTTP(S) call the browser can't (CORS). 32 KB response cap (`:1823`). |
-| `POST /api/crypto` | `handleCrypto()` :1959 | "Generic wolfSSL primitives (hash, random, AES, RSA, PKCS#12)" (`:1957`). Stateless, base64 I/O, 64 KB field cap (`:1971`). |
-| `POST /api/fetch` | `handleFetch()` :2089 | Device streams a URL straight to SD. 4 MB per segment (`:2096`). |
-| `POST /api/plugin-fs` | `handlePluginFs()` :2345 | Plugin writes a small file to SD. 256 KB cap (`:2376`). |
-| `POST /api/plugin-jobs` | `handlePluginJobSubmit()` | Enqueue `{plugin, action, args}` → `{id}` |
-| `GET /api/plugin-jobs/claim` | `handlePluginJobClaim()` | Executor claims next job |
-| `POST /api/plugin-jobs/complete` | `handlePluginJobComplete()` | Executor posts outcome |
-| `GET /api/plugin-jobs/status` | `handlePluginJobStatus()` | Caller polls |
-| `GET /plugins-run` | `handlePluginRunnerPage()` :2405 | Headless executor page |
-| `GET /api/plugins`, `GET /plugin` | `handlePluginList()`, `handlePluginFile()` | List / serve plugin files |
+| Endpoint                          | Handler                                    | Purpose                                                                                                                     |
+| --------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/relay`                 | `handleRelay()` :1769                      | Device performs an outbound HTTP(S) call the browser can't (CORS). 32 KB response cap (`:1823`).                            |
+| `POST /api/crypto`                | `handleCrypto()` :1959                     | "Generic wolfSSL primitives (hash, random, AES, RSA, PKCS#12)" (`:1957`). Stateless, base64 I/O, 64 KB field cap (`:1971`). |
+| `POST /api/fetch`                 | `handleFetch()` :2089                      | Device streams a URL straight to SD. 4 MB per segment (`:2096`).                                                            |
+| `POST /api/plugin-fs`             | `handlePluginFs()` :2345                   | Plugin writes a small file to SD. 256 KB cap (`:2376`).                                                                     |
+| `POST /api/plugin-jobs`           | `handlePluginJobSubmit()`                  | Enqueue `{plugin, action, args}` → `{id}`                                                                                   |
+| `GET /api/plugin-jobs/claim`      | `handlePluginJobClaim()`                   | Executor claims next job                                                                                                    |
+| `POST /api/plugin-jobs/complete`  | `handlePluginJobComplete()`                | Executor posts outcome                                                                                                      |
+| `GET /api/plugin-jobs/status`     | `handlePluginJobStatus()`                  | Caller polls                                                                                                                |
+| `GET /plugins-run`                | `handlePluginRunnerPage()` :2405           | Headless executor page                                                                                                      |
+| `GET /api/plugins`, `GET /plugin` | `handlePluginList()`, `handlePluginFile()` | List / serve plugin files                                                                                                   |
 
 ### 4c. The job queue (external automation)
 
@@ -227,7 +227,7 @@ bounded Wi-Fi bring-up at sleep (`wantsConnect()`, `:67`). Drain is bounded to
 
 ## 5. Sandboxing and permissions — the honest assessment
 
-### What a plugin *cannot* do
+### What a plugin _cannot_ do
 
 - **Touch any hardware.** No GPIO, I²C, SPI, ADC, PWM, display, or peripheral API is
   exposed. Verified (`executed-success`): grep for
@@ -243,7 +243,7 @@ bounded Wi-Fi bring-up at sleep (`wantsConnect()`, `:67`). Drain is bounded to
   browse bodies streamed to an SD temp file with a 1 MB cap, XML parsing stops after 200
   entries per feed (`docs/sd-plugins.md:270-286`).
 
-### What a plugin *can* do — and this is the weak spot
+### What a plugin _can_ do — and this is the weak spot
 
 **Plugin file writes are not confined to the plugin's directory.** The entire path check is
 one line — `src/network/CrossPointWebServer.cpp:1953`:
@@ -253,7 +253,7 @@ bool safeWritePath(const std::string& p) { return p.size() > 1 && p[0] == '/' &&
 ```
 
 It checks only: non-empty, absolute, no `..`. **It does not scope the path to
-`<root>/<name>/`.** The `plugin` parameter *is* validated — but only as a name, by
+`<root>/<name>/`.** The `plugin` parameter _is_ validated — but only as a name, by
 `safeComponent()` (`:1687-1689`), which rejects `/`, `\` and `..` — and it is **never used to
 derive or constrain the write path**. In `handlePluginFs()` (`:2345`) the `path` argument is
 used verbatim (`:2352`, then `:2385-2396`).
@@ -263,19 +263,19 @@ Consequences (`inferred` from source; not exercised on hardware):
 - Any plugin can write **anywhere on the SD card** via `POST /api/plugin-fs` — including
   another plugin's `token.file`, `/.crosspoint/settings.json`, `/.crosspoint/state.json`, or
   `/.crosspoint/content.key`. The code comment at `:2364-2366` confirms credential files are
-  an intended target: *"A plugin file (config, token, rights, credential) is never
-  legitimately empty."*
+  an intended target: _"A plugin file (config, token, rights, credential) is never
+  legitimately empty."_
 - `POST /api/fetch` uses the **same** check on its `dest` (`:2098`), so a plugin can
   download an arbitrary URL to an arbitrary SD path, up to 4 MB per segment.
 
 **There is no authentication on the web server.** I searched
 `CrossPointWebServer.cpp` for `authenticate|requireAuth|checkAuth|basic_auth|BasicAuth`
-(`executed-success`) — every `password` hit is about *storing* OPDS or Wi-Fi credentials
+(`executed-success`) — every `password` hit is about _storing_ OPDS or Wi-Fi credentials
 (`:1440-1496`, `:1556-1618`), never about gating a request. No handler in the
 `server->on(...)` table at `:179-234` performs an auth check.
 
 So the practical trust boundary is not plugin-vs-firmware; it is **network-vs-device**:
-while the web server is running, *any host on the same network* can call
+while the web server is running, _any host on the same network_ can call
 `/api/plugin-fs`, `/api/fetch`, `/api/relay` and `/api/crypto` — no plugin required. The
 `plugin` field is **attribution, not authorisation**.
 
@@ -292,17 +292,17 @@ Two mitigations, both by construction rather than by policy (`inferred`):
 
 ### Summary table — plugin hardware reach
 
-| Resource | Reachable? | Evidence |
-|---|---|---|
-| GPIO / I²C / SPI / ADC / PWM | **No** | no peripheral call in any plugin-path file (grep, `executed-success`) |
-| Display / framebuffer | **No** — rendering is done by `PluginCatalogActivity`, not the plugin | `docs/sd-plugins.md:104-106` |
-| Arbitrary native code on MCU | **No** | no interpreter/loader anywhere (§3) |
-| Network (outbound HTTP/S) | **Yes**, via `/api/relay`, `/api/fetch` — TLS unverified | `CrossPointWebServer.cpp:1769, 2089, 1792` |
-| Crypto primitives | **Yes**, wolfSSL hash/AES/RSA/PKCS#12 | `:1956-1959` |
-| SD filesystem | **Yes — unconfined**, any absolute path without `..` | `:1953`, `:2352`, `:2098` |
-| Firmware events | **Yes**, whitelist of 4 | `PluginEvents.h:41-47` |
-| Wi-Fi bring-up | **Indirectly**, opt-in bounded, at sleep entry only | `PluginEvents.h:63-67` |
-| OTA / firmware flashing | **No plugin endpoint** — OTA is a separate activity | not in `server->on()` table `:179-234` |
+| Resource                     | Reachable?                                                            | Evidence                                                              |
+| ---------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| GPIO / I²C / SPI / ADC / PWM | **No**                                                                | no peripheral call in any plugin-path file (grep, `executed-success`) |
+| Display / framebuffer        | **No** — rendering is done by `PluginCatalogActivity`, not the plugin | `docs/sd-plugins.md:104-106`                                          |
+| Arbitrary native code on MCU | **No**                                                                | no interpreter/loader anywhere (§3)                                   |
+| Network (outbound HTTP/S)    | **Yes**, via `/api/relay`, `/api/fetch` — TLS unverified              | `CrossPointWebServer.cpp:1769, 2089, 1792`                            |
+| Crypto primitives            | **Yes**, wolfSSL hash/AES/RSA/PKCS#12                                 | `:1956-1959`                                                          |
+| SD filesystem                | **Yes — unconfined**, any absolute path without `..`                  | `:1953`, `:2352`, `:2098`                                             |
+| Firmware events              | **Yes**, whitelist of 4                                               | `PluginEvents.h:41-47`                                                |
+| Wi-Fi bring-up               | **Indirectly**, opt-in bounded, at sleep entry only                   | `PluginEvents.h:63-67`                                                |
+| OTA / firmware flashing      | **No plugin endpoint** — OTA is a separate activity                   | not in `server->on()` table `:179-234`                                |
 
 ---
 

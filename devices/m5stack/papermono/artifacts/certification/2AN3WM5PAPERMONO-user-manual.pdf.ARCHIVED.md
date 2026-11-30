@@ -13,27 +13,27 @@ annexes, users manuals and external-photo sets are archived.
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/papermono/artifacts/certification/2AN3WM5PAPERMONO-user-manual.pdf` |
-| Archived to | `archive/devices/m5stack/papermono/artifacts/certification/2AN3WM5PAPERMONO-user-manual.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 1,433,361 B (1.37 MiB) |
-| SHA-256 | `c51b4c2ec4ca557a06b97e092970b360a13c3b2e49590d4cf5292bf8923bfdf0` |
-| FCC ID | **`2AN3WM5PAPERMONO`** |
-| Exhibit type | **Users Manual** |
-| Exhibit title, as filed | User Manual |
-| FCC document id | 9553004 |
-| Upstream publication date | 2026-08-12 |
-| Grant date | 2026-08-12 |
-| Equipment class | Digital Transmission System (2402–2480 / 2412–2462 / 2422–2452 / 903–914.9 MHz) + Part 15 Low Power Communication Device Transmitter (13.56 MHz) |
-| Applicant | M5Stack Technology Co.,Ltd |
-| Test firm | Shenzhen Accurate Technology Co., Ltd. (A2LA cert. 4297.01) |
-| TCB | Bay Area Compliance Laboratories Corp., Sunnyvale CA |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/papermono/artifacts/certification/2AN3WM5PAPERMONO-user-manual.pdf`                                                                                     |
+| Archived to               | `archive/devices/m5stack/papermono/artifacts/certification/2AN3WM5PAPERMONO-user-manual.pdf`                                                                             |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 1,433,361 B (1.37 MiB)                                                                                                                                                   |
+| SHA-256                   | `c51b4c2ec4ca557a06b97e092970b360a13c3b2e49590d4cf5292bf8923bfdf0`                                                                                                       |
+| FCC ID                    | **`2AN3WM5PAPERMONO`**                                                                                                                                                   |
+| Exhibit type              | **Users Manual**                                                                                                                                                         |
+| Exhibit title, as filed   | User Manual                                                                                                                                                              |
+| FCC document id           | 9553004                                                                                                                                                                  |
+| Upstream publication date | 2026-08-12                                                                                                                                                               |
+| Grant date                | 2026-08-12                                                                                                                                                               |
+| Equipment class           | Digital Transmission System (2402–2480 / 2412–2462 / 2422–2452 / 903–914.9 MHz) + Part 15 Low Power Communication Device Transmitter (13.56 MHz)                         |
+| Applicant                 | M5Stack Technology Co.,Ltd                                                                                                                                               |
+| Test firm                 | Shenzhen Accurate Technology Co., Ltd. (A2LA cert. 4297.01)                                                                                                              |
+| TCB                       | Bay Area Compliance Laboratories Corp., Sunnyvale CA                                                                                                                     |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

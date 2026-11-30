@@ -6,7 +6,7 @@
 > Local copy: `scratch/esp32-p4-wifi6-touch-lcd-xc/bsp-source/`
 >
 > This BSP was found on 2026-08-26 by **code search**, after earlier passes had recorded it as
-> *"resolved by the Component Manager, not vendored"* and stopped. It is the single most
+> _"resolved by the Component Manager, not vendored"_ and stopped. It is the single most
 > authoritative software artifact for this board — Waveshare's own board-support implementation —
 > and it settled several open questions.
 
@@ -23,15 +23,15 @@ Nothing here was run. Everything is read from source.
 
 `include/bsp/esp32_p4_wifi6_touch_lcd_xc.h`:
 
-| BSP define | GPIO | Matches |
-|---|---:|---|
-| `BSP_I2C_SDA` / `BSP_I2C_SCL` | 7 / 8 | ✅ schematic |
+| BSP define                                         |                  GPIO | Matches             |
+| -------------------------------------------------- | --------------------: | ------------------- |
+| `BSP_I2C_SDA` / `BSP_I2C_SCL`                      |                 7 / 8 | ✅ schematic        |
 | `BSP_I2S_MCLK` / `SCLK` / `LCLK` / `DOUT` / `DSIN` | 13 / 12 / 10 / 9 / 11 | ✅ schematic + demo |
-| `BSP_POWER_AMP_IO` | 53 | ✅ |
-| `BSP_LCD_BACKLIGHT` | 26 | ✅ |
-| `BSP_LCD_RST` | 27 | ✅ |
-| `BSP_SD_D0`–`D3` | 39, 40, 41, 42 | ✅ |
-| `BSP_SD_CMD` / `BSP_SD_CLK` | 44 / 43 | ✅ |
+| `BSP_POWER_AMP_IO`                                 |                    53 | ✅                  |
+| `BSP_LCD_BACKLIGHT`                                |                    26 | ✅                  |
+| `BSP_LCD_RST`                                      |                    27 | ✅                  |
+| `BSP_SD_D0`–`D3`                                   |        39, 40, 41, 42 | ✅                  |
+| `BSP_SD_CMD` / `BSP_SD_CLK`                        |               44 / 43 | ✅                  |
 
 Every value matches the pinout derived by reading the schematic PDF visually. That is now **three
 independent derivations** in agreement — this record's schematic read, Waveshare's `docs/HARDWARE.md`,
@@ -44,7 +44,7 @@ Note `BSP_I2S_LCLK` is the WS/LRCK signal; the naming differs from the demos' `I
 An apparent conflict had been sitting unnoticed:
 
 - ESP-IDF demos set `TEST_LCD_BK_LIGHT_ON_LEVEL (0)` → **active low**
-- The Linux port says *"P4 GPIO26, active-low"* → **active low**
+- The Linux port says _"P4 GPIO26, active-low"_ → **active low**
 - But `bsp_display_brightness_set()` computes `duty = (1023 * percent) / 100` → **higher duty = brighter**, which reads as active-high
 
 The resolution is in `bsp_display_brightness_init()`:
@@ -133,7 +133,7 @@ Both `GPIO_NUM_NC`, in the vendor's own **library** — not merely in its demos.
 Touch coordinate limits are set from the panel: `.x_max = BSP_LCD_H_RES`, `.y_max = BSP_LCD_V_RES`
 — so selecting the wrong variant macro mis-scales touch as well as display.
 
-## 5. What the vendor says is *not* fitted
+## 5. What the vendor says is _not_ fitted
 
 ```c
 #define BSP_CAPS_DISPLAY        1
@@ -169,8 +169,8 @@ Timings match the demos exactly, and are **identical across both variants** — 
 
 **Frame buffers default to 3**, not 1 as in the standalone demos. The Kconfig help says:
 
-> *"Let DPI LCD driver create a specified number of frame-size buffers. Only when it is set to
-> multiple can the avoiding tearing be turned on."*
+> _"Let DPI LCD driver create a specified number of frame-size buffers. Only when it is set to
+> multiple can the avoiding tearing be turned on."_
 
 At 800 × 800 × 24 bpp that is roughly **5.8 MB of PSRAM** for three buffers. Affordable in 32 MB,
 but it is bandwidth as well as capacity — relevant when running the camera concurrently.
@@ -216,18 +216,18 @@ Worth remembering that four device families share this bus, so if you add periph
 
 ## Summary of what this artifact settled
 
-| Question | Before | After |
-|---|---|---|
-| Pin map correctness | Two sources | **Three sources agree** |
-| Backlight polarity | Apparent contradiction | **LEDC `output_invert = 1`** |
-| microSD slot | Unknown | **Slot 0**, IO MUX, corroborates one-DW-MMC-host |
-| SD power | GPIO45 external switch | **On-chip LDO ch 4**; GPIO45 untouched — tension noted |
-| Touch INT/RST | Demos leave NC | **The library itself defines them `GPIO_NUM_NC`** |
-| I²C 100 vs 400 kHz | Conflict | **Build option; 400 kHz default** |
-| Frame buffers | Demo used 1 | **BSP defaults to 3**, for tear avoidance |
-| Colour depth | Demo 24 bpp | **BSP defaults RGB565** |
-| ES7210 capture | No example | **RX channel implemented in the BSP** |
-| IMU / buttons | Unstated | **Explicitly `0` — not fitted** |
+| Question            | Before                 | After                                                  |
+| ------------------- | ---------------------- | ------------------------------------------------------ |
+| Pin map correctness | Two sources            | **Three sources agree**                                |
+| Backlight polarity  | Apparent contradiction | **LEDC `output_invert = 1`**                           |
+| microSD slot        | Unknown                | **Slot 0**, IO MUX, corroborates one-DW-MMC-host       |
+| SD power            | GPIO45 external switch | **On-chip LDO ch 4**; GPIO45 untouched — tension noted |
+| Touch INT/RST       | Demos leave NC         | **The library itself defines them `GPIO_NUM_NC`**      |
+| I²C 100 vs 400 kHz  | Conflict               | **Build option; 400 kHz default**                      |
+| Frame buffers       | Demo used 1            | **BSP defaults to 3**, for tear avoidance              |
+| Colour depth        | Demo 24 bpp            | **BSP defaults RGB565**                                |
+| ES7210 capture      | No example             | **RX channel implemented in the BSP**                  |
+| IMU / buttons       | Unstated               | **Explicitly `0` — not fitted**                        |
 
 ## 9. Empirical cross-check against real projects
 
@@ -235,12 +235,12 @@ Four independent working projects were inspected on 2026-08-26 — three that bu
 plus **XiaoZhi**, a widely-forked Chinese AI voice-assistant firmware that carries a
 `main/boards/waveshare/esp32-p4-wifi6-touch-lcd/` board definition (62 code hits across forks).
 
-| Setting | traviscea (3.4C) | garagetinkering (3.4C) | fabkury (4C) | BSP default |
-|---|---|---|---|---|
-| I²C fast mode | `y`, **400000** | `y`, **400000** | `y`, **400000** | `y`, 400000 |
-| Colour format | RGB565 | RGB565 | **RGB888** | RGB565 |
-| Frame buffers | **1** | 3 | 3 | 3 |
-| Brightness LEDC ch | 1 | 1 | 1 | 1 |
+| Setting            | traviscea (3.4C) | garagetinkering (3.4C) | fabkury (4C)    | BSP default |
+| ------------------ | ---------------- | ---------------------- | --------------- | ----------- |
+| I²C fast mode      | `y`, **400000**  | `y`, **400000**        | `y`, **400000** | `y`, 400000 |
+| Colour format      | RGB565           | RGB565                 | **RGB888**      | RGB565      |
+| Frame buffers      | **1**            | 3                      | 3               | 3           |
+| Brightness LEDC ch | 1                | 1                      | 1               | 1           |
 
 **Every project runs I²C at 400 kHz.** Nobody falls back to 100 kHz — strong practical support for
 the [C8](./gaps-and-conflicts.md#c8--i²c-clock-rate--resolved-2026-08-26) resolution, on a bus
@@ -301,7 +301,7 @@ evidence: both rails are almost certainly default-on, and
 [C13](./gaps-and-conflicts.md#c13--microsd-sits-on-a-switched-rail-no-demo-enables) are unlikely to
 bite in practice.
 
-It remains *negative* evidence — nobody driving a pin is not proof it never needs driving — but the
+It remains _negative_ evidence — nobody driving a pin is not proof it never needs driving — but the
 sample is now broad enough to lower the risk considerably.
 
 ## 9. Empirical cross-check against real projects
@@ -312,12 +312,12 @@ Inspected on 2026-08-26: three application projects that build against this BSP,
 
 ### What real projects actually configure
 
-| Setting | traviscea (3.4C) | garagetinkering (3.4C) | fabkury (4C) | BSP default |
-|---|---|---|---|---|
-| I²C fast mode / speed | `y` / **400000** | `y` / **400000** | `y` / **400000** | `y` / 400000 |
-| Colour format | RGB565 | RGB565 | **RGB888** | RGB565 |
-| Frame buffers | **1** | 3 | 3 | 3 |
-| Brightness LEDC channel | 1 | 1 | 1 | 1 |
+| Setting                 | traviscea (3.4C) | garagetinkering (3.4C) | fabkury (4C)     | BSP default  |
+| ----------------------- | ---------------- | ---------------------- | ---------------- | ------------ |
+| I²C fast mode / speed   | `y` / **400000** | `y` / **400000**       | `y` / **400000** | `y` / 400000 |
+| Colour format           | RGB565           | RGB565                 | **RGB888**       | RGB565       |
+| Frame buffers           | **1**            | 3                      | 3                | 3            |
+| Brightness LEDC channel | 1                | 1                      | 1                | 1            |
 
 **All three run I²C at 400 kHz.** Nobody falls back to 100 kHz, on a bus carrying four device
 families — practical support for the [C8](./gaps-and-conflicts.md#c8--i²c-clock-rate--resolved-2026-08-26)
@@ -337,13 +337,13 @@ It does **not** use the Waveshare BSP, yet arrives at identical values:
 
 and per variant:
 
-| | 3.4C | 4C |
-|---|---|---|
-| Resolution | 800 × 800 | 720 × 720 |
-| `PIN_NUM_LCD_RST` | **27** | **27** |
-| `DISPLAY_BACKLIGHT_PIN` | **26** | **26** |
+|                                   | 3.4C       | 4C         |
+| --------------------------------- | ---------- | ---------- |
+| Resolution                        | 800 × 800  | 720 × 720  |
+| `PIN_NUM_LCD_RST`                 | **27**     | **27**     |
+| `DISPLAY_BACKLIGHT_PIN`           | **26**     | **26**     |
 | `DISPLAY_BACKLIGHT_OUTPUT_INVERT` | **`true`** | **`true`** |
-| `LCD_MIPI_DSI_LANE_BITRATE_MBPS` | **1500** | **1500** |
+| `LCD_MIPI_DSI_LANE_BITRATE_MBPS`  | **1500**   | **1500**   |
 
 That independently corroborates the pin map, the **1500 Mbps lane rate**, and — from a project that
 never touches the BSP — the **active-low backlight** of §2.
@@ -354,7 +354,7 @@ never touches the BSP — the **active-low backlight** of §2.
 this is the **only source found that identifies the BOOT button's GPIO** — usable as a
 general-purpose input after boot.
 
-**A working audio-capture configuration**: 24 kHz in *and* out with `AUDIO_INPUT_REFERENCE true`,
+**A working audio-capture configuration**: 24 kHz in _and_ out with `AUDIO_INPUT_REFERENCE true`,
 i.e. ES7210 capture with an AEC reference channel. Given no official example exercises capture,
 this is the closest thing to a reference implementation found anywhere.
 
@@ -369,7 +369,7 @@ certainly default-on, and [C12](./gaps-and-conflicts.md#c12--backlight-has-two-c
 / [C13](./gaps-and-conflicts.md#c13--microsd-sits-on-a-switched-rail-no-demo-enables) are unlikely
 to bite in practice.
 
-This is *negative* evidence — nobody driving a pin is not proof none is needed — but the sample is
+This is _negative_ evidence — nobody driving a pin is not proof none is needed — but the sample is
 now broad enough to lower the risk substantially.
 
 ## Reacquire

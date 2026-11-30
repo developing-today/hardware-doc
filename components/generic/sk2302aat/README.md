@@ -8,44 +8,44 @@
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[DS]** | Shikues `SK2302AAT` datasheet **REV.08**, local copy `artifacts/sk2302aat-shikues-lcsc-mirror.pdf` | `not-tested` |
-| **[CAT]** | LCSC / JLCPCB catalogue entry `C475757`, retrieved 2026-09-01 | `not-tested` |
-| **[SCH-V]** | Read off the schematic rendered to PNG at 200 dpi | `executed-success` for the reading |
-| **[INF]** | Inference, flagged as such | `inferred` |
+| Marker      | Meaning                                                                                            | Status                             |
+| ----------- | -------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| **[DS]**    | Shikues `SK2302AAT` datasheet **REV.08**, local copy `artifacts/sk2302aat-shikues-lcsc-mirror.pdf` | `not-tested`                       |
+| **[CAT]**   | LCSC / JLCPCB catalogue entry `C475757`, retrieved 2026-09-01                                      | `not-tested`                       |
+| **[SCH-V]** | Read off the schematic rendered to PNG at 200 dpi                                                  | `executed-success` for the reading |
+| **[INF]**   | Inference, flagged as such                                                                         | `inferred`                         |
 
 ---
 
 ## 1. Identity and ratings
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part | **`SK2302AAT`** | **[SCH-V]**, **[DS]** |
-| Manufacturer | **Shikues** | **[CAT]** |
-| LCSC part | `C475757` | **[CAT]** |
-| Function | **N-channel** enhancement MOSFET, TrenchFET | **[DS]** |
-| Package | **SOT-523** | **[DS]** |
-| **Top marking** | **`A2S`** | **[DS]** |
-| V<sub>DS</sub> | **20 V** | **[DS]** |
-| **V<sub>GS</sub>** | **±8 V** | **[DS]** |
-| I<sub>D</sub> continuous | **2.1 A** | **[DS]** |
-| I<sub>S</sub> (body diode) | 0.6 A | **[DS]** |
-| R<sub>DS(on)</sub> | **70 mΩ @ 2.5 V** | **[CAT]** |
-| V<sub>GS(th)</sub> | 650 mV | **[CAT]** |
-| P<sub>D</sub> | **0.35 W** | **[DS]** — LCSC also says 350 mW; the two agree, unlike the [SK2301AAT](../sk2301aat/README.md#12--a-power-dissipation-discrepancy-between-the-datasheet-and-the-distributor) |
-| R<sub>θJA</sub> | 357 °C/W (t ≤ 5 s) | **[DS]** |
-| T<sub>J</sub> | 150 °C | **[DS]** |
-| T<sub>stg</sub> | −55 to +150 °C | **[DS]** |
-| Applications (vendor) | *"Load switch for portable devices; DC/DC converter"* | **[DS]** |
+| Property                   | Value                                                 | Evidence                                                                                                                                                                      |
+| -------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Part                       | **`SK2302AAT`**                                       | **[SCH-V]**, **[DS]**                                                                                                                                                         |
+| Manufacturer               | **Shikues**                                           | **[CAT]**                                                                                                                                                                     |
+| LCSC part                  | `C475757`                                             | **[CAT]**                                                                                                                                                                     |
+| Function                   | **N-channel** enhancement MOSFET, TrenchFET           | **[DS]**                                                                                                                                                                      |
+| Package                    | **SOT-523**                                           | **[DS]**                                                                                                                                                                      |
+| **Top marking**            | **`A2S`**                                             | **[DS]**                                                                                                                                                                      |
+| V<sub>DS</sub>             | **20 V**                                              | **[DS]**                                                                                                                                                                      |
+| **V<sub>GS</sub>**         | **±8 V**                                              | **[DS]**                                                                                                                                                                      |
+| I<sub>D</sub> continuous   | **2.1 A**                                             | **[DS]**                                                                                                                                                                      |
+| I<sub>S</sub> (body diode) | 0.6 A                                                 | **[DS]**                                                                                                                                                                      |
+| R<sub>DS(on)</sub>         | **70 mΩ @ 2.5 V**                                     | **[CAT]**                                                                                                                                                                     |
+| V<sub>GS(th)</sub>         | 650 mV                                                | **[CAT]**                                                                                                                                                                     |
+| P<sub>D</sub>              | **0.35 W**                                            | **[DS]** — LCSC also says 350 mW; the two agree, unlike the [SK2301AAT](../sk2301aat/README.md#12--a-power-dissipation-discrepancy-between-the-datasheet-and-the-distributor) |
+| R<sub>θJA</sub>            | 357 °C/W (t ≤ 5 s)                                    | **[DS]**                                                                                                                                                                      |
+| T<sub>J</sub>              | 150 °C                                                | **[DS]**                                                                                                                                                                      |
+| T<sub>stg</sub>            | −55 to +150 °C                                        | **[DS]**                                                                                                                                                                      |
+| Applications (vendor)      | _"Load switch for portable devices; DC/DC converter"_ | **[DS]**                                                                                                                                                                      |
 
 ### 1.1 Pinout **[DS]**
 
-| Pin | Function |
-|---:|---|
-| **1** | **GATE** |
+|   Pin | Function   |
+| ----: | ---------- |
+| **1** | **GATE**   |
 | **2** | **SOURCE** |
-| **3** | **DRAIN** |
+| **3** | **DRAIN**  |
 
 Same pin order as its P-channel sibling
 [`SK2301AAT`](../sk2301aat/README.md) — which is convenient for the two-transistor
@@ -60,10 +60,10 @@ one digit and by channel type**.
 
 → [M5Stack PaperMono (C153)](../../../devices/m5stack/papermono/README.md).
 
-| Ref | Sheet | Role | §|
-|---|---:|---|---|
-| **`Q2`** | 2 | USB-presence inverter driving the `Q5` high-side switch | §3.1 |
-| **`Q3`** | 4 | **buzzer low-side driver** | §3.2 |
+| Ref      | Sheet | Role                                                    | §    |
+| -------- | ----: | ------------------------------------------------------- | ---- |
+| **`Q2`** |     2 | USB-presence inverter driving the `Q5` high-side switch | §3.1 |
+| **`Q3`** |     4 | **buzzer low-side driver**                              | §3.2 |
 
 **On the [PaperMono-Lite](../../../devices/m5stack/papermono-lite/README.md):**
 `inferred` **yes, both**. The Lite drops only NFC and LoRa; both the battery
@@ -78,11 +78,11 @@ detect path and the buzzer are retained. Not read from the Lite's own schematic.
 `Q2` is the low-side half of a two-transistor high-side switch whose pass element
 is **`Q5`** ([SK2301AAT](../sk2301aat/README.md), P-channel).
 
-| `Q2` terminal | Net |
-|---|---|
-| pin 1 **GATE** | **`VUSB_IN`**, with **`R9` = 100 kΩ** to GND |
-| pin 2 **SOURCE** | **GND** |
-| pin 3 **DRAIN** | **`Q5`'s gate**, pulled up to `VBAT_L0` by `R45` = 100 kΩ |
+| `Q2` terminal    | Net                                                       |
+| ---------------- | --------------------------------------------------------- |
+| pin 1 **GATE**   | **`VUSB_IN`**, with **`R9` = 100 kΩ** to GND              |
+| pin 2 **SOURCE** | **GND**                                                   |
+| pin 3 **DRAIN**  | **`Q5`'s gate**, pulled up to `VBAT_L0` by `R45` = 100 kΩ |
 
 When USB is plugged in, `VUSB_IN` rises, `Q2` turns on, `Q5`'s gate is pulled to
 ground, and `Q5` connects `VBAT_L0` to `VBAT_DET`. Unplugged, `R9` holds `Q2`
@@ -116,11 +116,11 @@ three other parts on sheet 4 are for.
               GND
 ```
 
-| `Q3` terminal | Net |
-|---|---|
-| pin 1 **GATE** | **`G42_BB_PWM`** — ESP32-S3 **GPIO42**, with **`R50` = 10 kΩ** pulldown |
-| pin 2 **SOURCE** | **GND** |
-| pin 3 **DRAIN** | the buzzer's **`−`** terminal |
+| `Q3` terminal    | Net                                                                     |
+| ---------------- | ----------------------------------------------------------------------- |
+| pin 1 **GATE**   | **`G42_BB_PWM`** — ESP32-S3 **GPIO42**, with **`R50` = 10 kΩ** pulldown |
+| pin 2 **SOURCE** | **GND**                                                                 |
+| pin 3 **DRAIN**  | the buzzer's **`−`** terminal                                           |
 
 The buzzer's `+` terminal sits on **`3V3_L1`**, and **`D3`**
 ([1N4148WS](../1n4148ws/README.md)) is connected across the buzzer with its
@@ -140,17 +140,17 @@ Three things follow that are useful when writing firmware or debugging:
    [`power-architecture.md`](../../../devices/m5stack/papermono/power-architecture.md)
    before assuming a beep will sound in a given power state.
 3. **The buzzer symbol carries an explicit no-connect marker** (a red ✗) on one
-   of its terminals. That is a *positive assertion by the designer*, not an
+   of its terminals. That is a _positive assertion by the designer_, not an
    omission — unlike the USB-C `SBU` stubs, which are simply left open. **[SCH-V]**
 
 ### 3.3 Operating conditions — both instances are heavily de-rated
 
-| Parameter | Rating | `Q2` (sheet 2) | `Q3` (sheet 4) |
-|---|---|---|---|
-| V<sub>DS</sub> | 20 V | ≤ 4.35 V | ≤ 3.3 V + flyback (clamped by `D3`) |
-| **V<sub>GS</sub>** | **±8 V** | ≤ 5.5 V (`VUSB_IN`) | ≤ 3.3 V |
-| I<sub>D</sub> | 2.1 A | ~µA | a magnetic buzzer, tens of mA |
-| P<sub>D</sub> | 0.35 W | ~0 | ≪ |
+| Parameter          | Rating   | `Q2` (sheet 2)      | `Q3` (sheet 4)                      |
+| ------------------ | -------- | ------------------- | ----------------------------------- |
+| V<sub>DS</sub>     | 20 V     | ≤ 4.35 V            | ≤ 3.3 V + flyback (clamped by `D3`) |
+| **V<sub>GS</sub>** | **±8 V** | ≤ 5.5 V (`VUSB_IN`) | ≤ 3.3 V                             |
+| I<sub>D</sub>      | 2.1 A    | ~µA                 | a magnetic buzzer, tens of mA       |
+| P<sub>D</sub>      | 0.35 W   | ~0                  | ≪                                   |
 
 `Q2`'s gate sees `VUSB_IN`, which is USB V<sub>BUS</sub> **before** the
 [AW32901FCR](../../awinic/aw32901/README.md) OVP switch. That switch trips at
@@ -165,11 +165,11 @@ it looks like at nominal 5 V. It is the tightest rating on either instance.
 
 `2302` is a de-facto industry number for a small N-channel MOSFET.
 
-| Alternative | Package | Note |
-|---|---|---|
-| Vishay **Si2302CDS**, AOS **AO3400A** ([documented here](../../alpha-and-omega-semiconductor/ao3400a/README.md)), Diodes **DMN2075U** | **SOT-23** | Electrically equal or better; **larger footprint** |
-| UMW / Slkor / CJ `2302` parts | SOT-23 or SOT-523 | Chinese second sources; check the package suffix |
-| **Any SOT-523 N-channel ≥ 20 V, low-V<sub>GS(th)</sub>** | SOT-523 | What matters here |
+| Alternative                                                                                                                           | Package           | Note                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | -------------------------------------------------- |
+| Vishay **Si2302CDS**, AOS **AO3400A** ([documented here](../../alpha-and-omega-semiconductor/ao3400a/README.md)), Diodes **DMN2075U** | **SOT-23**        | Electrically equal or better; **larger footprint** |
+| UMW / Slkor / CJ `2302` parts                                                                                                         | SOT-23 or SOT-523 | Chinese second sources; check the package suffix   |
+| **Any SOT-523 N-channel ≥ 20 V, low-V<sub>GS(th)</sub>**                                                                              | SOT-523           | What matters here                                  |
 
 Required: **N-channel**, V<sub>DS</sub> ≥ 20 V, **V<sub>GS</sub> ≥ ±8 V**,
 logic-level threshold (must be fully on at 3.3 V of drive), pin order
@@ -244,17 +244,17 @@ confirms the finding first recorded in the
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|
-| D1 | `SK2302AAT` SOT-523 Plastic-Encapsulate MOSFET | Shikues (via LCSC CDN) | primary, via distributor mirror | <https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2003311817_Shikues-SK2302AAT_C475757.pdf> | 2026-09-01 | **REV.08**, 4 pp | channel type, SOT-523, marking `A2S`, **pin 1 = G / 2 = S / 3 = D**, all §1 maxima | `artifacts/sk2302aat-shikues-lcsc-mirror.pdf` |
-| C1 | LCSC entry `C475757` | LCSC / JLCPCB | distributor | JLCPCB SMT parts API, keyword `SK2302AAT` | 2026-09-01 | — | manufacturer; 70 mΩ @ 2.5 V; V<sub>GS(th)</sub> 650 mV; the (broken) `www.lcsc.com` datasheet URL of the Manufacturer note | — |
-| S1 | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack | primary | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | V0.6.2, 6 sheets | both instances; §3.1 and §3.2 topologies; `R9`, `R45`, `R50` values; `D3` orientation; the buzzer's no-connect marker | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
+| ID  | Title                                          | Publisher              | Class                           | URL                                                                                           | Retrieved  | Version          | Establishes                                                                                                                | Local path                                                                                 |
+| --- | ---------------------------------------------- | ---------------------- | ------------------------------- | --------------------------------------------------------------------------------------------- | ---------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| D1  | `SK2302AAT` SOT-523 Plastic-Encapsulate MOSFET | Shikues (via LCSC CDN) | primary, via distributor mirror | <https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2003311817_Shikues-SK2302AAT_C475757.pdf> | 2026-09-01 | **REV.08**, 4 pp | channel type, SOT-523, marking `A2S`, **pin 1 = G / 2 = S / 3 = D**, all §1 maxima                                         | `artifacts/sk2302aat-shikues-lcsc-mirror.pdf`                                              |
+| C1  | LCSC entry `C475757`                           | LCSC / JLCPCB          | distributor                     | JLCPCB SMT parts API, keyword `SK2302AAT`                                                     | 2026-09-01 | —                | manufacturer; 70 mΩ @ 2.5 V; V<sub>GS(th)</sub> 650 mV; the (broken) `www.lcsc.com` datasheet URL of the Manufacturer note | —                                                                                          |
+| S1  | `PaperMono_SCH_V0.6.2_20260522.pdf`            | M5Stack                | primary                         | <https://docs.m5stack.com/en/core/PaperMono>                                                  | 2026-09-01 | V0.6.2, 6 sheets | both instances; §3.1 and §3.2 topologies; `R9`, `R45`, `R50` values; `D3` orientation; the buzzer's no-connect marker      | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
 
 **Local artifacts**
 
-| File | Bytes | SHA-256 | Pages |
-|---|---:|---|---:|
-| `artifacts/sk2302aat-shikues-lcsc-mirror.pdf` | 499 935 | `88f31ab70e4f6630b1d15e5a6f9a5f1e6ae713b40b503a4fa389a91fffed69aa` | 4 |
+| File                                          |   Bytes | SHA-256                                                            | Pages |
+| --------------------------------------------- | ------: | ------------------------------------------------------------------ | ----: |
+| `artifacts/sk2302aat-shikues-lcsc-mirror.pdf` | 499 935 | `88f31ab70e4f6630b1d15e5a6f9a5f1e6ae713b40b503a4fa389a91fffed69aa` |     4 |
 
 **Method note.** D1 validated as `%PDF` (`executed-success`) with an intact text
 layer. Both circuits in §3 were read from 200 dpi renders rather than from the

@@ -35,11 +35,11 @@ not contain them.
 
 This page is complementary and differently shaped:
 
-| | [Comparison matrix](device-comparison-matrix.md) | This page |
-|---|---|---|
-| Organised by | Specification axis (processors, memory, display…) | **What you are shopping for** |
-| Covers | 14 devices, as of 2026-08-30 | **Every device record**, as of 2026-09-07 |
-| Ends in | Conflicts between records | **Prose recommendations, and where a comparison is not supportable** |
+|              | [Comparison matrix](device-comparison-matrix.md)  | This page                                                            |
+| ------------ | ------------------------------------------------- | -------------------------------------------------------------------- |
+| Organised by | Specification axis (processors, memory, display…) | **What you are shopping for**                                        |
+| Covers       | 14 devices, as of 2026-08-30                      | **Every device record**, as of 2026-09-07                            |
+| Ends in      | Conflicts between records                         | **Prose recommendations, and where a comparison is not supportable** |
 
 Read the matrix for cells; read this for decisions. Neither is a substitute for
 the device record.
@@ -48,31 +48,31 @@ the device record.
 
 ## Group 1 — Pocket e-ink readers
 
-The question this group answers: *I want a small, battery-powered, e-ink thing to
-read on, and I want to be able to reflash it.*
+The question this group answers: _I want a small, battery-powered, e-ink thing to
+read on, and I want to be able to reflash it._
 
 ### 1.1 The table
 
 Prices dated **2026-09-04** (Xteink, from the vendor store API) and **2026-09-01**
 (M5Stack, Waveshare) and **2026-08-24** (ZeroWriter).
 
-| | [Xteink X3](../../devices/xteink/x3/README.md) | [Xteink X4](../../devices/xteink/x4/README.md) | [Xteink X4 Pro](../../devices/xteink/x4-pro/README.md) | [Xteink X4 Classic](../../devices/xteink/x4-classic/README.md) | [M5Stack PaperMono](../../devices/m5stack/papermono/README.md) | [PaperMono-Lite](../../devices/m5stack/papermono-lite/README.md) | [Waveshare ESP32‑S3‑ePaper‑3.97](../../devices/waveshare/esp32-s3-epaper-3.97/README.md) | [ZeroWriter Ink](../../devices/zerowriter/zerowriter-ink/README.md) | [ZeroWriter Fold](../../devices/zerowriter/zerowriter-fold/README.md) |
-|---|---|---|---|---|---|---|---|---|---|
-| **SoC** | ESP32‑C3 (RISC‑V) | ESP32‑C3 | **ESP32‑S3** (Xtensa) | **ESP32‑S3** | ESP32‑S3R8 | ESP32‑S3R8 | ESP32‑S3R8 (`WROOM‑1‑N16R8`) | **ESP32‑WROVER ×1 + ESP32‑WROOM‑32U ×1** | unknown ("in‑house") |
-| **SRAM / PSRAM / flash** | 400 KB / **none** / 16 MB | 400 KB / **none** / 16 MB | 512 KB / **8 MB** / 16 MB | 512 KB / **8 MB** / 16 MB | 512 KB / **8 MB OPI** / 16 MB | same | 512 KB / **8 MB octal** / 16 MB | WROVER (PSRAM in module) / unknown | unknown |
-| **Panel** | 3.7″ **792×528, ~257 PPI**, UC8253 *or* UC8279d | 4.26″ 800×480, ~219 PPI, SSD1677/UC8179/UC8279 | 4.26″ 800×480, same three | 4.26″ 800×480, same three | 3.97″ 480×800, **235 DPI**, DKE panel + SSD1677 | same | 3.97″ 800×480, 235 DPI, SSD1677 | 5.2″ **1280×720** `ED052TC4` | 6″, resolution unknown |
-| **Greyscale** | 1 bpp | 1 bpp | 1 bpp | 1 bpp | **4 levels** (vendor claim; panel manual says 2 — unresolved) | same | **4 levels** | unknown | unknown |
-| **Frontlight** | — | — | **dual warm/cool** | — | **yes**, AW9967 boost | **yes** | — | — | **yes, 10 levels** (claim) |
-| **Touch** | — | — | **GT911** | — | **FT6336G** | **FT6336G** | — | — | unknown |
-| **Other input** | 6 buttons on a **2‑pin ADC ladder** + power | same | **2 side keys** + capacitive Home pad | **7 discrete ISR GPIOs** | 2 keys + power | 2 keys + power | **3‑way rotary nav** + PWR + BOOT | **60 % hot‑swap mechanical keyboard** | Choc v1 hot‑swap keyboard |
-| **Radios** | Wi‑Fi + BLE | Wi‑Fi + BLE | Wi‑Fi + BLE | Wi‑Fi + BLE | Wi‑Fi + BLE **+ NFC (ST25R3916) + LoRa (SX1262)** | Wi‑Fi + BLE | Wi‑Fi + BLE | Wi‑Fi/BT present, **off by default** | claims "no Wi‑Fi required" |
-| **Other sensors** | **BQ27220 gauge**, DS‑series RTC, **QMI8658 IMU**, **passive NFC tag** | none | BM8563 RTC, CW2017 gauge | BM8563, CW2017, **QMI8658 IMU** | BMI270, RX8130CE RTC, PDM mic, buzzer | same | QMI8658A, PCF85063ATL, **SHTC3**, ES8311 + NS4150B audio | RTC | unknown |
-| **Battery** | **650 mAh** | unknown | unknown | unknown | **1150 mAh** | 1150 mAh | header only, **capacity unknown** | claim ~100 h | claim 50–100 h |
-| **Storage** | microSD on the **display SPI bus** | same, **no power enable** | **native SDMMC** | **native SDMMC** | microSD, 4‑bit SDMMC | same | microSD | microSD | microSD |
-| **Expansion** | — (sealed) | — | — | — | **none — no Grove, no M‑Bus** | none | **none** (vendor claim of expansion is [refuted](../../devices/waveshare/esp32-s3-epaper-3.97/gaps-and-conflicts.md)) | — | — |
-| **Price** | **$69** | **delisted**, last $69 | **$99** | **never priced** | **$65** *(out of stock 2026‑09‑01)* | **$55** *(out of stock)* | **$34.99–47.99**, 3 SKUs | **$285** | ~$239 first wave / ~$329 |
-| **Vendor's own material** | **Nothing.** No schematic, no SDK, no datasheet; product copy demonstrably false | same | same | same | **6‑sheet schematic**, MIT UserDemo, pinned libraries — but [NFC sheet 1 of 2 unpublished](../../devices/m5stack/papermono/features/nfc.md) | 4‑sheet `PRJ`, not retrieved | Schematic published; sample repo **has no `LICENSE`** → `unknown` | KiCad design published; **application firmware binaries only** | none yet; "open source in the coming months" |
-| **Record depth here** | deep | deep | deep | medium | **deepest in the repo** | variant record | full | full | vendor-claims overview |
+|                           | [Xteink X3](../../devices/xteink/x3/README.md)                                   | [Xteink X4](../../devices/xteink/x4/README.md) | [Xteink X4 Pro](../../devices/xteink/x4-pro/README.md) | [Xteink X4 Classic](../../devices/xteink/x4-classic/README.md) | [M5Stack PaperMono](../../devices/m5stack/papermono/README.md)                                                                              | [PaperMono-Lite](../../devices/m5stack/papermono-lite/README.md) | [Waveshare ESP32‑S3‑ePaper‑3.97](../../devices/waveshare/esp32-s3-epaper-3.97/README.md)                              | [ZeroWriter Ink](../../devices/zerowriter/zerowriter-ink/README.md) | [ZeroWriter Fold](../../devices/zerowriter/zerowriter-fold/README.md) |
+| ------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **SoC**                   | ESP32‑C3 (RISC‑V)                                                                | ESP32‑C3                                       | **ESP32‑S3** (Xtensa)                                  | **ESP32‑S3**                                                   | ESP32‑S3R8                                                                                                                                  | ESP32‑S3R8                                                       | ESP32‑S3R8 (`WROOM‑1‑N16R8`)                                                                                          | **ESP32‑WROVER ×1 + ESP32‑WROOM‑32U ×1**                            | unknown ("in‑house")                                                  |
+| **SRAM / PSRAM / flash**  | 400 KB / **none** / 16 MB                                                        | 400 KB / **none** / 16 MB                      | 512 KB / **8 MB** / 16 MB                              | 512 KB / **8 MB** / 16 MB                                      | 512 KB / **8 MB OPI** / 16 MB                                                                                                               | same                                                             | 512 KB / **8 MB octal** / 16 MB                                                                                       | WROVER (PSRAM in module) / unknown                                  | unknown                                                               |
+| **Panel**                 | 3.7″ **792×528, ~257 PPI**, UC8253 _or_ UC8279d                                  | 4.26″ 800×480, ~219 PPI, SSD1677/UC8179/UC8279 | 4.26″ 800×480, same three                              | 4.26″ 800×480, same three                                      | 3.97″ 480×800, **235 DPI**, DKE panel + SSD1677                                                                                             | same                                                             | 3.97″ 800×480, 235 DPI, SSD1677                                                                                       | 5.2″ **1280×720** `ED052TC4`                                        | 6″, resolution unknown                                                |
+| **Greyscale**             | 1 bpp                                                                            | 1 bpp                                          | 1 bpp                                                  | 1 bpp                                                          | **4 levels** (vendor claim; panel manual says 2 — unresolved)                                                                               | same                                                             | **4 levels**                                                                                                          | unknown                                                             | unknown                                                               |
+| **Frontlight**            | —                                                                                | —                                              | **dual warm/cool**                                     | —                                                              | **yes**, AW9967 boost                                                                                                                       | **yes**                                                          | —                                                                                                                     | —                                                                   | **yes, 10 levels** (claim)                                            |
+| **Touch**                 | —                                                                                | —                                              | **GT911**                                              | —                                                              | **FT6336G**                                                                                                                                 | **FT6336G**                                                      | —                                                                                                                     | —                                                                   | unknown                                                               |
+| **Other input**           | 6 buttons on a **2‑pin ADC ladder** + power                                      | same                                           | **2 side keys** + capacitive Home pad                  | **7 discrete ISR GPIOs**                                       | 2 keys + power                                                                                                                              | 2 keys + power                                                   | **3‑way rotary nav** + PWR + BOOT                                                                                     | **60 % hot‑swap mechanical keyboard**                               | Choc v1 hot‑swap keyboard                                             |
+| **Radios**                | Wi‑Fi + BLE                                                                      | Wi‑Fi + BLE                                    | Wi‑Fi + BLE                                            | Wi‑Fi + BLE                                                    | Wi‑Fi + BLE **+ NFC (ST25R3916) + LoRa (SX1262)**                                                                                           | Wi‑Fi + BLE                                                      | Wi‑Fi + BLE                                                                                                           | Wi‑Fi/BT present, **off by default**                                | claims "no Wi‑Fi required"                                            |
+| **Other sensors**         | **BQ27220 gauge**, DS‑series RTC, **QMI8658 IMU**, **passive NFC tag**           | none                                           | BM8563 RTC, CW2017 gauge                               | BM8563, CW2017, **QMI8658 IMU**                                | BMI270, RX8130CE RTC, PDM mic, buzzer                                                                                                       | same                                                             | QMI8658A, PCF85063ATL, **SHTC3**, ES8311 + NS4150B audio                                                              | RTC                                                                 | unknown                                                               |
+| **Battery**               | **650 mAh**                                                                      | unknown                                        | unknown                                                | unknown                                                        | **1150 mAh**                                                                                                                                | 1150 mAh                                                         | header only, **capacity unknown**                                                                                     | claim ~100 h                                                        | claim 50–100 h                                                        |
+| **Storage**               | microSD on the **display SPI bus**                                               | same, **no power enable**                      | **native SDMMC**                                       | **native SDMMC**                                               | microSD, 4‑bit SDMMC                                                                                                                        | same                                                             | microSD                                                                                                               | microSD                                                             | microSD                                                               |
+| **Expansion**             | — (sealed)                                                                       | —                                              | —                                                      | —                                                              | **none — no Grove, no M‑Bus**                                                                                                               | none                                                             | **none** (vendor claim of expansion is [refuted](../../devices/waveshare/esp32-s3-epaper-3.97/gaps-and-conflicts.md)) | —                                                                   | —                                                                     |
+| **Price**                 | **$69**                                                                          | **delisted**, last $69                         | **$99**                                                | **never priced**                                               | **$65** _(out of stock 2026‑09‑01)_                                                                                                         | **$55** _(out of stock)_                                         | **$34.99–47.99**, 3 SKUs                                                                                              | **$285**                                                            | ~$239 first wave / ~$329                                              |
+| **Vendor's own material** | **Nothing.** No schematic, no SDK, no datasheet; product copy demonstrably false | same                                           | same                                                   | same                                                           | **6‑sheet schematic**, MIT UserDemo, pinned libraries — but [NFC sheet 1 of 2 unpublished](../../devices/m5stack/papermono/features/nfc.md) | 4‑sheet `PRJ`, not retrieved                                     | Schematic published; sample repo **has no `LICENSE`** → `unknown`                                                     | KiCad design published; **application firmware binaries only**      | none yet; "open source in the coming months"                          |
+| **Record depth here**     | deep                                                                             | deep                                           | deep                                                   | medium                                                         | **deepest in the repo**                                                                                                                     | variant record                                                   | full                                                                                                                  | full                                                                | vendor-claims overview                                                |
 
 ### 1.2 What the table hides
 
@@ -97,7 +97,7 @@ Xteink with USB-C charging — is delisted and its accessories are exhausted.
 
 **The PaperMono is not competing with the Xteinks on price and should not be
 compared to them on it.** At $65 it is roughly an X3 plus $0, but it is a
-*development board*: published schematic, USB-C, a documented power architecture,
+_development board_: published schematic, USB-C, a documented power architecture,
 and no USB lock. It also has NFC and LoRa fitted, which nothing else in this group
 does. What it does not have is an expansion connector of any kind, an enclosure
 ecosystem, or stock. It was out of stock at the official store on 2026-09-01 and
@@ -114,7 +114,7 @@ belong.** The Ink is a 300 × 195 × 15 mm slab with a mechanical keyboard, and 
 Fold is 900 g and opens like a laptop. Neither is pocketable and neither is a
 reader — they are writing appliances with a text editor and no browser, and the
 Fold's marketing is explicit that refusing features is the product. If you want to
-*read*, they are the wrong purchase at four times the price.
+_read_, they are the wrong purchase at four times the price.
 
 ### 1.3 ⚠ Comparisons this group does **not** support
 
@@ -127,7 +127,7 @@ State these plainly rather than inventing precision:
   teardown author explicitly planned to attach a Nordic Power Profiler Kit II and
   never posted results.
 - **Refresh speed cannot be compared across vendors.** The Xteink figure
-  (~38 ms plane write at 20 MHz) is an SDK source comment for a *plane write*; the
+  (~38 ms plane write at 20 MHz) is an SDK source comment for a _plane write_; the
   Waveshare figures (3.5 s full / 0.6 s partial) are whole-refresh vendor claims
   and its own panel manual disagrees with its board page; M5Stack publishes four
   refresh timings with no method. These are three different quantities.
@@ -138,7 +138,7 @@ State these plainly rather than inventing precision:
   includes an enclosure, a battery, a case ecosystem and a charging accessory
   market, and the Waveshare and PaperMono prices do not include an enclosure at
   all in the Waveshare's case. A community member's open-source ESP32-S3 e-paper
-  dev kit came out at a *"full unit BOM around $60 including display and battery"*
+  dev kit came out at a _"full unit BOM around $60 including display and battery"_
   — roughly the price of a finished X4.
 
 ### 1.4 Who should buy which
@@ -146,17 +146,17 @@ State these plainly rather than inventing precision:
 **Buy an [Xteink X3](../../devices/xteink/x3/README.md) at $69** if you want the
 sharpest, lightest pocket reader that has a large live firmware ecosystem, and you
 can live with pogo-pin charging and mushy buttons. It is also the best of the
-family as a *sensor* platform — gauge, RTC, IMU and an NFC tag — if you are
+family as a _sensor_ platform — gauge, RTC, IMU and an NFC tag — if you are
 building something rather than only reading.
 
 **Buy an [Xteink X4 Pro](../../devices/xteink/x4-pro/README.md) at $99** only if
-you specifically want touch *and* a frontlight in a sealed pocket device. You are
+you specifically want touch _and_ a frontlight in a sealed pocket device. You are
 paying $30 for those two things and losing an IMU and USB-C charging. It is also
 the ecosystem's design floor — CrossPlay names it as the reference target — so it
 is the best-supported S3 target.
 
 **Buy a [PaperMono](../../devices/m5stack/papermono/README.md) at $65** if you
-intend to *develop*. You get a published schematic, a documented five-state power
+intend to _develop_. You get a published schematic, a documented five-state power
 architecture, USB-C, no unlock dance, and NFC and LoRa hardware nobody else in this
 group fits. Accept that you get no enclosure ecosystem, no expansion header, and —
 at the snapshot — no stock.
@@ -186,32 +186,32 @@ unlock procedure; see [`firmware-ecosystem.md`](../../devices/xteink/firmware-ec
 
 ## Group 2 — Keyboard handhelds
 
-The question: *I want a pocket computer with a real keyboard.*
+The question: _I want a pocket computer with a real keyboard._
 
 ### 2.1 The table
 
-| | [Cardputer v1.1](../../devices/m5stack/cardputer-v1.1/README.md) | [Cardputer ADV](../../devices/m5stack/cardputer-adv/README.md) | [T-Display K230 Kit](../../devices/lilygo/t-display-k230/README.md) | [Tanmatsu](../../devices/nicolai-electronics/tanmatsu/README.md) | [CardputerZero](../../devices/m5stack/cardputer-zero/README.md) |
-|---|---|---|---|---|---|
-| **Class** | MCU | MCU | **Linux** | MCU | **Linux** |
-| **SoC** | ESP32‑S3FN8 | ESP32‑S3FN8 | **Canaan Kendryte K230**, 2× RV64 C908 (1.6 GHz + 0.8 GHz) | **ESP32‑P4NRW32**, 2× RISC‑V | **Raspberry Pi CM0** (RP3A0, 4× Cortex‑A53) |
-| **RAM / PSRAM / flash** | 512 KB / **none** / 8 MB in‑package | 512 KB / **none** / 8 MB in‑package | **1 GB LPDDR4** / — / microSD boot | **32 MB in‑package PSRAM** / 16 MB flash | **512 MB LPDDR2** / microSD only |
-| **Display** | 1.14″ 240×135 IPS, ST7789V2 | same | **4.1″ 568×1232 AMOLED**, RM69A10, MIPI DSI | 3.97″ 480×800 IPS, ST7701S, **MIPI DSI 2‑lane** | 1.9″ 320×170, ST7789v3 |
-| **Keyboard** | 56 keys, **74HC138 GPIO matrix (10 GPIOs)** | 56 keys, **TCA8418 over I²C (3 GPIOs)** | **QWERTY on a separate base board**, TCA8418 7×10 | **69‑key QWERTY** + 6 function keys, backlit, by Solder Party | 46 keys, TCA8418 |
-| **Other input** | — | **BMI270 IMU** | GT9895 touch, GC2093 camera | — | touch, IMX219 camera, BMI270 + BMM150 |
-| **Radios** | Wi‑Fi + BLE | Wi‑Fi + BLE | **RTL8189FS Wi‑Fi (SDIO)**, BT **via USB dongle only**, SX1262 *or* **LR2021** LoRa, nRF9151 LTE‑M/NB‑IoT + GNSS, nRF52840 BLE | ESP32‑C6 (Wi‑Fi 6 / BLE 5.3 / 802.15.4) + **Ebyte E22 SX1262 LoRa** | Wi‑Fi + **10/100 Ethernet** (SR9900A) |
-| **Audio** | NS4168 + SPM1423 PDM mic | **ES8311 codec** + NS4150B + 3.5 mm jack | MAX98357A + mic | yes | ES8389 + AW8737A + **3.5 mm TRRS** |
-| **Battery** | 120 mAh + **1400 mAh base** | **1750 mAh** | 21700 pack (base‑dependent) | unknown here | **1750 mAh** |
-| **Expansion** | Grove only | Grove + **EXT 2.54‑14P "Cap" socket** | **2×20 header** + two base boards + RJ45 | **36‑pin expansion port** | **EXT 2.54‑14P (not Cap‑compatible)** + Grove |
-| **Price** | **$29.90, `[EOL]`** | **$29.90** | main unit **$150.31** (SX1262) / **$153.01** (LR2021) · keyboard base **$113.25** with nRF9151 / **$70.94** without → **$263.56 complete** | **€99.17 ex VAT / €119.99 inc** | **not established** |
-| **Openness** | Schematics published; `M5Cardputer` MIT | Schematics published; MIT libs; **no certification published** | **BSP published 17 months after launch**; **no schematic at all** | **Full KiCad under CERN‑OHL‑P, firmware MIT** — the most open device in this repository | Schematic published, **not fetched**; vendor says features subject to change |
-| **Depth here** | medium | **full** | **full** | full | light — product unfinished |
+|                         | [Cardputer v1.1](../../devices/m5stack/cardputer-v1.1/README.md) | [Cardputer ADV](../../devices/m5stack/cardputer-adv/README.md) | [T-Display K230 Kit](../../devices/lilygo/t-display-k230/README.md)                                                                        | [Tanmatsu](../../devices/nicolai-electronics/tanmatsu/README.md)                        | [CardputerZero](../../devices/m5stack/cardputer-zero/README.md)              |
+| ----------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **Class**               | MCU                                                              | MCU                                                            | **Linux**                                                                                                                                  | MCU                                                                                     | **Linux**                                                                    |
+| **SoC**                 | ESP32‑S3FN8                                                      | ESP32‑S3FN8                                                    | **Canaan Kendryte K230**, 2× RV64 C908 (1.6 GHz + 0.8 GHz)                                                                                 | **ESP32‑P4NRW32**, 2× RISC‑V                                                            | **Raspberry Pi CM0** (RP3A0, 4× Cortex‑A53)                                  |
+| **RAM / PSRAM / flash** | 512 KB / **none** / 8 MB in‑package                              | 512 KB / **none** / 8 MB in‑package                            | **1 GB LPDDR4** / — / microSD boot                                                                                                         | **32 MB in‑package PSRAM** / 16 MB flash                                                | **512 MB LPDDR2** / microSD only                                             |
+| **Display**             | 1.14″ 240×135 IPS, ST7789V2                                      | same                                                           | **4.1″ 568×1232 AMOLED**, RM69A10, MIPI DSI                                                                                                | 3.97″ 480×800 IPS, ST7701S, **MIPI DSI 2‑lane**                                         | 1.9″ 320×170, ST7789v3                                                       |
+| **Keyboard**            | 56 keys, **74HC138 GPIO matrix (10 GPIOs)**                      | 56 keys, **TCA8418 over I²C (3 GPIOs)**                        | **QWERTY on a separate base board**, TCA8418 7×10                                                                                          | **69‑key QWERTY** + 6 function keys, backlit, by Solder Party                           | 46 keys, TCA8418                                                             |
+| **Other input**         | —                                                                | **BMI270 IMU**                                                 | GT9895 touch, GC2093 camera                                                                                                                | —                                                                                       | touch, IMX219 camera, BMI270 + BMM150                                        |
+| **Radios**              | Wi‑Fi + BLE                                                      | Wi‑Fi + BLE                                                    | **RTL8189FS Wi‑Fi (SDIO)**, BT **via USB dongle only**, SX1262 _or_ **LR2021** LoRa, nRF9151 LTE‑M/NB‑IoT + GNSS, nRF52840 BLE             | ESP32‑C6 (Wi‑Fi 6 / BLE 5.3 / 802.15.4) + **Ebyte E22 SX1262 LoRa**                     | Wi‑Fi + **10/100 Ethernet** (SR9900A)                                        |
+| **Audio**               | NS4168 + SPM1423 PDM mic                                         | **ES8311 codec** + NS4150B + 3.5 mm jack                       | MAX98357A + mic                                                                                                                            | yes                                                                                     | ES8389 + AW8737A + **3.5 mm TRRS**                                           |
+| **Battery**             | 120 mAh + **1400 mAh base**                                      | **1750 mAh**                                                   | 21700 pack (base‑dependent)                                                                                                                | unknown here                                                                            | **1750 mAh**                                                                 |
+| **Expansion**           | Grove only                                                       | Grove + **EXT 2.54‑14P "Cap" socket**                          | **2×20 header** + two base boards + RJ45                                                                                                   | **36‑pin expansion port**                                                               | **EXT 2.54‑14P (not Cap‑compatible)** + Grove                                |
+| **Price**               | **$29.90, `[EOL]`**                                              | **$29.90**                                                     | main unit **$150.31** (SX1262) / **$153.01** (LR2021) · keyboard base **$113.25** with nRF9151 / **$70.94** without → **$263.56 complete** | **€99.17 ex VAT / €119.99 inc**                                                         | **not established**                                                          |
+| **Openness**            | Schematics published; `M5Cardputer` MIT                          | Schematics published; MIT libs; **no certification published** | **BSP published 17 months after launch**; **no schematic at all**                                                                          | **Full KiCad under CERN‑OHL‑P, firmware MIT** — the most open device in this repository | Schematic published, **not fetched**; vendor says features subject to change |
+| **Depth here**          | medium                                                           | **full**                                                       | **full**                                                                                                                                   | full                                                                                    | light — product unfinished                                                   |
 
 ### 2.2 What the table hides
 
 **The ADV is not "a faster Cardputer" — it is the same SoC with a different
 keyboard controller, and that is the entire point.** Moving the 56-key matrix from
 a 74HC138 (10 GPIOs) to a TCA8418 on I²C (3 GPIOs) frees **seven pins**, and those
-seven pins *are* the Cap header. The compute is identical. If someone tells you the
+seven pins _are_ the Cap header. The compute is identical. If someone tells you the
 ADV is faster, they have not read the schematic — both are ESP32-S3FN8, both have
 **no PSRAM**, both are 8 MB flash.
 
@@ -230,7 +230,7 @@ exactly which SKU to buy and got no answer.
 applies"** — no Arduino, no PlatformIO for the main SoC, no ESP-IDF, a vendor
 toolchain at a hard-coded `/opt/toolchain`, and a documented case of a board
 bricked with **no recovery section in any LilyGO document**. It is also the only
-one with a real NPU, H.265 encode *and* decode, and a Linux userspace.
+one with a real NPU, H.265 encode _and_ decode, and a Linux userspace.
 
 **Tanmatsu is a different class of machine and priced accordingly.** ESP32-P4 with
 **32 MB of in-package PSRAM**, MIPI DSI, a 69-key backlit keyboard designed by
@@ -247,8 +247,8 @@ work on it. M5Stack's own page carries a "work in progress" banner.
 ### 2.3 ⚠ Comparisons this group does **not** support
 
 - **No performance comparison is possible between the K230 and the P4.** No
-  independent benchmark of the T-Display K230 exists — the BSP *builds CoreMark
-  and CoreMark-PRO into the image* and nobody has published a number. The P4's
+  independent benchmark of the T-Display K230 exists — the BSP _builds CoreMark
+  and CoreMark-PRO into the image_ and nobody has published a number. The P4's
   6.92 CoreMark/MHz is Espressif's own figure under Espressif's own build. These
   cannot be put in the same table.
 - **Battery life is unmeasured on all five.** The Cardputer ADV's ~13–14 h Wi-Fi
@@ -291,7 +291,7 @@ yet.** The vendor says its features are subject to change.
 
 ## Group 3 — Display development boards
 
-The question: *I want an MCU with a screen on it that I can program.*
+The question: _I want an MCU with a screen on it that I can program._
 
 ### 3.1 The table
 
@@ -300,25 +300,25 @@ The [T-Display-S3 family](../../devices/lilygo/t-display-s3-shared/README.md) is
 summarised as a family with the reference board broken out. Prices dated
 **2026-09-07** (LilyGO), **2026-08-21** (Waveshare knob), **2026-08-24** (XIAO).
 
-| | [T-Display-S3](../../devices/lilygo/t-display-s3/README.md) (reference) | T-Display-S3 family (10 others) | [Waveshare Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) | [XIAO ESP32S3 Sense](../../devices/seeed-studio/xiao-esp32s3-sense/README.md) |
-|---|---|---|---|---|
-| **SoC** | ESP32‑S3R8 **bare die** | ESP32‑S3R8 on every board | ESP32‑S3R8 **+ a second full SoC, ESP32‑U4WDH** | ESP32‑S3R8 |
-| **RAM / PSRAM / flash** | 512 KB / 8 MB OPI / 16 MB W25Q128JV | same throughout | 512 KB / 8 MB / 16 MB (+ 4 MB on the U4WDH) | 512 KB / 8 MB / 8 MB |
-| **Display** | 1.9″ 170×320 ST7789V on an **8‑bit Intel‑8080 parallel** bus | **eight different controllers** across QSPI, parallel and 4‑wire SPI | 1.8″ **round 360×360**, ST77916 *or* SH8601 (unresolved) | **none** |
-| **Touch** | — | CST816S · CST328 · CST226SE · CST3530 · CST9217 · FT3168 · CHSC5816 · AXS15231B | CST816D | — |
-| **Other input** | BOOT + GPIO14 | not portable between boards | **two directional knobs, one per MCU** | — |
-| **Radios** | Wi‑Fi + BLE | Wi‑Fi + BLE | Wi‑Fi + BLE **+ Bluetooth Classic (on the U4WDH only)** | Wi‑Fi + BLE |
-| **Notable** | — | **PMIC differs per board**: TP4065 / SY6970 / BQ25896 / AXP2101 | DRV2605L haptics, PCM5100A DAC, PDM mic, **USB‑C plug orientation selects which MCU you talk to** | **camera + PDM mic + microSD daughterboard**, 21 × 17.8 mm |
-| **Expansion** | header pins | varies | two PH1.27 10‑pin headers, **pinout not published** | castellated + B2B |
-| **Price** | **$9.04** bare / $12.61 Touch / $13.22 with shell | varies | not captured in the record | **$13.99** (+ $11.99 OV5640 option) |
-| **Openness** | MIT for `T-Display-S3`, `T-Display-S3-AMOLED`, `LilyGo-AMOLED-Series`; **none declared** for Long and Pro; **GPL‑3.0** for the 1.64 / 1.43‑1.75 repos | as left | wiki + firmware | schematic + **FCC exhibits** published |
-| **Depth here** | full | 4 full, 5 medium, 1 stub | full | full |
+|                         | [T-Display-S3](../../devices/lilygo/t-display-s3/README.md) (reference)                                                                               | T-Display-S3 family (10 others)                                                 | [Waveshare Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md)     | [XIAO ESP32S3 Sense](../../devices/seeed-studio/xiao-esp32s3-sense/README.md) |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| **SoC**                 | ESP32‑S3R8 **bare die**                                                                                                                               | ESP32‑S3R8 on every board                                                       | ESP32‑S3R8 **+ a second full SoC, ESP32‑U4WDH**                                                   | ESP32‑S3R8                                                                    |
+| **RAM / PSRAM / flash** | 512 KB / 8 MB OPI / 16 MB W25Q128JV                                                                                                                   | same throughout                                                                 | 512 KB / 8 MB / 16 MB (+ 4 MB on the U4WDH)                                                       | 512 KB / 8 MB / 8 MB                                                          |
+| **Display**             | 1.9″ 170×320 ST7789V on an **8‑bit Intel‑8080 parallel** bus                                                                                          | **eight different controllers** across QSPI, parallel and 4‑wire SPI            | 1.8″ **round 360×360**, ST77916 _or_ SH8601 (unresolved)                                          | **none**                                                                      |
+| **Touch**               | —                                                                                                                                                     | CST816S · CST328 · CST226SE · CST3530 · CST9217 · FT3168 · CHSC5816 · AXS15231B | CST816D                                                                                           | —                                                                             |
+| **Other input**         | BOOT + GPIO14                                                                                                                                         | not portable between boards                                                     | **two directional knobs, one per MCU**                                                            | —                                                                             |
+| **Radios**              | Wi‑Fi + BLE                                                                                                                                           | Wi‑Fi + BLE                                                                     | Wi‑Fi + BLE **+ Bluetooth Classic (on the U4WDH only)**                                           | Wi‑Fi + BLE                                                                   |
+| **Notable**             | —                                                                                                                                                     | **PMIC differs per board**: TP4065 / SY6970 / BQ25896 / AXP2101                 | DRV2605L haptics, PCM5100A DAC, PDM mic, **USB‑C plug orientation selects which MCU you talk to** | **camera + PDM mic + microSD daughterboard**, 21 × 17.8 mm                    |
+| **Expansion**           | header pins                                                                                                                                           | varies                                                                          | two PH1.27 10‑pin headers, **pinout not published**                                               | castellated + B2B                                                             |
+| **Price**               | **$9.04** bare / $12.61 Touch / $13.22 with shell                                                                                                     | varies                                                                          | not captured in the record                                                                        | **$13.99** (+ $11.99 OV5640 option)                                           |
+| **Openness**            | MIT for `T-Display-S3`, `T-Display-S3-AMOLED`, `LilyGo-AMOLED-Series`; **none declared** for Long and Pro; **GPL‑3.0** for the 1.64 / 1.43‑1.75 repos | as left                                                                         | wiki + firmware                                                                                   | schematic + **FCC exhibits** published                                        |
+| **Depth here**          | full                                                                                                                                                  | 4 full, 5 medium, 1 stub                                                        | full                                                                                              | full                                                                          |
 
 ### 3.2 What the table hides
 
 **"T-Display-S3" is a marketing prefix, not a platform.** The family record is
 blunt about it: code written for the base board will not run on any AMOLED board
-without changing the display driver, the bus type, the button pins *and* the power
+without changing the display driver, the bus type, the button pins _and_ the power
 sequence. The only thing that ports unchanged is the Arduino board configuration.
 Three traps recur family-wide and catch nearly everyone:
 
@@ -331,7 +331,7 @@ Three traps recur family-wide and catch nearly everyone:
    independently: the newest factory binary in the repo is built on ESP-IDF v4.4.6,
    the base of arduino-esp32 2.0.14.
 3. **The display-bus split.** `TFT_eSPI` has no QSPI transport at all. Which
-   graphics library works depends on the *bus*, not the board name.
+   graphics library works depends on the _bus_, not the board name.
 
 **The Waveshare knob board has two full ESP32-class SoCs on it, not a helper
 chip.** The ESP32-S3 has no Bluetooth Classic radio — a silicon-level omission no
@@ -357,7 +357,7 @@ that **the user LED and the SD chip select are the same pin (GPIO21)** and that
 
 **Buy a [T-Display-S3](../../devices/lilygo/t-display-s3/README.md) at $9.04** for
 almost any "ESP32-S3 with a screen" job. Nothing else in this repository puts an
-ESP32-S3 with 16 MB flash *and* 8 MB OPI PSRAM *and* a colour display at under
+ESP32-S3 with 16 MB flash _and_ 8 MB OPI PSRAM _and_ a colour display at under
 ten dollars. Read the family record's three traps first; each of them costs an
 evening otherwise.
 
@@ -367,7 +367,7 @@ It is 21 × 17.8 mm and is the cheapest credible route to one. Do not buy the OV
 upgrade reflexively — at $11.99 it is 86 % of the board.
 
 **Buy the [Waveshare knob board](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md)**
-if you specifically need Bluetooth Classic audio *and* a rotary UI in a CNC metal
+if you specifically need Bluetooth Classic audio _and_ a rotary UI in a CNC metal
 enclosure, and you accept a two-image flashing procedure and an undocumented
 inter-MCU protocol. Otherwise its dual-MCU architecture is a cost, not a feature.
 
@@ -375,25 +375,25 @@ inter-MCU protocol. Otherwise its dual-MCU architecture is a cost, not a feature
 
 ## Group 4 — LoRa, sub-GHz and mesh add-ons
 
-The question: *I want to add a radio to something I already have.*
+The question: _I want to add a radio to something I already have._
 
 ### 4.1 The table
 
 All prices from `shop.m5stack.com`, retrieved **2026-09-04**.
 
-| | [Cap LoRa-1262](../../devices/m5stack/cap-lora-1262/README.md) | [Cap LoRa868](../../devices/m5stack/cap-lora868/README.md) | [Cap CC1101 & NFC](../../devices/m5stack/cap-cc1101/README.md) | [Unit C6L](../../devices/m5stack/unit-c6l/README.md) | [Stamp C6LoRa](../../devices/m5stack/stamp-c6lora/README.md) | [LoRa Unit E220](../../devices/m5stack/unit-lora-e220/README.md) | [LoRaWAN Unit](../../devices/m5stack/unit-lorawan-stm32wle5/README.md) |
-|---|---|---|---|---|---|---|---|
-| **SKU** | U214 | U201 **`[EOL]`** | **U219** | U202 | S012 | U170 / U170‑433 | U184‑\* |
-| **Published** | 2025‑12‑30 | 2025‑09‑05 | **2026‑08‑28** | 2025‑10‑10 | 2026‑03‑13 | 2023‑10‑20 / 2024‑07‑12 | 2024‑12‑20 |
-| **Radio** | **SX1262** + ATGM336H GNSS | SX1262 + ATGM336H | **CC1101** (4 bands) + **ST25R3916 NFC** | SX1262 | SX1262 | **LLCC68** behind an AT modem | **STM32WLE5** (RAK3172) |
-| **Host interface** | **SPI** | SPI | **SPI**, both chips | **none — it is its own node** | SPI (module) | **UART, AT commands** | **UART, AT commands** |
-| **Attaches to** | Cardputer‑Adv, CardputerZero | same | same | **any Grove host** | solder‑down SMD | **any Grove host** | any Grove host |
-| **Bands** | 868–923 MHz, **one wideband SKU** | 868–923 MHz | **315 / 433 / 868 / 915**, switched | 868–923 MHz | 850–960 MHz | 920.6–928 (JP) / 410–493 | **region per SKU** |
-| **TX power** | +22 dBm | +20 dBm | **+10 dBm** | +22 dBm | +22 dBm | 13 dBm / 22 dBm | 22 dBm |
-| **Certification published** | **none** | **none** | **none** | none | none | **Telec `001-P01730`** (U170 only) | **RAK3172 module cert linked** |
-| **Meshtastic** | ✅ upstream variant | ✅ (same variant, degrades gracefully) | ❌ — CC1101 cannot do LoRa | ✅ **own upstream variant**, `M5STACK_C6L = 111` | ❌ no variant | ❌ and cannot have one | ❌ different protocol universe |
-| **Price** | **$14.50** | $14.50 | **$18.95** | **$22.90** | $12.95 | $33.00 / $12.95 | $21.50 / $18.95 (CN470) |
-| **Depth here** | full, **schematic held** | medium, schematic **not fetched** | full, **schematic held** | light | light | light | light |
+|                             | [Cap LoRa-1262](../../devices/m5stack/cap-lora-1262/README.md) | [Cap LoRa868](../../devices/m5stack/cap-lora868/README.md) | [Cap CC1101 & NFC](../../devices/m5stack/cap-cc1101/README.md) | [Unit C6L](../../devices/m5stack/unit-c6l/README.md) | [Stamp C6LoRa](../../devices/m5stack/stamp-c6lora/README.md) | [LoRa Unit E220](../../devices/m5stack/unit-lora-e220/README.md) | [LoRaWAN Unit](../../devices/m5stack/unit-lorawan-stm32wle5/README.md) |
+| --------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **SKU**                     | U214                                                           | U201 **`[EOL]`**                                           | **U219**                                                       | U202                                                 | S012                                                         | U170 / U170‑433                                                  | U184‑\*                                                                |
+| **Published**               | 2025‑12‑30                                                     | 2025‑09‑05                                                 | **2026‑08‑28**                                                 | 2025‑10‑10                                           | 2026‑03‑13                                                   | 2023‑10‑20 / 2024‑07‑12                                          | 2024‑12‑20                                                             |
+| **Radio**                   | **SX1262** + ATGM336H GNSS                                     | SX1262 + ATGM336H                                          | **CC1101** (4 bands) + **ST25R3916 NFC**                       | SX1262                                               | SX1262                                                       | **LLCC68** behind an AT modem                                    | **STM32WLE5** (RAK3172)                                                |
+| **Host interface**          | **SPI**                                                        | SPI                                                        | **SPI**, both chips                                            | **none — it is its own node**                        | SPI (module)                                                 | **UART, AT commands**                                            | **UART, AT commands**                                                  |
+| **Attaches to**             | Cardputer‑Adv, CardputerZero                                   | same                                                       | same                                                           | **any Grove host**                                   | solder‑down SMD                                              | **any Grove host**                                               | any Grove host                                                         |
+| **Bands**                   | 868–923 MHz, **one wideband SKU**                              | 868–923 MHz                                                | **315 / 433 / 868 / 915**, switched                            | 868–923 MHz                                          | 850–960 MHz                                                  | 920.6–928 (JP) / 410–493                                         | **region per SKU**                                                     |
+| **TX power**                | +22 dBm                                                        | +20 dBm                                                    | **+10 dBm**                                                    | +22 dBm                                              | +22 dBm                                                      | 13 dBm / 22 dBm                                                  | 22 dBm                                                                 |
+| **Certification published** | **none**                                                       | **none**                                                   | **none**                                                       | none                                                 | none                                                         | **Telec `001-P01730`** (U170 only)                               | **RAK3172 module cert linked**                                         |
+| **Meshtastic**              | ✅ upstream variant                                            | ✅ (same variant, degrades gracefully)                     | ❌ — CC1101 cannot do LoRa                                     | ✅ **own upstream variant**, `M5STACK_C6L = 111`     | ❌ no variant                                                | ❌ and cannot have one                                           | ❌ different protocol universe                                         |
+| **Price**                   | **$14.50**                                                     | $14.50                                                     | **$18.95**                                                     | **$22.90**                                           | $12.95                                                       | $33.00 / $12.95                                                  | $21.50 / $18.95 (CN470)                                                |
+| **Depth here**              | full, **schematic held**                                       | medium, schematic **not fetched**                          | full, **schematic held**                                       | light                                                | light                                                        | light                                                            | light                                                                  |
 
 ### 4.2 What the table hides
 
@@ -404,7 +404,7 @@ max 129.72 mA, GPS on/LoRa TX max 155.03 mA. Its successor replaces all four wit
 single unconditioned "163.4 mA". Read across: **the GNSS dominates idle draw and
 sleeping it is worth almost an order of magnitude.** Those numbers are for a
 +20 dBm board with no shield can and **must not be transplanted** into a U214 table
-— but the *shape* of the tradeoff carries.
+— but the _shape_ of the tradeoff carries.
 
 **CC1101 cannot do LoRa, and the frequencies overlapping is why people keep
 asking.** LoRa is chirp spread spectrum, Semtech owns the patents, TI does not make
@@ -414,14 +414,14 @@ exclusive — a limitation owners complain about explicitly.
 
 **A house pattern runs through three M5Stack LoRa products: put the SX1262's RF
 switch behind an I²C I/O expander rather than spending a host GPIO on it.** Cap
-LoRa-1262 uses a PI4IOE5V6408; Stamp C6LoRa uses one and puts the *LNA enable*
+LoRa-1262 uses a PI4IOE5V6408; Stamp C6LoRa uses one and puts the _LNA enable_
 there too; the PaperMono uses M5Stack's own M5IOE1. The recurring consequence is
 **no I²C, no radio** — an I²C fault takes the RF path down even though SPI is fine.
 Anyone porting M5Stack LoRa hardware should look for the expander before concluding
 a radio is dead.
 
 **The Cap CC1101's band switching is the single most portable idea in this
-group.** One antenna port, four bands, two SP3T switches — and only *one* of the
+group.** One antenna port, four bands, two SP3T switches — and only _one_ of the
 two control lines is a host GPIO. The other is the **CC1101's own GDO2 pin**, set
 over SPI. It costs one host pin instead of two; the price is that you cannot set
 the band before the transceiver is talking.
@@ -445,7 +445,7 @@ JP 920 allocations with **no published certification identifier of any kind**.
   throughput, no sensitivity, no current, from any party. The vendor's
   "435 m / 441 m" for the CC1101 names a modulation and an air rate but no antenna,
   height, terrain or link-margin criterion.
-- **The Unit C6L's own vendor table says receive standby draws *more* than
+- **The Unit C6L's own vendor table says receive standby draws _more_ than
   continuous transmit** (85.18 mA vs 80.02 mA) with no stated conditions. That is
   not impossible — SX1262 receive in LDO mode is expensive and the TX figure may be
   duty-cycled — but do not build a power budget on it.
@@ -496,18 +496,18 @@ carrier PCB.
 Included so this page genuinely covers every record. These are documented
 elsewhere and are not re-tabulated.
 
-| Record | One line |
-|---|---|
-| [Cardputer v1.0](../../devices/m5stack/cardputer-v1.0/README.md) | The original. Same mainboard schematic file as the v1.1, **byte-identical** — every published difference is in the Stamp module |
-| [Cardputer Mesh Kit](../../devices/m5stack/cardputer-mesh-kit/README.md) | ADV + Cap LoRa-1262 + antenna, $48, **the only route to Meshtastic device registration** |
-| [DinMeter](../../devices/m5stack/dinmeter/README.md) · [v1.1](../../devices/m5stack/dinmeter-v1.1/README.md) | 1/32-DIN panel-cutout instrument head, orange knob, 6–36 V input, $24.50. v1.1 is a **core-module swap only** — M5Stack re-served the v1.0 schematic and STL under v1.1 filenames, byte-identical |
-| [Xteink S4](../../devices/xteink/s4/README.md) | Android 11 reader, ~¥339. **Stub — no SoC, no chip, no board fact is established.** Outside the ESP32 firmware ecosystem entirely |
-| [Xteink Nano / Tong Card](../../devices/xteink/nano/README.md) | Battery-less **NFC-powered** four-colour e-paper card. Not a reader. Routinely confused with the X3's embedded NFC tag |
-| [Inkplate 5](../../devices/soldered-electronics/inkplate-5/README.md) · [Gen 2](../../devices/soldered-electronics/inkplate-5-gen2/README.md) | Soldered Electronics e-paper dev boards; **the Gen 2 is the board ZeroWriter Ink respun** |
-| [Waveshare ESP32-S3-ePaper-1.54](../../devices/waveshare/esp32-s3-epaper-1.54/README.md) · [ESP32-C6-ePaper-1.54](../../devices/waveshare/esp32-c6-epaper-1.54/README.md) · [PhotoPainter](../../devices/waveshare/esp32-s3-photopainter/README.md) · [e-Paper ESP32 Driver Board](../../devices/waveshare/e-paper-esp32-driver-board/README.md) | The rest of Waveshare's ESP32 e-paper line |
-| [Waveshare ESP32-P4 3.4C](../../devices/waveshare/esp32-p4-wifi6-touch-lcd-3.4c/README.md) · [4C](../../devices/waveshare/esp32-p4-wifi6-touch-lcd-4c/README.md) · [shared](../../devices/waveshare/esp32-p4-wifi6-touch-lcd-xc-shared/README.md) | ESP32-P4 + C6 radio touch panels; see the [comparison matrix](device-comparison-matrix.md) |
-| [Espressif P4X-Function-EV](../../devices/espressif/esp32-p4x-function-ev-board/README.md) · [P4X-C5](../../devices/espressif/esp32-p4x-c5-function-ev-board/README.md) · [P4X-EYE](../../devices/espressif/esp32-p4x-eye/README.md) · [P4-Function-EV `EOL`](../../devices/espressif/esp32-p4-function-ev-board/README.md) · [P4-EYE `EOL`](../../devices/espressif/esp32-p4-eye/README.md) | Espressif's own P4 evaluation boards |
-| [LilyGO T-Display TTGO](../../devices/lilygo/t-display-ttgo/README.md) · [T-QT](../../devices/lilygo/t-qt/README.md) · [T-Dongle-S3](../../devices/lilygo/t-dongle-s3/README.md) | Lineage stubs — predecessors and cousins of the T-Display-S3 line, **not variants of it** |
+| Record                                                                                                                                                                                                                                                                                                                                                                                       | One line                                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Cardputer v1.0](../../devices/m5stack/cardputer-v1.0/README.md)                                                                                                                                                                                                                                                                                                                             | The original. Same mainboard schematic file as the v1.1, **byte-identical** — every published difference is in the Stamp module                                                                   |
+| [Cardputer Mesh Kit](../../devices/m5stack/cardputer-mesh-kit/README.md)                                                                                                                                                                                                                                                                                                                     | ADV + Cap LoRa-1262 + antenna, $48, **the only route to Meshtastic device registration**                                                                                                          |
+| [DinMeter](../../devices/m5stack/dinmeter/README.md) · [v1.1](../../devices/m5stack/dinmeter-v1.1/README.md)                                                                                                                                                                                                                                                                                 | 1/32-DIN panel-cutout instrument head, orange knob, 6–36 V input, $24.50. v1.1 is a **core-module swap only** — M5Stack re-served the v1.0 schematic and STL under v1.1 filenames, byte-identical |
+| [Xteink S4](../../devices/xteink/s4/README.md)                                                                                                                                                                                                                                                                                                                                               | Android 11 reader, ~¥339. **Stub — no SoC, no chip, no board fact is established.** Outside the ESP32 firmware ecosystem entirely                                                                 |
+| [Xteink Nano / Tong Card](../../devices/xteink/nano/README.md)                                                                                                                                                                                                                                                                                                                               | Battery-less **NFC-powered** four-colour e-paper card. Not a reader. Routinely confused with the X3's embedded NFC tag                                                                            |
+| [Inkplate 5](../../devices/soldered-electronics/inkplate-5/README.md) · [Gen 2](../../devices/soldered-electronics/inkplate-5-gen2/README.md)                                                                                                                                                                                                                                                | Soldered Electronics e-paper dev boards; **the Gen 2 is the board ZeroWriter Ink respun**                                                                                                         |
+| [Waveshare ESP32-S3-ePaper-1.54](../../devices/waveshare/esp32-s3-epaper-1.54/README.md) · [ESP32-C6-ePaper-1.54](../../devices/waveshare/esp32-c6-epaper-1.54/README.md) · [PhotoPainter](../../devices/waveshare/esp32-s3-photopainter/README.md) · [e-Paper ESP32 Driver Board](../../devices/waveshare/e-paper-esp32-driver-board/README.md)                                             | The rest of Waveshare's ESP32 e-paper line                                                                                                                                                        |
+| [Waveshare ESP32-P4 3.4C](../../devices/waveshare/esp32-p4-wifi6-touch-lcd-3.4c/README.md) · [4C](../../devices/waveshare/esp32-p4-wifi6-touch-lcd-4c/README.md) · [shared](../../devices/waveshare/esp32-p4-wifi6-touch-lcd-xc-shared/README.md)                                                                                                                                            | ESP32-P4 + C6 radio touch panels; see the [comparison matrix](device-comparison-matrix.md)                                                                                                        |
+| [Espressif P4X-Function-EV](../../devices/espressif/esp32-p4x-function-ev-board/README.md) · [P4X-C5](../../devices/espressif/esp32-p4x-c5-function-ev-board/README.md) · [P4X-EYE](../../devices/espressif/esp32-p4x-eye/README.md) · [P4-Function-EV `EOL`](../../devices/espressif/esp32-p4-function-ev-board/README.md) · [P4-EYE `EOL`](../../devices/espressif/esp32-p4-eye/README.md) | Espressif's own P4 evaluation boards                                                                                                                                                              |
+| [LilyGO T-Display TTGO](../../devices/lilygo/t-display-ttgo/README.md) · [T-QT](../../devices/lilygo/t-qt/README.md) · [T-Dongle-S3](../../devices/lilygo/t-dongle-s3/README.md)                                                                                                                                                                                                             | Lineage stubs — predecessors and cousins of the T-Display-S3 line, **not variants of it**                                                                                                         |
 
 ---
 
@@ -534,7 +534,7 @@ publishes a schematic and hopes you do not ask about the rest.
 
 **3. Runtime documentation is systematically better than product documentation
 for reverse-engineered hardware, and systematically worse for vendor hardware.**
-The Xteink X4 Classic's *pinout* is documented to HIGH confidence pin by pin from a
+The Xteink X4 Classic's _pinout_ is documented to HIGH confidence pin by pin from a
 firmware dump, while its price, dimensions, mass, battery and photograph are all
 unknown — an inversion the record calls out explicitly. The DinMeter is the
 opposite: full vendor documentation, and a v1.1 whose only published evidence of

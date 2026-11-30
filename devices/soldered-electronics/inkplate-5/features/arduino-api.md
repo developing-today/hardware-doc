@@ -7,13 +7,13 @@ This is not an API dump — the [upstream reference](../artifacts/docs/Inkplate-
 
 ## The five things that will bite you
 
-| # | Issue | Consequence |
-|---|---|---|
-| 1 | `partialUpdate()` is **1-bit mode only** | Silently does nothing useful in 3-bit greyscale |
-| 2 | Partial updates accumulate ghosting | "After a few updates creates blurry parts of the screen" — must periodically call `clean()` |
-| 3 | The SD card is **power-gated** | `sdCardInit()` before any SD access, or it simply fails |
-| 4 | `einkOff()` / power-supply cycling dominates refresh time | The `leaveOn` flag exists specifically to avoid it |
-| 5 | Several functions are **board-specific** | `readTouchpad`, `setFrontlight`, `waitForEpd` do not exist meaningfully on the Inkplate 5 |
+| #   | Issue                                                     | Consequence                                                                                 |
+| --- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 1   | `partialUpdate()` is **1-bit mode only**                  | Silently does nothing useful in 3-bit greyscale                                             |
+| 2   | Partial updates accumulate ghosting                       | "After a few updates creates blurry parts of the screen" — must periodically call `clean()` |
+| 3   | The SD card is **power-gated**                            | `sdCardInit()` before any SD access, or it simply fails                                     |
+| 4   | `einkOff()` / power-supply cycling dominates refresh time | The `leaveOn` flag exists specifically to avoid it                                          |
+| 5   | Several functions are **board-specific**                  | `readTouchpad`, `setFrontlight`, `waitForEpd` do not exist meaningfully on the Inkplate 5   |
 
 ---
 
@@ -24,10 +24,10 @@ display.selectDisplayMode(INKPLATE_1BIT);   // monochrome
 display.selectDisplayMode(INKPLATE_3BIT);   // 8-level greyscale
 ```
 
-| Mode | Bits/px | Buffer @1280×720 | `partialUpdate()` |
-|---|---:|---:|---|
-| `INKPLATE_1BIT` | 1 | 115,200 B | ✅ **supported** |
-| `INKPLATE_3BIT` | 4 (packed) | 460,800 B | ❌ **not supported** |
+| Mode            |    Bits/px | Buffer @1280×720 | `partialUpdate()`    |
+| --------------- | ---------: | ---------------: | -------------------- |
+| `INKPLATE_1BIT` |          1 |        115,200 B | ✅ **supported**     |
+| `INKPLATE_3BIT` | 4 (packed) |        460,800 B | ❌ **not supported** |
 
 > Updates only the changed parts of the screen. **(monochrome/INKPLATE_1BIT mode only!)**
 
@@ -37,14 +37,14 @@ A text device like [ZeroWriter Ink](../../../zerowriter/zerowriter-ink/README.md
 
 ## Refresh: the functions and their cost
 
-| Function | What it does |
-|---|---|
-| `display()` | Full refresh, both modes |
-| `display1b()` / `display3b()` | Mode-specific full refresh |
-| `partialUpdate(bool _forced=false, bool leaveOn=false)` | Update only changed regions, 1-bit only |
-| `preloadScreen()` | Stage the buffer without refreshing |
-| `clearDisplay()` | Clear the **buffer** — not the panel |
-| `clean()` | Physically clear ghosting from the panel |
+| Function                                                | What it does                             |
+| ------------------------------------------------------- | ---------------------------------------- |
+| `display()`                                             | Full refresh, both modes                 |
+| `display1b()` / `display3b()`                           | Mode-specific full refresh               |
+| `partialUpdate(bool _forced=false, bool leaveOn=false)` | Update only changed regions, 1-bit only  |
+| `preloadScreen()`                                       | Stage the buffer without refreshing      |
+| `clearDisplay()`                                        | Clear the **buffer** — not the panel     |
+| `clean()`                                               | Physically clear ghosting from the panel |
 
 ### `leaveOn` — the undocumented performance lever
 
@@ -76,12 +76,12 @@ There is no automatic ghosting management. **Budget a `clean()` every N partial 
 
 ## Power control
 
-| Function | Notes |
-|---|---|
-| `einkOff()` | "Turns the panel off to save energy" |
-| `einkOn()` | Bring the panel supply back up |
-| `readPowerGood()` | Reads the TPS65186 `PWR_GOOD` line — [expander pin 8](../pinouts-and-buses.md#3-pcal6416a-io-expander-u9--complete-pin-map) |
-| `setPanelState()` / `getPanelState()` | Track/force supply state |
+| Function                              | Notes                                                                                                                       |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `einkOff()`                           | "Turns the panel off to save energy"                                                                                        |
+| `einkOn()`                            | Bring the panel supply back up                                                                                              |
+| `readPowerGood()`                     | Reads the TPS65186 `PWR_GOOD` line — [expander pin 8](../pinouts-and-buses.md#3-pcal6416a-io-expander-u9--complete-pin-map) |
+| `setPanelState()` / `getPanelState()` | Track/force supply state                                                                                                    |
 
 `readBattery()` returns a `double` voltage — backed by the [switched divider on GPIO35](../pinouts-and-buses.md#5-battery-sensing-is-a-switched-divider). Not available on Inkplate 2.
 
@@ -101,11 +101,11 @@ The library exposes the underlying `SdFat` and `SPIClass` objects, so you are no
 
 ## Images
 
-| Function | Source |
-|---|---|
-| `drawImage()` | Generic — buffer, path or URL depending on overload |
-| `drawBitmapFromSD()` | microSD |
-| `drawBitmapFromWeb()` | HTTP — requires Wi-Fi |
+| Function              | Source                                              |
+| --------------------- | --------------------------------------------------- |
+| `drawImage()`         | Generic — buffer, path or URL depending on overload |
+| `drawBitmapFromSD()`  | microSD                                             |
+| `drawBitmapFromWeb()` | HTTP — requires Wi-Fi                               |
 
 `drawBitmapFromWeb()` plus the `NetworkClient` functions is the whole "e-paper dashboard" use case in two calls. Combined with the RTC alarm this gives the canonical low-power pattern: wake on RTC → connect → fetch → draw → deep sleep.
 
@@ -121,13 +121,13 @@ These are how you would implement custom waveforms or a faster refresh path — 
 
 Do **not** assume these exist on the Inkplate 5 / Gen 2:
 
-| Function | Availability |
-|---|---|
-| `readTouchpad()` | **Older e-radionica (blue) boards only.** Soldered-era boards have no touchpads |
-| `setFrontlight()` | 6PLUS, 6FLICK, 4TEMPERA — **not** Inkplate 5 or Gen 2 |
-| `waitForEpd()` | "Supported only on Inkplate 2" |
-| `partialUpdate()`, `einkOff()`, `selectDisplayMode()` | Not on 6COLOR or Inkplate 2 |
-| `readBattery()` | Not on Inkplate 2 |
+| Function                                              | Availability                                                                    |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `readTouchpad()`                                      | **Older e-radionica (blue) boards only.** Soldered-era boards have no touchpads |
+| `setFrontlight()`                                     | 6PLUS, 6FLICK, 4TEMPERA — **not** Inkplate 5 or Gen 2                           |
+| `waitForEpd()`                                        | "Supported only on Inkplate 2"                                                  |
+| `partialUpdate()`, `einkOff()`, `selectDisplayMode()` | Not on 6COLOR or Inkplate 2                                                     |
+| `readBattery()`                                       | Not on Inkplate 2                                                               |
 
 The Inkplate 5 family has **no frontlight and no touch** — see the [family comparison](../README.md#family-comparison). The [Zerowriter Fold](../../../zerowriter/zerowriter-fold/README.md) adds a frontlight, which is one reason it is claimed to be in-house hardware rather than an Inkplate.
 
@@ -135,13 +135,13 @@ The Inkplate 5 family has **no frontlight and no touch** — see the [family com
 
 `arduino.rst` also documents, and the preserved copy covers in full:
 
-| Section | Line | Contents |
-|---|---:|---|
-| System Functions | 44 | init, SD, panel state, power, temperature, battery, low-level scan |
-| Drawing Functions | 571 | primitives, images, polygons, scanline fill, rotation, display modes |
-| **NetworkClient** | 3061 | Wi-Fi HTTP fetch |
-| **Real-Time clock** | 3204 | PCF85063A — time, date, epoch, **alarms**, timers |
-| **Touchscreen** | 3786 | 6PLUS / 6FLICK / 4TEMPERA only |
+| Section             | Line | Contents                                                             |
+| ------------------- | ---: | -------------------------------------------------------------------- |
+| System Functions    |   44 | init, SD, panel state, power, temperature, battery, low-level scan   |
+| Drawing Functions   |  571 | primitives, images, polygons, scanline fill, rotation, display modes |
+| **NetworkClient**   | 3061 | Wi-Fi HTTP fetch                                                     |
+| **Real-Time clock** | 3204 | PCF85063A — time, date, epoch, **alarms**, timers                    |
+| **Touchscreen**     | 3786 | 6PLUS / 6FLICK / 4TEMPERA only                                       |
 
 The RTC section is the largest after drawing, and is the foundation of every battery-powered Inkplate project: set an alarm, deep-sleep, wake, refresh. Those same functions are exposed over UART in [Peripheral Mode](peripheral-mode.md#real-time-clock-pcf85063a).
 

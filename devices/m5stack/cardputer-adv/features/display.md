@@ -1,25 +1,25 @@
 # Cardputer ADV — display
 
-> **Question:** *"How do I draw on the screen, and why does my RGB LED die when I dim it?"*
+> **Question:** _"How do I draw on the screen, and why does my RGB LED die when I dim it?"_
 > Applies to **all Cardputer revisions** — the display path is unchanged from v1.0 to ADV.
 > Verified **2026-09-04**.
 
 ## Hardware
 
-| Item | Value | Record |
-|---|---|---|
-| Panel | ST7789V2, 1.14″, **240 × 135** visible | [`sitronix/st7789v2`](../../../../components/sitronix/st7789v2/README.md) |
-| Interface | SPI, `SPI3_HOST`, **3-wire** (`spi_3wire = true`, `pin_miso = -1`) | M5GFX |
-| Clock | 40 MHz write, 16 MHz read | M5GFX `bus_cfg` |
-| Connection | 8-pin 0.5 mm FPC (`FPC1`) from the front panel | schematic sheet 1 |
+| Item       | Value                                                              | Record                                                                    |
+| ---------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| Panel      | ST7789V2, 1.14″, **240 × 135** visible                             | [`sitronix/st7789v2`](../../../../components/sitronix/st7789v2/README.md) |
+| Interface  | SPI, `SPI3_HOST`, **3-wire** (`spi_3wire = true`, `pin_miso = -1`) | M5GFX                                                                     |
+| Clock      | 40 MHz write, 16 MHz read                                          | M5GFX `bus_cfg`                                                           |
+| Connection | 8-pin 0.5 mm FPC (`FPC1`) from the front panel                     | schematic sheet 1                                                         |
 
-| Signal | GPIO |
-|---|---|
-| `SCK` | G36 |
-| `MOSI` | G35 |
-| `DC`/`RS` | G34 |
-| `CS` | G37 |
-| `RST` | G33 |
+| Signal                          | GPIO    |
+| ------------------------------- | ------- |
+| `SCK`                           | G36     |
+| `MOSI`                          | G35     |
+| `DC`/`RS`                       | G34     |
+| `CS`                            | G37     |
+| `RST`                           | G33     |
 | Backlight PWM / `BL_3V3` enable | **G38** |
 
 M5GFX panel configuration for the Cardputer family:
@@ -53,26 +53,26 @@ schematics: `VDD_3V3` on v0.2, `BL_3V3` on v0.3.3.
 
 Consequences:
 
-* **PWM-dimming the backlight chops the WS2812's supply.** M5Stack's v1.1 page says it
-  outright: *"Since RGB and LCD backlight share the same power source, when the LCD backlight
+- **PWM-dimming the backlight chops the WS2812's supply.** M5Stack's v1.1 page says it
+  outright: _"Since RGB and LCD backlight share the same power source, when the LCD backlight
   brightness is below 100%, RGB will not be powered properly. Please use the RGB function when
-  the backlight is at full brightness."* The ADV page **omits this warning** even though the
+  the backlight is at full brightness."_ The ADV page **omits this warning** even though the
   ADV uses the same Stamp-S3A — a vendor documentation gap, recorded in
   [`../gaps-and-conflicts.md`](../gaps-and-conflicts.md).
-* The ADV page instead says *"set GPIO38, which controls this switch, to a high level"* before
+- The ADV page instead says _"set GPIO38, which controls this switch, to a high level"_ before
   using the RGB LED. Both statements describe the same AW35122FDR.
-* **Backlight off means RGB LED off.** You cannot have a dark screen and a status LED.
-* Component: [`awinic/aw35122`](../../../../components/awinic/aw35122/README.md),
+- **Backlight off means RGB LED off.** You cannot have a dark screen and a status LED.
+- Component: [`awinic/aw35122`](../../../../components/awinic/aw35122/README.md),
   [`worldsemi/ws2812`](../../../../components/worldsemi/ws2812/README.md).
 
 ## Alternatives
 
-| Approach | Notes |
-|---|---|
-| `M5GFX` / `M5Unified` | default; gets autodetect, rotation, offsets, backlight for free |
-| `TFT_eSPI` | what Bruce uses: `ST7789_2_DRIVER`, `TFT_WIDTH=135`, `TFT_HEIGHT=240`, `TFT_RGB_ORDER=1`, `USE_HSPI_PORT`, `SPI_FREQUENCY=20000000`, `MINBRIGHT=160` |
-| `meshtastic/st7789` | Meshtastic's fork, pinned at `92bae2e4` |
-| LovyanGFX directly | M5GFX *is* a LovyanGFX derivative |
+| Approach              | Notes                                                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `M5GFX` / `M5Unified` | default; gets autodetect, rotation, offsets, backlight for free                                                                                      |
+| `TFT_eSPI`            | what Bruce uses: `ST7789_2_DRIVER`, `TFT_WIDTH=135`, `TFT_HEIGHT=240`, `TFT_RGB_ORDER=1`, `USE_HSPI_PORT`, `SPI_FREQUENCY=20000000`, `MINBRIGHT=160` |
+| `meshtastic/st7789`   | Meshtastic's fork, pinned at `92bae2e4`                                                                                                              |
+| LovyanGFX directly    | M5GFX _is_ a LovyanGFX derivative                                                                                                                    |
 
 Bruce runs the panel at **20 MHz**, M5GFX at **40 MHz**. Both are reported working; the
 difference is margin, not correctness.
@@ -87,18 +87,18 @@ highest-scoring Cardputer hardware post found in this pass.
 
 ## Resources and limits
 
-| Resource | Used |
-|---|---|
-| SPI host | `SPI3_HOST`, exclusive to the panel |
-| GPIO | G33–G38 |
-| LEDC | channel 7 |
-| DMA | M5GFX uses SPI DMA; no explicit channel pinning found |
+| Resource | Used                                                  |
+| -------- | ----------------------------------------------------- |
+| SPI host | `SPI3_HOST`, exclusive to the panel                   |
+| GPIO     | G33–G38                                               |
+| LEDC     | channel 7                                             |
+| DMA      | M5GFX uses SPI DMA; no explicit channel pinning found |
 
-| Limit | Class |
-|---|---|
+| Limit                                          | Class                                                                                                                               |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | 240 × 135 × 16 bpp = 64 800 B full framebuffer | **board/silicon** — that is 12.7 % of the 512 KB SRAM, and there is **no PSRAM**, so double-buffering plus a network stack is tight |
-| No touch | board |
-| No MISO wired (`spi_3wire`) | board — panel reads go over the data line |
+| No touch                                       | board                                                                                                                               |
+| No MISO wired (`spi_3wire`)                    | board — panel reads go over the data line                                                                                           |
 
 ## Evidence status
 

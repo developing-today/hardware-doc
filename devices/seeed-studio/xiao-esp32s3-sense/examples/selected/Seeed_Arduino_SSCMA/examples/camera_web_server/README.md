@@ -19,7 +19,7 @@ Hardware:
 - Espressif Arduino capble MCU board that supports Wi-Fi, e.g. [XIAO (ESP32)](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html)
 - Router
 
-**Note: Due to hardware resource constraints, bytetrack is only available when running server on ESP32-S3, and we also recommand you to use the device which has more than 512KB SRAM when the streaming resolution is greater than 240x240.*
+\*_Note: Due to hardware resource constraints, bytetrack is only available when running server on ESP32-S3, and we also recommand you to use the device which has more than 512KB SRAM when the streaming resolution is greater than 240x240._
 
 ## Getting Started
 
@@ -35,8 +35,8 @@ Hardware:
 
 - `/` - Main page with a video stream from the camera
 - `/stream` - Stream from the camera (stream server runs on port 8080)
-    - `/stream/frame` - camera fream example
-    - `/stream/result` - invoke/sample raw results in JSON format
+  - `/stream/frame` - camera fream example
+  - `/stream/result` - invoke/sample raw results in JSON format
 - `/command?base64=` - Send a base64 encoded AT command to the board
 
 ### URL only streaming

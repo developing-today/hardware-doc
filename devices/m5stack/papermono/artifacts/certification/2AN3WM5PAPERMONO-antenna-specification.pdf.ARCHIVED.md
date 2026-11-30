@@ -13,27 +13,27 @@ annexes, users manuals and external-photo sets are archived.
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/papermono/artifacts/certification/2AN3WM5PAPERMONO-antenna-specification.pdf` |
-| Archived to | `archive/devices/m5stack/papermono/artifacts/certification/2AN3WM5PAPERMONO-antenna-specification.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 2,362,575 B (2.25 MiB) |
-| SHA-256 | `ff8eda6158b9f78c46160624f71082016ef46d209d9284b1e78a6100b3f2a91e` |
-| FCC ID | **`2AN3WM5PAPERMONO`** |
-| Exhibit type | **Test Report** |
-| Exhibit title, as filed | Antenna Specification |
-| FCC document id | 9552975 |
-| Upstream publication date | 2026-08-12 |
-| Grant date | 2026-08-12 |
-| Equipment class | Digital Transmission System (2402–2480 / 2412–2462 / 2422–2452 / 903–914.9 MHz) + Part 15 Low Power Communication Device Transmitter (13.56 MHz) |
-| Applicant | M5Stack Technology Co.,Ltd |
-| Test firm | Shenzhen Accurate Technology Co., Ltd. (A2LA cert. 4297.01) |
-| TCB | Bay Area Compliance Laboratories Corp., Sunnyvale CA |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/papermono/artifacts/certification/2AN3WM5PAPERMONO-antenna-specification.pdf`                                                                           |
+| Archived to               | `archive/devices/m5stack/papermono/artifacts/certification/2AN3WM5PAPERMONO-antenna-specification.pdf`                                                                   |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 2,362,575 B (2.25 MiB)                                                                                                                                                   |
+| SHA-256                   | `ff8eda6158b9f78c46160624f71082016ef46d209d9284b1e78a6100b3f2a91e`                                                                                                       |
+| FCC ID                    | **`2AN3WM5PAPERMONO`**                                                                                                                                                   |
+| Exhibit type              | **Test Report**                                                                                                                                                          |
+| Exhibit title, as filed   | Antenna Specification                                                                                                                                                    |
+| FCC document id           | 9552975                                                                                                                                                                  |
+| Upstream publication date | 2026-08-12                                                                                                                                                               |
+| Grant date                | 2026-08-12                                                                                                                                                               |
+| Equipment class           | Digital Transmission System (2402–2480 / 2412–2462 / 2422–2452 / 903–914.9 MHz) + Part 15 Low Power Communication Device Transmitter (13.56 MHz)                         |
+| Applicant                 | M5Stack Technology Co.,Ltd                                                                                                                                               |
+| Test firm                 | Shenzhen Accurate Technology Co., Ltd. (A2LA cert. 4297.01)                                                                                                              |
+| TCB                       | Bay Area Compliance Laboratories Corp., Sunnyvale CA                                                                                                                     |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

@@ -17,20 +17,20 @@ of the vendors here they are an IDM: they own fabs and packaging.
 Their site is `https://www.aosmd.com/` — note the domain is **`aosmd`**, not `aos` or
 `alphaomega`, which is the one thing about this vendor that is not obvious.
 
-AOS is a *component* vendor; it appears only in
+AOS is a _component_ vendor; it appears only in
 [`components/`](../../components/README.md).
 
 ---
 
 ## 2. Product lines
 
-| Line | What it is | Relevance |
-|---|---|---|
-| **`AO` — MOSFETs** | The core line. N-channel and P-channel, from tiny SOT-23 signal parts to power packages | [AO3400A](../../components/alpha-and-omega-semiconductor/ao3400a/README.md) |
-| **`AON` / `AOD` / `AOT` / `AOB`** | The same dies in different packages — `AON` = DFN, `AOD` = DPAK, `AOT` = TO-220, `AOB` = D²PAK | See §4; this is the key to reading the catalogue |
-| **`AOZ` — power ICs** | Buck regulators, load switches, LED drivers, eFuses | Competes with [TI](../texas-instruments/README.md) and [SGMicro](../sgmicro/README.md) |
-| **IGBTs and SiC** | Higher-power switching | Not relevant to boards of this class |
-| **Protection (`AOTVS`, ESD)** | TVS diodes, ESD arrays | Common on USB and connector pins |
+| Line                              | What it is                                                                                     | Relevance                                                                              |
+| --------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **`AO` — MOSFETs**                | The core line. N-channel and P-channel, from tiny SOT-23 signal parts to power packages        | [AO3400A](../../components/alpha-and-omega-semiconductor/ao3400a/README.md)            |
+| **`AON` / `AOD` / `AOT` / `AOB`** | The same dies in different packages — `AON` = DFN, `AOD` = DPAK, `AOT` = TO-220, `AOB` = D²PAK | See §4; this is the key to reading the catalogue                                       |
+| **`AOZ` — power ICs**             | Buck regulators, load switches, LED drivers, eFuses                                            | Competes with [TI](../texas-instruments/README.md) and [SGMicro](../sgmicro/README.md) |
+| **IGBTs and SiC**                 | Higher-power switching                                                                         | Not relevant to boards of this class                                                   |
+| **Protection (`AOTVS`, ESD)**     | TVS diodes, ESD arrays                                                                         | Common on USB and connector pins                                                       |
 
 **How they fit together:** for a board like ours, AOS supplies the **discrete switching elements** —
 the small N-channel MOSFETs used for load switching, level shifting, reverse-polarity protection and
@@ -81,13 +81,13 @@ Rules:
 
 ## 5. Documentation: URL patterns
 
-| Document class | Pattern | Verified |
-|---|---|---|
-| Corporate site | `https://www.aosmd.com/` | ✅ 2026-08-24 (S1) |
-| **Datasheet PDF** | `https://www.aosmd.com/res/data_sheets/<PART>.pdf` | ✅ 2026-08-24 (S2) — **uppercase, guessable** |
-| Product category | `https://www.aosmd.com/products/mosfets` | ✅ 2026-08-24 (S3) |
-| Application notes | `https://www.aosmd.com/res/application_notes/...` | **[unverified]** — inferred by symmetry with `data_sheets`; not probed |
-| SPICE models | Linked from product pages | |
+| Document class    | Pattern                                            | Verified                                                               |
+| ----------------- | -------------------------------------------------- | ---------------------------------------------------------------------- |
+| Corporate site    | `https://www.aosmd.com/`                           | ✅ 2026-08-24 (S1)                                                     |
+| **Datasheet PDF** | `https://www.aosmd.com/res/data_sheets/<PART>.pdf` | ✅ 2026-08-24 (S2) — **uppercase, guessable**                          |
+| Product category  | `https://www.aosmd.com/products/mosfets`           | ✅ 2026-08-24 (S3)                                                     |
+| Application notes | `https://www.aosmd.com/res/application_notes/...`  | **[unverified]** — inferred by symmetry with `data_sheets`; not probed |
+| SPICE models      | Linked from product pages                          |                                                                        |
 
 This is the one vendor here where **constructing the URL is the recommended first move** rather than
 a last resort. Try `https://www.aosmd.com/res/data_sheets/AO3400A.pdf` before anything else.
@@ -102,12 +102,12 @@ newest revision silently.
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
-| **LCSC** | ✅ Excellent — and the source Chinese board houses use |
-| Mouser / Digi-Key | ✅ Good — AOS is properly catalogued in the West |
-| AliExpress | ⚠️ Cheap and **heavily counterfeited**; see §7 |
-| AOS direct | Volume only |
+| Channel           | Availability                                           |
+| ----------------- | ------------------------------------------------------ |
+| **LCSC**          | ✅ Excellent — and the source Chinese board houses use |
+| Mouser / Digi-Key | ✅ Good — AOS is properly catalogued in the West       |
+| AliExpress        | ⚠️ Cheap and **heavily counterfeited**; see §7         |
+| AOS direct        | Volume only                                            |
 
 ---
 
@@ -132,8 +132,8 @@ newest revision silently.
 
 ## 8. Parts and devices we document
 
-| Record | Type | Used by |
-|---|---|---|
+| Record                                                                      | Type                                 | Used by                                                                                                |
+| --------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------ |
 | [AO3400A](../../components/alpha-and-omega-semiconductor/ao3400a/README.md) | N-channel logic-level MOSFET, SOT-23 | [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) |
 
 Related power-tree records:
@@ -148,12 +148,12 @@ No device in this repository is manufactured by AOS.
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | AOS corporate site | primary | https://www.aosmd.com/ | 2026-08-24 | HTTP 200; the `aosmd.com` domain |
-| S2 | AO3400A datasheet | primary | https://www.aosmd.com/res/data_sheets/AO3400A.pdf | 2026-08-24 | **HTTP 200, 317,848 bytes, `%PDF` magic** — the `res/data_sheets/<PART>.pdf` pattern is directly constructible |
-| S3 | MOSFETs product category | primary | https://www.aosmd.com/products/mosfets | 2026-08-24 | HTTP 200 |
-| S4 | **Negative control** — nonexistent part | probe | https://www.aosmd.com/res/data_sheets/BOGUS999.pdf | 2026-08-24 | **HTTP 404**, 684-byte HTML body. AOS does not soft-404, so a 200 here is trustworthy |
+| ID  | Title                                   | Class   | URL                                                | Retrieved  | Establishes                                                                                                    |
+| --- | --------------------------------------- | ------- | -------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------- |
+| S1  | AOS corporate site                      | primary | https://www.aosmd.com/                             | 2026-08-24 | HTTP 200; the `aosmd.com` domain                                                                               |
+| S2  | AO3400A datasheet                       | primary | https://www.aosmd.com/res/data_sheets/AO3400A.pdf  | 2026-08-24 | **HTTP 200, 317,848 bytes, `%PDF` magic** — the `res/data_sheets/<PART>.pdf` pattern is directly constructible |
+| S3  | MOSFETs product category                | primary | https://www.aosmd.com/products/mosfets             | 2026-08-24 | HTTP 200                                                                                                       |
+| S4  | **Negative control** — nonexistent part | probe   | https://www.aosmd.com/res/data_sheets/BOGUS999.pdf | 2026-08-24 | **HTTP 404**, 684-byte HTML body. AOS does not soft-404, so a 200 here is trustworthy                          |
 
 > **Evidence boundary.** S1–S3 are **HTTP reachability probes performed 2026-08-24**. S2 confirms the
 > URL resolves; it was **not** re-read for content in this pass — the part's electrical claims live in

@@ -37,7 +37,7 @@ aes128 = tagAttr(tag, len, "Algorithm", &value) && value.find("aes128-cbc") != s
 Anything not containing `aes128-cbc` is never recorded as encrypted. RSA is
 hardcoded to 1024-bit (`kRsaBlock = 128`) and `unwrapBookKey` hard-fails any
 other size. **Readium LCP requires AES-256-CBC, so this library cannot process
-LCP** — not "does not yet", *cannot*, without new code.
+LCP** — not "does not yet", _cannot_, without new code.
 
 ## The public API is three virtuals
 
@@ -57,10 +57,10 @@ ContentDecryptor* openProtectedBook(const char* epubPath, std::string& err);
 `openProtectedBook` has a documented **three-way return contract** that is easy
 to get wrong:
 
-| Return | Meaning |
-|---|---|
-| non-null | protected **and** readable — route item reads through it |
-| null, `err` **empty** | **plain content**, not protected — read normally |
+| Return                | Meaning                                                  |
+| --------------------- | -------------------------------------------------------- |
+| non-null              | protected **and** readable — route item reads through it |
+| null, `err` **empty** | **plain content**, not protected — read normally         |
 | null, `err` non-empty | protected but **unreadable** — no credential, or expired |
 
 ## How a book is opened
@@ -82,9 +82,9 @@ a deliberate choice for a device with a slow CPU and a large manifest.
 
 From the firmware glue's own comment (`ContentProtection.cpp:129-131`):
 
-> *"Prefer an out-of-band rights document delivered as a sidecar next to the EPUB
+> _"Prefer an out-of-band rights document delivered as a sidecar next to the EPUB
 > (`<book>.epub.rights`), so the EPUB on disk stays **byte-identical to what the
-> server sent**. Falls back to a rights.xml injected into the zip."*
+> server sent**. Falls back to a rights.xml injected into the zip."_
 
 The only file handle opened is `O_RDONLY`. **The library has no write API at
 all** — it is architecturally incapable of producing a decrypted file. A
@@ -99,7 +99,7 @@ Per zip entry, on demand. The on-disk entry is:
 [16-byte IV][ AES-128-CBC( deflate( plaintext ) ) ]
 ```
 
-So there is a **deflate stage** — the sink receives *decompressed* plaintext, not
+So there is a **deflate stage** — the sink receives _decompressed_ plaintext, not
 raw decrypted bytes:
 
 - IV = first 16 bytes of the entry
@@ -135,7 +135,7 @@ const int remainder = static_cast<int>(((nonce % 16) + 16) % 16);
 
 **The fix is correct** — checked: with `remainder ∈ [0,16)`, the two reads reach
 at most offset 30 in a 32-byte digest. This is the only bug in this record
-confirmed *fixed* against source, and the comment is a model of the genre: names
+confirmed _fixed_ against source, and the comment is a model of the genre: names
 the attacker-controlled input, the language rule, and the consequence.
 
 ## Credential storage — the sharp edge
@@ -168,8 +168,8 @@ practical blast radius above is unchanged, but "your Adobe account's key"
 overstates it.
 
 PKCS#12 with a `base64(device key)` passphrase **does** appear in the codebase —
-but only in `pkcs12Extract`, under the header's *"client (off-device credential
-setup)"* section. It unwraps the Adobe-supplied bundle during provisioning. **It
+but only in `pkcs12Extract`, under the header's _"client (off-device credential
+setup)"_ section. It unwraps the Adobe-supplied bundle during provisioning. **It
 is never called on the read path and does not protect what sits on the card.**
 
 ## Expiry is enforced in the firmware, not the library
@@ -198,8 +198,8 @@ That is a **monotonic floor that fails closed** — materially more thought than
 reader, so changing them breaks the user-facing message.
 
 Parsing detail: `expiresAt` comes from `<until>` inside a `<display>` element,
-else `fulfillmentEpoch + durationSecs`. **`expiresAt == 0` means *no expiry
-found*, not expired.**
+else `fulfillmentEpoch + durationSecs`. **`expiresAt == 0` means _no expiry
+found_, not expired.**
 
 Two imprecisions in the parser, noted for anyone relying on it:
 
@@ -223,7 +223,7 @@ allocation `abort()`s rather than throwing):
 - SSO-sized fallback error literals for when the heap can't take a concatenation
 - cache reclaim before decrypt
 - **a documented allocation-ordering requirement**: the ~40 KB contiguous inflate
-  state must be taken *before* the 8 KB scratch, with a measured field failure
+  state must be taken _before_ the 8 KB scratch, with a measured field failure
   recorded in the comment (`maxAlloc=47092` with `41168` required)
 
 That last one is the kind of finding that only comes from a real device.
@@ -232,19 +232,19 @@ That last one is the kind of finding that only comes from a real device.
 
 The header divides them explicitly:
 
-| Read path (on device) | Client (off-device setup) |
-|---|---|
-| `rsaPrivateRaw` — unwraps the book key | `rsaGenerate` |
-| `aes128CbcDecrypt` | `rsaPublicEncrypt` |
-| `sha1` | `rsaPrivateSignRaw` |
-| `sha256` | `aes128CbcEncrypt` |
-| | `pkcs12Extract` |
-| | `randomBytes` |
+| Read path (on device)                  | Client (off-device setup) |
+| -------------------------------------- | ------------------------- |
+| `rsaPrivateRaw` — unwraps the book key | `rsaGenerate`             |
+| `aes128CbcDecrypt`                     | `rsaPublicEncrypt`        |
+| `sha1`                                 | `rsaPrivateSignRaw`       |
+| `sha256`                               | `aes128CbcEncrypt`        |
+|                                        | `pkcs12Extract`           |
+|                                        | `randomBytes`             |
 
 `WolfsslCrypto` is the only captured implementation; host tests are stated to use
 OpenSSL. On ESP32, `rsaGenerate` routes to **mbedTLS** instead, because
-*"wolfSSL 5.7.2's Tom's Fast Math key-generation path is unstable on the
-ESP32-C3"* — an interesting note given keygen is nominally off-device.
+_"wolfSSL 5.7.2's Tom's Fast Math key-generation path is unstable on the
+ESP32-C3"_ — an interesting note given keygen is nominally off-device.
 
 ## What was not verified
 

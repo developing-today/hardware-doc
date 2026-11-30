@@ -7,17 +7,17 @@
 
 ## 1. Known properties
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part | **GC2093** | S1, S2 |
-| Resolution | **2 MP, 1080p** | S1 |
-| Interface | **MIPI CSI-2** | S2 |
-| Control bus | I²C, 7-bit address **`0x37`** | S2 |
-| Linux/ISP integration | Canaan **`vvcam`** (VeriSilicon ISP V4L2 stack); `BR2_PACKAGE_VVCAM_DEF_SENSOR="gc2093"` | S3 |
-| Driver source | `k230_bsp/overlay/buildroot-overlay/package/vvcam/src/gc2093.c`, 26 213 bytes | S3 |
-| DT integration | `0036-add-gc2093-camera.patch` | S3 |
+| Property              | Value                                                                                    | Evidence |
+| --------------------- | ---------------------------------------------------------------------------------------- | -------- |
+| Part                  | **GC2093**                                                                               | S1, S2   |
+| Resolution            | **2 MP, 1080p**                                                                          | S1       |
+| Interface             | **MIPI CSI-2**                                                                           | S2       |
+| Control bus           | I²C, 7-bit address **`0x37`**                                                            | S2       |
+| Linux/ISP integration | Canaan **`vvcam`** (VeriSilicon ISP V4L2 stack); `BR2_PACKAGE_VVCAM_DEF_SENSOR="gc2093"` | S3       |
+| Driver source         | `k230_bsp/overlay/buildroot-overlay/package/vvcam/src/gc2093.c`, 26 213 bytes            | S3       |
+| DT integration        | `0036-add-gc2093-camera.patch`                                                           | S3       |
 
-`0x37` is a notable address: it is *not* the more common `0x3C`/`0x36` used by many sensors,
+`0x37` is a notable address: it is _not_ the more common `0x3C`/`0x36` used by many sensors,
 and it collides with nothing else on this board because the camera sits on its own I²C bus
 (`GPIO48/49`, I²C0) rather than the shared expansion bus.
 
@@ -46,7 +46,7 @@ sensors most likely to work with modest effort.
 
 ## 4. Used By
 
-### [LilyGO T-Display K230 / Kit](../../../devices/lilygo/t-display-k230/README.md) — *added 2026-09-04*
+### [LilyGO T-Display K230 / Kit](../../../devices/lilygo/t-display-k230/README.md) — _added 2026-09-04_
 
 The single fitted camera. I²C0 on **`GPIO49` SDA / `GPIO48` SCL** at **`0x37`**, image data over
 MIPI CSI. Exercised by the launcher's camera preview, still capture, RTSP push, QR scan
@@ -54,8 +54,8 @@ MIPI CSI. Exercised by the launcher's camera preview, still capture, RTSP push, 
 
 ## 5. Sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|---|---|
-| S1 | T-Display K230 Kit product page | LILYGO | primary | store listing | `https://lilygo.cc/products/t-display-k230-kit` | 2026-09-04 | "Camera: 2MP 1080P, Module: GC2093" |
-| S2 | `k230_bsp/docs/HARDWARE_PINMAP.md` | LILYGO | primary | repository doc | `https://github.com/Xinyuan-LilyGO/T-Display-K230/blob/bb831ab358b66f5bd9a87ecd7c580fee4537492e/k230_bsp/docs/HARDWARE_PINMAP.md` | 2026-09-04 | I²C address `0x37`, GPIO48/49, MIPI CSI |
-| S3 | `vvcam/src/gc2093.c`, `0036-add-gc2093-camera.patch`, `k230_canmv_t_display_rm69a10_defconfig` | LILYGO | primary | source | same repo | 2026-09-04 | Driver existence and size, default sensor selection |
+| ID  | Title                                                                                          | Publisher | Class   | Medium         | URL                                                                                                                               | Retrieved  | Establishes                                         |
+| --- | ---------------------------------------------------------------------------------------------- | --------- | ------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------- |
+| S1  | T-Display K230 Kit product page                                                                | LILYGO    | primary | store listing  | `https://lilygo.cc/products/t-display-k230-kit`                                                                                   | 2026-09-04 | "Camera: 2MP 1080P, Module: GC2093"                 |
+| S2  | `k230_bsp/docs/HARDWARE_PINMAP.md`                                                             | LILYGO    | primary | repository doc | `https://github.com/Xinyuan-LilyGO/T-Display-K230/blob/bb831ab358b66f5bd9a87ecd7c580fee4537492e/k230_bsp/docs/HARDWARE_PINMAP.md` | 2026-09-04 | I²C address `0x37`, GPIO48/49, MIPI CSI             |
+| S3  | `vvcam/src/gc2093.c`, `0036-add-gc2093-camera.patch`, `k230_canmv_t_display_rm69a10_defconfig` | LILYGO    | primary | source         | same repo                                                                                                                         | 2026-09-04 | Driver existence and size, default sensor selection |

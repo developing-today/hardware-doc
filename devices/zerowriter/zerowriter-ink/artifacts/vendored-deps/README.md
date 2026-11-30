@@ -12,20 +12,20 @@ and analysed in [`../../zerowriter1-epaper-driver-notes.md`](../../zerowriter1-e
 
 ## 1. Waveshare `e-Paper` — Raspberry Pi / Jetson Nano Python driver library
 
-| Field | Value |
-|---|---|
-| Removed path | `artifacts/source-snapshots/zerowriter1/e-Paper/` |
-| Archived to | `archive/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter1/e-Paper/` |
-| What it is | Waveshare's official Python driver library + demo images for their whole e-paper module range, as vendored into the **ZeroWriter 1** (Raspberry Pi) project |
-| Why it was here | ZeroWriter 1 is the Raspberry-Pi-based predecessor of ZeroWriter Ink. Its repository vendors this library wholesale; the snapshot was taken as-is. |
-| Removed tree size | **32,575,902 B (31.07 MiB)** across **272 files** in 16 directories |
-| Tree content digest (`LC_ALL=C`) | `4148d90638b2ec989fae68a070d1b8712c3184134aa322be026a7bc940ecf75b` |
-| Tree content digest (`en_US.UTF-8`, for traceability only) | `91efa3c9e739f660239c14984f4d42f45fc351d1350d99f576ea539e887dba0d` |
-| `RaspberryPi_JetsonNano/python` subtree digest (`LC_ALL=C`) | `241c11cb9d7f13296b508a4e7826b6d05a5f13e70998f38e35ef3fbea72d9385` |
-| License | **MIT**, stated in the per-file header of every source file. Note there is **no repo-level `LICENSE` file** in `waveshareteam/e-Paper`. |
-| Redistribution status | `allowed` (MIT) |
-| Disposition | `reference-only` — byte-reproducible from two independent upstreams |
-| Forked/modified? | **Yes, in exactly two files.** See below. |
+| Field                                                       | Value                                                                                                                                                       |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Removed path                                                | `artifacts/source-snapshots/zerowriter1/e-Paper/`                                                                                                           |
+| Archived to                                                 | `archive/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter1/e-Paper/`                                                                 |
+| What it is                                                  | Waveshare's official Python driver library + demo images for their whole e-paper module range, as vendored into the **ZeroWriter 1** (Raspberry Pi) project |
+| Why it was here                                             | ZeroWriter 1 is the Raspberry-Pi-based predecessor of ZeroWriter Ink. Its repository vendors this library wholesale; the snapshot was taken as-is.          |
+| Removed tree size                                           | **32,575,902 B (31.07 MiB)** across **272 files** in 16 directories                                                                                         |
+| Tree content digest (`LC_ALL=C`)                            | `4148d90638b2ec989fae68a070d1b8712c3184134aa322be026a7bc940ecf75b`                                                                                          |
+| Tree content digest (`en_US.UTF-8`, for traceability only)  | `91efa3c9e739f660239c14984f4d42f45fc351d1350d99f576ea539e887dba0d`                                                                                          |
+| `RaspberryPi_JetsonNano/python` subtree digest (`LC_ALL=C`) | `241c11cb9d7f13296b508a4e7826b6d05a5f13e70998f38e35ef3fbea72d9385`                                                                                          |
+| License                                                     | **MIT**, stated in the per-file header of every source file. Note there is **no repo-level `LICENSE` file** in `waveshareteam/e-Paper`.                     |
+| Redistribution status                                       | `allowed` (MIT)                                                                                                                                             |
+| Disposition                                                 | `reference-only` — byte-reproducible from two independent upstreams                                                                                         |
+| Forked/modified?                                            | **Yes, in exactly two files.** See below.                                                                                                                   |
 
 ### Tree content digest definition
 
@@ -46,26 +46,26 @@ The archived tree is a byte-identical copy of `e-Paper/` on the `main` branch of
 `zerowriter/zerowriter1`. Verified 2026-08-24 by `diff -rq` of a fresh clone against the
 snapshot: **zero differences across the entire repository**, including the `.DS_Store` files.
 
-| Field | Value |
-|---|---|
-| Repository | <https://github.com/zerowriter/zerowriter1> |
-| Branch | `main` |
-| Commit | `e476d0567ac89104df62815f7bd2c807b8a3e140` |
-| Commit subject | "Add MIT License to the project" |
-| Author / date | Zerowriter `<152807354+zerowriter@users.noreply.github.com>`, 2026-05-19T14:58:55-04:00 |
-| Last commit touching `e-Paper/` | `e94940ff9004d0d32ef7706006629dc65b4dd12e` — 2023-12-19, "Update main.py" |
-| License | MIT (repo-level `LICENSE`, added in the HEAD commit) |
+| Field                           | Value                                                                                   |
+| ------------------------------- | --------------------------------------------------------------------------------------- |
+| Repository                      | <https://github.com/zerowriter/zerowriter1>                                             |
+| Branch                          | `main`                                                                                  |
+| Commit                          | `e476d0567ac89104df62815f7bd2c807b8a3e140`                                              |
+| Commit subject                  | "Add MIT License to the project"                                                        |
+| Author / date                   | Zerowriter `<152807354+zerowriter@users.noreply.github.com>`, 2026-05-19T14:58:55-04:00 |
+| Last commit touching `e-Paper/` | `e94940ff9004d0d32ef7706006629dc65b4dd12e` — 2023-12-19, "Update main.py"               |
+| License                         | MIT (repo-level `LICENSE`, added in the HEAD commit)                                    |
 
 **Source B — Waveshare upstream + the two patches in [`patches/`](./patches/).**
 
-| Field | Value |
-|---|---|
-| Upstream repository | <https://github.com/waveshareteam/e-Paper> (the older `waveshare/e-Paper` URL 301-redirects here) |
-| Matched commit | `fc4f54334d087dae440e3e9ac2bf8d809dfcfb53` |
-| Commit subject | "e-Paper" |
-| Author / date | shhds `<1873145421@qq.com>`, 2023-06-12T15:10:45+08:00 |
-| Vendored subset | **only** `RaspberryPi_JetsonNano/python/` — the `Arduino/`, `STM32/`, `E-paper_Separate_Program/` and `Arduino_R4/` trees were not vendored |
-| Release date of matched state | 2023-06-12 (last `Version_EN.txt` entry: `2023-05-29: Added new programs 2.13inch e-Paper (G) routine.`) |
+| Field                         | Value                                                                                                                                       |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Upstream repository           | <https://github.com/waveshareteam/e-Paper> (the older `waveshare/e-Paper` URL 301-redirects here)                                           |
+| Matched commit                | `fc4f54334d087dae440e3e9ac2bf8d809dfcfb53`                                                                                                  |
+| Commit subject                | "e-Paper"                                                                                                                                   |
+| Author / date                 | shhds `<1873145421@qq.com>`, 2023-06-12T15:10:45+08:00                                                                                      |
+| Vendored subset               | **only** `RaspberryPi_JetsonNano/python/` — the `Arduino/`, `STM32/`, `E-paper_Separate_Program/` and `Arduino_R4/` trees were not vendored |
+| Release date of matched state | 2023-06-12 (last `Version_EN.txt` entry: `2023-05-29: Added new programs 2.13inch e-Paper (G) routine.`)                                    |
 
 `diff -rq` of upstream `RaspberryPi_JetsonNano/python` at that commit against the vendored copy
 reports **exactly two differing files** (both patched below). Everything else — including all 121
@@ -73,14 +73,14 @@ files in `pic/`, which are 30 MiB of the 31 MiB total — is **byte-identical to
 
 The remaining differences are pure add/remove, not content changes:
 
-| Difference | Direction | Detail |
-|---|---|---|
-| 48 `examples/epd_*_test.py` demo scripts | present upstream, **absent** in the vendored copy | ZeroWriter pruned demos for panels it does not use |
-| 5 `readme_*.txt` files | present upstream, **absent** in the vendored copy | `readme_jetson_*`, `readme_sunrise_*`, `readme_rpi_CN` pruned |
-| `build/lib/waveshare_epd/` (51 files) | **added** locally | setuptools output — the tree was `pip install .`-ed in place |
-| `dist/`, `lib/waveshare_epd.egg-info/` | **added** locally | more setuptools output |
-| `examples/waveshare_epd/` (+ `__pycache__`) | **added** locally | an installed copy of `lib/waveshare_epd/` |
-| `.DS_Store`, `._.DS_Store` | **added** locally | macOS Finder droppings, at two directory levels |
+| Difference                                  | Direction                                         | Detail                                                        |
+| ------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------- |
+| 48 `examples/epd_*_test.py` demo scripts    | present upstream, **absent** in the vendored copy | ZeroWriter pruned demos for panels it does not use            |
+| 5 `readme_*.txt` files                      | present upstream, **absent** in the vendored copy | `readme_jetson_*`, `readme_sunrise_*`, `readme_rpi_CN` pruned |
+| `build/lib/waveshare_epd/` (51 files)       | **added** locally                                 | setuptools output — the tree was `pip install .`-ed in place  |
+| `dist/`, `lib/waveshare_epd.egg-info/`      | **added** locally                                 | more setuptools output                                        |
+| `examples/waveshare_epd/` (+ `__pycache__`) | **added** locally                                 | an installed copy of `lib/waveshare_epd/`                     |
+| `.DS_Store`, `._.DS_Store`                  | **added** locally                                 | macOS Finder droppings, at two directory levels               |
 
 None of the added files is authored content; they are build/install by-products.
 
@@ -171,9 +171,9 @@ mv archive/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowrit
 
 ## Libraries deliberately **kept**
 
-| Library / tree | Size | Why kept |
-|---|---:|---|
-| `artifacts/source-snapshots/zerowriter_ink/design/` | ~100 MiB | **Not a dependency.** ZeroWriter's own KiCad designs for three custom PCBs (Inkplate 5 Gen2 respin, keyboard, breakout). Device-specific and primary — must never be archived. |
-| `artifacts/source-snapshots/zerowriter_ink/src/`, `utils/`, `compiled fonts/` | ~144 KiB | ZeroWriter's own firmware/tooling source. |
-| `artifacts/source-snapshots/zerowriter_ink/firmware_releases/` | 8.9 MiB | Vendor firmware binaries including `zw_latest.merged.bin`. **Scarce** — GitHub release binaries disappear; see the device README. Kept and flagged. |
-| `artifacts/source-snapshots/zerowriter1/zerowriter_stl_*.zip` | 380 KiB | ZeroWriter's own enclosure STLs. Small and device-specific. |
+| Library / tree                                                                |     Size | Why kept                                                                                                                                                                       |
+| ----------------------------------------------------------------------------- | -------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `artifacts/source-snapshots/zerowriter_ink/design/`                           | ~100 MiB | **Not a dependency.** ZeroWriter's own KiCad designs for three custom PCBs (Inkplate 5 Gen2 respin, keyboard, breakout). Device-specific and primary — must never be archived. |
+| `artifacts/source-snapshots/zerowriter_ink/src/`, `utils/`, `compiled fonts/` | ~144 KiB | ZeroWriter's own firmware/tooling source.                                                                                                                                      |
+| `artifacts/source-snapshots/zerowriter_ink/firmware_releases/`                |  8.9 MiB | Vendor firmware binaries including `zw_latest.merged.bin`. **Scarce** — GitHub release binaries disappear; see the device README. Kept and flagged.                            |
+| `artifacts/source-snapshots/zerowriter1/zerowriter_stl_*.zip`                 |  380 KiB | ZeroWriter's own enclosure STLs. Small and device-specific.                                                                                                                    |

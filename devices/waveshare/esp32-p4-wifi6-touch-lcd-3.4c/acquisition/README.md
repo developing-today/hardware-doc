@@ -10,11 +10,11 @@ Both variants share every artifact. They live once under
 
 No action needed after cloning:
 
-| Path (under the shared record) | Bytes |
-|---|---:|
+| Path (under the shared record)                                  |     Bytes |
+| --------------------------------------------------------------- | --------: |
 | `artifacts/schematic/ESP32-P4-WIFI6-Touch-LCD-XC-Schematic.pdf` | 1,869,787 |
-| `artifacts/demo/` — board-specific sources | ~2.3 MiB |
-| `artifacts/source-snapshots/` — both wiki pages | ~204 KiB |
+| `artifacts/demo/` — board-specific sources                      |  ~2.3 MiB |
+| `artifacts/source-snapshots/` — both wiki pages                 |  ~204 KiB |
 
 ## Step 1 — the demo archive (optional, 112 MiB)
 
@@ -66,23 +66,23 @@ diff -rq lvgl <extracted>/Arduino/libraries/lvgl
 
 Expected tree digests, if you want to confirm you have the same bytes we analysed:
 
-| Tree | Digest (prefix) | Bytes | Files |
-|---|---|---:|---:|
-| `Arduino/libraries/lvgl` | `ae0606a48e68723a` | 186,517,201 | 4267 |
-| `Arduino/libraries/GFX_Library_for_Arduino` | `f18c8606b56faebf` | 27,130,057 | 309 |
-| `ESP-IDF/11_esp_brookesia_phone` | `e76fab6f24efafd1` | 73,198,225 | 306 |
+| Tree                                        | Digest (prefix)    |       Bytes | Files |
+| ------------------------------------------- | ------------------ | ----------: | ----: |
+| `Arduino/libraries/lvgl`                    | `ae0606a48e68723a` | 186,517,201 |  4267 |
+| `Arduino/libraries/GFX_Library_for_Arduino` | `f18c8606b56faebf` |  27,130,057 |   309 |
+| `ESP-IDF/11_esp_brookesia_phone`            | `e76fab6f24efafd1` |  73,198,225 |   306 |
 
 `esp-brookesia` is **manual**: the demo does not pin a version, so resolve it from that project's
 `idf_component.yml` first.
 
 ## Expected failure modes
 
-| Symptom | Cause | Action |
-|---|---|---|
-| `HTTP 404` on the demo/schematic | Waveshare reorganised the `XC` directory | Check both product wikis for the new path |
-| Hash mismatch, right size | File replaced in place | Record the new hash and date; **do not** overwrite the old record |
-| Wiki API returns PHP error | Known broken — [C10](../gaps-and-conflicts.md#c10--waveshare-mediawiki-api-is-broken) | Use rendered HTML + regex instead |
-| 4C store URL 404s | Expected — [C2](../gaps-and-conflicts.md#c2--4c-availability--resolved-2026-08-24) | Not a failure |
+| Symptom                          | Cause                                                                                 | Action                                                            |
+| -------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `HTTP 404` on the demo/schematic | Waveshare reorganised the `XC` directory                                              | Check both product wikis for the new path                         |
+| Hash mismatch, right size        | File replaced in place                                                                | Record the new hash and date; **do not** overwrite the old record |
+| Wiki API returns PHP error       | Known broken — [C10](../gaps-and-conflicts.md#c10--waveshare-mediawiki-api-is-broken) | Use rendered HTML + regex instead                                 |
+| 4C store URL 404s                | Expected — [C2](../gaps-and-conflicts.md#c2--4c-availability--resolved-2026-08-24)    | Not a failure                                                     |
 
 ## Preservation risk
 

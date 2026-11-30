@@ -5,22 +5,22 @@ The Cap has **no processor and no firmware of its own.** Everything here is host
 
 ## 1. Toolchains that know about this board
 
-| Path | Board target | Status |
-|---|---|---|
-| **Arduino / PlatformIO + RadioLib** | Cardputer-Adv board defs | Vendor examples published; `not-tested` here |
-| **Meshtastic** | `m5stack-cardputer-adv` (`board = m5stack-stamps3`) | **Upstream, official**, since 2.7.20 |
-| **UiFlow2 / MicroPython** | `cap/lora1262` | Vendor docs at `uiflow-micropython.readthedocs.io/en/latest/cap/lora1262.html` |
-| **ESP-IDF** | listed by M5Stack as a supported platform for the Mesh Kit | no Cap-specific component located |
-| **Bruce**, **M5Launcher**, **Plai**, **MeshCore**, **WhisperOS** | community | [`projects-and-community.md`](projects-and-community.md) |
+| Path                                                             | Board target                                               | Status                                                                         |
+| ---------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| **Arduino / PlatformIO + RadioLib**                              | Cardputer-Adv board defs                                   | Vendor examples published; `not-tested` here                                   |
+| **Meshtastic**                                                   | `m5stack-cardputer-adv` (`board = m5stack-stamps3`)        | **Upstream, official**, since 2.7.20                                           |
+| **UiFlow2 / MicroPython**                                        | `cap/lora1262`                                             | Vendor docs at `uiflow-micropython.readthedocs.io/en/latest/cap/lora1262.html` |
+| **ESP-IDF**                                                      | listed by M5Stack as a supported platform for the Mesh Kit | no Cap-specific component located                                              |
+| **Bruce**, **M5Launcher**, **Plai**, **MeshCore**, **WhisperOS** | community                                                  | [`projects-and-community.md`](projects-and-community.md)                       |
 
 ## 2. Libraries and exact versions
 
-| Library | Role | Pin |
-|---|---|---|
-| **RadioLib** (jgromes) | SX1262 driver — this *is* the "Cap LoRa-1262 Arduino LoRa Driver Library" the docs link to | latest release **7.7.1** (2026-05-31); head `187ef24791c3d844939b2be13a68bd890bd04e4c` (2026-08-22). **MIT** |
+| Library                 | Role                                                                                            | Pin                                                                                                                             |
+| ----------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **RadioLib** (jgromes)  | SX1262 driver — this _is_ the "Cap LoRa-1262 Arduino LoRa Driver Library" the docs link to      | latest release **7.7.1** (2026-05-31); head `187ef24791c3d844939b2be13a68bd890bd04e4c` (2026-08-22). **MIT**                    |
 | **m5stack/TinyGPSPlus** | GNSS — `MultipleSatellite` class. ⚠ **must** be the M5Stack fork, not the Library Manager copy | head `254a10041ac38d17d98dab24c0ae4d2a8d19a677` (2025-01-02). **No LICENSE file in the repo**; upstream TinyGPSPlus is LGPL-2.1 |
-| **M5Unified** | `m5::In_I2C`, `m5::PI4IOE5V6408_Class` | version not pinned by the docs |
-| **M5GFX** | display | — |
+| **M5Unified**           | `m5::In_I2C`, `m5::PI4IOE5V6408_Class`                                                          | version not pinned by the docs                                                                                                  |
+| **M5GFX**               | display                                                                                         | —                                                                                                                               |
 
 > **There is no M5Stack driver library for this Cap.** A GitHub search of `org:m5stack`
 > for `lora`, `1262`, `cap` and `cc1101` returns no matching repository. The vendor's
@@ -51,6 +51,7 @@ git submodule update --init --recursive
 pio run -e m5stack-cardputer-adv
 pio run -e m5stack-cardputer-adv -t upload
 ```
+
 `not-tested` — transcribed from `variants/esp32s3/m5stack_cardputer_adv/platformio.ini`
 and Meshtastic's standard build flow, not executed in this pass.
 
@@ -61,11 +62,11 @@ Prebuilt binaries ship inside the aggregated release asset
 
 Minimum useful versions:
 
-| Want | Need |
-|---|---|
-| The board at all | **2.7.20** (2026-03-11) |
-| Working antenna switch | **2.7.24** (2026-05-23) — two fixes landed 2026-05-18/19 |
-| Current | 2.7.26 (2026-06-24, stable) or 2.8.0 prereleases (2026-08-30 / 2026-09-01) |
+| Want                   | Need                                                                       |
+| ---------------------- | -------------------------------------------------------------------------- |
+| The board at all       | **2.7.20** (2026-03-11)                                                    |
+| Working antenna switch | **2.7.24** (2026-05-23) — two fixes landed 2026-05-18/19                   |
+| Current                | 2.7.26 (2026-06-24, stable) or 2.8.0 prereleases (2026-08-30 / 2026-09-01) |
 
 Build flags of note from `platformio.ini`: `-D M5STACK_CARDPUTER_ADV`,
 `-D ARDUINO_USB_CDC_ON_BOOT=1`, `board_build.partitions = default_8MB.csv`,
@@ -95,12 +96,12 @@ dead:
 
 ## 7. Known bricking / damage risks
 
-| Risk | Source |
-|---|---|
-| **Powering the LoRa radio with no antenna fitted** | M5Stack's own warning box on the product page: *"Do not connect or power on the device without installing the antenna, otherwise the device hardware may be permanently damaged!"* **[DOC]**. Standard for a +22 dBm PA into an open port |
-| Wrong-band antenna | Not damaging, but a real range problem — [`features/lora.md` §7](features/lora.md) |
-| Grove device at I²C 0x43 | Silently breaks the antenna switch and confuses Cap detection |
-| Reversing the 14-pin header | Not investigated. The connector is keyed only by the enclosure fit |
+| Risk                                               | Source                                                                                                                                                                                                                                    |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Powering the LoRa radio with no antenna fitted** | M5Stack's own warning box on the product page: _"Do not connect or power on the device without installing the antenna, otherwise the device hardware may be permanently damaged!"_ **[DOC]**. Standard for a +22 dBm PA into an open port |
+| Wrong-band antenna                                 | Not damaging, but a real range problem — [`features/lora.md` §7](features/lora.md)                                                                                                                                                        |
+| Grove device at I²C 0x43                           | Silently breaks the antenna switch and confuses Cap detection                                                                                                                                                                             |
+| Reversing the 14-pin header                        | Not investigated. The connector is keyed only by the enclosure fit                                                                                                                                                                        |
 
 ## 8. Related
 

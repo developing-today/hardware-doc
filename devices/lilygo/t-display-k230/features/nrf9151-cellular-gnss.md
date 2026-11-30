@@ -1,16 +1,16 @@
 # Cellular and GNSS via the nRF9151 companion
 
-**Question:** *How do I get LTE data and a GPS fix?*
+**Question:** _How do I get LTE data and a GPS fix?_
 
-| | |
-|---|---|
-| Companion | [Nordic nRF9151](../../../../components/nordic-semiconductor/nrf9151/README.md) — LTE-M / NB-IoT / DECT NR+ / GNSS SiP |
-| Where | **nRF9151 keyboard base board** — kit SKU **`K256-04`** ($113.25). SKU `K256-04-A` ($70.94) is the **same keyboard without it**. |
-| Link | K230 **UART3** — `GPIO28` TX → `P0.26`, `GPIO29` RX ← `P0.27` |
-| Device | `/dev/ttyS3`, **115200 8N1, no RTS/CTS** |
-| Enable | **`GPIO2` high** enables the module |
-| Firmware | Nordic **Serial LTE Modem**, NCS **v3.4.0** |
-| Evidence | `reported-working` |
+|           |                                                                                                                                  |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Companion | [Nordic nRF9151](../../../../components/nordic-semiconductor/nrf9151/README.md) — LTE-M / NB-IoT / DECT NR+ / GNSS SiP           |
+| Where     | **nRF9151 keyboard base board** — kit SKU **`K256-04`** ($113.25). SKU `K256-04-A` ($70.94) is the **same keyboard without it**. |
+| Link      | K230 **UART3** — `GPIO28` TX → `P0.26`, `GPIO29` RX ← `P0.27`                                                                    |
+| Device    | `/dev/ttyS3`, **115200 8N1, no RTS/CTS**                                                                                         |
+| Enable    | **`GPIO2` high** enables the module                                                                                              |
+| Firmware  | Nordic **Serial LTE Modem**, NCS **v3.4.0**                                                                                      |
+| Evidence  | `reported-working`                                                                                                               |
 
 ## Turning it on
 
@@ -36,10 +36,10 @@ this. Enabled by `0061-riscv-dts-rm69a10-enable-uart3-nrf9151.patch`, which also
 
 Two profiles in `Xinyuan-LilyGO/T-Display-K230-nRF9151` @ `ed4ecbe34162dec9b81213a400198125bbd6e36f`:
 
-| Profile | Use |
-|---|---|
+| Profile              | Use                                         |
+| -------------------- | ------------------------------------------- |
 | `serial_modem_k230/` | **Recommended.** What the launcher expects. |
-| `at_client_k230/` | Minimal AT passthrough, bring-up only. |
+| `at_client_k230/`    | Minimal AT passthrough, bring-up only.      |
 
 Build: see [`development.md` §5](../development.md#5-building-the-nrf9151-firmware). NCS v3.4.0
 via `nrfutil sdk-manager`, upstream Serial LTE Modem pinned as a submodule at
@@ -65,16 +65,16 @@ integrated GNSS.
 
 ## Limits
 
-| Limit | Value | Class |
-|---|---|---|
-| Radio | **LTE-M and NB-IoT only** — no LTE Cat-1/4, no 5G, no voice | silicon |
-| Throughput | LTE-M ≈ hundreds of kbit/s | silicon |
-| UART link | 115200 — a real ceiling on data | board |
-| Bands | not stated by LilyGO | **unknown** |
-| Carrier certification | **none stated** | **unknown** |
-| SIM form factor | **not stated** | **unknown** |
-| Antenna | **not documented** | **unknown** |
-| Measured fix time, power, throughput | **none published** | unmeasured |
+| Limit                                | Value                                                       | Class       |
+| ------------------------------------ | ----------------------------------------------------------- | ----------- |
+| Radio                                | **LTE-M and NB-IoT only** — no LTE Cat-1/4, no 5G, no voice | silicon     |
+| Throughput                           | LTE-M ≈ hundreds of kbit/s                                  | silicon     |
+| UART link                            | 115200 — a real ceiling on data                             | board       |
+| Bands                                | not stated by LilyGO                                        | **unknown** |
+| Carrier certification                | **none stated**                                             | **unknown** |
+| SIM form factor                      | **not stated**                                              | **unknown** |
+| Antenna                              | **not documented**                                          | **unknown** |
+| Measured fix time, power, throughput | **none published**                                          | unmeasured  |
 
 **LTE-M/NB-IoT is not general-purpose internet.** It is a low-bandwidth IoT bearer with patchy
 availability outside major carriers. Check coverage in your country before buying `K256-04`

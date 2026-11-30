@@ -9,11 +9,10 @@ slug: /xiao_esp32s3_sscma
 last_update:
   date: 03/12/2024
   author: Citric
-createdAt: '2024-03-13'
-updatedAt: '2025-09-11'
+createdAt: "2024-03-13"
+updatedAt: "2025-09-11"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_sscma/
 ---
-
 
 # Deploying Models from Datasets to XIAO ESP32S3
 
@@ -294,9 +293,11 @@ Please find the **Download the dataset** section in the code. You will see the f
 This piece of code is used to create a directory, download a dataset from Roboflow, and unzip it into the newly created directory within a Google Colab environment. Here's a breakdown of what each line does:
 
 1. `%mkdir -p Gesture_Detection_Swift-YOLO_192/dataset`:
+
    - This line creates a new directory called `Gesture_Detection_Swift-YOLO_192` and a subdirectory called `dataset`. The `-p` flag ensures that the command does not return an error if the directory already exists and creates any necessary parent directories.
 
 2. `!wget -c https://universe.roboflow.com/ds/xaMM3ZTeWy?key=5bznPZyI0t -O Gesture_Detection_Swift-YOLO_192/dataset.zip`:
+
    - This line uses `wget`, a command-line utility, to download the dataset from the provided Roboflow URL. The `-c` flag allows the download to resume if it gets interrupted. The `-O` flag specifies the output location and filename for the downloaded file, in this case, `Gesture_Detection_Swift-YOLO_192/dataset.zip`.
 
 3. `!unzip -q Gesture_Detection_Swift-YOLO_192/dataset.zip -d Gesture_Detection_Swift-YOLO_192/dataset`:
@@ -435,18 +436,23 @@ FPS: 128.350449 fram/s
 The evaluation results include a series of Average Precision (AP) and Average Recall (AR) metrics, calculated for different Intersection over Union (IoU) thresholds and object sizes, which are commonly used to assess the performance of object detection models.
 
 1. **AP@[IoU=0.50:0.95 | area=all | maxDets=100] = 0.450**
+
    - This score is the model's average precision across a range of IoU thresholds from 0.50 to 0.95, incremented by 0.05. An AP of 0.450 indicates that your model has moderate accuracy across this range. This is a key metric commonly used for the COCO dataset.
 
 2. **AP@[IoU=0.50 | area=all | maxDets=100] = 0.929**
+
    - At an IoU threshold of 0.50, the model achieves a high average precision of 0.929, suggesting that it detects objects very accurately under a more lenient matching criterion.
 
 3. **AP@[IoU=0.75 | area=all | maxDets=100] = 0.361**
+
    - With a stricter IoU threshold of 0.75, the model's average precision drops to 0.361, indicating a decline in performance under tighter matching criteria.
 
 4. **AP@[IoU=0.50:0.95 | area=small/medium/large | maxDets=100]**
+
    - The AP scores vary for objects of different sizes. However, the AP for small objects is -1.000, which could indicate a lack of evaluation data for small objects or poor model performance on small object detection. The AP scores for medium and large objects are 0.474 and 0.456, respectively, suggesting that the model detects medium and large objects relatively better.
 
 5. **AR@[IoU=0.50:0.95 | area=all | maxDets=1/10/100]**
+
    - The average recall rates for different `maxDets` values are quite consistent, ranging from 0.515 to 0.529, indicating that the model reliably retrieves most of the true positive instances.
 
 6. **FPS: 128.350449 fram/s**
@@ -540,10 +546,12 @@ Due to space issues, we won't be expanding on the specifics of these protocols i
 If your model's recognition accuracy is unsatisfactory, you could diagnose and improve it by considering the following aspects:
 
 1. **Data Quality and Quantity**
+
    - **Issue**: The dataset might be too small or lack diversity, or there could be inaccuracies in the annotations.
    - **Solution**: Increase the size and diversity of the training data, and perform data cleaning to correct any annotation errors.
 
 2. **Training Process**
+
    - **Issue**: Training time might be insufficient, or the learning rate could be improperly set, preventing the model from learning effectively.
    - **Solution**: Increase the number of training epochs, adjust the learning rate and other hyperparameters, and implement early stopping to avoid overfitting.
 
@@ -557,7 +565,7 @@ By thoroughly analyzing and implementing targeted improvements, you can progress
 
 If you encounter an Invoke failed, then you have trained a model that does not meet the requirements for use with the device. Please focus on the following areas.
 
-1. Please check whether you have modified the image size of Colab. The default compression size is **192x192**, Grove Vision AI V2 requires the image size to be compressed as square, please do not use non-square size for compression. Also don't use too large size *(no more than 240x240 is recommended)*.
+1. Please check whether you have modified the image size of Colab. The default compression size is **192x192**, Grove Vision AI V2 requires the image size to be compressed as square, please do not use non-square size for compression. Also don't use too large size _(no more than 240x240 is recommended)_.
 
 <!-- 2. The model file for Grove Vision AI V2 must be suffixed with **int8_vela.tflite**. Please do not use model files in other formats. This includes **int8.tflite, which is also not available** for Grove Vision AI V2. -->
 

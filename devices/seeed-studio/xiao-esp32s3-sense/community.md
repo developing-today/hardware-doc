@@ -17,24 +17,24 @@ The two give noticeably different pictures, which is the point.
 
 115 unique posts across three queries:
 
-| Subreddit | Posts | Character |
-|---|---:|---|
-| **r/esp32** | 54 | General projects, build showcases, troubleshooting |
-| **r/meshtastic** | 17 | **LoRa mesh nodes** |
-| r/arduino | 6 | Beginner projects |
-| r/Esphome | 4 | Home Assistant integration |
-| r/homeassistant | 4 | idem |
-| r/meshcore | 3 | LoRa mesh (alternative firmware) |
-| r/Seeed_Studio | 3 | Vendor subreddit — notably quiet |
-| r/PrintedCircuitBoard | 2 | Carrier-board design reviews |
+| Subreddit             | Posts | Character                                          |
+| --------------------- | ----: | -------------------------------------------------- |
+| **r/esp32**           |    54 | General projects, build showcases, troubleshooting |
+| **r/meshtastic**      |    17 | **LoRa mesh nodes**                                |
+| r/arduino             |     6 | Beginner projects                                  |
+| r/Esphome             |     4 | Home Assistant integration                         |
+| r/homeassistant       |     4 | idem                                               |
+| r/meshcore            |     3 | LoRa mesh (alternative firmware)                   |
+| r/Seeed_Studio        |     3 | Vendor subreddit — notably quiet                   |
+| r/PrintedCircuitBoard |     2 | Carrier-board design reviews                       |
 
 ## 3. The use case the vendor catalogue understates: LoRa mesh
 
-**20 of 115 posts (r/meshtastic + r/meshcore) are about LoRa mesh networking** — pairing a XIAO ESP32S3 with the **Wio-SX1262** board to build Meshtastic/MeshCore nodes. Titles include *"My 1st Node — Seeed Xiao ESP32S3 Wio SX1262"*, *"Ordered a $10 XIAO ESP32S3 for Meshtastic & LoRa"*, *"Brass with XIAO ESP32S3 & Wio-SX1262 Kit"*.
+**20 of 115 posts (r/meshtastic + r/meshcore) are about LoRa mesh networking** — pairing a XIAO ESP32S3 with the **Wio-SX1262** board to build Meshtastic/MeshCore nodes. Titles include _"My 1st Node — Seeed Xiao ESP32S3 Wio SX1262"_, _"Ordered a $10 XIAO ESP32S3 for Meshtastic & LoRa"_, _"Brass with XIAO ESP32S3 & Wio-SX1262 Kit"_.
 
 This is the **second-largest application cluster after cameras**.
 
-> **Correction to an earlier draft of this page.** I initially wrote that Seeed "barely documents" this. That is wrong, and the error came from searching only the *reference-design showcase PDF*. Seeed maintains **15 wiki pages** on XIAO + LoRa under `docs/Network/Meshtastic_Network/` and `docs/Network/LoRa_Wio_Series/`, covering Meshtastic, MeshCore, LoRaWAN gateways, a node-map application, MQTT bridging and a 3D-printed enclosure guide — plus a published [Wio-SX1262 schematic](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Schematic_Diagram_Wio-SX1262_for_XIAO.pdf) and module datasheet.
+> **Correction to an earlier draft of this page.** I initially wrote that Seeed "barely documents" this. That is wrong, and the error came from searching only the _reference-design showcase PDF_. Seeed maintains **15 wiki pages** on XIAO + LoRa under `docs/Network/Meshtastic_Network/` and `docs/Network/LoRa_Wio_Series/`, covering Meshtastic, MeshCore, LoRaWAN gateways, a node-map application, MQTT bridging and a 3D-printed enclosure guide — plus a published [Wio-SX1262 schematic](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Schematic_Diagram_Wio-SX1262_for_XIAO.pdf) and module datasheet.
 >
 > The real gap is narrower: LoRa is under-represented in the **showcase catalogue** that [`projects-and-community.md`](projects-and-community.md) is built from, not in the wiki. A lesson about trusting one vendor document as a proxy for vendor coverage.
 
@@ -42,16 +42,16 @@ This is the **second-largest application cluster after cameras**.
 
 Seeed publishes the [Wio-SX1262 schematic](artifacts/accessories/wio-sx1262-for-xiao-v1.0-sch.pdf) (KiCad 8, dated 2024-09-19, retained locally). Parsing its net labels against the Sense daughterboard's B2B usage gives a complete collision:
 
-| GPIO | Wio-SX1262 needs it for | Sense daughterboard already uses it for |
-|---:|---|---|
-| 14 | LoRa SPI / control | `DVP_Y6` |
-| 15 | LoRa | `DVP_Y2` |
-| 16 | LoRa | `DVP_Y5` |
-| 17 | LoRa | `DVP_Y3` |
-| 18 | LoRa | `DVP_Y4` |
-| **21** | LoRa | **`USER_LED` / SD `CS`** |
-| 47 | LoRa | `DVP_HREF` |
-| 48 | LoRa | `DVP_Y9` |
+|   GPIO | Wio-SX1262 needs it for | Sense daughterboard already uses it for |
+| -----: | ----------------------- | --------------------------------------- |
+|     14 | LoRa SPI / control      | `DVP_Y6`                                |
+|     15 | LoRa                    | `DVP_Y2`                                |
+|     16 | LoRa                    | `DVP_Y5`                                |
+|     17 | LoRa                    | `DVP_Y3`                                |
+|     18 | LoRa                    | `DVP_Y4`                                |
+| **21** | LoRa                    | **`USER_LED` / SD `CS`**                |
+|     47 | LoRa                    | `DVP_HREF`                              |
+|     48 | LoRa                    | `DVP_Y9`                                |
 
 **All 8 of the GPIOs the LoRa board requires are consumed by the camera board.** The two accessories are mutually exclusive by pin assignment, not by connector geometry — they both plug into the same 30-pin B2B and both claim the same signals.
 
@@ -65,7 +65,7 @@ These are **owner reports with reproduction detail** — stronger evidence than 
 
 ### 4.1 The OV5640 upgrade has a fixed-pattern noise problem
 
-Thread: [*"Noise and consistent lines on OV5640 camera with Seeed Studio ESP32S3 Sense"*](https://reddit.com/r/esp32/comments/1v3ctcx/noise_and_consistent_lines_on_ov5640_camera_with/) (r/esp32, 13 pts, 12 comments).
+Thread: [_"Noise and consistent lines on OV5640 camera with Seeed Studio ESP32S3 Sense"_](https://reddit.com/r/esp32/comments/1v3ctcx/noise_and_consistent_lines_on_ov5640_camera_with/) (r/esp32, 13 pts, 12 comments).
 
 Original report: vertical lines that "sit in the same place shot to shot", worst in dark scenes, on an OV5640 powered from a 2000 mAh LiPo. Crucially:
 
@@ -73,11 +73,11 @@ Original report: vertical lines that "sit in the same place shot to shot", worst
 
 A second owner independently confirmed the same symptom. Reported mitigations, in order of reported effectiveness:
 
-| Mitigation | Reported effect | Evidence |
-|---|---|---|
-| **Lower `XCLK` from 20 MHz → 6 MHz** | "still present but **much less noticeable**" | firsthand, one reporter |
-| Add 100 nF ceramics as close to the camera as possible | suggested | interpretation, untested |
-| Heat sink and/or small fan | suggested; sensor believed to be overheating | firsthand thermal claim below |
+| Mitigation                                             | Reported effect                              | Evidence                      |
+| ------------------------------------------------------ | -------------------------------------------- | ----------------------------- |
+| **Lower `XCLK` from 20 MHz → 6 MHz**                   | "still present but **much less noticeable**" | firsthand, one reporter       |
+| Add 100 nF ceramics as close to the camera as possible | suggested                                    | interpretation, untested      |
+| Heat sink and/or small fan                             | suggested; sensor believed to be overheating | firsthand thermal claim below |
 
 **This materially supports the recommendation in [`market-and-pricing.md` §3](market-and-pricing.md#3-upgrading-to-the-ov5640) to skip the OV5640 upgrade** unless you specifically need autofocus. You pay 86 % of the board's price for a sensor with a reported dark-frame noise problem that the stock OV3660 does not exhibit.
 
@@ -99,7 +99,7 @@ This is the only temperature figure located from an owner rather than the vendor
 
 ### 4.3 There are no mounting holes
 
-Thread: [*"Mounting Seeed Studio XIAO ESP32S3?"*](https://reddit.com/r/esp32/comments/1fztq73/mounting_seeed_studio_xiao_esp32s3/) (r/esp32, 23 pts, **39 comments** — the highest comment count on a purely practical question).
+Thread: [_"Mounting Seeed Studio XIAO ESP32S3?"_](https://reddit.com/r/esp32/comments/1fztq73/mounting_seeed_studio_xiao_esp32s3/) (r/esp32, 23 pts, **39 comments** — the highest comment count on a purely practical question).
 
 The board has **no screw holes, no clips, no mounting provision of any kind**. This surprises people and is a real design constraint that no spec sheet mentions.
 
@@ -114,7 +114,7 @@ This is by design: the XIAO is marketed as a **module** intended to be soldered 
 
 ### 4.4 A correction worth reading
 
-Thread: *"How I revived a completely dead/bricked SenseCAP Solar Node (XIAO ESP32S3)"* (r/meshtastic, 118 pts).
+Thread: _"How I revived a completely dead/bricked SenseCAP Solar Node (XIAO ESP32S3)"_ (r/meshtastic, 118 pts).
 
 The OP described reviving a dead node by **shorting the `RST` and `GND` solder pads with a paperclip** while USB was connected. Commenters corrected two factual errors — the node is **nRF52-based, not ESP32-S3**, and the cells are spring-loaded, not welded — and the OP acknowledged both.
 
@@ -130,43 +130,43 @@ The forum turns out to be the **single most technically valuable community sourc
 
 ### 4A.1 A vendor-confirmed schematic error
 
-Thread [*"Error in XIAO ESP32S3 Sense Schematic?"*](https://forum.seeedstudio.com/t/273213) (7 posts).
+Thread [_"Error in XIAO ESP32S3 Sense Schematic?"_](https://forum.seeedstudio.com/t/273213) (7 posts).
 
 `StuartsProjects` observed that the daughterboard schematic labels the camera `DVDD` rail on connector JA1 as **`VCC_1V8`**, while the regulator fitted is an **`SGM2036S-1.3`** — a **1.3 V** part. **Seeed staff confirmed the error:**
 
 > "We are using SGM2036S-1.3XXDH4G/TR at U2, which outputs **1.3V**. The network label (**VCC_1V8**) on the schematic is **incorrect and should be changed to 1V3**. We will update the schematic as soon as possible."
 > — `Seeed_Seraphina`, Seeed Studio
 
-**The net name `VCC_1V8` in the schematic is wrong. The actual rail is 1.3 V.** The reporter also gives the camera's stated limits for that pin: min 1.24 V, typ 1.3 V, max 1.36 V — consistent with 1.3 V and *not* with 1.8 V.
+**The net name `VCC_1V8` in the schematic is wrong. The actual rail is 1.3 V.** The reporter also gives the camera's stated limits for that pin: min 1.24 V, typ 1.3 V, max 1.36 V — consistent with 1.3 V and _not_ with 1.8 V.
 
 This directly corrects [`sense-daughterboard.md`](sense-daughterboard.md), which reproduced the erroneous label from the netlist. Evidence: **vendor-confirmed**.
 
 ### 4A.2 Deep-sleep current — the vendor figures are unachievable, and here is why
 
-Thread [*"Xiao esp32s3 sense camera sleep current"*](https://forum.seeedstudio.com/t/271258) — **74 posts**, running over years, with multiple owners using proper instrumentation (a Nordic PPK2 is mentioned).
+Thread [_"Xiao esp32s3 sense camera sleep current"_](https://forum.seeedstudio.com/t/271258) — **74 posts**, running over years, with multiple owners using proper instrumentation (a Nordic PPK2 is mentioned).
 
 This resolves the [three-way vendor contradiction](performance.md#the-deep-sleep-figures-are-not-achievable-once-the-camera-is-used--measured) in the most useful possible way: **none of Seeed's published figures are reachable once the camera has been used.**
 
 Measured deep-sleep current after taking a picture, by sensor (`StuartsProjects`, same sketch, same board):
 
-| Sensor | No register shutdown | **With register shutdown** |
-|---|---:|---:|
-| OV2640 | 22.3 mA | **22.3 mA** (no effect) |
-| **OV3660** | 37.8 mA | **1.45 mA** |
-| OV5640 | 104 mA | *(reported, value truncated in thread)* |
+| Sensor     | No register shutdown |              **With register shutdown** |
+| ---------- | -------------------: | --------------------------------------: |
+| OV2640     |              22.3 mA |                 **22.3 mA** (no effect) |
+| **OV3660** |              37.8 mA |                             **1.45 mA** |
+| OV5640     |               104 mA | _(reported, value truncated in thread)_ |
 
 Other firsthand measurements from the thread:
 
-| Condition | Current | Reporter |
-|---|---:|---|
-| Deep sleep, camera + SD fitted but **never initialised** | **~2.8 mA** | `StuartsProjects` |
-| Deep sleep **after taking a picture and saving to SD** | **~90 mA** | `StuartsProjects`, `JaBa` |
-| Deep sleep, ESPHome, **camera not configured** | **~140 µA** | `JaBa` |
-| Deep sleep, ESPHome, **camera configured** | **~90 mA** | `JaBa` |
-| **Light sleep**, board + camera + SD | **~4 mA** | `StuartsProjects` |
-| Light sleep, bare XIAO ESP32S3 (no Sense board) | ~3 mA | `StuartsProjects` |
-| Best achieved deep sleep, OV3660 + standby trick | **~1 mA / "just less than 1 mA"** | `jksemple` |
-| CPU idle, camera active | ~34.7 mA (both `GRAB_LATEST` and `GRAB_WHEN_EMPTY`) | `StuartsProjects` |
+| Condition                                                |                                             Current | Reporter                  |
+| -------------------------------------------------------- | --------------------------------------------------: | ------------------------- |
+| Deep sleep, camera + SD fitted but **never initialised** |                                         **~2.8 mA** | `StuartsProjects`         |
+| Deep sleep **after taking a picture and saving to SD**   |                                          **~90 mA** | `StuartsProjects`, `JaBa` |
+| Deep sleep, ESPHome, **camera not configured**           |                                         **~140 µA** | `JaBa`                    |
+| Deep sleep, ESPHome, **camera configured**               |                                          **~90 mA** | `JaBa`                    |
+| **Light sleep**, board + camera + SD                     |                                           **~4 mA** | `StuartsProjects`         |
+| Light sleep, bare XIAO ESP32S3 (no Sense board)          |                                               ~3 mA | `StuartsProjects`         |
+| Best achieved deep sleep, OV3660 + standby trick         |                   **~1 mA / "just less than 1 mA"** | `jksemple`                |
+| CPU idle, camera active                                  | ~34.7 mA (both `GRAB_LATEST` and `GRAB_WHEN_EMPTY`) | `StuartsProjects`         |
 
 **The gap between ~34 µA (wiki) and 1–90 mA (measured) is three orders of magnitude.** The mechanism is exactly the one documented in [`features/camera.md` §3.1](pinouts-and-buses.md#31-there-is-no-camera-power-down-or-reset-line--and-that-has-consequences): the camera cannot be powered down, so once initialised it keeps drawing current through deep sleep.
 
@@ -190,12 +190,13 @@ sensor->set_reg(sensor, 0x3008, 0x40, 0x40);   // enter software standby
 ```
 
 Reported effects:
+
 - **OV3660 deep sleep: 37.8 mA → 1.45 mA** — a ~26× improvement.
 - Active-mode draw drops from ~135 mA to ~50 mA when standby is asserted.
 - **Confirmed working on OV3660**; the OV5640 register map appears the same, so it is expected to work there too.
 - **No effect on OV2640** — its standby is a different mechanism (`set_reg_bits(sensor, BANK_SENSOR, COM2, 4, 1, enable)`), and multiple people report `SCCB_Write Failed addr:0x30` when trying it.
 
-⚠ **Known defect:** `StuartsProjects` reports that **cancelling standby leaves the camera non-functional** — "if you then attempt to cancel standby mode the camera appears to stop wo[rking]". Since there is no `RESET` line, recovery needs a full power cycle. So this is usable for *wake → capture → standby → deep sleep → reset* cycles, but not for resuming a live camera.
+⚠ **Known defect:** `StuartsProjects` reports that **cancelling standby leaves the camera non-functional** — "if you then attempt to cancel standby mode the camera appears to stop wo[rking]". Since there is no `RESET` line, recovery needs a full power cycle. So this is usable for _wake → capture → standby → deep sleep → reset_ cycles, but not for resuming a live camera.
 
 Evidence: **firsthand measurement, two independent reporters, one hardware configuration.** Not reproduced here.
 
@@ -203,13 +204,13 @@ Evidence: **firsthand measurement, two independent reporters, one hardware confi
 
 ### 4A.4 Other recurring forum themes
 
-| Theme | Finding |
-|---|---|
-| **`while(!Serial);` bricks battery operation** | Extremely common. Sketches copied from tutorials block forever when USB is absent, so the board appears dead on battery. Remove the line |
-| Camera + SD + TFT simultaneously | Multiple reports of conflicts — consistent with the [GPIO21 CS collision](features/microsd.md#4-the-chip-select-collision) |
-| OV5640 autofocus | 35-post thread; AF firmware must be uploaded at runtime |
-| `D2`/GPIO3 and R11 | `jksemple` independently spotted that `D2/SD_CS` is grouped with the SD signals but connected through **DNP R11** — corroborating [`sense-daughterboard.md` §5](sense-daughterboard.md#the-gpio3-vs-gpio21-contradiction-is-now-explained) |
-| Custom I/O expander daughterboards | Users building sandwich boards that intercept B2B signals — the B2B pinout in this tree is exactly what that needs |
+| Theme                                          | Finding                                                                                                                                                                                                                                    |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`while(!Serial);` bricks battery operation** | Extremely common. Sketches copied from tutorials block forever when USB is absent, so the board appears dead on battery. Remove the line                                                                                                   |
+| Camera + SD + TFT simultaneously               | Multiple reports of conflicts — consistent with the [GPIO21 CS collision](features/microsd.md#4-the-chip-select-collision)                                                                                                                 |
+| OV5640 autofocus                               | 35-post thread; AF firmware must be uploaded at runtime                                                                                                                                                                                    |
+| `D2`/GPIO3 and R11                             | `jksemple` independently spotted that `D2/SD_CS` is grouped with the SD signals but connected through **DNP R11** — corroborating [`sense-daughterboard.md` §5](sense-daughterboard.md#the-gpio3-vs-gpio21-contradiction-is-now-explained) |
+| Custom I/O expander daughterboards             | Users building sandwich boards that intercept B2B signals — the B2B pinout in this tree is exactly what that needs                                                                                                                         |
 
 `while(!Serial);` deserves emphasis: it is probably the most common single cause of "my battery-powered XIAO does nothing", and it is a copied-tutorial artefact rather than a hardware fault.
 
@@ -217,16 +218,16 @@ Evidence: **firsthand measurement, two independent reporters, one hardware confi
 
 Not in Seeed's catalogue:
 
-| Project | Sub | Score |
-|---|---|---:|
-| Passwordless fingerprint unlocker | r/esp32 | 713 |
-| ESP32-S3 selfie camera with round display, syncs to iPhone | r/esp32 | 295 |
-| Autonomous rover controlled from a browser | r/esp32 | 254 |
-| ePaper digital frame | r/esp32 | 148 |
-| IMU + altimeter + SD custom carrier board | r/esp32 | 118 |
-| XIAO ESP32S3 HaLow→WiFi bridge | r/esp32 | 31 |
-| Working ESPHome camera YAML | r/Esphome | 12 |
-| Retro camera recording AVI to SD | r/esp32 | 11 |
+| Project                                                    | Sub       | Score |
+| ---------------------------------------------------------- | --------- | ----: |
+| Passwordless fingerprint unlocker                          | r/esp32   |   713 |
+| ESP32-S3 selfie camera with round display, syncs to iPhone | r/esp32   |   295 |
+| Autonomous rover controlled from a browser                 | r/esp32   |   254 |
+| ePaper digital frame                                       | r/esp32   |   148 |
+| IMU + altimeter + SD custom carrier board                  | r/esp32   |   118 |
+| XIAO ESP32S3 HaLow→WiFi bridge                             | r/esp32   |    31 |
+| Working ESPHome camera YAML                                | r/Esphome |    12 |
+| Retro camera recording AVI to SD                           | r/esp32   |    11 |
 
 The **custom carrier board** and **HaLow bridge** posts reinforce §4.3: serious users treat this as a module to design around.
 
@@ -244,12 +245,13 @@ Notably **absent** from complaints: the GPIO21 LED/SD collision and the JTAG con
 ## 7. Evidence limitations
 
 - **Reddit and the Seeed forum** were searched (50 forum topics matched; 3 read in full). **Not** searched: Discord, Chinese-language platforms (Bilibili, Zhihu, Gitee), and the 210 references to `wiki-documents/discussions/69` in the wiki corpus.
-- **115 posts is a sample, not a census.** Subreddit proportions describe *this sample*, not the community.
+- **115 posts is a sample, not a census.** Subreddit proportions describe _this sample_, not the community.
 - Scores and comment counts measure engagement, not correctness — see §4.4.
 - No claim here was reproduced on hardware.
 - Prevalence language is avoided deliberately: "two independent reports among 115 posts reviewed" is what the OV5640 noise finding actually rests on.
 
 ## 8. Related
+
 - [`projects-and-community.md`](projects-and-community.md) — the vendor-curated view
 - [`performance.md`](performance.md) — where the 82 °C figure is carried forward
 - [`compatibility-and-status.md`](compatibility-and-status.md) — working/failing reports by feature

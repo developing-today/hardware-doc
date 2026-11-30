@@ -8,14 +8,14 @@ path is a convenience, not the contract.
 
 ## What is held
 
-The **independent FreeInk SDK consumers** — projects that use `freeink-sdk` but are *not*
+The **independent FreeInk SDK consumers** — projects that use `freeink-sdk` but are _not_
 CrossPoint forks. Cloned 2026-09-01; upstream re-checked 2026-09-20, all three live.
 
-| Snapshot | Remote `github.com/…` | HEAD | Commits | Licence | Bytes |
-|---|---|---|---:|---|---:|
-| `Free-Ink_freeink-reader` | `Free-Ink/freeink-reader` | `ca1c53d04e7db0dfcafe7e9dab1414445b33e990` | 12 | MIT | 10 742 448 |
-| `MagicCube_free-ink-on-paper-mono` | `MagicCube/free-ink-on-paper-mono` | `34cc879427d5fc0b35f6af5084d4e7a003457665` | 10 | **none** | 190 612 320 |
-| `mohitagw15856_Inkkit` | `mohitagw15856/Inkkit` | `5e2f741868eb3d3609ad9b72e74afca2e7cba1fd` (`v0.1.0-rc1`) | 9 | MIT | 840 428 |
+| Snapshot                           | Remote `github.com/…`              | HEAD                                                      | Commits | Licence  |       Bytes |
+| ---------------------------------- | ---------------------------------- | --------------------------------------------------------- | ------: | -------- | ----------: |
+| `Free-Ink_freeink-reader`          | `Free-Ink/freeink-reader`          | `ca1c53d04e7db0dfcafe7e9dab1414445b33e990`                |      12 | MIT      |  10 742 448 |
+| `MagicCube_free-ink-on-paper-mono` | `MagicCube/free-ink-on-paper-mono` | `34cc879427d5fc0b35f6af5084d4e7a003457665`                |      10 | **none** | 190 612 320 |
+| `mohitagw15856_Inkkit`             | `mohitagw15856/Inkkit`             | `5e2f741868eb3d3609ad9b72e74afca2e7cba1fd` (`v0.1.0-rc1`) |       9 | MIT      |     840 428 |
 
 All three are full clones, clean working trees, `main`.
 
@@ -39,10 +39,10 @@ Detail in [`dependency-and-lineage.md`](dependency-and-lineage.md) and
 and **404'd within 19 days**, with no Wayback capture — see
 [its placeholder](../../applications/crosspoint-reader/source-snapshots/ideo2004-afk_crosspoint-reader-lua.ARCHIVED.md).
 
-| Repository | Commits | Authors | Stars | Licence | Bundled? | Wayback? |
-|---|---:|---:|---:|---|---|---|
-| `MagicCube/free-ink-on-paper-mono` | 10 | 1 | low | **none** | **no** | **not submitted** |
-| `mohitagw15856/Inkkit` | 9 | 3 | 1 | MIT | **no** | **not submitted** |
+| Repository                         | Commits | Authors | Stars | Licence  | Bundled? | Wayback?          |
+| ---------------------------------- | ------: | ------: | ----: | -------- | -------- | ----------------- |
+| `MagicCube/free-ink-on-paper-mono` |      10 |       1 |   low | **none** | **no**   | **not submitted** |
+| `mohitagw15856/Inkkit`             |       9 |       3 |     1 | MIT      | **no**   | **not submitted** |
 
 The archived full clones are the only local preservation. Both are non-shallow, so
 `git bundle create <name>.bundle --all` would take seconds and produce a single hashable
@@ -57,7 +57,7 @@ load-bearing evidence for a correction, and that copy is labelled as coming from
 source. Do not vendor further from it.
 
 Per this project's policy, licence is metadata, not a gate on acquisition — see
-[*Record licensing as metadata*](../../../.agents/skills/hardware-device-research/SKILL.md#17-record-licensing-as-metadata).
+[_Record licensing as metadata_](../../../.agents/skills/hardware-device-research/SKILL.md#17-record-licensing-as-metadata).
 
 ## Reacquisition
 
@@ -69,9 +69,9 @@ git clone https://github.com/<owner>/<name>.git && git -C <name> checkout <HEAD 
 
 ## Related archives
 
-| Contents | Placeholder |
-|---|---|
-| CrossPoint, its forks, the old `community-sdk` | [`…/crosspoint-reader/source-snapshots/README.md`](../../applications/crosspoint-reader/source-snapshots/README.md) |
-| The FreeInk SDK itself | [`…/freeink-sdk/source-snapshots.ARCHIVED.md`](../../frameworks/freeink-sdk/source-snapshots.ARCHIVED.md) |
-| The simulator | [`…/tooling/source-snapshots.ARCHIVED.md`](../../tooling/source-snapshots.ARCHIVED.md) |
-| API captures, fork listings, pre-clone extracts | [`research-captures.ARCHIVED.md`](research-captures.ARCHIVED.md) |
+| Contents                                        | Placeholder                                                                                                         |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| CrossPoint, its forks, the old `community-sdk`  | [`…/crosspoint-reader/source-snapshots/README.md`](../../applications/crosspoint-reader/source-snapshots/README.md) |
+| The FreeInk SDK itself                          | [`…/freeink-sdk/source-snapshots.ARCHIVED.md`](../../frameworks/freeink-sdk/source-snapshots.ARCHIVED.md)           |
+| The simulator                                   | [`…/tooling/source-snapshots.ARCHIVED.md`](../../tooling/source-snapshots.ARCHIVED.md)                              |
+| API captures, fork listings, pre-clone extracts | [`research-captures.ARCHIVED.md`](research-captures.ARCHIVED.md)                                                    |

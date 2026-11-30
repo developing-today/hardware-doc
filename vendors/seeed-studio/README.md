@@ -6,25 +6,25 @@ Reusable patterns for obtaining official Seeed material. Established **2026-08-2
 
 **Do not scrape `wiki.seeedstudio.com`.** It is a Docusaurus SPA behind Cloudflare. A plain fetch of a wiki page returns ~150 KB of HTML containing **exactly one `href`** — a Cloudflare email-protection link. All documentation text and every download link are injected client-side.
 
-*Negative control, 2026-08-24:* `curl -A '<Chrome UA>' https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/` → HTTP 200, 150,703 bytes, `1` link, zero `.pdf`/`.zip` URLs. A browser User-Agent does **not** help; the problem is rendering, not blocking.
+_Negative control, 2026-08-24:_ `curl -A '<Chrome UA>' https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/` → HTTP 200, 150,703 bytes, `1` link, zero `.pdf`/`.zip` URLs. A browser User-Agent does **not** help; the problem is rendering, not blocking.
 
 The wiki source is public Markdown:
 
-| Field | Value |
-|---|---|
-| Repository | `Seeed-Studio/wiki-documents` |
-| **Branch** | **`docusaurus-version`** |
-| Path template | `sites/<lang>/docs/<Category>/<Family>/<Product>/<Page>.md` |
-| Languages | `en`, `zh-CN`, `ja`, `pt-BR` |
-| Raw URL | `https://raw.githubusercontent.com/Seeed-Studio/wiki-documents/docusaurus-version/<path>` |
+| Field         | Value                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| Repository    | `Seeed-Studio/wiki-documents`                                                             |
+| **Branch**    | **`docusaurus-version`**                                                                  |
+| Path template | `sites/<lang>/docs/<Category>/<Family>/<Product>/<Page>.md`                               |
+| Languages     | `en`, `zh-CN`, `ja`, `pt-BR`                                                              |
+| Raw URL       | `https://raw.githubusercontent.com/Seeed-Studio/wiki-documents/docusaurus-version/<path>` |
 
 **Branch traps (verified 2026-08-24):**
 
-| Branch | Tree API result |
-|---|---|
-| `main` | **HTTP 404 — does not exist** |
-| `master` | HTTP 200, but only **1,366** entries and **zero** XIAO ESP32S3 matches — a different, near-empty tree |
-| **`docusaurus-version`** | HTTP 200, **16,372** entries — the real content |
+| Branch                   | Tree API result                                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `main`                   | **HTTP 404 — does not exist**                                                                         |
+| `master`                 | HTTP 200, but only **1,366** entries and **zero** XIAO ESP32S3 matches — a different, near-empty tree |
+| **`docusaurus-version`** | HTTP 200, **16,372** entries — the real content                                                       |
 
 Enumerate everything for a product in one request:
 
@@ -62,7 +62,7 @@ Filename conventions:
 
 Check for these on any Seeed product:
 
-**Crossed document IDs.** For the XIAO ESP32S3, document `202003751` (advertised as the *non-Sense* v1.4 schematic) serves a file **byte-identical** to `202003753` (Sense v1.5). Both the PDF and the `SCH&PCB` ZIP are identical; unzipping the "v1.4" archive produces a directory named `..._Sense_v1.5_...`. The wiki's own Resources section links the wrong file. **Verify a schematic's title block matches the product you asked for.**
+**Crossed document IDs.** For the XIAO ESP32S3, document `202003751` (advertised as the _non-Sense_ v1.4 schematic) serves a file **byte-identical** to `202003753` (Sense v1.5). Both the PDF and the `SCH&PCB` ZIP are identical; unzipping the "v1.4" archive produces a directory named `..._Sense_v1.5_...`. The wiki's own Resources section links the wrong file. **Verify a schematic's title block matches the product you asked for.**
 
 **Filename revision ≠ design revision.** The same package is published as "v1.5" while its title block, footprint library and revision-history sheet all say **v1.3**, and no v1.4/v1.5 entry exists in the revision history. Trust the **title block and revision-history sheet**, not the filename.
 
@@ -77,7 +77,7 @@ Check for these on any Seeed product:
 Two extraction traps:
 
 1. **Project URLs are link annotations, not text.** They live in each page's `/Annots` array and are invisible to text extraction. 116 of 117 entries have one.
-2. **InDesign kerning scatters spaces inside words** (`W e ar ables`, `X IA O ESP 3 2 - S 3`). Text extraction is unusable until re-joined. A workable approach: build a vocabulary from the pages that are *not* kerned, then greedily re-merge short token runs that reconstruct a known word.
+2. **InDesign kerning scatters spaces inside words** (`W e ar ables`, `X IA O ESP 3 2 - S 3`). Text extraction is unusable until re-joined. A workable approach: build a vocabulary from the pages that are _not_ kerned, then greedily re-merge short token runs that reconstruct a known word.
 
 Working extractor: [`../../devices/seeed-studio/xiao-esp32s3-sense/tools/extract_showcase.py`](../../tools/extract_showcase.py).
 
@@ -87,10 +87,10 @@ The comparison tables on pages 9–12 are the most compact cross-XIAO spec sourc
 
 Seeed migrated EDA tools mid-life for the XIAO line:
 
-| Era | Tool | Schematic format | Text extractable from PDF? |
-|---|---|---|---|
-| 2023 (v1.0–v1.2) | **EAGLE 9.6.2** (PDF via Qt 5.9.4) | `.sch` / `.brd` — **XML, parseable** | ❌ **No** — text is rendered as vector paths |
-| 2025–2026 (v1.3+) | **KiCad 9** | `.kicad_sch` / `.kicad_pcb` — s-expressions | ✅ Yes |
+| Era               | Tool                               | Schematic format                            | Text extractable from PDF?                   |
+| ----------------- | ---------------------------------- | ------------------------------------------- | -------------------------------------------- |
+| 2023 (v1.0–v1.2)  | **EAGLE 9.6.2** (PDF via Qt 5.9.4) | `.sch` / `.brd` — **XML, parseable**        | ❌ **No** — text is rendered as vector paths |
+| 2025–2026 (v1.3+) | **KiCad 9**                        | `.kicad_sch` / `.kicad_pcb` — s-expressions | ✅ Yes                                       |
 
 **For KiCad packages, parse `.kicad_pcb` rather than `.kicad_sch` for connectivity.** KiCad schematics store no netlist — nets are implied by wire geometry — but the PCB file stores **resolved net names per pad**, which is ground truth. This is how the otherwise-undocumented board-to-board connector pinout was recovered. Tools: [`kicad_pcb_nets.py`](../../tools/kicad_pcb_nets.py), [`kicad_netlist.py`](../../tools/kicad_netlist.py).
 
@@ -100,7 +100,7 @@ For EAGLE-era boards, the PDF is useless but the `.sch` XML inside the `SCH&PCB`
 
 - **Schematics and PCB design files are CC BY-SA 4.0**, indicated by a `Misc:LOGO_CC_BY-SA_4.0` footprint on every sheet. This is unusually permissive and makes derived documentation publishable with attribution.
 - **Support downloads carry no stated terms** — firmware bundles, 3D models, DXF outlines, pinout spreadsheets.
-- **Third-party datasheets rehosted by Seeed keep their original restrictions.** Seeed mirrors OmniVision OV3660/OV5640 datasheets that explicitly state *"Individuals and/or organizations are not allowed to re-distribute said information."* Rehosting by a vendor does not relicense them.
+- **Third-party datasheets rehosted by Seeed keep their original restrictions.** Seeed mirrors OmniVision OV3660/OV5640 datasheets that explicitly state _"Individuals and/or organizations are not allowed to re-distribute said information."_ Rehosting by a vendor does not relicense them.
 - Product-page and wiki prose is marketing copy; the wiki repo itself is open-source.
 
 ## 7. Per-product checklist
@@ -122,6 +122,6 @@ For EAGLE-era boards, the PDF is useless but the `.sch` XML inside the `SCH&PCB`
 
 ## 9. Change log
 
-| Date | Change |
-|---|---|
+| Date       | Change                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-08-24 | Guide created. Established the `docusaurus-version` branch requirement (with `main`/`master` negative controls), the `res/` vs `new-res/` split, the crossed-document-ID error, the filename-vs-title-block revision conflict, the EAGLE→KiCad migration and its extraction consequences, the `/Annots` link-extraction technique for the reference catalogue, and the CC BY-SA 4.0 status of design files. |

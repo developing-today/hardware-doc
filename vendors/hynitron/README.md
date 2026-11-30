@@ -25,12 +25,12 @@ controller arrives already bonded into a panel assembly.
 
 ## 2. Product lines
 
-| Line | What it is | Notes |
-|---|---|---|
+| Line                                        | What it is                                                    | Notes                                                                              |
+| ------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | **`CST8xx` — capacitive touch controllers** | `CST816`, `CST816S`, `CST816D`, `CST816T`, `CST820`, `CST826` | **The line that matters here.** Single-point (some multi-point), I²C, small panels |
-| **`CST1xx` / `CST2xx`** | Larger-panel multi-touch controllers | Competes with Goodix `GT911` |
-| **`CSA` / `CST9xx` — fingerprint** | Capacitive fingerprint sensing | |
-| **Audio amplifier ICs** | Class-D / smart PA | Listed on their site's keywords (S1) |
+| **`CST1xx` / `CST2xx`**                     | Larger-panel multi-touch controllers                          | Competes with Goodix `GT911`                                                       |
+| **`CSA` / `CST9xx` — fingerprint**          | Capacitive fingerprint sensing                                |                                                                                    |
+| **Audio amplifier ICs**                     | Class-D / smart PA                                            | Listed on their site's keywords (S1)                                               |
 
 **How the `CST816` family fits together** is the single most confusing thing about this vendor, and
 the [CST816D record](../../components/hynitron/cst816d/README.md) exists largely to untangle it. The
@@ -76,22 +76,22 @@ market are frequently copy-pasted from a reference design and name the wrong suf
 
 Ordered by likelihood of success.
 
-| Rank | Source | Pattern | Notes |
-|---|---|---|---|
-| 1 | **Board-vendor mirror** | `https://files.waveshare.com/wiki/common/CST816D_datasheet_En_V1.3.pdf` (S3) | ✅ How we got ours. English, V1.3. Also mirrored per-product: `.../wiki/<Product>/CST816D_datasheet_En_V1.3.pdf` |
-| 2 | **Driver source** | `https://components.espressif.com/components/espressif/esp_lcd_touch_cst816s` · [`lewisxhe/SensorLib`](https://github.com/lewisxhe/SensorLib) | Often the only description of registers the datasheet omits |
-| 3 | **Module-house documentation** | Varies | Whoever bonded the panel |
-| 4 | **Hynitron direct** | `http://www.hynitron.com/` (S1) | Chinese-only, HTTP-only, product listings; **no downloadable datasheets found** |
+| Rank | Source                         | Pattern                                                                                                                                       | Notes                                                                                                            |
+| ---- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 1    | **Board-vendor mirror**        | `https://files.waveshare.com/wiki/common/CST816D_datasheet_En_V1.3.pdf` (S3)                                                                  | ✅ How we got ours. English, V1.3. Also mirrored per-product: `.../wiki/<Product>/CST816D_datasheet_En_V1.3.pdf` |
+| 2    | **Driver source**              | `https://components.espressif.com/components/espressif/esp_lcd_touch_cst816s` · [`lewisxhe/SensorLib`](https://github.com/lewisxhe/SensorLib) | Often the only description of registers the datasheet omits                                                      |
+| 3    | **Module-house documentation** | Varies                                                                                                                                        | Whoever bonded the panel                                                                                         |
+| 4    | **Hynitron direct**            | `http://www.hynitron.com/` (S1)                                                                                                               | Chinese-only, HTTP-only, product listings; **no downloadable datasheets found**                                  |
 
 ### We hold a Hynitron vendor-level document
 
 Filed at the **vendor** level rather than under a part, because it covers the family rather than one die:
 
-| Document | Local path | Bytes |
-|---|---|---|
+| Document                                                            | Local path                                                                                                                                 | Bytes   |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
 | **Hynitron touch-driver porting guide, V3.5, 2022-07-01** (Chinese) | [`artifacts/hynitron-touch-driver-porting-guide-v3.5-20220701-zh.pdf`](artifacts/hynitron-touch-driver-porting-guide-v3.5-20220701-zh.pdf) | 660,817 |
 
-**This partially closes the register-map gap below** — a *porting guide* is written for exactly the
+**This partially closes the register-map gap below** — a _porting guide_ is written for exactly the
 integrator audience that the datasheet neglects, and is the best Hynitron-authored description of
 driver behaviour we hold. It is **in Chinese** and **V3.5-era**, so it may not match current silicon.
 
@@ -115,12 +115,12 @@ Do not upgrade a driver-derived register to "datasheet-confirmed" without the da
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
-| Mouser / Digi-Key | ❌ None |
-| LCSC | ⚠️ Occasionally, as bare COG die/COF — not a normal purchase |
-| **Panel module houses** | ✅ The real channel, pre-bonded |
-| AliExpress / Taobao | ✅ As finished touch panel modules |
+| Channel                 | Availability                                                 |
+| ----------------------- | ------------------------------------------------------------ |
+| Mouser / Digi-Key       | ❌ None                                                      |
+| LCSC                    | ⚠️ Occasionally, as bare COG die/COF — not a normal purchase |
+| **Panel module houses** | ✅ The real channel, pre-bonded                              |
+| AliExpress / Taobao     | ✅ As finished touch panel modules                           |
 
 You cannot meaningfully "buy a CST816D". You buy a panel and inherit one.
 
@@ -151,8 +151,8 @@ You cannot meaningfully "buy a CST816D". You buy a panel and inherit one.
 
 ## 8. Parts and devices we document
 
-| Record | Type | Used by |
-|---|---|---|
+| Record                                                                 | Type                                    | Used by                                                                                                |
+| ---------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | [CST816D / CST816 family](../../components/hynitron/cst816d/README.md) | Capacitive touch controller, I²C `0x15` | [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) |
 
 Related non-Hynitron records for the same physical assembly:
@@ -165,14 +165,14 @@ No device in this repository is manufactured by Hynitron.
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | Hynitron corporate site | primary | http://www.hynitron.com/ | 2026-08-24 | HTTP 200; title 上海海栎创科技股份有限公司; Chinese-only; keywords list touch/fingerprint/audio-amplifier lines |
-| S2 | Negative probe — HTTPS | probe | https://www.hynitron.com/ and https://hynitron.com/ | 2026-08-24 | **Connection failure (no HTTP status)** — the site is HTTP-only |
-| S3 | CST816D datasheet English V1.3 | primary (redistributed) | https://files.waveshare.com/wiki/common/CST816D_datasheet_En_V1.3.pdf | 2026-08-21 | The register content we hold; **and** that a board vendor, not Hynitron, is the practical host |
-| S4 | `esp_lcd_touch_cst816s` | primary | https://components.espressif.com/components/espressif/esp_lcd_touch_cst816s | 2026-08-21 | Driver-derived register behaviour per §5 |
-| S5 | `lewisxhe/SensorLib` | secondary | https://github.com/lewisxhe/SensorLib | 2026-08-21 | Cross-controller comparison table cited in §7; **and the bundle that supplied both S3 and S6** |
-| S6 | Hynitron touch-driver porting guide V3.5 (Chinese) | primary (redistributed) | bundled in SensorLib; local copy at [`artifacts/`](artifacts/hynitron-touch-driver-porting-guide-v3.5-20220701-zh.pdf) | 2026-08-23 | Vendor-authored driver-integration guidance — see §5 |
+| ID  | Title                                              | Class                   | URL                                                                                                                    | Retrieved  | Establishes                                                                                                     |
+| --- | -------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------- |
+| S1  | Hynitron corporate site                            | primary                 | http://www.hynitron.com/                                                                                               | 2026-08-24 | HTTP 200; title 上海海栎创科技股份有限公司; Chinese-only; keywords list touch/fingerprint/audio-amplifier lines |
+| S2  | Negative probe — HTTPS                             | probe                   | https://www.hynitron.com/ and https://hynitron.com/                                                                    | 2026-08-24 | **Connection failure (no HTTP status)** — the site is HTTP-only                                                 |
+| S3  | CST816D datasheet English V1.3                     | primary (redistributed) | https://files.waveshare.com/wiki/common/CST816D_datasheet_En_V1.3.pdf                                                  | 2026-08-21 | The register content we hold; **and** that a board vendor, not Hynitron, is the practical host                  |
+| S4  | `esp_lcd_touch_cst816s`                            | primary                 | https://components.espressif.com/components/espressif/esp_lcd_touch_cst816s                                            | 2026-08-21 | Driver-derived register behaviour per §5                                                                        |
+| S5  | `lewisxhe/SensorLib`                               | secondary               | https://github.com/lewisxhe/SensorLib                                                                                  | 2026-08-21 | Cross-controller comparison table cited in §7; **and the bundle that supplied both S3 and S6**                  |
+| S6  | Hynitron touch-driver porting guide V3.5 (Chinese) | primary (redistributed) | bundled in SensorLib; local copy at [`artifacts/`](artifacts/hynitron-touch-driver-porting-guide-v3.5-20220701-zh.pdf) | 2026-08-23 | Vendor-authored driver-integration guidance — see §5                                                            |
 
 > **Evidence boundary.** S1 and S2 are **reachability probes performed 2026-08-24**. The claim that
 > Hynitron publishes no downloadable datasheets is a **negative result from our search**, not proof of

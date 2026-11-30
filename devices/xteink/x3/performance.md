@@ -6,13 +6,13 @@
 
 ## Established figures
 
-| Quantity | Value | Status |
-|---|---:|---|
-| Display SPI clock | **20 MHz** — UC8253 datasheet maximum (*"Clock rate up to 20 MHz"*, serial write timing `TSCYCW`); UC8279 rated the same | in-spec, developer-chosen |
-| Prior fork clock (Witch Reader) | 16 MHz | ~25 % slower on plane writes |
-| Battery capacity | **650 mAh** | teardown photograph caption, **single source** |
-| Device mass | **55 g** | vendor announcement |
-| Pixel density | **~257 PPI** | arithmetic: √(792²+528²) = 951.7 px ÷ 3.7″; vendor claims *"over 250 PPI"* |
+| Quantity                        |                                                                                                                    Value | Status                                                                     |
+| ------------------------------- | -----------------------------------------------------------------------------------------------------------------------: | -------------------------------------------------------------------------- |
+| Display SPI clock               | **20 MHz** — UC8253 datasheet maximum (_"Clock rate up to 20 MHz"_, serial write timing `TSCYCW`); UC8279 rated the same | in-spec, developer-chosen                                                  |
+| Prior fork clock (Witch Reader) |                                                                                                                   16 MHz | ~25 % slower on plane writes                                               |
+| Battery capacity                |                                                                                                              **650 mAh** | teardown photograph caption, **single source**                             |
+| Device mass                     |                                                                                                                 **55 g** | vendor announcement                                                        |
+| Pixel density                   |                                                                                                             **~257 PPI** | arithmetic: √(792²+528²) = 951.7 px ÷ 3.7″; vendor claims _"over 250 PPI"_ |
 
 **No plane-write timing exists for the X3.** The ~38 ms/~19 ms figures in this
 tree are for the **X4's SSD1677 at 800×480**, a different controller and a
@@ -37,10 +37,10 @@ Two X3 units, side by side, both on CrossInk 1.5.0, same settings, same screen
 protector ([r/XTEINK `1vkuhbi`](https://old.reddit.com/r/XTEINK/comments/1vkuhbi/),
 2026-08-10) · **firsthand comparative observation, no instrumentation**:
 
-| Unit | Contrast | Speed |
-|---|---|---|
-| Official-site purchase | *"slightly **whiter** background and **clearer** text"* | *"Page turns and menus seem **slower**"* |
-| Amazon.ca purchase, higher serial | *"slightly **darker** background and not as clear text"* | *"Page turns and menus seem **faster**"* |
+| Unit                              | Contrast                                                 | Speed                                    |
+| --------------------------------- | -------------------------------------------------------- | ---------------------------------------- |
+| Official-site purchase            | _"slightly **whiter** background and **clearer** text"_  | _"Page turns and menus seem **slower**"_ |
+| Amazon.ca purchase, higher serial | _"slightly **darker** background and not as clear text"_ | _"Page turns and menus seem **faster**"_ |
 
 **A real, visible contrast/speed trade-off between two units of the same model.**
 The obvious hypothesis is the [UC8253 → UC8279d transition](features/display.md);
@@ -53,7 +53,7 @@ silent hardware change — which is why it is recorded despite being subjective.
 ## What has never been measured
 
 Runtime · active current · sleep current (**even though the X3, unlike the X4,
-*can* power down its SD card**) · boot time · page-turn latency · full-refresh
+_can_ power down its SD card**) · boot time · page-turn latency · full-refresh
 time · Wi-Fi throughput or range · SD read/write rate · IMU ODR/noise · RTC drift
 (**which would also settle the [DS1307-vs-DS3231 conflict](features/rtc.md)**).
 
@@ -72,10 +72,10 @@ and do not have this problem.
 ## Expected but unquantified: the UC8279d penalty
 
 For units shipped from ~July 2026, the SDK states Full/Half/Fast currently run the
-**same OTP waveform**, *"likely a full GC-style flash on every page turn"*, with
+**same OTP waveform**, _"likely a full GC-style flash on every page turn"_, with
 **no grayscale**. If accurate, page turns on a newer X3 are materially slower and
 uglier than on an older one until waveform banks are tuned.
 
 **This is a datasheet-derived expectation, not a measurement**, and it may be what
-the two-unit comparison above was actually seeing — in which case the *faster*
+the two-unit comparison above was actually seeing — in which case the _faster_
 unit would be the **older UC8253**. Unresolved.

@@ -12,10 +12,10 @@
 
 ## Newly executed in this pass
 
-| # | Service | Query / endpoint | Depth | Disposition |
-|---|---|---|---|---|
-| N1 | GitHub REST API **[new]** | `GET /repos/{owner}/{repo}` for all 43 repositories named in `projects-and-community.md` | 43/43 | **useful** — identity, licence, stars, dates |
-| N2 | GitHub REST API **[new]** | `GET /repos/{owner}/{repo}/commits?per_page=1` for the same 43 | 43/43 | **useful** — HEAD SHA for every entry |
+| #   | Service                   | Query / endpoint                                                                         | Depth | Disposition                                  |
+| --- | ------------------------- | ---------------------------------------------------------------------------------------- | ----- | -------------------------------------------- |
+| N1  | GitHub REST API **[new]** | `GET /repos/{owner}/{repo}` for all 43 repositories named in `projects-and-community.md` | 43/43 | **useful** — identity, licence, stars, dates |
+| N2  | GitHub REST API **[new]** | `GET /repos/{owner}/{repo}/commits?per_page=1` for the same 43                           | 43/43 | **useful** — HEAD SHA for every entry        |
 
 **Result: 43 of 43 repositories resolved. None gone, none private, none
 archived.** This closes a recorded defect of the previous pass, which cited
@@ -28,20 +28,20 @@ parallel pass.
 
 ## Consolidated from earlier passes
 
-| # | Service | Query | Depth | Disposition |
-|---|---|---|---|---|
-| C1 | GitHub repo search | `papermono`, `paper mono`, `PaperMono`, `C153`, `M5PaperMono` | multiple pages | useful — core population |
-| C2 | GitHub code search | `board_M5PaperMono`, `m5stack_papermono`, `DEPG0397BBS770F3` | full | useful — found upstreams shipping support |
-| C3 | GitHub org listing | `m5stack`, `crosspoint-reader`, `Free-Ink` | full | useful |
-| C4 | M5Burner API | `burner.m5stack.com/api/v1/firmwares/...` | 4 PaperMono entries | useful — two binaries retrieved and validated |
-| C5 | Reddit | `old.reddit.com/search.json` (UA `WhatsApp/2.23.20.0`) — `papermono` **and** `paper mono` | site-wide + r/esp32, r/eink | thin — two results, both bot mirrors of one HN post |
-| C6 | Hacker News | `hn.algolia.com/api/v1/search?query=papermono` | full | one post |
-| C7 | Mojeek | `M5Stack PaperMono` and variants | 5 pages | useful — surfaced LinuxGizmos, Liliputing, MuyLinux |
-| C8 | YouTube | `M5Stack PaperMono` | first pages | one hands-on video (Volos Projects, 2026-08-29) |
-| C9 | Hackaday `wp-json` | `papermono` | full | **dead** — `[]`, Hackaday published nothing |
-| C10 | `community.m5stack.com` | search | — | **inaccessible** — 401, auth-walled |
-| C11 | hackster.io | various | — | **inaccessible** — no working retrieval path found |
-| C12 | DuckDuckGo / Marginalia | `papermono` | — | **rejected** — 202 anomaly / bot-wait |
+| #   | Service                 | Query                                                                                     | Depth                       | Disposition                                         |
+| --- | ----------------------- | ----------------------------------------------------------------------------------------- | --------------------------- | --------------------------------------------------- |
+| C1  | GitHub repo search      | `papermono`, `paper mono`, `PaperMono`, `C153`, `M5PaperMono`                             | multiple pages              | useful — core population                            |
+| C2  | GitHub code search      | `board_M5PaperMono`, `m5stack_papermono`, `DEPG0397BBS770F3`                              | full                        | useful — found upstreams shipping support           |
+| C3  | GitHub org listing      | `m5stack`, `crosspoint-reader`, `Free-Ink`                                                | full                        | useful                                              |
+| C4  | M5Burner API            | `burner.m5stack.com/api/v1/firmwares/...`                                                 | 4 PaperMono entries         | useful — two binaries retrieved and validated       |
+| C5  | Reddit                  | `old.reddit.com/search.json` (UA `WhatsApp/2.23.20.0`) — `papermono` **and** `paper mono` | site-wide + r/esp32, r/eink | thin — two results, both bot mirrors of one HN post |
+| C6  | Hacker News             | `hn.algolia.com/api/v1/search?query=papermono`                                            | full                        | one post                                            |
+| C7  | Mojeek                  | `M5Stack PaperMono` and variants                                                          | 5 pages                     | useful — surfaced LinuxGizmos, Liliputing, MuyLinux |
+| C8  | YouTube                 | `M5Stack PaperMono`                                                                       | first pages                 | one hands-on video (Volos Projects, 2026-08-29)     |
+| C9  | Hackaday `wp-json`      | `papermono`                                                                               | full                        | **dead** — `[]`, Hackaday published nothing         |
+| C10 | `community.m5stack.com` | search                                                                                    | —                           | **inaccessible** — 401, auth-walled                 |
+| C11 | hackster.io             | various                                                                                   | —                           | **inaccessible** — no working retrieval path found  |
+| C12 | DuckDuckGo / Marginalia | `papermono`                                                                               | —                           | **rejected** — 202 anomaly / bot-wait               |
 
 ## Known exclusions
 

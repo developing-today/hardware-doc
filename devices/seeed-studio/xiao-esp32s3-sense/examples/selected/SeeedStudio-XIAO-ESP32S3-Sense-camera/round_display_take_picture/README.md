@@ -5,10 +5,3 @@ Since the XIAO EPS32S3 Sense is designed with three pull-up resistors R4~R6 conn
 However, we need to thank engineer Mjrovai for the new method of using the microSD card slot on the XIAO ESP32S3 Sense at the same time, which is also possible at software level. We can refer to his [methods and procedures](https://github.com/Mjrovai/XIAO-ESP32S3-Sense/tree/main/camera_round_display_save_jpeg).
 
 https://github.com/limengdu/SeeedStudio-XIAO-ESP32S3-Sense-camera/tree/main/round_display_take_picture_fix
-
-
-
-
-
-
-

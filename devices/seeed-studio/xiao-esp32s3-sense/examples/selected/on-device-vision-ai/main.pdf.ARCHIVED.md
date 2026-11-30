@@ -7,30 +7,30 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `examples/selected/on-device-vision-ai/main.pdf` |
-| Archived to | `archive/devices/seeed-studio/xiao-esp32s3-sense/examples/selected/on-device-vision-ai/main.pdf` |
-| Type | file |
-| Size | 7,819,852 B (7.46 MiB) |
-| SHA-256 | `e15655073c260720189721035723ae4aef98b6b45a4f1c13f7bc120715a70d7c` |
-| Last modified (mtime) | 2026-04-28 05:02:32Z |
-| Upstream repository | webmcu-ai/on-device-vision-ai |
-| Commit | `8a8d92ef1157f3c4c6fb260c5b4ef0ac478e715e` |
-| Author / committer | Jeremy Ellis <keyfreemusic@gmail.com> |
-| Commit date | 2026-04-28T05:02:32Z |
-| License | MIT |
-| Path within upstream repo | `main.pdf` |
+| Field                     | Value                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Original repo path        | `examples/selected/on-device-vision-ai/main.pdf`                                                 |
+| Archived to               | `archive/devices/seeed-studio/xiao-esp32s3-sense/examples/selected/on-device-vision-ai/main.pdf` |
+| Type                      | file                                                                                             |
+| Size                      | 7,819,852 B (7.46 MiB)                                                                           |
+| SHA-256                   | `e15655073c260720189721035723ae4aef98b6b45a4f1c13f7bc120715a70d7c`                               |
+| Last modified (mtime)     | 2026-04-28 05:02:32Z                                                                             |
+| Upstream repository       | webmcu-ai/on-device-vision-ai                                                                    |
+| Commit                    | `8a8d92ef1157f3c4c6fb260c5b4ef0ac478e715e`                                                       |
+| Author / committer        | Jeremy Ellis <keyfreemusic@gmail.com>                                                            |
+| Commit date               | 2026-04-28T05:02:32Z                                                                             |
+| License                   | MIT                                                                                              |
+| Path within upstream repo | `main.pdf`                                                                                       |
 
 ## Derived from a common base
 
 This material is **not standalone**. It is part of a snapshot of [`webmcu-ai/on-device-vision-ai`](https://github.com/webmcu-ai/on-device-vision-ai) taken at a single pinned commit; re-acquiring it means fetching that commit, not hunting the file individually.
 
-| Field | Value |
-| --- | --- |
-| Base repository | [`webmcu-ai/on-device-vision-ai`](https://github.com/webmcu-ai/on-device-vision-ai) |
-| Base commit | [`8a8d92ef1157f3c4c6fb260c5b4ef0ac478e715e`](https://github.com/webmcu-ai/on-device-vision-ai/tree/8a8d92ef1157f3c4c6fb260c5b4ef0ac478e715e) |
-| Tree at that commit | <https://github.com/webmcu-ai/on-device-vision-ai/tree/8a8d92ef1157f3c4c6fb260c5b4ef0ac478e715e> |
+| Field               | Value                                                                                                                                        |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Base repository     | [`webmcu-ai/on-device-vision-ai`](https://github.com/webmcu-ai/on-device-vision-ai)                                                          |
+| Base commit         | [`8a8d92ef1157f3c4c6fb260c5b4ef0ac478e715e`](https://github.com/webmcu-ai/on-device-vision-ai/tree/8a8d92ef1157f3c4c6fb260c5b4ef0ac478e715e) |
+| Tree at that commit | <https://github.com/webmcu-ai/on-device-vision-ai/tree/8a8d92ef1157f3c4c6fb260c5b4ef0ac478e715e>                                             |
 
 ```bash
 git clone https://github.com/webmcu-ai/on-device-vision-ai
@@ -58,7 +58,6 @@ Independent recovery URLs, most reliable first:
 - additional mirror:
   <https://github.com/webmcu-ai/on-device-vision-ai>
 
-
 Restore from the local archive:
 
 ```bash
@@ -76,4 +75,3 @@ echo "e15655073c260720189721035723ae4aef98b6b45a4f1c13f7bc120715a70d7c  main.pdf
 If every URL above is dead, try the Wayback Machine:
 
     https://web.archive.org/web/2/https://raw.githubusercontent.com/webmcu-ai/on-device-vision-ai/8a8d92ef1157f3c4c6fb260c5b4ef0ac478e715e/main.pdf
-

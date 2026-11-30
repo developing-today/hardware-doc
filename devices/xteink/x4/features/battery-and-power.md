@@ -3,15 +3,15 @@
 > ADC voltage sense, a MOSFET power latch, **and two board revisions that behave
 > differently**. 2026-09-04.
 
-| Item | Value |
-|---|---|
-| Battery sense | **ADC on GPIO0**, `batteryDividerMultiplier = 2.0` |
-| Fuel gauge | **NONE** (`NO_GAUGE`) — unlike the X3 (BQ27220) and X4 Pro (CW2017) |
-| Charge status pin | **none** (`batteryChargeStatus = PIN_UNASSIGNED`) |
-| Power latch | **GPIO13** — battery MOSFET gate |
-| Charging | **USB-C** |
-| Capacity | **unknown** — the X3 is 650 mAh by teardown; the X4 is unmeasured |
-| Charger IC | unidentified; the X3 uses a *"TP4056-class"* part per its Chinese teardown |
+| Item              | Value                                                                      |
+| ----------------- | -------------------------------------------------------------------------- |
+| Battery sense     | **ADC on GPIO0**, `batteryDividerMultiplier = 2.0`                         |
+| Fuel gauge        | **NONE** (`NO_GAUGE`) — unlike the X3 (BQ27220) and X4 Pro (CW2017)        |
+| Charge status pin | **none** (`batteryChargeStatus = PIN_UNASSIGNED`)                          |
+| Power latch       | **GPIO13** — battery MOSFET gate                                           |
+| Charging          | **USB-C**                                                                  |
+| Capacity          | **unknown** — the X3 is 650 mAh by teardown; the X4 is unmeasured          |
+| Charger IC        | unidentified; the X3 uses a _"TP4056-class"_ part per its Chinese teardown |
 
 **Battery percentage on the X4 is a voltage estimate through a divider**, with no
 coulomb counting and no charge-state signal. It will be less accurate than the X3's
@@ -29,10 +29,10 @@ Quoted in full because the consequence is severe:
 > units. Driving it LOW is the battery power-off."
 > — **[SDK]** `BoardConfig.h:868–874`
 
-| | Self-latching revision | Non-self-latching revision |
-|---|---|---|
-| Firmware never asserts GPIO13 | works | **device powers off when you release the button** |
-| Firmware asserts GPIO13 HIGH early | works (no-op) | works |
+|                                    | Self-latching revision | Non-self-latching revision                        |
+| ---------------------------------- | ---------------------- | ------------------------------------------------- |
+| Firmware never asserts GPIO13      | works                  | **device powers off when you release the button** |
+| Firmware asserts GPIO13 HIGH early | works (no-op)          | works                                             |
 
 The revisions are **not externally distinguishable** and no revision marking is
 known. **Always assert GPIO13 HIGH in early boot.** It costs nothing on the

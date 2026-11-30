@@ -5,7 +5,7 @@
 
 The Tanmatsu documentation carries its own warning, which is worth taking at face value:
 
-> *"Note: information on this page is actively being worked on and might contain accidental errors and inaccuracies."*
+> _"Note: information on this page is actively being worked on and might contain accidental errors and inaccuracies."_
 > — `hardware/specifications/index.md`
 
 It does contain at least one. This page records what I found.
@@ -16,15 +16,15 @@ It does contain at least one. This page records what I found.
 
 **The two main documentation pages contradict each other**, in the same repository, at the same commit (`bd3ded51`):
 
-| Source | Claim |
-|---|---|
-| `src/index.md` (Introduction → Features) | *"its **360MHz** dual-core processor and 32MB of built-in PSRAM"* |
-| `src/index.md` (Summary of hardware features) | *"ESP32-P4 dual-core **360MHz** RISC-V microcontroller"* |
-| `src/hardware/specifications/index.md` | *"CPU: 32-bit RISC-V dual core microprocessor, up to **400 MHz**"* |
+| Source                                        | Claim                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------ |
+| `src/index.md` (Introduction → Features)      | _"its **360MHz** dual-core processor and 32MB of built-in PSRAM"_  |
+| `src/index.md` (Summary of hardware features) | _"ESP32-P4 dual-core **360MHz** RISC-V microcontroller"_           |
+| `src/hardware/specifications/index.md`        | _"CPU: 32-bit RISC-V dual core microprocessor, up to **400 MHz**"_ |
 
 Espressif's own public material for the ESP32-P4 has cited **400 MHz** as the maximum core frequency. The most likely reading is that **400 MHz is the silicon maximum and 360 MHz is the frequency Tanmatsu actually runs at** (or an earlier figure from pre-release silicon that was never updated on the marketing page) — but **no source states this**, and the difference is 11 %.
 
-**Update 2026-08-24:** [badge.team's Konsool documentation](https://badge.team/docs/badges/konsool/) states **400 MHz** consistently (*"dual core 400MHz Risc-V ESP32-P4 CPU"*, *"dual-core RISC-V CPU running up to 400 MHz"*). Two of three vendor sources now say 400 MHz.
+**Update 2026-08-24:** [badge.team's Konsool documentation](https://badge.team/docs/badges/konsool/) states **400 MHz** consistently (_"dual core 400MHz Risc-V ESP32-P4 CPU"_, _"dual-core RISC-V CPU running up to 400 MHz"_). Two of three vendor sources now say 400 MHz.
 
 **Status: probably 400 MHz; Tanmatsu's front page is likely stale.** Still not definitive — read it back at runtime if it matters.
 
@@ -34,14 +34,14 @@ Espressif's own public material for the ESP32-P4 has cited **400 MHz** as the ma
 
 The vendor states flatly:
 
-> *"The datasheet for this chip is not yet publicly available"*
+> _"The datasheet for this chip is not yet publicly available"_
 
 This is the single biggest information gap for the device. Consequences:
 
 - Electrical limits, GPIO drive strengths, IO matrix restrictions and peripheral errata for the **ESP32-P4NRW32** must be inferred from ESP-IDF source, Espressif's dev-kit material, or the P4 documentation that has since been published.
 - Anyone designing an add-on board is working without the application processor's absolute-maximum ratings.
 
-**Status: partially resolved by time.** Espressif has since published ESP32-P4 documentation — see the [ESP32-P4 component record](../../../components/espressif/esp32-p4/README.md) in this tree, which holds the datasheet, TRM, errata and hardware design guidelines. The *Tanmatsu* documentation has not been updated to reference them.
+**Status: partially resolved by time.** Espressif has since published ESP32-P4 documentation — see the [ESP32-P4 component record](../../../components/espressif/esp32-p4/README.md) in this tree, which holds the datasheet, TRM, errata and hardware design guidelines. The _Tanmatsu_ documentation has not been updated to reference them.
 
 ---
 
@@ -49,7 +49,7 @@ This is the single biggest information gap for the device. Consequences:
 
 Three build targets exist and are treated as near-identical in software: `tanmatsu`, `konsool`, `why2025`. The app repository says only:
 
-> *"Since Tanmatsu and Konsool are essentially the same device we recommend always adding both to apps that have been developed for one of these boards."*
+> _"Since Tanmatsu and Konsool are essentially the same device we recommend always adding both to apps that have been developed for one of these boards."_
 
 **What is not documented anywhere I retrieved:**
 
@@ -72,13 +72,13 @@ Full analysis: [`konsool-and-family.md`](konsool-and-family.md).
 
 ## 4. Hardware repo is months behind the software
 
-| Repo | Last commit |
-|---|---|
-| `tanmatsu-launcher` | 2026-08-23 |
-| `app-repository` | 2026-08-22 |
-| `tanmatsu-documentation` | 2026-08-01 |
-| `tanmatsu-mechanical` | 2026-07-03 |
-| **`tanmatsu-hardware`** | **2026-02-25** |
+| Repo                     | Last commit    |
+| ------------------------ | -------------- |
+| `tanmatsu-launcher`      | 2026-08-23     |
+| `app-repository`         | 2026-08-22     |
+| `tanmatsu-documentation` | 2026-08-01     |
+| `tanmatsu-mechanical`    | 2026-07-03     |
+| **`tanmatsu-hardware`**  | **2026-02-25** |
 
 The hardware design has not been touched in ~6 months while software ships weekly. That is normal for a product that has entered production — but it also means **the published KiCad may not match late production units**. No board revision number, PCB revision marking, or change log is published in the hardware repository, so there is no way to tell from the files which revision they represent.
 
@@ -88,21 +88,21 @@ The hardware design has not been touched in ~6 months while software ships weekl
 
 ## 5. Camera support is much narrower than the connector implies
 
-The camera connector is *"pinout-compatible with the camera connector on the Raspberry Pi Zero and 5"*, but:
+The camera connector is _"pinout-compatible with the camera connector on the Raspberry Pi Zero and 5"_, but:
 
-> *"software support is limited to a subset of Raspberry Pi compatible camera module sensor chips such as OV5647"*
+> _"software support is limited to a subset of Raspberry Pi compatible camera module sensor chips such as OV5647"_
 
 **RESOLVED 2026-08-24** — but not by Nicolai Electronics. [badge.team publishes the list](https://badge.team/docs/badges/konsool/compatibility/camera/):
 
-| Sensor | Max resolution | Output formats |
-|---|---|---|
-| GC2145 | 1600 × 1200 | RGB565, YCbCr422, 8-bit raw RGB |
-| OV2710 | 1920 × 1080 | raw RGB |
-| OV5645 | 2592 × 1944 | 8/10-bit raw RGB, RGB565, YUV/YCbCr422, YUV420 |
-| OV5647 | 2592 × 1944 | 8/10-bit raw RGB |
-| SC035HGS | 640 × 480 | raw mono, raw RGB |
-| SC202CS (SC2356) | 1600 × 1200 | 8/10-bit raw RGB |
-| SC2336 | 1920 × 1080 | 8/10-bit raw RGB |
+| Sensor           | Max resolution | Output formats                                 |
+| ---------------- | -------------- | ---------------------------------------------- |
+| GC2145           | 1600 × 1200    | RGB565, YCbCr422, 8-bit raw RGB                |
+| OV2710           | 1920 × 1080    | raw RGB                                        |
+| OV5645           | 2592 × 1944    | 8/10-bit raw RGB, RGB565, YUV/YCbCr422, YUV420 |
+| OV5647           | 2592 × 1944    | 8/10-bit raw RGB                               |
+| SC035HGS         | 640 × 480      | raw mono, raw RGB                              |
+| SC202CS (SC2356) | 1600 × 1200    | 8/10-bit raw RGB                               |
+| SC2336           | 1920 × 1080    | 8/10-bit raw RGB                               |
 
 Applications use Espressif's `esp_cam_sensor` driver. Note **IMX219 and IMX477 are absent** — the most common Raspberry Pi cameras will fit and not work.
 
@@ -112,7 +112,7 @@ Applications use Espressif's `esp_cam_sensor` driver. Note **IMX219 and IMX477 a
 
 ## 6. Display cannot use its full colour depth
 
-> *"display supports 16M colors (24-bit / RGB888) but current software can not make use of this mode"*
+> _"display supports 16M colors (24-bit / RGB888) but current software can not make use of this mode"_
 
 A software limitation, acknowledged, with no stated timeline. Anyone planning image-heavy applications should assume **RGB565** for now.
 
@@ -124,7 +124,7 @@ A software limitation, acknowledged, with no stated timeline. Anyone planning im
 
 The internal add-on port documentation asks designers to fit an EEPROM at 0x50, then says:
 
-> *"The format for the content of this EEPROM has yet to be determined, currently the launcher firmware has no support for identifying add-ons. The format will most likely be based on the format described [in the Badge.team SAO binary descriptor standard]."*
+> _"The format for the content of this EEPROM has yet to be determined, currently the launcher firmware has no support for identifying add-ons. The format will most likely be based on the format described [in the Badge.team SAO binary descriptor standard]."_
 
 So the identification mechanism is **specified as a socket but not as a protocol**. If you are building an add-on now, you can fit the EEPROM but cannot write meaningful contents.
 
@@ -136,7 +136,7 @@ So the identification mechanism is **specified as a socket but not as a protocol
 
 The specifications page says:
 
-> *"The firmware for this chip will be made available under terms of the MIT license after the product starts shipping to customers."*
+> _"The firmware for this chip will be made available under terms of the MIT license after the product starts shipping to customers."_
 
 As of this snapshot the [`tanmatsu-coprocessor-firmware`](https://github.com/Nicolai-Electronics/tanmatsu-coprocessor-firmware) repository **exists and does carry an MIT `LICENSE` file** (commit `57ff2505`, 2026-06-17). So the promise appears to have been kept and the specifications page is simply stale in its phrasing.
 
@@ -148,12 +148,12 @@ As of this snapshot the [`tanmatsu-coprocessor-firmware`](https://github.com/Nic
 
 Four repositories have **no `LICENSE` file**:
 
-| Repo | Consequence |
-|---|---|
-| `tanmatsu-documentation` | Documentation text is under no stated licence — quoting is fine, wholesale reproduction is legally unclear |
-| `tanmatsu-template` | **The template app you are told to base your project on has no licence.** This is the most consequential of the four |
-| `app-repository` | The index itself; individual apps do declare licences |
-| `esp32-component-tanmatsu-coprocessor` | The driver component you would link into your firmware |
+| Repo                                   | Consequence                                                                                                          |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `tanmatsu-documentation`               | Documentation text is under no stated licence — quoting is fine, wholesale reproduction is legally unclear           |
+| `tanmatsu-template`                    | **The template app you are told to base your project on has no licence.** This is the most consequential of the four |
+| `app-repository`                       | The index itself; individual apps do declare licences                                                                |
+| `esp32-component-tanmatsu-coprocessor` | The driver component you would link into your firmware                                                               |
 
 The hardware and most firmware repos are properly licensed (CERN-OHL-P / MIT / Apache-2.0), so this looks like oversight rather than intent — but as written, the starting template for every Tanmatsu app grants no rights.
 
@@ -165,7 +165,7 @@ The hardware and most firmware repos are properly licensed (CERN-OHL-P / MIT / A
 
 Not a conflict, but easy to miss when forking:
 
-> *"All organization names, logos, trademarks and artwork including but not limited to the Nicolai Electronics and Tanmatsu branding are all rights reserved for their respective owners and may not be reproduced on derivative works."*
+> _"All organization names, logos, trademarks and artwork including but not limited to the Nicolai Electronics and Tanmatsu branding are all rights reserved for their respective owners and may not be reproduced on derivative works."_
 
 The **electronics** are CERN-OHL-P. The **silkscreen art and names are not.** Strip branding before fabricating a derivative.
 
@@ -173,16 +173,16 @@ The **electronics** are CERN-OHL-P. The **silkscreen art and names are not.** St
 
 ## 11. Smaller open questions
 
-| Question | Known | Would be resolved by |
-|---|---|---|
-| Actual battery life in realistic use | 2500 mAh cell; standby claim of ">10 years if never turned on" (theoretical, vendor's own hedge) | Measurement |
-| Real Wi-Fi throughput via esp-hosted over the C6 | Nothing published | Benchmark |
-| LoRa range in practice | E22-900M22S is 22 dBm | Field testing |
-| Which PCB revision ships today | Not marked in published files | Silkscreen photo of a production unit |
-| Price, availability, lead time | Not researched in this pass | Vendor webshop |
-| Whether the SCD4x sensor header is populated on any SKU | Documented as user-solderable, "not populated" | Photos of production units |
-| Total device current budget | 3.3 V rail limited to 1 A for add-ons; total system draw unpublished | Measurement |
-| Contents of `tanmatsu.zip` in `production/` | Present in the hardware repo (Gerbers, presumably) | Not opened in this pass |
+| Question                                                | Known                                                                                            | Would be resolved by                  |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------- |
+| Actual battery life in realistic use                    | 2500 mAh cell; standby claim of ">10 years if never turned on" (theoretical, vendor's own hedge) | Measurement                           |
+| Real Wi-Fi throughput via esp-hosted over the C6        | Nothing published                                                                                | Benchmark                             |
+| LoRa range in practice                                  | E22-900M22S is 22 dBm                                                                            | Field testing                         |
+| Which PCB revision ships today                          | Not marked in published files                                                                    | Silkscreen photo of a production unit |
+| Price, availability, lead time                          | Not researched in this pass                                                                      | Vendor webshop                        |
+| Whether the SCD4x sensor header is populated on any SKU | Documented as user-solderable, "not populated"                                                   | Photos of production units            |
+| Total device current budget                             | 3.3 V rail limited to 1 A for add-ons; total system draw unpublished                             | Measurement                           |
+| Contents of `tanmatsu.zip` in `production/`             | Present in the hardware repo (Gerbers, presumably)                                               | Not opened in this pass               |
 
 ---
 
@@ -201,7 +201,7 @@ Stated plainly so the boundary is clear:
 ## Related
 
 - [`README.md`](README.md) — device overview
-- [`pinouts-and-buses.md`](pinouts-and-buses.md) — what *is* established
+- [`pinouts-and-buses.md`](pinouts-and-buses.md) — what _is_ established
 - [`sources.md`](sources.md) — provenance and evidence boundary
 
 ---
@@ -211,18 +211,18 @@ Stated plainly so the boundary is clear:
 Discovered 2026-08-24. Within badge.team's own documentation, two pages disagree about which
 ESP32-P4 GPIO carries which `E`-numbered expansion pin:
 
-| Pin | [Back-expansion page](https://badge.team/docs/badges/konsool/hardware/pinout/connectors/back_expansion/) | [ESP32-P4 IC page](https://badge.team/docs/badges/konsool/hardware/pinout/ics/esp32p4/) |
-|---|---|---|
-| GPIO0 | `E1` | **`E2`** |
-| GPIO6 | `E2` | **`E1`** |
-| GPIO7 | `E7` | *"Interrupt from internal Add-On board"* |
-| GPIO35 | *(not listed)* | **`E1` / BOOT** |
-| GPIO49 | `E9` | **`E7`** |
-| GPIO50 | `E13` | **`E8`** |
-| GPIO51 | `E12` | **`E9`** |
-| GPIO52 | `E11` | **`E10`** |
-| GPIO53 | `E10` | **`E11`** |
-| GPIO54 | `E8` | **`E12`** |
+| Pin    | [Back-expansion page](https://badge.team/docs/badges/konsool/hardware/pinout/connectors/back_expansion/) | [ESP32-P4 IC page](https://badge.team/docs/badges/konsool/hardware/pinout/ics/esp32p4/) |
+| ------ | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| GPIO0  | `E1`                                                                                                     | **`E2`**                                                                                |
+| GPIO6  | `E2`                                                                                                     | **`E1`**                                                                                |
+| GPIO7  | `E7`                                                                                                     | _"Interrupt from internal Add-On board"_                                                |
+| GPIO35 | _(not listed)_                                                                                           | **`E1` / BOOT**                                                                         |
+| GPIO49 | `E9`                                                                                                     | **`E7`**                                                                                |
+| GPIO50 | `E13`                                                                                                    | **`E8`**                                                                                |
+| GPIO51 | `E12`                                                                                                    | **`E9`**                                                                                |
+| GPIO52 | `E11`                                                                                                    | **`E10`**                                                                               |
+| GPIO53 | `E10`                                                                                                    | **`E11`**                                                                               |
+| GPIO54 | `E8`                                                                                                     | **`E12`**                                                                               |
 
 **Which to trust:** the **back-expansion page**. It agrees exactly with Nicolai Electronics'
 independent internal-add-on-port documentation (`E0`=36, `E1`=0, `E2`=6, `E3`=46 … `E13`=50), so two
@@ -255,7 +255,7 @@ elsewhere, so do not discard it — just ignore its `E` numbering. See
 >
 > Read from `tanmantsu-zero.kicad_pcb` with `tools/kicad_pcb_nets.py`; `executed-success`.
 >
-> The **wiring is still right** — konsool-zero's "`E10`" is physically pin 23 — but the *name* is
+> The **wiring is still right** — konsool-zero's "`E10`" is physically pin 23 — but the _name_ is
 > not portable across the connector. Firmware written from konsool-zero's schematic that resolves
 > `E10` through Tanmatsu documentation targets **GPIO53** when the IR transmitter is on **GPIO52**.
 >
@@ -292,35 +292,34 @@ Consistent with the already-documented sharing of the camera enable with the rad
 
 ## 17. Resolved since first draft
 
-| Item | Resolution |
-|---|---|
-| What is Konsool? | **Resolved** — open design vs. pre-assembled product. See [`konsool-and-family.md`](konsool-and-family.md) |
-| Supported camera sensors | **Resolved** — 7 sensors listed by badge.team (§5) |
-| Is there a `volume_down` key? | **Resolved** — it is a discrete button on ESP32-P4 GPIO35, not a matrix key |
-| Which PCB revision ships? | **Partially** — revisions 1/2/3 exist; readable via `Settings > Device information`. Rev 1→2 changes still unknown |
-| Is the Tanmatsu keyboard Solder Party's? | **Strengthened** — badge.team call it a *"QWERTY dome keyboard by Arturo"* (arturo182 = Solder Party) |
-| ESP32-P4 clock | **Probably 400 MHz** (§1) |
-
+| Item                                     | Resolution                                                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| What is Konsool?                         | **Resolved** — open design vs. pre-assembled product. See [`konsool-and-family.md`](konsool-and-family.md)         |
+| Supported camera sensors                 | **Resolved** — 7 sensors listed by badge.team (§5)                                                                 |
+| Is there a `volume_down` key?            | **Resolved** — it is a discrete button on ESP32-P4 GPIO35, not a matrix key                                        |
+| Which PCB revision ships?                | **Partially** — revisions 1/2/3 exist; readable via `Settings > Device information`. Rev 1→2 changes still unknown |
+| Is the Tanmatsu keyboard Solder Party's? | **Strengthened** — badge.team call it a _"QWERTY dome keyboard by Arturo"_ (arturo182 = Solder Party)              |
+| ESP32-P4 clock                           | **Probably 400 MHz** (§1)                                                                                          |
 
 ## 18. NEW — `E8` and `E10` are documented as free GPIO but carry the ESP32-C6 UART
 
 **Found 2026-08-24 by parsing the fabrication netlist. Both vendors are wrong about this.**
 
-Nicolai Electronics and badge.team both list these expansion pins as usable *"without limitations"*:
+Nicolai Electronics and badge.team both list these expansion pins as usable _"without limitations"_:
 
 > `E0, E1, E7, E8, E9, E10, E11, E12 and E13`
 
 The netlist shows otherwise:
 
-| Net | Members | Reality |
-|---|---|---|
-| `E8` | `J7.19`, `U7.98` (GPIO54), **`R4` 2.2 kΩ → `/RADIO/TX` → `U20.25`** | ESP32-C6 **UART TX** |
-| `E10` | `J7.21`, `U7.97` (GPIO53), **`U20.24`** | ESP32-C6 **UART RX** |
-| `E0` | `J7.11`, `U7.68` (GPIO36), **`R5` 4.7 kΩ → +3.3 V** | undocumented **pull-up** |
+| Net   | Members                                                             | Reality                  |
+| ----- | ------------------------------------------------------------------- | ------------------------ |
+| `E8`  | `J7.19`, `U7.98` (GPIO54), **`R4` 2.2 kΩ → `/RADIO/TX` → `U20.25`** | ESP32-C6 **UART TX**     |
+| `E10` | `J7.21`, `U7.97` (GPIO53), **`U20.24`**                             | ESP32-C6 **UART RX**     |
+| `E0`  | `J7.11`, `U7.68` (GPIO36), **`R5` 4.7 kΩ → +3.3 V**                 | undocumented **pull-up** |
 
 badge.team's own [ESP32-C6 pinout page](https://badge.team/docs/badges/konsool/hardware/pinout/ics/esp32c6/)
-independently lists C6 pin 24 = `RXD0` *"UART to P4 Receive"* and pin 25 = `TXD0` *"UART to P4
-Transmit"* — so both halves are documented, they were simply never reconciled with the
+independently lists C6 pin 24 = `RXD0` _"UART to P4 Receive"_ and pin 25 = `TXD0` _"UART to P4
+Transmit"_ — so both halves are documented, they were simply never reconciled with the
 "no limitations" list.
 
 **Consequence:** an add-on board driving `E8` or `E10` will corrupt the ESP32-C6 serial console, and
@@ -352,7 +351,7 @@ after the application processor, which invites the wrong inference.
 
 - LoRa application code runs on the **ESP32-C6**, not the P4 — which explains why
   [`tanmatsu-meshtastic-radio`](https://github.com/Nicolai-Electronics/tanmatsu-meshtastic-radio)
-  is a fork of Meshtastic that *"requires manual recovery"*: it must replace the C6's radio firmware.
+  is a fork of Meshtastic that _"requires manual recovery"_: it must replace the C6's radio firmware.
 - Anything the P4 wants from LoRa must cross the SDIO/`esp-hosted` link.
 - Reflashing the C6 radio firmware puts LoRa out of action too, not just Wi-Fi/BLE.
 
@@ -363,7 +362,7 @@ after the application processor, which invites the wrong inference.
 `U21` = **`IR968-8P(X1-X4)XBY`**, a through-hole infrared LED (BOM, LCSC `C17179483`), driven from
 **ESP32-C6 `IO15`** (module pin 23, net `IR_LED`) through `R64` = 52.3 Ω.
 
-It appears in badge.team's ESP32-C6 pin table as *"Infrared LED Control"* and in the BOM, but **no
+It appears in badge.team's ESP32-C6 pin table as _"Infrared LED Control"_ and in the BOM, but **no
 feature list, specification page or marketing description mentions infrared at all**. No app in the
 57-app repository uses it.
 
@@ -386,7 +385,6 @@ From the fabrication netlist, absent from all documentation:
 
 **Status: open**, observational.
 
-
 ## 22. NEW — `frontpanel.step` is exported at the wrong board thickness
 
 > Both STEP models were **archived 2026-09-20**; the findings below were mined first.
@@ -396,7 +394,7 @@ From the fabrication netlist, absent from all documentation:
 The front-panel STEP model measures **1.63 mm** thick (`tools/step_bbox.py`), but the repository's own
 README instructs fabrication at **0.8 mm**:
 
-> *"When manufacturing these boards select **0.8mm** board thickness, ENIG surface finish and Remove Mark."*
+> _"When manufacturing these boards select **0.8mm** board thickness, ENIG surface finish and Remove Mark."_
 
 1.63 mm is KiCad's **default** board thickness, so the model was almost certainly exported without
 setting the intended value. Anyone using `frontpanel.step` for case fitment will model a panel
@@ -426,22 +424,21 @@ and is flagged as such wherever it appears.
 
 ## 25. Spare-part listing does not say whether the dome sheet is included
 
-The webshop lists *"Keyboard for Tanmatsu"* at **€4.96**. The KeebDeck keypad **requires** its adhesive
+The webshop lists _"Keyboard for Tanmatsu"_ at **€4.96**. The KeebDeck keypad **requires** its adhesive
 metal dome sheet to function at all ([`keyboard.md`](keyboard.md)), and the vendor previously promised
-*"the keyboard **and corresponding metal dome sheet**"* as spare parts. The listing does not state
+_"the keyboard **and corresponding metal dome sheet**"_ as spare parts. The listing does not state
 whether the sheet is included.
 
 **Status: open** — ask before ordering.
 
-
 ## 26. NEW — published ESP-IDF and AppFS versions are stale
 
-| Source | Claim | Reality (launcher `20022fce`) |
-|---|---|---|
-| Vendor docs / [`development.md`](development.md) | ESP-IDF **5.3+** | **`idf: ">=6.0.2"`** |
-| Vendor docs | `badgeteam/appfs^1.0.0` | **`badgeteam/appfs =2.1.0`** |
+| Source                                           | Claim                   | Reality (launcher `20022fce`) |
+| ------------------------------------------------ | ----------------------- | ----------------------------- |
+| Vendor docs / [`development.md`](development.md) | ESP-IDF **5.3+**        | **`idf: ">=6.0.2"`**          |
+| Vendor docs                                      | `badgeteam/appfs^1.0.0` | **`badgeteam/appfs =2.1.0`**  |
 
-Commit `db589fd` is literally *"Build with ESP-IDF v6.0.2"*. Following the published setup guide will
+Commit `db589fd` is literally _"Build with ESP-IDF v6.0.2"_. Following the published setup guide will
 not build the current launcher. Flagged inline in [`development.md`](development.md).
 
 **Status: open** (documentation lag, not a contradiction in the hardware).
@@ -450,9 +447,9 @@ not build the current launcher. Flagged inline in [`development.md`](development
 
 The vendor flash-layout page versus the actual `partition_tables/esp32p4-16mb.csv`:
 
-| Region | Docs say | Actually |
-|---|---|---|
-| `0x9000`–`0x18FFF` | *"Unused"* | **`coredump`, 64 KB** |
+| Region              | Docs say        | Actually                             |
+| ------------------- | --------------- | ------------------------------------ |
+| `0x9000`–`0x18FFF`  | _"Unused"_      | **`coredump`, 64 KB**                |
 | `0x1D000`–`0x1FFFF` | OTA data, 12 KB | **`otadata` 8 KB + `phy_init` 4 KB** |
 
 Neither is dangerous — the offsets that matter for flashing are unchanged — but "unused" is wrong,
@@ -481,8 +478,8 @@ in front of FAT storage, with **LRU eviction** (`app_mgmt_appfs_evict_lru`), pro
 (`ensure_in_appfs`), demotion (`copy_appfs_to_install_dir`) and four locations
 (`/int/apps`, `/sd/apps`, `/int/plugins`, `/sd/plugins`).
 
-Practical effect: the 8 MB AppFS partition bounds how many apps can be *resident*, not how many can be
-*installed*. Total capacity is AppFS + 3.9 MB internal FAT + SD card.
+Practical effect: the 8 MB AppFS partition bounds how many apps can be _resident_, not how many can be
+_installed_. Total capacity is AppFS + 3.9 MB internal FAT + SD card.
 
 **Status: resolved here**, undocumented upstream.
 
@@ -506,10 +503,9 @@ Upgrading one processor's firmware without the other will produce a mismatch war
 
 **Status: observational.**
 
-
 ## 32. NEW — an undocumented plugin SDK, permission model and FUSE tool exist
 
-Investigating how plugins are *built* surfaced three further undocumented pieces:
+Investigating how plugins are _built_ surfaced three further undocumented pieces:
 
 **A plugin SDK** ships inside the launcher at `tools/plugin-sdk/` — `plugin-build.cmake`,
 `toolchain-plugin.cmake`, `plugin.ld`, `lib/libplugin_stubs.c` and a README. Plugins are **not** built
@@ -531,7 +527,6 @@ genuinely be sufficient — but the two documents disagree and neither was teste
 
 **Status: open.**
 
-
 ## 33. RESOLVED — `plugin.json` permissions are not enforced (and mostly not parsed)
 
 Traced in `plugin_manager.c`. The function `parse_plugin_metadata()` is commented:
@@ -543,7 +538,7 @@ Traced in `plugin_manager.c`. The function `parse_plugin_metadata()` is commente
 but parses **only `type`**. `permissions`, `api_version` and `autostart` are never read from
 `plugin.json`. **There is no permission enforcement in the launcher.**
 
-What *is* validated, all from inside the ELF: the `"TMSP"` magic (`0x544D5350`), `struct_size`
+What _is_ validated, all from inside the ELF: the `"TMSP"` magic (`0x544D5350`), `struct_size`
 (larger than the launcher's struct → rejected), and **API major version** from `get_info()`.
 
 So the loader defends against the wrong file and the wrong API version, not against a malicious
@@ -565,8 +560,8 @@ The launcher ships build configurations for **ESP32, ESP32-S3, ESP32-P4, ESP32-S
 AppFS partition tables exist for ESP32 (MCH2022), S3, S31 and P4 — plus an explicit
 `esp32s3-8mb-noappfs.csv` for boards without it.
 
-**MCH2022 and Kami are single-chip ESP32 devices**, so the dual-chip arrangement is a *Tanmatsu
-hardware* consequence of the ESP32-P4 having no radio — not a software requirement.
+**MCH2022 and Kami are single-chip ESP32 devices**, so the dual-chip arrangement is a _Tanmatsu
+hardware_ consequence of the ESP32-P4 having no radio — not a software requirement.
 
 Genuinely P4-only: **plugins** (`badge-elf`/kbelf, `default n`), `rvswd` coprocessor flashing and the
 on-device `esptool`. Full breakdown in [`portability.md`](portability.md).
@@ -580,7 +575,6 @@ Extracted from `Tanmatsu_3D-printed.FCStd` by treating it as a ZIP and reading `
 
 True wall thickness and tolerances still require CAD — the XML gives features and extrusion depths,
 not resolved boolean geometry. See [`mechanical-and-case.md`](mechanical-and-case.md).
-
 
 ## 37. RESOLVED — AppFS has no permission model, in any version
 
@@ -598,11 +592,11 @@ Tanmatsu software stack.**
 
 `appfsBootSelect(fd, arg)` writes a magic-tagged record (`0x2af7de4a994f7236`) into **RTC retained
 memory**; the patched bootloader reads it on the next boot. If absent or invalid it boots normally —
-*"No AppFS app selected or failed to open app, starting launcher"*. If valid, it **substitutes the
+_"No AppFS app selected or failed to open app, starting launcher"_. If valid, it **substitutes the
 AppFS partition into OTA slot 0** and lets stock ESP-IDF boot code load the selected file through a
 flash-read wrapper.
 
-The selection is **one-shot**: `bootsel->valid = false` is written *before* the app is loaded, so a
+The selection is **one-shot**: `bootsel->valid = false` is written _before_ the app is loaded, so a
 crashing app cannot trap the device and a plain reboot always returns to the launcher.
 
 **The launcher is not "included" in AppFS.** It is ordinary firmware in `ota_0` and is the default
@@ -613,7 +607,7 @@ boot target; AppFS is a separate partition the bootloader is redirected into. Fu
 
 The component declares **ten targets** — `esp32, esp32s3, esp32c6, esp32p4, esp32c5, esp32c3,
 esp32c61, esp32h2, esp32s31, esp32c2` — against documentation claiming only ESP32/C6/P4 with
-*"other ESP32 variants are not supported yet"*. **Stale documentation**, not a conflict.
+_"other ESP32 variants are not supported yet"_. **Stale documentation**, not a conflict.
 
 ---
 
@@ -636,7 +630,7 @@ not by detection. See [BQ25895](../../../components/texas-instruments/bq25895/RE
 
 ### 40.3 Charge-current ceiling is ~1.36 A, not the 1.5 A the vendor header claims
 
-[SCH][DOC] `ILIM` = 261 Ω. 1.5 A assumes the *maximum* K_ILIM; typical is ≈1.36 A and worst case
+[SCH][DOC] `ILIM` = 261 Ω. 1.5 A assumes the _maximum_ K_ILIM; typical is ≈1.36 A and worst case
 ≈1.23 A.
 
 ### 40.4 BMI270 interrupts reach no processor — the IMU must be polled

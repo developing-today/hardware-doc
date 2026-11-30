@@ -5,10 +5,10 @@
 
 ## Two USB ports, three roles
 
-| Port | Speed | Role | Behind it |
-|---|---|---|---|
-| **Type-A** | USB 2.0 **High Speed** | **OTG** — host or device | ESP32-P4 native USB PHY |
-| **Type-C** | USB 2.0 **Full Speed** | Power, flashing, debug | **CH343P** USB-UART bridge |
+| Port       | Speed                  | Role                     | Behind it                  |
+| ---------- | ---------------------- | ------------------------ | -------------------------- |
+| **Type-A** | USB 2.0 **High Speed** | **OTG** — host or device | ESP32-P4 native USB PHY    |
+| **Type-C** | USB 2.0 **Full Speed** | Power, flashing, debug   | **CH343P** USB-UART bridge |
 
 The Type-A port is the interesting one: a genuine HS OTG interface on the P4's own PHY. The Type-C
 is the everyday port — power in, firmware out.
@@ -28,8 +28,8 @@ dependencies:
 ```
 
 **Those pins are exact and deliberate.** Waveshare state that `0.17.0~2` is the precise TinyUSB
-release `usb_device_uac 1.2.0` permits, and that keeping both exact *"prevents a future TinyUSB
-upload from silently changing USB descriptors or P4 PHY behavior."* Do not float them.
+release `usb_device_uac 1.2.0` permits, and that keeping both exact _"prevents a future TinyUSB
+upload from silently changing USB descriptors or P4 PHY behavior."_ Do not float them.
 
 The UAC component is gated behind the CMake option `USB_DEVICE_UAC_COMPONENT`. Normal builds leave
 it on; the CI vendor-only path disables both it and `CONFIG_UAC_AUDIO_ENABLE`. A CMake option is
@@ -81,24 +81,24 @@ Flashing the ESP32-C6 radio uses **`J4`**, an SH1.0 4-pin UART header — `C6_U0
 
 ## Resource conflicts
 
-| Resource | Shared with | Note |
-|---|---|---|
-| Type-A HS OTG | — | Dedicated P4 USB PHY |
-| Type-C FS | CH343P | Power + serial |
+| Resource                               | Shared with           | Note                                                                                    |
+| -------------------------------------- | --------------------- | --------------------------------------------------------------------------------------- |
+| Type-A HS OTG                          | —                     | Dedicated P4 USB PHY                                                                    |
+| Type-C FS                              | CH343P                | Power + serial                                                                          |
 | `USB1P1_N/P` on header `J8` pins 15/16 | **The 40-pin header** | A USB pair is also brought out there — see [expansion-header.md](./expansion-header.md) |
-| PSRAM bandwidth | Display, camera | USB display streaming competes with the DSI path |
+| PSRAM bandwidth                        | Display, camera       | USB display streaming competes with the DSI path                                        |
 
-`12_usb_extend_screen` drives the display *from* USB, so it exercises USB and DSI together — the
+`12_usb_extend_screen` drives the display _from_ USB, so it exercises USB and DSI together — the
 one combination with an official example.
 
 ## Limits
 
-| Limit | Value | Kind |
-|---|---|---|
-| Type-A | USB 2.0 High Speed, OTG | Silicon + board |
-| Type-C | USB 2.0 Full Speed | Board |
-| Throughput | **Unknown — not measured** | — |
-| Host-mode current budget | **Unknown** | — |
+| Limit                    | Value                      | Kind            |
+| ------------------------ | -------------------------- | --------------- |
+| Type-A                   | USB 2.0 High Speed, OTG    | Silicon + board |
+| Type-C                   | USB 2.0 Full Speed         | Board           |
+| Throughput               | **Unknown — not measured** | —               |
+| Host-mode current budget | **Unknown**                | —               |
 
 ## Pitfalls
 

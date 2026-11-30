@@ -1,6 +1,6 @@
 # BME680 library Header and Source files<br>
 
-This directory contains the two files that define the [Bosch BME680](https://www.bosch-sensortec.com/bst/products/all_products/bme680) *Arduino* library.
+This directory contains the two files that define the [Bosch BME680](https://www.bosch-sensortec.com/bst/products/all_products/bme680) _Arduino_ library.
 
 The "Zanshin_BME680.h" is the library header file, and the program code is contained in the "Zanshin_BME680.cpp" file.
 

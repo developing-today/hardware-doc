@@ -28,11 +28,7 @@
         "buttons",
         "battery"
       ],
-      "dependencies": [
-        "lvgl 8.x",
-        "TouchLib",
-        "TFT_eSPI(ignored)"
-      ],
+      "dependencies": ["lvgl 8.x", "TouchLib", "TFT_eSPI(ignored)"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -52,12 +48,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "display"
-      ],
-      "dependencies": [
-        "TFT_eSPI + Setup206"
-      ],
+      "features": ["display"],
+      "dependencies": ["TFT_eSPI + Setup206"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -77,12 +69,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "display"
-      ],
-      "dependencies": [
-        "GFX Library for Arduino"
-      ],
+      "features": ["display"],
+      "dependencies": ["GFX Library for Arduino"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -102,13 +90,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "display",
-        "performance"
-      ],
-      "dependencies": [
-        "GFX Library for Arduino"
-      ],
+      "features": ["display", "performance"],
+      "dependencies": ["GFX Library for Arduino"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -128,13 +111,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "adc",
-        "battery"
-      ],
-      "dependencies": [
-        "-"
-      ],
+      "features": ["adc", "battery"],
+      "dependencies": ["-"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -154,14 +132,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "touch",
-        "display",
-        "i2c"
-      ],
-      "dependencies": [
-        "TouchLib"
-      ],
+      "features": ["touch", "display", "i2c"],
+      "dependencies": ["TouchLib"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -181,13 +153,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "touch",
-        "display"
-      ],
-      "dependencies": [
-        "TouchLib"
-      ],
+      "features": ["touch", "display"],
+      "dependencies": ["TouchLib"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -207,12 +174,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "i2c"
-      ],
-      "dependencies": [
-        "-"
-      ],
+      "features": ["i2c"],
+      "dependencies": ["-"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -232,14 +195,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "deep-sleep",
-        "buttons",
-        "display"
-      ],
-      "dependencies": [
-        "-"
-      ],
+      "features": ["deep-sleep", "buttons", "display"],
+      "dependencies": ["-"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -259,14 +216,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "display",
-        "lvgl",
-        "psram"
-      ],
-      "dependencies": [
-        "lvgl 8.x"
-      ],
+      "features": ["display", "lvgl", "psram"],
+      "dependencies": ["lvgl 8.x"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -286,12 +237,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "microsd"
-      ],
-      "dependencies": [
-        "SD_MMC"
-      ],
+      "features": ["microsd"],
+      "dependencies": ["SD_MMC"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -311,13 +258,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "ota",
-        "wifi"
-      ],
-      "dependencies": [
-        "ArduinoOTA"
-      ],
+      "features": ["ota", "wifi"],
+      "dependencies": ["ArduinoOTA"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -337,13 +279,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "usb",
-        "uart"
-      ],
-      "dependencies": [
-        "-"
-      ],
+      "features": ["usb", "uart"],
+      "dependencies": ["-"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -363,14 +300,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "usb-otg",
-        "touch",
-        "display"
-      ],
-      "dependencies": [
-        "TinyUSB"
-      ],
+      "features": ["usb-otg", "touch", "display"],
+      "dependencies": ["TinyUSB"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -390,14 +321,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "display",
-        "audio",
-        "buttons"
-      ],
-      "dependencies": [
-        "arduino-nofrendo (vendored)"
-      ],
+      "features": ["display", "audio", "buttons"],
+      "dependencies": ["arduino-nofrendo (vendored)"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -417,13 +342,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "ulp",
-        "adc"
-      ],
-      "dependencies": [
-        "arduino-esp32 3.0.0-rc3"
-      ],
+      "features": ["ulp", "adc"],
+      "dependencies": ["arduino-esp32 3.0.0-rc3"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -443,12 +363,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "ulp"
-      ],
-      "dependencies": [
-        "arduino-esp32 3.0.0-rc3"
-      ],
+      "features": ["ulp"],
+      "dependencies": ["arduino-esp32 3.0.0-rc3"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -468,12 +384,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "i2c"
-      ],
-      "dependencies": [
-        "Adafruit_MPR121 (vendored)"
-      ],
+      "features": ["i2c"],
+      "dependencies": ["Adafruit_MPR121 (vendored)"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -493,12 +405,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "display"
-      ],
-      "dependencies": [
-        "TFT_eSPI"
-      ],
+      "features": ["display"],
+      "dependencies": ["TFT_eSPI"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -518,14 +426,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "display",
-        "wifi",
-        "ntp"
-      ],
-      "dependencies": [
-        "TFT_eSPI"
-      ],
+      "features": ["display", "wifi", "ntp"],
+      "dependencies": ["TFT_eSPI"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -545,12 +447,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "display"
-      ],
-      "dependencies": [
-        "TFT_eSPI"
-      ],
+      "features": ["display"],
+      "dependencies": ["TFT_eSPI"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -570,12 +468,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "display"
-      ],
-      "dependencies": [
-        "TFT_eSPI"
-      ],
+      "features": ["display"],
+      "dependencies": ["TFT_eSPI"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -595,14 +489,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "usb-otg",
-        "midi",
-        "display"
-      ],
-      "dependencies": [
-        "TinyUSB"
-      ],
+      "features": ["usb-otg", "midi", "display"],
+      "dependencies": ["TinyUSB"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -622,15 +510,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "usb-otg",
-        "midi",
-        "display"
-      ],
-      "dependencies": [
-        "ESP32_Host_MIDI",
-        "Gingoduino"
-      ],
+      "features": ["usb-otg", "midi", "display"],
+      "dependencies": ["ESP32_Host_MIDI", "Gingoduino"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -650,14 +531,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "ble",
-        "midi",
-        "display"
-      ],
-      "dependencies": [
-        "ESP32_Host_MIDI"
-      ],
+      "features": ["ble", "midi", "display"],
+      "dependencies": ["ESP32_Host_MIDI"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -677,14 +552,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "ble",
-        "midi",
-        "display"
-      ],
-      "dependencies": [
-        "ESP32_Host_MIDI"
-      ],
+      "features": ["ble", "midi", "display"],
+      "dependencies": ["ESP32_Host_MIDI"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -704,14 +573,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "usb-otg",
-        "ble",
-        "midi"
-      ],
-      "dependencies": [
-        "ESP32_Host_MIDI"
-      ],
+      "features": ["usb-otg", "ble", "midi"],
+      "dependencies": ["ESP32_Host_MIDI"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -731,13 +594,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "midi",
-        "display"
-      ],
-      "dependencies": [
-        "Gingoduino"
-      ],
+      "features": ["midi", "display"],
+      "dependencies": ["Gingoduino"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -757,13 +615,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "midi",
-        "display"
-      ],
-      "dependencies": [
-        "ESP32_Host_MIDI"
-      ],
+      "features": ["midi", "display"],
+      "dependencies": ["ESP32_Host_MIDI"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -783,14 +636,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "midi",
-        "audio",
-        "display"
-      ],
-      "dependencies": [
-        "Gingoduino"
-      ],
+      "features": ["midi", "audio", "display"],
+      "dependencies": ["Gingoduino"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -810,12 +657,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "midi"
-      ],
-      "dependencies": [
-        "ESP32_Host_MIDI"
-      ],
+      "features": ["midi"],
+      "dependencies": ["ESP32_Host_MIDI"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",
@@ -835,13 +678,8 @@
       "device": "LilyGO T-Display-S3",
       "hw_revision": "unversioned (schematic dated 2024-04-29)",
       "framework": "Arduino (arduino-esp32 2.0.14 / espressif32@6.5.0)",
-      "features": [
-        "i2s",
-        "wifi"
-      ],
-      "dependencies": [
-        "ESP32-audioI2S 3.0.6 (vendored)"
-      ],
+      "features": ["i2s", "wifi"],
+      "dependencies": ["ESP32-audioI2S 3.0.6 (vendored)"],
       "license": "MIT (repository)",
       "build_status": "not-built",
       "test_environment": "none \u2014 no hardware available 2026-09-07",

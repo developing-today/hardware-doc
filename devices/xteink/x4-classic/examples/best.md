@@ -1,7 +1,7 @@
 # Selected examples — Xteink X4 Classic
 
 **None of these was built or run by this repository.** Selection is by what each
-one *teaches*, from reading the source. Date **2026-09-11**.
+one _teaches_, from reading the source. Date **2026-09-11**.
 
 ## 1. Start here — `Free-Ink/freeink-sdk`, `[env:x4c]`
 
@@ -42,8 +42,8 @@ where the header adds commentary it is usually the commentary you wanted:
   updaters can reinstall, which matters enormously on a device with **no USB
   socket**.
 
-**Negative-example value:** its own `HARDWARE.md` states *"This board has been
-added without on-hardware testing."* Its X4 **Pro** chapter, which *was* tested,
+**Negative-example value:** its own `HARDWARE.md` states _"This board has been
+added without on-hardware testing."_ Its X4 **Pro** chapter, which _was_ tested,
 documents a real asynchronous-DMA bug and a touch-orientation correction. That
 contrast is the best available illustration of how much a blind port can still
 get wrong.
@@ -71,9 +71,9 @@ status is `unknown` and it is referenced here, not vendored.
 
 ## What no example covers
 
-| Gap | Why it matters |
-|---|---|
-| **QMI8658 / Shake-to-Flip** | The vendor's own headline feature. No example anywhere exercises the IMU on this board |
-| **NVS `screenType` recovery** | The board's worst failure mode — a full-chip erase makes the firmware unable to identify its own display — has no worked example and no documented repair |
-| **USB-MSC** | Enabled in the SDK, no socket on the enclosure, never demonstrated |
-| **Wi-Fi + panel refresh concurrently** | No PMIC, one cell, no measured brown-out margin |
+| Gap                                    | Why it matters                                                                                                                                            |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **QMI8658 / Shake-to-Flip**            | The vendor's own headline feature. No example anywhere exercises the IMU on this board                                                                    |
+| **NVS `screenType` recovery**          | The board's worst failure mode — a full-chip erase makes the firmware unable to identify its own display — has no worked example and no documented repair |
+| **USB-MSC**                            | Enabled in the SDK, no socket on the enclosure, never demonstrated                                                                                        |
+| **Wi-Fi + panel refresh concurrently** | No PMIC, one cell, no measured brown-out margin                                                                                                           |

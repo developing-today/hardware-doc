@@ -193,14 +193,14 @@ Default hostname is unique per device, for example `esp32mic-a1b2c3`.
 Use the same physical XIAO pin labels on every supported board. The underlying GPIO numbers differ
 by chip.
 
-| Mic signal | XIAO pin label | C3 GPIO | S3 GPIO | C5 GPIO | C6 GPIO | Code define |
-|---:|:--:|:--:|:--:|:--:|:--:|---|
-| **BCLK / SCK** | **D3** | 5 | 4 | 7 | 21 | `I2S_BCLK_PIN` |
-| **LRCLK / WS** | **D1** | 3 | 2 | 0 | 1 | `I2S_LRCLK_PIN` |
-| **SD / DOUT** | **D2** | 4 | 3 | 25 | 2 | `I2S_DOUT_PIN` |
-| **MCLK / SCKI** | **D7** | 20 | 44 | 12 | 17 | `I2S_MCLK_PIN` |
-| **VDD** | 3V3 | - | - | - | - | Power |
-| **GND** | GND | - | - | - | - | Ground |
+|      Mic signal | XIAO pin label | C3 GPIO | S3 GPIO | C5 GPIO | C6 GPIO | Code define     |
+| --------------: | :------------: | :-----: | :-----: | :-----: | :-----: | --------------- |
+|  **BCLK / SCK** |     **D3**     |    5    |    4    |    7    |   21    | `I2S_BCLK_PIN`  |
+|  **LRCLK / WS** |     **D1**     |    3    |    2    |    0    |    1    | `I2S_LRCLK_PIN` |
+|   **SD / DOUT** |     **D2**     |    4    |    3    |   25    |    2    | `I2S_DOUT_PIN`  |
+| **MCLK / SCKI** |     **D7**     |   20    |   44    |   12    |   17    | `I2S_MCLK_PIN`  |
+|         **VDD** |      3V3       |    -    |    -    |    -    |    -    | Power           |
+|         **GND** |      GND       |    -    |    -    |    -    |    -    | Ground          |
 
 The firmware configures I2S as master/RX, reads the left channel, then shifts/scales samples to
 16-bit PCM. If using INMP441, set `L/R` or `SEL` to the left channel, usually GND.
@@ -440,8 +440,8 @@ MQTT password is stored in device flash in plain text NVS.
 
 1. Open `esp32-birdnet-mic/esp32-birdnet-mic.ino`.
 2. Install an ESP32 Arduino core with support for the selected XIAO target.
-3. Select the matching board, for example *XIAO_ESP32C3*, *XIAO_ESP32S3*, *XIAO_ESP32C5*, or
-   *XIAO_ESP32C6*.
+3. Select the matching board, for example _XIAO_ESP32C3_, _XIAO_ESP32S3_, _XIAO_ESP32C5_, or
+   _XIAO_ESP32C6_.
 4. Compile and upload over USB.
 
 The sketch folder contains `build_opt.h`. Keep it next to the `.ino`; Arduino IDE uses it

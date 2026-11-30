@@ -137,16 +137,15 @@ Read visually, the rows are obvious.
 
 ### Results
 
-| Region | Crop (page 1) | Recovered |
-|---|---|---|
-| MicroSD | `556x334+1222+0` | D2=41, CD/D3=42, CMD=44, CLK=43, D0=39, D1=40, VDD switch=45 (AO3401) |
-| LCD/touch FPC `P1` | `460x300+700+980` | 32-pin map; CTP_RESET, CTP_INT, CTP_SCL/SDA, DSI lanes, panel RESET |
-| GPIO-to-net map | `230x120+620+1095` | GPIO27→RESET, GPIO33→BL_EN, GPIO23→TP_RST, GPIO26→LCD_BL_PWM, TP_INT→**TP2 test point** |
+| Region             | Crop (page 1)      | Recovered                                                                               |
+| ------------------ | ------------------ | --------------------------------------------------------------------------------------- |
+| MicroSD            | `556x334+1222+0`   | D2=41, CD/D3=42, CMD=44, CLK=43, D0=39, D1=40, VDD switch=45 (AO3401)                   |
+| LCD/touch FPC `P1` | `460x300+700+980`  | 32-pin map; CTP_RESET, CTP_INT, CTP_SCL/SDA, DSI lanes, panel RESET                     |
+| GPIO-to-net map    | `230x120+620+1095` | GPIO27→RESET, GPIO33→BL_EN, GPIO23→TP_RST, GPIO26→LCD_BL_PWM, TP_INT→**TP2 test point** |
 
 Cross-validation: GPIO27 (panel reset) and GPIO26 (backlight) match Waveshare's demo source
 exactly, and GPIO7/8 (I²C) match too. Two independent sources agreeing is what makes these rows
-**Confirmed** rather than merely *schematic*.
-
+**Confirmed** rather than merely _schematic_.
 
 ## Commercial-status probes — `executed-success`
 
@@ -180,8 +179,18 @@ EOF
 Output:
 
 ```json
-[{"sku":"31523","attributes":["3.4inch Round Touch Display (800 × 800 pixels)"],"unsaleable":false},
- {"sku":"31522","attributes":["4inch Round Touch Display (720 × 720 pixels)"],"unsaleable":false}]
+[
+  {
+    "sku": "31523",
+    "attributes": ["3.4inch Round Touch Display (800 × 800 pixels)"],
+    "unsaleable": false
+  },
+  {
+    "sku": "31522",
+    "attributes": ["4inch Round Touch Display (720 × 720 pixels)"],
+    "unsaleable": false
+  }
+]
 ```
 
 **Generalisable lesson:** on a storefront, check the listing's own **option/SKU data** before

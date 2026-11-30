@@ -4,26 +4,26 @@
 > **MIT licence** · 367★ · commit `e476d056` (2026-05-19) · snapshot **2026-08-24**
 > Preserved at [`artifacts/source-snapshots/zerowriter1/`](artifacts/source-snapshots/zerowriter1/)
 
-This is the predecessor to [ZeroWriter Ink](README.md) — a *build-it-yourself guide*, not a product. It is documented here because it explains the lineage, and because the display-driver work in it is directly ancestral to the Ink's headline feature.
+This is the predecessor to [ZeroWriter Ink](README.md) — a _build-it-yourself guide_, not a product. It is documented here because it explains the lineage, and because the display-driver work in it is directly ancestral to the Ink's headline feature.
 
 ## What it is
 
-| | |
-|---|---|
-| Compute | **Raspberry Pi Zero 2 W** ("Don't use an original Zero. The extra power is very useful.") |
-| Display | **Waveshare 4.2" e-Paper** |
-| Keyboard | Any USB keyboard; the reference build uses a **Vortex Core 40 %** |
-| OS | **Debian Bookworm Lite 32-bit** |
-| Language | Python, on top of Waveshare's example code |
-| Licence | **MIT** (project); Waveshare driver code remains Waveshare's |
-| Inspiration | Credited to [penkesu.computer](https://penkesu.computer/) |
+|             |                                                                                           |
+| ----------- | ----------------------------------------------------------------------------------------- |
+| Compute     | **Raspberry Pi Zero 2 W** ("Don't use an original Zero. The extra power is very useful.") |
+| Display     | **Waveshare 4.2" e-Paper**                                                                |
+| Keyboard    | Any USB keyboard; the reference build uses a **Vortex Core 40 %**                         |
+| OS          | **Debian Bookworm Lite 32-bit**                                                           |
+| Language    | Python, on top of Waveshare's example code                                                |
+| Licence     | **MIT** (project); Waveshare driver code remains Waveshare's                              |
+| Inspiration | Credited to [penkesu.computer](https://penkesu.computer/)                                 |
 
 ### Cost
 
-| Build | Parts | Total |
-|---|---|---|
-| **Minimum** | Pi Zero 2 W + SD ($15), Waveshare 4.2" ($30), any USB keyboard | **~$45 USD** |
-| **Full** | + Vortex Core 40 % ($90), M2/M2.5 hardware ($5), right-angle micro-USB ($10), 2×20 header ($8), micro-USB→USB ($5), printed STLs ($20), **Game Boy SP hinges** ($2), external battery | **~$200 USD** |
+| Build       | Parts                                                                                                                                                                                 | Total         |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| **Minimum** | Pi Zero 2 W + SD ($15), Waveshare 4.2" ($30), any USB keyboard                                                                                                                        | **~$45 USD**  |
+| **Full**    | + Vortex Core 40 % ($90), M2/M2.5 hardware ($5), right-angle micro-USB ($10), 2×20 header ($8), micro-USB→USB ($5), printed STLs ($20), **Game Boy SP hinges** ($2), external battery | **~$200 USD** |
 
 The Game Boy SP hinges are a nice detail — a clamshell built from salvageable console parts, and arguably the ancestor of the [Zerowriter Fold](../zerowriter-fold/README.md)'s folding enclosure.
 
@@ -37,11 +37,11 @@ These are the project's own warnings, and both will silently break a build.
 >
 > If it says **Rev2.1**, you'll want [`main_full`].
 
-| Panel marking | Branch | Notes |
-|---|---|---|
-| **Rev2.2 / V2 sticker** | `waveshare_2.2` | "likely to be the default branch going forward" |
-| **Rev2.1** | `main_full` | more features |
-| — | `main` | **discontinued**, kept only as a minimal codebase |
+| Panel marking           | Branch          | Notes                                             |
+| ----------------------- | --------------- | ------------------------------------------------- |
+| **Rev2.2 / V2 sticker** | `waveshare_2.2` | "likely to be the default branch going forward"   |
+| **Rev2.1**              | `main_full`     | more features                                     |
+| —                       | `main`          | **discontinued**, kept only as a minimal codebase |
 
 Only the **preserved snapshot's default branch** is captured here. If you are building this, check the branch against your panel.
 
@@ -59,7 +59,7 @@ The project's own description of how it drives the panel:
 >
 > `epd.init_Partial()` runs a **faster update using modified LUT** ([Ben Krasnow](https://hackaday.com/2017/10/31/ben-krasnow-hacks-e-paper-for-fastest-refresh-rate/)) — important to note **this only works with the 4.2" v1 waveshare display**
 
-This matters for understanding the Ink. The original ZeroWriter's responsiveness came from **hand-modified e-paper look-up tables**, a technique popularised by Ben Krasnow's 2017 Hackaday work. The same obsession — *"e-paper doesn't have to be slow"* — later produced the Ink's [200 ms → 100 ms optimisation](development-history.md#the-e-paper-latency-problem-and-how-it-was-solved) with bitbank2.
+This matters for understanding the Ink. The original ZeroWriter's responsiveness came from **hand-modified e-paper look-up tables**, a technique popularised by Ben Krasnow's 2017 Hackaday work. The same obsession — _"e-paper doesn't have to be slow"_ — later produced the Ink's [200 ms → 100 ms optimisation](development-history.md#the-e-paper-latency-problem-and-how-it-was-solved) with bitbank2.
 
 So the through-line across both generations is **e-paper latency engineering**, not the enclosure or the keyboard.
 
@@ -94,16 +94,16 @@ The application lives at `e-Paper/RaspberryPiJetsonNano/python/examples/main.py`
 
 ## Relationship to ZeroWriter Ink
 
-| | **ZeroWriter 1** | **ZeroWriter Ink** |
-|---|---|---|
-| Compute | Raspberry Pi Zero 2 W (Linux) | ESP32-WROVER (bare metal, Arduino) ×2 |
-| Display | Waveshare 4.2", SPI | Inkplate 5 Gen 2, 1280×720 parallel |
-| Keyboard | Any USB keyboard | Custom ESP32 matrix board |
-| Enclosure | Self-printed, Game Boy SP hinges | Injection-adjacent 3D print, professionally designed |
-| Boot | Linux boot time | Instant-on |
-| Licence | **MIT** | GPL-3.0 (hardware + keyboard fw); main app unpublished |
-| Form | DIY guide | Finished product |
-| Cost | $45–200 self-built | $285 |
+|           | **ZeroWriter 1**                 | **ZeroWriter Ink**                                     |
+| --------- | -------------------------------- | ------------------------------------------------------ |
+| Compute   | Raspberry Pi Zero 2 W (Linux)    | ESP32-WROVER (bare metal, Arduino) ×2                  |
+| Display   | Waveshare 4.2", SPI              | Inkplate 5 Gen 2, 1280×720 parallel                    |
+| Keyboard  | Any USB keyboard                 | Custom ESP32 matrix board                              |
+| Enclosure | Self-printed, Game Boy SP hinges | Injection-adjacent 3D print, professionally designed   |
+| Boot      | Linux boot time                  | Instant-on                                             |
+| Licence   | **MIT**                          | GPL-3.0 (hardware + keyboard fw); main app unpublished |
+| Form      | DIY guide                        | Finished product                                       |
+| Cost      | $45–200 self-built               | $285                                                   |
 
 They share a **name, a philosophy and an obsession with refresh latency** — but no code, no processor family and no display technology. Treat them as separate projects.
 

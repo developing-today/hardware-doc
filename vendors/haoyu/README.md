@@ -3,7 +3,7 @@
 > **⚠️ Name collision — read this first.** "Haoyu" in this repository refers to the **semiconductor
 > maker of the `HYM8563` real-time clock**, filed at
 > [`components/haoyu/hym8563/`](../../components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf). It is
-> **not** *HAOYU Electronics* (`hotmcu.com`), the Shenzhen board retailer, which is an unrelated
+> **not** _HAOYU Electronics_ (`hotmcu.com`), the Shenzhen board retailer, which is an unrelated
 > company with a confusingly similar name. See §8 for the disambiguation. If you are looking for the
 > retailer, go to the [marketplace comparison](../../guides/markets/vendor-comparison.md).
 
@@ -33,8 +33,8 @@ status — is **not established**. Do not assert them.
 
 ## 2. Product line — what we actually know
 
-| Part | What it is | Evidence |
-|---|---|---|
+| Part          | What it is                                                                                 | Evidence                        |
+| ------------- | ------------------------------------------------------------------------------------------ | ------------------------------- |
 | **`HYM8563`** | Real-time clock / calendar, I²C, with alarm, timer, clock output and low-voltage detection | **[DOC]** the datasheet we hold |
 
 That is the entire evidenced catalogue. **[INF]** The `HY` prefix presumably spans a wider range, but
@@ -81,13 +81,13 @@ plainly borrowed from the NXP part.
 
 ## 5. Documentation
 
-| Rank | Source | Status |
-|---|---|---|
-| 1 | **Our local copy** | ✅ [`components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf`](../../components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf) — **use this** |
-| 2 | **NXP `PCF8563` Rev. 11** | ✅ Also held locally, at [`components/nxp/pcf8563/artifacts/`](../../components/nxp/pcf8563/artifacts/pcf8563-datasheet-rev-11.pdf). Better written; verify differences |
-| 3 | Linux kernel | `drivers/rtc/rtc-pcf8563.c` — in-tree, and **has historically carried explicit HYM8563 support**. **[INF]**, worth checking |
-| 4 | LCSC mirror | The [MEMSensing pattern](../memsensing/README.md#5-documentation-where-it-actually-comes-from) |
-| 5 | `www.haoyu-ic.com` | ❌ **HTTP 404** (S3) |
+| Rank | Source                    | Status                                                                                                                                                                  |
+| ---- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | **Our local copy**        | ✅ [`components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf`](../../components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf) — **use this**                          |
+| 2    | **NXP `PCF8563` Rev. 11** | ✅ Also held locally, at [`components/nxp/pcf8563/artifacts/`](../../components/nxp/pcf8563/artifacts/pcf8563-datasheet-rev-11.pdf). Better written; verify differences |
+| 3    | Linux kernel              | `drivers/rtc/rtc-pcf8563.c` — in-tree, and **has historically carried explicit HYM8563 support**. **[INF]**, worth checking                                             |
+| 4    | LCSC mirror               | The [MEMSensing pattern](../memsensing/README.md#5-documentation-where-it-actually-comes-from)                                                                          |
+| 5    | `www.haoyu-ic.com`        | ❌ **HTTP 404** (S3)                                                                                                                                                    |
 
 **The lesson this vendor teaches:** the single most reliable Haoyu document in existence is the one
 already sitting in this repository. **That is precisely why the mirroring discipline exists** — see
@@ -122,8 +122,8 @@ scanning for literal-string operators** — a useful fallback when `pdftotext` i
 
 ## 8. Parts and devices we document
 
-| Part | Artifact | Bytes | Record |
-|---|---|---|---|
+| Part                           | Artifact                                                                                                                     | Bytes   | Record         |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------- | -------------- |
 | **HYM8563** (I²C RTC/calendar) | [`components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf`](../../components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf) | 467,968 | ❌ **missing** |
 
 **Provenance:** the PDF shipped inside `SensorLib/datasheet/` in the vendored
@@ -136,13 +136,13 @@ Writing the `components/haoyu/hym8563/README.md` record is **outstanding work**.
 
 ### Disambiguation: the other HAOYU
 
-| | This vendor | The other one |
-|---|---|---|
-| Name | Haoyu Microelectronics (**[INF]** — exact legal name unestablished) | **HAOYU Electronics Ltd.** |
-| What | Semiconductor maker — `HYM8563` RTC | Online **retailer** of dev boards and modules |
-| Where | Wuhan (`027` area code, **[DOC]**) | Shenzhen |
-| Site | `www.haoyu-ic.com` — **404** | `www.hotmcu.com` — **200**, *"HAOYU Electronics : Make Engineers Job Easier"* (S4) |
-| Covered in | **this guide** | [markets/vendor-comparison.md](../../guides/markets/vendor-comparison.md) |
+|            | This vendor                                                         | The other one                                                                      |
+| ---------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Name       | Haoyu Microelectronics (**[INF]** — exact legal name unestablished) | **HAOYU Electronics Ltd.**                                                         |
+| What       | Semiconductor maker — `HYM8563` RTC                                 | Online **retailer** of dev boards and modules                                      |
+| Where      | Wuhan (`027` area code, **[DOC]**)                                  | Shenzhen                                                                           |
+| Site       | `www.haoyu-ic.com` — **404**                                        | `www.hotmcu.com` — **200**, _"HAOYU Electronics : Make Engineers Job Easier"_ (S4) |
+| Covered in | **this guide**                                                      | [markets/vendor-comparison.md](../../guides/markets/vendor-comparison.md)          |
 
 There is **no evidence of any relationship between them**, and none should be inferred. They share a
 transliterated syllable, which is common.
@@ -151,13 +151,13 @@ transliterated syllable, which is common.
 
 ## 9. Sources
 
-| ID | Title | Class | URL / path | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | HYM8563 datasheet (local copy) | primary (redistributed) | [`components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf`](../../components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf) | 2026-08-23 | The part's specifications; `%PDF-1.4`, 467,968 bytes |
-| S2 | Embedded text of S1 | primary | — (extracted 2026-08-24 by zlib stream inflation) | 2026-08-24 | The vendor domain string `www.haoyu-ic.c` and `027-87…` (Wuhan) contact numbers |
-| S3 | **Negative probe** — vendor domain | probe | http://www.haoyu-ic.com/ | 2026-08-24 | **HTTP 404** (`<TITLE>Not Found</TITLE>`). HTTPS does not connect |
-| S4 | HAOYU Electronics storefront (**the other company**) | probe | https://www.hotmcu.com/ | 2026-08-24 | HTTP 200; used only for the §8 disambiguation |
-| S5 | Vendored-deps datasheet disposition | secondary (internal) | [vendored-deps/README.md](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/vendored-deps/README.md#datasheet-disposition) | 2026-08-23 | Provenance of S1 and the not-fitted-on-this-board caveat |
+| ID  | Title                                                | Class                   | URL / path                                                                                                                             | Retrieved  | Establishes                                                                     |
+| --- | ---------------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------- |
+| S1  | HYM8563 datasheet (local copy)                       | primary (redistributed) | [`components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf`](../../components/haoyu/hym8563/artifacts/hym8563-datasheet.pdf)           | 2026-08-23 | The part's specifications; `%PDF-1.4`, 467,968 bytes                            |
+| S2  | Embedded text of S1                                  | primary                 | — (extracted 2026-08-24 by zlib stream inflation)                                                                                      | 2026-08-24 | The vendor domain string `www.haoyu-ic.c` and `027-87…` (Wuhan) contact numbers |
+| S3  | **Negative probe** — vendor domain                   | probe                   | http://www.haoyu-ic.com/                                                                                                               | 2026-08-24 | **HTTP 404** (`<TITLE>Not Found</TITLE>`). HTTPS does not connect               |
+| S4  | HAOYU Electronics storefront (**the other company**) | probe                   | https://www.hotmcu.com/                                                                                                                | 2026-08-24 | HTTP 200; used only for the §8 disambiguation                                   |
+| S5  | Vendored-deps datasheet disposition                  | secondary (internal)    | [vendored-deps/README.md](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/vendored-deps/README.md#datasheet-disposition) | 2026-08-23 | Provenance of S1 and the not-fitted-on-this-board caveat                        |
 
 > **Evidence boundary.** S2 and S3 are the strongest claims here and were made **2026-08-24**. **The
 > datasheet's technical content has not been read** — extraction was limited to locating the vendor

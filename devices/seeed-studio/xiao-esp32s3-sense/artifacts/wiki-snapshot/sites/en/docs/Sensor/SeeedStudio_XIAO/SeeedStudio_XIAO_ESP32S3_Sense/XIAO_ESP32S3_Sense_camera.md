@@ -10,8 +10,8 @@ slug: /xiao_esp32s3_camera_usage
 last_update:
   date: 04/17/2023
   author: Citric
-createdAt: '2022-11-15'
-updatedAt: '2025-12-24'
+createdAt: "2022-11-15"
+updatedAt: "2025-12-24"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_camera_usage/
 ---
 
@@ -273,14 +273,15 @@ bool fmt2jpg_cb(uint8_t *src, size_t src_len, uint16_t width, uint16_t height, p
 ```
 
 - **Input Parameters**:
-  - **src**:       Source buffer in RGB565, RGB888, YUYV or GRAYSCALE format
-  - **src_len**:   Length in bytes of the source buffer
-  - **width**:     Width in pixels of the source image
-  - **height**:    Height in pixels of the source image
-  - **format**:    Format of the source image
-  - **quality**:   JPEG quality of the resulting image
-  - **cp**:        Callback to be called to write the bytes of the output JPEG
-  - **arg**:       Pointer to be passed to the callback
+
+  - **src**: Source buffer in RGB565, RGB888, YUYV or GRAYSCALE format
+  - **src_len**: Length in bytes of the source buffer
+  - **width**: Width in pixels of the source image
+  - **height**: Height in pixels of the source image
+  - **format**: Format of the source image
+  - **quality**: JPEG quality of the resulting image
+  - **cp**: Callback to be called to write the bytes of the output JPEG
+  - **arg**: Pointer to be passed to the callback
 
 - **Output**: true on success
 
@@ -291,10 +292,11 @@ bool frame2jpg_cb(camera_fb_t * fb, uint8_t quality, jpg_out_cb cb, void * arg);
 ```
 
 - **Input Parameters**:
-  - **fb**:       Source camera frame buffer
-  - **quality**:  JPEG quality of the resulting image
-  - **cp**:       Callback to be called to write the bytes of the output JPEG
-  - **arg**:      Pointer to be passed to the callback
+
+  - **fb**: Source camera frame buffer
+  - **quality**: JPEG quality of the resulting image
+  - **cp**: Callback to be called to write the bytes of the output JPEG
+  - **arg**: Pointer to be passed to the callback
 
 - **Output**: true on success
 
@@ -305,14 +307,15 @@ bool fmt2jpg(uint8_t *src, size_t src_len, uint16_t width, uint16_t height, pixf
 ```
 
 - **Input Parameters**:
-  - **src**:       Source buffer in RGB565, RGB888, YUYV or GRAYSCALE format
-  - **src_len**:   Length in bytes of the source buffer
-  - **width**:     Width in pixels of the source image
-  - **height**:    Height in pixels of the source image
-  - **format**:    Format of the source image
-  - **quality**:   JPEG quality of the resulting image
-  - **out**:       Pointer to be populated with the address of the resulting buffer. You MUST free the pointer once you are done with it.
-  - **out_len**:   Pointer to be populated with the length of the output buffer
+
+  - **src**: Source buffer in RGB565, RGB888, YUYV or GRAYSCALE format
+  - **src_len**: Length in bytes of the source buffer
+  - **width**: Width in pixels of the source image
+  - **height**: Height in pixels of the source image
+  - **format**: Format of the source image
+  - **quality**: JPEG quality of the resulting image
+  - **out**: Pointer to be populated with the address of the resulting buffer. You MUST free the pointer once you are done with it.
+  - **out_len**: Pointer to be populated with the length of the output buffer
 
 - **Output**: true on success
 
@@ -323,10 +326,11 @@ bool frame2jpg(camera_fb_t * fb, uint8_t quality, uint8_t ** out, size_t * out_l
 ```
 
 - **Input Parameters**:
-  - **fb**:       Source camera frame buffer
-  - **quality**:  JPEG quality of the resulting image
-  - **out**:      Pointer to be populated with the address of the resulting buffer
-  - **out_len**:  Pointer to be populated with the length of the output buffer
+
+  - **fb**: Source camera frame buffer
+  - **quality**: JPEG quality of the resulting image
+  - **out**: Pointer to be populated with the address of the resulting buffer
+  - **out_len**: Pointer to be populated with the length of the output buffer
 
 - **Output**: true on success
 
@@ -337,14 +341,15 @@ bool fmt2bmp(uint8_t *src, size_t src_len, uint16_t width, uint16_t height, pixf
 ```
 
 - **Input Parameters**:
-  - **src**:       Source buffer in RGB565, RGB888, YUYV or GRAYSCALE format
-  - **src_len**:   Length in bytes of the source buffer
-  - **width**:     Width in pixels of the source image
-  - **height**:    Height in pixels of the source image
-  - **format**:    Format of the source image
-  - **quality**:   JPEG quality of the resulting image
-  - **out**:       Pointer to be populated with the address of the resulting buffer.
-  - **out_len**:   Pointer to be populated with the length of the output buffer
+
+  - **src**: Source buffer in RGB565, RGB888, YUYV or GRAYSCALE format
+  - **src_len**: Length in bytes of the source buffer
+  - **width**: Width in pixels of the source image
+  - **height**: Height in pixels of the source image
+  - **format**: Format of the source image
+  - **quality**: JPEG quality of the resulting image
+  - **out**: Pointer to be populated with the address of the resulting buffer.
+  - **out_len**: Pointer to be populated with the length of the output buffer
 
 - **Output**: true on success
 
@@ -355,10 +360,11 @@ bool frame2bmp(camera_fb_t * fb, uint8_t ** out, size_t * out_len);
 ```
 
 - **Input Parameters**:
-  - **fb**:       Source camera frame buffer
-  - **quality**:  JPEG quality of the resulting image
-  - **cp**:       Callback to be called to write the bytes of the output JPEG
-  - **arg**:      Pointer to be passed to the callback
+
+  - **fb**: Source camera frame buffer
+  - **quality**: JPEG quality of the resulting image
+  - **cp**: Callback to be called to write the bytes of the output JPEG
+  - **arg**: Pointer to be passed to the callback
 
 - **Output**: true on success
 
@@ -1364,7 +1370,7 @@ Special thanks to **@Eric** for providing the open source code
 
 **Code Example**
 
-``` cpp
+```cpp
 #include "esp_camera.h"
 #include <WiFi.h>
 #include "ESP32_OV5640_AF.h"
@@ -1492,7 +1498,7 @@ void loop() {
 ### Results Chart
 
 :::tip
-The resolution needs to be above 1280*1024 to see the focusing effect, the screen will lag and you need to wait for the screen for a while when focusing.
+The resolution needs to be above 1280\*1024 to see the focusing effect, the screen will lag and you need to wait for the screen for a while when focusing.
 :::
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/OV5640.gif" style={{width:700, height:'auto'}}/></div>
@@ -1500,7 +1506,7 @@ The resolution needs to be above 1280*1024 to see the focusing effect, the scree
 #### Method 2
 
 :::tip
-The resolution needs to be above 1600*1200 to see the focusing effect, the screen will lag and you need to wait for the screen for a while when focusing.
+The resolution needs to be above 1600\*1200 to see the focusing effect, the screen will lag and you need to wait for the screen for a while when focusing.
 :::
 
 Download the following zip file and add it to Arudino

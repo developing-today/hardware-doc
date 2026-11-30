@@ -12,32 +12,32 @@
 
 There are **three** Libby plugins in circulation. Only one of them works.
 
-| Plugin | Version | Source | Status |
-|---|---|---|---|
-| **`ruqqq/crosspoint-plugins` → `libby`** | **1.0.2** | `raw.githubusercontent.com/ruqqq/crosspoint-plugins/main/libby/` | ✅ **Live** — all three files fetch (HTTP 200, `plugin.js` 64,847 B) |
-| `itsthisjustin/sd-plugins` → `libby` | 0.2.0 | `raw.githubusercontent.com/itsthisjustin/sd-plugins/main/libby/` | ❌ **Gone — HTTP 404.** Directory removed; not in upstream's catalogue |
-| Four fork catalogues listing `libby` 0.2.0 | 0.2.0 | point at the dead URL above | ❌ **Broken** — install will fail |
+| Plugin                                     | Version   | Source                                                           | Status                                                                 |
+| ------------------------------------------ | --------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **`ruqqq/crosspoint-plugins` → `libby`**   | **1.0.2** | `raw.githubusercontent.com/ruqqq/crosspoint-plugins/main/libby/` | ✅ **Live** — all three files fetch (HTTP 200, `plugin.js` 64,847 B)   |
+| `itsthisjustin/sd-plugins` → `libby`       | 0.2.0     | `raw.githubusercontent.com/itsthisjustin/sd-plugins/main/libby/` | ❌ **Gone — HTTP 404.** Directory removed; not in upstream's catalogue |
+| Four fork catalogues listing `libby` 0.2.0 | 0.2.0     | point at the dead URL above                                      | ❌ **Broken** — install will fail                                      |
 
 `pagdot`, `marczykm`, `dezren39` and `josmerod` all carry a `libby` entry in
 their forked `catalog.json` whose `base` is the deleted upstream path. Their
-descriptions differ (*"Fetch Libby books via the web interface"* vs *"Link Libby,
-view your loans, and fulfill them"*) but the URL is identical and dead.
+descriptions differ (_"Fetch Libby books via the web interface"_ vs _"Link Libby,
+view your loans, and fulfill them"_) but the URL is identical and dead.
 
 **Use `ruqqq`'s.** It is a separate, self-contained implementation — it does
 **not** require the `protected-content` plugin, unlike the removed one.
 
 ## Prerequisites
 
-| Requirement | Detail |
-|---|---|
-| **Firmware** | A build from **`feat-sd-plugins`** (66 commits ahead of `develop`, 0 behind, tip 2026-09-10). `develop` has **no plugin API at all** |
-| **Plugin Store** | Unzip `plugin-store.zip` at the SD root, then add `https://raw.githubusercontent.com/ruqqq/crosspoint-plugins/main/catalog.json` as a store |
-| **Network mode** | **File Transfer → Join Network** (*not* Hotspot) — the reader must actually be online |
-| **Library card** | A normal Libby/OverDrive account |
-| **Content account** | A **DTS ByteBooks** account — `dtsbytebooks.com/register`. **Separate from your library card** |
+| Requirement         | Detail                                                                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Firmware**        | A build from **`feat-sd-plugins`** (66 commits ahead of `develop`, 0 behind, tip 2026-09-10). `develop` has **no plugin API at all**        |
+| **Plugin Store**    | Unzip `plugin-store.zip` at the SD root, then add `https://raw.githubusercontent.com/ruqqq/crosspoint-plugins/main/catalog.json` as a store |
+| **Network mode**    | **File Transfer → Join Network** (_not_ Hotspot) — the reader must actually be online                                                       |
+| **Library card**    | A normal Libby/OverDrive account                                                                                                            |
+| **Content account** | A **DTS ByteBooks** account — `dtsbytebooks.com/register`. **Separate from your library card**                                              |
 
 That last row is the one people miss. The ByteBooks account is what authorises
-*this device* to open protected books; the library card is what lends them.
+_this device_ to open protected books; the library card is what lends them.
 
 ## Setup, once
 
@@ -58,7 +58,7 @@ That last row is the one people miss. The ByteBooks account is what authorises
 
 The plugin's README is refreshingly direct about the risk:
 
-> *"Libby has no public API, so this can break when they change things."*
+> _"Libby has no public API, so this can break when they change things."_
 
 Manual route, which does not depend on Libby's internals: in Libby choose
 **Read With… → Other Options → EPUB** to download an `.acsm`, upload it with the
@@ -122,7 +122,7 @@ The store appears under **Settings** in the web UI, and on the reader itself at
 `raw.githubusercontent.com/itsthisjustin/sd-plugins/refs/heads/main/catalog.json`;
 your catalog list persists at `/.crosspoint/plugin-store.json`.
 
-### 3 — prove the plumbing *before* touching DRM
+### 3 — prove the plumbing _before_ touching DRM
 
 **Skipping this is how people end up debugging three things at once.**
 
@@ -134,8 +134,8 @@ Only once a non-DRM plugin has downloaded a real book should you continue.
 
 ### 4 — install `protected-content`
 
-Listed as *"Protected Content — Fulfill protected content from an online
-provider"*, v1.0.4, by `Diirge`. It mounts on **`files`**, so it appears in the
+Listed as _"Protected Content — Fulfill protected content from an online
+provider"_, v1.0.4, by `Diirge`. It mounts on **`files`**, so it appears in the
 **File Manager**, not Settings.
 
 > ⚠ **Know what you are installing.** Unlike every other plugin in the catalog,
@@ -155,13 +155,13 @@ the same ADEPT engine (71 % identical code, by its own admission) and needs
 
 Standard ADEPT device activation, entirely in the browser:
 
-| Phase | What happens | Device API |
-|---|---|---|
-| Keypair | RSA keypair generated | `crypto keygen` |
-| Sign | Activation request signed | `crypto sign` |
-| Exchange | Talks to `adeactivate.adobe.com/adept` | `relay` (CORS) |
-| Store | PKCS#12 credential written | `plugin-fs` → `/.crosspoint/content.key` |
-| State | Activation record written | `plugin-fs` → `/.crosspoint/content-activation.json` |
+| Phase    | What happens                           | Device API                                           |
+| -------- | -------------------------------------- | ---------------------------------------------------- |
+| Keypair  | RSA keypair generated                  | `crypto keygen`                                      |
+| Sign     | Activation request signed              | `crypto sign`                                        |
+| Exchange | Talks to `adeactivate.adobe.com/adept` | `relay` (CORS)                                       |
+| Store    | PKCS#12 credential written             | `plugin-fs` → `/.crosspoint/content.key`             |
+| State    | Activation record written              | `plugin-fs` → `/.crosspoint/content-activation.json` |
 
 It presents as Adobe Digital Editions **`10.0.4`** (the `HOBBES` constant).
 
@@ -173,9 +173,9 @@ account is now a **ByteBooks ID**, not an Adobe ID; see the
 ### 6 — get an ACSM out of Libby
 
 **The step most people get wrong.** When borrowing, choose the **EPUB download
-for Adobe Digital Editions** — *not* "Read in browser", "Read with Kindle" or
+for Adobe Digital Editions** — _not_ "Read in browser", "Read with Kindle" or
 "Listen". You should get a small **`.acsm`** file: a few KB of XML, a fulfilment
-*token*, not the book.
+_token_, not the book.
 
 **Not every title offers this.** Publishers choose formats; some are Kindle-only
 or browser-only. If there is no Adobe/EPUB option, **this path cannot work for
@@ -203,7 +203,7 @@ knowing: **`"loan date unverified"`** means no trustworthy clock, and
 ## Limits, stated by the plugin itself
 
 - **Ebooks only.** Audiobooks and magazines are unsupported. Titles Libby only
-  offers in its own web reader *"can't be sent to a device by any app"*.
+  offers in its own web reader _"can't be sent to a device by any app"_.
 - **The book stays protected on the SD card.** It is unlocked in memory only
   while being read, and **stops opening when the loan ends**. Returning or
   deleting it is your job.
@@ -219,26 +219,26 @@ content account too, delete `/.crosspoint/content.key`.
 
 Both end in an ADEPT-fulfilled book, by different routes:
 
-| | `protected-content` (Diirge) | `libby` (ruqqq) |
-|---|---|---|
-| Account | Adobe ID, direct | **DTS ByteBooks** |
-| Input | an `.acsm` you supply | **your live Libby loan list** |
-| Hosting | **off-GitHub**, Railway, unlicensed | GitHub, in-repo |
-| Scope | any ADEPT provider | Libby specifically |
-| Dependency | standalone | standalone |
+|            | `protected-content` (Diirge)        | `libby` (ruqqq)               |
+| ---------- | ----------------------------------- | ----------------------------- |
+| Account    | Adobe ID, direct                    | **DTS ByteBooks**             |
+| Input      | an `.acsm` you supply               | **your live Libby loan list** |
+| Hosting    | **off-GitHub**, Railway, unlicensed | GitHub, in-repo               |
+| Scope      | any ADEPT provider                  | Libby specifically            |
+| Dependency | standalone                          | standalone                    |
 
-The removed `libby` 0.2.0 *required* `protected-content`; ruqqq's 1.0.2 does not.
+The removed `libby` 0.2.0 _required_ `protected-content`; ruqqq's 1.0.2 does not.
 
 ## Legal framing
 
 This is a **licensed ADEPT client reading a legitimately borrowed loan** — the
 role Adobe Digital Editions or a Kobo plays. The DRM is honoured, not removed:
 the file stays encrypted on disk and stops opening at loan end. That is
-categorically different from DRM *stripping* (DeDRM and similar), which is
+categorically different from DRM _stripping_ (DeDRM and similar), which is
 restricted in many jurisdictions.
 
-The plugin states it is *"not affiliated with or endorsed by Libby, OverDrive,
-Adobe, or ByteBooks."* Using an unofficial client against an API with no public
+The plugin states it is _"not affiliated with or endorsed by Libby, OverDrive,
+Adobe, or ByteBooks."_ Using an unofficial client against an API with no public
 contract may breach those services' terms — a separate question from copyright,
 and one this record does not answer.
 
@@ -250,7 +250,7 @@ and one this record does not answer.
 - **`itsthisjustin/sd-plugins` also has no licence**, and its
   `protected-content` is hosted **off-GitHub on Railway** with no source history.
 - **Plugins are not sandboxed.** Upstream says so plainly: they load into the
-  page, *"not an isolated iframe"*, with the full authority of the web UI — which
+  page, _"not an isolated iframe"_, with the full authority of the web UI — which
   has **no authentication**. A plugin can read other plugins' credentials on SD.
 
 You are entering library-card-adjacent and Adobe-account credentials into

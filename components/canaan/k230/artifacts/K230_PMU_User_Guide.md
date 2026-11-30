@@ -40,15 +40,15 @@ This document (this guide) is intended primarily for:
 
 ### Definition of acronyms
 
-| abbreviation | illustrate |
-| --- | --- |
-| PMU | Power Management Unit |
+| abbreviation | illustrate            |
+| ------------ | --------------------- |
+| PMU          | Power Management Unit |
 
 ### Revision history
 
-| Document version number | Modify the description | Author | date |
-| --- | --- | --- | --- |
-| V1.0 | Initial edition | Zhang Tao | 2023/05/19 |
+| Document version number | Modify the description | Author    | date       |
+| ----------------------- | ---------------------- | --------- | ---------- |
+| V1.0                    | Initial edition        | Zhang Tao | 2023/05/19 |
 
 ## Function introduction
 
@@ -256,7 +256,7 @@ You can use the `evtest`tool for testing with the following event table:
 ### PMU shutdown control
 
 1. Use `poweroff`the command shutdown
-1. Force shutdown by pressing the INT0 button long (not recommended unless the system is down. *Forced shutdown after system downtime will cause PMU to wake up*).
+1. Force shutdown by pressing the INT0 button long (not recommended unless the system is down. _Forced shutdown after system downtime will cause PMU to wake up_).
 
 ## Hardware connection
 

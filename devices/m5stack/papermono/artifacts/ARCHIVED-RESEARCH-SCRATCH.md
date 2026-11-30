@@ -6,18 +6,18 @@
 
 ## Where it went
 
-| | |
-|---|---|
-| Was | `scratch/m5stack-papermono/` |
-| Now | `archive/devices/m5stack/papermono/artifacts/` |
-| Destination README | [`devices/m5stack/papermono/artifacts/README`](../../../../archive/devices/m5stack/papermono/artifacts/) |
-| Files | 1179 |
-| Directories | 275 |
-| Symlinks | 0 |
-| Bytes | 332,765,618 |
-| Tree digest | `edfb1197a0fc159c2453b911c09178b98e7941fa68c3177357623afdd920aa4a` |
-| Move method | `mv` only — no copy, no delete, no rename |
-| Verification | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical** |
+|                    |                                                                                                            |
+| ------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Was                | `scratch/m5stack-papermono/`                                                                               |
+| Now                | `archive/devices/m5stack/papermono/artifacts/`                                                             |
+| Destination README | [`devices/m5stack/papermono/artifacts/README`](../../../../archive/devices/m5stack/papermono/artifacts/)   |
+| Files              | 1179                                                                                                       |
+| Directories        | 275                                                                                                        |
+| Symlinks           | 0                                                                                                          |
+| Bytes              | 332,765,618                                                                                                |
+| Tree digest        | `edfb1197a0fc159c2453b911c09178b98e7941fa68c3177357623afdd920aa4a`                                         |
+| Move method        | `mv` only — no copy, no delete, no rename                                                                  |
+| Verification       | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical** |
 
 `archive/` is a tracked symlink to this repository's slice of the sibling `repo-archive`
 checkout. **It is machine-local — a fresh clone will not have it.** The destination README

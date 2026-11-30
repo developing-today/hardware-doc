@@ -74,14 +74,14 @@ by chip.
 Firmware **v1.11 or newer is required for the C3/S3/C5 GPIO mappings below**. Versions 1.10.0 and
 1.10.1 incorrectly used the C6 GPIO mapping (`21/1/2`) in every board build. C6 was not affected.
 
-| Mic signal | XIAO pin label | C3 GPIO | S3 GPIO | C5 GPIO | C6 GPIO | Notes |
-|---|:--:|:--:|:--:|:--:|:--:|---|
-| **BCLK / SCK** | **D3** | 5 | 4 | 7 | 21 | I2S bit clock |
-| **LRCLK / WS** | **D1** | 3 | 2 | 0 | 1 | I2S word select |
-| **SD / DOUT** | **D2** | 4 | 3 | 25 | 2 | I2S data from microphone |
-| **MCLK / SCKI** | **D7** | 20 | 44 | 12 | 17 | Optional clock for PCM1808 ADC |
-| **VDD** | 3V3 | - | - | - | - | Power |
-| **GND** | GND | - | - | - | - | Ground |
+| Mic signal      | XIAO pin label | C3 GPIO | S3 GPIO | C5 GPIO | C6 GPIO | Notes                          |
+| --------------- | :------------: | :-----: | :-----: | :-----: | :-----: | ------------------------------ |
+| **BCLK / SCK**  |     **D3**     |    5    |    4    |    7    |   21    | I2S bit clock                  |
+| **LRCLK / WS**  |     **D1**     |    3    |    2    |    0    |    1    | I2S word select                |
+| **SD / DOUT**   |     **D2**     |    4    |    3    |   25    |    2    | I2S data from microphone       |
+| **MCLK / SCKI** |     **D7**     |   20    |   44    |   12    |   17    | Optional clock for PCM1808 ADC |
+| **VDD**         |      3V3       |    -    |    -    |    -    |    -    | Power                          |
+| **GND**         |      GND       |    -    |    -    |    -    |    -    | Ground                         |
 
 **INMP441** has also been reported to work with the same I2S pins. If your board exposes `L/R` or
 `SEL`, set it to the left channel, usually GND, because the firmware reads the left I2S channel.
@@ -114,7 +114,7 @@ ffplay -rtsp_transport tcp rtsp://<device-ip>:8554/audio1
 ffprobe -rtsp_transport tcp rtsp://<device-ip>:8554/audio1
 ```
 
-For VLC: *Media* -> *Open Network Stream* -> paste `rtsp://<device-ip>:8554/audio1` or
+For VLC: _Media_ -> _Open Network Stream_ -> paste `rtsp://<device-ip>:8554/audio1` or
 `rtsp://<device-ip>:8554/audio2`.
 
 If VLC/ffplay works, use the same RTSP URL in BirdNET-Go or BirdNET-Pi.
@@ -144,17 +144,17 @@ BirdNET-Pi UDP compatibility by handling RTCP and RTP metadata expected by ffmpe
 
 ## Recommended Hardware
 
-| Part | Qty | Notes | Link |
-|---|---:|---|---|
-| Seeed Studio XIAO ESP32-C3 | 1 | Supported XIAO target board | [Seeed Studio](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) |
-| Seeed Studio XIAO ESP32-S3 | 1 | Supported XIAO target board | [Seeed Studio](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html) |
-| Seeed Studio XIAO ESP32-C5 | 1 | Supported XIAO target board | [Seeed Studio](https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C5-p-6609.html) |
-| Seeed Studio XIAO ESP32-C6 | 1 | Supported XIAO target board | [Seeed Studio](https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html) |
-| MEMS I2S microphone **ICS-43434** | 1 | Tested reference microphone | [AliExpress](https://www.aliexpress.com/item/1005008956861273.html) |
-| MEMS I2S microphone **INMP441** | 1 | Reported compatible with same wiring | - |
-| Shielded cable, 5+ core | Optional | I2S mic needs 5 conductors: 3V3, GND, BCLK, LRCLK/WS, and SD/DOUT. A 6-core cable is a good practical choice for spare/shield handling. | [AliExpress](https://www.aliexpress.com/item/1005010375728700.html) |
-| 5 V power supply | 1 | At least 1 A recommended. **The AliExpress page may default to 12 V; manually select the 5 V version. Never connect 12 V to the XIAO.** | [AliExpress](https://www.aliexpress.com/item/1005002624537795.html) |
-| 2.4 GHz antenna, IPEX/U.FL | Recommended | Important for stable XIAO Wi-Fi streaming | [AliExpress](https://www.aliexpress.com/item/1005005439361093.html) |
+| Part                              |         Qty | Notes                                                                                                                                   | Link                                                                              |
+| --------------------------------- | ----------: | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Seeed Studio XIAO ESP32-C3        |           1 | Supported XIAO target board                                                                                                             | [Seeed Studio](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html)        |
+| Seeed Studio XIAO ESP32-S3        |           1 | Supported XIAO target board                                                                                                             | [Seeed Studio](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html)              |
+| Seeed Studio XIAO ESP32-C5        |           1 | Supported XIAO target board                                                                                                             | [Seeed Studio](https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C5-p-6609.html) |
+| Seeed Studio XIAO ESP32-C6        |           1 | Supported XIAO target board                                                                                                             | [Seeed Studio](https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html) |
+| MEMS I2S microphone **ICS-43434** |           1 | Tested reference microphone                                                                                                             | [AliExpress](https://www.aliexpress.com/item/1005008956861273.html)               |
+| MEMS I2S microphone **INMP441**   |           1 | Reported compatible with same wiring                                                                                                    | -                                                                                 |
+| Shielded cable, 5+ core           |    Optional | I2S mic needs 5 conductors: 3V3, GND, BCLK, LRCLK/WS, and SD/DOUT. A 6-core cable is a good practical choice for spare/shield handling. | [AliExpress](https://www.aliexpress.com/item/1005010375728700.html)               |
+| 5 V power supply                  |           1 | At least 1 A recommended. **The AliExpress page may default to 12 V; manually select the 5 V version. Never connect 12 V to the XIAO.** | [AliExpress](https://www.aliexpress.com/item/1005002624537795.html)               |
+| 2.4 GHz antenna, IPEX/U.FL        | Recommended | Important for stable XIAO Wi-Fi streaming                                                                                               | [AliExpress](https://www.aliexpress.com/item/1005005439361093.html)               |
 
 Links are examples only. Verify the exact part number before buying.
 

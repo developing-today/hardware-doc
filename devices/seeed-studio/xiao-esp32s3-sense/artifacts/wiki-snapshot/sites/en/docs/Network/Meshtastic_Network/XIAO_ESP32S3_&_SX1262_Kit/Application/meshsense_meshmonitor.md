@@ -12,14 +12,13 @@ sidebar_position: 2
 last_update:
   date: 3/19/2026
   author: Michelle Huang
-createdAt: '2026-03-19'
-updatedAt: '2026-07-31'
+createdAt: "2026-03-19"
+updatedAt: "2026-07-31"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_&_wio_sx1262_kit_meshmonitor/
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-
 
 ## Introduction to Meshtastic Network Monitor
 
@@ -29,14 +28,14 @@ import TabItem from '@theme/TabItem';
 
 **Use Cases**
 
-* Meshtastic node map. Tracking and visualizing outdoor nodes in remote areas.
-* Meshtastic analyzer. Monitoring communication performance and routing in mesh networks.
-* Meshtatsic monitor. Debugging and testing network connectivity for Meshtastic devices.
+- Meshtastic node map. Tracking and visualizing outdoor nodes in remote areas.
+- Meshtastic analyzer. Monitoring communication performance and routing in mesh networks.
+- Meshtatsic monitor. Debugging and testing network connectivity for Meshtastic devices.
 
 **Common Meshtastic Monitors**
 
-* Meshsense: [click here](https://affirmatech.com/meshsense) to learn more
-* Meshmonitor: [click here](https://meshmonitor.org/) to learn more
+- Meshsense: [click here](https://affirmatech.com/meshsense) to learn more
+- Meshmonitor: [click here](https://meshmonitor.org/) to learn more
 
 **How to Connect to a Meshtastic Monitor**
 
@@ -117,15 +116,14 @@ To display node positions, connect a **L76K GPS module** to the Xiao ESP32S3 kit
 
 #### Software Setup
 
-* In the Meshsense app, ensure GPS reporting is enabled.
-* Once connected, the app will display the real-time location of each node on the map. You can see your node position directly on the APP.
+- In the Meshsense app, ensure GPS reporting is enabled.
+- Once connected, the app will display the real-time location of each node on the map. You can see your node position directly on the APP.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Meshmonitor/APPPPosition.png" style={{width:500, height:'auto'}}/></div>
 
 Also on Meshsense website map, you can see your real-time position.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Meshmonitor/MapDisplay.png" style={{width:500, height:'auto'}}/></div>
-
 
 With this setup, you can manage your private Meshtastic network efficiently and visualize node behavior directly in Meshsense.
 

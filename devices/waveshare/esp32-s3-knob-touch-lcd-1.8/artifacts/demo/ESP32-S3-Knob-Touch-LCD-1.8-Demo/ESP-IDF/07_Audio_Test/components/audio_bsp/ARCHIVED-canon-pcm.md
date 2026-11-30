@@ -1,6 +1,6 @@
 # Archived: `canon.pcm` — raw audio test sample
 
-Moved out of the repository on **2026-08-30**. Not deleted. 
+Moved out of the repository on **2026-08-30**. Not deleted.
 
 > **A symlink now stands in for each file at its original path**, pointing through this repo's
 > `archive/` link. With the archive present the paths resolve and the tree behaves as though
@@ -11,12 +11,12 @@ Moved out of the repository on **2026-08-30**. Not deleted.
 > contract.** It lives outside the repository at a machine-local path, so nothing here may
 > depend on it, and the symlinks are a local nicety rather than a substitute for these hashes.
 
-| | |
-|---|---|
-| Original path | `ESP-IDF/07_Audio_Test/components/audio_bsp/canon.pcm` |
-| **SHA-256** | `8e0693da7412f2743b07b285bc46fca879e31222d1db521a8bd6a36e7eeffa41` |
-| **Size** | **5,297,084 bytes** (5.05 MiB) |
-| Archive path | `archive/devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/ESP-IDF/07_Audio_Test/components/audio_bsp/canon.pcm` |
+|               |                                                                                                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original path | `ESP-IDF/07_Audio_Test/components/audio_bsp/canon.pcm`                                                                                                       |
+| **SHA-256**   | `8e0693da7412f2743b07b285bc46fca879e31222d1db521a8bd6a36e7eeffa41`                                                                                           |
+| **Size**      | **5,297,084 bytes** (5.05 MiB)                                                                                                                               |
+| Archive path  | `archive/devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/ESP-IDF/07_Audio_Test/components/audio_bsp/canon.pcm` |
 
 ## Why this one
 
@@ -34,18 +34,18 @@ Waveshare BSP code, examples and `sdkconfig` snapshots, all heavily cited.
 `canon.pcm` is **headerless raw PCM**. The parameters are not in the file; they are in the driver
 that plays it, and would be lost with it. Recorded here so they are not:
 
-| Property | Value | Established by |
-|---|---|---|
-| Sample rate | **44,100 Hz** | `audio_bsp.c:22` — `#define I2S_SAMPLE_RATE 44100` |
-| Bit depth | **16-bit** | `audio_bsp.c:23` — `I2S_DATA_BIT_WIDTH_16BIT` |
-| Channels | **Stereo** | `audio_bsp.c:25/27` — `I2S_SLOT_MODE_STEREO` |
-| Duration | **exactly 30.0 s** | 5,297,084 ÷ (44100 × 2 ch × 2 B) = 30.03 s |
-| Container | none — raw interleaved LE samples | linked in via `_binary_canon_pcm_start` |
+| Property    | Value                             | Established by                                     |
+| ----------- | --------------------------------- | -------------------------------------------------- |
+| Sample rate | **44,100 Hz**                     | `audio_bsp.c:22` — `#define I2S_SAMPLE_RATE 44100` |
+| Bit depth   | **16-bit**                        | `audio_bsp.c:23` — `I2S_DATA_BIT_WIDTH_16BIT`      |
+| Channels    | **Stereo**                        | `audio_bsp.c:25/27` — `I2S_SLOT_MODE_STEREO`       |
+| Duration    | **exactly 30.0 s**                | 5,297,084 ÷ (44100 × 2 ch × 2 B) = 30.03 s         |
+| Container   | none — raw interleaved LE samples | linked in via `_binary_canon_pcm_start`            |
 
-> The exact 30-second result is what confirms **stereo**. The same byte count read as 16-bit *mono*
+> The exact 30-second result is what confirms **stereo**. The same byte count read as 16-bit _mono_
 > would be 60.1 s — not a round number, and inconsistent with a deliberately prepared demo clip.
 
-Content is Pachelbel's *Canon in D* — public domain as a composition; the specific recording's
+Content is Pachelbel's _Canon in D_ — public domain as a composition; the specific recording's
 provenance is unstated by Waveshare.
 
 ## Playing or verifying it
@@ -105,7 +105,7 @@ and the local archive copy exactly — 5,297,084 bytes, `8e0693da…ffa41` from 
 Both on a different host from `files.waveshare.com` (verified 200, browser UA, 2026-08-30) —
 but the **same custodian**, so this is redundancy of path, not of party:
 
-- Wiki page, *Demo* / *Resources*: <https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8>
+- Wiki page, _Demo_ / _Resources_: <https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8>
 - Product page: <https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm>
 
 ## Restoring a file

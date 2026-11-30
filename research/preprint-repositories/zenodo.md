@@ -5,7 +5,7 @@
   OpenAIRE programme funded by the European Commission. Runs on CERN Data Centre
   infrastructure; software stack is InvenioRDM.
 - **Discipline scope:** advertised as "All fields of research. All types of research
-  artifacts" (S3) — *as actually used*, the corpus is dominated by bulk-ingested
+  artifacts" (S3) — _as actually used_, the corpus is dominated by bulk-ingested
   biodiversity/taxonomic literature and figures, with a substantial but minority
   research-software and dataset population (§3).
 - **Launched:** **May 2013** (operator's own statement, S2) · **Status:** active
@@ -13,16 +13,16 @@
 - **Evidence labels:** [API] [WEB] [DOC] [LIT] [COM] [INF] [NOT-VERIFIED] — see the
   [index](README.md#evidence-and-method).
 
-> **Launch-year conflict — resolved, see §10.1.** Wikipedia's *List of preprint
-> repositories* gives Zenodo's year as **2011**; Zenodo's own About page and Wikipedia's
-> *own Zenodo article* both give **May 2013**. Both figures are recorded below with
+> **Launch-year conflict — resolved, see §10.1.** Wikipedia's _List of preprint
+> repositories_ gives Zenodo's year as **2011**; Zenodo's own About page and Wikipedia's
+> _own Zenodo article_ both give **May 2013**. Both figures are recorded below with
 > sources; the 2011 date appears to refer to the predecessor service, not Zenodo.
 
 ## 1. What it is
 
 Zenodo is a **catch-all repository**. It exists to give a citable, persistent home to any
 research output that has nowhere else to go — and, critically for this knowledge base, to
-outputs that are *not papers*: source code, firmware images, datasets, KiCad projects,
+outputs that are _not papers_: source code, firmware images, datasets, KiCad projects,
 simulation inputs, conference artifact packages, slide decks, lesson material.
 
 Its origin is a policy problem rather than a scholarly one. The European Commission
@@ -42,7 +42,7 @@ integration** (§6), which turns a git tag into an archived, DOI-bearing, citabl
 release. This is the dominant route by which open-source research software becomes
 formally citable, and it is worth understanding precisely.
 
-Zenodo is *not* primarily a preprint server, despite being listed as one. Preprints are
+Zenodo is _not_ primarily a preprint server, despite being listed as one. Preprints are
 about 3.4% of its records (§3). Calling it a preprint repository is a category error that
 the Wikipedia list propagates.
 
@@ -55,32 +55,32 @@ categories that gate deposit. Instead it has:
 the `resource_type` aggregation of the search API, 2026-09-01 (S1) [API]:
 
 | Resource type | Records (latest version) |
-|---|---|
-| publication | 4,760,348 |
-| image | 1,229,242 |
-| dataset | 687,267 |
-| software | 284,518 |
-| presentation | 92,470 |
-| other | 65,300 |
-| poster | 38,299 |
-| video | 21,932 |
-| lesson | 17,638 |
-| model | 16,819 |
+| ------------- | ------------------------ |
+| publication   | 4,760,348                |
+| image         | 1,229,242                |
+| dataset       | 687,267                  |
+| software      | 284,518                  |
+| presentation  | 92,470                   |
+| other         | 65,300                   |
+| poster        | 38,299                   |
+| video         | 21,932                   |
+| lesson        | 17,638                   |
+| model         | 16,819                   |
 
 Publication subtypes (same query, S1) [API]:
 
-| Subtype | Records |
-|---|---|
-| publication-article | 2,462,351 |
-| publication-taxonomictreatment | 714,681 |
-| **publication-preprint** | **242,779** |
-| publication-conferencepaper | 240,109 |
-| publication-book | 184,941 |
-| publication-section | 151,673 |
-| publication-other | 120,480 |
-| publication-report | 91,590 |
-| publication-journal | 55,387 |
-| publication-deliverable | 39,461 |
+| Subtype                        | Records     |
+| ------------------------------ | ----------- |
+| publication-article            | 2,462,351   |
+| publication-taxonomictreatment | 714,681     |
+| **publication-preprint**       | **242,779** |
+| publication-conferencepaper    | 240,109     |
+| publication-book               | 184,941     |
+| publication-section            | 151,673     |
+| publication-other              | 120,480     |
+| publication-report             | 91,590      |
+| publication-journal            | 55,387      |
+| publication-deliverable        | 39,461      |
 
 Subtypes retrieved individually (S1) [API]: `datamanagementplan` 1,636 ·
 `softwaredocumentation` 3,958 · `technicalnote` 18,847 · `workingpaper` 36,307 ·
@@ -88,7 +88,7 @@ Subtypes retrieved individually (S1) [API]: `datamanagementplan` 1,636 ·
 
 > **Facet-name trap.** Querying `&type=publication&subtype=thesis` returns
 > `{"hits":{"total":0}}` with **HTTP 200**. So does `&type=notarealtype123`. An invalid
-> facet value is *indistinguishable from a genuine zero* (§8, negative controls). `thesis`
+> facet value is _indistinguishable from a genuine zero_ (§8, negative controls). `thesis`
 > is simply not in Zenodo's vocabulary — the aggregation above is the authoritative list.
 > Do not infer "there are no theses on Zenodo" from that zero. [API]
 
@@ -116,11 +116,11 @@ The gap between those last two numbers is the versioning model made visible: abo
 
 **Versions per type — the software signal** (S1) [API]:
 
-| Type | Latest-version | All versions | Versions per work |
-|---|---|---|---|
-| software | 284,518 | 712,318 | ≈2.50 |
-| publication/preprint | 242,779 | 357,701 | ≈1.47 |
-| all records | 7,231,598 | 8,242,934 | ≈1.14 |
+| Type                 | Latest-version | All versions | Versions per work |
+| -------------------- | -------------- | ------------ | ----------------- |
+| software             | 284,518        | 712,318      | ≈2.50             |
+| publication/preprint | 242,779        | 357,701      | ≈1.47             |
+| all records          | 7,231,598      | 8,242,934    | ≈1.14             |
 
 Software carries **2.5 versions per work** against a corpus average of 1.14. That ratio is
 direct evidence of the GitHub release integration doing its job: each tagged release
@@ -133,18 +133,18 @@ produces a new version record under a shared concept DOI (§6.1).
 **zip 487,961** · txt 188,831 · docx 120,760 · json 107,229 · xlsx 106,637 · csv 98,627.
 The zip count is the practical proxy for "packaged code or data".
 
-**Growth by publication year** (S1) [API]. Note this is the *metadata* publication date,
+**Growth by publication year** (S1) [API]. Note this is the _metadata_ publication date,
 which for bulk-ingested legacy literature is the original publication year, not the
 deposit date — so early years are retrospective ingest, not 2013 activity:
 
-| Year | Records | | Year | Records |
-|---|---|---|---|---|
-| 2011 | 74,334 | | 2019 | **503,221** |
-| 2013 | 99,825 | | 2020 | 276,649 |
-| 2015 | 127,316 | | 2022 | 396,082 |
-| 2017 | 193,863 | | 2024 | 660,197 |
-| 2018 | 222,575 | | 2025 | 936,029 |
-| | | | 2026 | **1,228,268** |
+| Year | Records |     | Year | Records       |
+| ---- | ------- | --- | ---- | ------------- |
+| 2011 | 74,334  |     | 2019 | **503,221**   |
+| 2013 | 99,825  |     | 2020 | 276,649       |
+| 2015 | 127,316 |     | 2022 | 396,082       |
+| 2017 | 193,863 |     | 2024 | 660,197       |
+| 2018 | 222,575 |     | 2025 | 936,029       |
+|      |         |     | 2026 | **1,228,268** |
 
 Two anomalies worth flagging [INF]: the **2019 spike** (503,221, more than double 2018 and
 well above 2020) and the **2026 figure of 1,228,268** — already the largest year on record
@@ -157,7 +157,7 @@ source: biodiversity/taxonomic pipelines. `publication-taxonomictreatment` alone
 It is dominated by figures (1.23M images) and bulk taxonomic literature. Anyone quoting
 Zenodo's size as evidence of scholarly scale is misreading it. [INF]
 
-**Conflict with Wikipedia:** the *List of preprint repositories* records Zenodo's size as
+**Conflict with Wikipedia:** the _List of preprint repositories_ records Zenodo's size as
 **">100,000"** (S7). Against 242,779 preprint records — or 7.23M total — that entry is
 stale by more than an order of magnitude on either reading. [API] vs [WEB]
 
@@ -196,7 +196,7 @@ case-by-case (S3) [DOC].
 
 ## 5. Reliability — what you can and cannot trust
 
-### 5.1 What a Zenodo DOI *does* mean
+### 5.1 What a Zenodo DOI _does_ mean
 
 - **A timestamp.** The record existed in this form at this datetime.
 - **A fixity guarantee.** "All data files are stored along with a MD5 checksum of the file
@@ -217,8 +217,8 @@ case-by-case (S3) [DOC].
 - **Not a guarantee the software runs.** Explicitly disclaimed: "Zenodo makes no promises
   of usability and understandability of deposited objects over time" (S3) [DOC].
 
-A concrete illustration of how low the bar is: a record titled *"This is an example of an
-interactive Carto graph in Authorea"* exists with a registered DOI on a *different*
+A concrete illustration of how low the bar is: a record titled _"This is an example of an
+interactive Carto graph in Authorea"_ exists with a registered DOI on a _different_
 platform (§ see `authorea.md`), and the equivalent is trivially true here. A DOI is a
 plumbing fact, not a quality signal.
 
@@ -246,7 +246,7 @@ This is the sustainability question, and Zenodo answers it unusually plainly (S3
 > integrate all content into suitable alternative institutional and/or subject based
 > repositories."
 
-So the promise is: *as long as CERN exists*, bounded below by a ~20-year programme horizon,
+So the promise is: _as long as CERN exists_, bounded below by a ~20-year programme horizon,
 with a **best-efforts** (not guaranteed) succession plan. Wikipedia adds that Zenodo is
 supported by CERN "as a marginal activity", with contributions via the CERN & Society
 Foundation (S8) [WEB] — i.e. it is not separately endowed. That is a real, if
@@ -289,7 +289,7 @@ figure; I have none.
 3. **Check concept vs version DOI** (§6.1). Citing the wrong one changes what you promised
    your reader.
 4. **Check whether a peer-reviewed version exists** via the `isDocumentedBy` /
-   `isSupplementTo` relations — e.g. record 8409685 (*Scientific colour maps*) carries
+   `isSupplementTo` relations — e.g. record 8409685 (_Scientific colour maps_) carries
    `isDocumentedBy → 10.5194/gmd-2017-328` (S1) [API].
 5. **Treat the deposit as self-published unless a relation proves otherwise.**
 
@@ -301,6 +301,7 @@ This is the mechanism the record exists to explain. Verified against Zenodo's ow
 (S9, S10) [DOC] and against live API records (S1) [API].
 
 **Setup, once per repository** (S9) [DOC], quoted steps:
+
 1. Connect your GitHub account to Zenodo (profile menu → **GitHub**).
 2. Click **Sync now**.
 3. Find the repository and **toggle the slider** to enable it.
@@ -313,33 +314,36 @@ automatically ingested and archived"** (S9) [DOC].
 downloads GitHub's source tarball for that tag, creates a new record, and mints a DOI.
 
 **Describing the software** — two files, with a documented precedence rule (S10) [DOC]:
+
 - `.zenodo.json` — Zenodo's native metadata file.
 - `CITATION.cff` — the Citation File Format, which GitHub also renders as a "Cite this
   repository" box.
-- **Precedence, quoted:** *"If your repository also contains a `.zenodo.json` file, Zenodo
-  will only use the `.zenodo.json` metadata and ignore the `CITATION.cff` entirely."*
+- **Precedence, quoted:** _"If your repository also contains a `.zenodo.json` file, Zenodo
+  will only use the `.zenodo.json` metadata and ignore the `CITATION.cff` entirely."_
   Zenodo still recommends shipping `CITATION.cff` for GitHub's benefit, and states a
   "long-term preference for open metadata formats like CITATION.cff to eventually make the
   `.zenodo.json` format unnecessary" (S10) [DOC].
 - Zenodo implements only **a subset** of the CITATION.cff schema (S10) [DOC].
 
 **The resulting record has a recognisable signature** (S1) [API]:
+
 - Title formatted `owner/repo: Release Name`
 - `related_identifiers` containing
   `{"identifier": "https://github.com/OWNER/REPO/tree/TAG", "relation": "isSupplementTo"}`
 
 **Concept DOI vs version DOI — the part people get wrong.**
 
-Every versioned Zenodo work has *two kinds* of DOI:
+Every versioned Zenodo work has _two kinds_ of DOI:
 
-| | Concept DOI | Version DOI |
-|---|---|---|
-| Identifies | the software *as a whole*, across all releases | one specific release |
-| Stability of target | resolves to the **latest** version | resolves to **that** version, forever |
-| API fields | `conceptdoi`, `conceptrecid` | `doi`, `id` |
-| Cite it when | you mean "this project" | you mean "the exact code I ran" |
+|                     | Concept DOI                                    | Version DOI                           |
+| ------------------- | ---------------------------------------------- | ------------------------------------- |
+| Identifies          | the software _as a whole_, across all releases | one specific release                  |
+| Stability of target | resolves to the **latest** version             | resolves to **that** version, forever |
+| API fields          | `conceptdoi`, `conceptrecid`                   | `doi`, `id`                           |
+| Cite it when        | you mean "this project"                        | you mean "the exact code I ran"       |
 
 **Verified live, 2026-09-01** (S11) [API]:
+
 - `https://doi.org/10.5281/zenodo.3509134` (pandas **concept** DOI) →
   redirects to `https://zenodo.org/records/21500199`, which is pandas **v3.0.5**.
 - `https://doi.org/10.5281/zenodo.21500199` (pandas **version** DOI for v3.0.5) →
@@ -368,16 +372,16 @@ back-link from an individual Zenodo record — the detail sub-pages under
 All rows below were retrieved from the Zenodo API on 2026-09-01 (S1) [API]. Concept DOIs
 given where present.
 
-| Deposit | Concept DOI | Type | Note |
-|---|---|---|---|
-| `pandas-dev/pandas` | 10.5281/zenodo.3509134 | software | v3.0.5 current at retrieval; BSD-3-Clause |
-| `ultralytics/yolov5` | 10.5281/zenodo.3908559 | software | 1,353,587 views — most-viewed software record found |
-| Scientific colour maps (Crameri) | 10.5281/zenodo.1243862 | software | MIT; `isDocumentedBy → 10.5194/gmd-2017-328` |
-| `desihub/fastspecfit` | 10.5281/zenodo.10253420 | software | BSD-3-Clause; astronomy pipeline |
-| scikit-learn | 10.5281/zenodo.591564 | software | concept record for the ML library |
-| Astropy | 10.5281/zenodo.4670728 | software | astronomy core package |
-| `yt-project/unyt` | 10.5281/zenodo.1344604 | software | units library |
-| India ISIN Database | 10.5281/zenodo.6508187 | software | CC0; v2026.9.1 — a *data* release using the software/GitHub pipeline |
+| Deposit                          | Concept DOI             | Type     | Note                                                                 |
+| -------------------------------- | ----------------------- | -------- | -------------------------------------------------------------------- |
+| `pandas-dev/pandas`              | 10.5281/zenodo.3509134  | software | v3.0.5 current at retrieval; BSD-3-Clause                            |
+| `ultralytics/yolov5`             | 10.5281/zenodo.3908559  | software | 1,353,587 views — most-viewed software record found                  |
+| Scientific colour maps (Crameri) | 10.5281/zenodo.1243862  | software | MIT; `isDocumentedBy → 10.5194/gmd-2017-328`                         |
+| `desihub/fastspecfit`            | 10.5281/zenodo.10253420 | software | BSD-3-Clause; astronomy pipeline                                     |
+| scikit-learn                     | 10.5281/zenodo.591564   | software | concept record for the ML library                                    |
+| Astropy                          | 10.5281/zenodo.4670728  | software | astronomy core package                                               |
+| `yt-project/unyt`                | 10.5281/zenodo.1344604  | software | units library                                                        |
+| India ISIN Database              | 10.5281/zenodo.6508187  | software | CC0; v2026.9.1 — a _data_ release using the software/GitHub pipeline |
 
 The last row is instructive: the GitHub-release-to-DOI pipeline is routinely used to
 version **datasets** that happen to live in a git repo, not just code. [INF]
@@ -394,14 +398,14 @@ is a common archival target. Verified by search, 2026-09-01 (S1) [API]:
 
 Named, verified examples:
 
-| Artifact | DOI | Venue |
-|---|---|---|
-| `sqlright-artifact` | 10.5281/zenodo.6672457 | USENIX Security 2022 AE |
-| DICE* Artifact | 10.5281/zenodo.4471637 | USENIX Security '21 AE |
-| PETAL | 10.5281/zenodo.14725819 | USENIX 2025, "Artifacts Available" |
-| `congcongmiao/FlexWAN` | 10.5281/zenodo.8309931 | SIGCOMM 2023, "Artifacts Available" |
-| *Relaxing the One Definition Rule in Interpreted C++* | 10.5281/zenodo.3579302 | CC'20 AE |
-| *Optimizing Persistent Memory Transactions* | 10.5281/zenodo.3346054 | PACT19 AE |
+| Artifact                                              | DOI                     | Venue                               |
+| ----------------------------------------------------- | ----------------------- | ----------------------------------- |
+| `sqlright-artifact`                                   | 10.5281/zenodo.6672457  | USENIX Security 2022 AE             |
+| DICE\* Artifact                                       | 10.5281/zenodo.4471637  | USENIX Security '21 AE              |
+| PETAL                                                 | 10.5281/zenodo.14725819 | USENIX 2025, "Artifacts Available"  |
+| `congcongmiao/FlexWAN`                                | 10.5281/zenodo.8309931  | SIGCOMM 2023, "Artifacts Available" |
+| _Relaxing the One Definition Rule in Interpreted C++_ | 10.5281/zenodo.3579302  | CC'20 AE                            |
+| _Optimizing Persistent Memory Transactions_           | 10.5281/zenodo.3346054  | PACT19 AE                           |
 
 All six are resource type `software` (S1) [API]. For a systems engineer this is the most
 directly useful corner of Zenodo: badged, reviewed-for-reproducibility code from top
@@ -416,19 +420,19 @@ systems and security venues, with permanent identifiers.
 
 Counts by phrase search, 2026-09-01 (S1) [API], all record types:
 
-| Query | Records |
-|---|---|
-| `Arduino` | 5,337 |
-| `FPGA` | 3,334 |
-| `firmware` | 1,878 |
-| `Verilog` | 692 |
-| `"RISC-V"` (quoted) | 495 |
-| `RISCV` | 436 |
-| `"open source hardware"` | 277 |
-| `title:"RISC-V"` | 179 |
-| `KiCad` | 58 |
+| Query                    | Records |
+| ------------------------ | ------- |
+| `Arduino`                | 5,337   |
+| `FPGA`                   | 3,334   |
+| `firmware`               | 1,878   |
+| `Verilog`                | 692     |
+| `"RISC-V"` (quoted)      | 495     |
+| `RISCV`                  | 436     |
+| `"open source hardware"` | 277     |
+| `title:"RISC-V"`         | 179     |
+| `KiCad`                  | 58      |
 
-> **Tokenisation trap — important.** The *unquoted* query `RISC-V` returns **422,778**
+> **Tokenisation trap — important.** The _unquoted_ query `RISC-V` returns **422,778**
 > records. The quoted phrase `"RISC-V"` returns **495**. The hyphen is being treated as a
 > query operator, inflating the count roughly 850×. Negative controls
 > `zzzqqxnotaword12345` (quoted and unquoted) both return 0, so the engine is not simply
@@ -443,18 +447,18 @@ is where open hardware occasionally gets archived.
 42,971 communities exist (S1) [API]. Communities are self-service collections with
 depositor-side curation. Verified record counts, 2026-09-01 (S1) [API]:
 
-| Community slug | Title | Records |
-|---|---|---|
-| `swcarpentry` | Software Carpentry | 49 |
-| `hardwarex` | HardwareX | 44 |
-| `sosy-lab-software` | SoSy-Lab Software Collection | 32 |
-| `artifact-evaluation` | Artifact Evaluation | 10 |
-| `openhardware_academy` | The archive of open hardware academy lessons and materials | 8 |
-| `ohresearch` | Open Hardware researchers group | 5 |
-| `hardware-fab` | Hardware-Fab | 2 |
-| `hw_security` | Hardware Security | 1 |
+| Community slug         | Title                                                      | Records |
+| ---------------------- | ---------------------------------------------------------- | ------- |
+| `swcarpentry`          | Software Carpentry                                         | 49      |
+| `hardwarex`            | HardwareX                                                  | 44      |
+| `sosy-lab-software`    | SoSy-Lab Software Collection                               | 32      |
+| `artifact-evaluation`  | Artifact Evaluation                                        | 10      |
+| `openhardware_academy` | The archive of open hardware academy lessons and materials | 8       |
+| `ohresearch`           | Open Hardware researchers group                            | 5       |
+| `hardware-fab`         | Hardware-Fab                                               | 2       |
+| `hw_security`          | Hardware Security                                          | 1       |
 
-Community *search* totals: `hardware` 652, `electronics` 702, `software` 3,382,
+Community _search_ totals: `hardware` 652, `electronics` 702, `software` 3,382,
 `"open hardware"` 12 (S1) [API].
 
 **Read those numbers carefully.** The hardware and open-hardware communities contain
@@ -465,7 +469,7 @@ aid at best; they are not a curation layer you can rely on, and you should not u
 community membership as a filter when surveying Zenodo. [INF]
 
 Negative control: `https://zenodo.org/api/communities/zzz-not-a-real-community-999`
-returns **HTTP 404 NOT FOUND**, so community slugs *do* fail cleanly (unlike facet
+returns **HTTP 404 NOT FOUND**, so community slugs _do_ fail cleanly (unlike facet
 values) (S1) [API].
 
 > **Community search is also fuzzy:** querying communities for `FPGA` returned 37 results
@@ -474,13 +478,13 @@ values) (S1) [API].
 
 ## 7. Landmark papers (software · distributed systems · databases · electronics · security)
 
-Zenodo is not where landmark *papers* in these fields first appear — that is arXiv and
+Zenodo is not where landmark _papers_ in these fields first appear — that is arXiv and
 IACR ePrint. What Zenodo holds is the **landmark software and artifacts** behind papers.
 The genuinely notable deposits are those in §6.2 (pandas, scikit-learn, Astropy, YOLOv5,
 Scientific colour maps) and the artifact packages in §6.3.
 
 For the template's "preprint first?" question: **none of these are preprints.** They are
-software releases and supplementary artifacts, in every case deposited *alongside or after*
+software releases and supplementary artifacts, in every case deposited _alongside or after_
 a publication, not in advance of one. Where a relation exists it is
 `isSupplementTo` (to a GitHub tag) or `isDocumentedBy` (to a journal DOI) — e.g. Scientific
 colour maps → `10.5194/gmd-2017-328` (S1) [API]. I found **no** case of a field-defining
@@ -540,16 +544,16 @@ mirror built from OAI-PMH will silently retain tombstoned material. [INF]
 
 ### 8.4 Negative controls (as required by house method)
 
-| Probe | Result | Lesson |
-|---|---|---|
-| `?type=notarealtype123` | **HTTP 200**, `total: 0` | Invalid facets look like empty results |
-| `?type=publication&subtype=notarealsubtype123` | **HTTP 200**, `total: 0` | Same |
-| `q=zzzqqxnotaword12345` | HTTP 200, `total: 0` | Text search behaves correctly |
-| `/api/records/999999999` | **HTTP 404** + explicit message | Record IDs fail cleanly |
-| `https://doi.org/10.5281/zenodo.999999999` | **HTTP 404** | Unregistered DOIs fail cleanly |
-| `/api/communities/zzz-not-a-real-community-999` | **HTTP 404** | Community slugs fail cleanly |
-| `oai2d?verb=NotAVerb` | `<error code="badArgument">` | OAI-PMH validates properly |
-| `help.zenodo.org/docs/<bogus>/` | HTTP 404, 9,379 bytes (consistent) | Docs 404s are identifiable by size |
+| Probe                                           | Result                             | Lesson                                 |
+| ----------------------------------------------- | ---------------------------------- | -------------------------------------- |
+| `?type=notarealtype123`                         | **HTTP 200**, `total: 0`           | Invalid facets look like empty results |
+| `?type=publication&subtype=notarealsubtype123`  | **HTTP 200**, `total: 0`           | Same                                   |
+| `q=zzzqqxnotaword12345`                         | HTTP 200, `total: 0`               | Text search behaves correctly          |
+| `/api/records/999999999`                        | **HTTP 404** + explicit message    | Record IDs fail cleanly                |
+| `https://doi.org/10.5281/zenodo.999999999`      | **HTTP 404**                       | Unregistered DOIs fail cleanly         |
+| `/api/communities/zzz-not-a-real-community-999` | **HTTP 404**                       | Community slugs fail cleanly           |
+| `oai2d?verb=NotAVerb`                           | `<error code="badArgument">`       | OAI-PMH validates properly             |
+| `help.zenodo.org/docs/<bogus>/`                 | HTTP 404, 9,379 bytes (consistent) | Docs 404s are identifiable by size     |
 
 **The single most important row is the first.** Facet-value typos are silent on this API.
 Any count you take from a `type=`/`subtype=` filter must be cross-checked against the
@@ -559,7 +563,7 @@ Any count you take from a `type=`/`subtype=` filter must be cross-checked agains
 
 `https://zenodo.org/robots.txt` (S1) [WEB] disallows `/search`, `/api`, `/uploads`,
 `/records/*/preview` and `/api/records/*/files-archive`; allows `/api/records/*/files`;
-sets `Crawl-delay: 10`. Note the tension: `/api` is *disallowed to crawlers* while
+sets `Crawl-delay: 10`. Note the tension: `/api` is _disallowed to crawlers_ while
 simultaneously being the documented, rate-limit-headered public interface. Read it as "do
 not spider the API as if it were pages"; scripted API use within the published rate limits
 is the intended path. [INF]
@@ -587,7 +591,7 @@ is the intended path. [INF]
 - **Metadata is CC0.** "Metadata is licensed under CC0, except for email addresses. All
   metadata is exported via OAI-PMH and can be harvested" (S3) [DOC]. **Text and data
   mining of metadata is therefore unambiguously permitted.**
-- **Full-text/file mining is *not* blanket-permitted** — it depends on each record's
+- **Full-text/file mining is _not_ blanket-permitted** — it depends on each record's
   licence, which varies per record. `other-open` on a heavily used record like YOLOv5 shows
   you cannot assume a standard licence even for prominent software. Check per record.
 
@@ -595,19 +599,19 @@ is the intended path. [INF]
 
 ### 10.1 The launch-year conflict (recorded, not resolved by preference)
 
-| Source | Claim |
-|---|---|
-| Zenodo About page (S2) [DOC] | "Zenodo was launched in **May 2013**" |
-| Zenodo's own citation BibTeX (S2) [DOC] | `year = {2013}` |
-| Wikipedia, *Zenodo* article (S8) [WEB] | "launched on **8 May 2013**, as the successor of the OpenAIRE Orphan Records Repository" |
-| Wikipedia, *List of preprint repositories* (S7) [WEB] | **2011** |
+| Source                                                | Claim                                                                                    |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Zenodo About page (S2) [DOC]                          | "Zenodo was launched in **May 2013**"                                                    |
+| Zenodo's own citation BibTeX (S2) [DOC]               | `year = {2013}`                                                                          |
+| Wikipedia, _Zenodo_ article (S8) [WEB]                | "launched on **8 May 2013**, as the successor of the OpenAIRE Orphan Records Repository" |
+| Wikipedia, _List of preprint repositories_ (S7) [WEB] | **2011**                                                                                 |
 
 **Assessment [INF]:** the weight of evidence is overwhelmingly on **May 2013**, including
-from Wikipedia itself. Wikipedia's *list* is internally inconsistent with Wikipedia's own
-*article*. The most plausible explanation is that 2011 refers to the **OpenAIRE Orphan
+from Wikipedia itself. Wikipedia's _list_ is internally inconsistent with Wikipedia's own
+_article_. The most plausible explanation is that 2011 refers to the **OpenAIRE Orphan
 Records Repository**, the predecessor service Zenodo succeeded, whose content Zenodo
 inherited. **I could not verify a launch date for the Orphan Records Repository itself**,
-so I cannot confirm 2011 is even correct *for the predecessor* — that specific attribution
+so I cannot confirm 2011 is even correct _for the predecessor_ — that specific attribution
 remains **[NOT-VERIFIED]**. Report the record as 2013; note the list entry is unreliable.
 
 Wikipedia's article adds a further wrinkle: "It was relaunched as Zenodo in 2015 to provide
@@ -636,7 +640,7 @@ is post-hoc revocation. See §5.6 — I have **no verified figures** on abuse vo
 ### 10.5 Concept-DOI mis-citation
 
 Because the concept DOI silently follows the latest version (§6.1, verified), a paper that
-cites a concept DOI has *not* pinned the code it ran. This is a widespread and under-noticed
+cites a concept DOI has _not_ pinned the code it ran. This is a widespread and under-noticed
 reproducibility failure. [INF]
 
 ### 10.6 Single-institution concentration
@@ -654,30 +658,30 @@ best-efforts succession plan (§5.3–5.4). This is a well-run, transparently-do
   access-status and file-type distributions, publication-year growth, version ratios,
   community counts, keyword counts, rate-limit headers, landmark deposit metadata,
   artifact-evaluation examples, negative controls.
-- **S2** — Zenodo, *About*, `https://about.zenodo.org/`. Retrieved 2026-09-01. Supports:
+- **S2** — Zenodo, _About_, `https://about.zenodo.org/`. Retrieved 2026-09-01. Supports:
   May 2013 launch, OpenAIRE/EC origin, catch-all design philosophy, InvenioRDM, the
   Zenodotus naming, citation BibTeX with `year = {2013}`.
-- **S3** — Zenodo, *General Policies v1.0*, `https://about.zenodo.org/policies/`.
+- **S3** — Zenodo, _General Policies v1.0_, `https://about.zenodo.org/policies/`.
   Retrieved 2026-09-01. Supports: eligible depositors, data-quality disclaimer, 50 GB
   limit, licence requirement, CC0 metadata, revocation and withdrawal, versioning,
   replicas, retention period, functional-preservation disclaimer, fixity, succession plans.
-- **S4** — Zenodo, *Principles*, `https://about.zenodo.org/principles/`. Retrieved
+- **S4** — Zenodo, _Principles_, `https://about.zenodo.org/principles/`. Retrieved
   2026-09-01. Supports: the no-SLA statement and FAIR mapping.
 - **S5** — Zenodo OAI-PMH, `https://zenodo.org/oai2d?verb=Identify`,
   `?verb=ListMetadataFormats`, `?verb=NotAVerb`. Retrieved 2026-09-01. Supports:
   earliestDatestamp 2014-02-03, `deletedRecord: no`, eight metadata formats, error handling.
 - **S6** — Zenodo FAIR/metadata statements within S4 (DataCite schema compliance, DOI on
   every published record).
-- **S7** — Wikipedia, *List of preprint repositories*, wikitext retrieved via the MediaWiki
+- **S7** — Wikipedia, _List of preprint repositories_, wikitext retrieved via the MediaWiki
   API, 2026-09-01. Supports: the "2011" launch year and ">100,000" size claim for Zenodo,
   and the comparison entries for figshare, Authorea, Synthical, BioHackrXiv.
-- **S8** — Wikipedia, *Zenodo*, retrieved via MediaWiki API, 2026-09-01. Supports: "8 May
+- **S8** — Wikipedia, _Zenodo_, retrieved via MediaWiki API, 2026-09-01. Supports: "8 May
   2013", OpenAIRE Orphan Records Repository predecessor, CERN "marginal activity" and
   CERN & Society Foundation funding, Invenio, the (unverified) 2015 relaunch claim.
-- **S9** — Zenodo Docs, *GitHub and Software → Enable a repository*,
+- **S9** — Zenodo Docs, _GitHub and Software → Enable a repository_,
   `https://help.zenodo.org/docs/github/enable-repository/`. Retrieved 2026-09-01.
   Supports: the four setup steps and automatic ingest of new releases.
-- **S10** — Zenodo Docs, *Describe software → CITATION.cff file*,
+- **S10** — Zenodo Docs, _Describe software → CITATION.cff file_,
   `https://help.zenodo.org/docs/github/describe-software/citation-file/`. Retrieved
   2026-09-01. Supports: `.zenodo.json` precedence over `CITATION.cff`, subset-schema
   implementation, cff-convert validation, Zenodo's stated long-term metadata direction.
@@ -685,12 +689,12 @@ best-efforts succession plan (§5.3–5.4). This is a well-run, transparently-do
   `10.5281/zenodo.3509134` (concept), `10.5281/zenodo.21500199` (version) and
   `10.5281/zenodo.999999999` (negative control); plus `/api/records/999999999`.
   Retrieved 2026-09-01. Supports: §6.1 concept-vs-version resolution behaviour.
-- **S12** — Zenodo Docs, *GitHub and Software* index and *Archive software*,
+- **S12** — Zenodo Docs, _GitHub and Software_ index and _Archive software_,
   `https://help.zenodo.org/docs/github/` and
   `https://help.zenodo.org/docs/github/archive-software/`. Retrieved 2026-09-01.
   Supports: the Software Heritage archival relationship and the single-compressed-file
   eligibility rule. Sub-pages below `archive-software/` returned HTTP 404 at retrieval.
-- **S13** — Zenodo Docs, *Manage versions*,
+- **S13** — Zenodo Docs, _Manage versions_,
   `https://help.zenodo.org/docs/deposit/manage-versions/`. Retrieved 2026-09-01.
   Supports: new-version workflow, file import between versions, "completely new record
   with separate metadata, files and persistent identifier… linked to all previous and

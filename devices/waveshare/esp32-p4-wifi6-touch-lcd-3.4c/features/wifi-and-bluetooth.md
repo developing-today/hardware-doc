@@ -23,14 +23,14 @@ surprises live.
                             flashed via its OWN header)
 ```
 
-| Item | Value |
-|---|---|
-| Radio module | ESP32-C6-MINI-1-N4 |
-| Host link | SDIO |
-| Software model | Espressif `esp_hosted` / `esp_wifi_remote` split stack |
-| Capabilities | Wi-Fi 6 (802.11ax, 2.4 GHz), Bluetooth 5 LE, 802.15.4 |
-| C6 flashing | **Separate SH1.0 4-pin header** |
-| Components | `espressif/esp_hosted: "*"`, `espressif/esp_wifi_remote: "*"` |
+| Item           | Value                                                         |
+| -------------- | ------------------------------------------------------------- |
+| Radio module   | ESP32-C6-MINI-1-N4                                            |
+| Host link      | SDIO                                                          |
+| Software model | Espressif `esp_hosted` / `esp_wifi_remote` split stack        |
+| Capabilities   | Wi-Fi 6 (802.11ax, 2.4 GHz), Bluetooth 5 LE, 802.15.4         |
+| C6 flashing    | **Separate SH1.0 4-pin header**                               |
+| Components     | `espressif/esp_hosted: "*"`, `espressif/esp_wifi_remote: "*"` |
 
 Note "Wi-Fi 6" here means **2.4 GHz 802.11ax**. The ESP32-C6 is a 2.4 GHz-only part. Do not expect
 5 GHz or 6 GHz operation from a board marketed as "WIFI6".
@@ -55,7 +55,7 @@ Reference project:
 `../../esp32-p4-wifi6-touch-lcd-xc-shared/artifacts/demo/ESP-IDF/04_wifistation/`
 
 The API surface is deliberately close to normal ESP-IDF Wi-Fi, so most example code ports with
-little change. What does *not* port is anything assuming the radio is local — RF calibration,
+little change. What does _not_ port is anything assuming the radio is local — RF calibration,
 direct PHY access, or coexistence tuning.
 
 > The `"*"` version floats in Waveshare's manifests. `esp_hosted` and `esp_wifi_remote` are
@@ -66,10 +66,10 @@ direct PHY access, or coexistence tuning.
 
 This is where boards "break".
 
-| Target | Port | Purpose |
-|---|---|---|
+| Target       | Port                     | Purpose          |
+| ------------ | ------------------------ | ---------------- |
 | **ESP32-P4** | Type-C (CH343P USB-UART) | Your application |
-| **ESP32-C6** | **SH1.0 4-pin header** | Radio firmware |
+| **ESP32-C6** | **SH1.0 4-pin header**   | Radio firmware   |
 
 The board exposes **two** SH1.0 4-pin headers — one brings out the C6 for firmware flashing, one
 brings out the P4 serial port for flashing and debugging. They are not interchangeable.
@@ -84,10 +84,10 @@ easy-to-hit failure mode.
 
 ## Resource conflicts
 
-| Resource | Shared with | Note |
-|---|---|---|
-| SDIO bus to C6 | — | Dedicated to the radio link |
-| SDIO 3.0 microSD | **Possibly the same peripheral** | See below |
+| Resource         | Shared with                      | Note                        |
+| ---------------- | -------------------------------- | --------------------------- |
+| SDIO bus to C6   | —                                | Dedicated to the radio link |
+| SDIO 3.0 microSD | **Possibly the same peripheral** | See below                   |
 
 The board has **two** SDIO consumers: the C6 radio link and the microSD slot. The
 [microSD pins are now known](../pinouts-and-buses.md#microsd--connector-sd1) — CLK 43, CMD 44,
@@ -99,13 +99,13 @@ the C6 link's own SDIO net names were not traced.
 
 The `netseye/linux-waveshare-xc` port states:
 
-> *"microSD — **Mutually exclusive with Wi-Fi/BT**. P4 exposes one DW-MMC host; this build selects
-> C6 SDIO slot 1 instead of card slot 0."*
+> _"microSD — **Mutually exclusive with Wi-Fi/BT**. P4 exposes one DW-MMC host; this build selects
+> C6 SDIO slot 1 instead of card slot 0."_
 
 So: one DW-MMC controller, two slots — **slot 0 = microSD, slot 1 = the C6 radio link** — and their
 build picks one.
 
-**Caveats:** community evidence, about a *Linux* port rather than ESP-IDF, and explicitly
+**Caveats:** community evidence, about a _Linux_ port rather than ESP-IDF, and explicitly
 unvalidated on hardware by its own author. ESP-IDF may arbitrate differently.
 
 **Practical guidance is unchanged, but firmer: do not design around simultaneous microSD and Wi-Fi
@@ -116,13 +116,13 @@ GPIO54 active-high** — see [`pinouts-and-buses.md`](../pinouts-and-buses.md#es
 
 ## Limits
 
-| Limit | Value | Kind |
-|---|---|---|
-| Bands | 2.4 GHz only | Silicon (ESP32-C6) |
-| Standards | Wi-Fi 6 (11ax), BT 5 LE, 802.15.4 | Silicon |
-| Host link | SDIO | Board |
-| Throughput | **Unknown — not measured** | — |
-| Latency | **Unknown — not measured** | — |
+| Limit      | Value                             | Kind               |
+| ---------- | --------------------------------- | ------------------ |
+| Bands      | 2.4 GHz only                      | Silicon (ESP32-C6) |
+| Standards  | Wi-Fi 6 (11ax), BT 5 LE, 802.15.4 | Silicon            |
+| Host link  | SDIO                              | Board              |
+| Throughput | **Unknown — not measured**        | —                  |
+| Latency    | **Unknown — not measured**        | —                  |
 
 Throughput and latency are bounded by the SDIO link and the hosted-stack overhead, **not** by the
 radio alone. No figure is given because none was measured, and quoting an ESP32-C6 standalone

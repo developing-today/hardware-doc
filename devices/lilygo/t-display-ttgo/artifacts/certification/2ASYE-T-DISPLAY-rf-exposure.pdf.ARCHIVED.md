@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t-display-ttgo/artifacts/certification/2ASYE-T-DISPLAY-rf-exposure.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-ttgo/artifacts/certification/2ASYE-T-DISPLAY-rf-exposure.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 172,367 B (0.16 MiB) |
-| SHA-256 | `9eb5745466139f519ee424ebd7fb13dccb36752fee22d3d85a6e85110bc6c5d6` |
-| FCC ID | **`2ASYE-T-DISPLAY`** |
-| Exhibit type | **RF Exposure Info** |
-| Exhibit title, as filed | RF Exposure |
-| FCC document id | 5793880 |
-| Upstream publication date | 2022-04-01 |
-| Grant date | 2022-04-01 |
-| Equipment class | T-Display, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | Shenzhen Accurate Technology Co., Ltd. |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t-display-ttgo/artifacts/certification/2ASYE-T-DISPLAY-rf-exposure.pdf`                                                                                  |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-ttgo/artifacts/certification/2ASYE-T-DISPLAY-rf-exposure.pdf`                                             |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 172,367 B (0.16 MiB)                                                                                                                                                     |
+| SHA-256                   | `9eb5745466139f519ee424ebd7fb13dccb36752fee22d3d85a6e85110bc6c5d6`                                                                                                       |
+| FCC ID                    | **`2ASYE-T-DISPLAY`**                                                                                                                                                    |
+| Exhibit type              | **RF Exposure Info**                                                                                                                                                     |
+| Exhibit title, as filed   | RF Exposure                                                                                                                                                              |
+| FCC document id           | 5793880                                                                                                                                                                  |
+| Upstream publication date | 2022-04-01                                                                                                                                                               |
+| Grant date                | 2022-04-01                                                                                                                                                               |
+| Equipment class           | T-Display, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                  |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | Shenzhen Accurate Technology Co., Ltd.                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

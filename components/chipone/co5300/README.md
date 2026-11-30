@@ -10,14 +10,14 @@ three round panels sold as **T-Display-S3 AMOLED 1.43″/1.75″** (466 × 466).
 
 ## 1. Identity
 
-| Property | Value |
-|---|---|
-| Part | **CO5300** |
-| Datasheet version | **V0.01**, 2023 |
-| Publisher | Chipone Technology (Beijing) Co., Ltd. |
-| Local artifact | [`artifacts/co5300-datasheet-v0.01-lilygo-mirror.pdf`](artifacts/co5300-datasheet-v0.01-lilygo-mirror.pdf) — **archived**, see the placeholder beside it. 13 236 092 B, SHA-256 `2ad0461aec31aa046e2661f52f43e9c36b36218c58c53f07217c73bef7d710c6` |
-| Mirror sources (two, identical size) | `Xinyuan-LilyGO/T-Display-S3-AMOLED-1.64` → `information/CO5300_V0.01.pdf` @ `e236a4dfb3295c473d8ac7c240cbea93313707c0` · `Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75` → same filename @ `87aabe888eea6a7c0f95ce1991ca75fa98c2a172` |
-| Licence | Chipone copyright. The 1.64 repo is **GPL-3.0** and the 1.43-1.75 repo **MIT**; neither covers the PDF. **Redistribution status: unknown** |
+| Property                             | Value                                                                                                                                                                                                                                              |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Part                                 | **CO5300**                                                                                                                                                                                                                                         |
+| Datasheet version                    | **V0.01**, 2023                                                                                                                                                                                                                                    |
+| Publisher                            | Chipone Technology (Beijing) Co., Ltd.                                                                                                                                                                                                             |
+| Local artifact                       | [`artifacts/co5300-datasheet-v0.01-lilygo-mirror.pdf`](artifacts/co5300-datasheet-v0.01-lilygo-mirror.pdf) — **archived**, see the placeholder beside it. 13 236 092 B, SHA-256 `2ad0461aec31aa046e2661f52f43e9c36b36218c58c53f07217c73bef7d710c6` |
+| Mirror sources (two, identical size) | `Xinyuan-LilyGO/T-Display-S3-AMOLED-1.64` → `information/CO5300_V0.01.pdf` @ `e236a4dfb3295c473d8ac7c240cbea93313707c0` · `Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75` → same filename @ `87aabe888eea6a7c0f95ce1991ca75fa98c2a172`              |
+| Licence                              | Chipone copyright. The 1.64 repo is **GPL-3.0** and the 1.43-1.75 repo **MIT**; neither covers the PDF. **Redistribution status: unknown**                                                                                                         |
 
 Archived rather than kept in-tree at 12.6 MiB — it is the largest single artifact this pass
 produced. The placeholder carries the hash, size and both re-acquisition URLs.
@@ -26,7 +26,7 @@ produced. The placeholder carries the hash, size and both re-acquisition URLs.
 
 The PDF's text layer uses a **uniform +0x1D code-point offset**. Extracted naively it reads
 `&2||2/(' … &+,321(7HFKQRORJ\`, and through the `/ToUnicode` CMap it reads
-`FOD300 … FHHPONE TecOnology` — *human-legible and wrong*, which is the most dangerous
+`FOD300 … FHHPONE TecOnology` — _human-legible and wrong_, which is the most dangerous
 extraction failure there is.
 
 Both decode consistently to **`CO5300 … CHIPONE Technology (Beijing) Co., Ltd.
@@ -46,16 +46,16 @@ Chipone part number. Whether they are:
 - a rebadge for a particular panel maker, or
 - a successor/predecessor pair,
 
-is **not established.** The datasheet LilyGO ships says only *CO5300*. Recorded as an open
+is **not established.** The datasheet LilyGO ships says only _CO5300_. Recorded as an open
 question rather than resolved by assumption.
 
 ## 4. Board usage
 
-| Board | Panel | Touch partner | Bus |
-|---|---|---|---|
-| [T-Display-S3 AMOLED 1.64″](../../../devices/lilygo/t-display-s3-amoled-1-64/README.md) | 280 × 456 | [FT3168](../../focaltech/ft3168/README.md) | QSPI |
-| [T-Display-S3 AMOLED 1.43″](../../../devices/lilygo/t-display-s3-amoled-1-43-1-75/README.md), build symbol `DO0143FMST10` | 466 × 466 round | FT3168 | QSPI |
-| [T-Display-S3 AMOLED 1.75″](../../../devices/lilygo/t-display-s3-amoled-1-43-1-75/README.md), build symbol `H0175Y003AM` | 466 × 466 round | CST9217 | QSPI |
+| Board                                                                                                                     | Panel           | Touch partner                              | Bus  |
+| ------------------------------------------------------------------------------------------------------------------------- | --------------- | ------------------------------------------ | ---- |
+| [T-Display-S3 AMOLED 1.64″](../../../devices/lilygo/t-display-s3-amoled-1-64/README.md)                                   | 280 × 456       | [FT3168](../../focaltech/ft3168/README.md) | QSPI |
+| [T-Display-S3 AMOLED 1.43″](../../../devices/lilygo/t-display-s3-amoled-1-43-1-75/README.md), build symbol `DO0143FMST10` | 466 × 466 round | FT3168                                     | QSPI |
+| [T-Display-S3 AMOLED 1.75″](../../../devices/lilygo/t-display-s3-amoled-1-43-1-75/README.md), build symbol `H0175Y003AM`  | 466 × 466 round | CST9217                                    | QSPI |
 
 The 1.43″ board's **other** build option, `DO0143FAT01`, uses an
 [SH8601](../../shenghe-microelectronics/sh8601z/README.md) instead — so one product page ships

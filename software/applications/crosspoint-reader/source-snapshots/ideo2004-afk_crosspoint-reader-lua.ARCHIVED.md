@@ -2,7 +2,7 @@
 
 > ⚠ **The upstream repository no longer exists.** `https://github.com/ideo2004-afk/crosspoint-reader-lua`
 > returned **HTTP 404** on **2026-09-20** to both the web and the REST API, and
-> `git ls-remote` reports *"Repository not found"*. There is **no Wayback Machine
+> `git ls-remote` reports _"Repository not found"_. There is **no Wayback Machine
 > capture** (`archive.org/wayback/available` returns an empty `archived_snapshots`
 > object). **This snapshot is, as far as this project can establish, the only
 > surviving copy.**
@@ -10,37 +10,37 @@
 > The owning account `ideo2004-afk` still exists (API 200), so the repository was
 > deleted or made private rather than the account being removed.
 
-| | |
-|---|---|
-| **What it was** | A fork of [CrossPoint Reader](../README.md) that stayed on the **pre-FreeInk** `open-x4-epaper/community-sdk`, on branch `crosspoint-flow` |
-| **Cloned** | 2026-09-01 (full history — **not** shallow) |
-| **Verified dead** | 2026-09-20 |
-| **Archive path** | `archive/software/applications/crosspoint-reader/source-snapshots/ideo2004-afk_crosspoint-reader-lua.bundle` |
-| **Reacquisition** | **`lost`** — no public source remains |
+|                   |                                                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **What it was**   | A fork of [CrossPoint Reader](../README.md) that stayed on the **pre-FreeInk** `open-x4-epaper/community-sdk`, on branch `crosspoint-flow` |
+| **Cloned**        | 2026-09-01 (full history — **not** shallow)                                                                                                |
+| **Verified dead** | 2026-09-20                                                                                                                                 |
+| **Archive path**  | `archive/software/applications/crosspoint-reader/source-snapshots/ideo2004-afk_crosspoint-reader-lua.bundle`                               |
+| **Reacquisition** | **`lost`** — no public source remains                                                                                                      |
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Origin URL | `https://github.com/ideo2004-afk/crosspoint-reader-lua.git` (**dead**) |
-| Branch | `crosspoint-flow` (the clone's HEAD) |
-| HEAD commit | `6bc3bcd92f9c8db991ac59a262df3ac00948bae1` |
-| HEAD date | 2026-04-03T15:55:49+08:00 |
-| `git describe` | `v3.0.1-1-g6bc3bcd` |
-| Root commit | `2ccdbeecc8b85a019422f80c5e9b0c70aaf92901` "Public release" — **shared with upstream `crosspoint-reader`**, confirming a true fork with inherited history |
-| Commits (all refs) | **784** |
-| Refs in bundle | **59** (branches + tags through `v3.0.1`) |
-| Licence | MIT (`LICENSE` present in tree) |
+| Field              | Value                                                                                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Origin URL         | `https://github.com/ideo2004-afk/crosspoint-reader-lua.git` (**dead**)                                                                                    |
+| Branch             | `crosspoint-flow` (the clone's HEAD)                                                                                                                      |
+| HEAD commit        | `6bc3bcd92f9c8db991ac59a262df3ac00948bae1`                                                                                                                |
+| HEAD date          | 2026-04-03T15:55:49+08:00                                                                                                                                 |
+| `git describe`     | `v3.0.1-1-g6bc3bcd`                                                                                                                                       |
+| Root commit        | `2ccdbeecc8b85a019422f80c5e9b0c70aaf92901` "Public release" — **shared with upstream `crosspoint-reader`**, confirming a true fork with inherited history |
+| Commits (all refs) | **784**                                                                                                                                                   |
+| Refs in bundle     | **59** (branches + tags through `v3.0.1`)                                                                                                                 |
+| Licence            | MIT (`LICENSE` present in tree)                                                                                                                           |
 
 ## The archived file
 
-| Field | Value |
-|---|---|
-| Filename | `ideo2004-afk_crosspoint-reader-lua.bundle` |
-| Format | `git bundle` (v2, SHA-1) |
-| Bytes | **264 162 782** |
-| SHA-256 | `86006e0e84e0b66d7b6aaeaa6245a9081f3680303ed2e8d0b591b650961c85f8` |
-| Integrity | `git bundle verify` → *"The bundle records a complete history"* |
+| Field     | Value                                                              |
+| --------- | ------------------------------------------------------------------ |
+| Filename  | `ideo2004-afk_crosspoint-reader-lua.bundle`                        |
+| Format    | `git bundle` (v2, SHA-1)                                           |
+| Bytes     | **264 162 782**                                                    |
+| SHA-256   | `86006e0e84e0b66d7b6aaeaa6245a9081f3680303ed2e8d0b591b650961c85f8` |
+| Integrity | `git bundle verify` → _"The bundle records a complete history"_    |
 
 A bundle rather than a directory tree: it carries **all 59 refs and the complete
 784-commit history** in one hashable file, and the working tree is reproducible
@@ -62,7 +62,7 @@ cd crosspoint-reader-lua && git checkout crosspoint-flow
 `git clone` from a bundle restores every ref. **Without the archive there is no
 recovery path** — see the warning at the top.
 
-## What is permanently lost even *with* this snapshot
+## What is permanently lost even _with_ this snapshot
 
 **The fork's SDK pin cannot be reconstructed by anyone.** Its `.gitmodules`:
 
@@ -76,10 +76,10 @@ and the gitlink at HEAD records `a75faa8880d28df2b8e6fbd21de5a4a5b2906c67`.
 
 That commit is **gone from every location checked** (`executed-success`, 2026-09-20):
 
-| Location | Result |
-|---|---|
+| Location                                                          | Result                                                    |
+| ----------------------------------------------------------------- | --------------------------------------------------------- |
 | Upstream `open-x4-epaper/community-sdk` (which **is** still live) | `fatal: remote error: upload-pack: not our ref a75faa88…` |
-| The clone's own submodule object store | `git cat-file -t` → *"could not get object info"* |
+| The clone's own submodule object store                            | `git cat-file -t` → _"could not get object info"_         |
 
 So the exact SDK revision this fork built against **can never be recovered**, and
 `git submodule update` will always fail. Whoever took the snapshot worked around
@@ -99,7 +99,7 @@ Against the [archiving test](../../../../.agents/skills/hardware-device-research
 this fails the "reacquirable" criterion outright — the artifact is **primary and
 irreplaceable**, which is the stated reason to retain rather than discard. The
 other nine clones taken in the same session were left in scratch precisely
-because they *are* reacquirable.
+because they _are_ reacquirable.
 
 Its research value is modest but real, and it is the reason the loss matters:
 

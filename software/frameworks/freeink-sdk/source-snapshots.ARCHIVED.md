@@ -8,17 +8,17 @@ path is a convenience, not the contract.
 
 ## What is held
 
-| Field | Value |
-|---|---|
-| Repository | `https://github.com/Free-Ink/freeink-sdk.git` |
-| Branch | `main` |
-| HEAD | `24003795381a6c23630a26472ae3b06550333e71` |
-| HEAD date | 2026-09-01 |
-| Commits (all refs) | 479 · **not shallow** |
-| Working tree | clean |
-| Licence | MIT (`LICENSE` in tree) |
-| Cloned | 2026-09-01 · upstream re-checked 2026-09-20, **live**, 135 refs |
-| Tree SHA-256 | `2067a944b8a54b0b2caccb1f13191ec67c491e378b421180b64b260f396e8f99` |
+| Field              | Value                                                              |
+| ------------------ | ------------------------------------------------------------------ |
+| Repository         | `https://github.com/Free-Ink/freeink-sdk.git`                      |
+| Branch             | `main`                                                             |
+| HEAD               | `24003795381a6c23630a26472ae3b06550333e71`                         |
+| HEAD date          | 2026-09-01                                                         |
+| Commits (all refs) | 479 · **not shallow**                                              |
+| Working tree       | clean                                                              |
+| Licence            | MIT (`LICENSE` in tree)                                            |
+| Cloned             | 2026-09-01 · upstream re-checked 2026-09-20, **live**, 135 refs    |
+| Tree SHA-256       | `2067a944b8a54b0b2caccb1f13191ec67c491e378b421180b64b260f396e8f99` |
 
 This is the clone [`architecture.md`](architecture.md) and
 [`papermono-window-refresh.md`](papermono-window-refresh.md) were written from.
@@ -34,8 +34,8 @@ difference between them**, only different pins. Two 2026-09-02 analysis document
 feature as a downstream patch upstream lacked; it had merged six days before they were written.
 Corrected with evidence in [`papermono-window-refresh.md`](papermono-window-refresh.md).
 
-**Generalisable:** treat those documents' *upstream-status* claims with suspicion; their
-*source-reading* claims held up well.
+**Generalisable:** treat those documents' _upstream-status_ claims with suspicion; their
+_source-reading_ claims held up well.
 
 The patch itself is retained in this repository at
 [`artifacts/freeink-paper-mono-window-refresh.patch`](artifacts/) — 10 747 B, SHA-256
@@ -54,8 +54,8 @@ The archived copy carries full history, so it can also serve as a clone source d
 
 ## Related archives
 
-| Contents | Archive path | Placeholder |
-|---|---|---|
-| CrossPoint + its forks + the old `community-sdk` | `archive/software/applications/crosspoint-reader/source-snapshots/` | [`…/source-snapshots/README.md`](../../applications/crosspoint-reader/source-snapshots/README.md) |
-| Independent FreeInk consumers | `archive/software/ecosystems/crosspoint-freeink/source-snapshots/` | [`…/source-snapshots.ARCHIVED.md`](../../ecosystems/crosspoint-freeink/source-snapshots.ARCHIVED.md) |
-| API captures, fork listings, pre-clone extracts | `archive/software/ecosystems/crosspoint-freeink/research-captures/` | [`…/research-captures.ARCHIVED.md`](../../ecosystems/crosspoint-freeink/research-captures.ARCHIVED.md) |
+| Contents                                         | Archive path                                                        | Placeholder                                                                                            |
+| ------------------------------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| CrossPoint + its forks + the old `community-sdk` | `archive/software/applications/crosspoint-reader/source-snapshots/` | [`…/source-snapshots/README.md`](../../applications/crosspoint-reader/source-snapshots/README.md)      |
+| Independent FreeInk consumers                    | `archive/software/ecosystems/crosspoint-freeink/source-snapshots/`  | [`…/source-snapshots.ARCHIVED.md`](../../ecosystems/crosspoint-freeink/source-snapshots.ARCHIVED.md)   |
+| API captures, fork listings, pre-clone extracts  | `archive/software/ecosystems/crosspoint-freeink/research-captures/` | [`…/research-captures.ARCHIVED.md`](../../ecosystems/crosspoint-freeink/research-captures.ARCHIVED.md) |

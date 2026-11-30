@@ -2,24 +2,24 @@
 
 This file is a placeholder standing in for a binary that was moved out of the repository.
 
-| Field | Value |
-|---|---|
-| Original relative path | `devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/tools/sscom5.13.1/sscom5.13.1.exe` |
-| Archived to | `archive/devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/tools/sscom5.13.1/sscom5.13.1.exe` |
-| Archive date | **2026-08-24** |
-| What it is | The **SSCOM V5.13.1 Windows serial terminal executable** — a 32-bit Windows GUI program. See [`README.md`](./README.md) for what SSCOM is and why it is here at all |
-| SHA-256 | `51ea245a3d07436a86a4449b2791c1f37fa60e181dd128e8d7dd79cc1ad836ce` |
-| Size | **451,072 bytes** (440.5 KiB) |
-| Container it came from | `../Sscom5.13.1.zip` — **still present in this repository**, 420,199 bytes, SHA-256 `d85cce9c2494ec7de0163410f45d998c03ed181f01536979a3e0a0dd1256aa07` |
-| Container file count | 3 members (2 regular files + 1 directory entry); 456,154 bytes extracted |
-| Container extracted-tree digest | see [`README.md`](./README.md) |
-| Version | **5.13.1** (distribution label, from the archive/filename). PE `VS_VERSION_INFO` reports `FileVersion 1.0.0.21`, `ProductVersion 1.0.0.0` — the author does not keep the resource version in step with the release name |
-| Build date | **PE header timestamp `0x592960EC` = 2017-05-27 03:38:20 UTC.** ZIP member mtime is 2018-06-22 11:09 (repackaging date). Upstream `daxia.com` serves its `sscom.rar` with `Last-Modified: Fri, 26 May 2017 15:49:21 GMT` — **independently corroborating the 2017-05 build** |
-| Architecture | `PE32 executable (GUI) Intel 80386, for MS Windows, 10 sections` — 32-bit x86 |
-| Author / vendor | **Song Kaihua (宋凯华), "大虾" / daxia** — <http://www.daxia.com>. Repackaged and mirrored by Waveshare |
-| License | **None stated.** Chinese freeware/shareware with an in-app registration solicitation. Redistribution status `unknown` |
-| Upstream repo / git commit | **Not applicable** — no public VCS. (Historical note: a `sscom_source.zip` was published on `daxia.com` in 2006 for a much older version; it is *not* the source of this build. Internet Archive captures exist from 2006-12-15 and 2007-02-05 at `http://www.daxia.com/download/sscom_source.zip`) |
-| Disposition | archived (`local-cache` outside the repository) |
+| Field                           | Value                                                                                                                                                                                                                                                                                               |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original relative path          | `devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/tools/sscom5.13.1/sscom5.13.1.exe`                                                                                                                                                                                                         |
+| Archived to                     | `archive/devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/tools/sscom5.13.1/sscom5.13.1.exe`                                                                                                                                                                                                 |
+| Archive date                    | **2026-08-24**                                                                                                                                                                                                                                                                                      |
+| What it is                      | The **SSCOM V5.13.1 Windows serial terminal executable** — a 32-bit Windows GUI program. See [`README.md`](./README.md) for what SSCOM is and why it is here at all                                                                                                                                 |
+| SHA-256                         | `51ea245a3d07436a86a4449b2791c1f37fa60e181dd128e8d7dd79cc1ad836ce`                                                                                                                                                                                                                                  |
+| Size                            | **451,072 bytes** (440.5 KiB)                                                                                                                                                                                                                                                                       |
+| Container it came from          | `../Sscom5.13.1.zip` — **still present in this repository**, 420,199 bytes, SHA-256 `d85cce9c2494ec7de0163410f45d998c03ed181f01536979a3e0a0dd1256aa07`                                                                                                                                              |
+| Container file count            | 3 members (2 regular files + 1 directory entry); 456,154 bytes extracted                                                                                                                                                                                                                            |
+| Container extracted-tree digest | see [`README.md`](./README.md)                                                                                                                                                                                                                                                                      |
+| Version                         | **5.13.1** (distribution label, from the archive/filename). PE `VS_VERSION_INFO` reports `FileVersion 1.0.0.21`, `ProductVersion 1.0.0.0` — the author does not keep the resource version in step with the release name                                                                             |
+| Build date                      | **PE header timestamp `0x592960EC` = 2017-05-27 03:38:20 UTC.** ZIP member mtime is 2018-06-22 11:09 (repackaging date). Upstream `daxia.com` serves its `sscom.rar` with `Last-Modified: Fri, 26 May 2017 15:49:21 GMT` — **independently corroborating the 2017-05 build**                        |
+| Architecture                    | `PE32 executable (GUI) Intel 80386, for MS Windows, 10 sections` — 32-bit x86                                                                                                                                                                                                                       |
+| Author / vendor                 | **Song Kaihua (宋凯华), "大虾" / daxia** — <http://www.daxia.com>. Repackaged and mirrored by Waveshare                                                                                                                                                                                             |
+| License                         | **None stated.** Chinese freeware/shareware with an in-app registration solicitation. Redistribution status `unknown`                                                                                                                                                                               |
+| Upstream repo / git commit      | **Not applicable** — no public VCS. (Historical note: a `sscom_source.zip` was published on `daxia.com` in 2006 for a much older version; it is _not_ the source of this build. Internet Archive captures exist from 2006-12-15 and 2007-02-05 at `http://www.daxia.com/download/sscom_source.zip`) |
+| Disposition                     | archived (`local-cache` outside the repository)                                                                                                                                                                                                                                                     |
 
 ## Why removal was OK
 
@@ -37,7 +37,7 @@ This file is a placeholder standing in for a binary that was moved out of the re
 
 The size saved is trivial (441 KiB). The reason to do it is hygiene, not bytes. **The ZIP was
 deliberately kept** rather than archived instead: at 420 KB it is the byte-exact original, and
-keeping it means the `.exe` is recoverable offline. Storing both the ZIP *and* its extracted
+keeping it means the `.exe` is recoverable offline. Storing both the ZIP _and_ its extracted
 `.exe` was the only genuine redundancy, and that is what was removed.
 
 ## Reacquire
@@ -89,9 +89,9 @@ EOF
 
 ## URL probe results (2026-08-24)
 
-| URL | HTTP | Content-Length | Last-Modified | Notes |
-|---|---|---:|---|---|
-| `https://files.waveshare.com/wiki/common/Sscom5.13.1.zip` | `200 OK` | 420199 — **matches local ZIP exactly** | `Mon, 28 Oct 2024 11:37:49 GMT` | Waveshare's `/wiki/common/` shared pool — linked from many product wikis, so not tied to this product's page |
-| `http://www.daxia.com/download/sscom.rar` | `200 OK` | 417621 | `Fri, 26 May 2017 15:49:21 GMT` | **Upstream author.** Site front page advertises "SSCOM5.13". Different container (`.rar`), same program |
-| `https://web.archive.org/cdx/…/Sscom5.13.1.zip` | `200 OK` | — | 5 captures: 2025-08-22, 2025-10-30, 2026-01-02, 2026-02-12, 2026-03-13 | All share CDX content digest `UYKG6LAWS4A3GST2QVFHHJGR7RPYMJGH` — the file has not changed across seven months of captures |
-| `https://web.archive.org/cdx/…/daxia.com/download/sscom.rar` | `200 OK` | — | captures 2007-02-05 → 2025-08-15 | Content digest `NM23AQ6XAILHY22YEHG5XGQ6FESNMUXP` stable since at least 2022-01-12 |
+| URL                                                          | HTTP     |                         Content-Length | Last-Modified                                                          | Notes                                                                                                                      |
+| ------------------------------------------------------------ | -------- | -------------------------------------: | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `https://files.waveshare.com/wiki/common/Sscom5.13.1.zip`    | `200 OK` | 420199 — **matches local ZIP exactly** | `Mon, 28 Oct 2024 11:37:49 GMT`                                        | Waveshare's `/wiki/common/` shared pool — linked from many product wikis, so not tied to this product's page               |
+| `http://www.daxia.com/download/sscom.rar`                    | `200 OK` |                                 417621 | `Fri, 26 May 2017 15:49:21 GMT`                                        | **Upstream author.** Site front page advertises "SSCOM5.13". Different container (`.rar`), same program                    |
+| `https://web.archive.org/cdx/…/Sscom5.13.1.zip`              | `200 OK` |                                      — | 5 captures: 2025-08-22, 2025-10-30, 2026-01-02, 2026-02-12, 2026-03-13 | All share CDX content digest `UYKG6LAWS4A3GST2QVFHHJGR7RPYMJGH` — the file has not changed across seven months of captures |
+| `https://web.archive.org/cdx/…/daxia.com/download/sscom.rar` | `200 OK` |                                      — | captures 2007-02-05 → 2025-08-15                                       | Content digest `NM23AQ6XAILHY22YEHG5XGQ6FESNMUXP` stable since at least 2022-01-12                                         |

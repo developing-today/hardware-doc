@@ -7,13 +7,13 @@
 
 A **mono PDM (pulse-density modulation) MEMS microphone** on the detachable Sense daughterboard.
 
-| Property | Value | Evidence |
-|---|---|---|
-| Interface | **PDM**, 1-bit serial | schematic net names `PDM_CLK` / `PDM_DATA` |
-| Clock | **GPIO42** (`MTMS`) → J3 pad 27 | PCB netlist |
-| Data | **GPIO41** (`MTDI`) → J3 pad 26 | PCB netlist |
-| Channels | **Mono** — one data line | netlist: no second data net crosses J3 |
-| Test points | TP2 = CLK, TP3 = DATA | netlist |
+| Property    | Value                             | Evidence                                                                                                            |
+| ----------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Interface   | **PDM**, 1-bit serial             | schematic net names `PDM_CLK` / `PDM_DATA`                                                                          |
+| Clock       | **GPIO42** (`MTMS`) → J3 pad 27   | PCB netlist                                                                                                         |
+| Data        | **GPIO41** (`MTDI`) → J3 pad 26   | PCB netlist                                                                                                         |
+| Channels    | **Mono** — one data line          | netlist: no second data net crosses J3                                                                              |
+| Test points | TP2 = CLK, TP3 = DATA             | netlist                                                                                                             |
 | Part number | **MEMSensing `MSM261D3526H1CPM`** | [component record](../../../../components/memsensing/msm261d3526h1cpm/README.md) — from the daughterboard EAGLE BOM |
 
 It is **not** I²S-standard (no `WS`/`LRCLK`) and **not** analogue. The ESP32-S3's I²S peripheral has a dedicated PDM-RX mode with a hardware decimation filter that turns the 1-bit stream into PCM.
@@ -27,16 +27,16 @@ These are **silicon** limits confirmed by Seeed's own documentation, not style p
 > "It should be noted that for the current ESP32-S3 chip, we can only use `PDM_MONO_MODE` and the sampling bit width can only be **16 bit**. Only the sampling rate can be modified, but after testing, the sampling rate at **16 kHz** is relatively stable."
 > — `XIAO_ESP32S3_Sense_mic.md`
 
-| Constraint | Detail |
-|---|---|
-| Mode | **`PDM_MONO_MODE` only** — no stereo, no standard I²S RX |
-| Bit width | **16-bit only** |
-| Sample rate | Adjustable; **16 kHz is the vendor-tested stable value** |
+| Constraint   | Detail                                                                       |
+| ------------ | ---------------------------------------------------------------------------- |
+| Mode         | **`PDM_MONO_MODE` only** — no stereo, no standard I²S RX                     |
+| Bit width    | **16-bit only**                                                              |
+| Sample rate  | Adjustable; **16 kHz is the vendor-tested stable value**                     |
 | I²S instance | **`I2S_NUM_0` only** — the ESP32-S3's PDM RX is not available on `I2S_NUM_1` |
 
-**Consequence for audio projects:** if you also want I²S *playback* (a speaker, a DAC), it must use `I2S_NUM_1` on your own GPIOs — and you have only ~8 free pins. Plan the pin budget before committing.
+**Consequence for audio projects:** if you also want I²S _playback_ (a speaker, a DAC), it must use `I2S_NUM_1` on your own GPIOs — and you have only ~8 free pins. Plan the pin budget before committing.
 
-**Consequence for copied code:** sketches that set a channel mask, request stereo, or ask for 24/32-bit will fail or return silence. Much ESP32 I²S microphone code found online targets external I²S mics (INMP441 etc.), which are a *different interface* and will not work here.
+**Consequence for copied code:** sketches that set a channel mask, request stereo, or ask for 24/32-bit will fail or return silence. Much ESP32 I²S microphone code found online targets external I²S mics (INMP441 etc.), which are a _different interface_ and will not work here.
 
 ## 3. Minimal example — Arduino 3.x (current)
 
@@ -96,9 +96,9 @@ Note the odd `setAllPins(-1, 42, 41, -1, -1)` signature: in PDM mode the second 
 
 ### Which API am I on?
 
-| You have | Use |
-|---|---|
-| `#include <ESP_I2S.h>` compiles | Arduino-ESP32 **3.x** — use §3 |
+| You have                                          | Use                            |
+| ------------------------------------------------- | ------------------------------ |
+| `#include <ESP_I2S.h>` compiles                   | Arduino-ESP32 **3.x** — use §3 |
 | `#include <I2S.h>` compiles, `ESP_I2S.h` does not | Arduino-ESP32 **2.x** — use §4 |
 
 **Most community microphone code for this board predates 3.x.** The vendor's factory firmware was itself built with core 2.0.7. If a promising project was last touched before mid-2024, assume it is 2.x.
@@ -122,37 +122,37 @@ Format the card **FAT32**, ≤ 32 GB.
 
 ## 6. Resource cost and conflicts
 
-| Resource | Cost |
-|---|---|
-| GPIO | 41, 42 (both cross J3) |
-| I²S | **`I2S_NUM_0` consumed entirely** |
-| DMA | one GDMA channel |
-| PSRAM | recording buffers |
-| **JTAG** | **GPIO41/42 = `MTDI`/`MTMS`** |
+| Resource | Cost                              |
+| -------- | --------------------------------- |
+| GPIO     | 41, 42 (both cross J3)            |
+| I²S      | **`I2S_NUM_0` consumed entirely** |
+| DMA      | one GDMA channel                  |
+| PSRAM    | recording buffers                 |
+| **JTAG** | **GPIO41/42 = `MTDI`/`MTMS`**     |
 
 **The microphone permanently costs you half the JTAG port.** Combined with the camera's use of `MTCK`/`MTDO`, the daughterboard consumes all four. Hardware debugging is impossible with the sensor board fitted — see [`../pinouts-and-buses.md` §7.2](../pinouts-and-buses.md#72-the-camera-and-microphone-occupy-all-four-jtag-pins).
 
-| Combination | Status |
-|---|---|
-| Mic + microSD | ✅ vendor-documented (WAV recorder) — mind the GPIO21 collision |
-| Mic + Wi-Fi streaming | ✅ demonstrated by [`esp32-birdnet-mic`](../examples/selected/esp32-birdnet-mic/) |
-| Mic + camera | ⚠ works but hard — see [`../examples/best.md` §3](../examples/best.md#3-xiao_sense_camerawebserver_audio) |
-| Mic + I²S playback | ⚠ playback must use `I2S_NUM_1` + 3 free GPIOs |
-| Mic + JTAG | ❌ impossible |
-| Mic + Bluetooth audio (A2DP) | ❌ **impossible** — ESP32-S3 has **BLE only**, no Bluetooth Classic |
+| Combination                  | Status                                                                                                     |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Mic + microSD                | ✅ vendor-documented (WAV recorder) — mind the GPIO21 collision                                            |
+| Mic + Wi-Fi streaming        | ✅ demonstrated by [`esp32-birdnet-mic`](../examples/selected/esp32-birdnet-mic/)                          |
+| Mic + camera                 | ⚠ works but hard — see [`../examples/best.md` §3](../examples/best.md#3-xiao_sense_camerawebserver_audio) |
+| Mic + I²S playback           | ⚠ playback must use `I2S_NUM_1` + 3 free GPIOs                                                            |
+| Mic + JTAG                   | ❌ impossible                                                                                              |
+| Mic + Bluetooth audio (A2DP) | ❌ **impossible** — ESP32-S3 has **BLE only**, no Bluetooth Classic                                        |
 
 That last row catches people out repeatedly: a "Bluetooth microphone" using A2DP/HFP cannot be built on this silicon. See the [ESP32-S3R8 record](../../../../components/espressif/esp32-s3r8/README.md#radio-capabilities-and-the-classic-bluetooth-limitation).
 
 ## 7. Troubleshooting
 
-| Symptom | Likely cause |
-|---|---|
-| `Failed to initialize I2S!` | Wrong API for your core version (§4 vs §3), or `I2S_NUM_1` requested |
-| Compiles, returns all zeros / silence | Stereo or non-16-bit requested; or daughterboard not seated |
-| Constant `-1` / `1` values | Normal idle artefacts — the vendor examples filter them explicitly |
-| Works, then drops out under Wi-Fi | DMA/buffer starvation. Study [`esp32-birdnet-mic`](../examples/selected/esp32-birdnet-mic/), which solves this |
-| Recording is noise | Sample rate too high — return to 16 kHz |
-| SD writes corrupt during recording | **GPIO21 LED/CS collision** |
+| Symptom                               | Likely cause                                                                                                   |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `Failed to initialize I2S!`           | Wrong API for your core version (§4 vs §3), or `I2S_NUM_1` requested                                           |
+| Compiles, returns all zeros / silence | Stereo or non-16-bit requested; or daughterboard not seated                                                    |
+| Constant `-1` / `1` values            | Normal idle artefacts — the vendor examples filter them explicitly                                             |
+| Works, then drops out under Wi-Fi     | DMA/buffer starvation. Study [`esp32-birdnet-mic`](../examples/selected/esp32-birdnet-mic/), which solves this |
+| Recording is noise                    | Sample rate too high — return to 16 kHz                                                                        |
+| SD writes corrupt during recording    | **GPIO21 LED/CS collision**                                                                                    |
 
 ## 8. Best reference implementation
 

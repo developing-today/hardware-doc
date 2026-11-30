@@ -4,7 +4,7 @@
 - **Evidence labels:** [API] [WEB] [DOC] [LIT] [COM] [INF] [NOT-VERIFIED] — see the
   [index](README.md#evidence-and-method).
 - **Companion record:** [`open-access-full-text-sources.md`](open-access-full-text-sources.md) —
-  the decision ladder for finding a *published paper* for free. This file is the rung-8 fallback
+  the decision ladder for finding a _published paper_ for free. This file is the rung-8 fallback
   in that ladder: **what to do when the thing you are looking for was never a paper.**
 
 > **The claim this record makes.** An enormous fraction of real electronics, firmware and systems
@@ -40,8 +40,8 @@ But corporate report series depend on one company continuing to host one directo
 get acquired. §4 documents two collections whose original hosts are gone.
 
 **Practical consequence for the ladder:** if Unpaywall, Semantic Scholar and OpenAlex all return
-nothing for something that plainly exists, stop searching the article layer and ask *which
-institution produced this, and does it run a report series?*
+nothing for something that plainly exists, stop searching the article layer and ask _which
+institution produced this, and does it run a report series?_
 
 ---
 
@@ -62,12 +62,12 @@ power-system design, FPGA and processor qualification.
 
 **Measured size, 2026-09-02** [API] (S1):
 
-| Measure | Count |
-|---|---|
-| Total records | **646,950** |
-| `disseminated: DOCUMENT_AND_METADATA` (**the PDF is there**) | **358,213** (55.4%) |
-| `disseminated: METADATA_ONLY` (citation only) | **288,737** (44.6%) |
-| `distribution: PUBLIC` | 646,950 — i.e. **everything the public API returns is public** |
+| Measure                                                      | Count                                                          |
+| ------------------------------------------------------------ | -------------------------------------------------------------- |
+| Total records                                                | **646,950**                                                    |
+| `disseminated: DOCUMENT_AND_METADATA` (**the PDF is there**) | **358,213** (55.4%)                                            |
+| `disseminated: METADATA_ONLY` (citation only)                | **288,737** (44.6%)                                            |
+| `distribution: PUBLIC`                                       | 646,950 — i.e. **everything the public API returns is public** |
 
 **Read that second row before you rely on NTRS.** Nearly half of NTRS records are citations with
 no attached document. The `disseminated` field tells you which, and you can filter on it. A
@@ -75,16 +75,16 @@ harvester that assumes every hit has a PDF will be wrong 44.6% of the time.
 
 **Document-type mix** [API] (S1):
 
-| `stiType` | Count |
-|---|---|
-| `CONFERENCE_PAPER` | 150,828 |
-| `REPRINT` (the published version of a journal article) | 150,204 |
-| `OTHER` | 99,466 |
-| **`CONTRACTOR_REPORT`** | **71,868** |
-| `PRESENTATION` | 44,776 |
-| **`TECHNICAL_MEMORANDUM`** | **29,425** |
-| `PREPRINT` | 22,767 |
-| `ABSTRACT` | 22,547 |
+| `stiType`                                              | Count      |
+| ------------------------------------------------------ | ---------- |
+| `CONFERENCE_PAPER`                                     | 150,828    |
+| `REPRINT` (the published version of a journal article) | 150,204    |
+| `OTHER`                                                | 99,466     |
+| **`CONTRACTOR_REPORT`**                                | **71,868** |
+| `PRESENTATION`                                         | 44,776     |
+| **`TECHNICAL_MEMORANDUM`**                             | **29,425** |
+| `PREPRINT`                                             | 22,767     |
+| `ABSTRACT`                                             | 22,547     |
 
 `CONTRACTOR_REPORT` and `TECHNICAL_MEMORANDUM` — 101,293 documents between them — are the classic
 grey literature: work done under contract by Lockheed, Boeing, Jet Propulsion Lab subcontractors
@@ -110,7 +110,7 @@ The search response is Elasticsearch-shaped and **the aggregations are the good 
 query returns facet buckets for `author`, `center`, `reportNumber`, `fundingNumber`,
 `subjectCategory`, `stiType`, `stiTypeDetails`, `keyword`, `organization`, `distribution`,
 `disseminated`, `created`, `modified` and `published` — so one call gives you both the results
-*and* a map of who works on the topic and under which contract numbers. `fundingNumber` in
+_and_ a map of who works on the topic and under which contract numbers. `fundingNumber` in
 particular lets you walk an entire programme.
 
 **Two traps** [API] (S1, S2):
@@ -126,25 +126,25 @@ particular lets you walk an entire programme.
 
 Measured hit counts, 2026-09-02 [API] (S1, S3):
 
-| Query | Hits | Sample first result |
-|---|---|---|
-| `radiation hardened` | **304** | *Decline in Radiation Hardened Microcircuit Infrastructure* (`20150022446`, GSFC) |
-| `FPGA single event upset` | **55** | *Single event upset susceptibility testing of the Xilinx Virtex II FPGA* |
-| `SpaceCube` | **47** | *Adapting the SpaceCube v2.0 Data Processing System for Mission-Unique…* |
+| Query                     | Hits    | Sample first result                                                               |
+| ------------------------- | ------- | --------------------------------------------------------------------------------- |
+| `radiation hardened`      | **304** | _Decline in Radiation Hardened Microcircuit Infrastructure_ (`20150022446`, GSFC) |
+| `FPGA single event upset` | **55**  | _Single event upset susceptibility testing of the Xilinx Virtex II FPGA_          |
+| `SpaceCube`               | **47**  | _Adapting the SpaceCube v2.0 Data Processing System for Mission-Unique…_          |
 
 Drill into the `radiation hardened` result set and the shape of NASA's electronics literature is
 immediately visible [API] (S1):
 
-- **Subject categories:** *Electronics And Electrical Engineering* 96 · *Space Radiation* 29 ·
-  *Computer Operations And Hardware* 14 · *Spacecraft Instrumentation And Astrionics* 14 ·
-  *Quality Assurance And Reliability* 9 · *Solid-State Physics* 7
+- **Subject categories:** _Electronics And Electrical Engineering_ 96 · _Space Radiation_ 29 ·
+  _Computer Operations And Hardware_ 14 · _Spacecraft Instrumentation And Astrionics_ 14 ·
+  _Quality Assurance And Reliability_ 9 · _Solid-State Physics_ 7
 - **Top authors:** Kenneth A. LaBel (21), Andrew S. Keys (12), James H. Adams (8),
   John D. Cressler (7), Melanie D. Berg, Jean-Marie Lauenstein — i.e. the actual NEPP
   (NASA Electronic Parts and Packaging) community, findable by name
 - **Keywords** include `single-event effect (SEE)`, `NASA Electronic Parts and Packaging (NEPP)
-  Program`, `Radiation Hardness Assurance`, `Shields-1`, `SpaceCube`
-- **Contributing organisations** include commercial part vendors — *Celis Semiconductor
-  Corporation*, *Linear Technology Corp.*, *National Semiconductor Corp.* — which means **NTRS
+Program`, `Radiation Hardness Assurance`, `Shields-1`, `SpaceCube`
+- **Contributing organisations** include commercial part vendors — _Celis Semiconductor
+  Corporation_, _Linear Technology Corp._, _National Semiconductor Corp._ — which means **NTRS
   contains vendor radiation data that never appeared on a datasheet**
 
 **Use `reportNumber` as a facet.** It surfaces the real identifier series — `JPL-Publ-`, `E-`
@@ -174,25 +174,29 @@ the body, which is easy to miss [API] (S4):
 curl -sD - -o /dev/null "https://www.osti.gov/api/v1/records?rows=1&q=power+electronics" | grep -i x-total-count
 ```
 
-| Query | `x-total-count` |
-|---|---|
-| `power electronics` | **377,043** |
-| `detector` | **258,839** |
-| `battery` | **234,889** |
-| `semiconductor` | **90,818** |
-| `riscv` | **34** |
+| Query               | `x-total-count` |
+| ------------------- | --------------- |
+| `power electronics` | **377,043**     |
+| `detector`          | **258,839**     |
+| `battery`           | **234,889**     |
+| `semiconductor`     | **90,818**      |
+| `riscv`             | **34**          |
 
 **Record shape and the full-text link** [API] (S4, S5) — this is the field that matters:
 
 ```json
-{ "osti_id": "2584705",
+{
+  "osti_id": "2584705",
   "title": "Development and Optimization of a 10-Stage Solid-State Linear Transformer Driver",
   "report_number": "DOE/NV/03624-2234",
   "contract_number": "NA0003624",
   "publication_date": "2025-08-25T00:00:00Z",
   "product_type": "Program Document",
-  "links": [ {"rel":"citation","href":"https://www.osti.gov/biblio/2584705"},
-             {"rel":"fulltext","href":"https://www.osti.gov/servlets/purl/2584705"} ] }
+  "links": [
+    { "rel": "citation", "href": "https://www.osti.gov/biblio/2584705" },
+    { "rel": "fulltext", "href": "https://www.osti.gov/servlets/purl/2584705" }
+  ]
+}
 ```
 
 **`links[].rel == "fulltext"` → `https://www.osti.gov/servlets/purl/<osti_id>` is a stable direct
@@ -204,7 +208,7 @@ with a report number and no DOI is invisible to every resolver in the companion 
 
 **Traps and negative controls** [API] (S4):
 
-- **`q=` empty returns `x-total-count: 0`** — the *same* trap as NTRS. Two independent federal
+- **`q=` empty returns `x-total-count: 0`** — the _same_ trap as NTRS. Two independent federal
   services share it; assume it is the default behaviour of this class of API.
 - A nonsense search term → `x-total-count: 0` (correct).
 - `GET /api/v1/records/999999999999` → **HTTP 404, 105-byte body** (clean).
@@ -252,28 +256,28 @@ already have.
 NIST publications are **US government works, free, and generally in the public domain**. For this
 knowledge base the relevant series are:
 
-| Series | What it is | Hardware relevance |
-|---|---|---|
-| **FIPS** | Federal Information Processing Standards | FIPS 140-3 (crypto module security), FIPS 197 (AES), FIPS 202 (SHA-3), FIPS 203/204/205 (post-quantum) |
-| **SP 800-** | Computer security | Firmware resilience, supply-chain, key management |
-| **SP 500-** | Computer systems technology | |
-| **NISTIR / NIST TN** | Internal reports and technical notes | Electronics metrology, EMC, calibration, materials |
-| **JRes NIST** | *Journal of Research of NIST* | Measurement science, fully free |
+| Series               | What it is                               | Hardware relevance                                                                                     |
+| -------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| **FIPS**             | Federal Information Processing Standards | FIPS 140-3 (crypto module security), FIPS 197 (AES), FIPS 202 (SHA-3), FIPS 203/204/205 (post-quantum) |
+| **SP 800-**          | Computer security                        | Firmware resilience, supply-chain, key management                                                      |
+| **SP 500-**          | Computer systems technology              |                                                                                                        |
+| **NISTIR / NIST TN** | Internal reports and technical notes     | Electronics metrology, EMC, calibration, materials                                                     |
+| **JRes NIST**        | _Journal of Research of NIST_            | Measurement science, fully free                                                                        |
 
 **Verified retrieval and negative control** [WEB] (S7), 2026-09-02:
 
-| URL | Result |
-|---|---|
-| `https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-193.pdf` | **200, 516,802 B, `%PDF-`** |
-| `https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-99999.pdf` *(control)* | **404, 1,380 B** |
+| URL                                                                                       | Result                      |
+| ----------------------------------------------------------------------------------------- | --------------------------- |
+| `https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-193.pdf`               | **200, 516,802 B, `%PDF-`** |
+| `https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-99999.pdf` _(control)_ | **404, 1,380 B**            |
 
 The `nvlpubs.nist.gov` URL pattern is predictable and the status codes are honest — one of the
-cleanest hosts probed across this whole survey. `NIST.SP.800-193` is *Platform Firmware Resiliency
-Guidelines*, which is squarely a hardware/firmware document and a good illustration of why NIST
+cleanest hosts probed across this whole survey. `NIST.SP.800-193` is _Platform Firmware Resiliency
+Guidelines_, which is squarely a hardware/firmware document and a good illustration of why NIST
 belongs in a hardware knowledge base.
 
 **Cryptography cross-reference:** NIST runs the standardisation process (AES, SHA-3, the
-post-quantum competition) whose *research* literature lives in the IACR Cryptology ePrint Archive.
+post-quantum competition) whose _research_ literature lives in the IACR Cryptology ePrint Archive.
 The two are complements: ePrint has the cryptanalysis, NIST has the ratified specification. See
 [`cryptology-eprint-archive.md`](cryptology-eprint-archive.md).
 
@@ -293,14 +297,14 @@ was obtained on the probe date.
 
 **GAO** (Government Accountability Office) — **blocked on the probe date.** `https://www.gao.gov/`
 → **HTTP 403, 363-byte body**; `https://www.gao.gov/reports-testimonies` → **HTTP 403, 386 bytes**,
-both with the Chrome-131 UA (S9). This is a *third* distinct 403 fingerprint in this survey:
+both with the Chrome-131 UA (S9). This is a _third_ distinct 403 fingerprint in this survey:
 neither the ~5.6 kB Cloudflare challenge nor the ~651 kB SHERPA body documented in the
 [companion record §7](open-access-full-text-sources.md#7-probe-status-table). GAO reports are free
 in principle; **not verified on this date.**
 
 **CRS** (Congressional Research Service) — `https://crsreports.congress.gov/` → **HTTP 200,
 345,391 B** [WEB] (S10). Since 2018 CRS reports have been published officially and free. They are
-policy analysis, not engineering, but they are unusually good at *context*: semiconductor supply
+policy analysis, not engineering, but they are unusually good at _context_: semiconductor supply
 chain, export controls, critical minerals, spectrum allocation, defense acquisition. Cite them for
 "why is this the way it is", never for a measurement.
 
@@ -320,7 +324,7 @@ following are the series that a systems or hardware reader will actually need.
 
 > **Access caveat, stated first.** `www2.eecs.berkeley.edu` (128.32.139.28) was **TCP-unreachable
 > from this environment** on 2026-09-02 — raw connections to both port 443 and port 80 timed out,
-> and `curl` returned `http=000` after 25 s with every user agent tried (S11). This is *not* the
+> and `curl` returned `http=000` after 25 s with every user agent tried (S11). This is _not_ the
 > same as a 403 or a 404; nothing answered at all. **It is recorded as "unreachable from here", not
 > as "dead"** — one host on one day from one network is not evidence of a global outage, and the
 > site is widely used. **Every record below was therefore verified from Internet Archive replays,
@@ -329,14 +333,14 @@ following are the series that a systems or hardware reader will actually need.
 
 **The RISC-V technical reports — verified, with exact numbers** [WEB via Wayback] (S12):
 
-| Report number | Title | Authors | Date |
-|---|---|---|---|
-| **UCB/EECS-2011-62** | **The RISC-V Instruction Set Manual, Volume I: Base User-Level ISA** | Andrew Waterman, Yunsup Lee, David A. Patterson, Krste Asanović | **2011-05-13** |
-| **UCB/EECS-2011-63** | Improving Energy Efficiency and Reducing Code Size with RISC-V Compressed | Andrew Waterman (MS thesis; advisors Patterson & Asanović) | 2011-05-13 |
-| **UCB/EECS-2014-54** | The RISC-V Instruction Set Manual, Volume I: User-Level ISA, **Version 2.0** | Waterman, Lee, Patterson, Asanović | 2014-05-06 |
-| **UCB/EECS-2016-1** | **Design of the RISC-V Instruction Set Architecture** | Andrew Waterman (PhD dissertation) | 2016-01-03 |
-| **UCB/EECS-2016-118** | The RISC-V Instruction Set Manual, Volume I: User-Level ISA, **Version 2.1** | Waterman, Lee, Patterson, Asanović | 2016-05-31 |
-| **UCB/EECS-2016-161** | The RISC-V Instruction Set Manual **Volume II: Privileged Architecture Version 1.9.1** | Waterman, Lee, **Rimas Avizienis**, Patterson, Asanović | 2016-11-04 |
+| Report number         | Title                                                                                  | Authors                                                         | Date           |
+| --------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------- | -------------- |
+| **UCB/EECS-2011-62**  | **The RISC-V Instruction Set Manual, Volume I: Base User-Level ISA**                   | Andrew Waterman, Yunsup Lee, David A. Patterson, Krste Asanović | **2011-05-13** |
+| **UCB/EECS-2011-63**  | Improving Energy Efficiency and Reducing Code Size with RISC-V Compressed              | Andrew Waterman (MS thesis; advisors Patterson & Asanović)      | 2011-05-13     |
+| **UCB/EECS-2014-54**  | The RISC-V Instruction Set Manual, Volume I: User-Level ISA, **Version 2.0**           | Waterman, Lee, Patterson, Asanović                              | 2014-05-06     |
+| **UCB/EECS-2016-1**   | **Design of the RISC-V Instruction Set Architecture**                                  | Andrew Waterman (PhD dissertation)                              | 2016-01-03     |
+| **UCB/EECS-2016-118** | The RISC-V Instruction Set Manual, Volume I: User-Level ISA, **Version 2.1**           | Waterman, Lee, Patterson, Asanović                              | 2016-05-31     |
+| **UCB/EECS-2016-161** | The RISC-V Instruction Set Manual **Volume II: Privileged Architecture Version 1.9.1** | Waterman, Lee, **Rimas Avizienis**, Patterson, Asanović         | 2016-11-04     |
 
 Canonical URLs (from the department's own BibTeX `URL` field, quoted in the archived pages):
 
@@ -358,11 +362,11 @@ Two of the PDFs were retrieved through the Wayback replay and checked for magic 
 `@misc`.
 
 **Why this matters.** [`arxiv.md` §7.5](arxiv.md) recorded, after searching, that
-*"the foundational RISC-V documents are UC Berkeley EECS technical reports and RISC-V International
-specifications, not arXiv preprints"*, and marked any canonical RISC-V arXiv landmark
+_"the foundational RISC-V documents are UC Berkeley EECS technical reports and RISC-V International
+specifications, not arXiv preprints"_, and marked any canonical RISC-V arXiv landmark
 **[NOT-VERIFIED]**. **This record closes that loop with the exact identifiers.** The 250 arXiv
 papers matching `ti:"RISC-V" AND cat:cs.AR` are downstream work; the specification itself is
-`UCB/EECS-2011-62` and its successors. For the *current* ISA specifications, see §5 — they moved to
+`UCB/EECS-2011-62` and its successors. For the _current_ ISA specifications, see §5 — they moved to
 RISC-V International in 2015.
 
 **The series is much larger than RISC-V.** Berkeley EECS technical reports include the department's
@@ -379,11 +383,11 @@ numbers returned `http=000`, which is the Internet Archive rate-limiting already
 
 Verified 2026-09-02 [WEB] (S13):
 
-| Resource | Result |
-|---|---|
-| `https://dspace.mit.edu/handle/1721.1/5460` | 200, 460,148 B — collection titled **"AI Memos (1959 – 2004)"** |
-| `https://dspace.mit.edu/handle/1721.1/6453` | 200, 558,625 B — an individual memo, *Simplifying Decision Trees* |
-| `https://publications.csail.mit.edu/ai/` | 200 — "historical collection of the former Artificial Intelligence Laboratory Publications Series" |
+| Resource                                    | Result                                                                                             |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `https://dspace.mit.edu/handle/1721.1/5460` | 200, 460,148 B — collection titled **"AI Memos (1959 – 2004)"**                                    |
+| `https://dspace.mit.edu/handle/1721.1/6453` | 200, 558,625 B — an individual memo, _Simplifying Decision Trees_                                  |
+| `https://publications.csail.mit.edu/ai/`    | 200 — "historical collection of the former Artificial Intelligence Laboratory Publications Series" |
 
 **The AI Memo series (1959–2004) is the single most historically important university report series
 in computing**, and it is free. CSAIL's own framing [DOC]: the AI Lab and the Laboratory for
@@ -416,8 +420,8 @@ safety/reliability practice.
 
 **Note the newer host:** `https://kilthub.cmu.edu/` — CMU's figshare-backed repository — returned
 **HTTP 202 with a zero-byte body** to a plain GET (S15). That is exactly the figshare behaviour
-already recorded in [`retrieval-notes.md` §5](retrieval-notes.md): *"`figshare.com` returned HTTP
-202 with a zero-byte body — neither success nor a usable error."* Confirmed on a second figshare
+already recorded in [`retrieval-notes.md` §5](retrieval-notes.md): _"`figshare.com` returned HTTP
+202 with a zero-byte body — neither success nor a usable error."_ Confirmed on a second figshare
 tenant.
 
 ### 3.4 Stanford
@@ -431,8 +435,8 @@ A 1,332-byte hand-written HTML page, and it is genuinely the map. Its contents, 
 - CS Department **Technical Notes**: `cstn.html`
 - **Computer Systems Laboratory** technical reports: `csltr6x7x.html`, `csltr8x.html`,
   `csltr9x.html`
-- And an explicit pointer: *"For CS technical reports 2000-present, see
-  http://hci.stanford.edu/cstr"*
+- And an explicit pointer: _"For CS technical reports 2000-present, see
+  http://hci.stanford.edu/cstr"_
 
 The 1960s–1970s Stanford CS reports are the AI-lab-era documents (SAIL); the Computer Systems
 Laboratory series is the hardware side. **This is a good example of the general pattern: the
@@ -462,18 +466,18 @@ https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-<n>.html   # abstract page
 https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-<n>.pdf    # full text
 ```
 
-| Probe | Result |
-|---|---|
-| `UCAM-CL-TR-630.pdf` | **200, 11,754,717 B, `%PDF-`** |
-| `UCAM-CL-TR-630.html` | 200, 8,215 B |
-| `UCAM-CL-TR-99999.pdf` *(negative control)* | **404, 279 B** |
-| Highest report number linked from the index on 2026-09-02 | **1009** |
+| Probe                                                     | Result                         |
+| --------------------------------------------------------- | ------------------------------ |
+| `UCAM-CL-TR-630.pdf`                                      | **200, 11,754,717 B, `%PDF-`** |
+| `UCAM-CL-TR-630.html`                                     | 200, 8,215 B                   |
+| `UCAM-CL-TR-99999.pdf` _(negative control)_               | **404, 279 B**                 |
+| Highest report number linked from the index on 2026-09-02 | **1009**                       |
 
 **Note the trailing-slash trap:** `.../techreports/UCAM-CL-TR-630/` (with a slash) returns **404**.
 The identifier is a filename, not a directory.
 
-**A worked hardware example.** `UCAM-CL-TR-630` is **Sergei P. Skorobogatov, *Semi-invasive
-attacks – A new approach to hardware security analysis*, April 2005, 144 pages** — his PhD
+**A worked hardware example.** `UCAM-CL-TR-630` is **Sergei P. Skorobogatov, _Semi-invasive
+attacks – A new approach to hardware security analysis_, April 2005, 144 pages** — his PhD
 dissertation, issued as a technical report, **with DOI `10.48456/tr-630`** (S18). It is a
 foundational document for optical fault injection and chip-level attack methodology, and it is
 free. Note that Cambridge **now mints DOIs for its technical reports** (`10.48456/tr-<n>`), which
@@ -481,15 +485,15 @@ makes them resolvable by the tools in the companion record — most university s
 
 **Machine access** — Cambridge publishes the catalogue in seven formats (S17):
 
-| Format | File |
-|---|---|
-| BibTeX | `UCAM-CL-TR.bib` |
-| **OAI-PMH** | `UCAM-CL-TR-OAI-SR.xml` (static repository + PMH gateway) |
-| Simple Dublin Core in RDF/XML | linked from the index |
-| **DBLP XML** | linked from the index |
-| RFC 1807 | linked from the index |
-| Plain-text abstracts | `tr-abstracts.txt` |
-| RSS, HTML table, PDF catalogue with abstracts | linked from the index |
+| Format                                        | File                                                      |
+| --------------------------------------------- | --------------------------------------------------------- |
+| BibTeX                                        | `UCAM-CL-TR.bib`                                          |
+| **OAI-PMH**                                   | `UCAM-CL-TR-OAI-SR.xml` (static repository + PMH gateway) |
+| Simple Dublin Core in RDF/XML                 | linked from the index                                     |
+| **DBLP XML**                                  | linked from the index                                     |
+| RFC 1807                                      | linked from the index                                     |
+| Plain-text abstracts                          | `tr-abstracts.txt`                                        |
+| RSS, HTML table, PDF catalogue with abstracts | linked from the index                                     |
 
 That is more machine-readable surface than most national repositories offer. If you want a clean
 corpus of 50 years of one department's output, this is the easiest one to take.
@@ -500,7 +504,7 @@ French public research — INRIA, CNRS, CEA, LIRMM — deposits into **HAL**, wh
 already documents in depth: [`hal.md`](hal.md) records **2,827,378 notices of which 1,788,688 have
 files attached** [API], and §7 there covers the CRDT papers, CompCert, Coq and Frama-C.
 
-The point for *this* record is that **HAL is a technical-report repository as much as a preprint
+The point for _this_ record is that **HAL is a technical-report repository as much as a preprint
 server.** INRIA's `RR-` research-report series and `RT-` technical-report series are deposited
 there, and for a lot of INRIA work the research report is the long version with the proofs while
 the conference paper is the abstract. If a French systems or formal-methods paper says "see the
@@ -514,7 +518,7 @@ Recall the HAL trap from [README §4](README.md#6-probing-traps): **the subject 
 ## 4. Corporate research archives
 
 The most valuable and the most fragile category. A corporate report series survives exactly as
-long as somebody at the company keeps paying for a web server, and the *research value* of the
+long as somebody at the company keeps paying for a web server, and the _research value_ of the
 series has no bearing on that decision.
 
 ### 4.1 Bell Labs — the Bell System Technical Journal
@@ -525,11 +529,11 @@ UNIX papers, switching systems, semiconductor process.
 
 **Where it actually is, verified 2026-09-02** [API] (S19):
 
-| Location | Measured |
-|---|---|
+| Location                                                                                       | Measured                  |
+| ---------------------------------------------------------------------------------------------- | ------------------------- |
 | `archive.org` item `bstj-archives`, titled **"The Bell System Technical Journal (1922-1983)"** | metadata API 200; 6 files |
-| `archive.org` collection query `collection:"bstj-archives"` | **4,425 items** |
-| `archive.org` title search `title:("Bell System Technical Journal")` | 577 items |
+| `archive.org` collection query `collection:"bstj-archives"`                                    | **4,425 items**           |
+| `archive.org` title search `title:("Bell System Technical Journal")`                           | 577 items                 |
 
 ```bash
 curl -s 'https://archive.org/advancedsearch.php?q=collection%3A%22bstj-archives%22&rows=0&output=json'
@@ -567,16 +571,16 @@ collection was hosted at `hpl.hp.com/techreports/Compaq-DEC/`.
 `https://www.bitsavers.org/pdf/dec/tech_reports/` — HTTP 200, 68,014 B, an Apache directory index.
 Measured file counts by prefix:
 
-| Prefix | Files | Series |
-|---|---|---|
-| `SRC-RR-` | **170** | SRC Research Reports |
-| `SRC-TN-` | **67** | SRC Technical Notes |
-| `WRL-` | **108** | Western Research Lab reports |
-| `WRL-TN-` | **42** | WRL Technical Notes |
-| `CRL-` | **91** | Cambridge Research Lab |
-| `PRL-RR-` | **35** | Paris Research Lab |
-| `NSL-TN-` / `NSL-NN-` / `NSL-RR-` | 4 / 2 / 1 | Network Systems Lab |
-| **`Compaq-DEC_TRs_HPL_mirror_2007.zip`** | 1 | **236,085,636 B (≈236 MB)** — a complete mirror of the HPL-hosted collection taken in **2007**, `Last-Modified: 2023-09-04` |
+| Prefix                                   | Files     | Series                                                                                                                      |
+| ---------------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `SRC-RR-`                                | **170**   | SRC Research Reports                                                                                                        |
+| `SRC-TN-`                                | **67**    | SRC Technical Notes                                                                                                         |
+| `WRL-`                                   | **108**   | Western Research Lab reports                                                                                                |
+| `WRL-TN-`                                | **42**    | WRL Technical Notes                                                                                                         |
+| `CRL-`                                   | **91**    | Cambridge Research Lab                                                                                                      |
+| `PRL-RR-`                                | **35**    | Paris Research Lab                                                                                                          |
+| `NSL-TN-` / `NSL-NN-` / `NSL-RR-`        | 4 / 2 / 1 | Network Systems Lab                                                                                                         |
+| **`Compaq-DEC_TRs_HPL_mirror_2007.zip`** | 1         | **236,085,636 B (≈236 MB)** — a complete mirror of the HPL-hosted collection taken in **2007**, `Last-Modified: 2023-09-04` |
 
 Negative control: `SRC-RR-99999.pdf` → **HTTP 404, 280 B** (S21). Clean.
 
@@ -587,7 +591,7 @@ matters to you, take a copy.**
 
 ### 4.3 HP Journal
 
-*Hewlett-Packard Journal* (1949–1998) is the primary source for a great deal of test-and-
+_Hewlett-Packard Journal_ (1949–1998) is the primary source for a great deal of test-and-
 measurement instrument design — the internals of HP counters, spectrum analysers, logic analysers
 and calculators, written by the engineers who built them.
 
@@ -602,7 +606,7 @@ Internet Archive) but **no specific surviving canonical location was verified in
 - `https://research.ibm.com/journal` → **302 → `https://research.ibm.com/publications?source=19971`,
   HTTP 200, 80,241 B** [WEB] (S22)
 
-The *IBM Journal of Research and Development* (1957–) and the *IBM Systems Journal* are the primary
+The _IBM Journal of Research and Development_ (1957–) and the _IBM Systems Journal_ are the primary
 sources for System/360 architecture, DRAM and magnetic-recording physics, CMOS process
 development, mainframe RAS engineering and a great deal of early database work.
 
@@ -632,7 +636,7 @@ pages and the Internet Archive. **No single authoritative index was located in t
 
 - `https://www.microsoft.com/en-us/research/publications/` → **HTTP 200, 1,237,346 B** [WEB] (S24)
 
-MSR maintains a large, live, free publications index — Dryad, Naiad, Orleans, F*, Z3, Project
+MSR maintains a large, live, free publications index — Dryad, Naiad, Orleans, F\*, Z3, Project
 Catapult (FPGA acceleration in Azure), Farview, silicon photonics, holographic and DNA storage.
 Most entries link a free PDF. It is the healthiest corporate research archive probed here.
 
@@ -649,13 +653,13 @@ Microsoft does retire research infrastructure.
 
 Precision matters here because the differences are large and people guess wrong in both directions.
 
-| Body | Free? | Verified |
-|---|---|---|
-| **IETF / RFC Editor** | **Entirely free. Always has been.** | ✅ [WEB] |
-| **RISC-V International** | **Free** — ratified specs published openly | ✅ [WEB] |
-| **USB-IF** | **Free** — specifications downloadable from the Document Library | ✅ [WEB] |
-| **JEDEC** | **Free of charge, but registration-walled** | ⚠️ partial |
-| **IEEE SA** | **Mostly paid.** A subsidised subset is free via the GET Program | ⚠️ partial |
+| Body                     | Free?                                                            | Verified   |
+| ------------------------ | ---------------------------------------------------------------- | ---------- |
+| **IETF / RFC Editor**    | **Entirely free. Always has been.**                              | ✅ [WEB]   |
+| **RISC-V International** | **Free** — ratified specs published openly                       | ✅ [WEB]   |
+| **USB-IF**               | **Free** — specifications downloadable from the Document Library | ✅ [WEB]   |
+| **JEDEC**                | **Free of charge, but registration-walled**                      | ⚠️ partial |
+| **IEEE SA**              | **Mostly paid.** A subsidised subset is free via the GET Program | ⚠️ partial |
 
 ### IETF — the model everyone else should copy
 
@@ -679,7 +683,7 @@ Internet protocol stack has the implementation diversity it has.
 Development**, and the specification sources are additionally developed in public on GitHub.
 
 **The historical handoff matters for citation.** The Berkeley technical reports in §3.1 are the
-*original* documents (2011–2016). Stewardship moved to the RISC-V Foundation (2015), which became
+_original_ documents (2011–2016). Stewardship moved to the RISC-V Foundation (2015), which became
 **RISC-V International**. So:
 
 - Citing the **origin** of RISC-V → `UCB/EECS-2011-62` (and `UCB/EECS-2016-1` for the design
@@ -738,9 +742,9 @@ standards are currently free is [NOT-VERIFIED]** — the list is dynamic and the
 machine-readable enumeration. **Check the GET Program page before assuming you must pay, and before
 assuming you need not.**
 
-*(For IEEE **papers**, as opposed to standards, see
+_(For IEEE **papers**, as opposed to standards, see
 [companion record §3.3](open-access-full-text-sources.md#33-ieee) and
-[`techrxiv.md`](techrxiv.md).)*
+[`techrxiv.md`](techrxiv.md).)_
 
 ---
 
@@ -749,52 +753,52 @@ assuming you need not.**
 All probes **2026-09-02**. "Chrome 131" = the rung-2 user agent from
 [`AGENTS.md`](../../AGENTS.md); everything else was default `curl`.
 
-| Source | Endpoint | Status | Size / count | Notes |
-|---|---|---|---|---|
-| **NASA NTRS** | `ntrs.nasa.gov/api/citations/search` | **200** | **646,950** records | 358,213 with document. Bogus id → 404 (40 B). **`q=` empty → 0** |
-| **OSTI** | `osti.gov/api/v1/records` | **200** | via `x-total-count` | `links[rel=fulltext]` → `/servlets/purl/<id>`; verified 6,066,387 B PDF. **`q=` empty → 0** |
-| DOE PAGES | `osti.gov/pages/` | 200 | 125,342 B | |
-| **DTIC** | `discover.dtic.mil/` · `/results/?q=radiation` | **200** | 466,561 B · 386,731 B | Chrome 131. Public = Distribution Statement A only |
-| **NIST** | `nvlpubs.nist.gov/.../NIST.SP.800-193.pdf` | **200** | 516,802 B, `%PDF-` | Bogus → **404**, 1,380 B. Clean host |
-| NIST | `nist.gov/publications` · `csrc.nist.gov/publications/fips` | 200 | 116,978 B · 140,880 B | |
-| NTIS / NTRL | `ntrl.ntis.gov/NTRL/` | 200 | 115,425 B | "free and open access". Count NOT-VERIFIED |
-| **GAO** | `gao.gov/` · `/reports-testimonies` | **403** | **363 B · 386 B** | **Third distinct 403 fingerprint.** Blocked |
-| CRS | `crsreports.congress.gov/` | 200 | 345,391 B | |
-| **UC Berkeley EECS** | `www2.eecs.berkeley.edu` (128.32.139.28) | **000** | — | **Raw TCP timeout on :443 and :80.** All records via Wayback |
-| Berkeley via Wayback | `web.archive.org/web/2020id_/…EECS-2011-62.html` etc. | 200 | 6.1–8.0 kB pages | 6 RISC-V reports verified with BibTeX |
-| Berkeley PDFs via Wayback | `…EECS-2011-62.pdf` · `…EECS-2016-1.pdf` | 200 | 376,630 B · 959,927 B, `%PDF-1.4` | Further probes → 000 (IA rate limit) |
-| **MIT DSpace** | `dspace.mit.edu/handle/1721.1/5460` | **200** | 460,148 B | "AI Memos (1959 – 2004)" |
-| MIT CSAIL | `publications.csail.mit.edu/ai/` | 200 | 5,244 B | AI Lab historical series |
-| **CMU SCS** | `reports-archive.adm.cs.cmu.edu/` | **200** | 2,820 B | Mach, Fox, PDL, SEI special collections |
-| CMU KiltHub | `kilthub.cmu.edu/` | **202** | **0 B** | figshare zero-byte-202 trap, confirmed on a 2nd tenant |
-| **Stanford** | `i.stanford.edu/TR/` | **200** | 1,332 B | Decade indexes 1960s–1990s + CSL series |
-| Stanford | `i.stanford.edu/TR/CS-TR-listing.html` *(control)* | 404 | 197 B | |
-| **Cambridge CL** | `cl.cam.ac.uk/techreports/` | **200** | 10,247 B | ISSN 1476-2986; since 1974; highest TR seen **1009** |
-| Cambridge PDF | `UCAM-CL-TR-630.pdf` | **200** | **11,754,717 B**, `%PDF-` | Skorobogatov; DOI `10.48456/tr-630` |
-| Cambridge control | `UCAM-CL-TR-99999.pdf` · `UCAM-CL-TR-630/` | 404 | 279 B | Trailing slash also 404s |
-| **BSTJ** | `archive.org` `collection:"bstj-archives"` | **200** | **4,425 items** | Item titled "The Bell System Technical Journal (1922-1983)" |
-| **DEC/Compaq (original)** | `hpl.hp.com/techreports/Compaq-DEC/` | **000** | — | Wayback's last 3 captures (2022) are 301/302 — gone before the host died |
-| **DEC/Compaq (survivor)** | `bitsavers.org/pdf/dec/tech_reports/` | **200** | 68,014 B index | 170 SRC-RR · 67 SRC-TN · 108 WRL · 42 WRL-TN · 91 CRL · 35 PRL-RR |
-| bitsavers mirror zip | `Compaq-DEC_TRs_HPL_mirror_2007.zip` | 200 | **236,085,636 B** | Mirror taken 2007 |
-| bitsavers control | `SRC-RR-99999.pdf` | 404 | 280 B | Clean |
-| **HP Journal** | `hpl.hp.com/hpjournal/journal.html` | **000** | — | **Assume gone.** No canonical survivor verified |
-| IBM JRD | `research.ibm.com/journal` | 200 (after 302) | 80,241 B | Recent volumes on IEEE Xplore, paywalled |
-| IBM (legacy) | `dominoweb.draco.res.ibm.com/` | **000** | — | |
-| **Xerox PARC** | `parc.com/publications/` | 200 | 137,588 B | **Redirects to `sri.com/research/future-concepts-division/`** — index gone |
-| Microsoft Research | `microsoft.com/en-us/research/publications/` | 200 | 1,237,346 B | Title-derived deep link → 404; slugs unstable |
-| **IETF** | `rfc-editor.org/rfc-index.txt` · `/rfc/rfc9000.txt` | **200** | 2,024,501 B · 403,442 B | Entirely free |
-| **RISC-V Intl** | `riscv.org/specifications/ratified/` | **200** | 212,511 B | Free; 301 from `/technical/specifications/` |
-| **USB-IF** | `usb.org/documents` | **200** | 144,183 B | Free; guessed ZIP filename → 404 |
-| **JEDEC** | `jedec.org/standards-documents` · `/docs/jesd79-5c` | **200** | 60,155 B · 48,268 B | Free but **registration-walled**; mechanics NOT-VERIFIED |
-| **IEEE SA GET** | `standards.ieee.org/products-programs/ieee-get-program/` | **200** | 92,930 B | Which standards are free: **NOT-VERIFIED** |
+| Source                    | Endpoint                                                    | Status          | Size / count                      | Notes                                                                                       |
+| ------------------------- | ----------------------------------------------------------- | --------------- | --------------------------------- | ------------------------------------------------------------------------------------------- |
+| **NASA NTRS**             | `ntrs.nasa.gov/api/citations/search`                        | **200**         | **646,950** records               | 358,213 with document. Bogus id → 404 (40 B). **`q=` empty → 0**                            |
+| **OSTI**                  | `osti.gov/api/v1/records`                                   | **200**         | via `x-total-count`               | `links[rel=fulltext]` → `/servlets/purl/<id>`; verified 6,066,387 B PDF. **`q=` empty → 0** |
+| DOE PAGES                 | `osti.gov/pages/`                                           | 200             | 125,342 B                         |                                                                                             |
+| **DTIC**                  | `discover.dtic.mil/` · `/results/?q=radiation`              | **200**         | 466,561 B · 386,731 B             | Chrome 131. Public = Distribution Statement A only                                          |
+| **NIST**                  | `nvlpubs.nist.gov/.../NIST.SP.800-193.pdf`                  | **200**         | 516,802 B, `%PDF-`                | Bogus → **404**, 1,380 B. Clean host                                                        |
+| NIST                      | `nist.gov/publications` · `csrc.nist.gov/publications/fips` | 200             | 116,978 B · 140,880 B             |                                                                                             |
+| NTIS / NTRL               | `ntrl.ntis.gov/NTRL/`                                       | 200             | 115,425 B                         | "free and open access". Count NOT-VERIFIED                                                  |
+| **GAO**                   | `gao.gov/` · `/reports-testimonies`                         | **403**         | **363 B · 386 B**                 | **Third distinct 403 fingerprint.** Blocked                                                 |
+| CRS                       | `crsreports.congress.gov/`                                  | 200             | 345,391 B                         |                                                                                             |
+| **UC Berkeley EECS**      | `www2.eecs.berkeley.edu` (128.32.139.28)                    | **000**         | —                                 | **Raw TCP timeout on :443 and :80.** All records via Wayback                                |
+| Berkeley via Wayback      | `web.archive.org/web/2020id_/…EECS-2011-62.html` etc.       | 200             | 6.1–8.0 kB pages                  | 6 RISC-V reports verified with BibTeX                                                       |
+| Berkeley PDFs via Wayback | `…EECS-2011-62.pdf` · `…EECS-2016-1.pdf`                    | 200             | 376,630 B · 959,927 B, `%PDF-1.4` | Further probes → 000 (IA rate limit)                                                        |
+| **MIT DSpace**            | `dspace.mit.edu/handle/1721.1/5460`                         | **200**         | 460,148 B                         | "AI Memos (1959 – 2004)"                                                                    |
+| MIT CSAIL                 | `publications.csail.mit.edu/ai/`                            | 200             | 5,244 B                           | AI Lab historical series                                                                    |
+| **CMU SCS**               | `reports-archive.adm.cs.cmu.edu/`                           | **200**         | 2,820 B                           | Mach, Fox, PDL, SEI special collections                                                     |
+| CMU KiltHub               | `kilthub.cmu.edu/`                                          | **202**         | **0 B**                           | figshare zero-byte-202 trap, confirmed on a 2nd tenant                                      |
+| **Stanford**              | `i.stanford.edu/TR/`                                        | **200**         | 1,332 B                           | Decade indexes 1960s–1990s + CSL series                                                     |
+| Stanford                  | `i.stanford.edu/TR/CS-TR-listing.html` _(control)_          | 404             | 197 B                             |                                                                                             |
+| **Cambridge CL**          | `cl.cam.ac.uk/techreports/`                                 | **200**         | 10,247 B                          | ISSN 1476-2986; since 1974; highest TR seen **1009**                                        |
+| Cambridge PDF             | `UCAM-CL-TR-630.pdf`                                        | **200**         | **11,754,717 B**, `%PDF-`         | Skorobogatov; DOI `10.48456/tr-630`                                                         |
+| Cambridge control         | `UCAM-CL-TR-99999.pdf` · `UCAM-CL-TR-630/`                  | 404             | 279 B                             | Trailing slash also 404s                                                                    |
+| **BSTJ**                  | `archive.org` `collection:"bstj-archives"`                  | **200**         | **4,425 items**                   | Item titled "The Bell System Technical Journal (1922-1983)"                                 |
+| **DEC/Compaq (original)** | `hpl.hp.com/techreports/Compaq-DEC/`                        | **000**         | —                                 | Wayback's last 3 captures (2022) are 301/302 — gone before the host died                    |
+| **DEC/Compaq (survivor)** | `bitsavers.org/pdf/dec/tech_reports/`                       | **200**         | 68,014 B index                    | 170 SRC-RR · 67 SRC-TN · 108 WRL · 42 WRL-TN · 91 CRL · 35 PRL-RR                           |
+| bitsavers mirror zip      | `Compaq-DEC_TRs_HPL_mirror_2007.zip`                        | 200             | **236,085,636 B**                 | Mirror taken 2007                                                                           |
+| bitsavers control         | `SRC-RR-99999.pdf`                                          | 404             | 280 B                             | Clean                                                                                       |
+| **HP Journal**            | `hpl.hp.com/hpjournal/journal.html`                         | **000**         | —                                 | **Assume gone.** No canonical survivor verified                                             |
+| IBM JRD                   | `research.ibm.com/journal`                                  | 200 (after 302) | 80,241 B                          | Recent volumes on IEEE Xplore, paywalled                                                    |
+| IBM (legacy)              | `dominoweb.draco.res.ibm.com/`                              | **000**         | —                                 |                                                                                             |
+| **Xerox PARC**            | `parc.com/publications/`                                    | 200             | 137,588 B                         | **Redirects to `sri.com/research/future-concepts-division/`** — index gone                  |
+| Microsoft Research        | `microsoft.com/en-us/research/publications/`                | 200             | 1,237,346 B                       | Title-derived deep link → 404; slugs unstable                                               |
+| **IETF**                  | `rfc-editor.org/rfc-index.txt` · `/rfc/rfc9000.txt`         | **200**         | 2,024,501 B · 403,442 B           | Entirely free                                                                               |
+| **RISC-V Intl**           | `riscv.org/specifications/ratified/`                        | **200**         | 212,511 B                         | Free; 301 from `/technical/specifications/`                                                 |
+| **USB-IF**                | `usb.org/documents`                                         | **200**         | 144,183 B                         | Free; guessed ZIP filename → 404                                                            |
+| **JEDEC**                 | `jedec.org/standards-documents` · `/docs/jesd79-5c`         | **200**         | 60,155 B · 48,268 B               | Free but **registration-walled**; mechanics NOT-VERIFIED                                    |
+| **IEEE SA GET**           | `standards.ieee.org/products-programs/ieee-get-program/`    | **200**         | 92,930 B                          | Which standards are free: **NOT-VERIFIED**                                                  |
 
 ### Explicitly not verified
 
 Listed so the gaps are visible rather than silent.
 
 1. **UC Berkeley EECS was never reached directly.** TCP timed out from this environment. All six
-   RISC-V records come from Internet Archive replays of the department's own pages. The *content*
-   is first-hand from Berkeley's generator; the *transport* was not.
+   RISC-V records come from Internet Archive replays of the department's own pages. The _content_
+   is first-hand from Berkeley's generator; the _transport_ was not.
 2. **No Berkeley report numbers beyond the six RISC-V documents were confirmed.** Candidate probes
    for Rocket Chip / Chisel / BOOM reports returned `http=000` from Wayback rate-limiting, which is
    not evidence of absence.
@@ -817,7 +821,7 @@ Staged for [`retrieval-notes.md`](retrieval-notes.md) and thence
 - **Federal report APIs are open and need no user-agent fallback.** `ntrs.nasa.gov`,
   `www.osti.gov` and `eutils.ncbi.nlm.nih.gov` all answered default `curl`. `discover.dtic.mil`,
   `nist.gov` and `nvlpubs.nist.gov` answered the Chrome-131 UA.
-- **New shared trap: `q=` with an empty value returns zero, not everything**, on *both* NTRS and
+- **New shared trap: `q=` with an empty value returns zero, not everything**, on _both_ NTRS and
   OSTI. Two independent agencies, same failure. Omit the parameter or use `q=*`.
 - **OSTI puts its result total in the `x-total-count` response header, not the body.** A body-only
   parser sees no count at all.
@@ -826,7 +830,7 @@ Staged for [`retrieval-notes.md`](retrieval-notes.md) and thence
   [companion record §7](open-access-full-text-sources.md#7-probe-status-table).
 - **`http=000` (TCP timeout) is a genuinely different signal from 403/404** and appeared for
   `www2.eecs.berkeley.edu`, `www.hpl.hp.com` and `dominoweb.draco.res.ibm.com`. Record it as
-  *unreachable*, never as *defunct*, unless corroborated — the same discipline this survey applied
+  _unreachable_, never as _defunct_, unless corroborated — the same discipline this survey applied
   to `synthical.com` in [`retrieval-notes.md`](retrieval-notes.md).
 - **figshare's HTTP-202-with-zero-bytes behaviour is reproducible on institutional tenants**
   (`kilthub.cmu.edu`), not just `figshare.com`.
@@ -882,8 +886,8 @@ Retrieved **2026-09-02** unless stated. Raw probe output is under
 - **S11** `getent hosts www2.eecs.berkeley.edu` → 128.32.139.28; raw TCP to :443 and :80 both time
   out; `curl` `http=000` at 25 s with default and Chrome-131 UAs, HTTP/2 and HTTP/1.1. [WEB]
 - **S12** Internet Archive replays `http://web.archive.org/web/2020id_/http://www.eecs.berkeley.edu/
-  Pubs/TechRpts/{2011/EECS-2011-62, 2011/EECS-2011-63, 2014/EECS-2014-54, 2016/EECS-2016-1,
-  2016/EECS-2016-118, 2016/EECS-2016-161}.html` — titles, author lists, dates, canonical PDF URLs,
+Pubs/TechRpts/{2011/EECS-2011-62, 2011/EECS-2011-63, 2014/EECS-2014-54, 2016/EECS-2016-1,
+2016/EECS-2016-118, 2016/EECS-2016-161}.html` — titles, author lists, dates, canonical PDF URLs,
   BibTeX and EndNote blocks read directly from the department's generated pages. PDFs for
   `EECS-2011-62` (376,630 B) and `EECS-2016-1` (959,927 B), both `%PDF-1.4`. Supports the §3.1
   table. [WEB]

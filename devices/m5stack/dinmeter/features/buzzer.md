@@ -25,10 +25,10 @@ The vendor PinMap renders `BEEP` (G3) and `BTN(WAKE)` (G42) in adjacent rows of 
 which is easy to misread. Espressif's board definition flags exactly this and resolves it from
 M5Unified:
 
-> *"The vendor pin table renders GPIO3 and GPIO42 in adjacent rows; M5Unified settles it:
+> _"The vendor pin table renders GPIO3 and GPIO42 in adjacent rows; M5Unified settles it:
 > `board_M5DinMeter` sets `spk_cfg.pin_data_out = GPIO_NUM_3` with `spk_cfg.buzzer = true`
 > (`M5Unified.cpp`, `_set_speaker` branch), and reads the encoder button as
-> `!gpio_in(GPIO_NUM_42)` (`_update_button_state`)."*
+> `!gpio_in(GPIO_NUM_42)` (`_update_button_state`)."_
 
 The schematic agrees: `M1` pad 3 = `G3`, net `beep`. **Buzzer = GPIO3. Button = GPIO42.**
 
@@ -47,6 +47,7 @@ void loop() {
     delay(1000);
 }
 ```
+
 Verbatim from `M5DinMeter/examples/Basic/buzzer/buzzer.ino` (release 1.0.0).
 `reported-working`.
 
@@ -71,6 +72,7 @@ is the vendor's volume scaling.
 
 Useful idiom, from `encoder.ino` — a 20 ms click at 8 kHz per detent gives the knob tactile
 audio feedback:
+
 ```cpp
 if (newPosition != oldPosition) DinMeter.Speaker.tone(8000, 20);
 ```
@@ -80,18 +82,18 @@ if (newPosition != oldPosition) DinMeter.Speaker.tone(8000, 20);
 There is no "buzzer" abstraction; use **LEDC**. Espressif's board definition supplies the
 configuration and explains why:
 
-> *"A passive buzzer is driven by a PWM tone, so the LEDC channel is the peripheral; there is no
-> bmgr buzzer device type, and `ledc_ctrl` models a duty percentage rather than a frequency."*
+> _"A passive buzzer is driven by a PWM tone, so the LEDC channel is the peripheral; there is no
+> bmgr buzzer device type, and `ledc_ctrl` models a duty percentage rather than a frequency."_
 
-| Field | Value |
-|---|---|
-| `gpio_num` | 3 |
-| `channel` | `LEDC_CHANNEL_1` |
-| `timer_sel` | `LEDC_TIMER_1` |
-| `freq_hz` | 4000 (starting point; change per note) |
-| `duty` | 0 (silent until you raise it) |
-| `duty_resolution` | `LEDC_TIMER_10_BIT` |
-| `speed_mode` | `LEDC_LOW_SPEED_MODE` |
+| Field             | Value                                  |
+| ----------------- | -------------------------------------- |
+| `gpio_num`        | 3                                      |
+| `channel`         | `LEDC_CHANNEL_1`                       |
+| `timer_sel`       | `LEDC_TIMER_1`                         |
+| `freq_hz`         | 4000 (starting point; change per note) |
+| `duty`            | 0 (silent until you raise it)          |
+| `duty_resolution` | `LEDC_TIMER_10_BIT`                    |
+| `speed_mode`      | `LEDC_LOW_SPEED_MODE`                  |
 
 Change pitch with `ledc_set_freq()`, change loudness with duty (50 % is loudest for a square
 wave). `inferred` for the loudness statement.
@@ -104,10 +106,10 @@ falls off sharply away from resonance. If loudness matters, sweep and measure. `
 
 ## Resource cost and conflicts
 
-| Resource | Used |
-|---|---|
-| GPIO | 3 |
-| LEDC | channel 1 + **timer 1** |
+| Resource | Used                    |
+| -------- | ----------------------- |
+| GPIO     | 3                       |
+| LEDC     | channel 1 + **timer 1** |
 
 ⚠ **The backlight also wants LEDC** (channel 0, timer 0). They are on different timers by
 design, so both work together — but if you write your own LEDC setup, do not put the backlight
@@ -120,10 +122,10 @@ boost; expect the buzzer to be quieter and to load the boost during a tone.
 
 ## Pitfalls
 
-| Symptom | Cause |
-|---|---|
-| One click, then silence | DC level instead of a square wave — it is a passive buzzer |
-| Silent | `cfg.internal_spk` disabled, or duty still 0 |
-| Backlight flickers when the buzzer sounds | you put both on the same LEDC timer |
-| Very quiet | off resonance, or running on battery |
-| Tone blocks the UI | `Speaker.tone()` is non-blocking in M5Unified; `delay()` after it is what blocks |
+| Symptom                                   | Cause                                                                            |
+| ----------------------------------------- | -------------------------------------------------------------------------------- |
+| One click, then silence                   | DC level instead of a square wave — it is a passive buzzer                       |
+| Silent                                    | `cfg.internal_spk` disabled, or duty still 0                                     |
+| Backlight flickers when the buzzer sounds | you put both on the same LEDC timer                                              |
+| Very quiet                                | off resonance, or running on battery                                             |
+| Tone blocks the UI                        | `Speaker.tone()` is non-blocking in M5Unified; `delay()` after it is what blocks |

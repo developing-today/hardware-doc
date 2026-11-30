@@ -6,18 +6,18 @@
 
 ## Where it went
 
-| | |
-|---|---|
-| Was | `scratch/lilygo-t-display-s3/` |
-| Now | `archive/devices/lilygo/t-display-s3-shared/artifacts/` |
+|                    |                                                                                                                            |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Was                | `scratch/lilygo-t-display-s3/`                                                                                             |
+| Now                | `archive/devices/lilygo/t-display-s3-shared/artifacts/`                                                                    |
 | Destination README | [`devices/lilygo/t-display-s3-shared/artifacts/README`](../../../../archive/devices/lilygo/t-display-s3-shared/artifacts/) |
-| Files | 118 |
-| Directories | 55 |
-| Symlinks | 0 |
-| Bytes | 33,563,425 |
-| Tree digest | `f78adc6b7c0b80077a7f0457673e1e1564649005b44d639409c9b0ba7e373834` |
-| Move method | `mv` only — no copy, no delete, no rename |
-| Verification | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical** |
+| Files              | 118                                                                                                                        |
+| Directories        | 55                                                                                                                         |
+| Symlinks           | 0                                                                                                                          |
+| Bytes              | 33,563,425                                                                                                                 |
+| Tree digest        | `f78adc6b7c0b80077a7f0457673e1e1564649005b44d639409c9b0ba7e373834`                                                         |
+| Move method        | `mv` only — no copy, no delete, no rename                                                                                  |
+| Verification       | pre/post manifest of every file, symlink and directory with SHA-256, compared line-for-line: **identical**                 |
 
 `archive/` is a tracked symlink to this repository's slice of the sibling `repo-archive`
 checkout. **It is machine-local — a fresh clone will not have it.** The destination README

@@ -47,8 +47,8 @@ with both boards in hand could settle it by comparing silkscreen revision markin
 
 ### C4 — The RGB/backlight warning appears on the v1.1 page but not the ADV page ⚠ **vendor gap**
 
-The v1.1 page: *"Since RGB and LCD backlight share the same power source, when the LCD backlight
-brightness is below 100%, RGB will not be powered properly."* The ADV page carries only the
+The v1.1 page: _"Since RGB and LCD backlight share the same power source, when the LCD backlight
+brightness is below 100%, RGB will not be powered properly."_ The ADV page carries only the
 positive instruction ("set GPIO38 … to a high level") and **not** the warning — despite the ADV
 using the same Stamp-S3A and therefore the same AW35122FDR-switched `BL_3V3` rail feeding the
 same WS2812. Verified by comparing U3's `VDD` net across the two Stamp schematics.
@@ -57,18 +57,18 @@ same WS2812. Verified by comparing U3's `VDD` net across the two Stamp schematic
 
 ### C5 — The Stamp-S3A schematic link is named for the wrong part ⚠ **cosmetic**
 
-Both the ADV and v1.1 pages label `…/1150/Sch_StampS3_v0.3.3.pdf` as *"Stamp-S3A Schematics
-PDF"*, while the filename says `StampS3`. The file's contents are unambiguously the S3A
+Both the ADV and v1.1 pages label `…/1150/Sch_StampS3_v0.3.3.pdf` as _"Stamp-S3A Schematics
+PDF"_, while the filename says `StampS3`. The file's contents are unambiguously the S3A
 (AW35122FDR, JW5712, `BL_3V3`-fed WS2812), so this is a filename artefact, not a wrong link.
 Recorded because it is exactly the sort of thing that makes a future reader think they have the
 wrong document.
 
 ### C6 — Vendor current figures are not internally consistent ⚠ **open**
 
-The ADV page gives 120.2 mA operating / 132.3 mA Wi-Fi / **154.6 mA BLE**. BLE drawing *more*
+The ADV page gives 120.2 mA operating / 132.3 mA Wi-Fi / **154.6 mA BLE**. BLE drawing _more_
 than Wi-Fi is unusual and suggests the three measurements were taken with different display or
 CPU states, which M5Stack does not state. The v1.1 page publishes an entirely different set of
-conditions (*"IR transmission mode 148.07 mA, key mode 138.93 mA"*), so **the two generations'
+conditions (_"IR transmission mode 148.07 mA, key mode 138.93 mA"_), so **the two generations'
 figures cannot be compared**.
 
 **What would settle it:** an instrumented measurement at a stated backlight level.
@@ -87,22 +87,22 @@ Altium Comment field directly beneath the symbol body.
 
 Evidence, all from the vendor's own published render:
 
-| Check | Result |
-|---|---|
-| Render used | `https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1150/Sch_StampS3_v0.3.3_page_01.png`, SHA-256 `1156e645de35fe68e6458e9131657c8f02045bbcd14f97ab190bb1486ee7a1c5` — **re-fetched and hash-matched against the live URL** while writing this entry |
-| 1:1 crop, region `1000,3300–2200,3900` px | shows the yellow symbol with pins `EN`, `SW`, `VOS`, `VIN`, `VSEL1`, `VSEL2`, `VSEL3`, `GND`, and **`JW5712`** in blue immediately below the body |
-| Text-layer occurrences of `JW5712` | **1** in `Sch_StampS3_v0.3.3`, **0** in `Sch_M5StampS3_v0.2` |
-| Independent corroboration | the sibling record's own observed facts — *"IOUT: 0~0.6A"*, three `VSEL` strap pins, **no feedback divider**, `VOS` remote sense — match [`components/joulwatt/jw5712`](../../../components/joulwatt/jw5712/README.md) exactly: **600 mA continuous / 800 mA peak, 2.3–5.5 V in, eight resistor-free output voltages selected by three `VSEL` straps.** That record already existed, from the PaperMono pass on 2026-09-01, where the same part is fitted as `U10`. |
+| Check                                     | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Render used                               | `https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1150/Sch_StampS3_v0.3.3_page_01.png`, SHA-256 `1156e645de35fe68e6458e9131657c8f02045bbcd14f97ab190bb1486ee7a1c5` — **re-fetched and hash-matched against the live URL** while writing this entry                                                                                                                                                                                                                  |
+| 1:1 crop, region `1000,3300–2200,3900` px | shows the yellow symbol with pins `EN`, `SW`, `VOS`, `VIN`, `VSEL1`, `VSEL2`, `VSEL3`, `GND`, and **`JW5712`** in blue immediately below the body                                                                                                                                                                                                                                                                                                                   |
+| Text-layer occurrences of `JW5712`        | **1** in `Sch_StampS3_v0.3.3`, **0** in `Sch_M5StampS3_v0.2`                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Independent corroboration                 | the sibling record's own observed facts — _"IOUT: 0~0.6A"_, three `VSEL` strap pins, **no feedback divider**, `VOS` remote sense — match [`components/joulwatt/jw5712`](../../../components/joulwatt/jw5712/README.md) exactly: **600 mA continuous / 800 mA peak, 2.3–5.5 V in, eight resistor-free output voltages selected by three `VSEL` straps.** That record already existed, from the PaperMono pass on 2026-09-01, where the same part is fitted as `U10`. |
 
 **Probable cause of the disagreement:** the sibling record says the marker layer was parsed.
-Altium's `CO`/`PI`/`NL` markers are an *invisible* layer, and on these files the readable text —
+Altium's `CO`/`PI`/`NL` markers are an _invisible_ layer, and on these files the readable text —
 part numbers, values, net names — lives inside a **Form XObject** that a marker-only parse never
-enters. This session hit exactly the same trap and it failed *silently*, producing plausible-
+enters. This session hit exactly the same trap and it failed _silently_, producing plausible-
 looking output containing none of the readable text
 ([`commands.md`](commands.md) §4, attempt 3).
 
 **Position: Stamp-S3A `U4` is a JoulWatt `JW5712`.** A ready-to-paste correction, and the
-*Used By* rows this implies, are in
+_Used By_ rows this implies, are in
 [`archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md`](../../../archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md).
 That session's tree was **not edited** — its files were modified within the last 30 minutes.
 
@@ -139,7 +139,7 @@ rather than guessed.
 `INT1` (U7 pin 4) and `INT2` (U7 pin 9) appear on the schematic symbol. Neither was resolved to
 a GPIO by the text extraction, no vendor document mentions a BMI270 interrupt on this board, and
 M5Unified polls. **Stated as "not established", not as "absent"** — the difference matters,
-because if an interrupt *is* wired, IMU motion-wake from deep sleep becomes possible.
+because if an interrupt _is_ wired, IMU motion-wake from deep sleep becomes possible.
 
 **What would settle it:** a 1:1 crop of ADV sheet 3 around U7 pins 4 and 9.
 
@@ -155,45 +155,45 @@ computed number.
 
 Each of these is a **verified negative** (method stated), not a failed search.
 
-| Gap | Method | Result |
-|---|---|---|
-| **No RTC** | full designator census of all 4 ADV sheets; no 32.768 kHz crystal; no coin cell; no RTC row in the spec table; **positive control**: the CardputerZero page *does* list `RX8130CE @ 0x32` | verified absent |
-| **No IR receiver** | designator census; **positive control**: CardputerZero lists "IR transmitter + receiver" and an `IR_RX` pin | verified absent |
-| **No USB-UART bridge** | designator census of the Stamp-S3A sheet — `J2 USB-TYPEC`, CC resistors, PPTC, choke, ESD, no bridge IC | verified absent |
-| **No PSRAM** | `ESP32-S3FN8` is flash-in-package only; no external PSRAM on either Stamp schematic; every spec table omits PSRAM; community firmware compensates for its absence explicitly | verified absent |
-| **No fuel gauge** | designator census; battery sense is a divider on G10; **positive control**: CardputerZero lists `BQ27220YZFR` | verified absent |
-| **No reset button** | ADV spec table lists no buttons; sheet 1 has exactly `BTN1`, `BTN2`, `SW1`, `SW2`; **contrast**: the v1.1 table lists "1 × Reset button + 1 × User button" | verified absent on ADV |
-| **No ESD protection on the CAP header (P3)** | designator census of sheet 4 finds only `P3` | **inferred** — absence in a census, weaker than the above |
-| **No CAP board ID/presence-detect pin** | full P3 pinout accounted for | verified absent |
+| Gap                                          | Method                                                                                                                                                                                    | Result                                                    |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| **No RTC**                                   | full designator census of all 4 ADV sheets; no 32.768 kHz crystal; no coin cell; no RTC row in the spec table; **positive control**: the CardputerZero page _does_ list `RX8130CE @ 0x32` | verified absent                                           |
+| **No IR receiver**                           | designator census; **positive control**: CardputerZero lists "IR transmitter + receiver" and an `IR_RX` pin                                                                               | verified absent                                           |
+| **No USB-UART bridge**                       | designator census of the Stamp-S3A sheet — `J2 USB-TYPEC`, CC resistors, PPTC, choke, ESD, no bridge IC                                                                                   | verified absent                                           |
+| **No PSRAM**                                 | `ESP32-S3FN8` is flash-in-package only; no external PSRAM on either Stamp schematic; every spec table omits PSRAM; community firmware compensates for its absence explicitly              | verified absent                                           |
+| **No fuel gauge**                            | designator census; battery sense is a divider on G10; **positive control**: CardputerZero lists `BQ27220YZFR`                                                                             | verified absent                                           |
+| **No reset button**                          | ADV spec table lists no buttons; sheet 1 has exactly `BTN1`, `BTN2`, `SW1`, `SW2`; **contrast**: the v1.1 table lists "1 × Reset button + 1 × User button"                                | verified absent on ADV                                    |
+| **No ESD protection on the CAP header (P3)** | designator census of sheet 4 finds only `P3`                                                                                                                                              | **inferred** — absence in a census, weaker than the above |
+| **No CAP board ID/presence-detect pin**      | full P3 pinout accounted for                                                                                                                                                              | verified absent                                           |
 
 ## Gaps — things that exist but were not retrieved
 
-| Item | Status |
-|---|---|
-| **Certification (FCC/CE/TELEC)** | `docs.m5stack.com/en/certification` is a known **soft gap** (see [`vendors/m5stack`](../../../vendors/m5stack/README.md) §5.1). This pass did **not** run the required positive control on that page for the Cardputer, so the correct statement is *"not established"*, **not** *"no certification exists"*. |
-| `/en/product_i2c_addr` entry for the Cardputer family | not checked with a positive control |
-| Hardware design files (KiCad/Altium source) | `github.com/m5stack/M5_Hardware` has `Products/K132-Adv_Cardputer-Adv/Structures` and `Products/K152_Cardputer_Mesh_Kit/Structures` per the docs links — **the structure/CAD directories were not fetched in this pass** |
-| CardputerZero schematic, `CardputerZero_Labels.zip` | URLs recorded, not fetched |
-| M5Burner firmware records for the Cardputer family | the `/api/v1/firmwares/{id}` route is documented in the vendor guide; **no id was resolved for the ADV** in this pass |
-| EasyLoader binary `…/1178/Easy_Loader_for_Cardputer-Adv.exe` | URL recorded, **not downloaded** |
-| Per-switch net assignment for all 56 keys | the rule is verified at the array corner and by the driver; 54 switches were not individually traced |
-| "BKLVA Pocket DAW" repository | announced on Reddit three times; repository not located |
-| Hackaday coverage of the ADV | none found |
-| Any independent RF, audio, thermal or battery measurement | none found anywhere |
-| M5Stack community forum reports | **auth-walled**; no determination possible |
+| Item                                                         | Status                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Certification (FCC/CE/TELEC)**                             | `docs.m5stack.com/en/certification` is a known **soft gap** (see [`vendors/m5stack`](../../../vendors/m5stack/README.md) §5.1). This pass did **not** run the required positive control on that page for the Cardputer, so the correct statement is _"not established"_, **not** _"no certification exists"_. |
+| `/en/product_i2c_addr` entry for the Cardputer family        | not checked with a positive control                                                                                                                                                                                                                                                                           |
+| Hardware design files (KiCad/Altium source)                  | `github.com/m5stack/M5_Hardware` has `Products/K132-Adv_Cardputer-Adv/Structures` and `Products/K152_Cardputer_Mesh_Kit/Structures` per the docs links — **the structure/CAD directories were not fetched in this pass**                                                                                      |
+| CardputerZero schematic, `CardputerZero_Labels.zip`          | URLs recorded, not fetched                                                                                                                                                                                                                                                                                    |
+| M5Burner firmware records for the Cardputer family           | the `/api/v1/firmwares/{id}` route is documented in the vendor guide; **no id was resolved for the ADV** in this pass                                                                                                                                                                                         |
+| EasyLoader binary `…/1178/Easy_Loader_for_Cardputer-Adv.exe` | URL recorded, **not downloaded**                                                                                                                                                                                                                                                                              |
+| Per-switch net assignment for all 56 keys                    | the rule is verified at the array corner and by the driver; 54 switches were not individually traced                                                                                                                                                                                                          |
+| "BKLVA Pocket DAW" repository                                | announced on Reddit three times; repository not located                                                                                                                                                                                                                                                       |
+| Hackaday coverage of the ADV                                 | none found                                                                                                                                                                                                                                                                                                    |
+| Any independent RF, audio, thermal or battery measurement    | none found anywhere                                                                                                                                                                                                                                                                                           |
+| M5Stack community forum reports                              | **auth-walled**; no determination possible                                                                                                                                                                                                                                                                    |
 
 ## Refuted hypotheses, recorded with evidence
 
-| Hypothesis | Refuted by | Date |
-|---|---|---|
-| "The ADV keyboard matrix must be different, since the scanner changed" | Same 56 switches, same `Y0..Y7` nets, same R27–R34 22 Ω, and the two drivers' coordinate maths proved algebraically equivalent | 2026-09-04 |
-| "Cardputer v1.1 uses StampS3, ADV introduced Stamp-S3A" | M5Stack's own comparison table and the v1.1 page both say **v1.1 already uses Stamp-S3A**; only v1.0 uses StampS3 | 2026-09-04 |
-| "The Stamp-S3A added a load switch that the StampS3 lacked" | StampS3 v0.2 **already has** a load switch (SGM2578). What changed is the *WS2812's supply net*: `VDD_3V3` → `BL_3V3` | 2026-09-04 |
-| "`0x18` on the internal bus is an IMU" (per `Launcher/CardputerADV.md`) | `0x18` is `es8311_i2c_addr0` in M5Unified; the schematic prints `7-bit Address 69H` beside the BMI270 | 2026-09-04 |
+| Hypothesis                                                              | Refuted by                                                                                                                     | Date       |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------- |
+| "The ADV keyboard matrix must be different, since the scanner changed"  | Same 56 switches, same `Y0..Y7` nets, same R27–R34 22 Ω, and the two drivers' coordinate maths proved algebraically equivalent | 2026-09-04 |
+| "Cardputer v1.1 uses StampS3, ADV introduced Stamp-S3A"                 | M5Stack's own comparison table and the v1.1 page both say **v1.1 already uses Stamp-S3A**; only v1.0 uses StampS3              | 2026-09-04 |
+| "The Stamp-S3A added a load switch that the StampS3 lacked"             | StampS3 v0.2 **already has** a load switch (SGM2578). What changed is the _WS2812's supply net_: `VDD_3V3` → `BL_3V3`          | 2026-09-04 |
+| "`0x18` on the internal bus is an IMU" (per `Launcher/CardputerADV.md`) | `0x18` is `es8311_i2c_addr0` in M5Unified; the schematic prints `7-bit Address 69H` beside the BMI270                          | 2026-09-04 |
 
 ## Confirmed-correct existing documentation
 
-* [`vendors/m5stack/README.md`](../../../vendors/m5stack/README.md), written 2026-09-01 during
+- [`vendors/m5stack/README.md`](../../../vendors/m5stack/README.md), written 2026-09-01 during
   the PaperMono pass, was **accurate in every particular exercised here**: server-rendered HTML,
   lowercase-slug 302s, the OSS numeric-product-id scheme, `search/suggest.json` →
   `<handle>.json`, and the warning that `_page_NN.png` renders are not universal. New product
@@ -215,17 +215,17 @@ Each item below names the section above that it answers. All three are listed in
 
 ## ✅ C2 — "Which Grove pin is SCL" → **RESOLVED. SCL = G1, SDA = G2.**
 
-Answers **§ C2** above, which recorded *"the band-based text extraction could not bind them to
-individual pins, and no page render was cropped at that location in this pass."*
+Answers **§ C2** above, which recorded _"the band-based text extraction could not bind them to
+individual pins, and no page render was cropped at that location in this pass."_
 
 Sheet 1, connector `J2` (`HY-2.0_IIC`):
 
-| `J2` pin | Symbol pin name | Net label on the wire | Module pin | Module's printed pin name |
-|---|---|---|---|---|
-| 1 | `IIC_SCL` | **`GI`** @ 737.32, 366.41 | `P1.1` @ 333.50, 394.37 | **`G1`** |
-| 2 | `IIC_SDA` | **`GO`** @ 738.58, 373.60 | `P1.2` @ 333.50, 401.37 | **`G2`** |
-| 3 | `VCC` | — | — | 5 V, ESD `D8` `PESDNC2FD5VB` |
-| 4 | `GND` | — | — | — |
+| `J2` pin | Symbol pin name | Net label on the wire     | Module pin              | Module's printed pin name    |
+| -------- | --------------- | ------------------------- | ----------------------- | ---------------------------- |
+| 1        | `IIC_SCL`       | **`GI`** @ 737.32, 366.41 | `P1.1` @ 333.50, 394.37 | **`G1`**                     |
+| 2        | `IIC_SDA`       | **`GO`** @ 738.58, 373.60 | `P1.2` @ 333.50, 401.37 | **`G2`**                     |
+| 3        | `VCC`           | —                         | —                       | 5 V, ESD `D8` `PESDNC2FD5VB` |
+| 4        | `GND`           | —                         | —                       | —                            |
 
 The reason this resisted every earlier attempt: **the net names are the literal strings `GI` and
 `GO`** — letter I, letter O — not `G1` and `G2`. Searching the text layer for "G1"/"G2" near `J2`
@@ -235,8 +235,8 @@ immediately beside those labels in an unmistakable digit glyph — `G1` and `G2`
 typo in the net names.
 
 **M5Unified and Bruce were right; the colour-convention worry was not.** `EX SCL = GPIO_NUM_1`
-and `EX SDA = GPIO_NUM_2` match the schematic exactly. The advice already given in § C2 — *"use
-the library values"* — was correct, and now has a primary-evidence basis rather than a pragmatic
+and `EX SDA = GPIO_NUM_2` match the schematic exactly. The advice already given in § C2 — _"use
+the library values"_ — was correct, and now has a primary-evidence basis rather than a pragmatic
 one.
 
 Independent corroboration on a different M5Stack product: the Cap-Bus connector uses the same
@@ -245,10 +245,10 @@ Independent corroboration on a different M5Stack product: the Cap-Bus connector 
 
 ## ✅ U3 — "BMI270 interrupt lines" → **RESOLVED. Neither is routed.**
 
-Answers **§ U3** above, which asked for *"a 1:1 crop of ADV sheet 3 around U7 pins 4 and 9"* and
+Answers **§ U3** above, which asked for _"a 1:1 crop of ADV sheet 3 around U7 pins 4 and 9"_ and
 correctly insisted on "not established" rather than "absent". It is now **absent**.
 
-A row query across the *entire* sheet at each pin's y returns only `U7`'s own tokens:
+A row query across the _entire_ sheet at each pin's y returns only `U7`'s own tokens:
 
 ```
 python3 trace.py row <bbox> --y 167.37 --tol 4 --page 3     # INT1, U7 pin 4
@@ -259,7 +259,7 @@ python3 trace.py row <bbox> --y 167.37 --tol 4 --page 3     # INT1, U7 pin 4
 
 No net label, no other component pin, no power port lies at that height anywhere on the page. The
 same holds at y = 174.37 (`INT2`, pin 9) and at the four unused OIS pins (2 `ASDX`, 3 `ASCX`,
-10 `OCSB`, 11 `OSDO`). By contrast pin 8's row *does* return `PIC2502`, `PIC2702`, `PIFB701/02`
+10 `OCSB`, 11 `OSDO`). By contrast pin 8's row _does_ return `PIC2502`, `PIC2702`, `PIFB701/02`
 and `+3.3V`, which shows the query finds connections when they exist.
 
 **Consequence:** IMU motion-wake from deep sleep is **not possible on the ADV**. M5Unified's
@@ -276,8 +276,8 @@ Answers **§ U4** above. Two separate mistakes produced the impossible 6.6 V.
 
 **Mistake 1 — the upper resistor is `R11`, not `R12`.** `R11` is 68 kΩ at `COR11` (697.50,
 214.20). `R12` is **100 kΩ** at `COR12` (236.50, 221.20) — 460 pt away on the other side of the
-sheet, in an unrelated network. The § U4 note above anticipated exactly this: *"several `R`
-values sit close together."*
+sheet, in an unrelated network. The § U4 note above anticipated exactly this: _"several `R`
+values sit close together."_
 
 The `U4` feedback column is unambiguous once the coordinates are read:
 
@@ -299,9 +299,9 @@ It was never the SY8089's formula.
 With the correct pair, 3.3 V requires a feedback reference of
 3.3 / (68/15 + 1) = **0.596 V**; a 0.6 V reference makes the design exact to 0.7 %.
 
-⚠ **Evidence status:** the 0.596 V figure is *derived from the sheet*. **No SY8089 datasheet is
+⚠ **Evidence status:** the 0.596 V figure is _derived from the sheet_. **No SY8089 datasheet is
 held in this repository**, so it is not read from a primary document. The second option offered
-in § U4 — *"the SY8089 uses a different feedback reference than the SY7088"* — is the correct
+in § U4 — _"the SY8089 uses a different feedback reference than the SY7088"_ — is the correct
 one, and the value it needs is 0.6 V.
 
 Also noted, and not a defect: **`U2`'s `+5VOUT` rail is designed to 5.29 V, not 5.00 V.** The

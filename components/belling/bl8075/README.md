@@ -10,14 +10,14 @@ The 3.3 V rail of the M5Stack DinMeter carrier board.
 
 ## 1. What is established
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part string | **`BL8075CB5TR33`** | DinMeter schematic, value text at (606, 308.6), associated with `U4` |
-| Suffix reading | `…33` → **3.3 V fixed output**; `B5` → 5-pin package; `TR` → tape-and-reel | conventional Chinese-vendor suffix grammar — `inferred`, not read from a datasheet |
-| Pins | **5**: `VIN`, `VOUT`, `GND`, `EN`, `NC` | DinMeter schematic `U4`, `PIU401`–`PIU405` |
-| Input on this board | `VBAT_IN` | schematic |
-| Output on this board | `+3.3V` | schematic |
-| Capacitors | `C30` 22 µF, `C31` 100 nF, `C32` 100 nF, `C33` 22 µF | schematic |
+| Property             | Value                                                                      | Evidence                                                                           |
+| -------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Part string          | **`BL8075CB5TR33`**                                                        | DinMeter schematic, value text at (606, 308.6), associated with `U4`               |
+| Suffix reading       | `…33` → **3.3 V fixed output**; `B5` → 5-pin package; `TR` → tape-and-reel | conventional Chinese-vendor suffix grammar — `inferred`, not read from a datasheet |
+| Pins                 | **5**: `VIN`, `VOUT`, `GND`, `EN`, `NC`                                    | DinMeter schematic `U4`, `PIU401`–`PIU405`                                         |
+| Input on this board  | `VBAT_IN`                                                                  | schematic                                                                          |
+| Output on this board | `+3.3V`                                                                    | schematic                                                                          |
+| Capacitors           | `C30` 22 µF, `C31` 100 nF, `C32` 100 nF, `C33` 22 µF                       | schematic                                                                          |
 
 Current rating, dropout, quiescent current, PSRR, `EN` threshold and thermal behaviour are all
 **unknown**. No chip-marking confirmation.
@@ -44,15 +44,15 @@ the RTC keeps time while the board is latched off.
 
 ## Datasheet — **not obtained**, 2026-09-11
 
-The record above states *"No datasheet located; attribution is `inferred`."*
+The record above states _"No datasheet located; attribution is `inferred`."_
 **Still true.** What was tried this pass:
 
-| Source tried | Result |
-|---|---|
-| `http://www.szbelling.com/` | **connection failure (HTTP 000)** — no response |
-| GitHub code search, `BL8075` | no datasheet artefacts |
-| LCSC JSON API | **403 on every UA** |
-| DuckDuckGo HTML | **202 bot-check** |
+| Source tried                 | Result                                          |
+| ---------------------------- | ----------------------------------------------- |
+| `http://www.szbelling.com/`  | **connection failure (HTTP 000)** — no response |
+| GitHub code search, `BL8075` | no datasheet artefacts                          |
+| LCSC JSON API                | **403 on every UA**                             |
+| DuckDuckGo HTML              | **202 bot-check**                               |
 
 **The attribution to Belling (上海贝岭 / Shanghai Belling) remains `inferred` from
 the part-number family and the conventional suffix grammar.** Nothing in this

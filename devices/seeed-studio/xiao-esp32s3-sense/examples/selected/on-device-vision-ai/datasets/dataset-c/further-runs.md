@@ -1,5 +1,3 @@
-
-
 Here are the serial monitor results for further training.
 
 Note The training accuracy look great but the validation accuracy with so many classes is still not very good with this model of 2 layer CNN.

@@ -20,8 +20,8 @@ Copyright lines in their documents read **"Confidential Copyright © JADARD"**.
 
 ## 2. Parts we document
 
-| Part | Record | What it is |
-|---|---|---|
+| Part            | Record                                                               | What it is                                                   |
+| --------------- | -------------------------------------------------------------------- | ------------------------------------------------------------ |
 | **JD9365DA-H3** | [components/jadard/jd9365](../../components/jadard/jd9365/README.md) | a-Si TFT single-chip driver, MIPI-DSI, 800×1280 max, no GRAM |
 
 Other `JD` parts seen but not documented here: `JD9853` (referenced in a Waveshare demo tree), `JD9365D` and other suffixes referenced in third-party init tables with no retrievable document.
@@ -32,10 +32,10 @@ Other `JD` parts seen but not documented here: `JD9853` (referenced in a Wavesha
 
 **There is no usable Jadard documentation portal.** No public datasheet index, no part search, no download area was found. Everything below is a third-party mirror.
 
-| Document | Actual source | Notes |
-|---|---|---|
-| **JD9365DA-H3 Data Sheet V0.01** (2020-08-19, 204 pp) | `https://dl.espressif.com/AE/esp-iot-solution/JD9365DA-H3_DS_V0.01_20200819.pdf` | **Espressif's CDN.** Serves cleanly with a normal browser UA |
-| **JD9365DA-H3 Application Note V0.03** (2021-02-01, 23 pp) | `https://lcddisplay.co/wp-content/uploads/2023/01/JD9365DA_V0.03_20210201.pdf` | An LCD reseller's WordPress uploads directory. ⚠ **HTTP 403 on browser UAs** — see §5 |
+| Document                                                   | Actual source                                                                    | Notes                                                                                  |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **JD9365DA-H3 Data Sheet V0.01** (2020-08-19, 204 pp)      | `https://dl.espressif.com/AE/esp-iot-solution/JD9365DA-H3_DS_V0.01_20200819.pdf` | **Espressif's CDN.** Serves cleanly with a normal browser UA                           |
+| **JD9365DA-H3 Application Note V0.03** (2021-02-01, 23 pp) | `https://lcddisplay.co/wp-content/uploads/2023/01/JD9365DA_V0.03_20210201.pdf`   | An LCD reseller's WordPress uploads directory. ⚠ **HTTP 403 on browser UAs** — see §5 |
 
 ### 3.1 ⭐ The highest-yield trick: read the ESP-IDF component README
 
@@ -45,7 +45,7 @@ Espressif's `esp_lcd_*` display driver components each carry a README with a tab
 
 ```markdown
 | LCD controller | Communication interface | Component name | Link to datasheet |
-|     JD9365     |        MIPI-DSI         | esp_lcd_jd9365 | [PDF](https://dl.espressif.com/AE/esp-iot-solution/JD9365DA-H3_DS_V0.01_20200819.pdf) |
+| JD9365 | MIPI-DSI | esp_lcd_jd9365 | [PDF](https://dl.espressif.com/AE/esp-iot-solution/JD9365DA-H3_DS_V0.01_20200819.pdf) |
 ```
 
 That link is a **direct, working URL to the manufacturer's datasheet**, mirrored on Espressif's own CDN. It works for other vendors too — the same technique produced a second [EK79007](../fitipower/README.md) revision and the [ILI9881C](../ilitek/README.md) specification in the same session.
@@ -77,13 +77,13 @@ Important enough to repeat at vendor level, because it is likely to be true of J
 
 **Consequence for planning:** budget for reverse-engineering. For a Jadard part, the useful register knowledge comes from **driver source**, not from the datasheet:
 
-| Source | Why |
-|---|---|
+| Source                                                                | Why                                                                                                                                          |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Mainline Linux `drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c`** | 13 panel init tables as of 2026-08-30, with `compatible` strings identifying real products. The single best register reference for this part |
-| **Espressif `esp_lcd_jd9365`** | Default init table, reset timing, page-tracking logic |
-| **Vendor demo trees** | Board-specific tables |
+| **Espressif `esp_lcd_jd9365`**                                        | Default init table, reset timing, page-tracking logic                                                                                        |
+| **Vendor demo trees**                                                 | Board-specific tables                                                                                                                        |
 
-Cross-correlating the *same register across many panels* is what makes this tractable — it is how register `0x40` was identified. See [JD9365 §5](../../components/jadard/jd9365/README.md#5--register-0x40--what-it-actually-is).
+Cross-correlating the _same register across many panels_ is what makes this tractable — it is how register `0x40` was identified. See [JD9365 §5](../../components/jadard/jd9365/README.md#5--register-0x40--what-it-actually-is).
 
 > ⚠ **Pin your kernel citation to a commit.** The Linux driver grew from 4 to 13 panel tables between 2026-08-24 and 2026-08-30. A conclusion drawn from `master` on one date can be invalidated the next — and in this repository, one was.
 
@@ -91,15 +91,15 @@ Cross-correlating the *same register across many panels* is what makes this trac
 
 ## 5. Access traps
 
-| Trap | Detail |
-|---|---|
+| Trap                                                | Detail                                                                                                                                                                                                                                                                                                                              |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`lcddisplay.co` returns HTTP 403 to browser UAs** | The standard Chrome UA gets a 75 KB HTML block page. **`WhatsApp/2.23.20.0` succeeded** and returned the real 1.3 MB PDF. ⚠ **Still to be added** to the repo-root [`ai-crawler-site-access-table.md`](../../ai-crawler-site-access-table.md) — this pass was scoped to `components/**` and `vendors/**` and could not write there |
-| **HTML served with a `.pdf` URL** | The 403 response *was* named `.pdf`. **Always validate `%PDF-` magic and size** before keeping a download |
-| **No vendor portal** | Do not spend time looking for one |
-| **Search engines are useless here** | §3.1 |
-| **Espressif's registry API `latest` field lies** | It reported `0.1.0` as latest while `2.0.1` existed. Build URLs from the full version list |
-| **Documents revise independently** | The datasheet is V0.01 (2020) while the application note is V0.03 (2021). Version numbers are per-document, not per-part |
-| **`Ordering Information` is "TBD"** | §13 of the V0.01 datasheet is a placeholder. Lifecycle and part-ordering data are simply not published |
+| **HTML served with a `.pdf` URL**                   | The 403 response _was_ named `.pdf`. **Always validate `%PDF-` magic and size** before keeping a download                                                                                                                                                                                                                           |
+| **No vendor portal**                                | Do not spend time looking for one                                                                                                                                                                                                                                                                                                   |
+| **Search engines are useless here**                 | §3.1                                                                                                                                                                                                                                                                                                                                |
+| **Espressif's registry API `latest` field lies**    | It reported `0.1.0` as latest while `2.0.1` existed. Build URLs from the full version list                                                                                                                                                                                                                                          |
+| **Documents revise independently**                  | The datasheet is V0.01 (2020) while the application note is V0.03 (2021). Version numbers are per-document, not per-part                                                                                                                                                                                                            |
+| **`Ordering Information` is "TBD"**                 | §13 of the V0.01 datasheet is a placeholder. Lifecycle and part-ordering data are simply not published                                                                                                                                                                                                                              |
 
 ---
 
@@ -107,12 +107,12 @@ Cross-correlating the *same register across many panels* is what makes this trac
 
 `JD` + 4 digits + variant letters + `-` + a program suffix, e.g. **`JD9365DA-H3`**:
 
-| Segment | Meaning |
-|---|---|
-| `JD` | Jadard |
-| `9365` | Family |
-| `DA` | Die/process variant |
-| `-H3` | Program / configuration suffix |
+| Segment | Meaning                        |
+| ------- | ------------------------------ |
+| `JD`    | Jadard                         |
+| `9365`  | Family                         |
+| `DA`    | Die/process variant            |
+| `-H3`   | Program / configuration suffix |
 
 ⚠ **Suffixes are not documented and must not be assumed equivalent.** Only `-H3` has a retrievable document. The suffix fitted inside a bonded COG panel module is generally **unknowable** without decapsulation — the [JD9365 record](../../components/jadard/jd9365/README.md#1-identity) records this as an open question rather than guessing.
 
@@ -120,7 +120,7 @@ Cross-correlating the *same register across many panels* is what makes this trac
 
 ## 7. Companion parts
 
-Jadard's application notes pair the JD9365DA-H3 with **Fitipower FP7721** and **FP7723** PMICs for internal-DC/DC power modes. If you are designing around a Jadard driver, those are the reference power companions — and note that they are *Fitipower* parts, another route by which the two vendors get conflated.
+Jadard's application notes pair the JD9365DA-H3 with **Fitipower FP7721** and **FP7723** PMICs for internal-DC/DC power modes. If you are designing around a Jadard driver, those are the reference power companions — and note that they are _Fitipower_ parts, another route by which the two vendors get conflated.
 
 ---
 
@@ -138,12 +138,12 @@ Jadard's application notes pair the JD9365DA-H3 with **Fitipower FP7721** and **
 
 ## 9. Sources
 
-| Title | URL | Retrieved | Notes |
-|---|---|---|---|
-| JD9365DA-H3 Data Sheet V0.01 | <https://dl.espressif.com/AE/esp-iot-solution/JD9365DA-H3_DS_V0.01_20200819.pdf> | 2026-08-30 | Espressif mirror; clean fetch |
-| JD9365DA-H3 Application Note V0.03 | <https://lcddisplay.co/wp-content/uploads/2023/01/JD9365DA_V0.03_20210201.pdf> | 2026-08-30 | 403 on browser UA; **WhatsApp UA worked** |
-| `esp_lcd_jd9365` component | <https://components.espressif.com/components/espressif/esp_lcd_jd9365> | 2026-08-30 | The README that led to the datasheet |
-| `panel-jadard-jd9365da-h3.c` | <https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c> | 2026-08-30 | 13 panel init tables |
+| Title                              | URL                                                                                              | Retrieved  | Notes                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------ | ---------- | ----------------------------------------- |
+| JD9365DA-H3 Data Sheet V0.01       | <https://dl.espressif.com/AE/esp-iot-solution/JD9365DA-H3_DS_V0.01_20200819.pdf>                 | 2026-08-30 | Espressif mirror; clean fetch             |
+| JD9365DA-H3 Application Note V0.03 | <https://lcddisplay.co/wp-content/uploads/2023/01/JD9365DA_V0.03_20210201.pdf>                   | 2026-08-30 | 403 on browser UA; **WhatsApp UA worked** |
+| `esp_lcd_jd9365` component         | <https://components.espressif.com/components/espressif/esp_lcd_jd9365>                           | 2026-08-30 | The README that led to the datasheet      |
+| `panel-jadard-jd9365da-h3.c`       | <https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c> | 2026-08-30 | 13 panel init tables                      |
 
 ## Related
 

@@ -20,7 +20,7 @@ English-language, register-level datasheets, application notes, reference design
 and evaluation-module documentation for essentially its entire catalogue, without an NDA and without
 an account.
 
-TI is a *component* vendor only. It does not sell finished consumer boards, so it never appears in
+TI is a _component_ vendor only. It does not sell finished consumer boards, so it never appears in
 [`devices/`](../../devices/README.md) — only in [`components/`](../../components/README.md).
 
 ---
@@ -30,15 +30,15 @@ TI is a *component* vendor only. It does not sell finished consumer boards, so i
 TI's catalogue is organised by function, not by process or family. The lines that matter to the kind
 of board this repository documents:
 
-| Line | What it is | Parts we document |
-|---|---|---|
-| **Motor drivers / haptics (`DRV`)** | Motor, solenoid, LED and haptic drivers | [DRV2605L](../../components/texas-instruments/drv2605l/README.md), [DRV2605](../../components/texas-instruments/drv2605/README.md) |
-| **Audio (`PCM`, `TAS`, `TLV320`)** | `PCM` = data converters (DAC/ADC); `TAS` = amplifiers; `TLV320` = codecs | [PCM5100A](../../components/texas-instruments/pcm5100a/README.md) |
-| **Power — switching (`TPS`, `TLV62xxx`, `LM`)** | Buck/boost converters, chargers, power-path | [TLV62569DBVT](../../components/texas-instruments/tlv62569dbvt/README.md) |
-| **Power — linear (`TLV7xx`, `TPS7Axx`, `LP`)** | LDO regulators | — (our LDO is an [SGMicro](../sgmicro/README.md) part) |
-| **Interface (`SN65`, `TCA`, `TUSB`, `TXB/TXS`)** | Level shifters, I²C expanders/muxes, USB, RS-485 | — |
-| **Logic (`SN74`)** | The industry-standard 74-series | — |
-| **MCUs (`MSP430`, `MSPM0`, `C2000`, `TM4C`, `CC13xx/CC26xx`)** | 16-bit ultra-low-power, ARM Cortex-M0+/M4, wireless SoCs | — |
+| Line                                                           | What it is                                                               | Parts we document                                                                                                                  |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Motor drivers / haptics (`DRV`)**                            | Motor, solenoid, LED and haptic drivers                                  | [DRV2605L](../../components/texas-instruments/drv2605l/README.md), [DRV2605](../../components/texas-instruments/drv2605/README.md) |
+| **Audio (`PCM`, `TAS`, `TLV320`)**                             | `PCM` = data converters (DAC/ADC); `TAS` = amplifiers; `TLV320` = codecs | [PCM5100A](../../components/texas-instruments/pcm5100a/README.md)                                                                  |
+| **Power — switching (`TPS`, `TLV62xxx`, `LM`)**                | Buck/boost converters, chargers, power-path                              | [TLV62569DBVT](../../components/texas-instruments/tlv62569dbvt/README.md)                                                          |
+| **Power — linear (`TLV7xx`, `TPS7Axx`, `LP`)**                 | LDO regulators                                                           | — (our LDO is an [SGMicro](../sgmicro/README.md) part)                                                                             |
+| **Interface (`SN65`, `TCA`, `TUSB`, `TXB/TXS`)**               | Level shifters, I²C expanders/muxes, USB, RS-485                         | —                                                                                                                                  |
+| **Logic (`SN74`)**                                             | The industry-standard 74-series                                          | —                                                                                                                                  |
+| **MCUs (`MSP430`, `MSPM0`, `C2000`, `TM4C`, `CC13xx/CC26xx`)** | 16-bit ultra-low-power, ARM Cortex-M0+/M4, wireless SoCs                 | —                                                                                                                                  |
 
 The important structural point for board work: TI's **`DRV`, `PCM` and `TLV62` parts frequently sit
 next to an Espressif SoC** in exactly the arrangement our knob board uses — TI supplies the analog and
@@ -84,7 +84,7 @@ Rules that hold generally:
 - **The base part number is what you look up.** The datasheet at `.../symlink/drv2605l.pdf` covers all
   packages of `DRV2605L`; the package suffix does not get its own document.
 - **A trailing letter before the package code is a functional variant**, and it matters. `DRV2605`
-  and `DRV2605L` are *different parts with different pinouts*, which is exactly why this repository
+  and `DRV2605L` are _different parts with different pinouts_, which is exactly why this repository
   keeps [two separate records](../../components/texas-instruments/drv2605/README.md).
 - **A trailing `A`** (as in `PCM5100A`) usually denotes a minor silicon revision or improved spec,
   and usually shares a datasheet with the non-`A` part.
@@ -94,24 +94,24 @@ Rules that hold generally:
 
 ## 5. Documentation: what exists and where
 
-TI's documentation is unusually complete. Expect *all* of the following per part, and treat a missing
+TI's documentation is unusually complete. Expect _all_ of the following per part, and treat a missing
 item as evidence you have the wrong part number rather than evidence TI didn't publish it.
 
-| Document class | URL pattern | Notes |
-|---|---|---|
-| Datasheet | `https://www.ti.com/lit/ds/symlink/<part>.pdf` | **The workhorse.** Lowercase, no package suffix. Verified (S4) |
-| Datasheet (versioned) | `https://www.ti.com/lit/ds/<doc-id>/<doc-id>.pdf` | e.g. `slos825`. Use when you must pin a revision |
-| Product page | `https://www.ti.com/product/<PART>` | Uppercase. Ordering, package options, related docs |
-| Application note | `https://www.ti.com/lit/an/<doc-id>/<doc-id>.pdf` | |
-| User guide (EVM) | `https://www.ti.com/lit/ug/<doc-id>/<doc-id>.pdf` | |
-| Errata | `https://www.ti.com/lit/er/<doc-id>/<doc-id>.pdf` | |
-| Any literature by ID | `https://www.ti.com/lit/<id>` | Redirects to the right class — handy when you have only a doc number from a citation |
+| Document class        | URL pattern                                       | Notes                                                                                |
+| --------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Datasheet             | `https://www.ti.com/lit/ds/symlink/<part>.pdf`    | **The workhorse.** Lowercase, no package suffix. Verified (S4)                       |
+| Datasheet (versioned) | `https://www.ti.com/lit/ds/<doc-id>/<doc-id>.pdf` | e.g. `slos825`. Use when you must pin a revision                                     |
+| Product page          | `https://www.ti.com/product/<PART>`               | Uppercase. Ordering, package options, related docs                                   |
+| Application note      | `https://www.ti.com/lit/an/<doc-id>/<doc-id>.pdf` |                                                                                      |
+| User guide (EVM)      | `https://www.ti.com/lit/ug/<doc-id>/<doc-id>.pdf` |                                                                                      |
+| Errata                | `https://www.ti.com/lit/er/<doc-id>/<doc-id>.pdf` |                                                                                      |
+| Any literature by ID  | `https://www.ti.com/lit/<id>`                     | Redirects to the right class — handy when you have only a doc number from a citation |
 
 ### Revision pinning
 
 TI datasheet URLs of the `symlink` form are **aliases that silently track the newest revision.** The
 PDF itself carries the revision in its footer (e.g. `SLOS825C — OCTOBER 2012 — REVISED APRIL 2018`)
-and TI includes a *Revision History* table near the end listing what changed per revision. **Record
+and TI includes a _Revision History_ table near the end listing what changed per revision. **Record
 the literature number and revision letter from inside the PDF**, not the URL, because the URL alone
 does not identify what you read. This is the TI analogue of the
 [Waveshare `oldid` problem](../waveshare/README.md#the-oldid-gotcha-important).
@@ -120,12 +120,12 @@ does not identify what you read. This is the TI analogue of the
 
 ## 6. Distribution
 
-| Channel | Availability | Notes |
-|---|---|---|
-| TI direct (ti.com store) | Excellent | Sells single units; often the cheapest source for small quantities; ships worldwide |
-| Mouser / Digi-Key | Excellent | Full catalogue, full datasheet mirrors |
-| LCSC | Good for popular parts | The parts Chinese board houses actually use — `DRV2605L`, `TLV62569` — are stocked; exotic TI parts are not |
-| AliExpress | **Counterfeit risk** | TI parts are among the most-counterfeited on the market. Re-marked or blank-die "DRV2605L" is a known problem class |
+| Channel                  | Availability           | Notes                                                                                                               |
+| ------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| TI direct (ti.com store) | Excellent              | Sells single units; often the cheapest source for small quantities; ships worldwide                                 |
+| Mouser / Digi-Key        | Excellent              | Full catalogue, full datasheet mirrors                                                                              |
+| LCSC                     | Good for popular parts | The parts Chinese board houses actually use — `DRV2605L`, `TLV62569` — are stocked; exotic TI parts are not         |
+| AliExpress               | **Counterfeit risk**   | TI parts are among the most-counterfeited on the market. Re-marked or blank-die "DRV2605L" is a known problem class |
 
 **[unverified]** No current price observations are recorded here. See
 [markets/vendor-comparison.md](../../guides/markets/vendor-comparison.md) for the sourcing-comparison
@@ -136,7 +136,7 @@ policy on prices.
 ## 7. Gotchas
 
 - **`www.ti.com` serves fine to scripted clients** (HTTP 200 with a browser User-Agent, verified
-  2026-08-24, S4) but the *search* and *parametric-selector* pages are JavaScript applications and
+  2026-08-24, S4) but the _search_ and _parametric-selector_ pages are JavaScript applications and
   will not yield results to `curl`. Go directly to `lit/ds/symlink/`.
 - **The `symlink` alias moves under you.** See §5.
 - **`DRV2605` ≠ `DRV2605L`.** Vendor board documentation and community code routinely name the wrong
@@ -144,7 +144,7 @@ policy on prices.
   resolvable — see the [DRV2605 record](../../components/texas-instruments/drv2605/README.md).
 - **The package suffix is not in the datasheet URL.** `tlv62569dbvt` will 404; `tlv62569` is correct.
   When a datasheet URL 404s, strip suffixes right-to-left before concluding the document is absent.
-- **"Enhanced product" / space-grade variants** (`-EP`, `-SP`, `-Q1`) have *separate* datasheets and
+- **"Enhanced product" / space-grade variants** (`-EP`, `-SP`, `-Q1`) have _separate_ datasheets and
   different URLs. `-Q1` (automotive) is the one you will actually encounter.
 - **Counterfeits.** See §6. If a part behaves as if a documented register does not exist, consider
   that the die may not be TI's before concluding the datasheet is wrong.
@@ -153,13 +153,13 @@ policy on prices.
 
 ## 8. Parts and devices we document
 
-| Record | Type | Used by |
-|---|---|---|
-| [DRV2605L](../../components/texas-instruments/drv2605l/README.md) | Haptic driver, I²C `0x5A` | [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) |
-| [DRV2605](../../components/texas-instruments/drv2605/README.md) | Haptic driver, non-`L` variant | *None* — reference/disambiguation record |
-| [PCM5100A](../../components/texas-instruments/pcm5100a/README.md) | Stereo audio DAC, no control bus | [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) |
-| [TLV62569DBVT](../../components/texas-instruments/tlv62569dbvt/README.md) | 3.3 V synchronous buck | [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) |
-| [CC1101](../../components/texas-instruments/cc1101/README.md) | Sub-1 GHz RF transceiver, QFN-20. Register/state-machine traps decoded 2026-09-20 | [M5Stack Cap CC1101](../../devices/m5stack/cap-cc1101/README.md) `U3`; `badgeteam/konsool-zero` `U1` |
+| Record                                                                    | Type                                                                              | Used by                                                                                                |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [DRV2605L](../../components/texas-instruments/drv2605l/README.md)         | Haptic driver, I²C `0x5A`                                                         | [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) |
+| [DRV2605](../../components/texas-instruments/drv2605/README.md)           | Haptic driver, non-`L` variant                                                    | _None_ — reference/disambiguation record                                                               |
+| [PCM5100A](../../components/texas-instruments/pcm5100a/README.md)         | Stereo audio DAC, no control bus                                                  | [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) |
+| [TLV62569DBVT](../../components/texas-instruments/tlv62569dbvt/README.md) | 3.3 V synchronous buck                                                            | [Waveshare ESP32-S3-Knob-Touch-LCD-1.8](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/README.md) |
+| [CC1101](../../components/texas-instruments/cc1101/README.md)             | Sub-1 GHz RF transceiver, QFN-20. Register/state-machine traps decoded 2026-09-20 | [M5Stack Cap CC1101](../../devices/m5stack/cap-cc1101/README.md) `U3`; `badgeteam/konsool-zero` `U1`   |
 
 ### ⚠ Addendum: two downloads of one TI revision will not hash the same
 
@@ -189,13 +189,13 @@ No device in this repository is manufactured by TI.
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | TI corporate site | primary | https://www.ti.com/ | 2026-08-24 | Reachable to scripted clients with a browser UA (HTTP 200) |
-| S2 | DRV2605L datasheet | primary | https://www.ti.com/lit/ds/symlink/drv2605l.pdf | 2026-08-24 | HTTP 200 — the `symlink` pattern resolves |
-| S3 | PCM5100A datasheet | primary | https://www.ti.com/lit/ds/symlink/pcm5100a.pdf | 2026-08-24 | HTTP 200 |
-| S4 | TLV62569 datasheet | primary | https://www.ti.com/lit/ds/symlink/tlv62569.pdf | 2026-08-24 | HTTP 200 — **and** that the package suffix must be stripped (`tlv62569`, not `tlv62569dbvt`) |
-| S5 | **Negative control** — nonexistent part | probe | https://www.ti.com/lit/ds/symlink/boguspart999.pdf | 2026-08-24 | **HTTP 404**, 3,298-byte HTML body. TI does *not* soft-404, so a 200 from this pattern is trustworthy |
+| ID  | Title                                   | Class   | URL                                                | Retrieved  | Establishes                                                                                           |
+| --- | --------------------------------------- | ------- | -------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- |
+| S1  | TI corporate site                       | primary | https://www.ti.com/                                | 2026-08-24 | Reachable to scripted clients with a browser UA (HTTP 200)                                            |
+| S2  | DRV2605L datasheet                      | primary | https://www.ti.com/lit/ds/symlink/drv2605l.pdf     | 2026-08-24 | HTTP 200 — the `symlink` pattern resolves                                                             |
+| S3  | PCM5100A datasheet                      | primary | https://www.ti.com/lit/ds/symlink/pcm5100a.pdf     | 2026-08-24 | HTTP 200                                                                                              |
+| S4  | TLV62569 datasheet                      | primary | https://www.ti.com/lit/ds/symlink/tlv62569.pdf     | 2026-08-24 | HTTP 200 — **and** that the package suffix must be stripped (`tlv62569`, not `tlv62569dbvt`)          |
+| S5  | **Negative control** — nonexistent part | probe   | https://www.ti.com/lit/ds/symlink/boguspart999.pdf | 2026-08-24 | **HTTP 404**, 3,298-byte HTML body. TI does _not_ soft-404, so a 200 from this pattern is trustworthy |
 
 > **Byte-level verification.** S2 returned 2,642,481 bytes beginning `%PDF`; the negative control S5
 > returned a 404 and an HTML body. Unlike [WCH](../wch/README.md#7-gotchas), TI's status codes mean

@@ -7,13 +7,13 @@ sidebar_position: 1
 last_update:
   date: 12/11/2025
   author: Michelle Huang
-createdAt: '2024-10-09'
-updatedAt: '2026-07-31'
+createdAt: "2024-10-09"
+updatedAt: "2026-07-31"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_&_wio_SX1262_kit_for_meshtastic/
 ---
 
-
 [Meshtastic®](https://meshtastic.org/) is an open source, off-grid, decentralized, mesh network built to run on affordable, low-power devices. Seeed Studio provides a comprehensive range of ready-to-go Meshtastic devices for hobbyists and industrial users. XIAO ESP32S3 & Wio-SX1262 Kit is flexible solution for meshtastic developer and maker.
+
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html" target="_blank">
             <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now </font></span></strong>
@@ -56,12 +56,9 @@ The XIAO ESP32S3 has a built-in power management chip that allows the XIAO ESP32
 
 If you want to connect the battery for XIAO, we recommend you to purchase qualified rechargeable `3.7V lithium` battery with `protection circuit`. When soldering the battery, please be careful to distinguish between the positive and negative terminals. The negative terminal of the power supply should be the side closest to the USB port, and the positive terminal of the power supply is the side away from the USB port.
 
-
-
 <div class="table-center">
 <iframe width="730" height="420" src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/Xiao%20Esp32S3%20Battery%20Connection.mp4" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
 </div>
-
 
 ### Connected to Expansion board
 
@@ -98,10 +95,9 @@ Search for "**nodenum**" to find the corresponding node ID. Its default **passwo
 The last four digits of nodenum are the device number ID discovered by the meshtastic app. For example, "nodenum 0x9e20d02c" is "Meshtastic_d02c" in meshtastic.
 :::
 
-
 ### Connected to SX-1262
 
-The SX-1262 can be connected to the Xiao ESP32-S3 via the B2B interface. The SX-1262 uses SPI to  communicate with Xiao ESP32-S3.
+The SX-1262 can be connected to the Xiao ESP32-S3 via the B2B interface. The SX-1262 uses SPI to communicate with Xiao ESP32-S3.
 
 The following diagram shows the B2B pin mapping between XIAO ESP32S3 and Wio-SX1262.
 
@@ -202,39 +198,41 @@ For more details, please refer to [Meshtastic](https://meshtastic.org/docs).
 
 There are several config sections in the Meshtastic firmware, these are broken out so they can be sent as small admin messages over the mesh.
 
-| Name | Description |
-| ---- | ---- |
-| [Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth/) | Bluetooth config options are: Enabled, Pairing Mode and Fixed PIN. |
-| [Channels](https://meshtastic.org/docs/configuration/radio/channels/) | Channels config options are: Index, Role and Settings. |
-| [Device](https://meshtastic.org/docs/configuration/radio/device/) | Device config options are: Device Role, Serial Output, Debug Log and Factory Reset. |
-| [Display](https://meshtastic.org/docs/configuration/radio/display/) | Display config options are: Screen On Duration, Auto Carousel Interval, Always Point North, and GPS Format. |
-| [LoRa](https://meshtastic.org/docs/configuration/radio/lora/) | The LoRa config options are: Region, Modem Preset, Max Hops, Transmit Power, Bandwidth, Spread Factor, Coding Rate, Frequency Offset, Transmit Disabled and Ignore Incoming Array. |
-| [Network](https://meshtastic.org/docs/configuration/radio/network/) | Network config options are: WiFi Enabled, WiFi SSID, WiFi PSK, WiFi Mode and NTP Server. |
-| [Position](https://meshtastic.org/docs/configuration/radio/position/) | Position config options are: GPS Enabled, GPS Update Interval, GPS Attempt Time, Fixed Position, Smart Broadcast, Broadcast Interval and Position Packet Flags. |
-| [Power](https://meshtastic.org/docs/configuration/radio/power/) | Power config options are: Charge Current, Power Saving, Shutdown after losing power, ADC Multiplier Override Wait Bluetooth Interval, Light Sleep Interval and Minimum Wake Interval. |
-| [User](https://meshtastic.org/docs/configuration/radio/user/) | User config options are: Long Name, Short Name, and Is Licensed. |
+| Name                                                                    | Description                                                                                                                                                                           |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth/) | Bluetooth config options are: Enabled, Pairing Mode and Fixed PIN.                                                                                                                    |
+| [Channels](https://meshtastic.org/docs/configuration/radio/channels/)   | Channels config options are: Index, Role and Settings.                                                                                                                                |
+| [Device](https://meshtastic.org/docs/configuration/radio/device/)       | Device config options are: Device Role, Serial Output, Debug Log and Factory Reset.                                                                                                   |
+| [Display](https://meshtastic.org/docs/configuration/radio/display/)     | Display config options are: Screen On Duration, Auto Carousel Interval, Always Point North, and GPS Format.                                                                           |
+| [LoRa](https://meshtastic.org/docs/configuration/radio/lora/)           | The LoRa config options are: Region, Modem Preset, Max Hops, Transmit Power, Bandwidth, Spread Factor, Coding Rate, Frequency Offset, Transmit Disabled and Ignore Incoming Array.    |
+| [Network](https://meshtastic.org/docs/configuration/radio/network/)     | Network config options are: WiFi Enabled, WiFi SSID, WiFi PSK, WiFi Mode and NTP Server.                                                                                              |
+| [Position](https://meshtastic.org/docs/configuration/radio/position/)   | Position config options are: GPS Enabled, GPS Update Interval, GPS Attempt Time, Fixed Position, Smart Broadcast, Broadcast Interval and Position Packet Flags.                       |
+| [Power](https://meshtastic.org/docs/configuration/radio/power/)         | Power config options are: Charge Current, Power Saving, Shutdown after losing power, ADC Multiplier Override Wait Bluetooth Interval, Light Sleep Interval and Minimum Wake Interval. |
+| [User](https://meshtastic.org/docs/configuration/radio/user/)           | User config options are: Long Name, Short Name, and Is Licensed.                                                                                                                      |
 
 ### Module Configuration
 
 Modules are included in the firmware and allow users to extend the functionality of their mesh or device.
 
-| Name | Description |
-| ---- | ---- |
-| [Ambient Lighting](https://meshtastic.org/docs/configuration/module/ambient-lighting/) | Adjust the brightness of NCP5623 I2C RGB LEDs. |
-| [Audio](https://meshtastic.org/docs/configuration/module/audio/) | Enable Support for Codec2 Voice Comms on certain devices. |
-| [Canned Message](https://meshtastic.org/docs/configuration/module/canned-message/) | Set a number of predefined messages to send out directly from the device with the use of an input device like a rotary encoder. |
-| [Detection Sensor](https://meshtastic.org/docs/configuration/module/detection-sensor/) | Configure a GPIO pin to be monitored for specified high/low status and send text alerts. |
-| [External Notification](https://meshtastic.org/docs/configuration/module/external-notification/) | Incoming messages are able to alert you using circuits you attach to the device (LEDs, Buzzers, etc). |
-| [MQTT](https://meshtastic.org/docs/configuration/module/mqtt/) | Forward packets along to an MQTT server. This allows users on the local mesh to communicate with users on another mesh over the internet. |
-| [Neighbor Info](https://meshtastic.org/docs/configuration/module/neighbor-info/)| Send info on 0-hop neighbors to the mesh. |
-| [Paxcounter](https://meshtastic.org/docs/configuration/module/paxcounter/) | Count the number of BLE and Wifi devices passing by a node. |
-| [Range Test](https://meshtastic.org/docs/configuration/module/range-test/) | Send messages with GPS location at an interval to test the distance your devices can communicate. Requires (at least) one device set up as a sender and one as a receiver. The receiver(s) will log all incoming messages to a CSV. |
-| [Remote Hardware](https://meshtastic.org/docs/configuration/module/remote-hardware/) | Set and read a GPIO status remotely over the mesh. |
-| [Serial Module](https://meshtastic.org/docs/configuration/module/serial/) | Send messages across the mesh by sending strings over a serial port. |
-| [Store & Forward](https://meshtastic.org/docs/configuration/module/store-and-forward-module/) | Stores messages on a device for delivery after disconnected clients rejoin the mesh. |
-| [Telemetry](https://meshtastic.org/docs/configuration/module/telemetry/) | Attach sensors to the device and transmit readings on a regular interval to the mesh. |
-| [Traceroute](https://meshtastic.org/docs/configuration/module/traceroute/) | Track which nodes are used to hop a message to a certain destination. |
+| Name                                                                                             | Description                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Ambient Lighting](https://meshtastic.org/docs/configuration/module/ambient-lighting/)           | Adjust the brightness of NCP5623 I2C RGB LEDs.                                                                                                                                                                                      |
+| [Audio](https://meshtastic.org/docs/configuration/module/audio/)                                 | Enable Support for Codec2 Voice Comms on certain devices.                                                                                                                                                                           |
+| [Canned Message](https://meshtastic.org/docs/configuration/module/canned-message/)               | Set a number of predefined messages to send out directly from the device with the use of an input device like a rotary encoder.                                                                                                     |
+| [Detection Sensor](https://meshtastic.org/docs/configuration/module/detection-sensor/)           | Configure a GPIO pin to be monitored for specified high/low status and send text alerts.                                                                                                                                            |
+| [External Notification](https://meshtastic.org/docs/configuration/module/external-notification/) | Incoming messages are able to alert you using circuits you attach to the device (LEDs, Buzzers, etc).                                                                                                                               |
+| [MQTT](https://meshtastic.org/docs/configuration/module/mqtt/)                                   | Forward packets along to an MQTT server. This allows users on the local mesh to communicate with users on another mesh over the internet.                                                                                           |
+| [Neighbor Info](https://meshtastic.org/docs/configuration/module/neighbor-info/)                 | Send info on 0-hop neighbors to the mesh.                                                                                                                                                                                           |
+| [Paxcounter](https://meshtastic.org/docs/configuration/module/paxcounter/)                       | Count the number of BLE and Wifi devices passing by a node.                                                                                                                                                                         |
+| [Range Test](https://meshtastic.org/docs/configuration/module/range-test/)                       | Send messages with GPS location at an interval to test the distance your devices can communicate. Requires (at least) one device set up as a sender and one as a receiver. The receiver(s) will log all incoming messages to a CSV. |
+| [Remote Hardware](https://meshtastic.org/docs/configuration/module/remote-hardware/)             | Set and read a GPIO status remotely over the mesh.                                                                                                                                                                                  |
+| [Serial Module](https://meshtastic.org/docs/configuration/module/serial/)                        | Send messages across the mesh by sending strings over a serial port.                                                                                                                                                                |
+| [Store & Forward](https://meshtastic.org/docs/configuration/module/store-and-forward-module/)    | Stores messages on a device for delivery after disconnected clients rejoin the mesh.                                                                                                                                                |
+| [Telemetry](https://meshtastic.org/docs/configuration/module/telemetry/)                         | Attach sensors to the device and transmit readings on a regular interval to the mesh.                                                                                                                                               |
+| [Traceroute](https://meshtastic.org/docs/configuration/module/traceroute/)                       | Track which nodes are used to hop a message to a certain destination.                                                                                                                                                               |
+
 ## Resource
+
 - **[PDF]**[The Schematic Diagram of the SX1262 compatible with Xiao ESP32-S3](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Schematic_Diagram_Wio-SX1262_for_XIAO.pdf)
 - **[PDF]**[Wio-SX1262 Module Datasheet](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_Module_Datasheet.pdf)
 - **[RAR]**[Wio-SX1262 for XlAO 3D file](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_for_XIAO_3D_file.rar)
@@ -248,6 +246,7 @@ Modules are included in the firmware and allow users to extend the functionality
 - **[XLSX]** [Seeed Studio XIAO ESP32S3 pinout sheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx)
 - 🔗 **[Kicad]** [Seeed Studio XIAO ESP32S3 FootPrint](https://github.com/Seeed-Studio/OPL_Kicad_Library/tree/master/Seeed%20Studio%20XIAO%20Series%20Library)
 - [Casing 3D file](https://www.thingiverse.com/thing:6888371)
+
 ## Course Resources
 
 <div align="middle"><img width="400" src="https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/cover.jpg" /></div>

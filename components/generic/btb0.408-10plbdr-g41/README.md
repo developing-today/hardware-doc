@@ -8,33 +8,33 @@
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[CAT]** | LCSC / JLCPCB catalogue entry `C42420580`, retrieved 2026-09-01 | `not-tested` |
-| **[SCH-V]** | Read off sheets 4 and 6 rendered to PNG at 200 dpi | `executed-success` for the reading |
-| **[SCH-M]** | Recovered from the schematic's `CO`/`PI` marker layer | `executed-success` for the extraction |
-| **[INF]** | Inference, flagged as such | `inferred` |
+| Marker      | Meaning                                                         | Status                                |
+| ----------- | --------------------------------------------------------------- | ------------------------------------- |
+| **[CAT]**   | LCSC / JLCPCB catalogue entry `C42420580`, retrieved 2026-09-01 | `not-tested`                          |
+| **[SCH-V]** | Read off sheets 4 and 6 rendered to PNG at 200 dpi              | `executed-success` for the reading    |
+| **[SCH-M]** | Recovered from the schematic's `CO`/`PI` marker layer           | `executed-success` for the extraction |
+| **[INF]**   | Inference, flagged as such                                      | `inferred`                            |
 
 ---
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part | **`BTB0.408-10PLBDR-G41`** | **[SCH-V]**, **[CAT]** |
-| Manufacturer | **XUNPU** (深圳市讯普电子有限公司) | **[CAT]** |
-| LCSC part | **`C42420580`** | **[CAT]** |
-| Function | Board-to-board / backplane connector | **[CAT]** |
-| **Pitch** | **0.4 mm** | **[CAT]** |
-| **Mated height** | **0.8 mm** | **[CAT]** |
-| **Contacts** | **10**, in **2 rows** | **[CAT]** |
-| Current rating | **300 mA** | **[CAT]** |
-| Voltage rating | **30 V** | **[CAT]** |
-| Contact material | copper alloy | **[CAT]** |
-| Mount | surface mount, **vertical** | **[CAT]** |
-| Operating temperature | **−35 °C to +85 °C** | **[CAT]** |
-| RoHS | yes | **[CAT]** |
-| Datasheet | **none — see §5** | — |
+| Property              | Value                                | Evidence               |
+| --------------------- | ------------------------------------ | ---------------------- |
+| Part                  | **`BTB0.408-10PLBDR-G41`**           | **[SCH-V]**, **[CAT]** |
+| Manufacturer          | **XUNPU** (深圳市讯普电子有限公司)   | **[CAT]**              |
+| LCSC part             | **`C42420580`**                      | **[CAT]**              |
+| Function              | Board-to-board / backplane connector | **[CAT]**              |
+| **Pitch**             | **0.4 mm**                           | **[CAT]**              |
+| **Mated height**      | **0.8 mm**                           | **[CAT]**              |
+| **Contacts**          | **10**, in **2 rows**                | **[CAT]**              |
+| Current rating        | **300 mA**                           | **[CAT]**              |
+| Voltage rating        | **30 V**                             | **[CAT]**              |
+| Contact material      | copper alloy                         | **[CAT]**              |
+| Mount                 | surface mount, **vertical**          | **[CAT]**              |
+| Operating temperature | **−35 °C to +85 °C**                 | **[CAT]**              |
+| RoHS                  | yes                                  | **[CAT]**              |
+| Datasheet             | **none — see §5**                    | —                      |
 
 ### 1.1 Reading the part number
 
@@ -45,7 +45,7 @@ are XUNPU's own variant coding and **were not decoded**; guessing what `LBDR` or
 method forbids. The decoded fields are all independently confirmed by the LCSC
 parametric entry (§1), which is why they are asserted and the rest is not.
 
-> ⚠ **The schematic labels *both* halves of the pair `BTB0.408-10PLBDR-G41`.**
+> ⚠ **The schematic labels _both_ halves of the pair `BTB0.408-10PLBDR-G41`.**
 > A board-to-board joint needs a plug and a receptacle, which are ordinarily two
 > different orderable parts. One of the two symbols almost certainly carries the
 > wrong part string. Which one could not be determined, and it feeds directly
@@ -93,67 +93,67 @@ unpopulated `J3` footprint is not established. `inferred`.
 
 ### 3.1 `J3` — mainboard half, sheet 4 **[SCH-V]**
 
-| Pin | Net | Notes |
-|---:|---|---|
-| 1 | `GND` | |
-| **2** | **`3V3_L2`** | decoupled by `C59` = 10 µF/10 V |
-| 3 | — | stub, no net label |
-| **4** | **`G48_SYS_SCL`** | system I²C clock |
-| 5 | — | stub |
-| **6** | **`G47_SYS_SDA`** | system I²C data |
-| 7 | — | stub |
-| **8** | **`G6_RFID_INT`** | ST25R3916 `IRQ` → ESP32-S3 GPIO6 |
-| 9 | — | stub |
-| **10** | **`PYB_NFC_EN`** | carries a red ✗ marker; the sheet annotates *"`PYB_NFC_EN` is a spare GPIO pin"* |
-| 11, 12 | `GND` | tab pair |
-| 13, 14 | `GND` | tab pair |
+|    Pin | Net               | Notes                                                                            |
+| -----: | ----------------- | -------------------------------------------------------------------------------- |
+|      1 | `GND`             |                                                                                  |
+|  **2** | **`3V3_L2`**      | decoupled by `C59` = 10 µF/10 V                                                  |
+|      3 | —                 | stub, no net label                                                               |
+|  **4** | **`G48_SYS_SCL`** | system I²C clock                                                                 |
+|      5 | —                 | stub                                                                             |
+|  **6** | **`G47_SYS_SDA`** | system I²C data                                                                  |
+|      7 | —                 | stub                                                                             |
+|  **8** | **`G6_RFID_INT`** | ST25R3916 `IRQ` → ESP32-S3 GPIO6                                                 |
+|      9 | —                 | stub                                                                             |
+| **10** | **`PYB_NFC_EN`**  | carries a red ✗ marker; the sheet annotates _"`PYB_NFC_EN` is a spare GPIO pin"_ |
+| 11, 12 | `GND`             | tab pair                                                                         |
+| 13, 14 | `GND`             | tab pair                                                                         |
 
 ### 3.2 `J1` — NFC sub-board half, sheet 6 **[SCH-V]**
 
-| Pin | Net | Notes |
-|---:|---|---|
-| **1** | **`3V3_L2` → `VCC_3V3`** | through `R1` = 0 Ω and the `U1` [AW35122FDR](../../awinic/aw35122/README.md) load switch; `C1` = 10 µF |
-| 2 | `GND` | |
-| **3** | **`G48_SYS_SCL`** | |
-| 4 | — | stub |
-| **5** | **`G47_SYS_SDA`** | |
-| 6 | — | stub |
-| **7** | **`G6_RFID_INT`** | |
-| 8 | — | stub |
-| **9** | **`PYB_RFID_RST`** | same wire as `PYB_NFC_EN`; drives the load-switch enable |
-| 10 | — | stub |
-| 11, 12 | `GND` | tab pair |
-| 13, 14 | `GND` | tab pair |
+|    Pin | Net                      | Notes                                                                                                  |
+| -----: | ------------------------ | ------------------------------------------------------------------------------------------------------ |
+|  **1** | **`3V3_L2` → `VCC_3V3`** | through `R1` = 0 Ω and the `U1` [AW35122FDR](../../awinic/aw35122/README.md) load switch; `C1` = 10 µF |
+|      2 | `GND`                    |                                                                                                        |
+|  **3** | **`G48_SYS_SCL`**        |                                                                                                        |
+|      4 | —                        | stub                                                                                                   |
+|  **5** | **`G47_SYS_SDA`**        |                                                                                                        |
+|      6 | —                        | stub                                                                                                   |
+|  **7** | **`G6_RFID_INT`**        |                                                                                                        |
+|      8 | —                        | stub                                                                                                   |
+|  **9** | **`PYB_RFID_RST`**       | same wire as `PYB_NFC_EN`; drives the load-switch enable                                               |
+|     10 | —                        | stub                                                                                                   |
+| 11, 12 | `GND`                    | tab pair                                                                                               |
+| 13, 14 | `GND`                    | tab pair                                                                                               |
 
 ### 3.3 ⚠ **Unresolved conflict — the two halves do not agree on pin numbering**
 
 Put the two tables side by side and the same signal appears on a different pin
 number on each board:
 
-| Signal | `J3` (mainboard, sheet 4) | `J1` (NFC board, sheet 6) |
-|---|---:|---:|
-| `GND` | **1** | **2** |
-| 3V3 | **2** | **1** |
-| `G48_SYS_SCL` | **4** | **3** |
-| `G47_SYS_SDA` | **6** | **5** |
-| `G6_RFID_INT` | **8** | **7** |
-| enable / "reset" | **10** | **9** |
+| Signal           | `J3` (mainboard, sheet 4) | `J1` (NFC board, sheet 6) |
+| ---------------- | ------------------------: | ------------------------: |
+| `GND`            |                     **1** |                     **2** |
+| 3V3              |                     **2** |                     **1** |
+| `G48_SYS_SCL`    |                     **4** |                     **3** |
+| `G47_SYS_SDA`    |                     **6** |                     **5** |
+| `G6_RFID_INT`    |                     **8** |                     **7** |
+| enable / "reset" |                    **10** |                     **9** |
 
 `J3` puts every signal on an **even** pin; `J1` puts every signal on an **odd**
 pin. Both symbols mark pin 1 with a polarity dot, and both were read from 200 dpi
 renders, twice, so this is not an extraction artefact.
 
-**If pin *N* mated pin *N*, this connector would short `3V3_L2` to `GND`.** It
+**If pin _N_ mated pin _N_, this connector would short `3V3_L2` to `GND`.** It
 plainly does not do that in a shipping product, so one of two things is true:
 
-| Reading | Implication |
-|---|---|
-| **A — deliberate.** The two halves are numbered from each board's own pin 1, and flipping a two-row connector over swaps the rows, so *odd mates even* by construction | The design is correct as drawn, and anyone reproducing it must replicate the same numbering convention |
-| **B — a drawing error.** One symbol's pin numbering (or its part string, §1.1) is wrong, and the PCB layout silently does the right thing | The schematic is misleading; only the layout is authoritative |
+| Reading                                                                                                                                                                | Implication                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| **A — deliberate.** The two halves are numbered from each board's own pin 1, and flipping a two-row connector over swaps the rows, so _odd mates even_ by construction | The design is correct as drawn, and anyone reproducing it must replicate the same numbering convention |
+| **B — a drawing error.** One symbol's pin numbering (or its part string, §1.1) is wrong, and the PCB layout silently does the right thing                              | The schematic is misleading; only the layout is authoritative                                          |
 
 **This record does not choose between them.** Most board-to-board pairs from
-mainstream vendors are designed to mate 1↔1 — but those pairs also have *two
-different part numbers*, and this one does not. Both anomalies point the same
+mainstream vendors are designed to mate 1↔1 — but those pairs also have _two
+different part numbers_, and this one does not. Both anomalies point the same
 way and neither can be settled from the published evidence.
 
 **What is certain, and is enough for most purposes:**
@@ -164,7 +164,7 @@ way and neither can be settled from the published evidence.
 - **Each board's own net-to-pin mapping**, which is what firmware and net-level
   debugging need.
 
-**What must not be assumed:** that `J3` pin *N* is electrically `J1` pin *N*.
+**What must not be assumed:** that `J3` pin _N_ is electrically `J1` pin _N_.
 **Anyone designing a replacement NFC sub-board must verify the physical mapping
 against a real board or the connector's true datasheet, which does not exist
 (§5).** Getting this wrong applies 3.3 V to a ground pin.
@@ -180,7 +180,7 @@ rather than resetting the device. The `_RST` half of the name is misleading.
 
 This record adds one wrinkle, from the sheet-6 side: **`R2`, the resistor drawn
 between `PYB_RFID_RST` and `U1`'s `EN`, carries the value `NC` — not fitted** —
-and the mainboard side marks pin 10 with a red ✗ and the note *"spare GPIO pin"*.
+and the mainboard side marks pin 10 with a red ✗ and the note _"spare GPIO pin"_.
 **[SCH-V]** So as drawn, it is not clear that the enable line reaches the load
 switch at all. What actually enables the NFC rail was **not resolved**; the
 answer may be on **NFC sheet 1 of 2, which M5Stack does not publish**.
@@ -192,12 +192,12 @@ answer may be on **NFC sheet 1 of 2, which M5Stack does not publish**.
 There is no datasheet, no footprint drawing and no published PCB layout, so a
 substitution cannot be specified from this record. What is known:
 
-| Property to match | Value |
-|---|---|
-| Pitch | 0.4 mm |
-| Mated height | 0.8 mm |
-| Contacts | 10, two rows |
-| Current | ≥ 300 mA per contact |
+| Property to match | Value                |
+| ----------------- | -------------------- |
+| Pitch             | 0.4 mm               |
+| Mated height      | 0.8 mm               |
+| Contacts          | 10, two rows         |
+| Current           | ≥ 300 mA per contact |
 
 Parts in the same class include Panasonic **A4S** (which this very board uses
 elsewhere — see [AXE512127D](../../panasonic/axe512127d/README.md), documented
@@ -217,12 +217,12 @@ is unknown.
 
 **No datasheet was found. This is a recorded negative result.**
 
-| Attempt | Result |
-|---|---|
-| JLCPCB SMT parts API, exact keyword `BTB0.408-10PLBDR-G41` | **found the part** (`C42420580`, XUNPU) — but the record's `dataManualUrl` field is **`None`** and `lcscGoodsUrl` is **`None`** |
-| LCSC product page | none exists for this part code; the catalogue entry carries parametric data only |
-| `wmsc.lcsc.com` CDN, the path pattern that works for this board's other XUNPU part | no candidate stamp/filename to construct a URL from |
-| DuckDuckGo-lite, Mojeek, searx.be via `curl` | **all blocked or captcha'd** on 2026-09-01 |
+| Attempt                                                                            | Result                                                                                                                          |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| JLCPCB SMT parts API, exact keyword `BTB0.408-10PLBDR-G41`                         | **found the part** (`C42420580`, XUNPU) — but the record's `dataManualUrl` field is **`None`** and `lcscGoodsUrl` is **`None`** |
+| LCSC product page                                                                  | none exists for this part code; the catalogue entry carries parametric data only                                                |
+| `wmsc.lcsc.com` CDN, the path pattern that works for this board's other XUNPU part | no candidate stamp/filename to construct a URL from                                                                             |
+| DuckDuckGo-lite, Mojeek, searx.be via `curl`                                       | **all blocked or captcha'd** on 2026-09-01                                                                                      |
 
 So the **entire specification in §1 comes from LCSC's parametric fields** — a
 distributor's transcription, not the manufacturer's document. It should be
@@ -259,7 +259,7 @@ manufacturing BOM.
 
 - Which half is the plug and which the receptacle, and what the true part number
   of the other half is (§1.1).
-- Whether pin *N* mates pin *N* (§3.3) — **the blocking question**.
+- Whether pin _N_ mates pin _N_ (§3.3) — **the blocking question**.
 - Whether positions 11–14 are really mounting tabs (§2) — `inferred`, unconfirmed.
 - What drives the NFC load switch's enable (§3.4) — likely answered by the
   unpublished NFC sheet 1 of 2.
@@ -298,16 +298,16 @@ This belongs in [`ai-crawler-site-access-table.md`](../../../ai-crawler-site-acc
 - [STMicroelectronics ST25R3916](../../stmicroelectronics/st25r3916/README.md) — what sits on the far side
 - [XL7EL89CMI-111YLC 27.12 MHz crystal](../xl7el89cmi-111ylc-27.12mhz-crystal/README.md) — on the same sub-board
 - [Awinic AW35122FDR](../../awinic/aw35122/README.md) — `U1` sheet 6, the rail this connector's enable line is meant to gate
-- [Panasonic AXE512127D](../../panasonic/axe512127d/README.md) — the board's *other* 0.4 mm board-to-board, fully documented
+- [Panasonic AXE512127D](../../panasonic/axe512127d/README.md) — the board's _other_ 0.4 mm board-to-board, fully documented
 - [XUNPU TYPEC-302-BRP16SC08](../typec-302-brp16sc08/README.md) — same vendor, USB-C
 - [PaperMono NFC feature guide](../../../devices/m5stack/papermono/features/nfc.md) · [bill of materials](../../../devices/m5stack/papermono/bill-of-materials.md)
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|
-| C1 | JLCPCB/LCSC catalogue entry `C42420580` | LCSC / JLCPCB | distributor | JLCPCB SMT parts API, keyword `BTB0.408-10PLBDR-G41` | 2026-09-01 | — | manufacturer XUNPU, 0.4 mm pitch, 0.8 mm height, 10P/2 rows, 300 mA, 30 V, −35…+85 °C, copper alloy, vertical SMD. **`dataManualUrl` = `None`** | — |
-| S1 | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack | primary | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | V0.6.2, 6 sheets | both instances, both pinouts, the §3.3 discrepancy, `R2` = `NC` | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
+| ID  | Title                                   | Publisher     | Class       | URL                                                  | Retrieved  | Version          | Establishes                                                                                                                                     | Local path                                                                                 |
+| --- | --------------------------------------- | ------------- | ----------- | ---------------------------------------------------- | ---------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| C1  | JLCPCB/LCSC catalogue entry `C42420580` | LCSC / JLCPCB | distributor | JLCPCB SMT parts API, keyword `BTB0.408-10PLBDR-G41` | 2026-09-01 | —                | manufacturer XUNPU, 0.4 mm pitch, 0.8 mm height, 10P/2 rows, 300 mA, 30 V, −35…+85 °C, copper alloy, vertical SMD. **`dataManualUrl` = `None`** | —                                                                                          |
+| S1  | `PaperMono_SCH_V0.6.2_20260522.pdf`     | M5Stack       | primary     | <https://docs.m5stack.com/en/core/PaperMono>         | 2026-09-01 | V0.6.2, 6 sheets | both instances, both pinouts, the §3.3 discrepancy, `R2` = `NC`                                                                                 | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
 
 **Local artifacts** — **none.** No manufacturer document exists (§5). This is a
 negative result, recorded so it is not re-investigated.

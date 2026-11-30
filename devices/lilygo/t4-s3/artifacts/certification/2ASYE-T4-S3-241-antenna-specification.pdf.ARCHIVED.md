@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t4-s3/artifacts/certification/2ASYE-T4-S3-241-antenna-specification.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t4-s3/artifacts/certification/2ASYE-T4-S3-241-antenna-specification.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 1,174,923 B (1.12 MiB) |
-| SHA-256 | `a1300af9d0563dac28683bee8dde89072a7d3b71117ef48c95cff16e70dabc62` |
-| FCC ID | **`2ASYE-T4-S3-241`** |
-| Exhibit type | **Test Report** |
-| Exhibit title, as filed | Antenna Specification |
-| FCC document id | 7140045 |
-| Upstream publication date | 2024-02-27 |
-| Grant date | 2024-02-27 |
-| Equipment class | T4-S3-2.41, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN) |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t4-s3/artifacts/certification/2ASYE-T4-S3-241-antenna-specification.pdf`                                                                                 |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t4-s3/artifacts/certification/2ASYE-T4-S3-241-antenna-specification.pdf`                                            |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 1,174,923 B (1.12 MiB)                                                                                                                                                   |
+| SHA-256                   | `a1300af9d0563dac28683bee8dde89072a7d3b71117ef48c95cff16e70dabc62`                                                                                                       |
+| FCC ID                    | **`2ASYE-T4-S3-241`**                                                                                                                                                    |
+| Exhibit type              | **Test Report**                                                                                                                                                          |
+| Exhibit title, as filed   | Antenna Specification                                                                                                                                                    |
+| FCC document id           | 7140045                                                                                                                                                                  |
+| Upstream publication date | 2024-02-27                                                                                                                                                               |
+| Grant date                | 2024-02-27                                                                                                                                                               |
+| Equipment class           | T4-S3-2.41, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                 |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN)                                                                                                                              |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

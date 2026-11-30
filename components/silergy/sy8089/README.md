@@ -12,22 +12,22 @@ feedback divider.
 
 ## Key capabilities
 
-| Property | Value | Evidence |
-|---|---|---|
-| Topology | synchronous buck | schematic |
-| Package | 5-pin (SOT-23-5 class) | schematic symbol: `EN`, `IN`, `LX`, `FB`, `GND` |
-| Rated current | ~2 A class for this family | **not verified — no datasheet retrieved** |
-| Feedback reference | **not established** — see the arithmetic problem below | — |
+| Property           | Value                                                  | Evidence                                        |
+| ------------------ | ------------------------------------------------------ | ----------------------------------------------- |
+| Topology           | synchronous buck                                       | schematic                                       |
+| Package            | 5-pin (SOT-23-5 class)                                 | schematic symbol: `EN`, `IN`, `LX`, `FB`, `GND` |
+| Rated current      | ~2 A class for this family                             | **not verified — no datasheet retrieved**       |
+| Feedback reference | **not established** — see the arithmetic problem below | —                                               |
 
 ## Pinout as drawn
 
-| Pin | Name | Cardputer connection |
-|---|---|---|
-| 1 | `IN` | `+5VOUT` |
-| 2 | `EN` | enable network |
-| 3 | `LX` | **L2, 4.7 µH** → `+3.3V` |
-| 4 | `GND` | GND |
-| 5 | `FB` | divider (see below) |
+| Pin | Name  | Cardputer connection     |
+| --- | ----- | ------------------------ |
+| 1   | `IN`  | `+5VOUT`                 |
+| 2   | `EN`  | enable network           |
+| 3   | `LX`  | **L2, 4.7 µH** → `+3.3V` |
+| 4   | `GND` | GND                      |
+| 5   | `FB`  | divider (see below)      |
 
 Output capacitors C10/C11 100 nF and C12 22 µF; input C8/C9.
 
@@ -52,7 +52,7 @@ Two possible explanations, neither resolved in this pass:
 as evidence for it until either a datasheet or a higher-resolution sheet crop settles which is
 true. See [`devices/m5stack/cardputer-adv/gaps-and-conflicts.md`](../../../devices/m5stack/cardputer-adv/gaps-and-conflicts.md) §U4.
 
-This is exactly the failure mode the skill warns about: an inferred value that *looks* like a
+This is exactly the failure mode the skill warns about: an inferred value that _looks_ like a
 finding. It is not one.
 
 ## Used By
@@ -82,26 +82,26 @@ three generations**; only the battery topology changed (120 + 1400 mAh in a base
 
 ## Substitutes
 
-| Part | Note |
-|---|---|
-| SY8088, SY8113, SY8009 | Silergy siblings at different current ratings and packages |
+| Part                     | Note                                                                                                               |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| SY8088, SY8113, SY8009   | Silergy siblings at different current ratings and packages                                                         |
 | TPS62xxx, MP1584, RT8059 | common alternatives; **check the feedback reference**, which varies (0.6 V, 0.8 V, 1.2 V…) and changes the divider |
-| An LDO | far simpler, far worse — the whole point here is efficiency on a battery |
+| An LDO                   | far simpler, far worse — the whole point here is efficiency on a battery                                           |
 
 ## Gaps
 
-* **No datasheet retrieved.** Rated current, feedback reference, switching frequency, efficiency
+- **No datasheet retrieved.** Rated current, feedback reference, switching frequency, efficiency
   curve, `EN` threshold and thermal limits are all unknown.
-* **The feedback divider identification is unresolved** (above). Settling it needs either the
+- **The feedback divider identification is unresolved** (above). Settling it needs either the
   datasheet's reference voltage or a 1:1 crop of sheet 1 around U4.
-* Manufacturer inferred from the `SY` prefix, which is Silergy's convention; not confirmed
+- Manufacturer inferred from the `SY` prefix, which is Silergy's convention; not confirmed
   against a package marking.
 
 ---
 
 ## Update — 2026-09-07: **the feedback arithmetic resolves. The divider is `R11`/`R13`, and the reference is 0.6 V.**
 
-Appended, not substituted. The section above — *"⚠ The feedback arithmetic does not resolve"* —
+Appended, not substituted. The section above — _"⚠ The feedback arithmetic does not resolve"_ —
 was working from a misread divider **and** from a formula belonging to a different converter.
 Both are corrected here. Method:
 [`guides/reverse-engineering/tracing-nets-from-schematic-pdfs.md`](../../../guides/reverse-engineering/tracing-nets-from-schematic-pdfs.md).
@@ -145,15 +145,15 @@ Vout = Vfb x (R11/R13 + 1) = Vfb x (68/15 + 1) = Vfb x 5.5333
 ```
 
 A **0.6 V** feedback reference makes the design exact to 0.7 %. Of the two possibilities the
-section above offered, the second — *"the SY8089 has a different feedback reference than the
-SY7088"* — is correct, and the value it requires is 0.6 V.
+section above offered, the second — _"the SY8089 has a different feedback reference than the
+SY7088"_ — is correct, and the value it requires is 0.6 V.
 
-⚠ **Evidence status: `inferred`, not `primary`.** This 0.596 V is *derived from the board's own
-divider and its intended output*, not read from a datasheet. **No SY8089 datasheet is retained in
+⚠ **Evidence status: `inferred`, not `primary`.** This 0.596 V is _derived from the board's own
+divider and its intended output_, not read from a datasheet. **No SY8089 datasheet is retained in
 this repository** — the "No datasheet retrieved" gap noted above is unchanged, and acquiring one
 remains the way to promote this from inferred to established. What has changed is that the
-arithmetic is no longer impossible, and the row above reading *"Feedback reference | **not
-established** — see the arithmetic problem below"* can now be read as "not established from a
+arithmetic is no longer impossible, and the row above reading _"Feedback reference | **not
+established** — see the arithmetic problem below"_ can now be read as "not established from a
 primary source; requires 0.6 V for this board to work as designed".
 
 ### Practical note for anyone re-deriving an output voltage

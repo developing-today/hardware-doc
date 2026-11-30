@@ -8,21 +8,21 @@ the ones that stop the next agent repeating the work.
 
 ## 1. Source classes searched
 
-| Class | Searched? | Depth |
-|---|---|---|
-| Manufacturer product pages / docs | ✔ | Both product pages, both Stamp pages, 9 Arduino tutorial pages, 1 UiFlow2 page, the full 5 703-URL sitemap |
-| Manufacturer schematics / CAD / downloads | ✔ | 3 schematics, 2 dimension drawings, 4 STL/STEP/footprint files, 7 datasheet mirrors |
-| Manufacturer repositories | ✔ | `M5DinMeter`, `M5DinMeter-UserDemo`, `M5Unified`, `M5GFX`, `M5_Hardware`, `uiflow-micropython` |
-| Component-manufacturer pages / datasheets | ✔ partial | 4 obtained; **4 not found** (ME3116AM6G, SY7088, BL8075, SGM2578) |
-| Standards / certification databases | ✘ | **Declared exclusion.** No FCC/CE search was run |
-| Framework / SDK / registry docs | ✔ | M5Unified, M5GFX, `esp-board-manager`, PlatformIO registry (via project files), MicroPython |
-| Authorized distributors / mirrors | ✔ partial | M5Stack's own store only; no Mouser/DigiKey/Aliexpress price sweep |
-| Community repositories | ✔ | GitHub repo + code search, several query forms |
-| Forums | ⚠ **blocked** | `community.m5stack.com` returns HTTP 401 on its API and a JS shell on HTML |
-| Reddit | ✔ | 4 query forms, ~200 results inspected |
-| Blogs / reviews / videos | ✘ | **Declared exclusion** — not systematically searched |
-| Chinese-language platforms | ✘ | **Declared exclusion** — Bilibili, CSDN, Taobao not searched |
-| Web archives | ✔ minimal | No captures needed; nothing was dead |
+| Class                                     | Searched?      | Depth                                                                                                      |
+| ----------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------- |
+| Manufacturer product pages / docs         | ✔             | Both product pages, both Stamp pages, 9 Arduino tutorial pages, 1 UiFlow2 page, the full 5 703-URL sitemap |
+| Manufacturer schematics / CAD / downloads | ✔             | 3 schematics, 2 dimension drawings, 4 STL/STEP/footprint files, 7 datasheet mirrors                        |
+| Manufacturer repositories                 | ✔             | `M5DinMeter`, `M5DinMeter-UserDemo`, `M5Unified`, `M5GFX`, `M5_Hardware`, `uiflow-micropython`             |
+| Component-manufacturer pages / datasheets | ✔ partial     | 4 obtained; **4 not found** (ME3116AM6G, SY7088, BL8075, SGM2578)                                          |
+| Standards / certification databases       | ✘              | **Declared exclusion.** No FCC/CE search was run                                                           |
+| Framework / SDK / registry docs           | ✔             | M5Unified, M5GFX, `esp-board-manager`, PlatformIO registry (via project files), MicroPython                |
+| Authorized distributors / mirrors         | ✔ partial     | M5Stack's own store only; no Mouser/DigiKey/Aliexpress price sweep                                         |
+| Community repositories                    | ✔             | GitHub repo + code search, several query forms                                                             |
+| Forums                                    | ⚠ **blocked** | `community.m5stack.com` returns HTTP 401 on its API and a JS shell on HTML                                 |
+| Reddit                                    | ✔             | 4 query forms, ~200 results inspected                                                                      |
+| Blogs / reviews / videos                  | ✘              | **Declared exclusion** — not systematically searched                                                       |
+| Chinese-language platforms                | ✘              | **Declared exclusion** — Bilibili, CSDN, Taobao not searched                                               |
+| Web archives                              | ✔ minimal     | No captures needed; nothing was dead                                                                       |
 
 ---
 
@@ -32,17 +32,17 @@ The `/en/products` index is a JavaScript shell and contains **no product links**
 HTML (565 615 B fetched, 8 path matches, all generic). **The sitemap is the only way to
 enumerate.**
 
-| Query | Result |
-|---|---|
-| `GET https://docs.m5stack.com/en/core/DinMeter` | **HTTP 404** ← negative control; the obvious guess is wrong |
-| `GET https://docs.m5stack.com/en/core/M5DinMeter` | HTTP 200, 139 501 B ← the v1.0 page |
-| `GET https://docs.m5stack.com/en/core/DinMeter_v1.1` | HTTP 200, 142 090 B |
-| `GET https://docs.m5stack.com/en/stamp/StampS3` | **HTTP 404** ← negative control; Stamp pages live under `/en/core/`, not `/en/stamp/` |
-| `GET https://docs.m5stack.com/en/stamp/{Stamp-S3A,M5StampS3,stamps3,StampS3A}` | **HTTP 404** ×4 |
-| `GET https://docs.m5stack.com/en/core/StampS3` | HTTP 200 |
-| `GET https://docs.m5stack.com/sitemap.xml` | HTTP 200, 499 000 B, **5 703 URLs** |
-| `GET https://docs.m5stack.com/en/sitemap.xml` | **HTTP 404** |
-| `GET https://docs.m5stack.com/sitemap_index.xml` | **HTTP 404** |
+| Query                                                                          | Result                                                                                |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `GET https://docs.m5stack.com/en/core/DinMeter`                                | **HTTP 404** ← negative control; the obvious guess is wrong                           |
+| `GET https://docs.m5stack.com/en/core/M5DinMeter`                              | HTTP 200, 139 501 B ← the v1.0 page                                                   |
+| `GET https://docs.m5stack.com/en/core/DinMeter_v1.1`                           | HTTP 200, 142 090 B                                                                   |
+| `GET https://docs.m5stack.com/en/stamp/StampS3`                                | **HTTP 404** ← negative control; Stamp pages live under `/en/core/`, not `/en/stamp/` |
+| `GET https://docs.m5stack.com/en/stamp/{Stamp-S3A,M5StampS3,stamps3,StampS3A}` | **HTTP 404** ×4                                                                       |
+| `GET https://docs.m5stack.com/en/core/StampS3`                                 | HTTP 200                                                                              |
+| `GET https://docs.m5stack.com/sitemap.xml`                                     | HTTP 200, 499 000 B, **5 703 URLs**                                                   |
+| `GET https://docs.m5stack.com/en/sitemap.xml`                                  | **HTTP 404**                                                                          |
+| `GET https://docs.m5stack.com/sitemap_index.xml`                               | **HTTP 404**                                                                          |
 
 Sitemap filtered for `Stamp` → 73 URLs, for `Din` → **6** (only `M5DinMeter` and `DinMeter_v1.1`
 under `/en/core/`, plus 9 `/en/arduino/m5dinmeter/*` and 1 `/en/uiflow2/m5dinmeter/program`).
@@ -103,21 +103,21 @@ forms — **zero hits for all**. See [`gaps-and-conflicts.md`](gaps-and-conflict
 Authenticated via `gh auth token` throughout (`api.github.com` limits per identity; no
 User-Agent helps).
 
-| Query | Endpoint | Result |
-|---|---|---|
-| `DinMeter` | repo search | 5 |
-| `M5DinMeter` | repo search | 6 |
-| `din meter m5stack` | repo search | 2 |
-| `DinMeter in:name,description,readme` | repo search, 50/page | **19** ← the productive form |
-| `DinMeter in:file language:yaml` | code search | 94 (mostly false positives on unrelated YAML) |
-| `din_meter` | code search | 109 (dominated by `whatnick/din_meter_atm90e26`, an unrelated ATM90E26 energy meter) |
-| `M5DinMeter extension:h` | code search | 9 files / 6 repos |
-| `repo:esphome/esphome dinmeter` | code search | **0** |
-| `repo:arendst/Tasmota dinmeter` | code search | **0** |
-| `repo:meshtastic/firmware dinmeter` | code search | **0** |
-| `repo:meshtastic/firmware din_meter` | code search | **0** |
-| `repo:pr3y/Bruce dinmeter` | code search | **0** ← support is in `bmorcelli/Launcher`, not Bruce upstream |
-| `repo:bmorcelli/Launcher dinmeter` | code search | **6** ← the productive one |
+| Query                                 | Endpoint             | Result                                                                               |
+| ------------------------------------- | -------------------- | ------------------------------------------------------------------------------------ |
+| `DinMeter`                            | repo search          | 5                                                                                    |
+| `M5DinMeter`                          | repo search          | 6                                                                                    |
+| `din meter m5stack`                   | repo search          | 2                                                                                    |
+| `DinMeter in:name,description,readme` | repo search, 50/page | **19** ← the productive form                                                         |
+| `DinMeter in:file language:yaml`      | code search          | 94 (mostly false positives on unrelated YAML)                                        |
+| `din_meter`                           | code search          | 109 (dominated by `whatnick/din_meter_atm90e26`, an unrelated ATM90E26 energy meter) |
+| `M5DinMeter extension:h`              | code search          | 9 files / 6 repos                                                                    |
+| `repo:esphome/esphome dinmeter`       | code search          | **0**                                                                                |
+| `repo:arendst/Tasmota dinmeter`       | code search          | **0**                                                                                |
+| `repo:meshtastic/firmware dinmeter`   | code search          | **0**                                                                                |
+| `repo:meshtastic/firmware din_meter`  | code search          | **0**                                                                                |
+| `repo:pr3y/Bruce dinmeter`            | code search          | **0** ← support is in `bmorcelli/Launcher`, not Bruce upstream                       |
+| `repo:bmorcelli/Launcher dinmeter`    | code search          | **6** ← the productive one                                                           |
 
 **Naming traps found:** `din_meter` collides with `whatnick/din_meter_atm90e26` (an unrelated
 KiCad energy-meter project) and with EV-charging DIN 70121 code (`din_msgDefDatatypes.c` in
@@ -128,23 +128,23 @@ EVerest/SmartEVSE). `DinMeter` also matches ski-binding "DIN meter" discussions 
 `old.reddit.com/search.json` with UA `WhatsApp/2.23.20.0` — HTTP 200 on every request, where
 `www.reddit.com` is documented in this repository as returning 403.
 
-| Query | Results returned | Relevant |
-|---|---:|---:|
-| `DinMeter` | 50 | 1 |
-| `Din Meter M5Stack` | 50 | 1 (same post) |
-| `M5Stack knob DIN` | ~25 | 0 |
-| `subreddit:M5Stack dinmeter` | 7 | 1 (same post) |
-| `subreddit:esp32 dinmeter` | **0** | 0 |
-| `din meter stamps3` | 50 | 0 |
+| Query                        | Results returned |      Relevant |
+| ---------------------------- | ---------------: | ------------: |
+| `DinMeter`                   |               50 |             1 |
+| `Din Meter M5Stack`          |               50 | 1 (same post) |
+| `M5Stack knob DIN`           |              ~25 |             0 |
+| `subreddit:M5Stack dinmeter` |                7 | 1 (same post) |
+| `subreddit:esp32 dinmeter`   |            **0** |             0 |
+| `din meter stamps3`          |               50 |             0 |
 
 **One relevant post in the entire index** — the official 2026-01-30 weekly-products
 announcement. Recorded in [`projects-and-community.md`](projects-and-community.md) §4.
 
 ## 7. M5Stack community forum — blocked
 
-| Attempt | Result |
-|---|---|
-| `https://community.m5stack.com/api/search?term=dinmeter&in=titlesposts` | **HTTP 401** — `{"status":{"code":"not-authorised",…}}` |
+| Attempt                                                                             | Result                                                              |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `https://community.m5stack.com/api/search?term=dinmeter&in=titlesposts`             | **HTTP 401** — `{"status":{"code":"not-authorised",…}}`             |
 | `https://community.m5stack.com/search?term=dinmeter&in=titlesposts` (Chrome-131 UA) | HTTP 200, 16 986 B — NodeBB **JS shell**, no results in served HTML |
 
 **No forum thread could be cited.** Largest single gap in this record. Would need an
@@ -152,14 +152,14 @@ authenticated session or a search-engine index.
 
 ## 8. Component datasheets — four failures
 
-| Part | Where searched | Result |
-|---|---|---|
-| ME3116AM6G | vendor pages, aggregators, general web | **not found** |
-| SY7088 | as above | **not found** |
-| BL8075(CB5TR33) | as above | **not found** |
-| SGM2578 | as above | **not found** |
-| Stamp-S3A `U4` | schematic (no part text), vendor pages | **no part number exists to search for** |
-| ST7789P3 | Sitronix, M5Stack mirrors, general web | **not found** — M5Stack removed the display datasheet link on the v1.1 page rather than replacing it |
+| Part            | Where searched                         | Result                                                                                               |
+| --------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| ME3116AM6G      | vendor pages, aggregators, general web | **not found**                                                                                        |
+| SY7088          | as above                               | **not found**                                                                                        |
+| BL8075(CB5TR33) | as above                               | **not found**                                                                                        |
+| SGM2578         | as above                               | **not found**                                                                                        |
+| Stamp-S3A `U4`  | schematic (no part text), vendor pages | **no part number exists to search for**                                                              |
+| ST7789P3        | Sitronix, M5Stack mirrors, general web | **not found** — M5Stack removed the display datasheet link on the v1.1 page rather than replacing it |
 
 All five are recorded as `unidentified` or schematic-only component records rather than guessed.
 

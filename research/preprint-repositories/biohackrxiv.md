@@ -42,23 +42,23 @@ BioHackrXiv uses OSF's subject taxonomy. A retrieved record carries
 The corpus's real subject structure is better shown by what the text actually contains.
 Keyword occurrence across **all 173 records** (title + description), 2026-09-01 (S1) [API]:
 
-| Term | Records | Term | Records |
-|---|---|---|---|
-| workflow | **43** | ontology | 19 |
-| FAIR | **42** | Galaxy | 16 |
-| ELIXIR | **39** | SPARQL | 16 |
-| RDF | 25 | Bioschemas | 15 |
-| API | 20 | container | 8 |
-| Nextflow | 4 | Docker | 2 |
-| Snakemake | 4 | WDL | 0 |
-| CWL | 4 | | |
+| Term      | Records | Term       | Records |
+| --------- | ------- | ---------- | ------- |
+| workflow  | **43**  | ontology   | 19      |
+| FAIR      | **42**  | Galaxy     | 16      |
+| ELIXIR    | **39**  | SPARQL     | 16      |
+| RDF       | 25      | Bioschemas | 15      |
+| API       | 20      | container  | 8       |
+| Nextflow  | 4       | Docker     | 2       |
+| Snakemake | 4       | WDL        | 0       |
+| CWL       | 4       |            |         |
 
 **A quarter of the corpus mentions workflows; a quarter mentions FAIR; 39 of 163 works
 mention ELIXIR.** That is an unusually concentrated infrastructure focus for a preprint
 server.
 
 Note the named workflow engines individually score low (Nextflow 4, Snakemake 4, CWL 4,
-WDL 0) while generic "workflow" scores 43. The corpus talks about workflows *as a class* —
+WDL 0) while generic "workflow" scores 43. The corpus talks about workflows _as a class_ —
 portability, provenance, registries, execution — more than it advocates particular engines.
 [INF]
 
@@ -74,14 +74,14 @@ full, not sampled:
 
 By publication year (version-records):
 
-| Year | Records |
-|---|---|
-| 2020 | 10 |
-| 2021 | 11 |
-| 2022 | 10 |
-| 2023 | 29 |
-| 2024 | 35 |
-| 2025 | **44** |
+| Year | Records                           |
+| ---- | --------------------------------- |
+| 2020 | 10                                |
+| 2021 | 11                                |
+| 2022 | 10                                |
+| 2023 | 29                                |
+| 2024 | 35                                |
+| 2025 | **44**                            |
 | 2026 | 34 (year incomplete at retrieval) |
 
 Flat at ~10/year for three years, then a step change from 2023 and sustained growth. With
@@ -90,7 +90,7 @@ but **healthy and growing** venue, not a stalled experiment.
 
 > **Distinguish these two numbers.** "173" is version-records; "163" is distinct works.
 > The difference matters at this scale — quoting 173 as the number of reports overstates by
-> 6%. Wikipedia's *List of preprint repositories* gives **">100"** with a 2020 year and
+> 6%. Wikipedia's _List of preprint repositories_ gives **">100"** with a 2020 year and
 > "Center for Open Science" as operator (S4) [WEB]; that is **correct but coarse**, and it
 > is the only entry among the five platforms in this batch whose Wikipedia size claim I
 > found to be accurate.
@@ -113,13 +113,13 @@ of reports link to the data or code they describe, in a structured, machine-read
 
 **Steering Committee**, from the provider's advisory board metadata (S2) [API]:
 
-| Member | Affiliation |
-|---|---|
-| Toshiaki Katayama | DBCLS |
-| Leyla Garcia | ZB MED |
-| Jennifer Harrow | ELIXIR Europe |
-| Pjotr Prins | UTHSC |
-| Alexander Garcia | (affiliation truncated in retrieved metadata) |
+| Member            | Affiliation                                   |
+| ----------------- | --------------------------------------------- |
+| Toshiaki Katayama | DBCLS                                         |
+| Leyla Garcia      | ZB MED                                        |
+| Jennifer Harrow   | ELIXIR Europe                                 |
+| Pjotr Prins       | UTHSC                                         |
+| Alexander Garcia  | (affiliation truncated in retrieved metadata) |
 
 That is a genuine bioinformatics-infrastructure committee, not a nominal board.
 
@@ -152,10 +152,10 @@ So **DOIs discriminate correctly**. Web URLs do not — see the warning below.
 >
 > Probed 2026-09-01 (S3) [WEB]:
 >
-> | URL | Result |
-> |---|---|
-> | `https://biohackrxiv.org/` | HTTP 200, **4,207 bytes** |
-> | `https://biohackrxiv.org/h6zqj_v2` (real) | HTTP 200, **4,207 bytes** |
+> | URL                                             | Result                    |
+> | ----------------------------------------------- | ------------------------- |
+> | `https://biohackrxiv.org/`                      | HTTP 200, **4,207 bytes** |
+> | `https://biohackrxiv.org/h6zqj_v2` (real)       | HTTP 200, **4,207 bytes** |
 > | `https://biohackrxiv.org/ZZZNOTREAL999` (bogus) | HTTP 200, **4,207 bytes** |
 >
 > All three return **byte-identical** responses, because OSF is a JavaScript
@@ -174,39 +174,39 @@ prefix; the landing page is `https://biohackrxiv.org/<id>`.
 
 **Workflow systems and execution**
 
-| Report | DOI suffix | Date |
-|---|---|---|
-| Snakemake Hackathon 2026 | `h6zqj_v2` | 2026-04-29 |
+| Report                                                                            | DOI suffix | Date       |
+| --------------------------------------------------------------------------------- | ---------- | ---------- |
+| Snakemake Hackathon 2026                                                          | `h6zqj_v2` | 2026-04-29 |
 | BiocExecute: Make package functions or workflows executable from the command line | `ywsmq_v1` | 2026-06-19 |
-| Eurobioc2026 BiocContainer Report | `acxky_v1` | 2026-06-15 |
+| Eurobioc2026 BiocContainer Report                                                 | `acxky_v1` | 2026-06-15 |
 | Evolving FAIR Image Analysis in Galaxy for Cross-domain and AI-ready Applications | `tsxby_v1` | 2026-03-31 |
 
 **Semantic web, RDF and data standards**
 
-| Report | DOI suffix | Date |
-|---|---|---|
-| Variant representation in RDF | `jazsb_v1` | 2026-08-09 |
-| Variant annotation in RDF for clinical trials matching | `2hbqf_v1` | 2026-08-09 |
+| Report                                                                                | DOI suffix | Date       |
+| ------------------------------------------------------------------------------------- | ---------- | ---------- |
+| Variant representation in RDF                                                         | `jazsb_v1` | 2026-08-09 |
+| Variant annotation in RDF for clinical trials matching                                | `2hbqf_v1` | 2026-08-09 |
 | Schema-Driven Generation of Synthetic HL7 FHIR RDF Data from Shape Expressions (ShEx) | `3gak2_v2` | 2026-08-06 |
-| Rendering SSSOM ontology mappings as RDF named graphs and RDF 1.2 triple terms | `auhzg_v1` | 2026-06-14 |
-| Leveraging RDF and CURIE metadata resolution with identifiers.org | `xza73_v1` | 2025-06-02 |
+| Rendering SSSOM ontology mappings as RDF named graphs and RDF 1.2 triple terms        | `auhzg_v1` | 2026-06-14 |
+| Leveraging RDF and CURIE metadata resolution with identifiers.org                     | `xza73_v1` | 2025-06-02 |
 
 **Research-software ecosystem and registries**
 
-| Report | DOI suffix | Date |
-|---|---|---|
-| Bidirectional bridge: GitHub ⇄ bio.tools | `8ktd6_v1` | 2026-02-24 |
-| Enhancing bio.tools by Semantic Literature Mining | `8m5ey_v1` | 2025-05-04 |
+| Report                                                                                             | DOI suffix | Date       |
+| -------------------------------------------------------------------------------------------------- | ---------- | ---------- |
+| Bidirectional bridge: GitHub ⇄ bio.tools                                                           | `8ktd6_v1` | 2026-02-24 |
+| Enhancing bio.tools by Semantic Literature Mining                                                  | `8m5ey_v1` | 2025-05-04 |
 | Software Quality Indicators: extraction, categorisation and recommendations from canonical sources | `etp3g_v1` | 2025-06-11 |
-| METRICS — Monitoring of Key Performance Indicators for ELIXIR Services | `2jgk4_v1` | 2026-01-22 |
-| BioHackEU24 report: Integrating Bioconductor packages with the ELIXIR Research Software Ecosystem | `dsgnw_v1` | 2025-04-08 |
+| METRICS — Monitoring of Key Performance Indicators for ELIXIR Services                             | `2jgk4_v1` | 2026-01-22 |
+| BioHackEU24 report: Integrating Bioconductor packages with the ELIXIR Research Software Ecosystem  | `dsgnw_v1` | 2025-04-08 |
 
 **Newer machine-learning and LLM infrastructure**
 
-| Report | DOI suffix | Date |
-|---|---|---|
-| Towards Federated Learning Across Biobanks: Prototype Software from the 2026 CMU–NVIDIA Hackathon | `5psfj_v2` | 2026-08-27 |
-| MCP server tools with RDF shapes | `8qeh5_v1` | 2025-12-16 |
+| Report                                                                                                 | DOI suffix | Date       |
+| ------------------------------------------------------------------------------------------------------ | ---------- | ---------- |
+| Towards Federated Learning Across Biobanks: Prototype Software from the 2026 CMU–NVIDIA Hackathon      | `5psfj_v2` | 2026-08-27 |
+| MCP server tools with RDF shapes                                                                       | `8qeh5_v1` | 2025-12-16 |
 | Measure before you rewrite: ablation-driven redesign of LLM-facing RDF schema documentation in TogoMCP | `6v5ra_v1` | 2026-07-26 |
 
 Note `Bidirectional bridge: GitHub ⇄ bio.tools` and the two MCP/LLM entries: this corpus
@@ -271,10 +271,10 @@ solely on OSF (S1) [API].
 **Author-chosen from three options**, retrieved from the provider's licence endpoint,
 2026-09-01 (S1) [API]:
 
-| Licence |
-|---|
-| CC-BY Attribution 4.0 International |
-| CC0 1.0 Universal |
+| Licence                                                         |
+| --------------------------------------------------------------- |
+| CC-BY Attribution 4.0 International                             |
+| CC0 1.0 Universal                                               |
 | CC-BY Attribution-NonCommercial-NoDerivatives 4.0 International |
 
 Two of the three are fully open; **CC-BY-NC-ND is available and does restrict reuse and
@@ -290,7 +290,7 @@ Full-text mining depends on the per-item licence. [INF]
    §2 — they are descriptive, not inferential.
 2. **Reports describe software at peak optimism.** Verify the tool still exists (§5).
 3. **The OSF SPA false-200 problem** (§5) is the single most important operational caveat,
-   and it affects *every* OSF-hosted preprint server, not just this one.
+   and it affects _every_ OSF-hosted preprint server, not just this one.
 4. **Version-records vs works** — 173 vs 163 (§3).
 5. **Platform dependency.** BioHackrXiv has no independent infrastructure; it is a branded
    view of OSF Preprints. Its continuity is the Center for Open Science's continuity. That
@@ -321,7 +321,7 @@ Full-text mining depends on the per-item licence. [INF]
   `https://biohackrxiv.org/`, `https://biohackrxiv.org/h6zqj_v2` and
   `https://biohackrxiv.org/ZZZNOTREAL999`, all returning HTTP 200 at 4,207 bytes.
   Supports: §5 resolution behaviour and the SPA false-200 finding.
-- **S4** — Wikipedia, *List of preprint repositories*, wikitext via the MediaWiki API,
+- **S4** — Wikipedia, _List of preprint repositories_, wikitext via the MediaWiki API,
   2026-09-01. Supports: the ">100" size claim, 2020 year, and "Center for Open Science"
   operator, as compared against measured values in §3.
 - **S5** — BioHackrXiv description and submission-guideline links as published in the OSF

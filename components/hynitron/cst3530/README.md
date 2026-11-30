@@ -11,24 +11,24 @@ replaces or supplements the AXS15231B's integrated touch.
 
 ## 1. Identity and artifact
 
-| Property | Value |
-|---|---|
-| Part | **CST3530** |
-| Datasheet | `CST3530数据手册V1.0(1).pdf` — Chinese, **V1.0** |
-| Local artifact | [`artifacts/cst3530-datasheet-cn-v1.0-lilygo-mirror.pdf`](artifacts/cst3530-datasheet-cn-v1.0-lilygo-mirror.pdf) — 781 716 B, SHA-256 `3a103cef456f696f8861593871e2cf94d71982ff5f0791384ef190fb6b9baca7` |
-| Mirror source | `Xinyuan-LilyGO/T-Display-S3-Long` → `datasheet/CST3530数据手册V1.0(1).pdf` @ `37a7e83af79a98bb395012200f811777e52b9cfc` |
-| Language | Chinese only; no English version located. **Primary source in its own right** |
-| Related document in the same repo | `CST66xx_Application Note_en_V1.01.pdf` — an **English** application note for a *different* Hynitron family, shipped alongside. Whether it applies to the CST3530 is **unknown** |
-| Licence | Hynitron copyright. **The T-Display-S3-Long repository declares no licence at all**, so redistribution status is doubly unknown |
+| Property                          | Value                                                                                                                                                                                                    |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Part                              | **CST3530**                                                                                                                                                                                              |
+| Datasheet                         | `CST3530数据手册V1.0(1).pdf` — Chinese, **V1.0**                                                                                                                                                         |
+| Local artifact                    | [`artifacts/cst3530-datasheet-cn-v1.0-lilygo-mirror.pdf`](artifacts/cst3530-datasheet-cn-v1.0-lilygo-mirror.pdf) — 781 716 B, SHA-256 `3a103cef456f696f8861593871e2cf94d71982ff5f0791384ef190fb6b9baca7` |
+| Mirror source                     | `Xinyuan-LilyGO/T-Display-S3-Long` → `datasheet/CST3530数据手册V1.0(1).pdf` @ `37a7e83af79a98bb395012200f811777e52b9cfc`                                                                                 |
+| Language                          | Chinese only; no English version located. **Primary source in its own right**                                                                                                                            |
+| Related document in the same repo | `CST66xx_Application Note_en_V1.01.pdf` — an **English** application note for a _different_ Hynitron family, shipped alongside. Whether it applies to the CST3530 is **unknown**                         |
+| Licence                           | Hynitron copyright. **The T-Display-S3-Long repository declares no licence at all**, so redistribution status is doubly unknown                                                                          |
 
 ## 2. How you know a board has it
 
 The `T-Display-S3-Long` repository's **default branch is `T-Display-S3-Long-cst3530`** and it
 ships **two factory images**:
 
-| Image | Bytes |
-|---|---|
-| `firmware/factory.bin` | 1 815 872 |
+| Image                          | Bytes     |
+| ------------------------------ | --------- |
+| `firmware/factory.bin`         | 1 815 872 |
 | `firmware/factory-cst3530.bin` | 2 158 624 |
 
 plus `examples/cst3530_touch/` beside the original AXS15231B touch path. **Flash `factory.bin`;
@@ -52,6 +52,7 @@ An I²C scan on the Long's bus (SDA GPIO15 / SCL GPIO10) will find it.
 ## 5. Used by
 
 ### LilyGO T-Display-S3 Long (later production)
+
 → [`devices/lilygo/t-display-s3-long`](../../../devices/lilygo/t-display-s3-long/README.md)
 
 I²C on **GPIO15 (SDA) / GPIO10 (SCL)**; the board also defines `TP_RST` GPIO2 and `TP_IRQ`

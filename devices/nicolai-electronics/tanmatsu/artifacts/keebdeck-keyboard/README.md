@@ -16,5 +16,4 @@ You can purchase the Keyboard as well as other KeebDeck boards from our Lectronz
 
 Only the 6x13 KeebDeck Keyboard files are final. The 3D models and footprints for all other sizes should be considered work in progress.
 
-
 ![](./img/render.jpg)

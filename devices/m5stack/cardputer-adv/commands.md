@@ -17,6 +17,7 @@ python3 -c "import pdfminer"          # ModuleNotFoundError
 python3 -c "import PIL"               # not available
 which file                            # -> not found
 ```
+
 `executed-success` (as negative probes). **No PDF or image tooling exists on this host**, which
 is why `pdfbbox.py` and `pngcrop.py` were written. `file` is also absent, so MIME validation was
 done by reading magic bytes in Python.
@@ -32,6 +33,7 @@ curl -sS -o cardputer-mesh.html  -A "$UA" -L "https://docs.m5stack.com/en/core/C
 curl -sS -o cardputer-zero.html  -A "$UA" -L "https://docs.m5stack.com/en/CardputerZero"           # 200
 curl -sS -o adv.zh.html          -A "$UA" -L "https://docs.m5stack.com/zh_CN/core/Cardputer-Adv"   # 200
 ```
+
 `executed-success`. **No User-Agent fallback was needed** — every M5Stack host answered 200 to
 the first request, confirming `vendors/m5stack` §1.
 
@@ -39,6 +41,7 @@ the first request, confirming `vendors/m5stack` §1.
 curl -sS -A "$UA" -L "https://docs.m5stack.com/en/accessory/Cardputer%20Accessory%20Kit_v1.1"
 # -> 404, 4162 bytes
 ```
+
 `executed-failed` — **useful negative.** The `_v1.1` suffix form does not exist for accessory
 pages; the v1.1 accessory kit is a shop SKU only.
 
@@ -55,6 +58,7 @@ dl "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/481/Sch_M5Cardputer.pdf"
 dl "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/522/Sch_M5StampS3_v0.2.pdf"
 sha256sum *.pdf
 ```
+
 `executed-success`. Because `file` is unavailable, type validation was:
 
 ```bash
@@ -62,6 +66,7 @@ python3 -c "
 for f in ['Sch_M5CardputerAdv_v1.0_2025_06_20_17_19_58.pdf']:
     print(f, open(f,'rb').read(8))"     # -> b'%PDF-1.4'
 ```
+
 `executed-success`.
 
 **The finding that came out of hashing:**
@@ -70,6 +75,7 @@ for f in ['Sch_M5CardputerAdv_v1.0_2025_06_20_17_19_58.pdf']:
 cmp Sch_M5Cardputer.pdf v10-Sch_M5Cardputer.pdf && echo IDENTICAL
 # -> IDENTICAL v1.0 vs v1.1 schematic PDFs
 ```
+
 `executed-success`. Both are `6016c1fe6099b9e3f0d0c88f07a3fba1aa44a3da8a7a91dd7040ad0fffa2041e`.
 
 ## 3. Sheet renders
@@ -85,6 +91,7 @@ for f in sorted(glob.glob('*.png')):
     d=open(f,'rb').read(33); print(f, *struct.unpack('>II', d[16:24]))"
 # -> each 5848 4132
 ```
+
 `executed-success`.
 
 ```bash
@@ -92,6 +99,7 @@ curl -sS -A "$UA" -L -o stamps3-sch_01.png \
   "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/522/Sch_M5StampS3_v0.2_page_01.png"
 # -> 402 bytes, not a PNG
 ```
+
 `executed-failed` — **useful negative.** The `_page_NN.png` render convention does **not** apply
 to product id `522`. Do not assume renders exist for every schematic. The file was **not**
 retained under a `.png` name (per the skill's rule about misleading extensions); it was deleted
@@ -103,14 +111,15 @@ after the magic-byte check.
 python3 pdfbbox.py artifacts/Sch_M5CardputerAdv_v1.0_2025_06_20_17_19_58.pdf - pdf-adv
 # page 1: 712 words -> pdf-adv/bbox-p1.xml   (etc.)
 ```
-`executed-success`, after three corrections that are worth recording because each failed
-*silently*:
 
-| Attempt | Symptom | Cause | Fix |
-|---|---|---|---|
-| 1 | 865 "words", all `CO`/`PI`/`NL` markers, characters doubled (`PPIICC110022`) | Altium draws each glyph twice (fill + stroke) | de-duplicate on `(char, round(x,2), round(y,2))` |
-| 2 | every character its own word | glyph advance computed as `w/1000×fsize`, ignoring the scale Altium hides in `Tm` | transform the pen position before and after each glyph; take the device-space distance |
-| 3 | 296 words, **no readable text at all** — only the marker layer | the `Do` operator was ignored, and the entire drawing lives in a **Form XObject** | recurse into Form XObjects |
+`executed-success`, after three corrections that are worth recording because each failed
+_silently_:
+
+| Attempt | Symptom                                                                      | Cause                                                                             | Fix                                                                                    |
+| ------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| 1       | 865 "words", all `CO`/`PI`/`NL` markers, characters doubled (`PPIICC110022`) | Altium draws each glyph twice (fill + stroke)                                     | de-duplicate on `(char, round(x,2), round(y,2))`                                       |
+| 2       | every character its own word                                                 | glyph advance computed as `w/1000×fsize`, ignoring the scale Altium hides in `Tm` | transform the pen position before and after each glyph; take the device-space distance |
+| 3       | 296 words, **no readable text at all** — only the marker layer               | the `Do` operator was ignored, and the entire drawing lives in a **Form XObject** | recurse into Form XObjects                                                             |
 
 **Text-layer validation** (mandatory before transcribing anything):
 
@@ -119,6 +128,7 @@ grep -oiE '(TCA8418[A-Z]*|ES8311|NS4150B|NS4168|BMI270|SPM1423[A-Z0-9-]*|74HC138
 #  ADV: TCA8418RTWR, ES8311, NS4150B, BMI270
 #  v11: 74HC138, NS4168, SPM1423HM4H-B
 ```
+
 `executed-success`. These match the corresponding product pages' PinMap tables exactly — a clean
 positive control. **Every value actually transcribed was additionally read off a rendered crop.**
 
@@ -131,8 +141,9 @@ python3 netlist.py pdf-adv     # wraps hardware-doc/tools/altium_pdf_netlist.py
 python3 pintable.py pdf-adv 2 U9 2.5     # TCA8418 pin table
 python3 pintable.py pdf-adv 4 P3         # EXT header
 ```
+
 `executed-success`. The `U` sequence having **no gaps** is what makes the "no RTC / no fuel gauge
-/ no bridge" statements *verified negatives* rather than failed searches.
+/ no bridge" statements _verified negatives_ rather than failed searches.
 
 ## 6. Sheet crops (custom tool)
 
@@ -149,8 +160,9 @@ python3 pngcrop.py media/adv-sch-page_01.png media/crop-adv-pwr2.png       2400 
 python3 pngcrop.py media/stamps3a-sch_01.png media/crop-stamp-a.png         200  200 3000 2200 4
 python3 pngcrop.py media/stamps3a-sch_01.png media/crop-stamp-b.png        2800  200 5800 2200 4
 ```
+
 `executed-success`, ~1.4 s each. The `den` argument min-pools rather than point-samples, which
-matters: point-sampling erases the thin strokes that *are* the schematic.
+matters: point-sampling erases the thin strokes that _are_ the schematic.
 
 These nine crops produced, between them: the complete TCA8418 pinout, the three explicit
 no-connects, the S1/S2 → `Y7`/`Y3` verification, the ROW-bus pairing, the 74HC138 pinout, the
@@ -168,9 +180,11 @@ git -C M5Cardputer-UserDemo checkout -q origin/CardputerADV
 for d in M5Cardputer M5Unified M5GFX M5Cardputer-UserDemo; do
   git -C $d log -1 --format='%H %ad %s' --date=iso; done
 ```
+
 `executed-success`. Commits recorded in [`sources.md`](sources.md).
 
 Dating the ADV support:
+
 ```bash
 git -C M5Cardputer log --format='%h %ad %s' --date=short --all | head -30
 # c331c7d 2025-08-29 basic extract          <- reader interface refactor
@@ -178,6 +192,7 @@ git -C M5Cardputer log --format='%h %ad %s' --date=short --all | head -30
 # 8ab9f43 2025-09-02 Merge PR #9 add-cardputer-adv-support
 # eccba25 2026-05-11 add fn layer support   <- arrow keys arrive
 ```
+
 `executed-success`.
 
 ## 8. GitHub ecosystem survey
@@ -185,6 +200,7 @@ git -C M5Cardputer log --format='%h %ad %s' --date=short --all | head -30
 ```bash
 gh search repos cardputer --limit 100 --json fullName,description,stargazersCount,updatedAt,license,url
 ```
+
 `executed-success` — returned **100, the API cap**, so the true count is higher.
 
 ```bash
@@ -196,13 +212,15 @@ gh api repos/meshtastic/firmware/contents/variants --jq '.[].name' | grep -i car
 gh api "search/code?q=repo:meshtastic/firmware+cardputer" --jq '.items[].path'
 #   -> variants/esp32s3/m5stack_cardputer_adv/platformio.ini
 ```
+
 `executed-success`. **Two upstreams have been renamed** — `pr3y/Bruce` and
-`bmorcelli/M5Stick-Launcher`. Old links redirect but old *names* are what the community uses.
+`bmorcelli/M5Stick-Launcher`. Old links redirect but old _names_ are what the community uses.
 
 ```bash
 curl -s "https://raw.githubusercontent.com/BruceDevices/firmware/HEAD/boards/m5stack-cardputer/m5stack-cardputer.ini"
 curl -s "https://raw.githubusercontent.com/meshtastic/firmware/HEAD/variants/esp32s3/m5stack_cardputer_adv/variant.h"
 ```
+
 `executed-success`. `raw.githubusercontent.com` needs no auth and does not count against the API
 limit — the right tool for file contents, per `hardware-doc/AGENTS.md`.
 
@@ -214,6 +232,7 @@ curl -sS -A "$UA" -G --data-urlencode "q=cardputer adv" --data-urlencode "sort=r
      --data-urlencode "limit=25" --data-urlencode "t=all" "https://old.reddit.com/search.json"
 curl -sS -A "$UA" "https://old.reddit.com/comments/1vcxsv8.json?limit=20"
 ```
+
 `executed-success`. `old.reddit.com` + that UA returns **200** where `www.reddit.com` returns
 403 to plain clients — the technique from `AGENTS.md`, re-confirmed 2026-09-04.
 
@@ -224,6 +243,7 @@ curl -sSg -A "$UA_BROWSER" \
   'https://shop.m5stack.com/search/suggest.json?q=cardputer&resources%5Btype%5D=product&resources%5Blimit%5D=10'
 curl -sSg -A "$UA_BROWSER" 'https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3.json'
 ```
+
 `executed-success`.
 
 ⚠ **Without `-g`, curl rejects the URL**: `curl: (3) bad range in position 68` — it parses
@@ -232,15 +252,15 @@ first attempt; recorded because the error message does not obviously point at th
 
 ## 11. Commands NOT executed
 
-| Command | Why | Status |
-|---|---|---|
-| `pio run -e m5stack-cardputer` | no toolchain, no hardware | `not-tested` |
-| `idf.py build` for the `CardputerADV` branch | no ESP-IDF 5.4.2 | `not-tested` |
-| `python fetch_repos.py` (UserDemo) | would clone five more repos; pins recorded from `repos.json` instead | `not-tested` |
-| `esptool.py write_flash …` | no hardware. Offsets in [`development.md`](development.md) are **inferred** from `partitions.csv` | `inferred` |
-| M5Burner `/api/v1/firmwares/{id}` | **no firmware id resolved for the ADV** | not attempted |
-| `curl …/1178/Easy_Loader_for_Cardputer-Adv.exe` | Windows binary; deferred | not attempted |
-| `python3 tools/audit_archive.py` | nothing was archived by this pass | n/a |
+| Command                                         | Why                                                                                               | Status        |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------- |
+| `pio run -e m5stack-cardputer`                  | no toolchain, no hardware                                                                         | `not-tested`  |
+| `idf.py build` for the `CardputerADV` branch    | no ESP-IDF 5.4.2                                                                                  | `not-tested`  |
+| `python fetch_repos.py` (UserDemo)              | would clone five more repos; pins recorded from `repos.json` instead                              | `not-tested`  |
+| `esptool.py write_flash …`                      | no hardware. Offsets in [`development.md`](development.md) are **inferred** from `partitions.csv` | `inferred`    |
+| M5Burner `/api/v1/firmwares/{id}`               | **no firmware id resolved for the ADV**                                                           | not attempted |
+| `curl …/1178/Easy_Loader_for_Cardputer-Adv.exe` | Windows binary; deferred                                                                          | not attempted |
+| `python3 tools/audit_archive.py`                | nothing was archived by this pass                                                                 | n/a           |
 
 ## 12. Reusable scripts left in scratch
 

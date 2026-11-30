@@ -15,11 +15,13 @@ All organization names, logos, trademarks and artwork including but not limited 
 ## Authors
 
 Electronics design by:
- - [Nicolai Electronics](https://nicolaielectronics.nl)
- - [Paul Honig](https://github.com/ranzbak)
+
+- [Nicolai Electronics](https://nicolaielectronics.nl)
+- [Paul Honig](https://github.com/ranzbak)
 
 Special thanks to:
- - [Jay Visschedijk](https://github.com/JayVisschedijk) (Ergonomic board outline)
- - [Wietse Boonstra](https://github.com/Wietsman) (Component footprints)
- - [Kliment Yanev](https://github.com/kliment) (Review)
- - [Jelle Haandrikman](https://github.com/jhaand) (Review)
+
+- [Jay Visschedijk](https://github.com/JayVisschedijk) (Ergonomic board outline)
+- [Wietse Boonstra](https://github.com/Wietsman) (Component footprints)
+- [Kliment Yanev](https://github.com/kliment) (Review)
+- [Jelle Haandrikman](https://github.com/jhaand) (Review)

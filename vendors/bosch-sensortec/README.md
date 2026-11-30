@@ -21,22 +21,22 @@ Bosch Sensortec GmbH (Reutlingen, Germany) is the consumer-MEMS subsidiary of Ro
 Bosch is the largest MEMS manufacturer in the world by volume — the accelerometer in a very large
 fraction of all smartphones ever shipped is a Bosch part.
 
-Bosch Sensortec is a *component* vendor.
+Bosch Sensortec is a _component_ vendor.
 
 ---
 
 ## 2. Product lines
 
-| Prefix | What it is | Notable parts |
-|---|---|---|
-| **`BMA`** | Accelerometers | `BMA400` (ultra-low-power), `BMA456` |
-| **`BMG`** | Gyroscopes | `BMG250` |
-| **`BMI`** | Inertial Measurement Units (accel + gyro) | `BMI160`, `BMI270` — extremely common |
-| **`BMM`** | Magnetometers | `BMM150` |
-| **`BMP`** | Barometric **pressure** sensors | `BMP280`, `BMP388`, `BMP390` |
-| **`BME`** | **Environmental** combos — pressure + temperature + humidity (+ gas) | `BME280`, `BME680`, `BME688` |
-| **`BHI`** | Smart sensor hubs with a programmable core | `BHI260AP` |
-| **`BMV`** / **`BMF`** | Voice activity, force | Niche |
+| Prefix                | What it is                                                           | Notable parts                         |
+| --------------------- | -------------------------------------------------------------------- | ------------------------------------- |
+| **`BMA`**             | Accelerometers                                                       | `BMA400` (ultra-low-power), `BMA456`  |
+| **`BMG`**             | Gyroscopes                                                           | `BMG250`                              |
+| **`BMI`**             | Inertial Measurement Units (accel + gyro)                            | `BMI160`, `BMI270` — extremely common |
+| **`BMM`**             | Magnetometers                                                        | `BMM150`                              |
+| **`BMP`**             | Barometric **pressure** sensors                                      | `BMP280`, `BMP388`, `BMP390`          |
+| **`BME`**             | **Environmental** combos — pressure + temperature + humidity (+ gas) | `BME280`, `BME680`, `BME688`          |
+| **`BHI`**             | Smart sensor hubs with a programmable core                           | `BHI260AP`                            |
+| **`BMV`** / **`BMF`** | Voice activity, force                                                | Niche                                 |
 
 **How they fit together — and the one trap.** `BMP280` and `BME280` are **pin-compatible, nearly
 register-compatible, and different parts**: the `BME` adds humidity. They are routinely confused,
@@ -75,13 +75,13 @@ what the sensor measures.** Suffixes (`BMI270`, `BHI260AP`) denote packaging or 
 
 ## 5. Documentation: URL patterns
 
-| Document class | Pattern | Status |
-|---|---|---|
-| Product category | `https://www.bosch-sensortec.com/products/<category>/` | ✅ verified 2026-08-24 (S3) |
-| **Datasheet** | `https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-<part>-ds<NNN>.pdf` | ✅ verified (S2) |
-| Application notes | `.../downloads/application_notes/...` | **[unverified]** — inferred by symmetry |
-| Handling/soldering guides | `.../downloads/handling/...` | **[unverified]** — inferred |
-| Sensor driver APIs | `https://github.com/boschsensortec/` | ✅ Open source; often better than the datasheet for integration |
+| Document class            | Pattern                                                                                            | Status                                                          |
+| ------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Product category          | `https://www.bosch-sensortec.com/products/<category>/`                                             | ✅ verified 2026-08-24 (S3)                                     |
+| **Datasheet**             | `https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-<part>-ds<NNN>.pdf` | ✅ verified (S2)                                                |
+| Application notes         | `.../downloads/application_notes/...`                                                              | **[unverified]** — inferred by symmetry                         |
+| Handling/soldering guides | `.../downloads/handling/...`                                                                       | **[unverified]** — inferred                                     |
+| Sensor driver APIs        | `https://github.com/boschsensortec/`                                                               | ✅ Open source; often better than the datasheet for integration |
 
 **The `ds<NNN>` counter is the catch.** `bst-bme280-ds002.pdf` is document revision 002. There is no
 `latest` alias. Increment-probing works but is crude; scraping the product page is correct. The
@@ -92,11 +92,11 @@ that **the URL is itself a pinned revision** — cite it in full.
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
-| Mouser / Digi-Key | ✅ Excellent |
-| LCSC | ✅ Good for `BME280`/`BMP280`/`BMI160` |
-| AliExpress | ⚠️ Breakout modules are cheap and **frequently fitted with `BMP280` sold as `BME280`**, or with clone dies. Verify by chip ID |
+| Channel           | Availability                                                                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Mouser / Digi-Key | ✅ Excellent                                                                                                                  |
+| LCSC              | ✅ Good for `BME280`/`BMP280`/`BMI160`                                                                                        |
+| AliExpress        | ⚠️ Breakout modules are cheap and **frequently fitted with `BMP280` sold as `BME280`**, or with clone dies. Verify by chip ID |
 
 ---
 
@@ -120,8 +120,8 @@ that **the URL is itself a pinned revision** — cite it in full.
 
 **No README record yet — but we do hold a datasheet.**
 
-| Part | Artifact | Bytes | Record |
-|---|---|---|---|
+| Part                              | Artifact                                                                                                                                     | Bytes     | Record         |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------- |
 | **BMA423** (3-axis accelerometer) | [`components/bosch-sensortec/bma423/artifacts/bma423-datasheet.pdf`](../../components/bosch-sensortec/bma423/artifacts/bma423-datasheet.pdf) | 2,803,247 | ❌ **missing** |
 
 **Provenance, and the scoping caveat that matters:** this PDF was **not** downloaded from Bosch. It
@@ -132,16 +132,15 @@ otherwise. See [vendored-deps § Datasheet disposition](../../devices/waveshare/
 
 Writing the `components/bosch-sensortec/bma423/README.md` record is **outstanding work**.
 
-Adjacent record: [MEMSensing MSM261D4030H1CPM](../../components/memsensing/msm261d4030h1cpm/README.md).
----
+## Adjacent record: [MEMSensing MSM261D4030H1CPM](../../components/memsensing/msm261d4030h1cpm/README.md).
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | Bosch Sensortec site | primary | https://www.bosch-sensortec.com/ | 2026-08-24 | HTTP 200 |
-| S2 | BME280 datasheet rev. 002 | primary | https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf | 2026-08-24 | **HTTP 200, 1,663,806 bytes, `%PDF` magic** — the datasheet URL pattern, byte-validated |
-| S3 | Environmental sensors category | primary | https://www.bosch-sensortec.com/products/environmental-sensors/ | 2026-08-24 | HTTP 200 |
+| ID  | Title                          | Class   | URL                                                                                            | Retrieved  | Establishes                                                                             |
+| --- | ------------------------------ | ------- | ---------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------- |
+| S1  | Bosch Sensortec site           | primary | https://www.bosch-sensortec.com/                                                               | 2026-08-24 | HTTP 200                                                                                |
+| S2  | BME280 datasheet rev. 002      | primary | https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf | 2026-08-24 | **HTTP 200, 1,663,806 bytes, `%PDF` magic** — the datasheet URL pattern, byte-validated |
+| S3  | Environmental sensors category | primary | https://www.bosch-sensortec.com/products/environmental-sensors/                                | 2026-08-24 | HTTP 200                                                                                |
 
 > **Evidence boundary.** S1–S3 are **probes performed 2026-08-24**. S2 is the only one byte-validated.
 > The datasheet was **not read** in this pass — §2, §3, §4 and §7 are **general industry knowledge,

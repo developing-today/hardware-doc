@@ -7,27 +7,27 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/src/Zerowriter breakout board/v1.2.0/CAD/PANEL/Zerowriter breakout board-backups` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/src/Zerowriter breakout board/v1.2.0/CAD/PANEL/Zerowriter breakout board-backups` |
-| Type | directory |
-| Size | 6,159,721 B (5.87 MiB) |
-| File count | 3 |
-| Last modified (mtime) | 2026-05-13 23:02:20Z |
-| Upstream repository | zerowriter/zerowriter_ink |
-| Commit | `996207aca0677300ed5f1fdf762d9c9ec79f516e` |
-| Author / committer | Adam Wilk <adamwilk@MacBook-Air-3.local> |
-| Commit date | 2026-05-13T19:02:20-04:00 |
-| Retrieved | 2026-08-30 (tarball); re-placed from scratch 2026-09-20 |
-| License | GPL-3.0 (zerowriter_ink/LICENSE — GNU GPL v3, 29 June 2007). Redistribution allowed; copyleft — must carry the licence and source. |
-| Path within upstream repo | `design/src/Zerowriter breakout board/v1.2.0/CAD/PANEL/Zerowriter breakout board-backups` |
-| Difficulty to re-obtain | easy — one `git clone` + `git checkout` of a public repository |
+| Field                     | Value                                                                                                                                                                                                      |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original repo path        | `devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/src/Zerowriter breakout board/v1.2.0/CAD/PANEL/Zerowriter breakout board-backups`                                      |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/src/Zerowriter breakout board/v1.2.0/CAD/PANEL/Zerowriter breakout board-backups` |
+| Type                      | directory                                                                                                                                                                                                  |
+| Size                      | 6,159,721 B (5.87 MiB)                                                                                                                                                                                     |
+| File count                | 3                                                                                                                                                                                                          |
+| Last modified (mtime)     | 2026-05-13 23:02:20Z                                                                                                                                                                                       |
+| Upstream repository       | zerowriter/zerowriter_ink                                                                                                                                                                                  |
+| Commit                    | `996207aca0677300ed5f1fdf762d9c9ec79f516e`                                                                                                                                                                 |
+| Author / committer        | Adam Wilk <adamwilk@MacBook-Air-3.local>                                                                                                                                                                   |
+| Commit date               | 2026-05-13T19:02:20-04:00                                                                                                                                                                                  |
+| Retrieved                 | 2026-08-30 (tarball); re-placed from scratch 2026-09-20                                                                                                                                                    |
+| License                   | GPL-3.0 (zerowriter_ink/LICENSE — GNU GPL v3, 29 June 2007). Redistribution allowed; copyleft — must carry the licence and source.                                                                         |
+| Path within upstream repo | `design/src/Zerowriter breakout board/v1.2.0/CAD/PANEL/Zerowriter breakout board-backups`                                                                                                                  |
+| Difficulty to re-obtain   | easy — one `git clone` + `git checkout` of a public repository                                                                                                                                             |
 
 ## Contents
 
-| File | Bytes | SHA-256 |
-|---|---:|---|
+| File                                              |     Bytes | SHA-256                                                            |
+| ------------------------------------------------- | --------: | ------------------------------------------------------------------ |
 | `Zerowriter breakout board-2025-07-23_093840.zip` | 2,050,341 | `c8445b764c85c6946682eb053ca7154ce78d8e119a2d9e07c2d6f50f7f2ce76d` |
 | `Zerowriter breakout board-2025-07-23_095830.zip` | 2,054,515 | `751084f5e7451dfb69426cdc496fc65cf60461e787e23b730757264f15c8d586` |
 | `Zerowriter breakout board-2025-07-23_122033.zip` | 2,054,865 | `06da1f3aeb522dc04b3489d384bca4889d566dcc6100bb4b184ccead6dae77ac` |
@@ -36,12 +36,12 @@
 
 This artifact is **not standalone** - it is a modification of the source below. Re-acquiring it means obtaining that base and re-applying the changes.
 
-| Field | Value |
-| --- | --- |
-| Base repository | [`zerowriter/zerowriter_ink`](https://github.com/zerowriter/zerowriter_ink) |
-| Base commit | `996207aca0677300ed5f1fdf762d9c9ec79f516e` |
-| Base URL | https://github.com/zerowriter/zerowriter_ink/tree/996207aca0677300ed5f1fdf762d9c9ec79f516e |
-| Relationship | Not standalone: a member of a single pinned snapshot of the upstream repository. Re-acquiring means fetching that commit, not hunting the directory individually. NOTE: the in-repo copy of this snapshot is NOT byte-identical to upstream — 50 of its 152 files were line-ending/trailing-whitespace normalised in-repo on 2026-08-30 (36 CRLF->LF, 14 trailing-whitespace-stripped, 0 semantic differences). See devices/zerowriter/zerowriter-ink/source-snapshot-provenance.md. |
+| Field           | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Base repository | [`zerowriter/zerowriter_ink`](https://github.com/zerowriter/zerowriter_ink)                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Base commit     | `996207aca0677300ed5f1fdf762d9c9ec79f516e`                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Base URL        | https://github.com/zerowriter/zerowriter_ink/tree/996207aca0677300ed5f1fdf762d9c9ec79f516e                                                                                                                                                                                                                                                                                                                                                                                           |
+| Relationship    | Not standalone: a member of a single pinned snapshot of the upstream repository. Re-acquiring means fetching that commit, not hunting the directory individually. NOTE: the in-repo copy of this snapshot is NOT byte-identical to upstream — 50 of its 152 files were line-ending/trailing-whitespace normalised in-repo on 2026-08-30 (36 CRLF->LF, 14 trailing-whitespace-stripped, 0 semantic differences). See devices/zerowriter/zerowriter-ink/source-snapshot-provenance.md. |
 
 Other archived artifacts sharing this base:
 
@@ -86,7 +86,6 @@ If every URL above is dead, try the Wayback Machine:
 
     https://web.archive.org/web/2/https://codeload.github.com/zerowriter/zerowriter_ink/tar.gz/996207aca0677300ed5f1fdf762d9c9ec79f516e
 
-
 ---
 
 ## What it is, and why moving it is safe
@@ -101,7 +100,7 @@ and carries no design intent that is not already in the live project files besid
 
 **Why archiving is safe:**
 
-1. **Nothing unique.** These are intermediate save states of the *panelised* project whose final
+1. **Nothing unique.** These are intermediate save states of the _panelised_ project whose final
    state is still present, uncompressed, in the parent directory. The design's real revision
    history lives in upstream git.
 2. **Fully reacquirable.** Every ZIP is a tracked file in `zerowriter/zerowriter_ink` at commit
@@ -119,12 +118,12 @@ uncompressed in the parent directory. Inspect on demand with `unzip -l` / `unzip
 
 This directory has been archived **twice**.
 
-| When | What happened |
-|---|---|
-| **2026-08-24** | Archived to `archive/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/src/Zerowriter breakout board/v1.2.0/CAD/PANEL/Zerowriter breakout board-backups`. Placeholder written. |
-| *(later, 2026-08-30)* | A second pass archived the **parent `PANEL/` directory** onto that same archive path, **replacing** it. The ZIPs were gone from the archive. |
-| **2026-08-30** | A third pass noticed and repointed the placeholder at a copy inside `archive/devices/zerowriter/zerowriter-ink/artifacts/provenance-2026-08-30/upstream/...`. Content preserved, but **scratch is not storage** — the only copy now sat in a working directory. |
-| **2026-09-20** | This pass moved the ZIPs **out of scratch and back into the archive** at the repo-relative path, via `tools/archive_artifact.py` (which verifies by fingerprint after the move). The placeholder above was regenerated and now points at `archive/...` again. |
+| When                  | What happened                                                                                                                                                                                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **2026-08-24**        | Archived to `archive/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/src/Zerowriter breakout board/v1.2.0/CAD/PANEL/Zerowriter breakout board-backups`. Placeholder written.                                                 |
+| _(later, 2026-08-30)_ | A second pass archived the **parent `PANEL/` directory** onto that same archive path, **replacing** it. The ZIPs were gone from the archive.                                                                                                                    |
+| **2026-08-30**        | A third pass noticed and repointed the placeholder at a copy inside `archive/devices/zerowriter/zerowriter-ink/artifacts/provenance-2026-08-30/upstream/...`. Content preserved, but **scratch is not storage** — the only copy now sat in a working directory. |
+| **2026-09-20**        | This pass moved the ZIPs **out of scratch and back into the archive** at the repo-relative path, via `tools/archive_artifact.py` (which verifies by fingerprint after the move). The placeholder above was regenerated and now points at `archive/...` again.   |
 
 **Byte-identity was proven before the move**, not assumed: the `LC_ALL=C` tree digest recorded by
 the 2026-08-24 placeholder was recomputed on the scratch copy and matched exactly

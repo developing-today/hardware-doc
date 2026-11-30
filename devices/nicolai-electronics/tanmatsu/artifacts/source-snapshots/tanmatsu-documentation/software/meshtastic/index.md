@@ -6,8 +6,8 @@ Tanmatsu uses two ESP32 chips, one as application processor and one as radio. Th
 
 A tool for flashing Meshtastic or the default "ESP-HOSTED" firmware to the radio will soon be provided as a web application making use of Webserial to connect to your Tanmatsu. It is also possible to flash firmware to the radio using esptool.py, the flashing script provided by Espressif. This guide explains how to flash Meshtastic using esptool.py, which is assumed to be installed and available on your system.
 
- - This software is not stable yet, you will experience crashes, mostly of the GUI software. We hope to resolve these issues soon but keep this in mind when you install the app.
- - BLE does not work properly due to a bug in the Meshtastic radio firmware. You can connect to the radio using the official Meshtastic frontend apps in the webbrowser and on your phone over USB and WiFi without issues. This is a software bug in the Meshtastic firmware on all ESP32-C6 targets which we hope gets resolved soon.
+- This software is not stable yet, you will experience crashes, mostly of the GUI software. We hope to resolve these issues soon but keep this in mind when you install the app.
+- BLE does not work properly due to a bug in the Meshtastic radio firmware. You can connect to the radio using the official Meshtastic frontend apps in the webbrowser and on your phone over USB and WiFi without issues. This is a software bug in the Meshtastic firmware on all ESP32-C6 targets which we hope gets resolved soon.
 
 ## Using the web recovery site
 
@@ -19,12 +19,11 @@ Flashing Meshtastic or the launcher firmware happens in two stages: first flash 
 
 After flashing the radio again turn your Tanmatsu off and on again, you should now be greeted by the Meshtastic initial setup menu.
 
-
 ## Requirements
 
- - [Package containing builds of the Meshtastic radio firmware and GUI application](tanmatsu-meshtastic-preview.zip) **OUTDATED, will be updated to match the recovery website soon**
- - [BadgeLink tools](https://github.com/badgeteam/esp32-component-badgelink/releases/download/v0.0.2/tools.zip)
- - [Esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html)
+- [Package containing builds of the Meshtastic radio firmware and GUI application](tanmatsu-meshtastic-preview.zip) **OUTDATED, will be updated to match the recovery website soon**
+- [BadgeLink tools](https://github.com/badgeteam/esp32-component-badgelink/releases/download/v0.0.2/tools.zip)
+- [Esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html)
 
 Download the two archives linked to above and extract them to a folder. Then open a command prompt in that same folder.
 
@@ -39,7 +38,7 @@ If the launcher is unable to communicate with the radio via the protocol impleme
 While on the homescreen of the launcher firmware you can press a key combination to force the radio into either of the three states (off, bootloader and on).
 
 | Key combination      | Radio state | LED color |
-|----------------------|-------------|-----------|
+| -------------------- | ----------- | --------- |
 | Fn + red X           | Off         | Off       |
 | Fn + orange triangle | Bootloader  | Blue      |
 | Fn + yellow square   | On          | Green     |
@@ -74,4 +73,3 @@ Run the following command to install the Meshtastic GUI application:
 ```
 ./badgelink.sh appfs upload meshtastic "Meshtastic" 0 meshtastic-gui.bin
 ```
-

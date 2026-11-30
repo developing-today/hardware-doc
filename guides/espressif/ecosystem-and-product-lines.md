@@ -1,7 +1,7 @@
 # Espressif — Ecosystem and Product Lines
 
-A **map**, not a datasheet. This page exists to answer *"which Espressif chip should this be, and
-why?"* and to make the family tree legible. Where a chip already has a deep record in this
+A **map**, not a datasheet. This page exists to answer _"which Espressif chip should this be, and
+why?"_ and to make the family tree legible. Where a chip already has a deep record in this
 repository, **this page links to it rather than restating it** — the detail lives there.
 
 - **Compiled:** 2026-08-24. Chip-roster enumeration retrieved 2026-08-24 **[WEB]**.
@@ -13,7 +13,7 @@ repository, **this page links to it rather than restating it** — the detail li
 > **Evidence labels** follow the repository convention: **[DOC]** vendor document · **[WEB]** vendor
 > web page · **[SCH]** schematic · **[SRC]** source code · **[COM]** community · **[INF]** inference.
 > **Most of the per-chip capability claims on this page are [INF] or recalled general knowledge**,
-> not read from datasheets in this pass. See §9. The claims that *are* firmly evidenced are the ones
+> not read from datasheets in this pass. See §9. The claims that _are_ firmly evidenced are the ones
 > about **P4, S3 and the classic ESP32**, because those have their own researched records.
 
 ---
@@ -70,17 +70,17 @@ ESP32 (classic) ─────────────────────�
 
 This is the first thing to check and the most expensive thing to get wrong.
 
-| Chip | Wi-Fi | Classic BT (BR/EDR) | BLE | 802.15.4 |
-|---|---|---|---|---|
-| ESP8266 | b/g/n 2.4 GHz | ❌ | ❌ | ❌ |
-| **ESP32 (classic)** | b/g/n 2.4 GHz | ✅ **the only line** | ✅ | ❌ |
-| ESP32-S2 | b/g/n 2.4 GHz | ❌ | ❌ | ❌ |
-| **ESP32-S3** | b/g/n 2.4 GHz | ❌ **[DOC]** | ✅ BLE 5 | ❌ |
-| ESP32-C3 / C2 | b/g/n 2.4 GHz | ❌ | ✅ | ❌ |
-| ESP32-C6 | **Wi-Fi 6**, 2.4 GHz | ❌ | ✅ | ✅ |
-| ESP32-C5 | **Wi-Fi 6, 2.4 + 5 GHz** | ❌ | ✅ | ✅ |
-| ESP32-H2 | ❌ | ❌ | ✅ | ✅ |
-| **ESP32-P4** | ❌ **[DOC]** | ❌ | ❌ | ❌ |
+| Chip                | Wi-Fi                    | Classic BT (BR/EDR)  | BLE      | 802.15.4 |
+| ------------------- | ------------------------ | -------------------- | -------- | -------- |
+| ESP8266             | b/g/n 2.4 GHz            | ❌                   | ❌       | ❌       |
+| **ESP32 (classic)** | b/g/n 2.4 GHz            | ✅ **the only line** | ✅       | ❌       |
+| ESP32-S2            | b/g/n 2.4 GHz            | ❌                   | ❌       | ❌       |
+| **ESP32-S3**        | b/g/n 2.4 GHz            | ❌ **[DOC]**         | ✅ BLE 5 | ❌       |
+| ESP32-C3 / C2       | b/g/n 2.4 GHz            | ❌                   | ✅       | ❌       |
+| ESP32-C6            | **Wi-Fi 6**, 2.4 GHz     | ❌                   | ✅       | ✅       |
+| ESP32-C5            | **Wi-Fi 6, 2.4 + 5 GHz** | ❌                   | ✅       | ✅       |
+| ESP32-H2            | ❌                       | ❌                   | ✅       | ✅       |
+| **ESP32-P4**        | ❌ **[DOC]**             | ❌                   | ❌       | ❌       |
 
 **[INF]** for every row except ESP32-S3 and ESP32-P4, which are **[DOC]** via their component records.
 
@@ -102,18 +102,18 @@ before selecting any S3:
   and [classic-bluetooth.md](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/classic-bluetooth.md).
 
 **Rule of thumb, from that record:** "Bluetooth" in a requirement almost never means "Bluetooth LE".
-Ask which *profiles* — A2DP, AVRCP, SPP, HFP, Classic HID — before choosing a part.
+Ask which _profiles_ — A2DP, AVRCP, SPP, HFP, Classic HID — before choosing a part.
 
 ---
 
 ## 4. Xtensa vs RISC-V
 
-| | Xtensa | RISC-V |
-|---|---|---|
-| Chips | ESP8266 (L106), ESP32 (LX6), S2/S3 (LX7) | C2, C3, C5, C6, C61, H2, H21, H4, **P4** |
-| Toolchain | Espressif-maintained GCC fork | Increasingly **upstream** RISC-V GCC/LLVM |
-| Direction of travel | **No new Xtensa parts have been announced** | Every new family since C3 |
-| Practical impact | Almost none — ESP-IDF abstracts it | Better third-party tooling, Rust support, debuggers |
+|                     | Xtensa                                      | RISC-V                                              |
+| ------------------- | ------------------------------------------- | --------------------------------------------------- |
+| Chips               | ESP8266 (L106), ESP32 (LX6), S2/S3 (LX7)    | C2, C3, C5, C6, C61, H2, H21, H4, **P4**            |
+| Toolchain           | Espressif-maintained GCC fork               | Increasingly **upstream** RISC-V GCC/LLVM           |
+| Direction of travel | **No new Xtensa parts have been announced** | Every new family since C3                           |
+| Practical impact    | Almost none — ESP-IDF abstracts it          | Better third-party tooling, Rust support, debuggers |
 
 **Does it matter to you?** Usually not: ESP-IDF hides the ISA, and the same application code builds
 for both. It matters when you are doing hand-written assembly, using an external debugger, working in
@@ -128,17 +128,17 @@ why the S3 remains the choice for on-device audio wake-word and light ML. **[INF
 
 ## 5. Choosing a part
 
-| If you need… | Choose | Because |
-|---|---|---|
-| Cheapest possible Wi-Fi | **ESP32-C2** or ESP8266 | Cost-optimised; C2 is the modern option |
-| Wi-Fi + BLE, small and cheap | **ESP32-C3** | The default modern general-purpose part |
-| **Bluetooth Classic (A2DP/SPP/HFP)** | **ESP32 classic** — and *only* this | §3. There is no alternative |
-| Rich UI, big display, camera, audio, AI | **ESP32-S3** | Dual core, PSRAM, USB OTG, vector ops |
-| USB device, no Bluetooth needed | ESP32-S2 | Cheaper S3 without the radio you're not using |
-| Thread / Zigbee / Matter | **ESP32-C6** or **ESP32-H2** | 802.15.4. H2 if you want *no* Wi-Fi |
-| Wi-Fi 6 on **5 GHz** | **ESP32-C5** | The only dual-band part |
-| **MIPI display / camera, H.264, real GPU-ish throughput** | **ESP32-P4** | And plan a companion radio — §6 |
-| Battery-powered sensor, BLE only | ESP32-H2 or C3 | |
+| If you need…                                              | Choose                              | Because                                       |
+| --------------------------------------------------------- | ----------------------------------- | --------------------------------------------- |
+| Cheapest possible Wi-Fi                                   | **ESP32-C2** or ESP8266             | Cost-optimised; C2 is the modern option       |
+| Wi-Fi + BLE, small and cheap                              | **ESP32-C3**                        | The default modern general-purpose part       |
+| **Bluetooth Classic (A2DP/SPP/HFP)**                      | **ESP32 classic** — and _only_ this | §3. There is no alternative                   |
+| Rich UI, big display, camera, audio, AI                   | **ESP32-S3**                        | Dual core, PSRAM, USB OTG, vector ops         |
+| USB device, no Bluetooth needed                           | ESP32-S2                            | Cheaper S3 without the radio you're not using |
+| Thread / Zigbee / Matter                                  | **ESP32-C6** or **ESP32-H2**        | 802.15.4. H2 if you want _no_ Wi-Fi           |
+| Wi-Fi 6 on **5 GHz**                                      | **ESP32-C5**                        | The only dual-band part                       |
+| **MIPI display / camera, H.264, real GPU-ish throughput** | **ESP32-P4**                        | And plan a companion radio — §6               |
+| Battery-powered sensor, BLE only                          | ESP32-H2 or C3                      |                                               |
 
 ### Where PSRAM enters
 
@@ -159,25 +159,25 @@ SPI and driven by the `esp_hosted` / `esp_wifi_remote` components, so that **app
 the normal Wi-Fi APIs** and the transport is transparent. **[INF]** on the mechanism; **[DOC]** on the
 pairings, which are visible across all five documented P4 boards:
 
-| Board | Companion | Radio |
-|---|---|---|
-| [ESP32-P4X-Function-EV-Board](../../devices/espressif/esp32-p4x-function-ev-board/README.md) | ESP32-C6-MINI-1 | Wi-Fi 6, 2.4 GHz |
+| Board                                                                                              | Companion           | Radio                    |
+| -------------------------------------------------------------------------------------------------- | ------------------- | ------------------------ |
+| [ESP32-P4X-Function-EV-Board](../../devices/espressif/esp32-p4x-function-ev-board/README.md)       | ESP32-C6-MINI-1     | Wi-Fi 6, 2.4 GHz         |
 | [ESP32-P4X-C5-Function-EV-Board](../../devices/espressif/esp32-p4x-c5-function-ev-board/README.md) | **ESP32-C5-MINI-1** | Wi-Fi 6, **2.4 + 5 GHz** |
-| [ESP32-P4X-EYE](../../devices/espressif/esp32-p4x-eye/README.md) | ESP32-C6-MINI-1U | external antenna |
-| [ESP32-P4-Function-EV-Board](../../devices/espressif/esp32-p4-function-ev-board/README.md) (EOL) | ESP32-C6-MINI-1 | |
-| [ESP32-P4-EYE](../../devices/espressif/esp32-p4-eye/README.md) (EOL) | ESP32-C6-MINI-1U | |
+| [ESP32-P4X-EYE](../../devices/espressif/esp32-p4x-eye/README.md)                                   | ESP32-C6-MINI-1U    | external antenna         |
+| [ESP32-P4-Function-EV-Board](../../devices/espressif/esp32-p4-function-ev-board/README.md) (EOL)   | ESP32-C6-MINI-1     |                          |
+| [ESP32-P4-EYE](../../devices/espressif/esp32-p4-eye/README.md) (EOL)                               | ESP32-C6-MINI-1U    |                          |
 
 ### Two companion patterns, and they are not the same thing
 
 It is worth being precise, because this repository documents both:
 
-| | **P4 + C6** (designed-in) | **S3 + U4WDH** (retrofit) |
-|---|---|---|
-| Why | The P4 has no radio *by design* | The S3 lacks *one specific profile set* |
-| Interface | SDIO/SPI, vendor-supported | UART, **private undocumented protocol** |
-| Software | Transparent — normal Wi-Fi APIs | Custom on both sides |
-| Cost | Planned | A second firmware image, a doubled flashing procedure, permanent cross-chip coupling |
-| Verdict | Clean architecture | A workaround for a part-selection mistake |
+|           | **P4 + C6** (designed-in)       | **S3 + U4WDH** (retrofit)                                                            |
+| --------- | ------------------------------- | ------------------------------------------------------------------------------------ |
+| Why       | The P4 has no radio _by design_ | The S3 lacks _one specific profile set_                                              |
+| Interface | SDIO/SPI, vendor-supported      | UART, **private undocumented protocol**                                              |
+| Software  | Transparent — normal Wi-Fi APIs | Custom on both sides                                                                 |
+| Cost      | Planned                         | A second firmware image, a doubled flashing procedure, permanent cross-chip coupling |
+| Verdict   | Clean architecture              | A workaround for a part-selection mistake                                            |
 
 The lesson is in the contrast: a companion radio is **fine when designed in and expensive when
 bolted on.** See [ESP32-P4 §14](../../components/espressif/esp32-p4/README.md#14-related-components).
@@ -209,7 +209,7 @@ grade, QFN 5×5.
 
 - **`U` means dual core.** An earlier `[INF]` reading assumed `U` was a package letter and concluded
   the core count was ambiguous. It was wrong, and consequentially so.
-- **`H` ("High temperature") comes with a *narrower* range, not a wider one** — the opposite of the
+- **`H` ("High temperature") comes with a _narrower_ range, not a wider one** — the opposite of the
   natural assumption. See
   [§13.3](../../components/espressif/esp32-u4wdh/README.md#133-the-temperature-trap--h-means-the-opposite-of-what-you-would-assume).
   **Never design to a temperature range from a suffix letter. Read the characteristics table.**
@@ -225,7 +225,7 @@ grade, QFN 5×5.
 
 ### 7.3 The `P4X` trap
 
-**`P4X` is not a different chip.** It denotes a *board* fitted with ESP32-P4 silicon revision **v3.1
+**`P4X` is not a different chip.** It denotes a _board_ fitted with ESP32-P4 silicon revision **v3.1
 or later**. Same die family, different stepping — and different applicable errata. See
 [devices/README.md](../../devices/README.md) and
 [ESP32-P4 § The "P4X" naming trap](../../components/espressif/esp32-p4/README.md#the-p4x-naming-trap). **[DOC]**
@@ -239,11 +239,11 @@ or later**. Same die family, different stepping — and different applicable err
 
 ## 8. Bare chip vs module vs devkit
 
-| Form | What it is | Choose when |
-|---|---|---|
-| **Bare chip** (`ESP32-S3R8`, `ESP32-U4WDH`) | The QFN die package | You are laying out your own RF, crystal, antenna and matching — and can certify it |
-| **Module** (`ESP32-S3-WROOM-1`, `ESP32-C6-MINI-1`) | Chip + flash + PSRAM + crystal + antenna + shield, **pre-certified** | **The default.** Inherits FCC/CE/IC certification |
-| **Devkit** (`ESP32-S3-DevKitC-1`) | Module + USB-UART + regulator + headers | Development and prototyping |
+| Form                                               | What it is                                                           | Choose when                                                                        |
+| -------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| **Bare chip** (`ESP32-S3R8`, `ESP32-U4WDH`)        | The QFN die package                                                  | You are laying out your own RF, crystal, antenna and matching — and can certify it |
+| **Module** (`ESP32-S3-WROOM-1`, `ESP32-C6-MINI-1`) | Chip + flash + PSRAM + crystal + antenna + shield, **pre-certified** | **The default.** Inherits FCC/CE/IC certification                                  |
+| **Devkit** (`ESP32-S3-DevKitC-1`)                  | Module + USB-UART + regulator + headers                              | Development and prototyping                                                        |
 
 **The `U` suffix on a module** (`ESP32-C6-MINI-1U`) means **external antenna connector instead of the
 PCB antenna** — used by the [P4-EYE boards](../../devices/espressif/esp32-p4x-eye/README.md) where the
@@ -264,8 +264,8 @@ which is the harder path and consistent with a vendor doing high volume.
 **Read this before quoting anything above.**
 
 - **[WEB] verified 2026-08-24:** the §1 chip roster, enumerated from
-  `https://www.espressif.com/en/products/socs`. This establishes *which families Espressif currently
-  lists*, and nothing more.
+  `https://www.espressif.com/en/products/socs`. This establishes _which families Espressif currently
+  lists_, and nothing more.
 - **[DOC] via this repository's own researched records:** the ESP32-S3's lack of Classic Bluetooth;
   the ESP32-P4's lack of any radio; the classic-ESP32 nomenclature table (§7.1); the P4 board
   companion-radio pairings (§6); the `P4X` and Korvo clarifications (§7.3, §7.4). Each is linked to

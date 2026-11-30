@@ -1,17 +1,17 @@
 # Keyboard — TCA8418 QWERTY matrix, backlight and hotkeys
 
-**Question:** *How do I read the physical keyboard, remap the F-keys, and control the backlight?*
+**Question:** _How do I read the physical keyboard, remap the F-keys, and control the backlight?_
 
-| | |
-|---|---|
-| Scanner | [TI TCA8418](../../../../components/texas-instruments/tca8418/README.md) |
-| Bus / address | I²C4 (`GPIO46` SCL / `GPIO47` SDA), **`0x34`** |
-| RESET / IRQ | `GPIO43` / `GPIO42` |
-| Matrix | **7 ROW × 10 COL** configured; 6 × 11 displayed layout |
-| Backlight | **`GPIO52` / PWM4** |
-| Expander | [XL9555](../../../../components/xlsemi/xl9555/README.md), address **probed** in `0x20`–`0x27` |
-| Where | **nRF9151 keyboard base board** (kit SKUs `K256-04`, `K256-04-A`) — *not* on the bare board |
-| Evidence | `reported-working` |
+|               |                                                                                               |
+| ------------- | --------------------------------------------------------------------------------------------- |
+| Scanner       | [TI TCA8418](../../../../components/texas-instruments/tca8418/README.md)                      |
+| Bus / address | I²C4 (`GPIO46` SCL / `GPIO47` SDA), **`0x34`**                                                |
+| RESET / IRQ   | `GPIO43` / `GPIO42`                                                                           |
+| Matrix        | **7 ROW × 10 COL** configured; 6 × 11 displayed layout                                        |
+| Backlight     | **`GPIO52` / PWM4**                                                                           |
+| Expander      | [XL9555](../../../../components/xlsemi/xl9555/README.md), address **probed** in `0x20`–`0x27` |
+| Where         | **nRF9151 keyboard base board** (kit SKUs `K256-04`, `K256-04-A`) — _not_ on the bare board   |
+| Evidence      | `reported-working`                                                                            |
 
 ## The full key map
 

@@ -7,22 +7,22 @@
 
 A **push-push microSD slot** on the Sense daughterboard, wired for **SPI (1-bit) mode only**.
 
-| Signal | GPIO | XIAO pin | J3 pad |
-|---|---:|---|---:|
-| `SCK` | **GPIO7** | `D8` | 3 |
-| `MISO` (DAT0) | **GPIO8** | `D9` | 4 |
-| `MOSI` (CMD) | **GPIO9** | `D10` | 5 |
-| `CS` | **GPIO21** | — | 16 |
+| Signal        |       GPIO | XIAO pin | J3 pad |
+| ------------- | ---------: | -------- | -----: |
+| `SCK`         |  **GPIO7** | `D8`     |      3 |
+| `MISO` (DAT0) |  **GPIO8** | `D9`     |      4 |
+| `MOSI` (CMD)  |  **GPIO9** | `D10`    |      5 |
+| `CS`          | **GPIO21** | —        |     16 |
 
 **It is not SDIO.** DAT1/DAT2/DAT3 are not routed across the board-to-board connector, so 4-bit mode is physically impossible regardless of driver configuration. Use `SD.h` (SPI), not `SD_MMC.h`.
 
 ## 2. Card requirements
 
-| Requirement | Value |
-|---|---|
-| Capacity | **≤ 32 GB** (vendor-supported) |
-| Filesystem | **FAT32** |
-| Insertion | **gold contacts facing inward** |
+| Requirement | Value                           |
+| ----------- | ------------------------------- |
+| Capacity    | **≤ 32 GB** (vendor-supported)  |
+| Filesystem  | **FAT32**                       |
+| Insertion   | **gold contacts facing inward** |
 
 Larger cards ship formatted exFAT, which the stock Arduino `SD` library will not mount. Reformatting a 64 GB card as FAT32 commonly works but is outside vendor support. Seeed recommends the SD Association's [SD Card Formatter](https://www.sdcard.org/downloads/formatter/), and notes that a **full** format (not quick) is needed for cards previously used for other purposes — e.g. a card that once held a Linux OS.
 
@@ -78,13 +78,14 @@ Seeed states:
 
 > "If you choose to use the microSD card function of the expansion board, you cannot also use the SPI function of the XIAO ESP32S3. You can turn on/off the microSD card function by connecting/cutting the pads of J3."
 >
-> - *To use the SPI pins / disable the SD card:* "Cut along the white thin line to disconnect the solder pad connection."
-> - *To enable the SD card / disable the SPI pins:* "Solder the two solder pads together."
+> - _To use the SPI pins / disable the SD card:_ "Cut along the white thin line to disconnect the solder pad connection."
+> - _To enable the SD card / disable the SPI pins:_ "Solder the two solder pads together."
 > - "By default, the microSD card function is enabled after the expansion board is installed."
 
 This is a **genuine, poorly-publicised hardware modification**: there are solder pads on the daughterboard that physically disconnect the card slot, freeing GPIO7/8/9 for your own SPI peripherals while keeping the camera and microphone.
 
 Two cautions:
+
 - It is **irreversible without soldering** — cutting a trace then re-bridging a 0.4 mm-pitch-era pad is fiddly.
 - The pads are on the **daughterboard**, for which no schematic is published, so their exact behaviour is not verifiable from design data. Status: **`reported-working`** (vendor-documented), not verified here.
 
@@ -94,12 +95,12 @@ In practice you can often avoid the mod entirely: SPI is a **shared bus**. Add y
 
 **Within the same wiki page**, `XIAO_ESP32S3_Sense_tf_and_filesystem.md`:
 
-- The section *"Card slot circuit design for expansion boards"* tabulates **`GPIO3 → CS`**.
-- The *"Program annotation"* section states the CS "is connected to **GPIO 21**", and **every code example uses 21**.
+- The section _"Card slot circuit design for expansion boards"_ tabulates **`GPIO3 → CS`**.
+- The _"Program annotation"_ section states the CS "is connected to **GPIO 21**", and **every code example uses 21**.
 
 **GPIO21 is correct**, on the weight of evidence: all working code uses it, and the netlist routes `IO21/USER_LED` to J3 pad 16.
 
-But the GPIO3 entry is not obviously a typo, because **GPIO3 genuinely does cross the connector** — J3 pad 2 (`D2/A2`) is routed to the daughterboard and is *unused by the stock Sense board*. A CS-select arrangement using GPIO3 is therefore physically possible, and might be what the solder pads in §5 actually switch. Unverified either way.
+But the GPIO3 entry is not obviously a typo, because **GPIO3 genuinely does cross the connector** — J3 pad 2 (`D2/A2`) is routed to the daughterboard and is _unused by the stock Sense board_. A CS-select arrangement using GPIO3 is therefore physically possible, and might be what the solder pads in §5 actually switch. Unverified either way.
 
 Recorded as an open question. If you are debugging a card that will not mount, trying `SD.begin(3)` costs nothing.
 
@@ -115,25 +116,25 @@ Treat "record video to SD" as achievable at modest resolution, not as a guarante
 
 ## 8. Alternatives on this board
 
-| Storage | Size | Use when |
-|---|---|---|
-| **microSD** | ≤ 32 GB | Bulk data, recordings, images |
-| **SPIFFS** | **1,536 KB** partition | Small config/web assets; survives reflash of the app |
-| **NVS** | 20 KB | Key-value settings, Wi-Fi credentials |
-| **PSRAM** | 8 MB | Volatile buffers only |
+| Storage     | Size                   | Use when                                             |
+| ----------- | ---------------------- | ---------------------------------------------------- |
+| **microSD** | ≤ 32 GB                | Bulk data, recordings, images                        |
+| **SPIFFS**  | **1,536 KB** partition | Small config/web assets; survives reflash of the app |
+| **NVS**     | 20 KB                  | Key-value settings, Wi-Fi credentials                |
+| **PSRAM**   | 8 MB                   | Volatile buffers only                                |
 
 Flash partition layout: [`../factory-firmware.md` §4](../factory-firmware.md#4-flash-map).
 
 ## 9. Troubleshooting
 
-| Symptom | Cause |
-|---|---|
-| `Card Mount Failed` | `SD.begin()` called without `21`; card not FAT32; card > 32 GB; card inserted upside-down |
-| Mounts once, never again | **GPIO21 LED/CS collision** (§4) |
-| Works alone, fails with another SPI device | Missing/duplicate chip-select |
-| Card not detected at all | Daughterboard not fully seated; or SD pads cut (§5) |
-| Corrupt files after power loss | No journalling in FAT32 — close files promptly |
-| Previously-Linux card won't format | Use full format, not quick |
+| Symptom                                    | Cause                                                                                     |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `Card Mount Failed`                        | `SD.begin()` called without `21`; card not FAT32; card > 32 GB; card inserted upside-down |
+| Mounts once, never again                   | **GPIO21 LED/CS collision** (§4)                                                          |
+| Works alone, fails with another SPI device | Missing/duplicate chip-select                                                             |
+| Card not detected at all                   | Daughterboard not fully seated; or SD pads cut (§5)                                       |
+| Corrupt files after power loss             | No journalling in FAT32 — close files promptly                                            |
+| Previously-Linux card won't format         | Use full format, not quick                                                                |
 
 ## 10. Related
 

@@ -10,15 +10,15 @@ The touch controller of the **LilyGO T-Display-S3 Pro** and the **LilyGO T4-S3**
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part | **CST226SE** | LilyGO's T-Display-S3-Pro README I²C table |
-| I²C address | **`0x5A`** | same table, which lists it beside SY6970 `0x6A` and LTR-553ALS `0x23` |
-| Datasheet | **not retrieved.** LilyGO links a Chinese Hynitron porting manual hosted in `lewisxhe/SensorLib` (`海栎创触摸芯片移植手册-v3.5-20220701(1).pdf`) rather than mirroring it | `LilyGo-AMOLED-Series` README § *T4-S3 datasheet* |
-| Local artifact | **none** | — |
+| Property       | Value                                                                                                                                                                     | Evidence                                                              |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Part           | **CST226SE**                                                                                                                                                              | LilyGO's T-Display-S3-Pro README I²C table                            |
+| I²C address    | **`0x5A`**                                                                                                                                                                | same table, which lists it beside SY6970 `0x6A` and LTR-553ALS `0x23` |
+| Datasheet      | **not retrieved.** LilyGO links a Chinese Hynitron porting manual hosted in `lewisxhe/SensorLib` (`海栎创触摸芯片移植手册-v3.5-20220701(1).pdf`) rather than mirroring it | `LilyGo-AMOLED-Series` README § _T4-S3 datasheet_                     |
+| Local artifact | **none**                                                                                                                                                                  | —                                                                     |
 
-**Acquisition note for the next reader:** the document LilyGO points at is a *touch-chip porting
-manual* covering several Hynitron parts, not a CST226SE datasheet, and it lives in a third-party
+**Acquisition note for the next reader:** the document LilyGO points at is a _touch-chip porting
+manual_ covering several Hynitron parts, not a CST226SE datasheet, and it lives in a third-party
 repository (`lewisxhe/SensorLib`, `datasheet/` directory). Retrieving it and pinning it to a
 commit is the obvious next step and was not done here.
 
@@ -39,6 +39,7 @@ could contain either, the address alone will not tell you which.
 ## 4. Used by
 
 ### LilyGO T-Display-S3 Pro
+
 → [`devices/lilygo/t-display-s3-pro`](../../../devices/lilygo/t-display-s3-pro/README.md)
 
 I²C `0x5A` on **SDA GPIO5 / SCL GPIO6**, shared with the SY6970 PMIC (`0x6A`), the LTR-553ALS
@@ -46,6 +47,7 @@ ambient-light sensor (`0x23`) and the camera. Reset **GPIO13**. Interrupt **GPIO
 `product_pins.h` — note the board's own `utilities.h` does **not** define a touch IRQ at all.
 
 ### LilyGO T4-S3
+
 → [`devices/lilygo/t4-s3`](../../../devices/lilygo/t4-s3/README.md)
 
 I²C on **SDA GPIO6 / SCL GPIO7**, interrupt **GPIO8**, reset **GPIO17**.

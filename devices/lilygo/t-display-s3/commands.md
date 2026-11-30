@@ -15,6 +15,7 @@ for p in 1 2 3; do
     --jq '.[] | [.name,.pushed_at,.default_branch,.stargazers_count,(.description//"")] | @tsv'
 done
 ```
+
 `executed-success` — 254 rows. Uses the token, which lifts the API limit from 60/h to 5 000/h;
 without it this call alone can exhaust the anonymous quota.
 
@@ -27,6 +28,7 @@ gh api repos/Xinyuan-LilyGO/T-Display-S3/commits/main --jq '.sha'
 gh api "repos/Xinyuan-LilyGO/T-Display-S3/git/trees/ec889e78…?recursive=1" \
   --jq '.tree[] | [.type,.size//0,.path] | @tsv'
 ```
+
 `executed-success` — 3 431 entries.
 
 ```bash
@@ -35,6 +37,7 @@ gh api "repos/Xinyuan-LilyGO/T-Display-S3/git/trees/ec889e78…?recursive=1" \
 curl -fsSL -H "Authorization: Bearer $(gh auth token)" \
   "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/ec889e78…/examples/factory/pin_config.h"
 ```
+
 `executed-success`.
 
 ## Validation
@@ -44,19 +47,22 @@ curl -fsSL -H "Authorization: Bearer $(gh auth token)" \
 # check was written instead.
 python3 archive/devices/lilygo/t-display-s3-shared/artifacts/research-scratch/magic.py <paths...>
 ```
+
 `executed-success`. Output columns: detected type, byte size, SHA-256, path. Every artifact in
 this record passed; **no HTML error page was retained under a `.pdf` or `.bin` name.**
 
 ```bash
 sha256sum <file>; stat -c%s <file>
 ```
+
 `executed-success`. This is what found [G1](gaps-and-conflicts.md#g1--the-touch-and-no-touch-factory-images-are-byte-identical).
 
 <a id="decoding-an-esp32-app-descriptor"></a>
+
 ## Decoding an ESP32 app descriptor from a merged image
 
 The repository's own [`tools/esp_image_info.py`](../../../tools/esp_image_info.py) reads the
-image header correctly but reports *"no app descriptor"* on these files, because a **merged**
+image header correctly but reports _"no app descriptor"_ on these files, because a **merged**
 image has the bootloader at `0x0` and the app at `0x10000` — the descriptor is at `0x10020`,
 not `0x20`. That is a real limitation worth recording rather than working around silently.
 
@@ -64,6 +70,7 @@ not `0x20`. That is a real limitation worth recording rather than working around
 python3 tools/esp_image_info.py <merged.bin>          # bootloader header: chip, flash size/mode
 python3 archive/devices/lilygo/t-display-s3-shared/artifacts/research-scratch/appdesc.py <merged.bin>   # scans for magic 0xABCD5432
 ```
+
 Both `executed-success`. The second also decodes the partition table at `0x8000`
 (entry magic `0xAA50`, 32-byte records), which is how the 8 MB-vs-16 MB layout split in
 [`factory-firmware.md`](factory-firmware.md) §3 was found.
@@ -77,6 +84,7 @@ package manager on the host. A minimal extractor was written instead:
 python3 archive/devices/lilygo/t-display-s3-shared/artifacts/research-scratch/pdfall.py <sheet.pdf>   # WinAnsi fonts, Form XObjects
 python3 archive/devices/lilygo/t-display-s3-shared/artifacts/research-scratch/pdfcid.py <sheet.pdf>   # Type0/Identity-H via ToUnicode CMap
 ```
+
 `executed-success`, with two lessons worth carrying forward:
 
 1. **Altium puts the whole sheet in a Form XObject**, so reading `/Contents` alone returns only
@@ -98,6 +106,7 @@ XML. `inferred` blocker; see [`gaps-and-conflicts.md`](gaps-and-conflicts.md) K1
 for p in $(seq 1 1); do pdftotext -bbox -f $p -l $p T_Display_S3.pdf pdf/bbox-p$p.xml; done
 python3 tools/altium_pdf_pin_table.py 1 U2
 ```
+
 `not-tested` — poppler absent.
 
 ## Market data
@@ -106,6 +115,7 @@ python3 tools/altium_pdf_pin_table.py 1 U2
 curl -sS -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) …Chrome/131…' \
   'https://lilygo.cc/collections/all/products.json?limit=250&page=1'
 ```
+
 `executed-success` — 214 products, full variant/price/stock detail. Shopify's public product
 feed is far better evidence than scraping the rendered page, and it carries `published_at`
 (the product's launch date) and per-variant `available`.
@@ -115,6 +125,7 @@ feed is far better evidence than scraping the rendered page, and it carries `pub
 curl -sS -A 'WhatsApp/2.23.20.0' 'https://old.reddit.com/search.json?q=t-display-s3&limit=25&t=all'
 curl -sS -A 'WhatsApp/2.23.20.0' 'https://old.reddit.com/r/esp32/comments/<id>/.json'
 ```
+
 `executed-success`.
 
 ## Board-side commands (none executed here)
@@ -139,9 +150,9 @@ The port is **`/dev/ttyACM*`** (CDC-ACM), not `/dev/ttyUSB*` — there is no UAR
 
 ## Failed / abandoned
 
-| Command | Result | Diagnosis |
-|---|---|---|
-| `file -b --mime-type <f>` | `file: command not found` | not installed; replaced by `magic.py` |
-| `pip install pypdf` | `pip: command not found` | no Python package manager; extractors written from scratch |
-| `gh api search/code -f q='repo:arendst/Tasmota t-display-s3'` | HTTP 404 | GitHub code search does not index every repo for every query shape. `repo:arendst/Tasmota lilygo` worked and returned 19 hits |
-| `gh api -X GET search/code -f q='org:meshtastic t-display-s3'` | HTTP 404 | hyphenated terms confuse code search; `org:meshtastic tdisplay` returned 247 hits, none a T-Display-S3 variant |
+| Command                                                        | Result                    | Diagnosis                                                                                                                     |
+| -------------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `file -b --mime-type <f>`                                      | `file: command not found` | not installed; replaced by `magic.py`                                                                                         |
+| `pip install pypdf`                                            | `pip: command not found`  | no Python package manager; extractors written from scratch                                                                    |
+| `gh api search/code -f q='repo:arendst/Tasmota t-display-s3'`  | HTTP 404                  | GitHub code search does not index every repo for every query shape. `repo:arendst/Tasmota lilygo` worked and returned 19 hits |
+| `gh api -X GET search/code -f q='org:meshtastic t-display-s3'` | HTTP 404                  | hyphenated terms confuse code search; `org:meshtastic tdisplay` returned 247 hits, none a T-Display-S3 variant                |

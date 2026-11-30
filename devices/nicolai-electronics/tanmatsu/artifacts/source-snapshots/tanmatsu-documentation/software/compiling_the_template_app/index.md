@@ -60,7 +60,6 @@ make prepare
 
 ![esp-idf-installed](esp_idf2.png)
 
-
 #### Step 5: compile the app
 
 Run the following command to compile the app:

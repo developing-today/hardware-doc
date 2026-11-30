@@ -19,16 +19,16 @@ touch controllers and related human-interface ICs. They are a smaller, later ent
 [Hynitron](../hynitron/README.md) or [Goodix](../goodix/README.md), operating in the same
 low-cost small-panel touch market.
 
-Chipsemi is a *component* vendor.
+Chipsemi is a _component_ vendor.
 
 ---
 
 ## 2. Product lines
 
-| Prefix | What it is |
-|---|---|
-| **`CHSC`** | Capacitive touch controllers — `CHSC5816`, `CHSC6413`, `CHSC5448` |
-| Touch keys / sliders | Simpler capacitive sensing |
+| Prefix               | What it is                                                        |
+| -------------------- | ----------------------------------------------------------------- |
+| **`CHSC`**           | Capacitive touch controllers — `CHSC5816`, `CHSC6413`, `CHSC5448` |
+| Touch keys / sliders | Simpler capacitive sensing                                        |
 
 **[unverified]** — this table is assembled from part numbers seen in community driver code, **not
 from a Chipsemi catalogue**. The site was not enumerated.
@@ -64,22 +64,22 @@ CHSC 5816
 
 ## 5. Documentation
 
-| Rank | Source | Notes |
-|---|---|---|
-| 1 | **`lewisxhe/SensorLib`** — <https://github.com/lewisxhe/SensorLib> | Supports `CHSC5816` alongside `CST816` and `GT911`. **The most useful public description of the register interface we know of** |
-| 2 | Other community drivers | ESP-IDF / LVGL / Arduino ports |
-| 3 | Panel module house | Whoever bonded the die |
-| 4 | Chipsemi direct — `https://www.chipsemicorp.com/` (S1) | ✅ responds; contents not enumerated; **no public datasheet located** |
+| Rank | Source                                                             | Notes                                                                                                                           |
+| ---- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | **`lewisxhe/SensorLib`** — <https://github.com/lewisxhe/SensorLib> | Supports `CHSC5816` alongside `CST816` and `GT911`. **The most useful public description of the register interface we know of** |
+| 2    | Other community drivers                                            | ESP-IDF / LVGL / Arduino ports                                                                                                  |
+| 3    | Panel module house                                                 | Whoever bonded the die                                                                                                          |
+| 4    | Chipsemi direct — `https://www.chipsemicorp.com/` (S1)             | ✅ responds; contents not enumerated; **no public datasheet located**                                                           |
 
 ---
 
 ## 6. Distribution
 
-| Channel | Availability |
-|---|---|
-| Mouser / Digi-Key | ❌ None |
-| LCSC | ⚠️ Possibly, as COG/COF die — not a normal purchase |
-| **Panel module houses** | ✅ The real channel, pre-bonded |
+| Channel                 | Availability                                        |
+| ----------------------- | --------------------------------------------------- |
+| Mouser / Digi-Key       | ❌ None                                             |
+| LCSC                    | ⚠️ Possibly, as COG/COF die — not a normal purchase |
+| **Panel module houses** | ✅ The real channel, pre-bonded                     |
 
 As with [Hynitron](../hynitron/README.md#6-distribution) and [Sitronix](../sitronix/README.md), you do
 not buy this part — you inherit it with a panel.
@@ -93,7 +93,7 @@ not buy this part — you inherit it with a panel.
 - **`CHSC5816` is not register-compatible with `CST816x`.** Confirmed by the
   [CST816D comparison table](../../components/hynitron/cst816d/README.md), which marks it ❌
   "Different map". If a clone board substituted this controller, the stock driver will find nothing.
-- **This is a *likely* clone substitution.** Touch controllers are the highest-churn item in a cheap
+- **This is a _likely_ clone substitution.** Touch controllers are the highest-churn item in a cheap
   panel BOM. When a clone board's touch does not work, **enumerate the I²C bus and read chip IDs
   before assuming the panel is faulty** — see
   [clones-and-variants.md](../../guides/markets/clones-and-variants.md).
@@ -106,8 +106,8 @@ not buy this part — you inherit it with a panel.
 
 **No README record yet — but we do hold the CHSC5816 datasheet.**
 
-| Part | Artifact | Bytes | Record |
-|---|---|---|---|
+| Part                                       | Artifact                                                                                                                                                             | Bytes   | Record         |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | -------------- |
 | **CHSC5816** (capacitive touch controller) | [`components/chipsemi/chsc5816/artifacts/chsc5816-datasheet-v1-20221114-zh.pdf`](../../components/chipsemi/chsc5816/artifacts/chsc5816-datasheet-v1-20221114-zh.pdf) | 950,989 | ❌ **missing** |
 
 Note the `-zh` suffix: **the document is in Chinese**, consistent with §7. It is V1, dated
@@ -121,18 +121,17 @@ the best available description of the register interface — the datasheet is.
 **The CHSC5816 is not fitted on the knob board.** See
 [vendored-deps § Datasheet disposition](../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/vendored-deps/README.md#datasheet-disposition).
 
-Writing the `components/chipsemi/chsc5816/README.md` record is **outstanding work**.
----
+## Writing the `components/chipsemi/chsc5816/README.md` record is **outstanding work**.
 
 ## 9. Sources
 
-| ID | Title | Class | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|
-| S1 | Chipsemi corporate site | primary | https://www.chipsemicorp.com/ | 2026-08-24 | HTTP 200; title `基合半导体（宁波）有限公司 – Chipsemicorp`; a WordPress-based site (from its `robots` meta and asset paths) |
-| S2 | **Negative probe** | probe | https://www.chipsemicorp.com/products/ | 2026-08-24 | **HTTP 404** |
-| S3 | **Negative probe** — alternate domain | probe | http://www.chipsemi.com/ | 2026-08-24 | **Does not resolve** (connection failure, no HTTP status) |
-| S4 | CST816D record, controller comparison table | secondary (internal) | [`components/hynitron/cst816d/README.md`](../../components/hynitron/cst816d/README.md) | 2026-08-21 | `CHSC5816` is SensorLib-supported but has a different register map |
-| S5 | `lewisxhe/SensorLib` | secondary | https://github.com/lewisxhe/SensorLib | 2026-08-21 | The driver that supports the part |
+| ID  | Title                                       | Class                | URL                                                                                    | Retrieved  | Establishes                                                                                                                  |
+| --- | ------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| S1  | Chipsemi corporate site                     | primary              | https://www.chipsemicorp.com/                                                          | 2026-08-24 | HTTP 200; title `基合半导体（宁波）有限公司 – Chipsemicorp`; a WordPress-based site (from its `robots` meta and asset paths) |
+| S2  | **Negative probe**                          | probe                | https://www.chipsemicorp.com/products/                                                 | 2026-08-24 | **HTTP 404**                                                                                                                 |
+| S3  | **Negative probe** — alternate domain       | probe                | http://www.chipsemi.com/                                                               | 2026-08-24 | **Does not resolve** (connection failure, no HTTP status)                                                                    |
+| S4  | CST816D record, controller comparison table | secondary (internal) | [`components/hynitron/cst816d/README.md`](../../components/hynitron/cst816d/README.md) | 2026-08-21 | `CHSC5816` is SensorLib-supported but has a different register map                                                           |
+| S5  | `lewisxhe/SensorLib`                        | secondary            | https://github.com/lewisxhe/SensorLib                                                  | 2026-08-21 | The driver that supports the part                                                                                            |
 
 > **Evidence boundary.** S1–S3 are **HTTP probes performed 2026-08-24** establishing only that the
 > site exists, its language, and two negative results. **The site was not enumerated and no Chipsemi

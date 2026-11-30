@@ -37,6 +37,7 @@ curl -fSL -A "$UA" -o docs/docs-en-core-DinMeter_v1.1.pdf \
 ```
 
 **Validate before trusting:**
+
 ```bash
 python3 -c "
 import sys
@@ -52,7 +53,8 @@ Two commands establish three of this record's central conclusions. **Run them.**
 sha256sum schematic/K134-V11_*.pdf ../../dinmeter/artifacts/schematic/K134_DIN_Meter_v1.0-schematic.pdf
 sha256sum mechanical/DinMeter_v1.1.stl ../../dinmeter/artifacts/mechanical/DinMeter.stl
 ```
-Both pairs must match. If a future fetch produces *different* hashes, M5Stack has finally
+
+Both pairs must match. If a future fetch produces _different_ hashes, M5Stack has finally
 published v1.1-specific assets — which would be a significant change, and this record should be
 revised.
 
@@ -79,20 +81,21 @@ for im in m['images']:
     print('sha match' if hashlib.sha256(b).hexdigest()==im['sha256'] else 'HASH DIFFERS', p)
 EOF
 ```
+
 Shopify serves through a mutable CDN with a `?v=` cache-buster; a hash change there is expected
 over time and is **not** the same kind of signal as §2.
 
 ## 4. Not acquired
 
-| Artifact | Why | Reacquisition |
-|---|---|---|
-| **A v1.1-specific schematic** | **Does not exist.** M5Stack serves the v1.0 file | **lost** |
-| **A v1.1-specific STL or footprint** | Does not exist | **lost** |
-| **ST7789P3 datasheet** | Not published by Sitronix or any mirror; M5Stack removed the display datasheet link rather than replacing it | **lost** |
-| **Stamp-S3A `U4` part number** | Not printed on the schematic, not stated on any page | **lost** |
-| **v1.1 factory-firmware binary** | M5Burner only; no stable URL | **manual** |
-| **UiFlow2 firmware binary** | Same | **manual** |
-| **Gerbers / PCB / BOM** | M5Stack publishes schematics and STLs only | **blocked** |
+| Artifact                             | Why                                                                                                          | Reacquisition |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------- |
+| **A v1.1-specific schematic**        | **Does not exist.** M5Stack serves the v1.0 file                                                             | **lost**      |
+| **A v1.1-specific STL or footprint** | Does not exist                                                                                               | **lost**      |
+| **ST7789P3 datasheet**               | Not published by Sitronix or any mirror; M5Stack removed the display datasheet link rather than replacing it | **lost**      |
+| **Stamp-S3A `U4` part number**       | Not printed on the schematic, not stated on any page                                                         | **lost**      |
+| **v1.1 factory-firmware binary**     | M5Burner only; no stable URL                                                                                 | **manual**    |
+| **UiFlow2 firmware binary**          | Same                                                                                                         | **manual**    |
+| **Gerbers / PCB / BOM**              | M5Stack publishes schematics and STLs only                                                                   | **blocked**   |
 
 ## 5. Verify
 
@@ -111,4 +114,5 @@ for a in m['artifacts']:
 print('failures:', bad)
 EOF
 ```
+
 `not-tested` from a clean clone.

@@ -5,16 +5,16 @@
 
 ## Key specifications
 
-| Property | Value |
-|---|---|
-| Core | 32-bit RISC-V single core, up to **160 MHz** |
-| RAM | 512 KB |
-| Flash | **8 MB** (N8 suffix) |
-| Wi-Fi | **Wi-Fi 6** (802.11ax) 2.4 GHz |
-| Bluetooth | **BLE 5.3** |
-| 802.15.4 | IEEE 802.15.4-2015 — **Thread 1.3**, **Zigbee 3.0** |
-| Antenna | PCB trace (WROOM-1); WROOM-1U is the U.FL variant |
-| LCSC | [`C5366877`](https://www.lcsc.com/search?q=C5366877) |
+| Property  | Value                                                |
+| --------- | ---------------------------------------------------- |
+| Core      | 32-bit RISC-V single core, up to **160 MHz**         |
+| RAM       | 512 KB                                               |
+| Flash     | **8 MB** (N8 suffix)                                 |
+| Wi-Fi     | **Wi-Fi 6** (802.11ax) 2.4 GHz                       |
+| Bluetooth | **BLE 5.3**                                          |
+| 802.15.4  | IEEE 802.15.4-2015 — **Thread 1.3**, **Zigbee 3.0**  |
+| Antenna   | PCB trace (WROOM-1); WROOM-1U is the U.FL variant    |
+| LCSC      | [`C5366877`](https://www.lcsc.com/search?q=C5366877) |
 
 Datasheet / product page: <https://www.espressif.com/sites/default/files/documentation/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf>
 
@@ -33,16 +33,16 @@ Zigbee mesh come for free alongside conventional networking.
 
 ### Nicolai Electronics Tanmatsu
 
-| | |
-|---|---|
-| Reference designator | `U20` |
-| Role | Radio peripheral running `esp-hosted`, driven by the ESP32-P4 |
-| Host transport | **4-bit SDIO 2.0** — P4 GPIO: CLK 17, CMD 16, D0–D3 18–21 |
-| Interrupt | P4 GPIO8 |
-| Power/boot control | By the **CH32V203 coprocessor** — enable on `PB8`, boot mode on `PD1` |
-| I2C | Wired to the internal I2C bus but **not currently used** by any firmware |
-| Firmware | [`tanmatsu-radio`](https://github.com/Nicolai-Electronics/tanmatsu-radio) (Apache-2.0) |
-| Host driver | [`esp32-component-tanmatsu-wifi`](https://github.com/Nicolai-Electronics/esp32-component-tanmatsu-wifi) (MIT) |
+|                      |                                                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Reference designator | `U20`                                                                                                         |
+| Role                 | Radio peripheral running `esp-hosted`, driven by the ESP32-P4                                                 |
+| Host transport       | **4-bit SDIO 2.0** — P4 GPIO: CLK 17, CMD 16, D0–D3 18–21                                                     |
+| Interrupt            | P4 GPIO8                                                                                                      |
+| Power/boot control   | By the **CH32V203 coprocessor** — enable on `PB8`, boot mode on `PD1`                                         |
+| I2C                  | Wired to the internal I2C bus but **not currently used** by any firmware                                      |
+| Firmware             | [`tanmatsu-radio`](https://github.com/Nicolai-Electronics/tanmatsu-radio) (Apache-2.0)                        |
+| Host driver          | [`esp32-component-tanmatsu-wifi`](https://github.com/Nicolai-Electronics/esp32-component-tanmatsu-wifi) (MIT) |
 
 Device record: [Nicolai Electronics Tanmatsu](../../../devices/nicolai-electronics/tanmatsu/README.md) · BOM: [`bom.md`](../../../devices/nicolai-electronics/tanmatsu/bom.md) · pinouts: [`pinouts-and-buses.md`](../../../devices/nicolai-electronics/tanmatsu/pinouts-and-buses.md)
 

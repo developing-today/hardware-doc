@@ -10,14 +10,14 @@ when a device task fetched it.
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Archived to | `archive/components/stmicroelectronics/st25r3916/artifacts/` |
-| Was at | `scratch/_rescued-from-tmp-2026-09-20/{nfc-and-epaper-research/nfcres,github-issues}/` |
+| Field                           | Value                                                                                                  |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Archived to                     | `archive/components/stmicroelectronics/st25r3916/artifacts/`                                           |
+| Was at                          | `scratch/_rescued-from-tmp-2026-09-20/{nfc-and-epaper-research/nfcres,github-issues}/`                 |
 | `nfc-source-survey-2026-09-11/` | **65 files, 128,655,077 B**, digest `ad52daa9d11b4bfc1aa3a93bf75a9753425395d6c450a365769d0473f0331582` |
-| `nfc-issue-survey-2026-09-11/` | **41 files, 2,060,706 B**, digest `7a3154c13c946c5a5b9088144c886a7ffd3203fba2f7eacb4671ce47fe50c6b0` |
-| Gathered | 2026-09-11 |
-| Rescued from `/tmp` | 2026-09-20 — ⚠ **provenance unverified**, see below |
+| `nfc-issue-survey-2026-09-11/`  | **41 files, 2,060,706 B**, digest `7a3154c13c946c5a5b9088144c886a7ffd3203fba2f7eacb4671ce47fe50c6b0`   |
+| Gathered                        | 2026-09-11                                                                                             |
+| Rescued from `/tmp`             | 2026-09-20 — ⚠ **provenance unverified**, see below                                                   |
 
 Full contents table: [`archive/components/stmicroelectronics/st25r3916/artifacts/README.md`](../../../archive/components/stmicroelectronics/st25r3916/artifacts/README.md).
 
@@ -31,7 +31,7 @@ driver and its register-definition header (`src_unit_unit_ST25R3916.{hpp,cpp}`,
 14 GitHub code-search responses (~120 MB) covering every public project naming this part, plus
 full repository metadata, five issues, a PR, and Japanese-language write-ups from Qiita.
 
-## ⚠ What has *not* been done
+## ⚠ What has _not_ been done
 
 **The vendor driver has never been audited against the datasheet.** That audit — decoding every
 constant and register write against the register map, checking power-up ordering and delays,
@@ -60,12 +60,12 @@ Full rescue record:
 
 ## How to get it back
 
-| Route | Reliability |
-|---|---|
-| Local archive — `mv "archive/components/stmicroelectronics/st25r3916/artifacts/<dir>" .` | exact bytes |
-| ST's RFAL and X-CUBE-NFC6 — <https://www.st.com/en/embedded-software/x-cube-nfc6.html> | the driver sources, current version |
-| `stm32duino/ST25R3916` — <https://github.com/stm32duino/ST25R3916> | the Arduino wrapper |
-| `m5stack/M5Unit-NFC` and `m5stack/M5UnitUnified` | the unit driver and its issue history |
-| Re-running the GitHub code searches | ⚠ **will not reproduce this set** — results are ranked and drift |
+| Route                                                                                    | Reliability                                                       |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Local archive — `mv "archive/components/stmicroelectronics/st25r3916/artifacts/<dir>" .` | exact bytes                                                       |
+| ST's RFAL and X-CUBE-NFC6 — <https://www.st.com/en/embedded-software/x-cube-nfc6.html>   | the driver sources, current version                               |
+| `stm32duino/ST25R3916` — <https://github.com/stm32duino/ST25R3916>                       | the Arduino wrapper                                               |
+| `m5stack/M5Unit-NFC` and `m5stack/M5UnitUnified`                                         | the unit driver and its issue history                             |
+| Re-running the GitHub code searches                                                      | ⚠ **will not reproduce this set** — results are ranked and drift |
 
 The searches are the part that does not come back, which is why 120 MB of JSON was kept.

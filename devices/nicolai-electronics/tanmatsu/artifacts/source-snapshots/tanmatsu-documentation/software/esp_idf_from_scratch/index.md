@@ -6,8 +6,8 @@ This document describes how to start a new ESP-IDF project with ESP-IDF installe
 
 ## Requirements
 
- - A computer with a Linux distro or a Debian/Ubuntu WSL2 environment installed
- - Git should be installed (`sudo apt-get install git`)
+- A computer with a Linux distro or a Debian/Ubuntu WSL2 environment installed
+- Git should be installed (`sudo apt-get install git`)
 
 ## Create a project folder
 
@@ -102,7 +102,6 @@ idf.py flash --port /dev/ttyACM0
 ```
 
 In which `/dev/ttyACM0` is the target serial port. On Windows this would be a `COM` port such as `COM5`, you can find out using the Windows `Device Manager`.
-
 
 ## Viewing debug output
 

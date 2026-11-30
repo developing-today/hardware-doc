@@ -44,15 +44,15 @@ assertions as hearsay until they meet firmware.
 
 The X4 escaped the e-reader subreddits entirely:
 
-| Subreddit | Notable |
-|---|---|
-| r/kindle | *"Eink combo with button. Basic 4th vs Xteink X4. 2011 vs 2025"* (45 pts); *"Funny size comparison picture of my two e-readers"* (**1,156 pts**) |
-| r/EDC | *"EDC as 18M student who hates the way tech has manifested in our lives"* (**287 pts**) |
-| r/writerDeck | Someone built a two-screen writing deck from **two X4s** and a TMKB T63 keyboard (**230 pts**) |
-| r/Ultralight | 80 g mattered enough to review it there |
-| r/PaperRepublic | An X4 magnet-mounted **inside an A6 leather portfolio** (88 pts) |
-| r/PHBookClub, r/deinfluencingPH, r/kindleindia, r/Livros, r/pirataria, r/NepalBookClub | Genuinely global reach for a vendor with no distributor |
-| r/koreader | Multiple KOReader-sync threads |
+| Subreddit                                                                              | Notable                                                                                                                                          |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| r/kindle                                                                               | _"Eink combo with button. Basic 4th vs Xteink X4. 2011 vs 2025"_ (45 pts); _"Funny size comparison picture of my two e-readers"_ (**1,156 pts**) |
+| r/EDC                                                                                  | _"EDC as 18M student who hates the way tech has manifested in our lives"_ (**287 pts**)                                                          |
+| r/writerDeck                                                                           | Someone built a two-screen writing deck from **two X4s** and a TMKB T63 keyboard (**230 pts**)                                                   |
+| r/Ultralight                                                                           | 80 g mattered enough to review it there                                                                                                          |
+| r/PaperRepublic                                                                        | An X4 magnet-mounted **inside an A6 leather portfolio** (88 pts)                                                                                 |
+| r/PHBookClub, r/deinfluencingPH, r/kindleindia, r/Livros, r/pirataria, r/NepalBookClub | Genuinely global reach for a vendor with no distributor                                                                                          |
+| r/koreader                                                                             | Multiple KOReader-sync threads                                                                                                                   |
 
 ## What owners actually say
 
@@ -63,9 +63,9 @@ The X4 escaped the e-reader subreddits entirely:
 > dropped by like 40%**"
 > — [r/XTEINK `1tsvz03`](https://old.reddit.com/r/XTEINK/comments/1tsvz03/), 581 pts · **O + Op**
 
-Also: *"Very happy with my Xteink X4"* (181 pts), *"Absolutely loving my Xteink
-X4"* (120 pts), *"After 2 weeks of use, I love it!"* (107 pts), *"My Xteink X4
-finally arrived, and it's fantastic"* (83 pts).
+Also: _"Very happy with my Xteink X4"_ (181 pts), _"Absolutely loving my Xteink
+X4"_ (120 pts), _"After 2 weeks of use, I love it!"_ (107 pts), _"My Xteink X4
+finally arrived, and it's fantastic"_ (83 pts).
 
 **The USB-C loyalty**, which is the single most consistent X4-specific opinion:
 
@@ -88,13 +88,13 @@ finally arrived, and it's fantastic"* (83 pts).
 
 Three distinct signals, none of which supports a rate:
 
-| Report | Date | Type |
-|---|---|---|
-| *"**Do not step full body weight on your new XTEINK**"* — r/ereader, **144 pts** | 2026-05-02 | **O**, self-explanatory |
-| *"**Received defective Xteink X4**"* — r/ereader, 40 pts, 19 c | 2026-05-15 | **O** |
-| *"**XTEINK 4 died: What's next?**"* — r/ereader | 2026-06-22 | **O** |
-| *"micro SD card stuck in Xteink X4"* — r/eink | 2025-11-19 | **O** |
-| *"After less than 3 months, the device decided to self-destruct"* — r/XTEINK, 81 pts, 50 c | 2026-07-11 | **O** |
+| Report                                                                                     | Date       | Type                    |
+| ------------------------------------------------------------------------------------------ | ---------- | ----------------------- |
+| _"**Do not step full body weight on your new XTEINK**"_ — r/ereader, **144 pts**           | 2026-05-02 | **O**, self-explanatory |
+| _"**Received defective Xteink X4**"_ — r/ereader, 40 pts, 19 c                             | 2026-05-15 | **O**                   |
+| _"**XTEINK 4 died: What's next?**"_ — r/ereader                                            | 2026-06-22 | **O**                   |
+| _"micro SD card stuck in Xteink X4"_ — r/eink                                              | 2025-11-19 | **O**                   |
+| _"After less than 3 months, the device decided to self-destruct"_ — r/XTEINK, 81 pts, 50 c | 2026-07-11 | **O**                   |
 
 **Five failure anecdotes across 2,136 posts establishes that failures occur.** It
 does not establish a failure rate, and this record does not claim one.
@@ -115,15 +115,15 @@ firmware project** that replaces its own software — an unusual posture:
 > official link from our site where every purchase helps us fund development"
 > — [r/xteinkereader `1uan67g`](https://old.reddit.com/r/xteinkereader/comments/1uan67g/), 338 pts · **P**
 
-But not all of it is warm — *"Xteink appears to be all-in on corporate
-self-immolation"* (r/eink, 2026-04-30, 31 pts, 25 c · **Op**),
-*"Xteink rip off?"* (r/ereader, 23 pts, 35 c),
-*"Don't leave them a review for a coupon, it doesn't work."*
+But not all of it is warm — _"Xteink appears to be all-in on corporate
+self-immolation"_ (r/eink, 2026-04-30, 31 pts, 25 c · **Op**),
+_"Xteink rip off?"_ (r/ereader, 23 pts, 35 c),
+_"Don't leave them a review for a coupon, it doesn't work."_
 (r/xteinkereader, 2026-08-13, 28 pts, 20 c · **O**).
 
 **Weighting note:** one of the three subreddits is **vendor-operated**.
-*"r/xteinkreader is the main sub and **it's run by the company**; there's another
-one r/XTEINK which is opened by supporters"* — and r/xteinkHax exists partly
+_"r/xteinkreader is the main sub and **it's run by the company**; there's another
+one r/XTEINK which is opened by supporters"_ — and r/xteinkHax exists partly
 because a post was **removed from the official sub**
 ([r/xteinkHax `1sbjsr3`](https://old.reddit.com/r/xteinkHax/comments/1sbjsr3/) · **I**).
 
@@ -148,9 +148,9 @@ with channel in the obvious way**, and it directly contradicts any assumption th
 > Instagram and they were kind enough to answer me. No exact date though."
 > — [r/xteinkereader `1vxsr0x`](https://old.reddit.com/r/xteinkereader/comments/1vxsr0x/), **2026-08-25**, 52 pts, 42 c · **I** (vendor-relayed)
 
-Wishlist and rumour in that thread, all **H**: *"I think this is the rumored pogo,
-no frontlight, larger battery model?"*; *"Leaked versions shows the X4 v2 with
-pogos and another X4 with pogos, backlight and no touch."* The most-upvoted reply
+Wishlist and rumour in that thread, all **H**: _"I think this is the rumored pogo,
+no frontlight, larger battery model?"_; _"Leaked versions shows the X4 v2 with
+pogos and another X4 with pogos, backlight and no touch."_ The most-upvoted reply
 (32 pts) is a plea for exactly what the X4 already is, plus a light:
 
 > "The only way I'd buy the X4 V2 is if it has: **1. USB-C 2. Front light 3. No
@@ -180,18 +180,17 @@ apparently no external marking to read. See [`gaps-and-conflicts.md`](gaps-and-c
 
 The line(s) below, still present above and deliberately unedited, are **refuted**:
 
-> *line 174:* **This explains why no FCC ID could be found for any Xteink device**: there is
->
+> _line 174:_ **This explains why no FCC ID could be found for any Xteink device**: there is
 
 **Xteink is an FCC grantee.** Applicant **Shenzhen Xiaohu Xingtong Technology Co., Ltd.**, grantee code **`2BTR9`**, registered 2025-12-21, holding **five granted Original Equipment authorisations**:
 
-| FCC ID | Granted | Device |
-|---|---|---|
-| `2BTR9-X4L` | 2026-08-13 | XTEINK X4 Light |
-| `2BTR9-X4C` | 2026-07-20 | XTEINK X4 Classic |
-| `2BTR9-X4PRO` | 2026-06-16 | XTEINK X4 Pro |
-| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4 |
-| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3 |
+| FCC ID           | Granted    | Device            |
+| ---------------- | ---------- | ----------------- |
+| `2BTR9-X4L`      | 2026-08-13 | XTEINK X4 Light   |
+| `2BTR9-X4C`      | 2026-07-20 | XTEINK X4 Classic |
+| `2BTR9-X4PRO`    | 2026-06-16 | XTEINK X4 Pro     |
+| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4         |
+| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3         |
 
 The original finding confused **"no mark visible in a product photograph"** with **"no grant exists"**. Those are different claims, and only the first was tested.
 

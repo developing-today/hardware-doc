@@ -19,14 +19,14 @@ CC1101 (U3)                          │                                     │
                                                                             └──▶ E1 SMA
 ```
 
-| Element | Part | Record |
-|---|---|---|
-| Transceiver | **`CC1101RGPR`**, QFN-20 + EPAD | [`components/texas-instruments/cc1101`](../../../../components/texas-instruments/cc1101/README.md) |
-| Balun | **`B0310J50100AHF`** — 6-pin, `Unbalanced`(1) / `GND`(2) / `Balanced`(3,4) / `DNC`(5) / `NC`(6) | [`components/generic/rf-balun-b0310j50100ahf`](../../../../components/generic/rf-balun-b0310j50100ahf/README.md) |
-| Band switches | **2 × `BGS13SN8E6327XTSA1`** SP3T | [`components/infineon/bgs13sn8`](../../../../components/infineon/bgs13sn8/README.md) |
-| Reference | **26 MHz** crystal `Y2` (`Y2016` package), `C48`/`C49` 12 pF | — |
-| Bias | `R6` **56 kΩ** on `RBIAS` (pin 17) | — |
-| Antenna | `E1` `SMA-TH_KH-SMA-KE-Z`; three whips supplied | [`components/generic/rp-sma-and-sma-antenna-connectors`](../../../../components/generic/rp-sma-and-sma-antenna-connectors/README.md) |
+| Element       | Part                                                                                            | Record                                                                                                                               |
+| ------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Transceiver   | **`CC1101RGPR`**, QFN-20 + EPAD                                                                 | [`components/texas-instruments/cc1101`](../../../../components/texas-instruments/cc1101/README.md)                                   |
+| Balun         | **`B0310J50100AHF`** — 6-pin, `Unbalanced`(1) / `GND`(2) / `Balanced`(3,4) / `DNC`(5) / `NC`(6) | [`components/generic/rf-balun-b0310j50100ahf`](../../../../components/generic/rf-balun-b0310j50100ahf/README.md)                     |
+| Band switches | **2 × `BGS13SN8E6327XTSA1`** SP3T                                                               | [`components/infineon/bgs13sn8`](../../../../components/infineon/bgs13sn8/README.md)                                                 |
+| Reference     | **26 MHz** crystal `Y2` (`Y2016` package), `C48`/`C49` 12 pF                                    | —                                                                                                                                    |
+| Bias          | `R6` **56 kΩ** on `RBIAS` (pin 17)                                                              | —                                                                                                                                    |
+| Antenna       | `E1` `SMA-TH_KH-SMA-KE-Z`; three whips supplied                                                 | [`components/generic/rp-sma-and-sma-antenna-connectors`](../../../../components/generic/rp-sma-and-sma-antenna-connectors/README.md) |
 
 **Why the design looks like this.** A CC1101 has a differential RF port and needs a
 band-specific match; one match cannot serve 315 and 915 MHz well. M5Stack solved it by
@@ -40,25 +40,25 @@ rather than only on one.
 
 **[SCH]** sheet 3, `U3`.
 
-| Pin | Name | Net |
-|---:|---|---|
-| 1 | `SCLK` | `SPI_SCLK` → Cap-Bus 11 → host **G40** |
-| 2 | `MISO` | `SPI_MISO` → Cap-Bus 13 → host **G39** |
-| 20 | `MOSI` | `SPI_MOSI` → Cap-Bus 12 → host **G14** |
-| 7 | `CSN` | `CC1101_CS` → Cap-Bus 14 → host **G5** |
-| **6** | **`GDO0`** | via `R4` **330 Ω** → `CC1101_G0` → Cap-Bus 1 → host **G15** — the interrupt/data line |
-| **3** | **`GDO2`** | **`CC1101_RF_SW1`** — stays on the board, drives the band switches |
-| 5 | `DCOUPL` | decoupled locally |
-| 17 | `RBIAS` | `R6` 56 kΩ |
-| 12 | `RF_P` | → `C46` → balun |
-| 13 | `RF_N` | → `C42` → balun |
-| 8 | `XOSC_Q1` | `Y2` 26 MHz |
-| 10 | `XOSC_Q2` | `Y2` 26 MHz |
-| 4 | `DVDD` | `VDD_3V3` |
-| 9, 11, 14, 15 | `AVDD` | `VDD_3V3`, `C37`–`C41` 100 nF |
-| 18 | `DGUARD` | — |
-| 16, 19 | `GND` | — |
-| 21 | `EPAD` | `GND` |
+|           Pin | Name       | Net                                                                                   |
+| ------------: | ---------- | ------------------------------------------------------------------------------------- |
+|             1 | `SCLK`     | `SPI_SCLK` → Cap-Bus 11 → host **G40**                                                |
+|             2 | `MISO`     | `SPI_MISO` → Cap-Bus 13 → host **G39**                                                |
+|            20 | `MOSI`     | `SPI_MOSI` → Cap-Bus 12 → host **G14**                                                |
+|             7 | `CSN`      | `CC1101_CS` → Cap-Bus 14 → host **G5**                                                |
+|         **6** | **`GDO0`** | via `R4` **330 Ω** → `CC1101_G0` → Cap-Bus 1 → host **G15** — the interrupt/data line |
+|         **3** | **`GDO2`** | **`CC1101_RF_SW1`** — stays on the board, drives the band switches                    |
+|             5 | `DCOUPL`   | decoupled locally                                                                     |
+|            17 | `RBIAS`    | `R6` 56 kΩ                                                                            |
+|            12 | `RF_P`     | → `C46` → balun                                                                       |
+|            13 | `RF_N`     | → `C42` → balun                                                                       |
+|             8 | `XOSC_Q1`  | `Y2` 26 MHz                                                                           |
+|            10 | `XOSC_Q2`  | `Y2` 26 MHz                                                                           |
+|             4 | `DVDD`     | `VDD_3V3`                                                                             |
+| 9, 11, 14, 15 | `AVDD`     | `VDD_3V3`, `C37`–`C41` 100 nF                                                         |
+|            18 | `DGUARD`   | —                                                                                     |
+|        16, 19 | `GND`      | —                                                                                     |
+|            21 | `EPAD`     | `GND`                                                                                 |
 
 > **`GDO0` carries a 330 Ω series resistor** on its way to the host. That is a
 > current-limit/edge-softening measure, not a level shift. Worth knowing if you plan to run
@@ -69,13 +69,13 @@ rather than only on one.
 
 ## 3. Vendor RF claims
 
-| Item | Value | Caveat |
-|---|---|---|
-| TX power | **+10 dBm** | RadioLib's allowed set for CC1101 is `-30, -20, -15, -10, 0, 5, 7, 10` dBm; +10 is the maximum |
-| RX sensitivity | **up to −99.5 dBm** | data-rate dependent; the rate is not stated |
-| Range | 315 MHz **435 m**; 433/868/915 MHz **441 m** | at "FSK modulation, 58 kbps air rate"; **no antenna, height, terrain or link-margin criterion given** |
-| FIFOs | 64 B TX + 64 B RX | independent; the classic CC1101 packet-length constraint |
-| Modulations | 2-FSK, 4-FSK, GFSK, MSK, ASK, OOK | |
+| Item           | Value                                        | Caveat                                                                                                |
+| -------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| TX power       | **+10 dBm**                                  | RadioLib's allowed set for CC1101 is `-30, -20, -15, -10, 0, 5, 7, 10` dBm; +10 is the maximum        |
+| RX sensitivity | **up to −99.5 dBm**                          | data-rate dependent; the rate is not stated                                                           |
+| Range          | 315 MHz **435 m**; 433/868/915 MHz **441 m** | at "FSK modulation, 58 kbps air rate"; **no antenna, height, terrain or link-margin criterion given** |
+| FIFOs          | 64 B TX + 64 B RX                            | independent; the classic CC1101 packet-length constraint                                              |
+| Modulations    | 2-FSK, 4-FSK, GFSK, MSK, ASK, OOK            |                                                                                                       |
 
 Prose: the two range numbers differing by 6 m across a 3× frequency span is not physically
 meaningful as a measurement — it reads like two runs of the same test. Treat "a few hundred
@@ -112,8 +112,8 @@ int state = radio.begin(CC1101_FREQ, CC1101_BIT_RATE, CC1101_FREQ_OFFSET,
 Note both `RST` and `GDO2` are passed as `RADIOLIB_NC`: **the CC1101 has no reset pin**
 (it is reset by an SPI strobe), and `GDO2` is not available to RadioLib as an interrupt
 because the board uses it for band selection. The guide states the remaining SPI pins are
-mapped automatically: *"The CC1101 SPI pins are G5 (CS), G14 (MOSI), G39 (MISO), G40 (SCK),
-with G15 (GD0) as the interrupt pin."*
+mapped automatically: _"The CC1101 SPI pins are G5 (CS), G14 (MOSI), G39 (MISO), G40 (SCK),
+with G15 (GD0) as the interrupt pin."_
 
 Receive side reports `RSSI`, `SNR` and **`LQI`** — the guide's sample output is
 `[CC1101] RSSI: -23.00 dBm / SNR: -25.00 dB / LQI: 2`.
@@ -133,20 +133,20 @@ in the callback. RX: `radio.setPacketReceivedAction(cb); radio.startReceive();` 
 
 ## 6. Resources consumed
 
-| Resource | Value |
-|---|---|
-| Host GPIO | **3 dedicated** — G5 (`CS`), G15 (`GDO0`), G13/G14 (`RF_SW0`) — plus 3 shared SPI |
-| Second switch control | **none** — `RF_SW1` is the CC1101's own `GDO2` |
-| Power | `VDD_3V3` from `U1`, gated by `POWER_EN` ← host **G3** |
+| Resource              | Value                                                                             |
+| --------------------- | --------------------------------------------------------------------------------- |
+| Host GPIO             | **3 dedicated** — G5 (`CS`), G15 (`GDO0`), G13/G14 (`RF_SW0`) — plus 3 shared SPI |
+| Second switch control | **none** — `RF_SW1` is the CC1101's own `GDO2`                                    |
+| Power                 | `VDD_3V3` from `U1`, gated by `POWER_EN` ← host **G3**                            |
 
 ## 7. Legality by band — this one genuinely matters
 
-| Band | Typical status |
-|---|---|
-| **315 MHz** | US/JP remote-control allocation. **Not an EU ISM band** |
+| Band        | Typical status                                                                                  |
+| ----------- | ----------------------------------------------------------------------------------------------- |
+| **315 MHz** | US/JP remote-control allocation. **Not an EU ISM band**                                         |
 | **433 MHz** | ISM in ITU Region 1 (EU) and widely tolerated elsewhere; **amateur allocation in some regions** |
-| **868 MHz** | EU SRD, duty-cycle limited |
-| **915 MHz** | US/AU ISM. **Not permitted in the EU** |
+| **868 MHz** | EU SRD, duty-cycle limited                                                                      |
+| **915 MHz** | US/AU ISM. **Not permitted in the EU**                                                          |
 
 The board hands you a switch that spans all four and three antennas to match, with **no
 region lock, no certification identifier published** by M5Stack, and firmware examples that
@@ -155,36 +155,36 @@ band. This is a genuine, foreseeable compliance hazard and it is worth saying pl
 **pick the band deliberately, in code, per deployment region.** Nothing in the vendor
 material does this for you.
 
-The board's headline use — *"Copy/read/transmit signals on the specified frequencies, and
-jam"* (u/No_Confusion7932, [r/CardPuter 2026-08-28](https://old.reddit.com/r/CardPuter/comments/1w0nwti/))
+The board's headline use — _"Copy/read/transmit signals on the specified frequencies, and
+jam"_ (u/No_Confusion7932, [r/CardPuter 2026-08-28](https://old.reddit.com/r/CardPuter/comments/1w0nwti/))
 — is, in the "jam" case, illegal essentially everywhere. Recorded because it is what the
 community says the board is for. **[COM]**
 
 ## 8. Conflicts and simultaneous use
 
-| Combination | Verdict |
-|---|---|
-| CC1101 + NFC | ⚠ shared SPI, **different modes** — [`nfc.md` §8](nfc.md) |
-| CC1101 + microSD | ⚠ shared SPI with the host's card slot (CS = G12) |
-| CC1101 + Wi-Fi/BLE | ✅ different bands |
-| CC1101 + LoRa | ❌ **not on the same host** — only one Cap slot, and the CC1101 cannot do LoRa anyway |
-| CC1101 + Grove sensor | ✅ different bus |
+| Combination           | Verdict                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------- |
+| CC1101 + NFC          | ⚠ shared SPI, **different modes** — [`nfc.md` §8](nfc.md)                            |
+| CC1101 + microSD      | ⚠ shared SPI with the host's card slot (CS = G12)                                    |
+| CC1101 + Wi-Fi/BLE    | ✅ different bands                                                                    |
+| CC1101 + LoRa         | ❌ **not on the same host** — only one Cap slot, and the CC1101 cannot do LoRa anyway |
+| CC1101 + Grove sensor | ✅ different bus                                                                      |
 
 ## 9. Porting checklist — adding a CC1101 to other firmware
 
 **Hardware:**
 
-| Resource | Count | Notes |
-|---|---|---|
-| SPI SCK/MOSI/MISO | 3 | shareable |
-| `CSN` | 1 | dedicated |
-| `GDO0` | 1 | packet interrupt / data line. A series resistor (330 Ω here) is cheap insurance |
-| `GDO2` | 0–1 | **free general-purpose output if you do not need a second interrupt** — this board spends it on band select. That trick is the most reusable idea here |
-| Reset | **0** | The CC1101 has no reset pin; `SRES` is an SPI strobe |
-| 26 MHz crystal | 1 | 12 pF load caps here |
-| `RBIAS` resistor | 1 | 56 kΩ here; it sets the internal bias current and is not optional |
-| Balun + match | 1 set | Single band: one narrowband match. Multi-band: wideband balun + switched paths, as here |
-| Antenna | 1 | |
+| Resource          | Count | Notes                                                                                                                                                  |
+| ----------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SPI SCK/MOSI/MISO | 3     | shareable                                                                                                                                              |
+| `CSN`             | 1     | dedicated                                                                                                                                              |
+| `GDO0`            | 1     | packet interrupt / data line. A series resistor (330 Ω here) is cheap insurance                                                                        |
+| `GDO2`            | 0–1   | **free general-purpose output if you do not need a second interrupt** — this board spends it on band select. That trick is the most reusable idea here |
+| Reset             | **0** | The CC1101 has no reset pin; `SRES` is an SPI strobe                                                                                                   |
+| 26 MHz crystal    | 1     | 12 pF load caps here                                                                                                                                   |
+| `RBIAS` resistor  | 1     | 56 kΩ here; it sets the internal bias current and is not optional                                                                                      |
+| Balun + match     | 1 set | Single band: one narrowband match. Multi-band: wideband balun + switched paths, as here                                                                |
+| Antenna           | 1     |                                                                                                                                                        |
 
 **Software:** **RadioLib** (MIT) covers the CC1101 with the same API shape as the SX1262 —
 so a firmware that already carries RadioLib for LoRa gets CC1101 support for the cost of
@@ -210,9 +210,9 @@ and the LC values of the three band paths (tuned to this PCB).
 
 ## Applicability
 
-| Field | Value |
-|---|---|
-| Hardware | Cap **U219**, schematic **V0.3 / 2026-05-28** |
-| Software | RadioLib ≥ 7.x. **`RF_SW0` = G13 on Cardputer-Adv, G14 on CardputerZero** |
-| Evidence | Pin map: schematic + vendor guide + vendor pin-map, three-way. RF values: schematic text layer. Performance: **vendor claim only** |
-| Last verified | 2026-09-04 |
+| Field         | Value                                                                                                                              |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Hardware      | Cap **U219**, schematic **V0.3 / 2026-05-28**                                                                                      |
+| Software      | RadioLib ≥ 7.x. **`RF_SW0` = G13 on Cardputer-Adv, G14 on CardputerZero**                                                          |
+| Evidence      | Pin map: schematic + vendor guide + vendor pin-map, three-way. RF values: schematic text layer. Performance: **vendor claim only** |
+| Last verified | 2026-09-04                                                                                                                         |

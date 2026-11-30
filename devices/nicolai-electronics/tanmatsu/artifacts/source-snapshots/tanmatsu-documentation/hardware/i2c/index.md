@@ -7,7 +7,7 @@ The internal I2C bus facillitates communication between the ESP32-P4 application
 The pins of the internal I2C bus are GPIO 9 (SDA) and GPIO 10 (SCL).
 
 | Device                    | Role       | Address | Description                                                              |
-|---------------------------|------------|---------|--------------------------------------------------------------------------|
+| ------------------------- | ---------- | ------- | ------------------------------------------------------------------------ |
 | ESP32-P4                  | Controller | -       | Runs user application                                                    |
 | ESP32-C6 radio            | -          | -       | I2C bus connection is not currently being used                           |
 | CH32V203 coprocessor      | Peripheral | 0x5F    | Controls power management, keyboard and RTC                              |
@@ -24,10 +24,10 @@ The SCD4x CO2 sensor is an optional module which can be attached to the sensor h
 
 The power management I2C bus allows the CH32V203 coprocessor to configure the BQ25895.
 
-| Device                    | Role       | Address | Description                                                              |
-|---------------------------|------------|---------|--------------------------------------------------------------------------|
-| CH32V203 coprocessor      | Controller | -       |                                                                          |
-| BQ25895 PMIC              | Peripheral | 0x6A    | Power management                                                         |
+| Device               | Role       | Address | Description      |
+| -------------------- | ---------- | ------- | ---------------- |
+| CH32V203 coprocessor | Controller | -       |                  |
+| BQ25895 PMIC         | Peripheral | 0x6A    | Power management |
 
 ## QWIIC bus
 

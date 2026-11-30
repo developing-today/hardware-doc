@@ -6,15 +6,15 @@ is maintained once, in the
 
 ## Most relevant entries for this variant
 
-| ID | Issue | Why it matters here |
-|---|---|---|
-| [C2](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c2--4c-availability--resolved-2026-08-24) | 4C availability — **resolved: it is on sale**, SKU 31522 | Was the defining open question; now closed |
-| [C1](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c1--microsd-pin-assignment--resolved-2026-08-24) | microSD pins — **resolved** | Same PCB, same pins |
-| [C11](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c11--touch-interrupt-is-not-wired-to-the-soc) | Touch INT not wired — **poll** | Identical |
-| [C12](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c12--backlight-has-two-controls-and-the-demos-use-only-one) | Two backlight controls | Identical |
-| [C13](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c13--microsd-sits-on-a-switched-rail-no-demo-enables) | microSD rail switched by GPIO45 | Identical |
-| [C4](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c4--dsi-porch-timings-are-not-derived-per-panel) | DSI porches reused from the 800 × 800 panel | This board is the one running with the extra slack |
-| [C9](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c9--community-evidence--resolved-2026-08-26) | No community evidence | Especially acute — no photograph of a real 4C was found |
+| ID                                                                                                                       | Issue                                                    | Why it matters here                                     |
+| ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ------------------------------------------------------- |
+| [C2](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c2--4c-availability--resolved-2026-08-24)                    | 4C availability — **resolved: it is on sale**, SKU 31522 | Was the defining open question; now closed              |
+| [C1](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c1--microsd-pin-assignment--resolved-2026-08-24)             | microSD pins — **resolved**                              | Same PCB, same pins                                     |
+| [C11](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c11--touch-interrupt-is-not-wired-to-the-soc)               | Touch INT not wired — **poll**                           | Identical                                               |
+| [C12](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c12--backlight-has-two-controls-and-the-demos-use-only-one) | Two backlight controls                                   | Identical                                               |
+| [C13](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c13--microsd-sits-on-a-switched-rail-no-demo-enables)       | microSD rail switched by GPIO45                          | Identical                                               |
+| [C4](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c4--dsi-porch-timings-are-not-derived-per-panel)             | DSI porches reused from the 800 × 800 panel              | This board is the one running with the extra slack      |
+| [C9](../esp32-p4-wifi6-touch-lcd-3.4c/gaps-and-conflicts.md#c9--community-evidence--resolved-2026-08-26)                 | No community evidence                                    | Especially acute — no photograph of a real 4C was found |
 
 ## 4C-specific
 

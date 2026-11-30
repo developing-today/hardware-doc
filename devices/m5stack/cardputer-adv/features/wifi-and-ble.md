@@ -1,6 +1,6 @@
 # Cardputer ADV — Wi-Fi and BLE
 
-> **Question:** *"How do I use the radio, and how good is the antenna?"*
+> **Question:** _"How do I use the radio, and how good is the antenna?"_
 > Radio is on the Stamp module, so this applies to the whole family with one real difference.
 > Verified **2026-09-04**.
 
@@ -50,28 +50,28 @@ provisioning, no external PA/LNA, no RF switch on the mainboard, and no coexiste
 The radio is the reason most people buy this device. Catalogued in
 [`../projects-and-community.md`](../projects-and-community.md):
 
-* **Wi-Fi auditing** — Evil-M5Project (★2 570), Bruce (★6 642), ESP32Marauder (★12 212, has a
+- **Wi-Fi auditing** — Evil-M5Project (★2 570), Bruce (★6 642), ESP32Marauder (★12 212, has a
   `User_Setup_marauder_m5cardputer_adv.h`).
-* **Wi-Fi CSI sensing** — `skizzophrenic/Cardputer-CSI-Human-Detector` (★207),
+- **Wi-Fi CSI sensing** — `skizzophrenic/Cardputer-CSI-Human-Detector` (★207),
   `Zeloksa/Cardputer-ADV-CSI-Radar` (★100). Both 2026, both ADV. This is a genuinely unusual
   use of the part.
-* **BLE tooling** — `MatthewKuKanich/ChimeraBLE` (★220), `Gitshaoxiang/M5Cardputer-BLE-HID-Keyboard`.
-* **Streaming** — WebRadio ports, `geo-tp/M5Cardputer-Audio-Stream-Server`.
-* **ESP-NOW** — the factory firmware pulls `espressif/esp-now@2.5.2` (see `dependencies.lock`).
+- **BLE tooling** — `MatthewKuKanich/ChimeraBLE` (★220), `Gitshaoxiang/M5Cardputer-BLE-HID-Keyboard`.
+- **Streaming** — WebRadio ports, `geo-tp/M5Cardputer-Audio-Stream-Server`.
+- **ESP-NOW** — the factory firmware pulls `espressif/esp-now@2.5.2` (see `dependencies.lock`).
 
 ## Resources and conflicts
 
-| Resource | Note |
-|---|---|
-| RF | single chain; Wi-Fi and BLE coexist by time-sharing, as on any ESP32-S3 |
-| **RAM** | **the binding constraint.** No PSRAM. A Wi-Fi stack plus TLS plus a framebuffer plus an audio decode buffer does not fit comfortably in 512 KB. |
-| Power | 132.3 mA Wi-Fi / 154.6 mA BLE at 4.2 V (vendor) |
-| **CAP LoRa** | a Cap LoRa-1262 adds a *second* radio at 868–923 MHz. No coexistence issue at those frequencies, but the SPI and current draw are shared. |
+| Resource     | Note                                                                                                                                            |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF           | single chain; Wi-Fi and BLE coexist by time-sharing, as on any ESP32-S3                                                                         |
+| **RAM**      | **the binding constraint.** No PSRAM. A Wi-Fi stack plus TLS plus a framebuffer plus an audio decode buffer does not fit comfortably in 512 KB. |
+| Power        | 132.3 mA Wi-Fi / 154.6 mA BLE at 4.2 V (vendor)                                                                                                 |
+| **CAP LoRa** | a Cap LoRa-1262 adds a _second_ radio at 868–923 MHz. No coexistence issue at those frequencies, but the SPI and current draw are shared.       |
 
 The RAM ceiling is not theoretical. The author of a Meshtastic client wrote (r/CardPuter,
-2026-08-01): *"the ESP32-S3 here has no PSRAM, so a full Unicode font cannot live in RAM. It
+2026-08-01): _"the ESP32-S3 here has no PSRAM, so a full Unicode font cannot live in RAM. It
 ships as its own 2.16 MB flash partition … memory-mapped, so rendering Cyrillic, CJK or Greek
-costs no heap at all."* That is a firsthand engineering account of working around the exact
+costs no heap at all."_ That is a firsthand engineering account of working around the exact
 constraint, and it is the single most instructive community post about this platform.
 
 ## Antenna modifications

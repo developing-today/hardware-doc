@@ -8,10 +8,10 @@ availability, SKU and variant claims across the entire LilyGO device family in t
 > daily** and has no public history, so a dated snapshot cannot be re-created — which is exactly
 > why it is kept in the repository rather than archived.
 
-| File | Bytes | SHA-256 | What |
-|---|---:|---|---|
+| File                                                                             |     Bytes | SHA-256             | What                                                                                                                                                                                                                                    |
+| -------------------------------------------------------------------------------- | --------: | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`lilygo-shop-products-2026-09-07.jsonl`](lilygo-shop-products-2026-09-07.jsonl) | 2,503,053 | `ad5644747d27890b…` | The raw feed — **214 products**, 6 JSON lines (one per `?page=`). Each product carries `id`, `title`, `handle`, `body_html`, `published_at`, `created_at`, `updated_at`, `tags`, and every variant with its SKU, price and availability |
-| [`lilygo-shop-variants-2026-09-07.txt`](lilygo-shop-variants-2026-09-07.txt) | 9,137 | `—` | Derived per-SKU price/stock table for the T-Display-S3 family, flattened out of the feed |
+| [`lilygo-shop-variants-2026-09-07.txt`](lilygo-shop-variants-2026-09-07.txt)     |     9,137 | `—`                 | Derived per-SKU price/stock table for the T-Display-S3 family, flattened out of the feed                                                                                                                                                |
 
 ## Retrieval date
 
@@ -51,12 +51,12 @@ Take the retrieval date from the response's `updated_at` values, not from the sh
 
 ## Licence and disposition
 
-| Field | Value |
-|---|---|
-| Licence | **unknown** — public storefront API output, no terms stated |
-| Redistribution status | `unknown` |
-| Disposition | **`repository`** — 2.5 MB, primary, and not re-obtainable |
-| Retrieved | 2026-09-07 |
+| Field                 | Value                                                       |
+| --------------------- | ----------------------------------------------------------- |
+| Licence               | **unknown** — public storefront API output, no terms stated |
+| Redistribution status | `unknown`                                                   |
+| Disposition           | **`repository`** — 2.5 MB, primary, and not re-obtainable   |
+| Retrieved             | 2026-09-07                                                  |
 
 ## Cited by
 

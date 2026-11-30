@@ -12,18 +12,18 @@ is identical; use the
 
 ## The delta in one table
 
-| Parameter | **4C (here)** | 3.4C |
-|---|---|---|
-| Diagonal | **4.0 in** | 3.4 in |
-| Active area | **720 × 720** | 800 × 800 |
-| Approx. pixel density | **~255 ppi** *(derived)* | ~333 ppi *(derived)* |
-| JD9365 init reg `0x40` | **`0x04`** | `0x00` |
-| Controller | JD9365 | same |
-| DSI lanes / rate | 2 @ 1500 Mbps | same |
-| hsync pw / bp / fp | 20 / 20 / 40 | same |
-| vsync pw / bp / fp | 4 / 12 / 24 | same |
-| Reset / backlight GPIO | 27 / 26 (active low) | same |
-| Full 24 bpp frame buffer | **~1.56 MB** | ~1.92 MB |
+| Parameter                | **4C (here)**            | 3.4C                 |
+| ------------------------ | ------------------------ | -------------------- |
+| Diagonal                 | **4.0 in**               | 3.4 in               |
+| Active area              | **720 × 720**            | 800 × 800            |
+| Approx. pixel density    | **~255 ppi** _(derived)_ | ~333 ppi _(derived)_ |
+| JD9365 init reg `0x40`   | **`0x04`**               | `0x00`               |
+| Controller               | JD9365                   | same                 |
+| DSI lanes / rate         | 2 @ 1500 Mbps            | same                 |
+| hsync pw / bp / fp       | 20 / 20 / 40             | same                 |
+| vsync pw / bp / fp       | 4 / 12 / 24              | same                 |
+| Reset / backlight GPIO   | 27 / 26 (active low)     | same                 |
+| Full 24 bpp frame buffer | **~1.56 MB**             | ~1.92 MB             |
 
 Pixel densities are **derived arithmetic** (pixels ÷ diameter), not vendor figures. They exist
 because they capture the actual trade-off: the 4C is the **larger, coarser** panel. It shows ~19%

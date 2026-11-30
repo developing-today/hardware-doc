@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t4-s3/artifacts/certification/2ASYE-T4-S3-241-rf-exposure-ble.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t4-s3/artifacts/certification/2ASYE-T4-S3-241-rf-exposure-ble.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 146,101 B (0.14 MiB) |
-| SHA-256 | `dc70b64ee5e417341ba2fcec10909facdefd3b235afdde596f0f0dd29f70d6ea` |
-| FCC ID | **`2ASYE-T4-S3-241`** |
-| Exhibit type | **RF Exposure Info** |
-| Exhibit title, as filed | RF Exposure - BLE |
-| FCC document id | 7140044 |
-| Upstream publication date | 2024-02-27 |
-| Grant date | 2024-02-27 |
-| Equipment class | T4-S3-2.41, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN) |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t4-s3/artifacts/certification/2ASYE-T4-S3-241-rf-exposure-ble.pdf`                                                                                       |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t4-s3/artifacts/certification/2ASYE-T4-S3-241-rf-exposure-ble.pdf`                                                  |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 146,101 B (0.14 MiB)                                                                                                                                                     |
+| SHA-256                   | `dc70b64ee5e417341ba2fcec10909facdefd3b235afdde596f0f0dd29f70d6ea`                                                                                                       |
+| FCC ID                    | **`2ASYE-T4-S3-241`**                                                                                                                                                    |
+| Exhibit type              | **RF Exposure Info**                                                                                                                                                     |
+| Exhibit title, as filed   | RF Exposure - BLE                                                                                                                                                        |
+| FCC document id           | 7140044                                                                                                                                                                  |
+| Upstream publication date | 2024-02-27                                                                                                                                                               |
+| Grant date                | 2024-02-27                                                                                                                                                               |
+| Equipment class           | T4-S3-2.41, 2402-2480 MHz, 2412-2462 MHz                                                                                                                                 |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN)                                                                                                                              |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

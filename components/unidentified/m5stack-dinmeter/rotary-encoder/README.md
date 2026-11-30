@@ -13,32 +13,32 @@ and it is the one M5Stack documents least.
 
 ---
 
-## 1. What *is* established
+## 1. What _is_ established
 
 All from the DinMeter schematic (`K134_DIN_Meter_v1.0-schematic.pdf`, parsed marker layer),
 which is shared byte-for-byte by v1.0 and v1.1.
 
-| Property | Value |
-|---|---|
-| Not soldered to the main board | It attaches through a **7-pad connector `J5`** (`PIJ501`…`PIJ505` recovered, pads 6–7 present on the symbol), labelled **`Rotary encode`** on the sheet |
-| Channel A | `IN_A` → Stamp pad 23 → **ESP32-S3 GPIO41**, pulled up by `R2` 10 kΩ to `+3.3V` |
-| Channel B | `IN_B` → Stamp pad 21 → **ESP32-S3 GPIO40**, pulled up by `R3` 10 kΩ to `+3.3V` |
-| Common | `GND` |
-| Push switch | separate contacts labelled `b1`/`b2` on the same connector block, net `BTN` → `WAKE` → Stamp pad 25 → **GPIO42**, pulled up by `R1` 10 kΩ, debounced by `C1` 100 nF |
-| Switch also wakes the board | `BTN` feeds the power-latch wake path through `D4` (B5819WT) |
-| Detent behaviour | **not stated anywhere.** Counts-per-revolution, detents-per-revolution and whether detents align to full quadrature cycles are all unknown |
-| Shaft, knob, torque, life | **not stated** |
-| Colour | orange knob cap (product photography) — whether the cap is part of the encoder or a separate moulding is **not established** |
+| Property                       | Value                                                                                                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Not soldered to the main board | It attaches through a **7-pad connector `J5`** (`PIJ501`…`PIJ505` recovered, pads 6–7 present on the symbol), labelled **`Rotary encode`** on the sheet             |
+| Channel A                      | `IN_A` → Stamp pad 23 → **ESP32-S3 GPIO41**, pulled up by `R2` 10 kΩ to `+3.3V`                                                                                     |
+| Channel B                      | `IN_B` → Stamp pad 21 → **ESP32-S3 GPIO40**, pulled up by `R3` 10 kΩ to `+3.3V`                                                                                     |
+| Common                         | `GND`                                                                                                                                                               |
+| Push switch                    | separate contacts labelled `b1`/`b2` on the same connector block, net `BTN` → `WAKE` → Stamp pad 25 → **GPIO42**, pulled up by `R1` 10 kΩ, debounced by `C1` 100 nF |
+| Switch also wakes the board    | `BTN` feeds the power-latch wake path through `D4` (B5819WT)                                                                                                        |
+| Detent behaviour               | **not stated anywhere.** Counts-per-revolution, detents-per-revolution and whether detents align to full quadrature cycles are all unknown                          |
+| Shaft, knob, torque, life      | **not stated**                                                                                                                                                      |
+| Colour                         | orange knob cap (product photography) — whether the cap is part of the encoder or a separate moulding is **not established**                                        |
 
 ## 2. What the software assumes
 
 Two independent implementations agree that it is a **standard 2-channel quadrature encoder with
 4 counts per detent**:
 
-| Source | Treatment |
-|---|---|
-| `m5stack/M5DinMeter` | A vendored copy of **PJRC's `Encoder` library** (Paul Stoffregen, MIT, v1.2), constructed as `ENCODER(41, 40)` — `src/M5DinMeter.h:8-9,33`. Full x4 decoding, interrupt-driven |
-| `espressif/esp-board-manager` | **PCNT** unit, two channels, each pin edge on one channel and level on the other, `max_glitch_ns: 1000`, limits ±1000, `accum_count: true`. Its comment: *"Both channels are counted so one detent is four counts and the direction is unambiguous."* |
+| Source                        | Treatment                                                                                                                                                                                                                                             |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `m5stack/M5DinMeter`          | A vendored copy of **PJRC's `Encoder` library** (Paul Stoffregen, MIT, v1.2), constructed as `ENCODER(41, 40)` — `src/M5DinMeter.h:8-9,33`. Full x4 decoding, interrupt-driven                                                                        |
+| `espressif/esp-board-manager` | **PCNT** unit, two channels, each pin edge on one channel and level on the other, `max_glitch_ns: 1000`, limits ±1000, `accum_count: true`. Its comment: _"Both channels are counted so one detent is four counts and the direction is unambiguous."_ |
 
 So: x4 decoding, 1 kHz-ish glitch filtering is adequate, and no external debounce hardware
 beyond the 10 kΩ pull-ups is fitted.
@@ -55,6 +55,7 @@ another device; the DinMeter's encoder is **not** asserted to be that part or an
 it. Nothing in the DinMeter's evidence names Alps.
 
 **What would settle it:**
+
 1. A teardown photograph showing the encoder body's manufacturer marking.
 2. An M5Stack BOM or a reply from `support@m5stack.com`.
 3. The `J5` mating connector part, which would at least narrow the encoder module family.
@@ -64,6 +65,7 @@ Until then this record stays `unidentified`.
 ## 4. Artifacts
 
 **None.** Establishing evidence is the device schematic and the extracted layout:
+
 - [`devices/m5stack/dinmeter/artifacts/schematic/K134_DIN_Meter_v1.0-schematic.pdf`](../../../../devices/m5stack/dinmeter/artifacts/schematic/K134_DIN_Meter_v1.0-schematic.pdf)
 - [`devices/m5stack/dinmeter/artifacts/source-snapshots/dinmeter-board_peripherals.yaml`](../../../../devices/m5stack/dinmeter/artifacts/source-snapshots/dinmeter-board_peripherals.yaml)
 
@@ -82,8 +84,8 @@ doubles as the board's wake key. Identical on both revisions.
 
 ## Update — 2026-09-07: `J5` has **five** pins, not seven; topology now established
 
-Appended, not substituted. The table above states *"a **7-pad connector `J5`**
-(`PIJ501`…`PIJ505` recovered, pads 6–7 present on the symbol)"*. **The symbol has five pins.**
+Appended, not substituted. The table above states _"a **7-pad connector `J5`**
+(`PIJ501`…`PIJ505` recovered, pads 6–7 present on the symbol)"_. **The symbol has five pins.**
 Method: [`guides/reverse-engineering/tracing-nets-from-schematic-pdfs.md`](../../../../guides/reverse-engineering/tracing-nets-from-schematic-pdfs.md).
 
 ```
@@ -100,18 +102,18 @@ five pins and no more. The earlier "pads 6–7 present" reading is withdrawn.
 
 The five pins are **named on the symbol**, and the names settle the topology:
 
-| Pin | Symbol name | Net | Termination |
-|---|---|---|---|
-| 1 | `b1` | `BTN` @ 430, 359.2 | push switch, one side |
-| 2 | `b2` | `GND` @ 533, 362.5 | push switch, other side |
-| 3 | **`A`** | `IN_A` @ 457, 419.9 | `R2` 10 kΩ to `+3.3V`, `C2` 100 nF to `GND` |
-| 4 | **`COM`** | `GND` @ 475, 416.7 | — |
-| 5 | **`B`** | `IN_B` @ 486, 419.9 | `R3` 10 kΩ to `+3.3V`, `C3` 100 nF to `GND` |
+| Pin | Symbol name | Net                 | Termination                                 |
+| --- | ----------- | ------------------- | ------------------------------------------- |
+| 1   | `b1`        | `BTN` @ 430, 359.2  | push switch, one side                       |
+| 2   | `b2`        | `GND` @ 533, 362.5  | push switch, other side                     |
+| 3   | **`A`**     | `IN_A` @ 457, 419.9 | `R2` 10 kΩ to `+3.3V`, `C2` 100 nF to `GND` |
+| 4   | **`COM`**   | `GND` @ 475, 416.7  | —                                           |
+| 5   | **`B`**     | `IN_B` @ 486, 419.9 | `R3` 10 kΩ to `+3.3V`, `C3` 100 nF to `GND` |
 
 So it is a **standard 3-terminal incremental quadrature encoder (A / COM / B) with COM
 grounded**, plus an integrated 2-terminal momentary push switch — a single 5-terminal part, not a
-7-pad connector carrying two separate devices. The switch contacts are drawn *inside the same
-symbol*, above the A/COM/B group.
+7-pad connector carrying two separate devices. The switch contacts are drawn _inside the same
+symbol_, above the A/COM/B group.
 
 Everything the existing table says about the GPIO mapping, the pull-ups and the wake path is
 **confirmed unchanged**: `IN_A` → pad 23 → GPIO41, `IN_B` → pad 21 → GPIO40, `BTN` → `WAKE` →

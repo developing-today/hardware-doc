@@ -1,9 +1,7 @@
 {
   "schema_version": "1.0",
   "device": "waveshare/esp32-p4-wifi6-touch-lcd-3.4c",
-  "also_applies_to": [
-    "waveshare/esp32-p4-wifi6-touch-lcd-4c"
-  ],
+  "also_applies_to": ["waveshare/esp32-p4-wifi6-touch-lcd-4c"],
   "generated": "2026-08-24",
   "note": "Both variants share every artifact below; they live once under esp32-p4-wifi6-touch-lcd-xc-shared/. 'XC' is Waveshare's own family wildcard.",
   "artifacts": [
@@ -182,9 +180,7 @@
       "reacquisition_method": "automatic",
       "reacquisition_note": "Live page changes over time; this snapshot is the 2026-08-24 state. Waveshare's MediaWiki API returns a PHP fatal error, so wikitext/oldid pinning is unavailable - see gaps-and-conflicts.md C10.",
       "last_verified": "2026-08-24",
-      "target_hardware": [
-        "esp32-p4-wifi6-touch-lcd-3.4c"
-      ]
+      "target_hardware": ["esp32-p4-wifi6-touch-lcd-3.4c"]
     },
     {
       "id": "wiki-snapshot-4c",
@@ -201,9 +197,7 @@
       "reacquisition_method": "automatic",
       "reacquisition_note": "Important negative evidence: this wiki exists while the matching store URL returns 404.",
       "last_verified": "2026-08-24",
-      "target_hardware": [
-        "esp32-p4-wifi6-touch-lcd-4c"
-      ]
+      "target_hardware": ["esp32-p4-wifi6-touch-lcd-4c"]
     }
   ],
   "failed_acquisitions": [

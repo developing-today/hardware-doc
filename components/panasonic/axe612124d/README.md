@@ -8,45 +8,45 @@
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[DS]** | Panasonic **A4S (0.4 mm pitch)** series datasheet, `ACCTB7E 201602-T`, issued **2016-02-29**; local copy `artifacts/panasonic-a4s-series-connectors-digikey-mirror.pdf` | `not-tested` |
-| **[SCH-V]** | Read off sheet 5 rendered to PNG at 200 dpi | `executed-success` for the reading |
-| **[INF]** | Inference, flagged as such | `inferred` |
+| Marker      | Meaning                                                                                                                                                                 | Status                             |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| **[DS]**    | Panasonic **A4S (0.4 mm pitch)** series datasheet, `ACCTB7E 201602-T`, issued **2016-02-29**; local copy `artifacts/panasonic-a4s-series-connectors-digikey-mirror.pdf` | `not-tested`                       |
+| **[SCH-V]** | Read off sheet 5 rendered to PNG at 200 dpi                                                                                                                             | `executed-success` for the reading |
+| **[INF]**   | Inference, flagged as such                                                                                                                                              | `inferred`                         |
 
 ---
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part | **`AXE612124D`** | **[SCH-V]**; **[DS]** p. 2 |
-| Manufacturer | **Panasonic Industry** | **[DS]** |
-| Series | **A4S**, 0.4 mm pitch narrow-pitch connectors | **[DS]** |
-| Half | **Header** (`AXE6…`) | **[DS]** ordering key |
-| Mating half | **[`AXE512127D`](../axe512127d/README.md)** — Socket | **[DS]** p. 2, 12-pin row |
-| Contacts | **12** | **[DS]**; **[SCH-V]** |
-| Pitch | **0.4 mm** | **[DS]** |
-| Mated height | **0.8 mm** | **[DS]** — the `1` in position 4 of the code |
-| Body | **4.20 × 2.00 mm**, height **0.65 mm** | **[DS]** header dimension table, 12-pin row |
-| Suffix `D` | 4 mm-pitch embossed packaging, 15 000 pcs/reel | **[DS]** |
-| Unit weight | 0.01 g (20-pin reference) | **[DS]** |
+| Property     | Value                                                | Evidence                                     |
+| ------------ | ---------------------------------------------------- | -------------------------------------------- |
+| Part         | **`AXE612124D`**                                     | **[SCH-V]**; **[DS]** p. 2                   |
+| Manufacturer | **Panasonic Industry**                               | **[DS]**                                     |
+| Series       | **A4S**, 0.4 mm pitch narrow-pitch connectors        | **[DS]**                                     |
+| Half         | **Header** (`AXE6…`)                                 | **[DS]** ordering key                        |
+| Mating half  | **[`AXE512127D`](../axe512127d/README.md)** — Socket | **[DS]** p. 2, 12-pin row                    |
+| Contacts     | **12**                                               | **[DS]**; **[SCH-V]**                        |
+| Pitch        | **0.4 mm**                                           | **[DS]**                                     |
+| Mated height | **0.8 mm**                                           | **[DS]** — the `1` in position 4 of the code |
+| Body         | **4.20 × 2.00 mm**, height **0.65 mm**               | **[DS]** header dimension table, 12-pin row  |
+| Suffix `D`   | 4 mm-pitch embossed packaging, 15 000 pcs/reel       | **[DS]**                                     |
+| Unit weight  | 0.01 g (20-pin reference)                            | **[DS]**                                     |
 
 ### 1.1 Header vs socket — what actually differs
 
-| | Socket `AXE512127D` | **Header `AXE612124D`** |
-|---|---|---|
-| Body length `A` (12 pin) | 4.90 mm | **4.20 mm** |
-| Body width | 2.50 mm | **2.00 mm** |
-| Height | 0.77 mm | **0.65 mm** |
-| Terminal coplanarity | 0.08 mm | 0.08 mm |
-| Plating, soldering terminals | Ni base + **Pd + Au flash** | Ni base + **Au** |
-| Contact construction | **bellows contacts**, Ni barriers, contact holding force min. 0.20 N/contact | **posts** |
-| 1.0 mm-height variant | **same socket** serves 0.8 and 1.0 mm | **different header** (`AXE612224D`) |
+|                              | Socket `AXE512127D`                                                          | **Header `AXE612124D`**             |
+| ---------------------------- | ---------------------------------------------------------------------------- | ----------------------------------- |
+| Body length `A` (12 pin)     | 4.90 mm                                                                      | **4.20 mm**                         |
+| Body width                   | 2.50 mm                                                                      | **2.00 mm**                         |
+| Height                       | 0.77 mm                                                                      | **0.65 mm**                         |
+| Terminal coplanarity         | 0.08 mm                                                                      | 0.08 mm                             |
+| Plating, soldering terminals | Ni base + **Pd + Au flash**                                                  | Ni base + **Au**                    |
+| Contact construction         | **bellows contacts**, Ni barriers, contact holding force min. 0.20 N/contact | **posts**                           |
+| 1.0 mm-height variant        | **same socket** serves 0.8 and 1.0 mm                                        | **different header** (`AXE612224D`) |
 
 **[DS]** pp. 3–4. The last row is the useful one: Panasonic keeps one socket
-across both stack heights and changes only the header, *"for the same foot
-pattern"*. Raising or lowering the sub-board on this design therefore means
+across both stack heights and changes only the header, _"for the same foot
+pattern"_. Raising or lowering the sub-board on this design therefore means
 changing **this** part and not `J6`.
 
 The full electrical, mechanical and environmental specification is shared by both
@@ -88,22 +88,22 @@ which is published only as a 4-sheet `PRJ` PDF.
 Identical to the socket's, which is the evidence that the pair mates 1↔1: both
 symbols were rendered at 200 dpi and read independently, and every net matches.
 
-| Pin | Net | On the sub-board |
-|---:|---|---|
-| **1** | `3V3_L0` | always-on rail — feeds `R1` = 10 kΩ, the **power-button pull-up** |
-| **2** | `GND` | tied to end tabs 13/14 |
-| **3** | `3V3_L2` | main system rail; **`C5` = 10 µF/10 V** bulk, and the pull-ups `R2`/`R5` = 10 kΩ for the two user keys |
-| **4** | `PDM_VDD` | microphone rail; `L1` = 2 nH and `C2` = 100 nF/10 V feed `U1` sheet 5 |
-| **5** | `PY_LED_R` | RGB red, ballast **`R8` = 1 kΩ** |
-| **6** | `PWR_BTN` | switch `S1`, clamp `DR1`, debounce `C1` = 100 nF/10 V |
-| **7** | `PYB_LED_G` | RGB green, ballast **`R7` = 820 Ω** |
-| **8** | `G2_KEY1` | switch `S2`, clamp `DR2`, debounce `C3` = 100 nF/10 V |
-| **9** | `PYB_LED_B` | RGB blue, ballast **`R6` = 560 Ω** |
-| **10** | `G3_KEY2` | switch `S3`, clamp `DR3`, debounce `C4` = 100 nF/10 V |
-| **11** | `G46_PDM_DAT` | PDM data, **`R3` = 22 Ω** series |
-| **12** | `G45_PDM_CLK` | PDM clock, **`R4` = 22 Ω** series |
-| 13, 14 | `GND` | **soldering tabs**, tied, one end |
-| 15, 16 | `GND` | soldering tabs, tied, other end |
+|    Pin | Net           | On the sub-board                                                                                       |
+| -----: | ------------- | ------------------------------------------------------------------------------------------------------ |
+|  **1** | `3V3_L0`      | always-on rail — feeds `R1` = 10 kΩ, the **power-button pull-up**                                      |
+|  **2** | `GND`         | tied to end tabs 13/14                                                                                 |
+|  **3** | `3V3_L2`      | main system rail; **`C5` = 10 µF/10 V** bulk, and the pull-ups `R2`/`R5` = 10 kΩ for the two user keys |
+|  **4** | `PDM_VDD`     | microphone rail; `L1` = 2 nH and `C2` = 100 nF/10 V feed `U1` sheet 5                                  |
+|  **5** | `PY_LED_R`    | RGB red, ballast **`R8` = 1 kΩ**                                                                       |
+|  **6** | `PWR_BTN`     | switch `S1`, clamp `DR1`, debounce `C1` = 100 nF/10 V                                                  |
+|  **7** | `PYB_LED_G`   | RGB green, ballast **`R7` = 820 Ω**                                                                    |
+|  **8** | `G2_KEY1`     | switch `S2`, clamp `DR2`, debounce `C3` = 100 nF/10 V                                                  |
+|  **9** | `PYB_LED_B`   | RGB blue, ballast **`R6` = 560 Ω**                                                                     |
+| **10** | `G3_KEY2`     | switch `S3`, clamp `DR3`, debounce `C4` = 100 nF/10 V                                                  |
+| **11** | `G46_PDM_DAT` | PDM data, **`R3` = 22 Ω** series                                                                       |
+| **12** | `G45_PDM_CLK` | PDM clock, **`R4` = 22 Ω** series                                                                      |
+| 13, 14 | `GND`         | **soldering tabs**, tied, one end                                                                      |
+| 15, 16 | `GND`         | soldering tabs, tied, other end                                                                        |
 
 **Two rails cross this connector, and the split is deliberate.** Pin 1 carries
 `3V3_L0` (always on) and pin 3 carries `3V3_L2` (switched off in the deep power
@@ -116,9 +116,9 @@ button as the `L0`/`L1` wake path and the keys only from `L2`. **[SCH-V]** +
 ### 2.2 The `MP` positions
 
 Pins 13–16 are the connector's four **metal soldering terminals**, numbered by
-the library symbol. Panasonic's dimension drawing notes that *"since the
+the library symbol. Panasonic's dimension drawing notes that _"since the
 soldering terminals has a single-piece construction, sections Y and Z are
-electrically connected"*, which is why the schematic ties 13↔14 (with pin 2) and
+electrically connected"_, which is why the schematic ties 13↔14 (with pin 2) and
 15↔16 and takes both to ground. **[DS]** + **[SCH-V]** — full discussion in the
 [socket record §3.2](../axe512127d/README.md#32-pins-1316-are-soldering-tabs-and-the-datasheet-explains-the-tie).
 
@@ -126,11 +126,11 @@ electrically connected"*, which is why the schematic ties 13↔14 (with pin 2) a
 
 ## 3. Substitution
 
-| Change | Part |
-|---|---|
-| **1.0 mm stack** instead of 0.8 mm | **`AXE612224D`** — socket unchanged **[DS]** |
-| 8 mm tape instead of 4 mm | `AXE612124` (drop the `D`), 5000/reel |
-| Different contact count | `AXE6xx124D` for xx ∈ {10, 12, 14, 16, 20, 24, 30, 34, 40, 44, 50, 60, 64} in `D` packaging **[DS]** p. 2 |
+| Change                             | Part                                                                                                      |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **1.0 mm stack** instead of 0.8 mm | **`AXE612224D`** — socket unchanged **[DS]**                                                              |
+| 8 mm tape instead of 4 mm          | `AXE612124` (drop the `D`), 5000/reel                                                                     |
+| Different contact count            | `AXE6xx124D` for xx ∈ {10, 12, 14, 16, 20, 24, 30, 34, 40, 44, 50, 60, 64} in `D` packaging **[DS]** p. 2 |
 
 Outside the series: Hirose **DF40C** (documented
 [here](../../hirose/df40c-30dp-0.4v/README.md)), JAE **WP7B**, Molex
@@ -181,7 +181,7 @@ and belong in
 ## Related pages
 
 - [Panasonic AXE512127D](../axe512127d/README.md) — **the mating socket**, `J6` sheet 4, and the shared specification table
-- [**A4S datasheet revisions across three distributor mirrors**](../a4s-series-datasheet-revisions.md) — *added 2026-09-20.* Why `AXE612124D` appears **only** in the Digi-Key copy, what the `D` suffix means, and why the 0.8 mm mated height is fixed by **this header**, not by the socket
+- [**A4S datasheet revisions across three distributor mirrors**](../a4s-series-datasheet-revisions.md) — _added 2026-09-20._ Why `AXE612124D` appears **only** in the Digi-Key copy, what the `D` suffix means, and why the 0.8 mm mated height is fixed by **this header**, not by the socket
 - [RS-C1415MBAR](../../generic/rs-c1415mbar-rgb-led/README.md) · [LMD4737T261-AC02](../../generic/lmd4737t261-ac02-pdm-microphone/README.md) — the sub-board's active parts
 - [ESD5311](../../generic/esd5311/README.md) — `DR1`–`DR3` on the same sub-board
 - [Hirose DF40C-30DP-0.4V(51)](../../hirose/df40c-30dp-0.4v/README.md) — comparable 0.4 mm board-to-board
@@ -189,24 +189,23 @@ and belong in
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|
-| D1 | Narrow pitch connectors **A4S (0.4 mm pitch)** | Panasonic (via Digi-Key mirror) | primary, via distributor mirror | <https://media.digikey.com/pdf/Data%20Sheets/Panasonic%20Electric%20Works%20PDFs/A4S_Series.pdf> | 2026-09-01 | **`ACCTB7E 201602-T`**, issued **2016-02-29**, 11 pp, 399 357 B, AES-encrypted | the socket/header pairing on the 12-pin row, header dimensions, the shared specification, the soldering-terminal note | `artifacts/panasonic-a4s-series-connectors-digikey-mirror.pdf` |
-| S1 | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack | primary | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | V0.6.2, 6 sheets | `J1` sheet 5 = `AXE612124D`, the §2.1 pinout, the two-rail split | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
+| ID  | Title                                          | Publisher                       | Class                           | URL                                                                                              | Retrieved  | Version                                                                        | Establishes                                                                                                           | Local path                                                                                 |
+| --- | ---------------------------------------------- | ------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| D1  | Narrow pitch connectors **A4S (0.4 mm pitch)** | Panasonic (via Digi-Key mirror) | primary, via distributor mirror | <https://media.digikey.com/pdf/Data%20Sheets/Panasonic%20Electric%20Works%20PDFs/A4S_Series.pdf> | 2026-09-01 | **`ACCTB7E 201602-T`**, issued **2016-02-29**, 11 pp, 399 357 B, AES-encrypted | the socket/header pairing on the 12-pin row, header dimensions, the shared specification, the soldering-terminal note | `artifacts/panasonic-a4s-series-connectors-digikey-mirror.pdf`                             |
+| S1  | `PaperMono_SCH_V0.6.2_20260522.pdf`            | M5Stack                         | primary                         | <https://docs.m5stack.com/en/core/PaperMono>                                                     | 2026-09-01 | V0.6.2, 6 sheets                                                               | `J1` sheet 5 = `AXE612124D`, the §2.1 pinout, the two-rail split                                                      | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
 
 **Local artifacts**
 
-| File | Bytes | SHA-256 | Pages |
-|---|---:|---|---:|
-| `artifacts/panasonic-a4s-series-connectors-digikey-mirror.pdf` | 399 357 | `292023186ef0758f1862f8aa2a5f545dc1c14659f4ba84f14f7183f6385503b4` | 11 |
+| File                                                           |   Bytes | SHA-256                                                            | Pages |
+| -------------------------------------------------------------- | ------: | ------------------------------------------------------------------ | ----: |
+| `artifacts/panasonic-a4s-series-connectors-digikey-mirror.pdf` | 399 357 | `292023186ef0758f1862f8aa2a5f545dc1c14659f4ba84f14f7183f6385503b4` |    11 |
 
 > ⚠ **Two older revisions of this same bundle are retained under the socket's record**, at
 > [`../axe512127d/artifacts/`](../axe512127d/artifacts/) — `ACCTB7E 201310-T` (Future mirror)
 > and `ACCTB7E 201303-T` (Mouser mirror). **Neither documents the `D` package suffix**, so
 > `AXE612124D` is absent from both; they print the header as `AXE612124`. They are kept once,
 > under the socket, rather than copied here. Comparison and ordering-key decode:
-> [**`../a4s-series-datasheet-revisions.md`**](../a4s-series-datasheet-revisions.md)
-> *(added 2026-09-20).*
+> [**`../a4s-series-datasheet-revisions.md`**](../a4s-series-datasheet-revisions.md) > _(added 2026-09-20)._
 
 **Method note.** One document covers both halves of the pair. It is held under
 **both** records deliberately, byte-identical and with the same SHA-256, because

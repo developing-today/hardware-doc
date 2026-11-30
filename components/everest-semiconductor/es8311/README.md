@@ -35,8 +35,8 @@ state.
 
 ## Artifacts
 
-| File | Bytes | SHA-256 | Source | Retrieved | Version |
-|---|---|---|---|---|---|
+| File                                                                                                 | Bytes   | SHA-256                                                            | Source                                                  | Retrieved  | Version   |
+| ---------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------ | ------------------------------------------------------- | ---------- | --------- |
 | [`artifacts/es8311-datasheet-waveshare-mirror.pdf`](artifacts/es8311-datasheet-waveshare-mirror.pdf) | 729 315 | `be42a2cb09093378feaccf55c227be579edc5a17786a11cc34254ea91264538a` | `https://files.waveshare.com/wiki/common/ES8311.DS.pdf` | 2026-09-01 | `unknown` |
 
 **This is Waveshare's mirror, not Everest's own copy.** Named accordingly, per the
@@ -56,15 +56,15 @@ Designator `U8`. The board's only audio codec, providing both the microphone cap
 path and the playback path that feeds the
 [NS4150B](../../nsiway/ns4150b/README.md) amplifier and the MX1.25 speaker header.
 
-| Connection | Pin | Note |
-|---|---|---|
-| I²S `MCLK` | GPIO13 | |
-| I²S `SCLK` | GPIO14 | |
-| I²S `LRCK` | GPIO47 | |
-| I²S `DSOUT` | GPIO21 | codec → host (capture) |
-| I²S `DSDIN` | GPIO48 | host → codec (playback) |
-| I²C `SDA` / `SCL` | GPIO41 / GPIO42 | **shared** with the PMIC, RTC and IMU |
-| Amplifier gate | GPIO39 (`AudioCTR_PIN`) | **also carries `AXIS_INT1` in the schematic table — [unresolved](../../../devices/waveshare/esp32-s3-epaper-3.97/gaps-and-conflicts.md#c-ws9--gpio39-carries-two-functions)** |
+| Connection        | Pin                     | Note                                                                                                                                                                          |
+| ----------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| I²S `MCLK`        | GPIO13                  |                                                                                                                                                                               |
+| I²S `SCLK`        | GPIO14                  |                                                                                                                                                                               |
+| I²S `LRCK`        | GPIO47                  |                                                                                                                                                                               |
+| I²S `DSOUT`       | GPIO21                  | codec → host (capture)                                                                                                                                                        |
+| I²S `DSDIN`       | GPIO48                  | host → codec (playback)                                                                                                                                                       |
+| I²C `SDA` / `SCL` | GPIO41 / GPIO42         | **shared** with the PMIC, RTC and IMU                                                                                                                                         |
+| Amplifier gate    | GPIO39 (`AudioCTR_PIN`) | **also carries `AXIS_INT1` in the schematic table — [unresolved](../../../devices/waveshare/esp32-s3-epaper-3.97/gaps-and-conflicts.md#c-ws9--gpio39-carries-two-functions)** |
 
 Microphone nets `MIC_P` / `MIC_N` reach the codec differentially. This is the
 hardware behind the board's marketed "AI voice interaction" — the cloud side of which
@@ -98,7 +98,7 @@ jack. Nothing on this board makes a sound without it.
 
 Analysis: [`devices/m5stack/cardputer-adv/features/audio.md` §6](../../../devices/m5stack/cardputer-adv/features/audio.md).
 
-*Added 2026-09-07 from `archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md` §3.1.*
+_Added 2026-09-07 from `archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md` §3.1._
 
 ## See also
 

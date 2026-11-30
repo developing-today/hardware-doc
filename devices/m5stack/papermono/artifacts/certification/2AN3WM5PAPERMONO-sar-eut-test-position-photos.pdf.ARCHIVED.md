@@ -3,7 +3,7 @@
 > This file was **moved out of the repository**, not deleted.
 > Archived **2026-09-20** when the `2AN3WM5PAPERMONO` filing was filed out of scratch.
 
-**Reason:** bulk FCC exhibit — Appendix B of the SAR report — the six body positions (front/back/left/right/top/bottom) photographed against the flat phantom, 4 pp. What the positions *were* is recorded in [`certification.md`](../../certification.md).
+**Reason:** bulk FCC exhibit — Appendix B of the SAR report — the six body positions (front/back/left/right/top/bottom) photographed against the flat phantom, 4 pp. What the positions _were_ is recorded in [`certification.md`](../../certification.md).
 
 This directory follows the repository's established FCC split (see the sibling
 `devices/m5stack/dinmeter` and `devices/m5stack/cardputer-adv` records):
@@ -13,27 +13,27 @@ annexes, users manuals and external-photo sets are archived.
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/papermono/artifacts/certification/2AN3WM5PAPERMONO-sar-eut-test-position-photos.pdf` |
-| Archived to | `archive/devices/m5stack/papermono/artifacts/certification/2AN3WM5PAPERMONO-sar-eut-test-position-photos.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 1,248,669 B (1.19 MiB) |
-| SHA-256 | `64946c850663c08ac95a3c1de2832673abad719f5218cf426096ac6288f11d17` |
-| FCC ID | **`2AN3WM5PAPERMONO`** |
-| Exhibit type | **RF Exposure Info** |
-| Exhibit title, as filed | SAR EUT Test Position Photos |
-| FCC document id | 9552979 |
-| Upstream publication date | 2026-08-12 |
-| Grant date | 2026-08-12 |
-| Equipment class | Digital Transmission System (2402–2480 / 2412–2462 / 2422–2452 / 903–914.9 MHz) + Part 15 Low Power Communication Device Transmitter (13.56 MHz) |
-| Applicant | M5Stack Technology Co.,Ltd |
-| Test firm | Shenzhen Accurate Technology Co., Ltd. (A2LA cert. 4297.01) |
-| TCB | Bay Area Compliance Laboratories Corp., Sunnyvale CA |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/papermono/artifacts/certification/2AN3WM5PAPERMONO-sar-eut-test-position-photos.pdf`                                                                    |
+| Archived to               | `archive/devices/m5stack/papermono/artifacts/certification/2AN3WM5PAPERMONO-sar-eut-test-position-photos.pdf`                                                            |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 1,248,669 B (1.19 MiB)                                                                                                                                                   |
+| SHA-256                   | `64946c850663c08ac95a3c1de2832673abad719f5218cf426096ac6288f11d17`                                                                                                       |
+| FCC ID                    | **`2AN3WM5PAPERMONO`**                                                                                                                                                   |
+| Exhibit type              | **RF Exposure Info**                                                                                                                                                     |
+| Exhibit title, as filed   | SAR EUT Test Position Photos                                                                                                                                             |
+| FCC document id           | 9552979                                                                                                                                                                  |
+| Upstream publication date | 2026-08-12                                                                                                                                                               |
+| Grant date                | 2026-08-12                                                                                                                                                               |
+| Equipment class           | Digital Transmission System (2402–2480 / 2412–2462 / 2422–2452 / 903–914.9 MHz) + Part 15 Low Power Communication Device Transmitter (13.56 MHz)                         |
+| Applicant                 | M5Stack Technology Co.,Ltd                                                                                                                                               |
+| Test firm                 | Shenzhen Accurate Technology Co., Ltd. (A2LA cert. 4297.01)                                                                                                              |
+| TCB                       | Bay Area Compliance Laboratories Corp., Sunnyvale CA                                                                                                                     |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

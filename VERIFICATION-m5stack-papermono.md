@@ -12,18 +12,18 @@ nothing was measured. Every behavioural claim in the record is `inferred`,
 
 ## Result
 
-| Check | Result |
-|---|---|
-| Authored Markdown | 60+ files, ~25,000 lines |
-| Artifacts retained | 23 files, 55,405,315 bytes |
-| Broken relative links in authored records | **0** |
-| PDF/binary magic validation | **23/23 pass** (`%PDF-` / `0xE9`) |
-| SHA-256 computed for retained artifacts | **23/23** |
-| Acquisition manifest entries | 24 |
-| `fetch.py --verify-only` | **pass**, 14 cached, 0 failed, exit 0 |
-| Duplicate content among new artifacts | **none** |
-| `tools/audit_archive.py` — losable artifacts | **0** |
-| Filenames portable ASCII | yes |
+| Check                                              | Result                                          |
+| -------------------------------------------------- | ----------------------------------------------- |
+| Authored Markdown                                  | 60+ files, ~25,000 lines                        |
+| Artifacts retained                                 | 23 files, 55,405,315 bytes                      |
+| Broken relative links in authored records          | **0**                                           |
+| PDF/binary magic validation                        | **23/23 pass** (`%PDF-` / `0xE9`)               |
+| SHA-256 computed for retained artifacts            | **23/23**                                       |
+| Acquisition manifest entries                       | 24                                              |
+| `fetch.py --verify-only`                           | **pass**, 14 cached, 0 failed, exit 0           |
+| Duplicate content among new artifacts              | **none**                                        |
+| `tools/audit_archive.py` — losable artifacts       | **0**                                           |
+| Filenames portable ASCII                           | yes                                             |
 | Failed downloads saved under misleading extensions | **none** — `fetch.py` refuses this structurally |
 
 Bundled upstream Markdown was **excluded** from link checking, as the method
@@ -128,19 +128,18 @@ copy and duplicates. The product was eleven days old, out of stock since launch
 day, and had attracted zero written independent reviews — so the ceiling here is
 set by the world, not by the search.
 
-
 ## Second review pass — 2026-09-01
 
 A review pass after the initial write-up found and fixed **four factual errors in
 documents written during the first pass**, all discovered by reading the
 schematic more carefully rather than by new retrieval:
 
-| Was | Is | Where it was wrong |
-|---|---|---|
-| Battery "NTC-sensed" at `J2` | `J2` is 2-contact, power only. The `100K-RNTC` is **`R15` on the mainboard** at the IP2315's `NTC` pin | `README.md`, `pinouts-and-buses.md`, `power-architecture.md` |
-| One CC pulldown (`R14`) | **Two** — `R4` on CC1 *and* `R14` on CC2 | `power-architecture.md` |
-| USB-C receptacle is `U1` sheet 2 | Its designator is the bare string **`USB`** | `pinouts-and-buses.md` |
-| `J6` has 16 pins | **12 contacts + 4 tabs** | `pinouts-and-buses.md` |
+| Was                              | Is                                                                                                     | Where it was wrong                                           |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Battery "NTC-sensed" at `J2`     | `J2` is 2-contact, power only. The `100K-RNTC` is **`R15` on the mainboard** at the IP2315's `NTC` pin | `README.md`, `pinouts-and-buses.md`, `power-architecture.md` |
+| One CC pulldown (`R14`)          | **Two** — `R4` on CC1 _and_ `R14` on CC2                                                               | `power-architecture.md`                                      |
+| USB-C receptacle is `U1` sheet 2 | Its designator is the bare string **`USB`**                                                            | `pinouts-and-buses.md`                                       |
+| `J6` has 16 pins                 | **12 contacts + 4 tabs**                                                                               | `pinouts-and-buses.md`                                       |
 
 Two open questions closed: the IP2315 charge-programming resistor is **`R17` =
 15 kΩ**, and the reported missing `N1` designator was a **parser artifact** —
@@ -157,10 +156,10 @@ the primary artifact. The automated schematic extraction is a reading aid; where
 this record's claims rest on it alone they are marked `inferred`, and that
 marking should be taken seriously.
 
-
 ## Third review pass — 2026-09-01/02
 
 ### Closed
+
 - **C24 (Waveshare recommendation unbacked)** — closed by writing
   [`devices/waveshare/esp32-s3-epaper-3.97`](devices/waveshare/esp32-s3-epaper-3.97/README.md),
   the knowledge base's first Waveshare **e-paper** board. Same SoC, same 8 MB/16 MB
@@ -175,6 +174,7 @@ marking should be taken seriously.
   reserved, must not be copied).
 
 ### Added
+
 - **Device-independent guides** at [`guides/nfc`](guides/nfc/README.md) and
   [`guides/lora`](guides/lora/README.md), filling the layer the method calls for
   between component records and device feature guides. Both bidirectionally
@@ -188,6 +188,7 @@ marking should be taken seriously.
   **nobody has reported running it**).
 
 ### New vendor trap recorded
+
 Waveshare's **MediaWiki `api.php` and `index.php` return a PHP fatal parse error
 with HTTP 200**. This breaks the `action=parse&prop=wikitext` route that this
 knowledge base's own Waveshare vendor guide recommends, and it fails in the worst
@@ -196,6 +197,7 @@ storefront search is the working enumeration route. Dated and recorded in
 [`vendors/waveshare`](vendors/waveshare/README.md).
 
 ### Ledger state
+
 15 resolved (R), 25 open conflicts (C), 10 gaps (G). Record: 41 markdown files,
 11,620 lines. `acquisition/fetch.py --verify-only` passes, 0 failed.
 Link check: 457 authored markdown files, **0 broken links** — the six remaining
@@ -203,6 +205,7 @@ repository-wide are all inside vendored upstream trees and are excluded by the
 method.
 
 ### Still open, and honestly so
+
 - **No hardware.** Nothing in this record has been built, flashed or measured.
 - **NFC and LoRa each rest on a single artifact** — the vendor's own demo. No
   independent implementation of either exists for this board, so an error there
@@ -217,11 +220,11 @@ method.
 
 ### Carried-over technical followups, all three closed
 
-| Followup | Outcome |
-|---|---|
-| **SX1262 G4** — are RadioLib's SX126x §15 errata workarounds applied at the *pinned* 7.2.1, not just master? | **Resolved: all four are.** `rxGain`/sensitivity ×4, `fixPaClamping` ×1 (+×3 in `SX1262.cpp`, **×0 in `SX1261.cpp`**, matching the datasheet's "SX1262 only" note), `fixImplicitTimeout` ×3, `fixInvertedIQ` ×2. Read from tag `7.2.1`, tag object `b91c6af1…` |
-| **RadioLib licence** — "LGPL-3.0 upstream" vs MIT | **Resolved: MIT**, and has been since 2018. `license.txt` (1,068 B) and `library.json` both say MIT at 7.2.1. The LGPL claim is withdrawn |
-| **ST25R3916 matching network** | **Recorded as an open observation.** The inferred `L1/L2`+`C6/C8` pairing gives a ≈11.7 MHz corner — *below* the 13.56 MHz carrier, the wrong side for an EMC low-pass. Pairing with the 220 pF group gives ≈20.6 MHz, which is conventional. Most likely the inference is wrong, not the board |
+| Followup                                                                                                     | Outcome                                                                                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **SX1262 G4** — are RadioLib's SX126x §15 errata workarounds applied at the _pinned_ 7.2.1, not just master? | **Resolved: all four are.** `rxGain`/sensitivity ×4, `fixPaClamping` ×1 (+×3 in `SX1262.cpp`, **×0 in `SX1261.cpp`**, matching the datasheet's "SX1262 only" note), `fixImplicitTimeout` ×3, `fixInvertedIQ` ×2. Read from tag `7.2.1`, tag object `b91c6af1…`                                  |
+| **RadioLib licence** — "LGPL-3.0 upstream" vs MIT                                                            | **Resolved: MIT**, and has been since 2018. `license.txt` (1,068 B) and `library.json` both say MIT at 7.2.1. The LGPL claim is withdrawn                                                                                                                                                       |
+| **ST25R3916 matching network**                                                                               | **Recorded as an open observation.** The inferred `L1/L2`+`C6/C8` pairing gives a ≈11.7 MHz corner — _below_ the 13.56 MHz carrier, the wrong side for an EMC low-pass. Pairing with the 220 pF group gives ≈20.6 MHz, which is conventional. Most likely the inference is wrong, not the board |
 
 The RadioLib licence case is a lesson worth keeping: it survived two passes
 because a probe for a file named `LICENSE` returned 404 — the file is
@@ -259,5 +262,6 @@ from `open-x4-epaper/community-sdk` with SSD1677/UC8253 LUTs credited to
 CidVonHighwind.
 
 ### State
+
 Link check across my scope: **57 files, 0 broken.** `fetch.py --verify-only`
 passes. Conflict ledger: C23 closed this session alongside the three above.

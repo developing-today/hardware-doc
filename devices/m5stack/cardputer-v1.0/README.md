@@ -16,32 +16,32 @@ shared subsystems is at [`../cardputer-adv/`](../cardputer-adv/README.md).
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Name | Cardputer |
-| SKU | `K132` |
-| Product id | `481`; Stamp module `522` |
-| Core module | **StampS3** (`Sch_M5StampS3_v0.2.pdf`, 348 884 B, `6d92e1ae…`) |
-| SoC | ESP32-S3FN8, 8 MB flash, **no PSRAM** |
-| Display | ST7789V2 1.14″ 240 × 135 |
-| Keyboard | 56 keys via **74HC138** |
-| Audio | NS4168 amp + **SPM1423** PDM mic, no jack |
-| Battery | 120 mAh internal + 1400 mAh base |
-| Size / weight | 84.0 × 54.0 × 19.7 mm, **92.3 g** — the heaviest of the three |
-| Sleep / operating current | 0.26 µA; IR mode 255.6 mA, key mode 165.7 mA |
-| Includes | 1 × Cardputer, 1 × **2.0 mm** hex key |
+| Field                     | Value                                                          |
+| ------------------------- | -------------------------------------------------------------- |
+| Name                      | Cardputer                                                      |
+| SKU                       | `K132`                                                         |
+| Product id                | `481`; Stamp module `522`                                      |
+| Core module               | **StampS3** (`Sch_M5StampS3_v0.2.pdf`, 348 884 B, `6d92e1ae…`) |
+| SoC                       | ESP32-S3FN8, 8 MB flash, **no PSRAM**                          |
+| Display                   | ST7789V2 1.14″ 240 × 135                                       |
+| Keyboard                  | 56 keys via **74HC138**                                        |
+| Audio                     | NS4168 amp + **SPM1423** PDM mic, no jack                      |
+| Battery                   | 120 mAh internal + 1400 mAh base                               |
+| Size / weight             | 84.0 × 54.0 × 19.7 mm, **92.3 g** — the heaviest of the three  |
+| Sleep / operating current | 0.26 µA; IR mode 255.6 mA, key mode 165.7 mA                   |
+| Includes                  | 1 × Cardputer, 1 × **2.0 mm** hex key                          |
 
 ## The only real difference: the Stamp module
 
-| | **StampS3 v0.2** (this board) | Stamp-S3A v0.3.3 (v1.1, ADV) |
-|---|---|---|
-| 3.3 V rail | `M2` = **Murata `MUN3CAD01-SC`**, a `µPOL` 1 A point-of-load **power module** (converter + inductor + caps in one 2.9 × 2.3 × 1.05 mm package), 2.7–5.5 V in, output set by R16 100 k / R17 22.1 k. Identified by a concurrent session from a retrieved datasheet — this pass had flagged the string as suspect because there is **no page render for product id 522** to check it against. | **JoulWatt `JW5712`** buck |
-| Load switch | **SGM2578** (U2) | AW35122FDR (U2) |
-| **WS2812 supply** | **`VDD_3V3` — always on** | `BL_3V3` — switched with the backlight |
-| Boot button | `SMT_SW_1TS026A`, body 2.6 × 1.6 × 0.55 mm | same part, body 4.0 × 3.0 × 2.0 mm |
-| Crystal load caps | 12 pF / 10 pF | 12 pF / 12 pF |
-| Solder jumper `JP4` at the WS2812 | **present** | removed |
-| Antenna | "standard" | "optimized" |
+|                                   | **StampS3 v0.2** (this board)                                                                                                                                                                                                                                                                                                                                                               | Stamp-S3A v0.3.3 (v1.1, ADV)           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| 3.3 V rail                        | `M2` = **Murata `MUN3CAD01-SC`**, a `µPOL` 1 A point-of-load **power module** (converter + inductor + caps in one 2.9 × 2.3 × 1.05 mm package), 2.7–5.5 V in, output set by R16 100 k / R17 22.1 k. Identified by a concurrent session from a retrieved datasheet — this pass had flagged the string as suspect because there is **no page render for product id 522** to check it against. | **JoulWatt `JW5712`** buck             |
+| Load switch                       | **SGM2578** (U2)                                                                                                                                                                                                                                                                                                                                                                            | AW35122FDR (U2)                        |
+| **WS2812 supply**                 | **`VDD_3V3` — always on**                                                                                                                                                                                                                                                                                                                                                                   | `BL_3V3` — switched with the backlight |
+| Boot button                       | `SMT_SW_1TS026A`, body 2.6 × 1.6 × 0.55 mm                                                                                                                                                                                                                                                                                                                                                  | same part, body 4.0 × 3.0 × 2.0 mm     |
+| Crystal load caps                 | 12 pF / 10 pF                                                                                                                                                                                                                                                                                                                                                                               | 12 pF / 12 pF                          |
+| Solder jumper `JP4` at the WS2812 | **present**                                                                                                                                                                                                                                                                                                                                                                                 | removed                                |
+| Antenna                           | "standard"                                                                                                                                                                                                                                                                                                                                                                                  | "optimized"                            |
 
 **The v1.0 is the only Cardputer whose RGB LED works at any backlight level**, because its
 WS2812 is not on the switched rail. That is a genuine advantage over both later boards, and it
@@ -79,10 +79,10 @@ The mainboard schematic is **byte-identical to the v1.1's** (`6016c1fe…`), so 
 applies to this board unchanged. Both datasheets M5Stack links for the audio chain are now held
 and mined:
 
-| Part | Designator | Record | Artifact |
-|---|---|---|---|
-| **SPM1423HM4H-B** PDM mic | **`U5`** ⚠ *not `M1`* — `M1` is the **Stamp module footprint** | [`knowles/spm1423hm4h-b`](../../../components/knowles/spm1423hm4h-b/README.md) | [`…/artifacts/spm1423hm4h-b-datasheet-rev-a-m5stack-mirror.pdf`](../../../components/knowles/spm1423hm4h-b/artifacts/spm1423hm4h-b-datasheet-rev-a-m5stack-mirror.pdf) — 1 272 831 B, `85ecd7d7…` |
-| **NS4168** I²S class-D amp | **`U6`** | [`nsiway/ns4168`](../../../components/nsiway/ns4168/README.md) | [`…/artifacts/ns4168-user-manual-v0.9-cn-m5stack-mirror.pdf`](../../../components/nsiway/ns4168/artifacts/ns4168-user-manual-v0.9-cn-m5stack-mirror.pdf) — 829 468 B, `479e75a1…` |
+| Part                       | Designator                                                      | Record                                                                         | Artifact                                                                                                                                                                                          |
+| -------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **SPM1423HM4H-B** PDM mic  | **`U5`** ⚠ _not `M1`_ — `M1` is the **Stamp module footprint** | [`knowles/spm1423hm4h-b`](../../../components/knowles/spm1423hm4h-b/README.md) | [`…/artifacts/spm1423hm4h-b-datasheet-rev-a-m5stack-mirror.pdf`](../../../components/knowles/spm1423hm4h-b/artifacts/spm1423hm4h-b-datasheet-rev-a-m5stack-mirror.pdf) — 1 272 831 B, `85ecd7d7…` |
+| **NS4168** I²S class-D amp | **`U6`**                                                        | [`nsiway/ns4168`](../../../components/nsiway/ns4168/README.md)                 | [`…/artifacts/ns4168-user-manual-v0.9-cn-m5stack-mirror.pdf`](../../../components/nsiway/ns4168/artifacts/ns4168-user-manual-v0.9-cn-m5stack-mirror.pdf) — 829 468 B, `479e75a1…`                 |
 
 Board-specific findings, read from a 400 dpi render of `Sch_M5Cardputer.pdf`:
 

@@ -29,14 +29,14 @@ defines it).
 
 ## Display — 800×480
 
-| Signal | GPIO | Notes |
-|--------|------|-------|
-| SCLK   | 12   | |
-| MOSI   | 11   | write-only, no MISO |
-| CS     | 13   | |
+| Signal | GPIO | Notes                      |
+| ------ | ---- | -------------------------- |
+| SCLK   | 12   |                            |
+| MOSI   | 11   | write-only, no MISO        |
+| CS     | 13   |                            |
 | DC     | 14   | command = LOW, data = HIGH |
-| RST    | 10   | active-low reset pulse |
-| BUSY   | 18   | input, active-high |
+| RST    | 10   | active-low reset pulse     |
+| BUSY   | 18   | input, active-high         |
 
 `GPIO1` is the master peripheral/panel power rail, driven HIGH at boot. `GPIO6` is
 **not** a display pin — it is the SD card's power enable (see Storage). No custom

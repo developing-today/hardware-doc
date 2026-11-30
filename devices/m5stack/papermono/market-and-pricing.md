@@ -36,14 +36,14 @@
 ## 1. Launch pricing versus current pricing
 
 The method requires these to be recorded separately. For an eleven-day-old product they are the
-same numbers, and the honest statement is *why*:
+same numbers, and the honest statement is _why_:
 
-| | Launch (2026-08-21) | Current (2026-09-01) |
-|---|---|---|
-| PaperMono `C153`, M5Stack store | **USD 65.00** | **USD 65.00** |
-| PaperMono-Lite `C153-LITE`, M5Stack store | **USD 55.00** | **USD 55.00** |
-| Evidence | Shopify `published_at` 2026-08-21T12:00:10+08:00 with the price field as read on 2026-09-01 | Shopify `price` field, read 2026-09-01 |
-| Confidence | **Inferred, not observed.** Shopify exposes no price history | **Observed** |
+|                                           | Launch (2026-08-21)                                                                         | Current (2026-09-01)                   |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------- |
+| PaperMono `C153`, M5Stack store           | **USD 65.00**                                                                               | **USD 65.00**                          |
+| PaperMono-Lite `C153-LITE`, M5Stack store | **USD 55.00**                                                                               | **USD 55.00**                          |
+| Evidence                                  | Shopify `published_at` 2026-08-21T12:00:10+08:00 with the price field as read on 2026-09-01 | Shopify `price` field, read 2026-09-01 |
+| Confidence                                | **Inferred, not observed.** Shopify exposes no price history                                | **Observed**                           |
 
 **The launch row is an inference and must be read as one.** Shopify's product JSON gives the
 current price and the publication timestamp, not a price history. The product has been out of
@@ -58,21 +58,21 @@ has never been in a state where a street price could form.
 
 ## 2. Current observations — PaperMono (C153)
 
-| Field | Observation 1 | Observation 2 | Observation 3 | Observation 4 |
-|---|---|---|---|---|
-| **Date** | 2026-09-01 | 2026-09-01 | 2026-09-01 | 2026-09-01 |
-| **Seller** | **M5Stack official store** | **The Pi Hut** | **OpenELAB (.io)** | **OpenELAB (.de)** |
-| **Region** | Global — a single Shopify market (`market_setup_type: single_market`) | UK | International / EU | Germany |
-| **Condition** | new | new | new | new |
-| **Configuration** | **Bare unit.** The vendor "Includes" list is literally `1 x PaperMono` — no bundle, no accessories | Bare unit, SKU `C153` | Bare unit, SKU `M5-C153`, barcode `17841945721489` | Same SKU |
-| **Genuine / clone** | **genuine — manufacturer direct** | genuine — listed M5Stack reseller | genuine — listed reseller | genuine — listed reseller |
-| **Item price** | **65.00** | **62.40** | **79.95** | **79.95** |
-| **Currency** | **USD** (confirmed: `Shopify.currency.active = "USD"`) | **GBP** | **EUR** (`Shopify.currency.active = "EUR"`) | **EUR** |
-| **Tax treatment** | **not stated pre-checkout** | page markup says **`incl. VAT`** for domestic, with an `excl. VAT` toggle for international | not stated | not stated |
-| **Shipping** | not shown pre-checkout | not shown | not shown | not shown |
-| **Stock evidence** | **Out of stock.** `product.available = false`; variant `50199717249281`, `inventory_policy = "deny"`, **`inventory_quantity = -129`** | **Out of stock.** JSON-LD `availability: http://schema.org/OutOfStock`; page carries "Sold out" / "Pre-order" / "Coming soon" | **`available = true`, but the title itself is suffixed "(Pre-sale)"** — a pre-order, not stock on hand | Same, suffixed **"(Vorverkauf)"** |
-| **Listing created** | `2026-08-18T14:29:31+08:00` | `2026-08-21T11:15:48+01:00` | `2026-08-21T06:12:30+02:00` | `2026-08-21T06:13:28+02:00` |
-| **Source** | S48 | S53 | S54 | S55 |
+| Field               | Observation 1                                                                                                                         | Observation 2                                                                                                                 | Observation 3                                                                                          | Observation 4                     |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------- |
+| **Date**            | 2026-09-01                                                                                                                            | 2026-09-01                                                                                                                    | 2026-09-01                                                                                             | 2026-09-01                        |
+| **Seller**          | **M5Stack official store**                                                                                                            | **The Pi Hut**                                                                                                                | **OpenELAB (.io)**                                                                                     | **OpenELAB (.de)**                |
+| **Region**          | Global — a single Shopify market (`market_setup_type: single_market`)                                                                 | UK                                                                                                                            | International / EU                                                                                     | Germany                           |
+| **Condition**       | new                                                                                                                                   | new                                                                                                                           | new                                                                                                    | new                               |
+| **Configuration**   | **Bare unit.** The vendor "Includes" list is literally `1 x PaperMono` — no bundle, no accessories                                    | Bare unit, SKU `C153`                                                                                                         | Bare unit, SKU `M5-C153`, barcode `17841945721489`                                                     | Same SKU                          |
+| **Genuine / clone** | **genuine — manufacturer direct**                                                                                                     | genuine — listed M5Stack reseller                                                                                             | genuine — listed reseller                                                                              | genuine — listed reseller         |
+| **Item price**      | **65.00**                                                                                                                             | **62.40**                                                                                                                     | **79.95**                                                                                              | **79.95**                         |
+| **Currency**        | **USD** (confirmed: `Shopify.currency.active = "USD"`)                                                                                | **GBP**                                                                                                                       | **EUR** (`Shopify.currency.active = "EUR"`)                                                            | **EUR**                           |
+| **Tax treatment**   | **not stated pre-checkout**                                                                                                           | page markup says **`incl. VAT`** for domestic, with an `excl. VAT` toggle for international                                   | not stated                                                                                             | not stated                        |
+| **Shipping**        | not shown pre-checkout                                                                                                                | not shown                                                                                                                     | not shown                                                                                              | not shown                         |
+| **Stock evidence**  | **Out of stock.** `product.available = false`; variant `50199717249281`, `inventory_policy = "deny"`, **`inventory_quantity = -129`** | **Out of stock.** JSON-LD `availability: http://schema.org/OutOfStock`; page carries "Sold out" / "Pre-order" / "Coming soon" | **`available = true`, but the title itself is suffixed "(Pre-sale)"** — a pre-order, not stock on hand | Same, suffixed **"(Vorverkauf)"** |
+| **Listing created** | `2026-08-18T14:29:31+08:00`                                                                                                           | `2026-08-21T11:15:48+01:00`                                                                                                   | `2026-08-21T06:12:30+02:00`                                                                            | `2026-08-21T06:13:28+02:00`       |
+| **Source**          | S48                                                                                                                                   | S53                                                                                                                           | S54                                                                                                    | S55                               |
 
 ### What these four rows actually mean
 
@@ -83,7 +83,7 @@ announced price**, which is a different commercial object from stock on a shelf,
 recorded as such.
 
 **The Pi Hut's number is the only one whose tax treatment is stated**, and it is stated as
-*inclusive*. So GBP 62.40 and USD 65.00 are not the same kind of number even before exchange
+_inclusive_. So GBP 62.40 and USD 65.00 are not the same kind of number even before exchange
 rates enter the picture: one contains UK VAT and one does not contain any sales tax at all.
 
 **The EUR 79.95 rows carry a reseller markup of unknown composition.** Whether the gap over the
@@ -95,15 +95,15 @@ three sellers exposes a tax breakdown pre-checkout.
 The method explicitly warns against merging observations "into one range without explicit
 normalization". Here, normalisation is not available:
 
-| Obstacle | Detail |
-|---|---|
-| **Three currencies** | USD, GBP, EUR — each confirmed from the storefront's own currency token, not assumed |
-| **Three tax regimes** | M5Stack: not stated. The Pi Hut: **incl. VAT** (UK), with an explicit ex-VAT toggle for international buyers. OpenELAB: not stated |
-| **Three shipping arrangements** | None of the three shows shipping before checkout. A US-direct order, a UK domestic order and an EU pre-order have materially different landed costs |
-| **Two commercial states** | Two out-of-stock listings and two pre-orders |
+| Obstacle                               | Detail                                                                                                                                                         |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Three currencies**                   | USD, GBP, EUR — each confirmed from the storefront's own currency token, not assumed                                                                           |
+| **Three tax regimes**                  | M5Stack: not stated. The Pi Hut: **incl. VAT** (UK), with an explicit ex-VAT toggle for international buyers. OpenELAB: not stated                             |
+| **Three shipping arrangements**        | None of the three shows shipping before checkout. A US-direct order, a UK domestic order and an EU pre-order have materially different landed costs            |
+| **Two commercial states**              | Two out-of-stock listings and two pre-orders                                                                                                                   |
 | **No conversion date would be honest** | A rate on 2026-09-01 applied to a price that includes VAT in one row and excludes it in another produces a number that is wrong in a way the reader cannot see |
 
-**So: read each row on its own terms.** The one comparison that *is* safe is the internal one —
+**So: read each row on its own terms.** The one comparison that _is_ safe is the internal one —
 `C153` at USD 65.00 against `C153-LITE` at USD 55.00, same seller, same currency, same day,
 same tax treatment. **That USD 10 buys exactly the NFC and LoRa hardware** and nothing else;
 everything else about the two boards is identical
@@ -111,18 +111,18 @@ everything else about the two boards is identical
 
 ## 4. Current observations — PaperMono-Lite (C153-LITE)
 
-| Field | Value |
-|---|---|
-| **Date** | 2026-09-01 |
-| **Seller** | M5Stack official store |
-| **Region** | Global (single Shopify market) |
-| **Condition / configuration** | New; bare unit. "Includes": `1 x PaperMono-Lite` |
-| **Genuine / clone** | genuine — manufacturer direct |
-| **Item price** | **55.00 USD** |
-| **Tax / shipping** | not stated pre-checkout |
-| **Stock evidence** | **Out of stock.** `product.available = false`; variant `50199714988289`, `inventory_policy = "deny"`, **`inventory_quantity = 0`** |
-| **Listing created / published** | `2026-08-18T14:26:42+08:00` / `2026-08-21T12:00:09+08:00` |
-| **Source** | S49 |
+| Field                           | Value                                                                                                                              |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Date**                        | 2026-09-01                                                                                                                         |
+| **Seller**                      | M5Stack official store                                                                                                             |
+| **Region**                      | Global (single Shopify market)                                                                                                     |
+| **Condition / configuration**   | New; bare unit. "Includes": `1 x PaperMono-Lite`                                                                                   |
+| **Genuine / clone**             | genuine — manufacturer direct                                                                                                      |
+| **Item price**                  | **55.00 USD**                                                                                                                      |
+| **Tax / shipping**              | not stated pre-checkout                                                                                                            |
+| **Stock evidence**              | **Out of stock.** `product.available = false`; variant `50199714988289`, `inventory_policy = "deny"`, **`inventory_quantity = 0`** |
+| **Listing created / published** | `2026-08-18T14:26:42+08:00` / `2026-08-21T12:00:09+08:00`                                                                          |
+| **Source**                      | S49                                                                                                                                |
 
 **No Lite listing was found at any reseller anywhere.** The Pi Hut, OpenELAB (.io and .de),
 Switch Science, Adafruit, Reichelt, Botland and Core Electronics all returned zero results for
@@ -138,11 +138,11 @@ the Lite. That difference is the single most interesting number on this page (§
 Every M5Stack-family price was taken from **Shopify storefront JSON** rather than rendered page
 text:
 
-| Endpoint | Gives |
-|---|---|
-| `/products/<handle>.json` | `price`, `sku`, `created_at`, `published_at`, variant IDs |
-| `/search/suggest.json` | `product.available` (a boolean) |
-| Product page HTML | the *Stoq / RestockRocket* app embeds `window._RestockRocketConfig.variantsInventoryQuantity` and `variantsInventoryPolicy` — **exact per-variant on-hand counts, including negatives** |
+| Endpoint                  | Gives                                                                                                                                                                                   |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/products/<handle>.json` | `price`, `sku`, `created_at`, `published_at`, variant IDs                                                                                                                               |
+| `/search/suggest.json`    | `product.available` (a boolean)                                                                                                                                                         |
+| Product page HTML         | the _Stoq / RestockRocket_ app embeds `window._RestockRocketConfig.variantsInventoryQuantity` and `variantsInventoryPolicy` — **exact per-variant on-hand counts, including negatives** |
 
 This matters for reproducibility: a screenshot of a price is a claim, a `price` field with a
 `published_at` beside it is a record. `shop.m5stack.com` served all of this to a plain
@@ -159,8 +159,8 @@ Recorded for reuse in [`research-log.md`](research-log.md) and the vendor guide
 Shopify reports a **negative** on-hand quantity when fulfilled or accepted orders exceed counted
 stock.
 
-**The literal, defensible statement is:** *the storefront's inventory counter for variant
-`50199717249281` stood at **−129** on 2026-09-01.* Evidence type: **firsthand measurement of
+**The literal, defensible statement is:** _the storefront's inventory counter for variant
+`50199717249281` stood at **−129** on 2026-09-01._ Evidence type: **firsthand measurement of
 vendor storefront data.**
 
 **The interpretation is weaker than the measurement**, and the two must not be conflated:
@@ -183,16 +183,16 @@ neither is purchasable regardless of the counter's sign.
 
 ## 7. Availability history
 
-| Date | State | Evidence |
-|---|---|---|
-| 2026-08-18 06:29 UTC | Both storefront records created, unpublished | Shopify `created_at` (S48, S49) |
-| **2026-08-21 04:00 UTC** | **Both SKUs published.** Lite at 12:00:09 +08:00, full model at 12:00:10 +08:00 | Shopify `published_at` |
-| **2026-08-21 04:09 UTC** | **First independent sell-out report — nine minutes later**, with photographs | @henry19840301 (S72) |
-| 2026-08-21 08:44 UTC | Vendor posts to r/M5Stack; later states pre-orders **"reached the limit"** | Reddit (S71) |
-| 2026-08-21 ~12:00 UTC | HN submitter reports it was already out of stock ~8 h post-announcement | HN (S69) |
-| 2026-08-21 | Multiple independent failed-purchase reports: `shackburger` ("woke up … saw the launch email and it was already sold out"), `9mini-paralyses` ("probably the quickest sellout on their site that I've seen") | r/M5Stack (S71) |
-| 2026-08-22 10:09 UTC | @berryxia reports stock gone, asks for restock | X (S73) |
-| **2026-09-01** | **Still out of stock. Eleven days.** | Shopify (S48, S49) |
+| Date                     | State                                                                                                                                                                                                        | Evidence                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
+| 2026-08-18 06:29 UTC     | Both storefront records created, unpublished                                                                                                                                                                 | Shopify `created_at` (S48, S49) |
+| **2026-08-21 04:00 UTC** | **Both SKUs published.** Lite at 12:00:09 +08:00, full model at 12:00:10 +08:00                                                                                                                              | Shopify `published_at`          |
+| **2026-08-21 04:09 UTC** | **First independent sell-out report — nine minutes later**, with photographs                                                                                                                                 | @henry19840301 (S72)            |
+| 2026-08-21 08:44 UTC     | Vendor posts to r/M5Stack; later states pre-orders **"reached the limit"**                                                                                                                                   | Reddit (S71)                    |
+| 2026-08-21 ~12:00 UTC    | HN submitter reports it was already out of stock ~8 h post-announcement                                                                                                                                      | HN (S69)                        |
+| 2026-08-21               | Multiple independent failed-purchase reports: `shackburger` ("woke up … saw the launch email and it was already sold out"), `9mini-paralyses` ("probably the quickest sellout on their site that I've seen") | r/M5Stack (S71)                 |
+| 2026-08-22 10:09 UTC     | @berryxia reports stock gone, asks for restock                                                                                                                                                               | X (S73)                         |
+| **2026-09-01**           | **Still out of stock. Eleven days.**                                                                                                                                                                         | Shopify (S48, S49)              |
 
 > **On "sold out in one second".** That phrasing originated with the buyer who posted at 04:09
 > UTC and was repeated on Hacker News, where another user pushed back on it at the time. **The
@@ -203,12 +203,12 @@ neither is purchasable regardless of the counter's sign.
 
 ## 8. Restock: the vendor and the press disagree
 
-| Date | Source | Statement | Evidence type |
-|---|---|---|---|
-| 2026-08-21 | **CNX-Software** | "The company says the quantity is limited, and **the next batch will be available next year**." | **Reproduced vendor statement, second-hand** — CNX neither quotes nor links a vendor source |
-| **2026-08-22 10:54 UTC** | **@M5Stack on X**, replying to @berryxia | 「要等两三个月了」 — ***"you'll have to wait two or three months"*** | **Direct vendor statement, primary** (S74) |
-| 2026-08-21 | u/No-Connection1900 (M5Stack's Reddit account) | pre-orders "reached the limit" | Direct vendor statement, primary (S71) |
-| 2026-08-27 | HN user `notatoad` | "i can't remember where i read it, but a few days ago i saw they didn't expect a restock until next year" | **Hearsay, self-flagged as unsourced** |
+| Date                     | Source                                         | Statement                                                                                                 | Evidence type                                                                               |
+| ------------------------ | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 2026-08-21               | **CNX-Software**                               | "The company says the quantity is limited, and **the next batch will be available next year**."           | **Reproduced vendor statement, second-hand** — CNX neither quotes nor links a vendor source |
+| **2026-08-22 10:54 UTC** | **@M5Stack on X**, replying to @berryxia       | 「要等两三个月了」 — **_"you'll have to wait two or three months"_**                                      | **Direct vendor statement, primary** (S74)                                                  |
+| 2026-08-21               | u/No-Connection1900 (M5Stack's Reddit account) | pre-orders "reached the limit"                                                                            | Direct vendor statement, primary (S71)                                                      |
+| 2026-08-27               | HN user `notatoad`                             | "i can't remember where i read it, but a few days ago i saw they didn't expect a restock until next year" | **Hearsay, self-flagged as unsourced**                                                      |
 
 **Both recorded; neither preferred.** "Two or three months" from 2026-08-22 lands in
 October–November 2026; "next year" is at least January 2027. They are not reconcilable and no
@@ -234,16 +234,16 @@ evidence chooses between them. Tracked as
 All checked 2026-09-01. **These negatives are as valuable as the positives**, and they are
 negatives — each search returned HTTP 200 with a working result page.
 
-| Seller | Query | Result |
-|---|---|---|
-| **Amazon.com** | `m5stack papermono` | Page reports "5 results": an A5 loose-leaf paper refill and four unrelated M5Stack items. **No PaperMono listing** (S57) |
-| **AliExpress** | `wholesale-papermono` | One product returned — M5Stack **PaperColor** at US $127.91 / $182.87 from third-party sellers. **No PaperMono or Lite** (S58). Independently corroborates CNX-Software's 2026-08-21 note that it is "not listed on AliExpress (anymore)" |
-| **Switch Science** (JP, official M5 distributor) | `PaperMono` | 「PaperMono」の検索結果**0件** (S59) |
-| **Adafruit** | `papermono` | "No products found for 'papermono'" (S60) |
-| **Reichelt** | `papermono` | "Die Suche nach papermono hatte **0 Treffer**" (S61) |
-| **Botland** | `papermono` | 0 products (S62) |
-| **Core Electronics** (AU) | `papermono` | 0 products (S63) |
-| Secondary sweep — MakerLab Electronics, Elektor, BerryBase, Robu.in, Cytron, MC Hobby | various | no listings (S67) |
+| Seller                                                                                | Query                 | Result                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Amazon.com**                                                                        | `m5stack papermono`   | Page reports "5 results": an A5 loose-leaf paper refill and four unrelated M5Stack items. **No PaperMono listing** (S57)                                                                                                                  |
+| **AliExpress**                                                                        | `wholesale-papermono` | One product returned — M5Stack **PaperColor** at US $127.91 / $182.87 from third-party sellers. **No PaperMono or Lite** (S58). Independently corroborates CNX-Software's 2026-08-21 note that it is "not listed on AliExpress (anymore)" |
+| **Switch Science** (JP, official M5 distributor)                                      | `PaperMono`           | 「PaperMono」の検索結果**0件** (S59)                                                                                                                                                                                                      |
+| **Adafruit**                                                                          | `papermono`           | "No products found for 'papermono'" (S60)                                                                                                                                                                                                 |
+| **Reichelt**                                                                          | `papermono`           | "Die Suche nach papermono hatte **0 Treffer**" (S61)                                                                                                                                                                                      |
+| **Botland**                                                                           | `papermono`           | 0 products (S62)                                                                                                                                                                                                                          |
+| **Core Electronics** (AU)                                                             | `papermono`           | 0 products (S63)                                                                                                                                                                                                                          |
+| Secondary sweep — MakerLab Electronics, Elektor, BerryBase, Robu.in, Cytron, MC Hobby | various               | no listings (S67)                                                                                                                                                                                                                         |
 
 **The AliExpress row deserves a second look.** It returned PaperColor at **$127.91 and $182.87**
 — against M5Stack's own $75.00 for that product. That is what third-party marketplace pricing of
@@ -256,11 +256,11 @@ marketplace restock would be cheap.
 
 Recorded separately from §9 so a later pass does not mistake a bot-wall for an absence.
 
-| Seller | Result | Why it matters |
-|---|---|---|
-| **Mouser** | 13.9 KB bot-denial page (S64) | **On M5Stack's own distributor list** (`m5stack.com/distributor`, S56) |
-| **DigiKey** | HTTP 403 (S65) | Also on the distributor list |
-| **TinyTronics** | HTTP 403 (S66) | — |
+| Seller          | Result                        | Why it matters                                                         |
+| --------------- | ----------------------------- | ---------------------------------------------------------------------- |
+| **Mouser**      | 13.9 KB bot-denial page (S64) | **On M5Stack's own distributor list** (`m5stack.com/distributor`, S56) |
+| **DigiKey**     | HTTP 403 (S65)                | Also on the distributor list                                           |
+| **TinyTronics** | HTTP 403 (S66)                | —                                                                      |
 
 **Absence at Mouser and DigiKey is genuinely unknown, not negative.** One adjacent datapoint:
 a YouTube creator reported on 2026-07-14 that **DigiKey still stocked the EOL M5Paper v1.1** —
@@ -273,17 +273,17 @@ OAuth API. Neither was used here.
 
 **There is none, and the reason is structural.**
 
-| Market | Finding |
-|---|---|
-| Used / refurbished | **No observation anywhere.** No eBay, marketplace or forum sale was located |
-| Clones / compatibles | **None found.** No clone listing on AliExpress or Amazon |
-| Liquidation | not applicable — the product is eleven days old |
+| Market               | Finding                                                                     |
+| -------------------- | --------------------------------------------------------------------------- |
+| Used / refurbished   | **No observation anywhere.** No eBay, marketplace or forum sale was located |
+| Clones / compatibles | **None found.** No clone listing on AliExpress or Amazon                    |
+| Liquidation          | not applicable — the product is eleven days old                             |
 
 A device that has been purchasable for approximately nine minutes cannot have a secondary
 market. **This is a statement about 2026-09-01, not a property of the product**, and it is the
 row most likely to change first after a restock.
 
-The absence of clones is likewise uninformative at eleven days. What *would* be informative
+The absence of clones is likewise uninformative at eleven days. What _would_ be informative
 later: this board's two custom chips (M5PM1, M5IOE1) are M5Stack-proprietary parts, which is a
 practical barrier to a drop-in clone in a way that a WROVER-and-expander design is not.
 `inferred`.
@@ -311,15 +311,15 @@ differ in exactly two components. Everything else on this page has a caveat atta
 
 ## 13. Gaps
 
-| Gap | Why it matters | Next step |
-|---|---|---|
-| **Mouser / DigiKey / TinyTronics unknown** | All are or are adjacent to listed M5Stack distributors; bot-walled, so absence is unproven | Mouser Search API; DigiKey OAuth API |
-| **No Lite listing at any reseller** | Distribution decision or lag is unresolved | Re-check after restock |
-| **No price history for any row** | Shopify exposes none; the launch-price row in §1 is therefore an inference | Wayback captures of the product pages, if any exist |
-| **Tax and shipping unresolved at three of four sellers** | Landed cost is the number a buyer actually pays, and it is unknown for USD and EUR rows | Requires a checkout simulation, which was not attempted |
-| **XTEINK X4 Pro not priced** | It is the comparison the community actually makes ([`community.md`](community.md)) | `xteink.com` product page, linked from a 2026-01-24 YouTube description |
-| **Waveshare e-paper line not priced** | Named as a competitor; this knowledge base's Waveshare records cover **LCD** boards only | See [`comparisons-and-recommendations.md` §5](comparisons-and-recommendations.md#5-waveshare--gap-closed-2026-09-01) |
-| **No used or clone market observation** | Nothing to observe yet (§11) | Re-run after restock |
+| Gap                                                      | Why it matters                                                                             | Next step                                                                                                            |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| **Mouser / DigiKey / TinyTronics unknown**               | All are or are adjacent to listed M5Stack distributors; bot-walled, so absence is unproven | Mouser Search API; DigiKey OAuth API                                                                                 |
+| **No Lite listing at any reseller**                      | Distribution decision or lag is unresolved                                                 | Re-check after restock                                                                                               |
+| **No price history for any row**                         | Shopify exposes none; the launch-price row in §1 is therefore an inference                 | Wayback captures of the product pages, if any exist                                                                  |
+| **Tax and shipping unresolved at three of four sellers** | Landed cost is the number a buyer actually pays, and it is unknown for USD and EUR rows    | Requires a checkout simulation, which was not attempted                                                              |
+| **XTEINK X4 Pro not priced**                             | It is the comparison the community actually makes ([`community.md`](community.md))         | `xteink.com` product page, linked from a 2026-01-24 YouTube description                                              |
+| **Waveshare e-paper line not priced**                    | Named as a competitor; this knowledge base's Waveshare records cover **LCD** boards only   | See [`comparisons-and-recommendations.md` §5](comparisons-and-recommendations.md#5-waveshare--gap-closed-2026-09-01) |
+| **No used or clone market observation**                  | Nothing to observe yet (§11)                                                               | Re-run after restock                                                                                                 |
 
 ## Related
 

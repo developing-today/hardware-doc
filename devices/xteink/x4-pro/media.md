@@ -6,12 +6,12 @@ not repeated blindly.
 
 ## What was searched
 
-| Target | Where | Result |
-|---|---|---|
-| Teardown / PCB photography | Reddit `xteink teardown`, `xteink teardown chip` across 1,798 posts | **None for the X4 Pro.** Two X3 teardowns exist |
-| Vendor product imagery | `xteink.com` Shopify product record | Images exist in `products.json` but were **not downloaded** — see below |
-| FCC internal photos | not searched — **no FCC ID is known** | — |
-| YouTube teardowns | only via Reddit-surfaced links | none found for the Pro |
+| Target                     | Where                                                               | Result                                                                  |
+| -------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Teardown / PCB photography | Reddit `xteink teardown`, `xteink teardown chip` across 1,798 posts | **None for the X4 Pro.** Two X3 teardowns exist                         |
+| Vendor product imagery     | `xteink.com` Shopify product record                                 | Images exist in `products.json` but were **not downloaded** — see below |
+| FCC internal photos        | not searched — **no FCC ID is known**                               | —                                                                       |
+| YouTube teardowns          | only via Reddit-surfaced links                                      | none found for the Pro                                                  |
 
 ## Why no vendor images were retained
 
@@ -53,18 +53,17 @@ the single highest-value next action for this device.
 
 The line(s) below, still present above and deliberately unedited, are **refuted**:
 
-> *line 13:* | FCC internal photos | not searched — **no FCC ID is known** | — |
->
+> _line 13:_ | FCC internal photos | not searched — **no FCC ID is known** | — |
 
 **Xteink is an FCC grantee.** Applicant **Shenzhen Xiaohu Xingtong Technology Co., Ltd.**, grantee code **`2BTR9`**, registered 2025-12-21, holding **five granted Original Equipment authorisations**:
 
-| FCC ID | Granted | Device |
-|---|---|---|
-| `2BTR9-X4L` | 2026-08-13 | XTEINK X4 Light |
-| `2BTR9-X4C` | 2026-07-20 | XTEINK X4 Classic |
-| `2BTR9-X4PRO` | 2026-06-16 | XTEINK X4 Pro |
-| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4 |
-| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3 |
+| FCC ID           | Granted    | Device            |
+| ---------------- | ---------- | ----------------- |
+| `2BTR9-X4L`      | 2026-08-13 | XTEINK X4 Light   |
+| `2BTR9-X4C`      | 2026-07-20 | XTEINK X4 Classic |
+| `2BTR9-X4PRO`    | 2026-06-16 | XTEINK X4 Pro     |
+| `2BTR9-XTEINKX4` | 2026-01-05 | XTEINK X4         |
+| `2BTR9-XTEINKX3` | 2025-12-26 | XTEINK X3         |
 
 The original finding confused **"no mark visible in a product photograph"** with **"no grant exists"**. Those are different claims, and only the first was tested.
 

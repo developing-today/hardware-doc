@@ -7,8 +7,8 @@ sidebar_position: 6
 last_update:
   date: 12/13/2024
   author: Evelyn Chen
-createdAt: '2024-12-20'
-updatedAt: '2025-09-02'
+createdAt: "2024-12-20"
+updatedAt: "2025-09-02"
 url: https://wiki.seeedstudio.com/4_layer_sandwich_for_meshtastic/
 ---
 
@@ -20,14 +20,14 @@ A full-featured meshtastic node is developed based on XIAO ESP32S3 & Wio-SX1262 
 
 ## Hardware Preparation
 
-| SKU | Product Name |
-| ---- | ---- |
-| 102010611 | XIAO ESP32S3 & Wio-SX1262 Kit|
-| 103030356 | XIAO Expansion Board|
-| 110010024 | Acrylic Case for XIAO Expansion board |
-| 109100021 | GNSS Module, Powered by Quectel L76K |
+| SKU       | Product Name                                                    |
+| --------- | --------------------------------------------------------------- |
+| 102010611 | XIAO ESP32S3 & Wio-SX1262 Kit                                   |
+| 103030356 | XIAO Expansion Board                                            |
+| 110010024 | Acrylic Case for XIAO Expansion board                           |
+| 109100021 | GNSS Module, Powered by Quectel L76K                            |
 | 101020513 | Grove - Temperature, Humidity, Pressure and Gas Sensor (BME680) |
-|  | 403040-450mA LiPo battery with JST connector |
+|           | 403040-450mA LiPo battery with JST connector                    |
 
 :::note
 
@@ -97,14 +97,14 @@ In addition to the above modules, the kit also supports the following grove modu
 
 Additional supported modules:
 
-| SKU | Product Name | Purchase Link|
-| ---- | ---- |---- |
-| 101020932 | Grove - Temperature & Humidity Sensor V2.0 (DHT20) / Upgraded DHT11/ I2C Port | [Get One](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-V2-0-DHT20-p-4967.html) |
-| 101020192 | Grove - Barometer Sensor (BMP280) | [Get One](https://www.seeedstudio.com/Grove-Barometer-Sensor-BMP280.html) |
-| 101020193 | Grove - Temp&Humi&Barometer Sensor (BME280) | [Get One](https://www.seeedstudio.com/Grove-BME280-Environmental-Sensor-Temperature-Humidity-Barometer.html) |
-| 101020556 | Grove - I2C High Accuracy Temperature Sensor(MCP9808) | [Get One](https://www.seeedstudio.com/Grove-I2C-High-Accuracy-Temperature-Sensor-MCP9808.html) |
-| 101020212 | Grove - Temp&Humi Sensor(SHT31) | [Get One](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-SHT31.html) |
-| 101020513 | Grove - Temperature, Humidity, Pressure and Gas Sensor (BME680) | [Get One](https://www.seeedstudio.com/Grove-Temperature-Humidity-Pressure-and-Gas-Sensor-for-Arduino-BME680.html) |
+| SKU       | Product Name                                                                  | Purchase Link                                                                                                     |
+| --------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 101020932 | Grove - Temperature & Humidity Sensor V2.0 (DHT20) / Upgraded DHT11/ I2C Port | [Get One](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-V2-0-DHT20-p-4967.html)                   |
+| 101020192 | Grove - Barometer Sensor (BMP280)                                             | [Get One](https://www.seeedstudio.com/Grove-Barometer-Sensor-BMP280.html)                                         |
+| 101020193 | Grove - Temp&Humi&Barometer Sensor (BME280)                                   | [Get One](https://www.seeedstudio.com/Grove-BME280-Environmental-Sensor-Temperature-Humidity-Barometer.html)      |
+| 101020556 | Grove - I2C High Accuracy Temperature Sensor(MCP9808)                         | [Get One](https://www.seeedstudio.com/Grove-I2C-High-Accuracy-Temperature-Sensor-MCP9808.html)                    |
+| 101020212 | Grove - Temp&Humi Sensor(SHT31)                                               | [Get One](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-SHT31.html)                               |
+| 101020513 | Grove - Temperature, Humidity, Pressure and Gas Sensor (BME680)               | [Get One](https://www.seeedstudio.com/Grove-Temperature-Humidity-Pressure-and-Gas-Sensor-for-Arduino-BME680.html) |
 
 ## Step 1: Flash Meshtastic Firmware
 

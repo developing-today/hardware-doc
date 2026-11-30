@@ -17,7 +17,7 @@ Two sources, one of them design data. **The designator was confirmed to appear i
 evidence before this record was created**, per the method's rule against creating a
 component record from a candidate or a near-miss part number.
 
-## What is *not* established
+## What is _not_ established
 
 Everything else. The category line above describes the NS4150/NS4150B family as
 generally understood, and is **`inferred`, not sourced** — no datasheet was obtained
@@ -34,13 +34,13 @@ datasheet first.
 
 ## Acquisition status
 
-| Field | Value |
-|---|---|
-| Disposition | **`reference-only`** |
-| Reacquisition | **`manual`** |
-| Attempts this pass | **none** — the part was identified late, and Waveshare's `files.waveshare.com/wiki/common/` pool was not probed for it |
+| Field                   | Value                                                                                                                      |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Disposition             | **`reference-only`**                                                                                                       |
+| Reacquisition           | **`manual`**                                                                                                               |
+| Attempts this pass      | **none** — the part was identified late, and Waveshare's `files.waveshare.com/wiki/common/` pool was not probed for it     |
 | Suggested next attempts | `files.waveshare.com/wiki/common/NS4150B.pdf` and variants; Nsiway's own site; the usual distributor datasheet aggregators |
-| Licence | `unknown` |
+| Licence                 | `unknown`                                                                                                                  |
 
 Recorded honestly as an open acquisition rather than omitted — per the method,
 a failed or unattempted acquisition belongs in the record.
@@ -72,13 +72,13 @@ R16/R17 100 k 1 %, R23 10 k 1 %; `BYPASS` (pin 2) to C16 1 µF.
 **`CTRL` (pin 1) = the `AMP_EN` net, and no GPIO reaches it.** `AMP_EN` is generated in hardware
 from the 3.5 mm jack's `HP_DET` contact through D3 (`1N4148WT`) and Q4 (`2N7002T`) with
 R40/R42 1 k. Inserting a plug mutes the amplifier; **software can neither read the jack state nor
-override the mute.** This is the mechanism behind M5Stack's note *"When a 3.5 mm headphone jack
-is inserted, the speaker amplifier will be disabled."*
+override the mute.** This is the mechanism behind M5Stack's note _"When a 3.5 mm headphone jack
+is inserted, the speaker amplifier will be disabled."_
 
 Replaces the [NS4168](../ns4168/README.md) used on the Cardputer v1.0/v1.1, which took I²S
 directly and had no analog input, no enable control and no line-out path.
 
-*Added 2026-09-07 from `archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md` §3.2.*
+_Added 2026-09-07 from `archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md` §3.2._
 
 ## See also
 

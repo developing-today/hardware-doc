@@ -11,18 +11,18 @@
 
 ## Identity and variants
 
-| Field | Value |
-|---|---|
-| Marketed name | ESP32-P4-WIFI6-Touch-LCD-3.4C |
-| **SKU** | **31523** (the 4C is **31522**, same listing) |
-| Wiki (legacy MediaWiki) | <https://www.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-3.4C> |
-| **Docs platform (current)** | <https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-XC> |
-| Store | <https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.4c.htm> (`HTTP 200`, 2026-08-24) |
-| Platform family | `ESP32-P4-WIFI6-Touch-LCD-XC` — Waveshare's own wildcard covering 3.4C and 4C |
-| Price range | $64.99 – $74.99 — the span across the **two display variants** sold under this listing |
-| PCB revision | **rev1.1** — stated only in Waveshare's repo `docs/HARDWARE.md`, not on the wiki or store page |
+| Field                       | Value                                                                                          |
+| --------------------------- | ---------------------------------------------------------------------------------------------- |
+| Marketed name               | ESP32-P4-WIFI6-Touch-LCD-3.4C                                                                  |
+| **SKU**                     | **31523** (the 4C is **31522**, same listing)                                                  |
+| Wiki (legacy MediaWiki)     | <https://www.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-3.4C>                                 |
+| **Docs platform (current)** | <https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-XC>                                       |
+| Store                       | <https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-3.4c.htm> (`HTTP 200`, 2026-08-24)         |
+| Platform family             | `ESP32-P4-WIFI6-Touch-LCD-XC` — Waveshare's own wildcard covering 3.4C and 4C                  |
+| Price range                 | $64.99 – $74.99 — the span across the **two display variants** sold under this listing         |
+| PCB revision                | **rev1.1** — stated only in Waveshare's repo `docs/HARDWARE.md`, not on the wiki or store page |
 
-The listing sells **both variants** through a *Version Options* selector — 3.4C is SKU **31523**,
+The listing sells **both variants** through a _Version Options_ selector — 3.4C is SKU **31523**,
 4C is SKU **31522**, and both are marked saleable. The `$64.99 – $74.99` span is therefore the
 difference between the two panels, not an accessory bundle. **Which price maps to which SKU was not
 extractable** (rendered client-side); check at purchase. See
@@ -37,28 +37,28 @@ same board, it is aimed at smart-home control panels, video doorbell/intercom st
 machine-vision experiments.
 
 The 40-pin header is described by Waveshare as "compatible with some Raspberry Pi HAT expansion
-boards". Read *some* literally: the header is electrically a GPIO breakout, not a Pi-compatible
+boards". Read _some_ literally: the header is electrically a GPIO breakout, not a Pi-compatible
 power/ID-EEPROM implementation, and HAT compatibility is per-HAT rather than general.
 
 ## Key specifications
 
-| Item | Value | Component record |
-|---|---|---|
-| SoC | ESP32-P4NRW32, RISC-V dual-core 360 MHz + LP core 40 MHz | [espressif/esp32-p4](../../../components/espressif/esp32-p4/README.md) |
-| RAM | 32 MB PSRAM in package; 768 KB L2MEM; 32 KB LP SRAM; 8 KB TCM | — |
-| Flash | 32 MB NOR over QSPI — **GD25Q256** | — |
-| Display | **3.4 in round IPS, 800 × 800**, JD9365, MIPI-DSI 2-lane @ 1500 Mbps, **170° viewing angle**, **optically bonded tempered glass** | [components/jadard/jd9365](../../../components/jadard/jd9365/README.md) |
-| Touch | **GT9271** capacitive, I²C (GT911-compatible driver) | [goodix/gt9271](../../../components/goodix/gt9271/README.md) |
-| Radio | ESP32-C6-MINI-1-N4 — Wi-Fi 6, BT 5 LE, 802.15.4 — over SDIO | *(record pending)* |
-| Audio out | ES8311 codec + power amplifier, PH2.0 speaker header (8 Ω 2 W) | *(record pending)* |
-| Audio in | **Dual** on-board MEMS microphones + ES7210 echo-cancellation ADC | *(record pending)* |
-| Camera | MIPI-CSI 2-lane, 15-pin 1.0 mm FPC; 1080p30 H.264/JPEG encode | — |
-| Storage | microSD, SDIO 3.0 | [generic/micro-sd-sdmmc](../../../components/generic/micro-sd-sdmmc/README.md) |
-| USB | USB 2.0 HS OTG Type-A; USB 2.0 FS Type-C (power/flash/debug) | — |
-| Serial | CH343P USB-UART, Type-C | [wch/ch340x](../../../components/wch/ch340x/README.md) |
-| Power | MP1658, MP1605 regulators | *(record pending)* |
-| RTC | Backup cell on `ESP_VBAT` — **rechargeable cells ONLY**, see safety note | — |
-| Expansion | 40-pin (2 × 20) header exposing **28 GPIOs**; SH1.0 headers for C6 UART and I²C | — |
+| Item      | Value                                                                                                                             | Component record                                                               |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| SoC       | ESP32-P4NRW32, RISC-V dual-core 360 MHz + LP core 40 MHz                                                                          | [espressif/esp32-p4](../../../components/espressif/esp32-p4/README.md)         |
+| RAM       | 32 MB PSRAM in package; 768 KB L2MEM; 32 KB LP SRAM; 8 KB TCM                                                                     | —                                                                              |
+| Flash     | 32 MB NOR over QSPI — **GD25Q256**                                                                                                | —                                                                              |
+| Display   | **3.4 in round IPS, 800 × 800**, JD9365, MIPI-DSI 2-lane @ 1500 Mbps, **170° viewing angle**, **optically bonded tempered glass** | [components/jadard/jd9365](../../../components/jadard/jd9365/README.md)        |
+| Touch     | **GT9271** capacitive, I²C (GT911-compatible driver)                                                                              | [goodix/gt9271](../../../components/goodix/gt9271/README.md)                   |
+| Radio     | ESP32-C6-MINI-1-N4 — Wi-Fi 6, BT 5 LE, 802.15.4 — over SDIO                                                                       | _(record pending)_                                                             |
+| Audio out | ES8311 codec + power amplifier, PH2.0 speaker header (8 Ω 2 W)                                                                    | _(record pending)_                                                             |
+| Audio in  | **Dual** on-board MEMS microphones + ES7210 echo-cancellation ADC                                                                 | _(record pending)_                                                             |
+| Camera    | MIPI-CSI 2-lane, 15-pin 1.0 mm FPC; 1080p30 H.264/JPEG encode                                                                     | —                                                                              |
+| Storage   | microSD, SDIO 3.0                                                                                                                 | [generic/micro-sd-sdmmc](../../../components/generic/micro-sd-sdmmc/README.md) |
+| USB       | USB 2.0 HS OTG Type-A; USB 2.0 FS Type-C (power/flash/debug)                                                                      | —                                                                              |
+| Serial    | CH343P USB-UART, Type-C                                                                                                           | [wch/ch340x](../../../components/wch/ch340x/README.md)                         |
+| Power     | MP1658, MP1605 regulators                                                                                                         | _(record pending)_                                                             |
+| RTC       | Backup cell on `ESP_VBAT` — **rechargeable cells ONLY**, see safety note                                                          | —                                                                              |
+| Expansion | 40-pin (2 × 20) header exposing **28 GPIOs**; SH1.0 headers for C6 UART and I²C                                                   | —                                                                              |
 
 The RTC holder constraint is a real hazard: fitting a non-rechargeable CR2032 to a holder wired
 for a rechargeable cell means the board will attempt to charge a primary cell. Waveshare state
@@ -86,17 +86,17 @@ record: [**pin map**](../esp32-p4-wifi6-touch-lcd-xc-shared/README.md#verified-p
 Complete verified map: [**`pinouts-and-buses.md`**](./pinouts-and-buses.md), established by
 reading the schematic visually and cross-checking Waveshare's demo source.
 
-| Signal | GPIO | Evidence |
-|---|---:|---|
-| I²C SDA / SCL (touch + both audio chips) | **7** / **8** | Schematic + code |
-| Panel reset | **27** | Schematic + code |
-| Backlight PWM / **enable** | **26** / **33** | Schematic |
-| Touch reset | **23** | Schematic |
-| Touch interrupt | **not wired — poll** | Schematic |
-| microSD CLK / CMD / D0–D3 | **43** / **44** / **39–42** | Schematic |
-| microSD **power switch** | **45** | Schematic |
-| I²S MCLK / BCLK / WS / DOUT / DIN | **13** / **12** / **10** / **9** / **11** | Code only |
-| Speaker amplifier enable | **53** | Code only |
+| Signal                                   |                                      GPIO | Evidence         |
+| ---------------------------------------- | ----------------------------------------: | ---------------- |
+| I²C SDA / SCL (touch + both audio chips) |                             **7** / **8** | Schematic + code |
+| Panel reset                              |                                    **27** | Schematic + code |
+| Backlight PWM / **enable**               |                           **26** / **33** | Schematic        |
+| Touch reset                              |                                    **23** | Schematic        |
+| Touch interrupt                          |                      **not wired — poll** | Schematic        |
+| microSD CLK / CMD / D0–D3                |               **43** / **44** / **39–42** | Schematic        |
+| microSD **power switch**                 |                                    **45** | Schematic        |
+| I²S MCLK / BCLK / WS / DOUT / DIN        | **13** / **12** / **10** / **9** / **11** | Code only        |
+| Speaker amplifier enable                 |                                    **53** | Code only        |
 
 The **40-pin header `J8`** is 28/40 mapped, and is **not** Raspberry Pi compatible — pin 4 is a
 GPIO where a Pi has 5 V. Twelve power/GND pins remain unidentified; check with a meter before
@@ -109,14 +109,14 @@ panel or a dead card slot with no obvious cause.
 
 ## Display: what makes this variant specific
 
-| Parameter | Value |
-|---|---|
-| Controller | JD9365 |
-| Active area | 800 × 800 |
-| Colour depth | 24 bpp in the reference demo |
-| DSI lanes / rate | 2 @ 1500 Mbps |
-| hsync pw / bp / fp | 20 / 20 / 40 |
-| vsync pw / bp / fp | 4 / 12 / 24 |
+| Parameter              | Value                                              |
+| ---------------------- | -------------------------------------------------- |
+| Controller             | JD9365                                             |
+| Active area            | 800 × 800                                          |
+| Colour depth           | 24 bpp in the reference demo                       |
+| DSI lanes / rate       | 2 @ 1500 Mbps                                      |
+| hsync pw / bp / fp     | 20 / 20 / 40                                       |
+| vsync pw / bp / fp     | 4 / 12 / 24                                        |
 | JD9365 init reg `0x40` | **`0x00`** ← the one byte that differs from the 4C |
 
 Against the 4C, **only** the resolution constants and register `0x40` differ. The porch timings
@@ -139,7 +139,7 @@ git clone https://github.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-XC.git
 
 ```yaml
 dependencies:
-  waveshare/esp32_p4_wifi6_touch_lcd_xc: "3.0.1"    # then select BSP_LCD_TYPE_800_800_3_4_INCH
+  waveshare/esp32_p4_wifi6_touch_lcd_xc: "3.0.1" # then select BSP_LCD_TYPE_800_800_3_4_INCH
 ```
 
 Target **ESP-IDF v5.5.5 or v6.0.2** — the two versions Waveshare's CI actually validates. Factory
@@ -148,36 +148,36 @@ firmware images are published for both variants. Full detail:
 
 ## Common tasks / How do I...?
 
-| Task | Guide |
-|---|---|
-| Drive the round display | [`features/display.md`](./features/display.md) |
-| Read touch input | [`features/touch.md`](./features/touch.md) |
-| Get Wi-Fi 6 or Bluetooth working | [`features/wifi-and-bluetooth.md`](./features/wifi-and-bluetooth.md) |
-| Play or record audio | [`features/audio.md`](./features/audio.md) |
-| Use the MIPI-CSI camera | [`features/camera.md`](./features/camera.md) |
-| Mount the microSD card | [`features/storage.md`](./features/storage.md) |
-| Use USB (OTG host/device, serial) | [`features/usb.md`](./features/usb.md) |
-| Use the 40-pin expansion header | [`features/expansion-header.md`](./features/expansion-header.md) |
-| Build, flash and recover | [`development.md`](./development.md) |
+| Task                              | Guide                                                                |
+| --------------------------------- | -------------------------------------------------------------------- |
+| Drive the round display           | [`features/display.md`](./features/display.md)                       |
+| Read touch input                  | [`features/touch.md`](./features/touch.md)                           |
+| Get Wi-Fi 6 or Bluetooth working  | [`features/wifi-and-bluetooth.md`](./features/wifi-and-bluetooth.md) |
+| Play or record audio              | [`features/audio.md`](./features/audio.md)                           |
+| Use the MIPI-CSI camera           | [`features/camera.md`](./features/camera.md)                         |
+| Mount the microSD card            | [`features/storage.md`](./features/storage.md)                       |
+| Use USB (OTG host/device, serial) | [`features/usb.md`](./features/usb.md)                               |
+| Use the 40-pin expansion header   | [`features/expansion-header.md`](./features/expansion-header.md)     |
+| Build, flash and recover          | [`development.md`](./development.md)                                 |
 
 ## Documentation map
 
-| Document | Contents |
-|---|---|
-| [`bsp-source-findings.md`](./bsp-source-findings.md) | **Facts extracted from the vendor BSP source** — pin confirmation, backlight polarity, SD slot, I²C default |
-| [`official-repo-and-community.md`](./official-repo-and-community.md) | **Official GitHub repo, published BSP, factory firmware, community projects** — start here for development |
-| [shared platform record](../esp32-p4-wifi6-touch-lcd-xc-shared/README.md) | Schematic, demo archive, pin map, architecture, artifact provenance |
-| [`pinouts-and-buses.md`](./pinouts-and-buses.md) | **Complete verified GPIO map** |
-| [`examples/best.md`](./examples/best.md) | **Selected examples and bring-up order** |
-| [`examples/catalog.json`](./examples/catalog.json) | Every discovered example with disposition |
-| [`examples/search-log.md`](./examples/search-log.md) | Discovery queries and stopping criterion |
-| [`development.md`](./development.md) | Toolchain, build, dual-MCU flashing |
-| [`gaps-and-conflicts.md`](./gaps-and-conflicts.md) | Unresolved identities and source conflicts |
-| [`coverage.md`](./coverage.md) | Feature → evidence → status map |
-| [`sources.md`](./sources.md) | Full source table |
-| [`research-log.md`](./research-log.md) | Queries, depth, dispositions |
-| [`commands.md`](./commands.md) | Verbatim command ledger |
-| [`acquisition/manifest.json`](./acquisition/manifest.json) | Machine-readable artifact acquisition record |
+| Document                                                                  | Contents                                                                                                    |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [`bsp-source-findings.md`](./bsp-source-findings.md)                      | **Facts extracted from the vendor BSP source** — pin confirmation, backlight polarity, SD slot, I²C default |
+| [`official-repo-and-community.md`](./official-repo-and-community.md)      | **Official GitHub repo, published BSP, factory firmware, community projects** — start here for development  |
+| [shared platform record](../esp32-p4-wifi6-touch-lcd-xc-shared/README.md) | Schematic, demo archive, pin map, architecture, artifact provenance                                         |
+| [`pinouts-and-buses.md`](./pinouts-and-buses.md)                          | **Complete verified GPIO map**                                                                              |
+| [`examples/best.md`](./examples/best.md)                                  | **Selected examples and bring-up order**                                                                    |
+| [`examples/catalog.json`](./examples/catalog.json)                        | Every discovered example with disposition                                                                   |
+| [`examples/search-log.md`](./examples/search-log.md)                      | Discovery queries and stopping criterion                                                                    |
+| [`development.md`](./development.md)                                      | Toolchain, build, dual-MCU flashing                                                                         |
+| [`gaps-and-conflicts.md`](./gaps-and-conflicts.md)                        | Unresolved identities and source conflicts                                                                  |
+| [`coverage.md`](./coverage.md)                                            | Feature → evidence → status map                                                                             |
+| [`sources.md`](./sources.md)                                              | Full source table                                                                                           |
+| [`research-log.md`](./research-log.md)                                    | Queries, depth, dispositions                                                                                |
+| [`commands.md`](./commands.md)                                            | Verbatim command ledger                                                                                     |
+| [`acquisition/manifest.json`](./acquisition/manifest.json)                | Machine-readable artifact acquisition record                                                                |
 
 ## Shortcomings and constraints
 

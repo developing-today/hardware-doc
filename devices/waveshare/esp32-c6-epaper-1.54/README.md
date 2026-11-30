@@ -1,4 +1,4 @@
-# Waveshare ESP32-C6-ePaper-1.54 — *stub*
+# Waveshare ESP32-C6-ePaper-1.54 — _stub_
 
 > **SKUs 34393 / 34394.** Research snapshot **2026-09-01**. **Stub record**:
 > surveyed, not researched in depth. All claims are vendor statements
@@ -12,33 +12,33 @@ bears directly on an unresolved question about the 3.97-inch board's schematic.
 
 ## Identity
 
-| SKU | Product |
-|---|---|
-| **34393** | ESP32-C6-ePaper-1.54 |
+| SKU       | Product                 |
+| --------- | ----------------------- |
+| **34393** | ESP32-C6-ePaper-1.54    |
 | **34394** | ESP32-C6-ePaper-1.54-EN |
 
-| Field | Value |
-|---|---|
+| Field | Value                                                                 |
+| ----- | --------------------------------------------------------------------- |
 | Price | **USD 16.99 – 17.99** (observed 2026-09-01, waveshare.com, US region) |
-| Store | `https://www.waveshare.com/esp32-c6-epaper-1.54.htm` |
-| Docs | `https://docs.waveshare.com/ESP32-C6-ePaper-1.54` — **HTTP 200** |
+| Store | `https://www.waveshare.com/esp32-c6-epaper-1.54.htm`                  |
+| Docs  | `https://docs.waveshare.com/ESP32-C6-ePaper-1.54` — **HTTP 200**      |
 
 ## Key specifications
 
-| Specification | Value |
-|---|---|
-| SoC | **ESP32-C6** — RISC-V **single-core**, up to 160 MHz |
-| Wireless | **Wi-Fi 6**, Bluetooth 5, **IEEE 802.15.4 (Zigbee 3.0 / Thread)** |
-| Memory | 512 KB HP SRAM, 16 KB LP SRAM, 320 KB ROM, **16 MB flash stacked** |
-| Display | 1.54-inch e-paper, **200 × 200** |
-| Audio | **ES8311** codec + microphone + amplifier + MX1.25 speaker header |
-| RTC | **PCF85063** (back side) |
-| Environment | **SHTC3** |
+| Specification    | Value                                                               |
+| ---------------- | ------------------------------------------------------------------- |
+| SoC              | **ESP32-C6** — RISC-V **single-core**, up to 160 MHz                |
+| Wireless         | **Wi-Fi 6**, Bluetooth 5, **IEEE 802.15.4 (Zigbee 3.0 / Thread)**   |
+| Memory           | 512 KB HP SRAM, 16 KB LP SRAM, 320 KB ROM, **16 MB flash stacked**  |
+| Display          | 1.54-inch e-paper, **200 × 200**                                    |
+| Audio            | **ES8311** codec + microphone + amplifier + MX1.25 speaker header   |
+| RTC              | **PCF85063** (back side)                                            |
+| Environment      | **SHTC3**                                                           |
 | **I/O expander** | **TCA9554** — 8-bit programmable GPIO expander over I²C (back side) |
-| Storage | TF card slot, FAT32 |
-| Power | MX1.25 2-pin Li-ion header |
-| **Expansion** | **2 × 6-pin, 2.54 mm pitch female header** |
-| USB | Type-C, native ESP32-C6 USB |
+| Storage          | TF card slot, FAT32                                                 |
+| Power            | MX1.25 2-pin Li-ion header                                          |
+| **Expansion**    | **2 × 6-pin, 2.54 mm pitch female header**                          |
+| USB              | Type-C, native ESP32-C6 USB                                         |
 
 ## What makes it distinct
 
@@ -59,7 +59,7 @@ that wanted a large buffer.
 
 The [ESP32-S3-ePaper-3.97 schematic](../esp32-s3-epaper-3.97/pinouts-and-buses.md)
 heads its GPIO allocation column **"IO Expander"** while containing **no I/O expander
-part**. This board *does* fit a **TCA9554** and Waveshare documents it explicitly.
+part**. This board _does_ fit a **TCA9554** and Waveshare documents it explicitly.
 
 That makes **template reuse across the family the most probable explanation** for the
 stray heading on the 3.97 — but it is an explanation, not evidence. Tracked as
@@ -75,18 +75,17 @@ prose about a board it did not research.
 
 ## Sources
 
-| ID | Title | Class | URL | Retrieved | Version |
-|---|---|---|---|---|---|
-| `C01` | ESP32-C6-ePaper-1.54 — store listing | primary | `https://www.waveshare.com/esp32-c6-epaper-1.54.htm` | 2026-09-01 | `unknown` |
-| `C02` | ESP32-C6-ePaper-1.54 — documentation | primary | `https://docs.waveshare.com/ESP32-C6-ePaper-1.54` | 2026-09-01 | `unknown` (Docusaurus, undated) |
-
+| ID    | Title                                | Class   | URL                                                  | Retrieved  | Version                         |
+| ----- | ------------------------------------ | ------- | ---------------------------------------------------- | ---------- | ------------------------------- |
+| `C01` | ESP32-C6-ePaper-1.54 — store listing | primary | `https://www.waveshare.com/esp32-c6-epaper-1.54.htm` | 2026-09-01 | `unknown`                       |
+| `C02` | ESP32-C6-ePaper-1.54 — documentation | primary | `https://docs.waveshare.com/ESP32-C6-ePaper-1.54`    | 2026-09-01 | `unknown` (Docusaurus, undated) |
 
 ## Retained artifact
 
 The storefront page this stub was written from is now held with the record:
 
-| File | Bytes | SHA-256 | Retrieved |
-|---|---:|---|---|
+| File                                                                                                                                                       |   Bytes | SHA-256                                                            | Retrieved  |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------ | ---------- |
 | [`artifacts/source-snapshots/storefront-esp32-c6-epaper-1.54-2026-09-01.html`](artifacts/source-snapshots/storefront-esp32-c6-epaper-1.54-2026-09-01.html) | 197,275 | `b84c6c6a02aa036ebee749ba8e7e9d699bccdf8619ab3506efc0aca20d487c50` | 2026-09-01 |
 
 Filed **2026-09-20**; it had been sitting in `archive/devices/waveshare/shared-artifacts/epaper-esp32/research-scratch/survey/`

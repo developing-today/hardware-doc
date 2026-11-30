@@ -7,11 +7,11 @@
 
 Before anything else. In the Arduino IDE, with **XIAO_ESP32S3** selected:
 
-| Setting | Required value | Failure if wrong |
-|---|---|---|
-| **PSRAM** | **OPI PSRAM** | `esp_camera_init()` returns `0x105`; large allocations fail |
-| **Partition Scheme** | **8MB with spiffs (3MB APP/1.5MB SPIFFS)** | Sketch too large; upload rejected |
-| **Flash Size** | **8MB (64Mb)** | Boot loop or truncated app |
+| Setting              | Required value                             | Failure if wrong                                            |
+| -------------------- | ------------------------------------------ | ----------------------------------------------------------- |
+| **PSRAM**            | **OPI PSRAM**                              | `esp_camera_init()` returns `0x105`; large allocations fail |
+| **Partition Scheme** | **8MB with spiffs (3MB APP/1.5MB SPIFFS)** | Sketch too large; upload rejected                           |
+| **Flash Size**       | **8MB (64Mb)**                             | Boot loop or truncated app                                  |
 
 The board has 8 MB of **octal** PSRAM in the ESP32-S3R8 package. "Enabled" alone is not sufficient — it must be **OPI**, not QSPI. This single dropdown is behind a large share of all camera problems reported for this board.
 
@@ -22,9 +22,11 @@ Also relevant: **USB CDC On Boot = Enabled** if you want `Serial` to appear over
 ## 1. Arduino-ESP32
 
 **Board manager URL:**
+
 ```
 https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
 ```
+
 Install **esp32 by Espressif Systems**, then select **XIAO_ESP32S3**.
 
 The board variant is upstream in Espressif's repo, not a Seeed add-on — [`variants/XIAO_ESP32S3/pins_arduino.h`](artifacts/source-snapshots/pins_arduino.h) (local copy retrieved 2026-08-24). It declares `USB_VID 0x2886`, `USB_PID 0x0056`, `LED_BUILTIN 21`, and the `D0`–`D10` map.
@@ -33,11 +35,11 @@ The board variant is upstream in Espressif's repo, not a Seeed add-on — [`vari
 
 Arduino-ESP32 **3.x** is built on ESP-IDF **5.x**; **2.x** on IDF 4.4. Two APIs changed in ways that break most existing XIAO Sense code:
 
-| Area | 2.x | 3.x |
-|---|---|---|
-| I²S / PDM microphone | `I2S.h` Arduino class | `ESP_I2S.h` / IDF `i2s_pdm` driver — **rewritten** |
-| `esp32-camera` | `pin_sscb_sda` | `pin_sccb_sda` (spelling fixed) |
-| LEDC | `ledcSetup()` + `ledcAttachPin()` | `ledcAttach()` |
+| Area                 | 2.x                               | 3.x                                                |
+| -------------------- | --------------------------------- | -------------------------------------------------- |
+| I²S / PDM microphone | `I2S.h` Arduino class             | `ESP_I2S.h` / IDF `i2s_pdm` driver — **rewritten** |
+| `esp32-camera`       | `pin_sscb_sda`                    | `pin_sccb_sda` (spelling fixed)                    |
+| LEDC                 | `ledcSetup()` + `ledcAttachPin()` | `ledcAttach()`                                     |
 
 Practical guidance: **decide which major version you are on first**, then pick examples accordingly. The vendor camera repo ships both — `CameraWebServer_for_esp-arduino_2.0.x` and `..._3.0.x` — in [`examples/selected/SeeedStudio-XIAO-ESP32S3-Sense-camera/`](examples/selected/SeeedStudio-XIAO-ESP32S3-Sense-camera/). Most microphone code found in this survey predates 3.x.
 
@@ -106,23 +108,23 @@ Seeed's board package ships a **TinyUF2 bootloader** for this board, which is no
 
 Contents of [`artifacts/kicad/xiao-esp32s3-package.zip`](artifacts/kicad/xiao-esp32s3-package.zip):
 
-| File | Purpose |
-|---|---|
-| `bootloader-tinyuf2.bin` | UF2-aware second-stage bootloader |
-| `tinyuf2.bin` | the UF2 application, flashed at **`0x410000`** |
-| `partitions-8MB-tinyuf2.csv` | the matching partition table |
-| `pins_arduino.h` | the board variant |
+| File                         | Purpose                                        |
+| ---------------------------- | ---------------------------------------------- |
+| `bootloader-tinyuf2.bin`     | UF2-aware second-stage bootloader              |
+| `tinyuf2.bin`                | the UF2 application, flashed at **`0x410000`** |
+| `partitions-8MB-tinyuf2.csv` | the matching partition table                   |
+| `pins_arduino.h`             | the board variant                              |
 
 The UF2 partition layout differs substantially from the factory one:
 
-| Partition | Offset | Size |
-|---|---|---|
-| `nvs` | `0x9000` | 20 KB |
-| `otadata` | `0xe000` | 8 KB |
-| **`ota_0`** | `0x10000` | **2,048 KB** |
-| **`ota_1`** | `0x210000` | **2,048 KB** |
-| `uf2` (factory) | `0x410000` | 256 KB |
-| **`ffat`** | `0x450000` | **3,776 KB** |
+| Partition       | Offset     | Size         |
+| --------------- | ---------- | ------------ |
+| `nvs`           | `0x9000`   | 20 KB        |
+| `otadata`       | `0xe000`   | 8 KB         |
+| **`ota_0`**     | `0x10000`  | **2,048 KB** |
+| **`ota_1`**     | `0x210000` | **2,048 KB** |
+| `uf2` (factory) | `0x410000` | 256 KB       |
+| **`ffat`**      | `0x450000` | **3,776 KB** |
 
 Trade-off worth understanding: **the app slot shrinks from 3,264 KB to 2,048 KB** — a 37 % reduction — in exchange for a **3.7 MB FAT filesystem** the host can mount. For a camera application already using 90 % of the standard slot, TinyUF2 is likely to be too tight. For a data-logger that wants the host to read its files over USB, it is an excellent fit.
 
@@ -132,21 +134,21 @@ In the Arduino IDE this appears as a **Partition Scheme → "TinyUF2 Compatibili
 
 Honest status. Several of these are advertised but do not support the Sense hardware.
 
-| Runtime | Board | **Camera** | **Microphone** | microSD | Notes |
-|---|---|---|---|---|---|
-| **Arduino** | ✅ | ✅ | ✅ | ✅ | The mainstream path. Everything here assumes it |
-| **ESP-IDF** | ✅ | ✅ | ✅ | ✅ | Most capable; USB device classes only available here |
-| **PlatformIO** (Arduino/IDF) | ✅ | ✅ | ✅ | ✅ | Best for reproducible builds |
-| **ESPHome** | ✅ | ✅ | ✅ | ⚠ | Easiest route to a Home Assistant camera. See [`xiao-esp32s3-sense-ha-cam`](examples/selected/xiao-esp32s3-sense-ha-cam/) |
-| **MicroPython** | ✅ | ❌ **not in mainline** | ⚠ limited | ✅ | Camera needs a custom firmware build with the driver compiled in. See [`Seeed-Studio-XIAO-ESP32S3-GPIOViewer`](examples/selected/Seeed-Studio-XIAO-ESP32S3-GPIOViewer/) |
-| **CircuitPython** | ✅ | ⚠ partial | ⚠ | ✅ | Community board support; camera support is not equivalent to Arduino's |
-| **Zephyr** | ✅ | ❌ | ❌ | ⚠ | Board defined; sensor peripherals not supported |
-| **NuttX** | ✅ | ❌ | ❌ | ⚠ | Wiki has a page; sensors not covered |
-| **MicroBlocks** | ✅ | ❌ | ❌ | ❌ | Educational, GPIO-level |
-| **Rust** (`esp-hal`) | ⚠ | ❌ | ❌ | ⚠ | One unlicensed community crate located |
-| **TinyGo** | ⚠ | ❌ | ❌ | ❌ | XIAO examples exist for the family |
+| Runtime                      | Board | **Camera**             | **Microphone** | microSD | Notes                                                                                                                                                                   |
+| ---------------------------- | ----- | ---------------------- | -------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Arduino**                  | ✅    | ✅                     | ✅             | ✅      | The mainstream path. Everything here assumes it                                                                                                                         |
+| **ESP-IDF**                  | ✅    | ✅                     | ✅             | ✅      | Most capable; USB device classes only available here                                                                                                                    |
+| **PlatformIO** (Arduino/IDF) | ✅    | ✅                     | ✅             | ✅      | Best for reproducible builds                                                                                                                                            |
+| **ESPHome**                  | ✅    | ✅                     | ✅             | ⚠      | Easiest route to a Home Assistant camera. See [`xiao-esp32s3-sense-ha-cam`](examples/selected/xiao-esp32s3-sense-ha-cam/)                                               |
+| **MicroPython**              | ✅    | ❌ **not in mainline** | ⚠ limited     | ✅      | Camera needs a custom firmware build with the driver compiled in. See [`Seeed-Studio-XIAO-ESP32S3-GPIOViewer`](examples/selected/Seeed-Studio-XIAO-ESP32S3-GPIOViewer/) |
+| **CircuitPython**            | ✅    | ⚠ partial             | ⚠             | ✅      | Community board support; camera support is not equivalent to Arduino's                                                                                                  |
+| **Zephyr**                   | ✅    | ❌                     | ❌             | ⚠      | Board defined; sensor peripherals not supported                                                                                                                         |
+| **NuttX**                    | ✅    | ❌                     | ❌             | ⚠      | Wiki has a page; sensors not covered                                                                                                                                    |
+| **MicroBlocks**              | ✅    | ❌                     | ❌             | ❌      | Educational, GPIO-level                                                                                                                                                 |
+| **Rust** (`esp-hal`)         | ⚠    | ❌                     | ❌             | ⚠      | One unlicensed community crate located                                                                                                                                  |
+| **TinyGo**                   | ⚠    | ❌                     | ❌             | ❌      | XIAO examples exist for the family                                                                                                                                      |
 
-**The headline:** if you want the camera, you want Arduino, ESP-IDF or ESPHome. The "MicroPython supported" claim in Seeed's comparison table refers to the *board*, not the Sense peripherals.
+**The headline:** if you want the camera, you want Arduino, ESP-IDF or ESPHome. The "MicroPython supported" claim in Seeed's comparison table refers to the _board_, not the Sense peripherals.
 
 ## 5. USB, serial and recovery
 
@@ -171,6 +173,7 @@ This drops into the mask-ROM download mode, which enumerates unconditionally reg
 # /etc/udev/rules.d/99-xiao-esp32s3.rules
 SUBSYSTEM=="tty", ATTRS{idVendor}=="2886", ATTRS{idProduct}=="0056", MODE="0666", SYMLINK+="xiao-esp32s3"
 ```
+
 VID/PID from `pins_arduino.h`. Status: **`inferred`** — correct VID/PID, standard rule syntax, untested here.
 
 Note the ROM bootloader enumerates with a **different** VID/PID (Espressif's `303a:1001` USB-Serial-JTAG), so a rule matching only `2886:0056` will not match a board in download mode.

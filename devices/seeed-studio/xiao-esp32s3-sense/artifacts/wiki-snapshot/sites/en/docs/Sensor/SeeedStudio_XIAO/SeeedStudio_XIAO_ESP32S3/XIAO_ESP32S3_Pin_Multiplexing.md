@@ -12,8 +12,8 @@ type: project
 last_update:
   date: 4/27/2026
   author: Citric
-createdAt: '2022-11-15'
-updatedAt: '2026-05-27'
+createdAt: "2022-11-15"
+updatedAt: "2026-05-27"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_pin_multiplexing/
 ---
 
@@ -77,33 +77,33 @@ Before everything starts, it is quite essential to have some basic parameters of
 
 **Pin Map**
 
-| XIAO Pin                 | Function         | Chip Pin  | Alternate Functions | Description                          |
-| :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
-| 5V                      | VBUS             |           |                    | Power Input/Output                   |
-| GND                     |                  |           |                    |                                      |
-| 3V3                     | 3V3_OUT          |           |                    | Power Output                         |
-| D0                      | Analog           | GPIO1     | TOUCH1             | GPIO, ADC                            |
-| D1                      | Analog           | GPIO2     | TOUCH2             | GPIO, ADC                            |
-| D2                      | Analog           | GPIO3     | TOUCH3             | GPIO, ADC                            |
-| D3                      | Analog           | GPIO4     | TOUCH4             | GPIO, ADC                            |
-| D4                      | Analog, SDA      | GPIO5     | TOUCH5             | GPIO, I2C Data, ADC                  |
-| D5                      | Analog, SCL      | GPIO6     | TOUCH6             | GPIO, I2C Clock, ADC                 |
-| D6                      | TX               | GPIO43    |                    | GPIO, UART Transmit                  |
-| D7                      | RX               | GPIO44    |                    | GPIO, UART Receive                   |
-| D8                      | Analog, SCK      | GPIO7     | TOUCH7             | GPIO, SPI Clock, ADC                 |
-| D9                      | Analog, MISO     | GPIO8     | TOUCH8             | GPIO, SPI Data, ADC                  |
-| D10                     | Analog, MOSI     | GPIO9     | TOUCH9             | GPIO, SPI Data, ADC                  |
-| D11                     | Analog           | GPIO42    | TOUCH12            | GPIO, ADC                            |
-| D12                     | Analog           | GPIO41    | TOUCH13            | GPIO, ADC                            |
-| MTDO                    |                  | GPIO40    |                    | JTAG                                 |
-| MTDI                    |                  | GPIO41    |                    | JTAG, ADC                            |
-| MTCK                    |                  | GPIO39    |                    | JTAG, ADC                            |
-| MTMS                    |                  | GPIO42    |                    | JTAG, ADC                            |
-| Reset                   |                  | CHIP_PU   |                    |                                      |
-| Boot                    |                  | GPIO0     |                    | Enter Boot Mode                      |
-| U.FL-R-SMT1             |                  | LNA_IN    |                    | UFL antenna                          |
-| CHARGE_LED              |                  |           |                    | CHG-LED                              |
-| USER_LED                |                  | GPIO21    |                    | User Light                           |
+|  XIAO Pin   |   Function   | Chip Pin | Alternate Functions | Description          |
+| :---------: | :----------: | :------: | :-----------------: | :------------------- |
+|     5V      |     VBUS     |          |                     | Power Input/Output   |
+|     GND     |              |          |                     |                      |
+|     3V3     |   3V3_OUT    |          |                     | Power Output         |
+|     D0      |    Analog    |  GPIO1   |       TOUCH1        | GPIO, ADC            |
+|     D1      |    Analog    |  GPIO2   |       TOUCH2        | GPIO, ADC            |
+|     D2      |    Analog    |  GPIO3   |       TOUCH3        | GPIO, ADC            |
+|     D3      |    Analog    |  GPIO4   |       TOUCH4        | GPIO, ADC            |
+|     D4      | Analog, SDA  |  GPIO5   |       TOUCH5        | GPIO, I2C Data, ADC  |
+|     D5      | Analog, SCL  |  GPIO6   |       TOUCH6        | GPIO, I2C Clock, ADC |
+|     D6      |      TX      |  GPIO43  |                     | GPIO, UART Transmit  |
+|     D7      |      RX      |  GPIO44  |                     | GPIO, UART Receive   |
+|     D8      | Analog, SCK  |  GPIO7   |       TOUCH7        | GPIO, SPI Clock, ADC |
+|     D9      | Analog, MISO |  GPIO8   |       TOUCH8        | GPIO, SPI Data, ADC  |
+|     D10     | Analog, MOSI |  GPIO9   |       TOUCH9        | GPIO, SPI Data, ADC  |
+|     D11     |    Analog    |  GPIO42  |       TOUCH12       | GPIO, ADC            |
+|     D12     |    Analog    |  GPIO41  |       TOUCH13       | GPIO, ADC            |
+|    MTDO     |              |  GPIO40  |                     | JTAG                 |
+|    MTDI     |              |  GPIO41  |                     | JTAG, ADC            |
+|    MTCK     |              |  GPIO39  |                     | JTAG, ADC            |
+|    MTMS     |              |  GPIO42  |                     | JTAG, ADC            |
+|    Reset    |              | CHIP_PU  |                     |                      |
+|    Boot     |              |  GPIO0   |                     | Enter Boot Mode      |
+| U.FL-R-SMT1 |              |  LNA_IN  |                     | UFL antenna          |
+| CHARGE_LED  |              |          |                     | CHG-LED              |
+|  USER_LED   |              |  GPIO21  |                     | User Light           |
 
 </TabItem>
 <TabItem value="ESP32S3Sense" label="XIAO ESP32-S3 Sense">
@@ -118,58 +118,58 @@ Before everything starts, it is quite essential to have some basic parameters of
 
 **Pin Map**
 
-| XIAO Pin                 | Function         | Chip Pin  | Alternate Functions | Description                          |
-| :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
-| 5V                      | VBUS             |           |                    | Power Input/Output                   |
-| GND                     |                  |           |                    |                                      |
-| 3V3                     | 3V3_OUT          |           |                    | Power Output                         |
-| D0                      | Analog           | GPIO1     | TOUCH1             | GPIO, ADC                            |
-| D1                      | Analog           | GPIO2     | TOUCH2             | GPIO, ADC                            |
-| D2                      | Analog           | GPIO3     | TOUCH3             | GPIO, ADC                            |
-| D3                      | Analog           | GPIO4     | TOUCH4             | GPIO, ADC                            |
-| D4                      | Analog, SDA      | GPIO5     | TOUCH5             | GPIO, I2C Data, ADC                  |
-| D5                      | Analog, SCL      | GPIO6     | TOUCH6             | GPIO, I2C Clock, ADC                 |
-| D6                      | TX               | GPIO43    |                    | GPIO, UART Transmit                  |
-| D7                      | RX               | GPIO44    |                    | GPIO, UART Receive                   |
-| D8                      | Analog, SCK      | GPIO7     | TOUCH7             | GPIO, SPI Clock, ADC                 |
-| D9                      | Analog, MISO     | GPIO8     | TOUCH8             | GPIO, SPI Data, ADC                  |
-| D10                     | Analog, MOSI     | GPIO9     | TOUCH9             | GPIO, SPI Data, ADC                  |
-| D11                     | Analog           | GPIO42    | TOUCH12            | GPIO, ADC                            |
-| D12                     | Analog           | GPIO41    | TOUCH13            | GPIO, ADC                            |
-| MTDO                    |                  | GPIO40    |                    | JTAG                                 |
-| MTDI                    |                  | GPIO41    |                    | JTAG, ADC                            |
-| MTCK                    |                  | GPIO39    |                    | JTAG, ADC                            |
-| MTMS                    |                  | GPIO42    |                    | JTAG, ADC                            |
-| Reset                   |                  | CHIP_PU   |                    |                                      |
-| Boot                    |                  | GPIO0     |                    | Enter Boot Mode                      |
-| U.FL-R-SMT1             |                  | LNA_IN    |                    | UFL antenna                          |
-| CHARGE_LED              |                  |           |                    | CHG-LED                              |
-| USER_LED                |                  | GPIO21    |                    | User Light                           |
-| Digital microphone_CLK  |                  | GPIO42    |                    | PDM clock pin for MIC                |
-| Digital microphone_DATA |                  | GPIO41    |                    | PDM data pin for MIC                 |
-| Onboard SD Card__CS     |                  | GPIO3     |                    | SD card chip select pin              |
-| Onboard SD Card_SCK     |                  | GPIO7     |                    | SD card clock pin                    |
-| Onboard SD Card_MISO    |                  | GPIO8     |                    | SD card data input pin               |
-| Onboard SD Card Slot_MOSI|                 | GPIO9     |                    | SD card data output pin              |
+|         XIAO Pin          |   Function   | Chip Pin | Alternate Functions | Description             |
+| :-----------------------: | :----------: | :------: | :-----------------: | :---------------------- |
+|            5V             |     VBUS     |          |                     | Power Input/Output      |
+|            GND            |              |          |                     |                         |
+|            3V3            |   3V3_OUT    |          |                     | Power Output            |
+|            D0             |    Analog    |  GPIO1   |       TOUCH1        | GPIO, ADC               |
+|            D1             |    Analog    |  GPIO2   |       TOUCH2        | GPIO, ADC               |
+|            D2             |    Analog    |  GPIO3   |       TOUCH3        | GPIO, ADC               |
+|            D3             |    Analog    |  GPIO4   |       TOUCH4        | GPIO, ADC               |
+|            D4             | Analog, SDA  |  GPIO5   |       TOUCH5        | GPIO, I2C Data, ADC     |
+|            D5             | Analog, SCL  |  GPIO6   |       TOUCH6        | GPIO, I2C Clock, ADC    |
+|            D6             |      TX      |  GPIO43  |                     | GPIO, UART Transmit     |
+|            D7             |      RX      |  GPIO44  |                     | GPIO, UART Receive      |
+|            D8             | Analog, SCK  |  GPIO7   |       TOUCH7        | GPIO, SPI Clock, ADC    |
+|            D9             | Analog, MISO |  GPIO8   |       TOUCH8        | GPIO, SPI Data, ADC     |
+|            D10            | Analog, MOSI |  GPIO9   |       TOUCH9        | GPIO, SPI Data, ADC     |
+|            D11            |    Analog    |  GPIO42  |       TOUCH12       | GPIO, ADC               |
+|            D12            |    Analog    |  GPIO41  |       TOUCH13       | GPIO, ADC               |
+|           MTDO            |              |  GPIO40  |                     | JTAG                    |
+|           MTDI            |              |  GPIO41  |                     | JTAG, ADC               |
+|           MTCK            |              |  GPIO39  |                     | JTAG, ADC               |
+|           MTMS            |              |  GPIO42  |                     | JTAG, ADC               |
+|           Reset           |              | CHIP_PU  |                     |                         |
+|           Boot            |              |  GPIO0   |                     | Enter Boot Mode         |
+|        U.FL-R-SMT1        |              |  LNA_IN  |                     | UFL antenna             |
+|        CHARGE_LED         |              |          |                     | CHG-LED                 |
+|         USER_LED          |              |  GPIO21  |                     | User Light              |
+|  Digital microphone_CLK   |              |  GPIO42  |                     | PDM clock pin for MIC   |
+|  Digital microphone_DATA  |              |  GPIO41  |                     | PDM data pin for MIC    |
+|   Onboard SD Card\_\_CS   |              |  GPIO3   |                     | SD card chip select pin |
+|    Onboard SD Card_SCK    |              |  GPIO7   |                     | SD card clock pin       |
+|   Onboard SD Card_MISO    |              |  GPIO8   |                     | SD card data input pin  |
+| Onboard SD Card Slot_MOSI |              |  GPIO9   |                     | SD card data output pin |
 
 **Camera**
 
-| Chip Pin  | Description                          |
-| :-------: | :---------------------------------- |
-| GPIO10    | Camera-related clock pin            |
-| GPIO11    | Camera video data pin (Y8)          |
-| GPIO12    | Camera video data pin (Y7)          |
-| GPIO13    | Camera pixel clock pin              |
-| GPIO14    | Camera video data pin (Y6)          |
-| GPIO15    | Camera video data pin (Y2)          |
-| GPIO16    | Camera video data pin (Y5)          |
-| GPIO17    | Camera video data pin (Y3)          |
-| GPIO18    | Camera video data pin (Y4)          |
-| GPIO40    | I2C data pin for Camera             |
-| GPIO39    | I2C clock pin for Camera            |
-| GPIO38    | Camera vertical sync pin            |
-| GPIO47    | Camera horizontal sync pin          |
-| GPIO48    | Camera video data pin (Y9)          |
+| Chip Pin | Description                |
+| :------: | :------------------------- |
+|  GPIO10  | Camera-related clock pin   |
+|  GPIO11  | Camera video data pin (Y8) |
+|  GPIO12  | Camera video data pin (Y7) |
+|  GPIO13  | Camera pixel clock pin     |
+|  GPIO14  | Camera video data pin (Y6) |
+|  GPIO15  | Camera video data pin (Y2) |
+|  GPIO16  | Camera video data pin (Y5) |
+|  GPIO17  | Camera video data pin (Y3) |
+|  GPIO18  | Camera video data pin (Y4) |
+|  GPIO40  | I2C data pin for Camera    |
+|  GPIO39  | I2C clock pin for Camera   |
+|  GPIO38  | Camera vertical sync pin   |
+|  GPIO47  | Camera horizontal sync pin |
+|  GPIO48  | Camera video data pin (Y9) |
 
 </TabItem>
 <TabItem value="ESP32S3Plus" label="XIAO ESP32-S3 Plus">
@@ -184,50 +184,51 @@ Before everything starts, it is quite essential to have some basic parameters of
 
 **Pin Map**
 
-| XIAO Pin                 | Function         | Chip Pin  | Alternate Functions | Description                          |
-| :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
-| 5V                      | VBUS             |           |                    | Power Input/Output                   |
-| GND                     |                  |           |                    |                                      |
-| 3V3                     | 3V3_OUT          |           |                    | Power Output                         |
-| D0                      | Analog           | GPIO1     |                    | GPIO, ADC                            |
-| D1                      | Analog           | GPIO2     |                    | GPIO, ADC                            |
-| D2                      | Analog           | GPIO3     |                    | GPIO, ADC                            |
-| D3                      | Analog           | GPIO4     |                    | GPIO, ADC                            |
-| D4                      | Analog, SDA      | GPIO5     |                    | GPIO, I2C Data, ADC                  |
-| D5                      | Analog, SCL      | GPIO6     |                    | GPIO, I2C Clock, ADC                 |
-| D6                      | TX               | GPIO43    |                    | GPIO, UART Transmit                  |
-| D7                      | RX               | GPIO44    |                    | GPIO, UART Receive                   |
-| D8                      | Analog, SCK      | GPIO7     |                    | GPIO, SPI Clock, ADC                 |
-| D9                      | Analog, MISO     | GPIO8     |                    | GPIO, SPI Data, ADC                  |
-| D10                     | Analog, MOSI     | GPIO9     |                    | GPIO, SPI Data, ADC                  |
-| D11                     |                  | GPIO38    |                    | GPIO, ADC                            |
-| D12                     |                  | GPIO39    |                    | GPIO, ADC                            |
-| D13                     |                  | GPIO40    |                    |                                      |
-| D14                     |                  | GPIO41    |                    |                                      |
-| D15                     |                  | GPIO42    |                    |                                      |
-| D16                     |                  | GPIO10    |                    |                                      |
-| D17                     |                  | GPIO13    |                    |                                      |
-| D18                     |                  | GPIO12    |                    |                                      |
-| D19                     |                  | GPIO11    |                    |                                      |
-| MTDO                    |                  | GPIO40    |                    | JTAG                                 |
-| MTDI                    |                  | GPIO41    |                    | JTAG, ADC                            |
-| MTCK                    |                  | GPIO39    |                    | JTAG, ADC                            |
-| MTMS                    |                  | GPIO42    |                    | JTAG, ADC                            |
-| Reset                   |                  | CHIP_PU   |                    |                                      |
-| Boot                    |                  | GPIO0     |                    | Enter Boot Mode                      |
-| ADC_BAT                 |                  | GPIO10    |                    | Read the BAT voltage value           |
-| U.FL-R-SMT1             |                  | LNA_IN    |                    | UFL antenna                          |
-| CHARGE_LED              |                  | VCC_3V3   |                    | CHG-LED                              |
-| USER_LED                |                  | GPIO21    |                    | User Light                           |
+|  XIAO Pin   |   Function   | Chip Pin | Alternate Functions | Description                |
+| :---------: | :----------: | :------: | :-----------------: | :------------------------- |
+|     5V      |     VBUS     |          |                     | Power Input/Output         |
+|     GND     |              |          |                     |                            |
+|     3V3     |   3V3_OUT    |          |                     | Power Output               |
+|     D0      |    Analog    |  GPIO1   |                     | GPIO, ADC                  |
+|     D1      |    Analog    |  GPIO2   |                     | GPIO, ADC                  |
+|     D2      |    Analog    |  GPIO3   |                     | GPIO, ADC                  |
+|     D3      |    Analog    |  GPIO4   |                     | GPIO, ADC                  |
+|     D4      | Analog, SDA  |  GPIO5   |                     | GPIO, I2C Data, ADC        |
+|     D5      | Analog, SCL  |  GPIO6   |                     | GPIO, I2C Clock, ADC       |
+|     D6      |      TX      |  GPIO43  |                     | GPIO, UART Transmit        |
+|     D7      |      RX      |  GPIO44  |                     | GPIO, UART Receive         |
+|     D8      | Analog, SCK  |  GPIO7   |                     | GPIO, SPI Clock, ADC       |
+|     D9      | Analog, MISO |  GPIO8   |                     | GPIO, SPI Data, ADC        |
+|     D10     | Analog, MOSI |  GPIO9   |                     | GPIO, SPI Data, ADC        |
+|     D11     |              |  GPIO38  |                     | GPIO, ADC                  |
+|     D12     |              |  GPIO39  |                     | GPIO, ADC                  |
+|     D13     |              |  GPIO40  |                     |                            |
+|     D14     |              |  GPIO41  |                     |                            |
+|     D15     |              |  GPIO42  |                     |                            |
+|     D16     |              |  GPIO10  |                     |                            |
+|     D17     |              |  GPIO13  |                     |                            |
+|     D18     |              |  GPIO12  |                     |                            |
+|     D19     |              |  GPIO11  |                     |                            |
+|    MTDO     |              |  GPIO40  |                     | JTAG                       |
+|    MTDI     |              |  GPIO41  |                     | JTAG, ADC                  |
+|    MTCK     |              |  GPIO39  |                     | JTAG, ADC                  |
+|    MTMS     |              |  GPIO42  |                     | JTAG, ADC                  |
+|    Reset    |              | CHIP_PU  |                     |                            |
+|    Boot     |              |  GPIO0   |                     | Enter Boot Mode            |
+|   ADC_BAT   |              |  GPIO10  |                     | Read the BAT voltage value |
+| U.FL-R-SMT1 |              |  LNA_IN  |                     | UFL antenna                |
+| CHARGE_LED  |              | VCC_3V3  |                     | CHG-LED                    |
+|  USER_LED   |              |  GPIO21  |                     | User Light                 |
 
 </TabItem>
 </Tabs>
 
 :::caution
+
 - Although the XIAO ESP32-S3 assigns GPIO41 and GPIO42 to pins A11 and A12, due to the nature of the ESP32-S3 chip, pins A11 and A12 do not support ADC functionality. Please be sure to distinguish and differentiate between them.
 
 - The B2B connector of XIAO ESP32-S3 Plus is compatible with [Wio-SX1262 extension board](https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html) but not with Plug-in camera sensor board.
-:::
+  :::
 
 - 5V - This is 5v out from the USB port. You can also use this as a voltage input but you must have some sort of diode (schottky, signal, power) between your external power source and this pin with anode to battery, cathode to 5V pin.
 
@@ -780,7 +781,7 @@ So next, we will use the pins led out by the chip for serial communication.
 Core Function that need to be include:
 
 - `Serial1.begin(BAUD,SERIAL_8N1,RX_PIN,TX_PIN);` -- enalbe Serial1,the function prototype : `<Serial.Type>.begin(unsigned long baud, uint32_t config, int8_t rxPin, int8_t txPin);`
-  - `baud`  :baud rate
+  - `baud` :baud rate
   - `config`:Configuration bit
   - `rxPin` :Receive Pin
   - `txPin` :Send Pin
@@ -1321,12 +1322,12 @@ This issue may also manifest as an empty serial output in Arduino IDE 2.x, and i
 A: The following is a list of supported/unsupported features provided by [ESP32](https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries.html). As of April 10, 2023.
 
 | Peripheral    | ESP32         | ESP32-S2      | ESP32-C3      | ESP32-S3      | Comments               |
-|---------------|---------------|---------------|---------------|---------------|------------------------|
+| ------------- | ------------- | ------------- | ------------- | ------------- | ---------------------- |
 | ADC           | Yes           | Yes           | Yes           | Yes           |                        |
 | Bluetooth     | Yes           | Not Supported | Not Supported | Not Supported | Bluetooth Classic      |
 | BLE           | Yes           | Not Supported | Yes           | Yes           |                        |
 | DAC           | Yes           | Yes           | Not Supported | Not Supported |                        |
-| Ethernet      | Yes           | Not Supported | Not Supported | Not Supported | (*)                    |
+| Ethernet      | Yes           | Not Supported | Not Supported | Not Supported | (\*)                   |
 | GPIO          | Yes           | Yes           | Yes           | Yes           |                        |
 | Hall Sensor   | Yes           | Not Supported | Not Supported | Not Supported |                        |
 | I2C           | Yes           | Yes           | Yes           | Yes           |                        |

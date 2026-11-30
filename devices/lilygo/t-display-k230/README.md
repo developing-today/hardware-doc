@@ -1,25 +1,23 @@
 # LILYGO T-Display K230 / T-Display K230 Kit
 
-> **Product IDs:** bare board `K256` / `K256-A` / `K256-B` / `K256-C` · kit `K256-03` / `K277` / `K256-04` / `K256-04-A`
-> **Status:** in production, actively developed (BSP `v0.2.4`, 2026-09-03) · **Research retrieved 2026-09-04**
-> **Evidence basis:** LilyGO's own board-support repository at commit `bb831ab358b66f5bd9a87ecd7c580fee4537492e`, the Shopify product JSON, the LilyGO wiki, the Canaan K230 datasheets, and Reddit threads. **No hardware was in hand; nothing below was executed or measured.**
+> **Product IDs:** bare board `K256` / `K256-A` / `K256-B` / `K256-C` · kit `K256-03` / `K277` / `K256-04` / `K256-04-A` > **Status:** in production, actively developed (BSP `v0.2.4`, 2026-09-03) · **Research retrieved 2026-09-04** > **Evidence basis:** LilyGO's own board-support repository at commit `bb831ab358b66f5bd9a87ecd7c580fee4537492e`, the Shopify product JSON, the LilyGO wiki, the Canaan K230 datasheets, and Reddit threads. **No hardware was in hand; nothing below was executed or measured.**
 
 ---
 
 ## 1. Identity, SKUs and variants
 
 The board's **confirmed marketed name is "T-Display K230"**, and the keyboard bundle is
-**"T-Display K230 Kit"**. It is *not* a T-Deck, not a "T-Deck K230", not a "T-K230" and not a
+**"T-Display K230 Kit"**. It is _not_ a T-Deck, not a "T-Deck K230", not a "T-K230" and not a
 "Cardputer". Those were plausible names to search for and every one of them is wrong; LilyGO
 files this product in its **T-Display** series, alongside T-Display-S3 and T-Display P4.
 
 ### The SKU trap
 
-| String | What it actually is |
-|---|---|
-| **`K230`** | A **LilyGO stock code for the transparent-shell T-Embed CC1101** — an ESP32-S3 board containing no Kendryte silicon at all. It is the top hit when you search the LilyGO store for "K230". |
-| `K230-A`, `K230DE`, `K230US`, `K230-ADE`, `K230-AUS` | Same T-Embed CC1101, black shell and regional-warehouse suffixes. |
-| **`K256*` / `K277`** | The **actual Kendryte K230 boards.** |
+| String                                               | What it actually is                                                                                                                                                                        |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`K230`**                                           | A **LilyGO stock code for the transparent-shell T-Embed CC1101** — an ESP32-S3 board containing no Kendryte silicon at all. It is the top hit when you search the LilyGO store for "K230". |
+| `K230-A`, `K230DE`, `K230US`, `K230-ADE`, `K230-AUS` | Same T-Embed CC1101, black shell and regional-warehouse suffixes.                                                                                                                          |
+| **`K256*` / `K277`**                                 | The **actual Kendryte K230 boards.**                                                                                                                                                       |
 
 **LilyGO stock codes collide with chip part numbers and carry no information about silicon.**
 Never infer hardware from a LilyGO SKU. (Reusable version of this finding:
@@ -29,12 +27,12 @@ Never infer hardware from a LilyGO SKU. (Reusable version of this finding:
 
 Shopify product id `8182759063733`, created **2025-03-21 13:52 +08:00**, published **2025-03-21 14:22 +08:00**.
 
-| SKU | Variant | Price (2026-09-04) | Available |
-|---|---|---:|---|
-| `K256` | 868 MHz | $98.79 | yes |
-| `K256-A` | 915 MHz | $98.79 | yes |
-| `K256-B` | 923 MHz | $98.79 | yes |
-| `K256-C` | 433 MHz | $98.79 | yes |
+| SKU      | Variant | Price (2026-09-04) | Available |
+| -------- | ------- | -----------------: | --------- |
+| `K256`   | 868 MHz |             $98.79 | yes       |
+| `K256-A` | 915 MHz |             $98.79 | yes       |
+| `K256-B` | 923 MHz |             $98.79 | yes       |
+| `K256-C` | 433 MHz |             $98.79 | yes       |
 
 All four differ **only** in the LoRa band. Same PCB, same silicon otherwise.
 
@@ -42,15 +40,15 @@ All four differ **only** in the LoRa band. Same PCB, same silicon otherwise.
 
 Shopify product id `10544222011573`, created **2026-08-06 09:31 +08:00**, published **2026-08-20 15:10 +08:00**.
 
-| SKU | Variant | Price (2026-09-04) | What you get |
-|---|---|---:|---|
-| `K256-03` | Main Unit / **SX1262** / 868 MHz | **$150.31** | K230 main unit in the kit configuration |
-| `K277` | Main Unit / **LR2021** / 830–940 MHz | **$153.01** | Same, with the newer multi-protocol radio |
-| `K256-04` | **Keyboard Only** / **with nRF9151** | **$113.25** | Keyboard base including the cellular/GNSS SiP |
-| `K256-04-A` | **Keyboard Only** / **without nRF9151** | **$70.94** | Keyboard base, no cellular |
+| SKU         | Variant                                 | Price (2026-09-04) | What you get                                  |
+| ----------- | --------------------------------------- | -----------------: | --------------------------------------------- |
+| `K256-03`   | Main Unit / **SX1262** / 868 MHz        |        **$150.31** | K230 main unit in the kit configuration       |
+| `K277`      | Main Unit / **LR2021** / 830–940 MHz    |        **$153.01** | Same, with the newer multi-protocol radio     |
+| `K256-04`   | **Keyboard Only** / **with nRF9151**    |        **$113.25** | Keyboard base including the cellular/GNSS SiP |
+| `K256-04-A` | **Keyboard Only** / **without nRF9151** |         **$70.94** | Keyboard base, no cellular                    |
 
 **Read that table carefully — it is the single most misread thing about this product.** "Main
-Unit" and "Keyboard Only" are *separate purchases*. There is no single SKU that is "the whole
+Unit" and "Keyboard Only" are _separate purchases_. There is no single SKU that is "the whole
 handheld". A buyer wanting the complete keyboard handheld with cellular pays
 **$150.31 + $113.25 = $263.56** before shipping. A Reddit user on the launch thread asked
 exactly this — "I'm confused on what is what… I want the kit with the keyboard. What do I buy?"
@@ -71,11 +69,11 @@ battery (R-BARE).
 
 ### Related but distinct
 
-| Product | Relationship |
-|---|---|
-| **T-Display P4** | Espressif ESP32-P4 sibling in the same T-Display line, with **its own, incompatible keyboard** (`/products/t-display-p4-keyboard`). LilyGO confirmed on 2026-07-28: "the keyboard for the T-Display K230 does **not** fit the T-Display P4". |
-| **T-Deck / T-Deck Plus / T-Deck Pro / T-Deck MAX** | LilyGO's *other* keyboard handheld family, all ESP32-S3. Different series, different keyboard, different everything. A sibling session documents **T-Display-S3 and variants** in this repository (expected at `devices/lilygo/t-display-s3*`; not yet present at the time of writing, so no link is given). |
-| **CanMV-K230**, **BPI-CanMV-K230D-Zero** | Other K230 boards; see [the K230 component record](../../../components/canaan/k230/README.md#13-notable-k230-boards). |
+| Product                                            | Relationship                                                                                                                                                                                                                                                                                                 |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **T-Display P4**                                   | Espressif ESP32-P4 sibling in the same T-Display line, with **its own, incompatible keyboard** (`/products/t-display-p4-keyboard`). LilyGO confirmed on 2026-07-28: "the keyboard for the T-Display K230 does **not** fit the T-Display P4".                                                                 |
+| **T-Deck / T-Deck Plus / T-Deck Pro / T-Deck MAX** | LilyGO's _other_ keyboard handheld family, all ESP32-S3. Different series, different keyboard, different everything. A sibling session documents **T-Display-S3 and variants** in this repository (expected at `devices/lilygo/t-display-s3*`; not yet present at the time of writing, so no link is given). |
+| **CanMV-K230**, **BPI-CanMV-K230D-Zero**           | Other K230 boards; see [the K230 component record](../../../components/canaan/k230/README.md#13-notable-k230-boards).                                                                                                                                                                                        |
 
 ---
 
@@ -104,19 +102,19 @@ Images with full provenance: [`media.md`](media.md) and [`media/manifest.json`](
 Full timeline with sources: [`product-history-and-family.md`](product-history-and-family.md).
 Condensed:
 
-| Date | Event | Evidence |
-|---|---|---|
-| 2023-07-06 | Canaan K230 datasheet V1.0 | C1 |
-| 2023-10-24 | CanMV-K230 reference board covered by CNX-Software | N1 |
-| **2025-03-21** | **T-Display K230 created and published on lilygo.cc**; announced on r/LilyGO the same day; **sold out within days** | D1, R-LAUNCH |
-| 2025-03-26 | oreboot maintainer publicly notes oreboot supports K230 and boots Linux from mask ROM over USB in ~3 s | R-OREBOOT |
-| 2025-07-07 | r/meshtastic post reaches **187 points / 40 comments** — the board's largest single moment of attention | R-MESH |
-| 2026-07-28 | Keyboard announced on r/LilyGO | R-KB |
-| **2026-08-06 / 2026-08-20** | **T-Display K230 Kit created / published**; announced on r/LilyGO (83 points) | D2, R-KIT |
-| 2026-08-13 | BSP repository `Xinyuan-LilyGO/T-Display-K230` created | G1 |
-| 2026-08-16 | nRF52840 AT firmware build `r4` | G3 |
-| 2026-08-23 · 2026-08-14 | nRF52840 and nRF9151 firmware repositories last pushed | G3, G4 |
-| **2026-09-03** | BSP **v0.2.4** — PicoClaw chat app, Meshtastic map-tile download, storage expansion, async I²C scan | G1 |
+| Date                        | Event                                                                                                               | Evidence     |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------ |
+| 2023-07-06                  | Canaan K230 datasheet V1.0                                                                                          | C1           |
+| 2023-10-24                  | CanMV-K230 reference board covered by CNX-Software                                                                  | N1           |
+| **2025-03-21**              | **T-Display K230 created and published on lilygo.cc**; announced on r/LilyGO the same day; **sold out within days** | D1, R-LAUNCH |
+| 2025-03-26                  | oreboot maintainer publicly notes oreboot supports K230 and boots Linux from mask ROM over USB in ~3 s              | R-OREBOOT    |
+| 2025-07-07                  | r/meshtastic post reaches **187 points / 40 comments** — the board's largest single moment of attention             | R-MESH       |
+| 2026-07-28                  | Keyboard announced on r/LilyGO                                                                                      | R-KB         |
+| **2026-08-06 / 2026-08-20** | **T-Display K230 Kit created / published**; announced on r/LilyGO (83 points)                                       | D2, R-KIT    |
+| 2026-08-13                  | BSP repository `Xinyuan-LilyGO/T-Display-K230` created                                                              | G1           |
+| 2026-08-16                  | nRF52840 AT firmware build `r4`                                                                                     | G3           |
+| 2026-08-23 · 2026-08-14     | nRF52840 and nRF9151 firmware repositories last pushed                                                              | G3, G4       |
+| **2026-09-03**              | BSP **v0.2.4** — PicoClaw chat app, Meshtastic map-tile download, storage expansion, async I²C scan                 | G1           |
 
 **Culture.** This is a LilyGO product in the strong sense: shipped early, documented late,
 supported publicly on Reddit by `u/LilyGoXinyuan`, and improved rapidly afterwards. The BSP
@@ -131,30 +129,30 @@ described in [§8](#8-shortcomings-and-constraints).
 
 Every functional part links to its component record.
 
-| Function | Part | Interface / detail | Component record |
-|---|---|---|---|
-| **SoC** | **Canaan Kendryte K230** | 2 × XuanTie C908 RISC-V 64-bit: **CPU1 @ 1.6 GHz with RVV 1.0**, CPU0 @ 800 MHz; KPU/NPU, DPU, 2.5D GPU, H.264+H.265 VPU, ISP | [canaan/k230](../../../components/canaan/k230/README.md) |
-| **DRAM** | LPDDR4, **8 Gb = 1 GB**, 32-bit | external (K230 13 × 13 mm package, not the K230D SiP) | [canaan/k230](../../../components/canaan/k230/README.md#6-audio-memory-and-peripherals) |
-| **Display** | **RM69A10** 4.1″ AMOLED | MIPI DSI, **RGB 568 × 1232**, `GPIO22` reset, `GPIO25` enable, DSI-command backlight | [raydium/rm69a10](../../../components/raydium/rm69a10/README.md) |
-| **Touch** | **Goodix GT9895** ("Berlin") | I²C3 `GPIO37`/`GPIO36`, addr **`0x5D`**, IRQ `GPIO23`, RST `GPIO24` | [goodix/gt9895](../../../components/goodix/gt9895/README.md) |
-| **Camera** | **GalaxyCore GC2093** 2 MP | MIPI CSI + I²C0 `GPIO49`/`GPIO48`, addr **`0x37`** | [galaxycore/gc2093](../../../components/galaxycore/gc2093/README.md) |
-| **Wi-Fi** | **Realtek RTL8189FS** | SDIO, 802.11 b/g/n 2.4 GHz, `wlan0` | [realtek/rtl8189fs](../../../components/realtek/rtl8189fs/README.md) |
-| **Bluetooth** | **USB dongle** (CSR8510/8891 workaround) | *no on-board BT radio* | see [features/wifi-and-bluetooth.md](features/wifi-and-bluetooth.md) |
-| **Ethernet** | **RTL8152B** claimed, 100 Mbps, `eth0` | USB-attached; **K230 has no Ethernet MAC** | [realtek/rtl8152b](../../../components/realtek/rtl8152b/README.md) |
-| **LoRa** | **Semtech SX1262** *or* **LR2021** | SPI `GPIO15/16/17`, CS `GPIO14`, RST `GPIO5`, BUSY `GPIO19`, IRQ `GPIO20`, PWR `GPIO44`; **spidev + RadioLib** | [semtech/sx1262](../../../components/semtech/sx1262/README.md) · [semtech/lr2021](../../../components/semtech/lr2021/README.md) |
-| **HDMI bridge** | **LT9611** — *presence unconfirmed* | shares touch I²C/IRQ/reset; boot-time alternative to AMOLED | [lontium/lt9611](../../../components/lontium/lt9611/README.md) |
-| **Storage** | microSD | MMC1 `GPIO54–59`; **also the boot medium** | [generic/micro-sd-sdmmc](../../../components/generic/micro-sd-sdmmc/README.md) |
-| **Keyboard scanner** | **TI TCA8418** | I²C4, addr **`0x34`**, RST `GPIO43`, IRQ `GPIO42`; **7 ROW × 10 COL** | [texas-instruments/tca8418](../../../components/texas-instruments/tca8418/README.md) |
-| **GPIO expander** | **XL9555** | I²C4, addr **probed** in `0x20–0x27` | [xlsemi/xl9555](../../../components/xlsemi/xl9555/README.md) |
-| **Charger** | **TI BQ25896** | I²C4, addr **`0x6B`** | [texas-instruments/bq25896](../../../components/texas-instruments/bq25896/README.md) |
-| **Fuel gauge** | **TI BQ27220** | I²C4, addr **`0x55`** | [texas-instruments/bq27220](../../../components/texas-instruments/bq27220/README.md) |
-| **Cellular + GNSS** | **Nordic nRF9151** | UART3 `GPIO28/29` @115200, enable `GPIO2`; NCS v3.4.0 Serial LTE Modem | [nordic-semiconductor/nrf9151](../../../components/nordic-semiconductor/nrf9151/README.md) |
-| **BLE central** | **Nordic nRF52840** | UART1 `GPIO3/4` @115200; also drives the 21700 5 V boost on `P0.04` | [nordic-semiconductor/nrf52840](../../../components/nordic-semiconductor/nrf52840/README.md) |
-| **Audio amp** | **MAX98357A** | I²S `GPIO32/33/35`, SD `GPIO34` | [analog-devices/max98357a](../../../components/analog-devices/max98357a/README.md) |
-| **Temp/humidity** | **AHT20** | I²C4, addr **`0x38`** | [asair/aht20](../../../components/asair/aht20/README.md) |
-| **PMIC, speaker amp, microphone, 21700 pack** | **unidentified** | — | [unidentified/t-display-k230](../../../components/unidentified/t-display-k230/README.md) |
-| Dimensions | 104 × 51 × 15.5 mm (board) · ~110 × 58 × 30 mm (cased) | | |
-| USB charging | 5 V, 500 mA | | |
+| Function                                      | Part                                                   | Interface / detail                                                                                                            | Component record                                                                                                                |
+| --------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **SoC**                                       | **Canaan Kendryte K230**                               | 2 × XuanTie C908 RISC-V 64-bit: **CPU1 @ 1.6 GHz with RVV 1.0**, CPU0 @ 800 MHz; KPU/NPU, DPU, 2.5D GPU, H.264+H.265 VPU, ISP | [canaan/k230](../../../components/canaan/k230/README.md)                                                                        |
+| **DRAM**                                      | LPDDR4, **8 Gb = 1 GB**, 32-bit                        | external (K230 13 × 13 mm package, not the K230D SiP)                                                                         | [canaan/k230](../../../components/canaan/k230/README.md#6-audio-memory-and-peripherals)                                         |
+| **Display**                                   | **RM69A10** 4.1″ AMOLED                                | MIPI DSI, **RGB 568 × 1232**, `GPIO22` reset, `GPIO25` enable, DSI-command backlight                                          | [raydium/rm69a10](../../../components/raydium/rm69a10/README.md)                                                                |
+| **Touch**                                     | **Goodix GT9895** ("Berlin")                           | I²C3 `GPIO37`/`GPIO36`, addr **`0x5D`**, IRQ `GPIO23`, RST `GPIO24`                                                           | [goodix/gt9895](../../../components/goodix/gt9895/README.md)                                                                    |
+| **Camera**                                    | **GalaxyCore GC2093** 2 MP                             | MIPI CSI + I²C0 `GPIO49`/`GPIO48`, addr **`0x37`**                                                                            | [galaxycore/gc2093](../../../components/galaxycore/gc2093/README.md)                                                            |
+| **Wi-Fi**                                     | **Realtek RTL8189FS**                                  | SDIO, 802.11 b/g/n 2.4 GHz, `wlan0`                                                                                           | [realtek/rtl8189fs](../../../components/realtek/rtl8189fs/README.md)                                                            |
+| **Bluetooth**                                 | **USB dongle** (CSR8510/8891 workaround)               | _no on-board BT radio_                                                                                                        | see [features/wifi-and-bluetooth.md](features/wifi-and-bluetooth.md)                                                            |
+| **Ethernet**                                  | **RTL8152B** claimed, 100 Mbps, `eth0`                 | USB-attached; **K230 has no Ethernet MAC**                                                                                    | [realtek/rtl8152b](../../../components/realtek/rtl8152b/README.md)                                                              |
+| **LoRa**                                      | **Semtech SX1262** _or_ **LR2021**                     | SPI `GPIO15/16/17`, CS `GPIO14`, RST `GPIO5`, BUSY `GPIO19`, IRQ `GPIO20`, PWR `GPIO44`; **spidev + RadioLib**                | [semtech/sx1262](../../../components/semtech/sx1262/README.md) · [semtech/lr2021](../../../components/semtech/lr2021/README.md) |
+| **HDMI bridge**                               | **LT9611** — _presence unconfirmed_                    | shares touch I²C/IRQ/reset; boot-time alternative to AMOLED                                                                   | [lontium/lt9611](../../../components/lontium/lt9611/README.md)                                                                  |
+| **Storage**                                   | microSD                                                | MMC1 `GPIO54–59`; **also the boot medium**                                                                                    | [generic/micro-sd-sdmmc](../../../components/generic/micro-sd-sdmmc/README.md)                                                  |
+| **Keyboard scanner**                          | **TI TCA8418**                                         | I²C4, addr **`0x34`**, RST `GPIO43`, IRQ `GPIO42`; **7 ROW × 10 COL**                                                         | [texas-instruments/tca8418](../../../components/texas-instruments/tca8418/README.md)                                            |
+| **GPIO expander**                             | **XL9555**                                             | I²C4, addr **probed** in `0x20–0x27`                                                                                          | [xlsemi/xl9555](../../../components/xlsemi/xl9555/README.md)                                                                    |
+| **Charger**                                   | **TI BQ25896**                                         | I²C4, addr **`0x6B`**                                                                                                         | [texas-instruments/bq25896](../../../components/texas-instruments/bq25896/README.md)                                            |
+| **Fuel gauge**                                | **TI BQ27220**                                         | I²C4, addr **`0x55`**                                                                                                         | [texas-instruments/bq27220](../../../components/texas-instruments/bq27220/README.md)                                            |
+| **Cellular + GNSS**                           | **Nordic nRF9151**                                     | UART3 `GPIO28/29` @115200, enable `GPIO2`; NCS v3.4.0 Serial LTE Modem                                                        | [nordic-semiconductor/nrf9151](../../../components/nordic-semiconductor/nrf9151/README.md)                                      |
+| **BLE central**                               | **Nordic nRF52840**                                    | UART1 `GPIO3/4` @115200; also drives the 21700 5 V boost on `P0.04`                                                           | [nordic-semiconductor/nrf52840](../../../components/nordic-semiconductor/nrf52840/README.md)                                    |
+| **Audio amp**                                 | **MAX98357A**                                          | I²S `GPIO32/33/35`, SD `GPIO34`                                                                                               | [analog-devices/max98357a](../../../components/analog-devices/max98357a/README.md)                                              |
+| **Temp/humidity**                             | **AHT20**                                              | I²C4, addr **`0x38`**                                                                                                         | [asair/aht20](../../../components/asair/aht20/README.md)                                                                        |
+| **PMIC, speaker amp, microphone, 21700 pack** | **unidentified**                                       | —                                                                                                                             | [unidentified/t-display-k230](../../../components/unidentified/t-display-k230/README.md)                                        |
+| Dimensions                                    | 104 × 51 × 15.5 mm (board) · ~110 × 58 × 30 mm (cased) |                                                                                                                               |                                                                                                                                 |
+| USB charging                                  | 5 V, 500 mA                                            |                                                                                                                               |                                                                                                                                 |
 
 **What the table means in practice.** Only the first eleven rows are on the main board. Rows
 from TCA8418 down are on **base boards you buy separately** — and the launcher treats every one
@@ -195,7 +193,7 @@ of them as optional, detected at runtime. A bare `K256` is a screen, a camera, a
 Three structural points:
 
 1. **One MIPI DSI output, two possible sinks.** The AMOLED and the LT9611 HDMI bridge cannot run
-   at once; the BSP builds a *separate device tree* (`k230-canmv-rm69a10-hdmi`) for the HDMI
+   at once; the BSP builds a _separate device tree_ (`k230-canmv-rm69a10-hdmi`) for the HDMI
    case. HDMI is a boot-time alternative and LilyGO calls it "a diagnostic feature".
 2. **Everything the K230 lacks is bolted on over a serial bus.** No radio on the die → SDIO
    Wi-Fi + USB Bluetooth + SPI LoRa + UART cellular + UART BLE. No Ethernet MAC → USB Ethernet.
@@ -210,18 +208,18 @@ Three structural points:
 
 ## 6. Common uses and representative projects
 
-| Use | Status | Notes |
-|---|---|---|
-| **Phone-style LVGL launcher** with camera, gallery, music, network radio, recorder, video player, terminal, MTP, settings | **Stable** per LilyGO | The shipped default experience |
-| **Meshtastic handheld** | **Beta** | Chat, node display, map view, channel sharing. **Voice/photo transfer requires LR2021**; SX1262 units get text only |
-| **LoRaWAN tooling** | Beta | `lorawan_test.cpp`, RF test profiles |
-| **On-device AI** — face detection, QR scan, AI camera | Working | KPU-accelerated; `camera_face_detect.cpp`, `ui_ai_demo.c` |
-| **Xiaozhi voice assistant** | Beta | Needs network + a compatible Xiaozhi service; wake-word only while the app owns the mic |
-| **PicoClaw** LLM chat client | Beta (v0.2.4) | Needs an OpenAI-compatible API key |
-| **NES emulator** | Present | `ui_nes.cpp`; **ROMs not bundled** |
-| **Offline maps** | Present | Tile downloader added v0.2.4; **tiles not bundled** |
-| **Cellular data / GNSS** | Beta | Requires the `K256-04` keyboard base |
-| **nRF52840 UART DFU from the K230** | Beta | Field-update the companion MCU with no PC |
+| Use                                                                                                                       | Status                | Notes                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Phone-style LVGL launcher** with camera, gallery, music, network radio, recorder, video player, terminal, MTP, settings | **Stable** per LilyGO | The shipped default experience                                                                                      |
+| **Meshtastic handheld**                                                                                                   | **Beta**              | Chat, node display, map view, channel sharing. **Voice/photo transfer requires LR2021**; SX1262 units get text only |
+| **LoRaWAN tooling**                                                                                                       | Beta                  | `lorawan_test.cpp`, RF test profiles                                                                                |
+| **On-device AI** — face detection, QR scan, AI camera                                                                     | Working               | KPU-accelerated; `camera_face_detect.cpp`, `ui_ai_demo.c`                                                           |
+| **Xiaozhi voice assistant**                                                                                               | Beta                  | Needs network + a compatible Xiaozhi service; wake-word only while the app owns the mic                             |
+| **PicoClaw** LLM chat client                                                                                              | Beta (v0.2.4)         | Needs an OpenAI-compatible API key                                                                                  |
+| **NES emulator**                                                                                                          | Present               | `ui_nes.cpp`; **ROMs not bundled**                                                                                  |
+| **Offline maps**                                                                                                          | Present               | Tile downloader added v0.2.4; **tiles not bundled**                                                                 |
+| **Cellular data / GNSS**                                                                                                  | Beta                  | Requires the `K256-04` keyboard base                                                                                |
+| **nRF52840 UART DFU from the K230**                                                                                       | Beta                  | Field-update the companion MCU with no PC                                                                           |
 
 Community-originated work is catalogued in
 [`projects-and-community.md`](projects-and-community.md). The most substantive third-party items
@@ -236,7 +234,7 @@ independent Meshtastic UI announced 2026-06-02.
   a Linux userspace with 1 GB of RAM, a package set, SSH, and a terminal app.
 - **1 GB LPDDR4 is 2× the CanMV-K230 reference board and 8× a K230D board.** Among K230 hardware
   this is the memory-rich option, and memory is the binding constraint on that SoC.
-- **A genuine NPU plus H.265 encode *and* decode**, which nothing in the ESP32 class has.
+- **A genuine NPU plus H.265 encode _and_ decode**, which nothing in the ESP32 class has.
 - **Radio choice at purchase**, including a current-generation LR2021.
 - **The BSP is unusually good for LilyGO**: a documented pin map, 30+ named kernel patches, a
   pinned upstream SDK commit, pinned kernel commit, pinned toolchain version, an `overlay_manifest.txt`,
@@ -255,7 +253,7 @@ independent Meshtastic UI announced 2026-06-02.
   Early buyers were on their own — "I've also been completely unable to figure out how to even
   get an OS installed" (R-BARE).
 - **No Bluetooth without a USB dongle**, and the dongle support is two patches whose own
-  filenames say *workaround* and *experimental*.
+  filenames say _workaround_ and _experimental_.
 - **The kit is two purchases**, and the store does not say so clearly.
 - **Ethernet is 100 Mbit over USB**, not a MAC.
 - **Nothing in the ESP32 ecosystem applies.** No Arduino, no PlatformIO for the main SoC, no
@@ -325,49 +323,49 @@ node and nothing more — a $30 dedicated node does that better and lasts far lo
 
 ## 14. Common tasks / How do I…?
 
-| I want to… | Guide |
-|---|---|
-| Drive the 4.1″ AMOLED, set brightness, understand the boot-logo handoff | [features/display.md](features/display.md) |
-| Read touch input | [features/touch.md](features/touch.md) |
-| Use the QWERTY keyboard, read the key matrix, change F-key actions, set backlight | [features/keyboard.md](features/keyboard.md) |
-| Capture from the camera, run face detect / QR / RTSP | [features/camera.md](features/camera.md) |
-| Get on Wi-Fi; get Bluetooth working at all | [features/wifi-and-bluetooth.md](features/wifi-and-bluetooth.md) |
-| Use the RJ45 Ethernet port | [features/ethernet.md](features/ethernet.md) |
-| Send and receive LoRa; choose between SX1262 and LR2021; run Meshtastic | [features/lora.md](features/lora.md) |
-| Play or record audio, use the I²S amplifier, use the microphone | [features/audio.md](features/audio.md) |
-| Mount, resize or replace the microSD card | [features/microsd.md](features/microsd.md) |
-| Use USB — host, gadget, MTP, mass storage | [features/usb.md](features/usb.md) |
-| Read battery state, configure charging and low-battery shutdown | [features/battery-and-power.md](features/battery-and-power.md) |
-| Use the 40-pin header, ADCs, I²C, PWM, spare GPIO | [features/gpio-and-expansion.md](features/gpio-and-expansion.md) |
-| Run a neural network on the KPU/NPU | [features/kpu-npu.md](features/kpu-npu.md) |
-| Understand and use the two CPU cores and RVV | [features/dual-core-riscv.md](features/dual-core-riscv.md) |
-| Talk to the nRF52840 (BLE) or nRF9151 (cellular/GNSS) | [features/nrf52840-ble.md](features/nrf52840-ble.md) · [features/nrf9151-cellular-gnss.md](features/nrf9151-cellular-gnss.md) |
-| Build the whole image from source | [development.md](development.md) |
-| Flash an SD card, or recover a board that will not boot | [factory-firmware.md](factory-firmware.md) |
+| I want to…                                                                        | Guide                                                                                                                         |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Drive the 4.1″ AMOLED, set brightness, understand the boot-logo handoff           | [features/display.md](features/display.md)                                                                                    |
+| Read touch input                                                                  | [features/touch.md](features/touch.md)                                                                                        |
+| Use the QWERTY keyboard, read the key matrix, change F-key actions, set backlight | [features/keyboard.md](features/keyboard.md)                                                                                  |
+| Capture from the camera, run face detect / QR / RTSP                              | [features/camera.md](features/camera.md)                                                                                      |
+| Get on Wi-Fi; get Bluetooth working at all                                        | [features/wifi-and-bluetooth.md](features/wifi-and-bluetooth.md)                                                              |
+| Use the RJ45 Ethernet port                                                        | [features/ethernet.md](features/ethernet.md)                                                                                  |
+| Send and receive LoRa; choose between SX1262 and LR2021; run Meshtastic           | [features/lora.md](features/lora.md)                                                                                          |
+| Play or record audio, use the I²S amplifier, use the microphone                   | [features/audio.md](features/audio.md)                                                                                        |
+| Mount, resize or replace the microSD card                                         | [features/microsd.md](features/microsd.md)                                                                                    |
+| Use USB — host, gadget, MTP, mass storage                                         | [features/usb.md](features/usb.md)                                                                                            |
+| Read battery state, configure charging and low-battery shutdown                   | [features/battery-and-power.md](features/battery-and-power.md)                                                                |
+| Use the 40-pin header, ADCs, I²C, PWM, spare GPIO                                 | [features/gpio-and-expansion.md](features/gpio-and-expansion.md)                                                              |
+| Run a neural network on the KPU/NPU                                               | [features/kpu-npu.md](features/kpu-npu.md)                                                                                    |
+| Understand and use the two CPU cores and RVV                                      | [features/dual-core-riscv.md](features/dual-core-riscv.md)                                                                    |
+| Talk to the nRF52840 (BLE) or nRF9151 (cellular/GNSS)                             | [features/nrf52840-ble.md](features/nrf52840-ble.md) · [features/nrf9151-cellular-gnss.md](features/nrf9151-cellular-gnss.md) |
+| Build the whole image from source                                                 | [development.md](development.md)                                                                                              |
+| Flash an SD card, or recover a board that will not boot                           | [factory-firmware.md](factory-firmware.md)                                                                                    |
 
 ## 15. Documentation map
 
-| File | Contents |
-|---|---|
-| [pinouts-and-buses.md](pinouts-and-buses.md) | Every pin, bus, address and its source |
-| [resources-and-conflicts.md](resources-and-conflicts.md) | Shared lines, arbitration, what cannot coexist |
-| [development.md](development.md) | Toolchain, build, deploy, all four toolchains |
-| [factory-firmware.md](factory-firmware.md) | Images, flashing, **recovery and bricking** |
-| [compatibility-and-status.md](compatibility-and-status.md) | Working / partial / failing / untested |
-| [coverage.md](coverage.md) | Feature → evidence → guide map |
-| [gaps-and-conflicts.md](gaps-and-conflicts.md) | `GC-1`…`GC-9`, unresolved |
-| [performance.md](performance.md) | What is claimed, what is measured (little) |
-| [market-and-pricing.md](market-and-pricing.md) | Dated price observations |
-| [product-history-and-family.md](product-history-and-family.md) | Timeline, family, lineage |
-| [projects-and-community.md](projects-and-community.md) | Every firmware/project, with licence and status |
-| [community.md](community.md) | Threads, posts, anecdotes, evidence labels |
-| [comparisons-and-recommendations.md](comparisons-and-recommendations.md) | Competitors and tiers |
-| [sources.md](sources.md) | Full source table |
-| [research-log.md](research-log.md) | Every query, every dead end |
-| [commands.md](commands.md) | Command ledger with execution status |
-| [media.md](media.md) · [media/manifest.json](media/manifest.json) | Images and provenance |
-| [examples/](examples/) | Catalogue, search log, selection |
-| [acquisition/](acquisition/) | Manifest and clean-clone instructions |
+| File                                                                     | Contents                                        |
+| ------------------------------------------------------------------------ | ----------------------------------------------- |
+| [pinouts-and-buses.md](pinouts-and-buses.md)                             | Every pin, bus, address and its source          |
+| [resources-and-conflicts.md](resources-and-conflicts.md)                 | Shared lines, arbitration, what cannot coexist  |
+| [development.md](development.md)                                         | Toolchain, build, deploy, all four toolchains   |
+| [factory-firmware.md](factory-firmware.md)                               | Images, flashing, **recovery and bricking**     |
+| [compatibility-and-status.md](compatibility-and-status.md)               | Working / partial / failing / untested          |
+| [coverage.md](coverage.md)                                               | Feature → evidence → guide map                  |
+| [gaps-and-conflicts.md](gaps-and-conflicts.md)                           | `GC-1`…`GC-9`, unresolved                       |
+| [performance.md](performance.md)                                         | What is claimed, what is measured (little)      |
+| [market-and-pricing.md](market-and-pricing.md)                           | Dated price observations                        |
+| [product-history-and-family.md](product-history-and-family.md)           | Timeline, family, lineage                       |
+| [projects-and-community.md](projects-and-community.md)                   | Every firmware/project, with licence and status |
+| [community.md](community.md)                                             | Threads, posts, anecdotes, evidence labels      |
+| [comparisons-and-recommendations.md](comparisons-and-recommendations.md) | Competitors and tiers                           |
+| [sources.md](sources.md)                                                 | Full source table                               |
+| [research-log.md](research-log.md)                                       | Every query, every dead end                     |
+| [commands.md](commands.md)                                               | Command ledger with execution status            |
+| [media.md](media.md) · [media/manifest.json](media/manifest.json)        | Images and provenance                           |
+| [examples/](examples/)                                                   | Catalogue, search log, selection                |
+| [acquisition/](acquisition/)                                             | Manifest and clean-clone instructions           |
 
 ## 16. Artifact layout
 
@@ -400,5 +398,5 @@ matter most:
 
 ---
 
-*Compiled 2026-09-04. Reproducible broad-coverage snapshot, not a claim of completeness — see
-[`research-log.md`](research-log.md) for searched sources, depth and exclusions.*
+_Compiled 2026-09-04. Reproducible broad-coverage snapshot, not a claim of completeness — see
+[`research-log.md`](research-log.md) for searched sources, depth and exclusions._

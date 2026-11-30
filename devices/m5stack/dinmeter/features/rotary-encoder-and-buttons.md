@@ -26,13 +26,14 @@ orange knob  →  encoder module on connector J5  →  IN_A / IN_B  →  Stamp p
 
 ## Buttons available
 
-| Button | Where | GPIO | M5Unified name | Notes |
-|---|---|---|---|---|
-| Knob press | in the encoder | **42** | `M5.BtnA` / `DinMeter.BtnA` | active-low; also a wake source |
-| `G0` | **on the Stamp module** | **0** | `M5.BtnB` | boot/download button; usable as a normal button at runtime |
-| `RST` (`S4`) | carrier | — | — | hardware reset, drives the Stamp's `EN`. Also the power-off button on battery |
+| Button       | Where                   | GPIO   | M5Unified name              | Notes                                                                         |
+| ------------ | ----------------------- | ------ | --------------------------- | ----------------------------------------------------------------------------- |
+| Knob press   | in the encoder          | **42** | `M5.BtnA` / `DinMeter.BtnA` | active-low; also a wake source                                                |
+| `G0`         | **on the Stamp module** | **0**  | `M5.BtnB`                   | boot/download button; usable as a normal button at runtime                    |
+| `RST` (`S4`) | carrier                 | —      | —                           | hardware reset, drives the Stamp's `EN`. Also the power-off button on battery |
 
 M5Unified reads both in one place:
+
 ```cpp
 // M5Unified/src/M5Unified.cpp:3500-3506
 case board_t::board_M5Capsule:
@@ -43,6 +44,7 @@ case board_t::board_M5DinMeter:
                     | ((!m5gfx::gpio_in(GPIO_NUM_0)) & 1) << 1;
   break;
 ```
+
 and configures GPIO42 as an input at init (`M5Unified.cpp:2398-2402`).
 
 ---
@@ -77,6 +79,7 @@ void loop() {
     if (DinMeter.BtnA.pressedFor(5000))  DinMeter.Encoder.write(100);
 }
 ```
+
 Verbatim from `M5DinMeter/examples/Basic/encoder/encoder.ino` (release 1.0.0, 2024-03-07).
 `reported-working` — vendor-published, not run here.
 
@@ -98,14 +101,14 @@ editing the library, and no reason to.
 The PJRC library is interrupt-driven and costs a pair of ISRs. The ESP32-S3's **pulse counter**
 does it in hardware. Espressif's own board definition uses PCNT; its configuration, verbatim:
 
-| Field | Value |
-|---|---|
-| channels | 2 |
-| ch 0 | `edge_gpio_num: 41` (A), `level_gpio_num: 40` (B); pos → DECREASE, neg → INCREASE; high → KEEP, low → INVERSE |
-| ch 1 | `edge_gpio_num: 40` (B), `level_gpio_num: 41` (A); pos → INCREASE, neg → DECREASE; high → KEEP, low → INVERSE |
-| filter | `max_glitch_ns: 1000` |
-| limits | −1000 … +1000, `accum_count: true` |
-| watch points | −1000, 0, +1000 |
+| Field        | Value                                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------------------- |
+| channels     | 2                                                                                                             |
+| ch 0         | `edge_gpio_num: 41` (A), `level_gpio_num: 40` (B); pos → DECREASE, neg → INCREASE; high → KEEP, low → INVERSE |
+| ch 1         | `edge_gpio_num: 40` (B), `level_gpio_num: 41` (A); pos → INCREASE, neg → DECREASE; high → KEEP, low → INVERSE |
+| filter       | `max_glitch_ns: 1000`                                                                                         |
+| limits       | −1000 … +1000, `accum_count: true`                                                                            |
+| watch points | −1000, 0, +1000                                                                                               |
 
 Source: `espressif/esp-board-manager` `m5stack_boards/m5stack_dinmeter/board_peripherals.yaml`
 @ `2beb9b22b0892b343bd555a1ebc9929a7edce8fc`, retained at
@@ -128,23 +131,23 @@ The button in IDF: GPIO42, input, pull-up, active-low, `long_press_time: 2000`,
 
 ## Decision table
 
-| Approach | Use when | Cost |
-|---|---|---|
-| `DinMeter.Encoder` (PJRC, Arduino) | Arduino, simple UI, you already use M5Unified | 2 GPIO ISRs; fine at human speeds |
-| ESP-IDF PCNT | IDF, or you need zero-CPU counting, or the knob is spun fast | one PCNT unit + 2 channels of the ESP32-S3's 4 |
-| `ESP32Encoder` (bundled in `M5DinMeter-UserDemo/lib/`) | you want PCNT *from Arduino* | third-party, vendored by M5Stack in the factory-firmware project |
-| Bare GPIO polling | never | misses transitions |
+| Approach                                               | Use when                                                     | Cost                                                             |
+| ------------------------------------------------------ | ------------------------------------------------------------ | ---------------------------------------------------------------- |
+| `DinMeter.Encoder` (PJRC, Arduino)                     | Arduino, simple UI, you already use M5Unified                | 2 GPIO ISRs; fine at human speeds                                |
+| ESP-IDF PCNT                                           | IDF, or you need zero-CPU counting, or the knob is spun fast | one PCNT unit + 2 channels of the ESP32-S3's 4                   |
+| `ESP32Encoder` (bundled in `M5DinMeter-UserDemo/lib/`) | you want PCNT _from Arduino_                                 | third-party, vendored by M5Stack in the factory-firmware project |
+| Bare GPIO polling                                      | never                                                        | misses transitions                                               |
 
 ---
 
 ## Resource cost and conflicts
 
-| Resource | Used |
-|---|---|
-| GPIO | 41, 40 (encoder), 42 (button), 0 (Stamp button) |
-| Interrupts | 2 (PJRC path) or 0 (PCNT path) |
-| PCNT units | 1 of 4, 2 channels (PCNT path) |
-| Timers | none |
+| Resource   | Used                                            |
+| ---------- | ----------------------------------------------- |
+| GPIO       | 41, 40 (encoder), 42 (button), 0 (Stamp button) |
+| Interrupts | 2 (PJRC path) or 0 (PCNT path)                  |
+| PCNT units | 1 of 4, 2 channels (PCNT path)                  |
+| Timers     | none                                            |
 
 **Conflicts:** GPIO40/41/42 are the ESP32-S3 JTAG pins (`MTDO`/`MTDI`/`MTMS`). Using pin-based
 JTAG debug is therefore impossible while the knob works. USB-Serial-JTAG is unaffected.
@@ -154,14 +157,14 @@ Nothing else on the board contends. See [`../resources-and-conflicts.md`](../res
 
 ## Debugging and pitfalls
 
-| Symptom | Likely cause |
-|---|---|
-| `Encoder.read()` always 0 | `begin()` called without `true` |
-| Counts jump by 4 per detent | correct — x4 decoding. Divide |
-| Direction inverted | swap A/B, or negate; there is no vendor-defined "positive" direction |
+| Symptom                       | Likely cause                                                                                                                             |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `Encoder.read()` always 0     | `begin()` called without `true`                                                                                                          |
+| Counts jump by 4 per detent   | correct — x4 decoding. Divide                                                                                                            |
+| Direction inverted            | swap A/B, or negate; there is no vendor-defined "positive" direction                                                                     |
 | Button seems to reset the app | you are on battery and GPIO46 is not held — the press is waking it, not resetting it. See [`power-and-battery.md`](power-and-battery.md) |
-| Jitter at rest | the 1 kΩ-ish pull-ups plus 1 µs glitch filter are usually enough; if not, raise `max_glitch_ns` |
-| JTAG adapter cannot attach | GPIO39-42 are occupied. Use USB-Serial-JTAG |
+| Jitter at rest                | the 1 kΩ-ish pull-ups plus 1 µs glitch filter are usually enough; if not, raise `max_glitch_ns`                                          |
+| JTAG adapter cannot attach    | GPIO39-42 are occupied. Use USB-Serial-JTAG                                                                                              |
 
 ## Unresolved
 

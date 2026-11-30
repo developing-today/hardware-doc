@@ -9,8 +9,8 @@ aliases:
 last_update:
   date: 12/04/2024
   author: Citric
-createdAt: '2024-11-27'
-updatedAt: '2026-08-04'
+createdAt: "2024-11-27"
+updatedAt: "2026-08-04"
 url: https://wiki.seeedstudio.com/sensecraft-ai/tutorials/sensecraft-ai-output-libraries-xiao/
 ---
 
@@ -336,7 +336,7 @@ If all goes well, you will see the output message of the model result as shown b
 
 ### Option 3. SPI Communication
 
-1. Connect the following pins of the two XIAO boards together.  For the AI Sensor (already modeled) XIAO ESP32S3 Sense, the output pins are defined as:
+1. Connect the following pins of the two XIAO boards together. For the AI Sensor (already modeled) XIAO ESP32S3 Sense, the output pins are defined as:
 
 - **MOSI: GPIO9** (with pull-up resistor)
 - **MISO: GPIO8**

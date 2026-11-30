@@ -4,7 +4,7 @@
 
 LilyGO's wiki page for the T-Display K230 contains a heading `## Schematic` with **no link, no
 file and no content beneath it**. The same is true of `## Dimension Diagram` on the bare-board
-page. This is a *soft* gap: there is no 404, no broken link, and nothing for a link checker to
+page. This is a _soft_ gap: there is no 404, no broken link, and nothing for a link checker to
 catch — the section is simply empty.
 
 Checked and empty:
@@ -14,7 +14,7 @@ Checked and empty:
 - `https://github.com/Xinyuan-LilyGO/T-Display-K230` @ `bb831ab358b66f5bd9a87ecd7c580fee4537492e` — no schematic, no EDA files
 - `https://lilygo.cc/products/t-display-k230` and `/t-display-k230-kit` — product descriptions only
 
-**For comparison**, LilyGO *does* publish a schematic for older products in the same series — the
+**For comparison**, LilyGO _does_ publish a schematic for older products in the same series — the
 T-Display wiki page links "T-Display V1.0 Schematic". So this is a per-product omission, not a
 vendor-wide policy, and it may appear later.
 

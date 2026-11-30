@@ -10,8 +10,8 @@ slug: /xiao_esp32s3_edgelab
 last_update:
   date: 10/04/2023
   author: LynnL4
-createdAt: '2023-04-10'
-updatedAt: '2025-09-15'
+createdAt: "2023-04-10"
+updatedAt: "2025-09-15"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_edgelab/
 ---
 
@@ -73,9 +73,9 @@ idf.py menuconfig
 ```
 
 - Select the Camera Module in `Component config` -> `SenseCraft Model Assistant Configuration` -> `Camera Configuration` -> `Select Camera Pinout`
-![img](https://raw.githubusercontent.com/Seeed-Studio/sscma-example-esp32/1.0.0/docs/_static/esp32/images/esp32s3-xiao-camera.png)
+  ![img](https://raw.githubusercontent.com/Seeed-Studio/sscma-example-esp32/1.0.0/docs/_static/esp32/images/esp32s3-xiao-camera.png)
 - Select the LCD Module in `Component config` -> `SenseCraft Model Assistant Configuration` -> `LCD Configuration` -> `Select LCD Pinout`
-![img](https://raw.githubusercontent.com/Seeed-Studio/sscma-example-esp32/1.0.0/docs/_static/esp32/images/esp32s3-xiao-lcd.png)
+  ![img](https://raw.githubusercontent.com/Seeed-Studio/sscma-example-esp32/1.0.0/docs/_static/esp32/images/esp32s3-xiao-lcd.png)
 
 To build this, run:
 

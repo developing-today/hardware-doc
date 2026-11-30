@@ -13,31 +13,31 @@ given full depth accordingly.
 
 ## Sources searched
 
-| Class | Searched? | Notes |
-|---|---|---|
-| Manufacturer docs | ✅ | Product page + Arduino guide (62 821 B of extracted text) |
-| Manufacturer store | ✅ | Product JSON + full 662-product catalogue |
-| Manufacturer repositories | ✅ | `org:m5stack cc1101` → **0**; `M5Unit-NFC` walked (230 blobs) |
-| Component datasheets | ✅ | CC1101 (TI, via M5Stack mirror), ST25R3916 (ST, via M5Stack — **duplicate detected**) |
-| Framework/library | ✅ | RadioLib, M5Unit-NFC |
-| Community | ✅ | Reddit; **very thin** — the board is 7 days old |
-| Regulatory | ❌ | Declared exclusion |
-| Distributors / marketplaces | ❌ | Declared exclusion |
-| `community.m5stack.com` | ❌ | Declared exclusion |
-| Video | ❌ | The product page's Video section was empty at retrieval |
+| Class                       | Searched? | Notes                                                                                 |
+| --------------------------- | --------- | ------------------------------------------------------------------------------------- |
+| Manufacturer docs           | ✅        | Product page + Arduino guide (62 821 B of extracted text)                             |
+| Manufacturer store          | ✅        | Product JSON + full 662-product catalogue                                             |
+| Manufacturer repositories   | ✅        | `org:m5stack cc1101` → **0**; `M5Unit-NFC` walked (230 blobs)                         |
+| Component datasheets        | ✅        | CC1101 (TI, via M5Stack mirror), ST25R3916 (ST, via M5Stack — **duplicate detected**) |
+| Framework/library           | ✅        | RadioLib, M5Unit-NFC                                                                  |
+| Community                   | ✅        | Reddit; **very thin** — the board is 7 days old                                       |
+| Regulatory                  | ❌        | Declared exclusion                                                                    |
+| Distributors / marketplaces | ❌        | Declared exclusion                                                                    |
+| `community.m5stack.com`     | ❌        | Declared exclusion                                                                    |
+| Video                       | ❌        | The product page's Video section was empty at retrieval                               |
 
 ## Query ledger
 
-| Service | Query | Result |
-|---|---|---|
-| `docs.m5stack.com/en/cap/Cap_CC1101` | direct | 200, 138 934 B |
-| `docs.m5stack.com/en/arduino/projects/cap/cap_cc1101` | direct | 200, 456 766 B |
-| `shop.m5stack.com/products/cap-cc1101-nfc-for-cardputer.json` | direct | 200 — **the release date** |
-| GitHub search | `org:m5stack cc1101` | **0 repositories** (negative result) |
-| GitHub API | `repos/m5stack/M5Unit-NFC/git/trees/main?recursive=1` | 230 blobs; `CapCC1101NFC` located in `src/M5UnitUnifiedNFC.hpp` |
-| GitHub API | `repos/m5stack/M5Unit-NFC/commits?per_page=10` | head 2026-06-10 — **library predates the product by 11 weeks** |
-| `old.reddit.com/search.json` | `"Cap CC1101"` | 1 substantive thread (the announcement) |
-| `old.reddit.com` | `/r/CardPuter/comments/1w0nwti/`, `/1nbe134/` | full comment trees |
+| Service                                                       | Query                                                 | Result                                                          |
+| ------------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------- |
+| `docs.m5stack.com/en/cap/Cap_CC1101`                          | direct                                                | 200, 138 934 B                                                  |
+| `docs.m5stack.com/en/arduino/projects/cap/cap_cc1101`         | direct                                                | 200, 456 766 B                                                  |
+| `shop.m5stack.com/products/cap-cc1101-nfc-for-cardputer.json` | direct                                                | 200 — **the release date**                                      |
+| GitHub search                                                 | `org:m5stack cc1101`                                  | **0 repositories** (negative result)                            |
+| GitHub API                                                    | `repos/m5stack/M5Unit-NFC/git/trees/main?recursive=1` | 230 blobs; `CapCC1101NFC` located in `src/M5UnitUnifiedNFC.hpp` |
+| GitHub API                                                    | `repos/m5stack/M5Unit-NFC/commits?per_page=10`        | head 2026-06-10 — **library predates the product by 11 weeks**  |
+| `old.reddit.com/search.json`                                  | `"Cap CC1101"`                                        | 1 substantive thread (the announcement)                         |
+| `old.reddit.com`                                              | `/r/CardPuter/comments/1w0nwti/`, `/1nbe134/`         | full comment trees                                              |
 
 ## What changed the conclusions
 
@@ -52,7 +52,7 @@ given full depth accordingly.
 4. **The duplicate datasheet.** The ST25R3916 PDF at `/1229/` is byte-identical to the copy
    already in the repository. Recorded as an extra URL; not stored twice.
 5. **The library-before-product finding.** `CapCC1101NFC` existed on 2026-06-10 with the
-   README stating *"included in this library for future use"*. Useful because it means the
+   README stating _"included in this library for future use"_. Useful because it means the
    driver is not speculative.
 6. **The 11-month slip.** A 2025-09-08 owner post quotes M5Stack predicting December 2025.
 

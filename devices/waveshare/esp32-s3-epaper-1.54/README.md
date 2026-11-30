@@ -1,4 +1,4 @@
-# Waveshare ESP32-S3-ePaper-1.54 — *stub*
+# Waveshare ESP32-S3-ePaper-1.54 — _stub_
 
 > **SKUs 32298 / 32299 / 34211 / 34212.** Research snapshot **2026-09-01**.
 > **Stub record**: surveyed, not researched in depth. All claims are vendor
@@ -11,18 +11,18 @@ that actually has an **expansion header**, which the 3.97-inch flagship does not
 
 ## Identity and variants
 
-| SKU | Product | Note |
-|---|---|---|
-| **32298** | ESP32-S3-ePaper-1.54 | |
-| **32299** | ESP32-S3-ePaper-1.54-EN | |
+| SKU       | Product                        | Note          |
+| --------- | ------------------------------ | ------------- |
+| **32298** | ESP32-S3-ePaper-1.54           |               |
+| **32299** | ESP32-S3-ePaper-1.54-EN        |               |
 | **34211** | **ESP32-S3-Touch-ePaper-1.54** | touch variant |
-| **34212** | ESP32-S3-Touch-ePaper-1.54-EN | touch variant |
+| **34212** | ESP32-S3-Touch-ePaper-1.54-EN  | touch variant |
 
-| Field | Value |
-|---|---|
+| Field | Value                                                                 |
+| ----- | --------------------------------------------------------------------- |
 | Price | **USD 15.99 – 22.99** (observed 2026-09-01, waveshare.com, US region) |
-| Store | `https://www.waveshare.com/esp32-s3-epaper-1.54.htm` |
-| Docs | `https://docs.waveshare.com/ESP32-S3-ePaper-1.54` — **HTTP 200** |
+| Store | `https://www.waveshare.com/esp32-s3-epaper-1.54.htm`                  |
+| Docs  | `https://docs.waveshare.com/ESP32-S3-ePaper-1.54` — **HTTP 200**      |
 
 The `-EN` suffix marks a documentation/packaging variant, consistent with the
 3.97-inch board where `-EN` is the **without-battery** SKU. **Not verified for this
@@ -30,21 +30,21 @@ product.**
 
 ## Key specifications
 
-| Specification | Value |
-|---|---|
-| Module | **`ESP32-S3-PICO-1-N8R8`** — 8 MB flash, 8 MB PSRAM stacked |
-| CPU | Xtensa LX7 dual-core, up to 240 MHz |
-| SRAM / ROM | 512 KB / 384 KB |
-| Wireless | 2.4 GHz Wi-Fi, Bluetooth 5 (LE), **onboard chip antenna** |
-| Display | **1.54-inch e-paper, 200 × 200** |
-| Audio | **ES8311** codec + microphone + MX1.25 speaker header + onboard speaker |
-| RTC | **PCF85063** (back side) |
-| Environment | **SHTC3** temperature and humidity |
-| Storage | TF card slot, FAT32 |
-| Power | MX1.25 2-pin Li-ion header |
-| Buttons | PWR and BOOT side buttons |
-| **Expansion** | **2 × 6-pin, 2.54 mm pitch female header** — *"Reserved … for external expansion"* |
-| USB | Type-C, native ESP32-S3 USB |
+| Specification | Value                                                                              |
+| ------------- | ---------------------------------------------------------------------------------- |
+| Module        | **`ESP32-S3-PICO-1-N8R8`** — 8 MB flash, 8 MB PSRAM stacked                        |
+| CPU           | Xtensa LX7 dual-core, up to 240 MHz                                                |
+| SRAM / ROM    | 512 KB / 384 KB                                                                    |
+| Wireless      | 2.4 GHz Wi-Fi, Bluetooth 5 (LE), **onboard chip antenna**                          |
+| Display       | **1.54-inch e-paper, 200 × 200**                                                   |
+| Audio         | **ES8311** codec + microphone + MX1.25 speaker header + onboard speaker            |
+| RTC           | **PCF85063** (back side)                                                           |
+| Environment   | **SHTC3** temperature and humidity                                                 |
+| Storage       | TF card slot, FAT32                                                                |
+| Power         | MX1.25 2-pin Li-ion header                                                         |
+| Buttons       | PWR and BOOT side buttons                                                          |
+| **Expansion** | **2 × 6-pin, 2.54 mm pitch female header** — _"Reserved … for external expansion"_ |
+| USB           | Type-C, native ESP32-S3 USB                                                        |
 
 Note the parts overlap almost exactly with the 3.97-inch board — same codec, same
 RTC, same environmental sensor. Waveshare is clearly building one platform across
@@ -60,12 +60,12 @@ have **no expansion header at all**
 
 **This one does.** The trade is severe and should be stated plainly:
 
-| | ESP32-S3-ePaper-1.54 | ESP32-S3-ePaper-3.97 | M5Stack PaperMono |
-|---|---|---|---|
-| Panel | 1.54", **200 × 200** | 3.97", 800 × 480 | 3.97", 480 × 800 |
-| Pixels | **40 000** | 384 000 | 384 000 |
-| Expansion | **2 × 6 × 2.54 mm** | none | none |
-| Price (2026-09-01) | USD 15.99–22.99 | USD 34.99–47.99 | USD 65.00 |
+|                    | ESP32-S3-ePaper-1.54 | ESP32-S3-ePaper-3.97 | M5Stack PaperMono |
+| ------------------ | -------------------- | -------------------- | ----------------- |
+| Panel              | 1.54", **200 × 200** | 3.97", 800 × 480     | 3.97", 480 × 800  |
+| Pixels             | **40 000**           | 384 000              | 384 000           |
+| Expansion          | **2 × 6 × 2.54 mm**  | none                 | none              |
+| Price (2026-09-01) | USD 15.99–22.99      | USD 34.99–47.99      | USD 65.00         |
 
 **You give up 90 % of the pixels to get the header.** For attaching a sensor and
 learning e-paper that is often the right trade; for anything where the page is the
@@ -81,18 +81,17 @@ board dimensions, community projects. No artifact downloaded, nothing hashed.
 
 ## Sources
 
-| ID | Title | Class | URL | Retrieved | Version |
-|---|---|---|---|---|---|
-| `E01` | ESP32-S3-ePaper-1.54 — store listing | primary | `https://www.waveshare.com/esp32-s3-epaper-1.54.htm` | 2026-09-01 | `unknown` |
-| `E02` | ESP32-S3-ePaper-1.54 — documentation | primary | `https://docs.waveshare.com/ESP32-S3-ePaper-1.54` | 2026-09-01 | `unknown` (Docusaurus, undated) |
-
+| ID    | Title                                | Class   | URL                                                  | Retrieved  | Version                         |
+| ----- | ------------------------------------ | ------- | ---------------------------------------------------- | ---------- | ------------------------------- |
+| `E01` | ESP32-S3-ePaper-1.54 — store listing | primary | `https://www.waveshare.com/esp32-s3-epaper-1.54.htm` | 2026-09-01 | `unknown`                       |
+| `E02` | ESP32-S3-ePaper-1.54 — documentation | primary | `https://docs.waveshare.com/ESP32-S3-ePaper-1.54`    | 2026-09-01 | `unknown` (Docusaurus, undated) |
 
 ## Retained artifact
 
 The storefront page this stub was written from is now held with the record:
 
-| File | Bytes | SHA-256 | Retrieved |
-|---|---:|---|---|
+| File                                                                                                                                                       |   Bytes | SHA-256                                                            | Retrieved  |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------: | ------------------------------------------------------------------ | ---------- |
 | [`artifacts/source-snapshots/storefront-esp32-s3-epaper-1.54-2026-09-01.html`](artifacts/source-snapshots/storefront-esp32-s3-epaper-1.54-2026-09-01.html) | 198,993 | `f31b3d44f384350554bf40a0e50d50446e929d11dce7e1e78d1764c5d2c265b6` | 2026-09-01 |
 
 Filed **2026-09-20**; it had been sitting in `archive/devices/waveshare/shared-artifacts/epaper-esp32/research-scratch/survey/`

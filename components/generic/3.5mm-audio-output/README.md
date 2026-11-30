@@ -1,4 +1,4 @@
-# 3.5 mm stereo audio output — a *line* output, not a headphone output
+# 3.5 mm stereo audio output — a _line_ output, not a headphone output
 
 - **Category:** analogue audio interface
 - **Reference designator on this board:** **none.** ⚠ **No 3.5 mm jack symbol appears in the five published schematic sheets.** The DAC's analogue outputs terminate at the header `CN1`
@@ -29,13 +29,13 @@ The PCM5100A is a **line-level DAC with a differential-to-single-ended output st
 
 **[INF]**, reasoning from the PCM5100A's specifications:
 
-| Load | Result |
-|---|---|
-| Line input (10–47 kΩ) | ✅ Correct use. Full level, full performance |
-| High-impedance headphones (250–600 Ω) | ⚠ Will produce sound, quietly. Level and distortion both degraded |
-| Typical headphones (32 Ω) | ⚠ Heavily loaded. Substantial level loss, elevated distortion, and the DAC's output stage working far outside its comfortable range |
-| Earbuds (16 Ω) | ⚠ Worse still |
-| Shorted | The PCM5100A has output protection, but do not rely on it |
+| Load                                  | Result                                                                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Line input (10–47 kΩ)                 | ✅ Correct use. Full level, full performance                                                                                         |
+| High-impedance headphones (250–600 Ω) | ⚠ Will produce sound, quietly. Level and distortion both degraded                                                                   |
+| Typical headphones (32 Ω)             | ⚠ Heavily loaded. Substantial level loss, elevated distortion, and the DAC's output stage working far outside its comfortable range |
+| Earbuds (16 Ω)                        | ⚠ Worse still                                                                                                                       |
+| Shorted                               | The PCM5100A has output protection, but do not rely on it                                                                            |
 
 It will make noise into headphones. It will not sound good, and it is not what the part is for. **Describe this output as a line output in anything you build.**
 
@@ -43,13 +43,13 @@ It will make noise into headphones. It will not sound good, and it is not what t
 
 The PCM5100A generates a **negative rail internally** via a charge pump, and this board populates all of its supporting components **[SCH sheet 5]**:
 
-| Pin | Name | Component |
-|---:|---|---|
-| 1 | `CPVDD` | from `A3V3` |
-| 2 | `CAPP` | `C64` 2.2 µF |
-| 3 | `CPGND` | |
-| 4 | `CAPM` | (charge-pump flying capacitor pair with `CAPP`) |
-| 5 | `VNEG` | `C65` 2.2 µF |
+| Pin | Name    | Component                                       |
+| --: | ------- | ----------------------------------------------- |
+|   1 | `CPVDD` | from `A3V3`                                     |
+|   2 | `CAPP`  | `C64` 2.2 µF                                    |
+|   3 | `CPGND` |                                                 |
+|   4 | `CAPM`  | (charge-pump flying capacitor pair with `CAPP`) |
+|   5 | `VNEG`  | `C65` 2.2 µF                                    |
 
 Because of that negative rail, `OUTL`/`OUTR` swing **symmetrically about ground**. That is the whole point of the PCM510xA family's architecture and it has a concrete benefit: **no DC-blocking capacitors are required, and none are fitted** **[SCH]**.
 
@@ -63,13 +63,13 @@ Because of that negative rail, `OUTL`/`OUTR` swing **symmetrically about ground*
 
 So the jack almost certainly exists on hardware that was not published, and **everything about it is unknown**:
 
-| Unknown | Why it matters |
-|---|---|
-| Jack part number and type (3-pole TRS vs 4-pole TRRS) | A TRRS jack would suggest a microphone contact — but the board's microphone is the on-PCB PDM part, so a mic contact would be unused |
-| **Whether the jack has switching contacts** | Common on 3.5 mm jacks for detecting insertion. **No detect signal reaches either MCU [SCH]**, so even if the contacts exist they are not wired to firmware |
-| Series resistors, RC filtering, or ESD protection at the jack | Unknown. A well-designed line output usually has a small series resistor and an RC low-pass |
-| Ground arrangement (shared sleeve, star ground) | Unknown. Matters for crosstalk and hum |
-| Physical location on the device | Unknown |
+| Unknown                                                       | Why it matters                                                                                                                                              |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jack part number and type (3-pole TRS vs 4-pole TRRS)         | A TRRS jack would suggest a microphone contact — but the board's microphone is the on-PCB PDM part, so a mic contact would be unused                        |
+| **Whether the jack has switching contacts**                   | Common on 3.5 mm jacks for detecting insertion. **No detect signal reaches either MCU [SCH]**, so even if the contacts exist they are not wired to firmware |
+| Series resistors, RC filtering, or ESD protection at the jack | Unknown. A well-designed line output usually has a small series resistor and an RC low-pass                                                                 |
+| Ground arrangement (shared sleeve, star ground)               | Unknown. Matters for crosstalk and hum                                                                                                                      |
+| Physical location on the device                               | Unknown                                                                                                                                                     |
 
 **There is no headphone-detect, no jack-insertion interrupt, and no way for software to know whether anything is plugged in.**
 
@@ -79,10 +79,10 @@ This is the most consequential thing on this page, and it is a board-level issue
 
 The audio path is **shared between the two MCUs** and split in an awkward way **[SCH sheet 5]**:
 
-| Function | Owned by | Signal |
-|---|---|---|
-| **I2S source selection** (which MCU's I2S reaches the DAC) | **ESP32-S3 only** | GPIO0 → `I2S_SWITCH_IN` → CH445P `U18` pin 15 |
-| **DAC soft-mute `XSMT`** | **ESP32-U4WDH only** | GPIO32 → PCM5100A `U12` pin 17 |
+| Function                                                   | Owned by             | Signal                                        |
+| ---------------------------------------------------------- | -------------------- | --------------------------------------------- |
+| **I2S source selection** (which MCU's I2S reaches the DAC) | **ESP32-S3 only**    | GPIO0 → `I2S_SWITCH_IN` → CH445P `U18` pin 15 |
+| **DAC soft-mute `XSMT`**                                   | **ESP32-U4WDH only** | GPIO32 → PCM5100A `U12` pin 17                |
 
 **Neither processor can produce audio alone.** The S3 chooses the source but cannot un-mute; the U4WDH can un-mute but cannot choose the source.
 
@@ -147,15 +147,15 @@ That works, but **do not copy the vendor's surrounding code**: it allocates and 
 
 ## 6. Signal quality notes
 
-| Item | Status |
-|---|---|
-| DAC | PCM5100A — a genuinely good part, 106 dB SNR class **[DOC]** |
-| Supply | **`3V3_DAC`, a dedicated low-noise LDO** ([sgmicro/sgm2036-3.3](../../sgmicro/sgm2036-3.3/README.md)) with a ferrite bead on its input. **This is a properly done rail split** |
-| Output coupling | Direct, ground-centred, no capacitors. §2 |
-| MCLK | **Absent.** BCK-derived clocking only. §4 |
-| Output filtering at the jack | **Unknown** — the jack is not in the schematic |
-| Ground routing to the jack | **Unknown** |
-| Measured THD+N, SNR, crosstalk for this board | **Unknown.** Never published, never measured here |
+| Item                                          | Status                                                                                                                                                                         |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| DAC                                           | PCM5100A — a genuinely good part, 106 dB SNR class **[DOC]**                                                                                                                   |
+| Supply                                        | **`3V3_DAC`, a dedicated low-noise LDO** ([sgmicro/sgm2036-3.3](../../sgmicro/sgm2036-3.3/README.md)) with a ferrite bead on its input. **This is a properly done rail split** |
+| Output coupling                               | Direct, ground-centred, no capacitors. §2                                                                                                                                      |
+| MCLK                                          | **Absent.** BCK-derived clocking only. §4                                                                                                                                      |
+| Output filtering at the jack                  | **Unknown** — the jack is not in the schematic                                                                                                                                 |
+| Ground routing to the jack                    | **Unknown**                                                                                                                                                                    |
+| Measured THD+N, SNR, crosstalk for this board | **Unknown.** Never published, never measured here                                                                                                                              |
 
 **[INF]** The parts selection is good and the rail split is careful, so the ceiling here is high. Whether the board reaches it depends on the unpublished output stage and grounding, and on the software volume implementation (§5). Absent an MCLK, jitter performance depends on how cleanly the S3's I2S BCK is generated — the PCM5100A's internal PLL handles this well, which is why the omission is acceptable.
 
@@ -172,14 +172,14 @@ That works, but **do not copy the vendor's surrounding code**: it allocates and 
 
 ## 8. Open questions
 
-| Question | Status |
-|---|---|
-| Jack part, pole count, switching contacts | **Unknown.** Not in the published schematic |
-| Output filtering / series resistance at the jack | **Unknown** |
-| Whether a daughterboard carries the jack | **[INF]** likely (§3), unconfirmed |
-| CH445P truth table — which level selects which MCU | **Unknown.** No datasheet obtained. See [wch/ch445p](../../wch/ch445p/README.md) |
-| How S3-only audio gets past `XSMT` | **Unresolved.** See [gaps-and-conflicts](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/gaps-and-conflicts.md) |
-| Measured audio performance | **Unknown** |
+| Question                                           | Status                                                                                                                 |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Jack part, pole count, switching contacts          | **Unknown.** Not in the published schematic                                                                            |
+| Output filtering / series resistance at the jack   | **Unknown**                                                                                                            |
+| Whether a daughterboard carries the jack           | **[INF]** likely (§3), unconfirmed                                                                                     |
+| CH445P truth table — which level selects which MCU | **Unknown.** No datasheet obtained. See [wch/ch445p](../../wch/ch445p/README.md)                                       |
+| How S3-only audio gets past `XSMT`                 | **Unresolved.** See [gaps-and-conflicts](../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/gaps-and-conflicts.md) |
+| Measured audio performance                         | **Unknown**                                                                                                            |
 
 ## Used By
 
@@ -196,14 +196,14 @@ That works, but **do not copy the vendor's surrounding code**: it allocates and 
 
 ## Authoritative sources
 
-| Title | URL | Retrieved | Local artifact |
-|---|---|---:|---|
-| Board schematic sheet 5 — PCM5100A `U12` with `OUTL`/`OUTR`, the charge-pump network, `XSMT`, and the CH445P mux | — | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/5_DAC.png` |
-| Board schematic sheet 1 — `OUTL`/`OUTR` arriving at `CN1` pins 10 and 9; **no jack symbol** | — | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png` |
-| Board schematic sheet 2 — S3 I2S pins GPIO39/40/41 and `GPIO0` = `I2S_SWITCH_IN` | — | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png` |
-| Board schematic sheet 3 — U4WDH GPIO32 → `XSMT` | — | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/3_ESP32-CHIP.png` |
-| PCM5100A datasheet — output architecture, load specification, charge pump | https://www.ti.com/lit/gpn/PCM5100A | 2026-08-21 | `../../texas-instruments/pcm5100a/artifacts/pcm5100a-datasheet.pdf` |
-| Waveshare demo `07_Audio_Test` — `audio_bsp.c`, the I2S TX setup and software volume | — | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/examples/07_Audio_Test/` |
-| ESP-IDF v5.3.2 I2S standard-mode driver | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/i2s.html | 2026-08-23 | closest archived PDF: `../../espressif/esp32-s3r8/artifacts/esp-idf-programming-guide-v5.2.5-esp32s3.pdf` |
-| Waveshare product page — the "headphone jack" wording | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-product-31623.html` |
-| Waveshare wiki | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8 | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-wiki-current.html` |
+| Title                                                                                                            | URL                                                                                              |  Retrieved | Local artifact                                                                                                               |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------: | ---------------------------------------------------------------------------------------------------------------------------- |
+| Board schematic sheet 5 — PCM5100A `U12` with `OUTL`/`OUTR`, the charge-pump network, `XSMT`, and the CH445P mux | —                                                                                                | 2026-08-21 | `../../../devices/waveshare/esp32-s3-knob-touch-lcd-1.8/artifacts/schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/5_DAC.png` |
+| Board schematic sheet 1 — `OUTL`/`OUTR` arriving at `CN1` pins 10 and 9; **no jack symbol**                      | —                                                                                                | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/1_LCD&POWER.png`                                                        |
+| Board schematic sheet 2 — S3 I2S pins GPIO39/40/41 and `GPIO0` = `I2S_SWITCH_IN`                                 | —                                                                                                | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/2_ESP32S3-R8.png`                                                       |
+| Board schematic sheet 3 — U4WDH GPIO32 → `XSMT`                                                                  | —                                                                                                | 2026-08-21 | `.../schematic/ESP32-S3-Knob-Touch-LCD-1.8-schematic/3_ESP32-CHIP.png`                                                       |
+| PCM5100A datasheet — output architecture, load specification, charge pump                                        | https://www.ti.com/lit/gpn/PCM5100A                                                              | 2026-08-21 | `../../texas-instruments/pcm5100a/artifacts/pcm5100a-datasheet.pdf`                                                          |
+| Waveshare demo `07_Audio_Test` — `audio_bsp.c`, the I2S TX setup and software volume                             | —                                                                                                | 2026-08-21 | `.../artifacts/demo/ESP32-S3-Knob-Touch-LCD-1.8-Demo/Arduino/examples/07_Audio_Test/`                                        |
+| ESP-IDF v5.3.2 I2S standard-mode driver                                                                          | https://docs.espressif.com/projects/esp-idf/en/v5.3.2/esp32s3/api-reference/peripherals/i2s.html | 2026-08-23 | closest archived PDF: `../../espressif/esp32-s3r8/artifacts/esp-idf-programming-guide-v5.2.5-esp32s3.pdf`                    |
+| Waveshare product page — the "headphone jack" wording                                                            | https://www.waveshare.com/esp32-s3-knob-touch-lcd-1.8.htm                                        | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-product-31623.html`                                                                |
+| Waveshare wiki                                                                                                   | https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8                                       | 2026-08-21 | `.../artifacts/source-snapshots/waveshare-wiki-current.html`                                                                 |

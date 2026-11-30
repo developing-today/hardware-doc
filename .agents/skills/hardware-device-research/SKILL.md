@@ -16,28 +16,28 @@ Research a hardware device recursively: document the complete product, identify 
 
 ## Contents
 
-| Section | Why it matters |
-|---|---|
-| [What makes this different](#what-makes-this-different-from-summarising-a-datasheet) | **Core.** Five habits that do most of the work |
-| [Where research is written](#where-research-is-written) | **Core.** Repo layout, the two sibling directories, path resolution |
-| [Required Inputs](#required-inputs) | What to establish before starting |
-| **[Workflow](#workflow)** — 18 steps | **Core.** The pass itself, in order |
-| [1. Inspect the repository](#1-inspect-the-repository) · [2. Identify the device](#2-identify-the-exact-device) · [3. Source-priority research](#3-research-in-source-priority-order) | orientation and evidence ranking |
-| [4. Gather artifacts](#4-gather-device-artifacts) | **Core.** Acquisition, validation, archiving, placeholders |
-| &nbsp;&nbsp;↳ [Mine before archiving](#mine-the-artifact-before-it-leaves--write-the-findings-up-as-their-own-document) | **Core.** When to archive, what to extract, writing custom docs |
-| [5. Visual/product/market dossier](#5-build-the-visual-product-community-and-market-dossier) · [6. Inventory hardware](#6-inventory-the-complete-hardware) · [7. Recurse into components](#7-research-every-component-recursively) | breadth |
-| [8. Pinouts and architecture](#8-document-pinouts-and-architecture) · [9. Development and recovery](#9-document-development-and-recovery) · [10. Audit vendor source](#10-audit-vendor-firmware-and-driver-source-against-the-primary-documents) | the technically load-bearing steps |
-| [11. Examples](#11-survey-and-select-examples) · [12. Feature guides](#12-write-feature-oriented-development-guides) · [13. Common guides](#13-reuse-common-development-knowledge) · [14. Vendor sourcing](#14-record-vendor-documentation-sourcing-knowledge) | reusable output |
-| [15. Coverage/conflicts](#15-map-coverage-resources-and-compatibility) · [16. Performance](#16-characterize-performance-by-workload) | mapping and measurement |
-| [17. Licensing as metadata](#17-record-licensing-as-metadata) · [18. Vendored deps and large artifacts](#18-analyze-vendored-dependencies-near-duplicates-and-large-artifacts) | **Core.** What may be kept, moved or omitted |
-| [Required Device README Content](#required-device-readme-content) | The output template |
-| [Artifact and Acquisition Manifests](#artifact-and-acquisition-manifests) | **Core.** Provenance schema and the downloader contract |
-| [Research stopping criteria](#research-stopping-criteria) | When a pass is done |
-| [Conflict Protocol](#conflict-protocol) | **Core.** What to do when sources disagree |
-| [Evidence discipline and known failure modes](#evidence-discipline-and-known-failure-modes) | **Core.** The mistakes this skill exists to prevent |
-| [Working alongside other sessions](#working-alongside-other-sessions) | concurrency |
-| [Verification](#verification) | **Core.** The checklist a pass must survive |
-| [Completion Standard](#completion-standard) | What "done" means |
+| Section                                                                                                                                                                                                                                                        | Why it matters                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| [What makes this different](#what-makes-this-different-from-summarising-a-datasheet)                                                                                                                                                                           | **Core.** Five habits that do most of the work                      |
+| [Where research is written](#where-research-is-written)                                                                                                                                                                                                        | **Core.** Repo layout, the two sibling directories, path resolution |
+| [Required Inputs](#required-inputs)                                                                                                                                                                                                                            | What to establish before starting                                   |
+| **[Workflow](#workflow)** — 18 steps                                                                                                                                                                                                                           | **Core.** The pass itself, in order                                 |
+| [1. Inspect the repository](#1-inspect-the-repository) · [2. Identify the device](#2-identify-the-exact-device) · [3. Source-priority research](#3-research-in-source-priority-order)                                                                          | orientation and evidence ranking                                    |
+| [4. Gather artifacts](#4-gather-device-artifacts)                                                                                                                                                                                                              | **Core.** Acquisition, validation, archiving, placeholders          |
+| &nbsp;&nbsp;↳ [Mine before archiving](#mine-the-artifact-before-it-leaves--write-the-findings-up-as-their-own-document)                                                                                                                                        | **Core.** When to archive, what to extract, writing custom docs     |
+| [5. Visual/product/market dossier](#5-build-the-visual-product-community-and-market-dossier) · [6. Inventory hardware](#6-inventory-the-complete-hardware) · [7. Recurse into components](#7-research-every-component-recursively)                             | breadth                                                             |
+| [8. Pinouts and architecture](#8-document-pinouts-and-architecture) · [9. Development and recovery](#9-document-development-and-recovery) · [10. Audit vendor source](#10-audit-vendor-firmware-and-driver-source-against-the-primary-documents)               | the technically load-bearing steps                                  |
+| [11. Examples](#11-survey-and-select-examples) · [12. Feature guides](#12-write-feature-oriented-development-guides) · [13. Common guides](#13-reuse-common-development-knowledge) · [14. Vendor sourcing](#14-record-vendor-documentation-sourcing-knowledge) | reusable output                                                     |
+| [15. Coverage/conflicts](#15-map-coverage-resources-and-compatibility) · [16. Performance](#16-characterize-performance-by-workload)                                                                                                                           | mapping and measurement                                             |
+| [17. Licensing as metadata](#17-record-licensing-as-metadata) · [18. Vendored deps and large artifacts](#18-analyze-vendored-dependencies-near-duplicates-and-large-artifacts)                                                                                 | **Core.** What may be kept, moved or omitted                        |
+| [Required Device README Content](#required-device-readme-content)                                                                                                                                                                                              | The output template                                                 |
+| [Artifact and Acquisition Manifests](#artifact-and-acquisition-manifests)                                                                                                                                                                                      | **Core.** Provenance schema and the downloader contract             |
+| [Research stopping criteria](#research-stopping-criteria)                                                                                                                                                                                                      | When a pass is done                                                 |
+| [Conflict Protocol](#conflict-protocol)                                                                                                                                                                                                                        | **Core.** What to do when sources disagree                          |
+| [Evidence discipline and known failure modes](#evidence-discipline-and-known-failure-modes)                                                                                                                                                                    | **Core.** The mistakes this skill exists to prevent                 |
+| [Working alongside other sessions](#working-alongside-other-sessions)                                                                                                                                                                                          | concurrency                                                         |
+| [Verification](#verification)                                                                                                                                                                                                                                  | **Core.** The checklist a pass must survive                         |
+| [Completion Standard](#completion-standard)                                                                                                                                                                                                                    | What "done" means                                                   |
 
 ## What makes this different from summarising a datasheet
 
@@ -45,19 +45,19 @@ Six habits do most of the work. If you internalise nothing else, internalise the
 
 **Prefer primary evidence, and say which kind you used.** Vendor prose is the weakest source in the stack and is frequently wrong. Published EDA files, parsed firmware images and vendor board-support headers are authoritative and usually available. Label every consequential claim: `executed-success` · `reported-working` · `inferred` · `not-tested`, and never present an untested command as though it were verified.
 
-**File by what a document *describes*, not by what you were researching.** A chip datasheet fetched while studying a board is a *component* artifact. See [Where a file belongs](#where-a-file-belongs--decide-by-what-it-describes-not-by-what-you-were-researching).
+**File by what a document _describes_, not by what you were researching.** A chip datasheet fetched while studying a board is a _component_ artifact. See [Where a file belongs](#where-a-file-belongs--decide-by-what-it-describes-not-by-what-you-were-researching).
 
 **Record conflicts; do not resolve them by preference.** When sources disagree, state the disagreement, cite both, and say what evidence would settle it. Vendors contradict themselves often, and the contradiction is usually the finding.
 
 **Preserve failures and negative results.** A URL that 404s, an HTML error page saved with a `.pdf` extension, a search that returned nothing, a translation that added nothing — each saves the next agent from repeating the work. They belong in the record.
 
-**Mine the artifact, then write it up.** The download is raw material; the Markdown is the deliverable. Extract what matters *before* a file is archived, and give a real finding its own document rather than burying it in a template section. See [Mine the artifact before it leaves](#mine-the-artifact-before-it-leaves--write-the-findings-up-as-their-own-document).
+**Mine the artifact, then write it up.** The download is raw material; the Markdown is the deliverable. Extract what matters _before_ a file is archived, and give a real finding its own document rather than burying it in a template section. See [Mine the artifact before it leaves](#mine-the-artifact-before-it-leaves--write-the-findings-up-as-their-own-document).
 
 **Nothing useful may exist in only one place.** Every artifact is either in the repository, or archived with a placeholder carrying its hash and reacquisition instructions. Scratch is not storage.
 
 ## Where research is written
 
-This skill ships inside **[`developing-today/hardware-doc`](https://github.com/developing-today/hardware-doc)**, a standalone repository that *is* the hardware knowledge base. Paths below are relative to its root.
+This skill ships inside **[`developing-today/hardware-doc`](https://github.com/developing-today/hardware-doc)**, a standalone repository that _is_ the hardware knowledge base. Paths below are relative to its root.
 
 ```text
 hardware-doc/                        ← repository root
@@ -89,10 +89,10 @@ This taxonomy is open: add a category when material genuinely fits none of the f
 **In records, always write `archive/…` and `scratch/…`.** Those are tracked symlinks at the
 root of this repository pointing at its own slice of the archive:
 
-| Write this | Resolves to |
-|---|---|
-| `archive/devices/<vendor>/<board>/artifacts/x.step` | `../repo-archive/hardware-doc/devices/…` |
-| `scratch/<subject>/…` | `../repo-archive/scratch/hardware-doc/<subject>/…` |
+| Write this                                          | Resolves to                                        |
+| --------------------------------------------------- | -------------------------------------------------- |
+| `archive/devices/<vendor>/<board>/artifacts/x.step` | `../repo-archive/hardware-doc/devices/…`           |
+| `scratch/<subject>/…`                               | `../repo-archive/scratch/hardware-doc/<subject>/…` |
 
 The path after `archive/` is **the same path the artifact had in this repository** — nothing to
 recompute, and the archive can be renamed or moved by changing two symlinks instead of every
@@ -116,11 +116,11 @@ When this repo is symlinked into another as `doc/hardware`, **you can navigate t
 structure from that repo directly** — the consumer carries its own shortcuts, and they resolve
 to exactly the same bytes:
 
-| From the consuming repo | Resolves to | Same as, from here |
-|---|---|---|
-| `doc/hardware/…` | the repository root | `./…` |
-| `archive/…` *or* `doc/archive/…` | `repo-archive/hardware-doc/…` | `archive/…` |
-| `scratch/…` *or* `doc/scratch/…` | `repo-archive/scratch/hardware-doc/…` | `scratch/…` |
+| From the consuming repo          | Resolves to                           | Same as, from here |
+| -------------------------------- | ------------------------------------- | ------------------ |
+| `doc/hardware/…`                 | the repository root                   | `./…`              |
+| `archive/…` _or_ `doc/archive/…` | `repo-archive/hardware-doc/…`         | `archive/…`        |
+| `scratch/…` _or_ `doc/scratch/…` | `repo-archive/scratch/hardware-doc/…` | `scratch/…`        |
 
 So an agent working out of the consumer can read, write, download into and archive from those
 paths without resolving anything by hand — `archive/devices/foo/bar.step` reaches the same
@@ -195,8 +195,8 @@ Use an immutable page revision or repository commit URL where possible.
 Use this minimum source-table schema:
 
 ```markdown
-| ID | Title | Publisher/author | Class | Medium | URL | Retrieved | Published/updated | Establishes | Scope/limitations | Local path |
-|---|---|---|---|---|---|---|---|---|---|---|
+| ID  | Title | Publisher/author | Class | Medium | URL | Retrieved | Published/updated | Establishes | Scope/limitations | Local path |
+| --- | ----- | ---------------- | ----- | ------ | --- | --------- | ----------------- | ----------- | ----------------- | ---------- |
 ```
 
 `Class` describes authority and must be one of `primary`, `authorized mirror`, `credible mirror`, `standard`, or `community`. `Medium` describes format, such as `official page`, `manual`, `datasheet`, `store listing`, `forum`, `blog`, `review`, `social post`, `video`, `repository`, `benchmark`, `teardown`, `regulatory record`, or `archive`. Give important factual claims a source ID in the same paragraph/table row or in an explicit evidence column.
@@ -233,16 +233,16 @@ Redact secret values but retain variable names and setup instructions. Prefer ch
 
 Use an acquisition-first, repository-first approach. The agent can and generally should download every plausibly useful public file regardless of size or initial license clarity so its contents, metadata, embedded notices, versions, hashes, and development value can be inspected. Place useful artifacts in the device/component artifact tree by default. A download location does not itself decide whether a file will be staged or committed.
 
-#### Where a file belongs — decide by what it *describes*, not by what you were researching
+#### Where a file belongs — decide by what it _describes_, not by what you were researching
 
-This is the single most common filing error, and it is expensive to correct later. A file fetched while researching a board is not necessarily a *board* file.
+This is the single most common filing error, and it is expensive to correct later. A file fetched while researching a board is not necessarily a _board_ file.
 
-| The file describes… | It belongs under | Example |
-|---|---|---|
-| A specific board/product | `devices/<manufacturer>/<product>/artifacts/` | Board schematic, factory firmware, enclosure CAD |
-| A chip, module or part | `components/<manufacturer>/<part>/artifacts/` | SoC datasheet, sensor datasheet, connector spec |
-| A vendor's portal, process or tooling | `vendors/<manufacturer>/artifacts/` | Driver-porting guide, flashing utility, vendor-wide app note |
-| Something cross-cutting | `guides/<domain>/` | Framework programming guides, protocol references |
+| The file describes…                   | It belongs under                              | Example                                                      |
+| ------------------------------------- | --------------------------------------------- | ------------------------------------------------------------ |
+| A specific board/product              | `devices/<manufacturer>/<product>/artifacts/` | Board schematic, factory firmware, enclosure CAD             |
+| A chip, module or part                | `components/<manufacturer>/<part>/artifacts/` | SoC datasheet, sensor datasheet, connector spec              |
+| A vendor's portal, process or tooling | `vendors/<manufacturer>/artifacts/`           | Driver-porting guide, flashing utility, vendor-wide app note |
+| Something cross-cutting               | `guides/<domain>/`                            | Framework programming guides, protocol references            |
 
 **A chip datasheet obtained from a board vendor's download page is still a component artifact.** File it under the component and note the mirror in the source table.
 
@@ -250,7 +250,7 @@ This is the single most common filing error, and it is expensive to correct late
 
 **Vendor mirrors are worth keeping — but only when labelled.** If a vendor ships a different revision than the chip maker, that is a finding (vendors routinely serve years-old revisions). Retain the mirror beside the original with a name that states the source (`esp32-s3-datasheet-v1.6-waveshare-mirror.pdf`), record both in the source table, and say plainly which one the board was designed against. If the mirror is byte-identical to the original, keep one and record the duplicate URL rather than storing it twice.
 
-#### Size decides *where*; classification decides *whose*
+#### Size decides _where_; classification decides _whose_
 
 When a datasheet is pulled while researching a device, two independent questions apply. Answer them in order:
 
@@ -261,11 +261,11 @@ When a datasheet is pulled while researching a device, two independent questions
 
 **When a component artifact is archived, three links must exist.** Any one of them missing breaks the trail for the next reader:
 
-| # | Link | Lives in |
-|---|---|---|
-| 1 | **Placeholder** — hash, byte size, retrieval date, archive path, reacquisition URLs | The component's own `artifacts/` directory, at the file's former path |
-| 2 | **Component → placeholder** | The component `README.md` and its source table, marking the row `archived <date>` |
-| 3 | **Device → component, and device → placeholder** | The device record that caused the fetch |
+| #   | Link                                                                                | Lives in                                                                          |
+| --- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| 1   | **Placeholder** — hash, byte size, retrieval date, archive path, reacquisition URLs | The component's own `artifacts/` directory, at the file's former path             |
+| 2   | **Component → placeholder**                                                         | The component `README.md` and its source table, marking the row `archived <date>` |
+| 3   | **Device → component, and device → placeholder**                                    | The device record that caused the fetch                                           |
 
 Link 3 is the one that gets forgotten. A reader working from a board record must be able to reach an archived chip document without already knowing which component owns it. Cite it where the artifact is listed, not only in a components index.
 
@@ -273,7 +273,7 @@ A worked example of the full chain, using strikethrough to show the file is no l
 
 ```markdown
 | ~~esp-dev-kits-en-master-esp32p4.pdf~~ **archived 2026-08-24** | 30 482 003 |
-  `04d75d2a…` | Offline user guides — archive record (`devices/espressif/shared-artifacts/ARCHIVED-FRAMEWORK-GUIDES.md`) |
+`04d75d2a…` | Offline user guides — archive record (`devices/espressif/shared-artifacts/ARCHIVED-FRAMEWORK-GUIDES.md`) |
 ```
 
 Where several devices share one component, the placeholder is written **once** in the component directory and cited by **every** device that uses it. Do not copy the artifact per device.
@@ -287,18 +287,18 @@ Components are the most common case, not a special one. The identical pattern �
 - **Vendor-wide material** (portal guides, flashing tools, driver bundles) → `vendors/<manufacturer>/`
 - **Anything else consumed from two or more places**
 
-`` is not a closed taxonomy. If material genuinely fits none of `devices/`, `components/`, `vendors/` or `guides/`, add a category rather than forcing a bad fit — but only when the misfit is real, and say in the index why the category exists.
+``is not a closed taxonomy. If material genuinely fits none of`devices/`, `components/`, `vendors/`or`guides/`, add a category rather than forcing a bad fit — but only when the misfit is real, and say in the index why the category exists.
 
 #### Record identity, not just location
 
 Every retained or archived artifact records whatever identity information exists. Missing fields are written as unknown rather than omitted silently.
 
-| Artifact kind | Record |
-|---|---|
-| Document | **Version/revision**, publication or revision date, retrieval date |
+| Artifact kind               | Record                                                                                         |
+| --------------------------- | ---------------------------------------------------------------------------------------------- |
+| Document                    | **Version/revision**, publication or revision date, retrieval date                             |
 | Repository or file from one | **Commit hash** (full), **tag or release name**, release URL, and the permalink at that commit |
-| Release asset | Release tag, asset name, upload date |
-| Archive/binary | SHA-256, byte size, and any embedded build identifier |
+| Release asset               | Release tag, asset name, upload date                                                           |
+| Archive/binary              | SHA-256, byte size, and any embedded build identifier                                          |
 
 For repository content, a branch name is not identity — branches move. Cite the **commit hash**, and prefer a permalink (`…/blob/<sha>/…`, `…/tree/<sha>/…`) or a release-pinned URL over a `HEAD`/`main` link. Where a release exists, record both the tag and the commit it points at.
 
@@ -317,13 +317,13 @@ sits beside this one rather than colliding. From inside the repository they are 
 tracked symlinks **`archive/`** and **`scratch/`**, which already point at this repo's own slice —
 so `archive/devices/foo/…` is the same path the artifact had here.
 
-**The moment a file's home is known, move it to `archive/` at its repo-relative path** and write the placeholder. Mirroring the repository's own path inside the archive means the mapping needs no lookup table and survives reorganisation. Do not add a staging tier inside `scratch/` that mirrors repo paths — it would only give work somewhere to stall. *(Measured on an ~11,000-file archive: every file with a decided path was already under the repo namespace; none of the ~5,800 scratch files had one.)*
+**The moment a file's home is known, move it to `archive/` at its repo-relative path** and write the placeholder. Mirroring the repository's own path inside the archive means the mapping needs no lookup table and survives reorganisation. Do not add a staging tier inside `scratch/` that mirrors repo paths — it would only give work somewhere to stall. _(Measured on an ~11,000-file archive: every file with a decided path was already under the repo namespace; none of the ~5,800 scratch files had one.)_
 
-**Download into `scratch/` directly; do not stage in `/tmp` and copy later.** The files must reach the archive regardless, so `/tmp` adds a mandatory step that can fail. `/tmp` is also not dependable — it is cleared between sessions on many hosts, and has been observed losing an agent's files mid-task. Use it only for work you will discard: peeking inside an archive, probing a URL, checking magic bytes. If you do put something there you may want, `mv` it immediately — on a shared filesystem that is a rename, not a copy. *(In one session a 230-file wiki corpus, FCC exhibits and vendor headers vanished from `/tmp` mid-task. On that host `/tmp` was a bind mount of the same filesystem as `$HOME`, so it was neither faster nor cheaper than writing straight to the archive.)*
+**Download into `scratch/` directly; do not stage in `/tmp` and copy later.** The files must reach the archive regardless, so `/tmp` adds a mandatory step that can fail. `/tmp` is also not dependable — it is cleared between sessions on many hosts, and has been observed losing an agent's files mid-task. Use it only for work you will discard: peeking inside an archive, probing a URL, checking magic bytes. If you do put something there you may want, `mv` it immediately — on a shared filesystem that is a rename, not a copy. _(In one session a 230-file wiki corpus, FCC exhibits and vendor headers vanished from `/tmp` mid-task. On that host `/tmp` was a bind mount of the same filesystem as `$HOME`, so it was neither faster nor cheaper than writing straight to the archive.)_
 
-**Inside `scratch/<subject>/`, organise however the subject needs.** No layout is prescribed. Reusable material needs no special place: a chip datasheet is a *component* artifact, so once recognised it belongs in `components/…`, which is where a parallel agent will look for it.
+**Inside `scratch/<subject>/`, organise however the subject needs.** No layout is prescribed. Reusable material needs no special place: a chip datasheet is a _component_ artifact, so once recognised it belongs in `components/…`, which is where a parallel agent will look for it.
 
-**Namespace by subject, never by agent** — agents are concurrent and ephemeral; the subject outlives them. **List the parent before creating any directory**; a convention probably exists. *(Three agents in one session independently created `workspace/`, `tmp-workspace/` and `_tmp-sweep-*/` for the same job — 363 MB of duplication, reconciled by hand.)*
+**Namespace by subject, never by agent** — agents are concurrent and ephemeral; the subject outlives them. **List the parent before creating any directory**; a convention probably exists. _(Three agents in one session independently created `workspace/`, `tmp-workspace/` and `\_tmp-sweep-_/` for the same job — 363 MB of duplication, reconciled by hand.)\*
 
 **Give each subject a `README.md`** recording what it holds, when it was fetched, whether a canonical copy now exists in the repository, and any failed or misleading fetches — an HTML error page saved as `.pdf`, a URL that now 404s.
 
@@ -418,7 +418,7 @@ Move an artifact out when **all** of these hold:
 
 Keep it in the repository when it is **primary and irreplaceable**: schematics, netlist
 sources, BOMs, firmware images that are not byte-reproducible, and datasheets whose source
-URLs are already dead or likely to rot. Size alone is not a reason to archive; *derivedness*
+URLs are already dead or likely to rot. Size alone is not a reason to archive; _derivedness_
 is.
 
 [`SIZE-AUDIT.md`](../../../SIZE-AUDIT.md) works this through on the real tree — which
@@ -429,14 +429,14 @@ before a large archiving pass; it will usually tell you the answer without re-de
 
 Not a summary of the document — the **facts a future reader needs**, restructured:
 
-| Source artifact | What to write |
-|---|---|
-| Schematic / PCB (KiCad, EAGLE) | Parsed netlist as pin tables, connector pinouts, BOM with roles, and the **conflicts and shared pins** that a table alone hides |
-| Firmware image | Parsed headers, build metadata, partition map, embedded strings, and what the device therefore *does* on power-up |
-| Datasheet | The handful of numbers this board actually depends on, plus errata and the traps — not a spec dump |
-| Compliance / regulatory PDFs | SKUs, barcodes, tariff codes, certification dates, and the constraints they imply |
-| Vendor doc corpus (wiki, `.rst`, HTML) | The API/behaviour that is load-bearing, and the places the vendor contradicts itself |
-| Campaign updates, blogs, forum threads | **Design rationale** — why the hardware is the way it is. Usually the only place this exists |
+| Source artifact                        | What to write                                                                                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Schematic / PCB (KiCad, EAGLE)         | Parsed netlist as pin tables, connector pinouts, BOM with roles, and the **conflicts and shared pins** that a table alone hides |
+| Firmware image                         | Parsed headers, build metadata, partition map, embedded strings, and what the device therefore _does_ on power-up               |
+| Datasheet                              | The handful of numbers this board actually depends on, plus errata and the traps — not a spec dump                              |
+| Compliance / regulatory PDFs           | SKUs, barcodes, tariff codes, certification dates, and the constraints they imply                                               |
+| Vendor doc corpus (wiki, `.rst`, HTML) | The API/behaviour that is load-bearing, and the places the vendor contradicts itself                                            |
+| Campaign updates, blogs, forum threads | **Design rationale** — why the hardware is the way it is. Usually the only place this exists                                    |
 
 ##### Write custom documents, not just the template
 
@@ -471,7 +471,7 @@ Beyond those shared fields, a placeholder also states:
 - **What it was** — original filename and repository path
 - **Why it was moved** — size, licence, redundancy
 - **Reacquisition URLs**, ideally more than one, ordered by reliability, preferring a permalink or release-pinned URL over a `HEAD`/branch link
-- **The archive path**, as a convenience for whoever *does* hold the archive
+- **The archive path**, as a convenience for whoever _does_ hold the archive
 
 Record failed or blocked reacquisition honestly (`automatic`, `manual`, `blocked`, `lost`) rather than omitting the instructions.
 
@@ -490,7 +490,7 @@ that, add whatever helps a reader:
   relative and the placeholder still stands alone without it. Remember a symlink into an
   absent archive dangles — it is a convenience, never the record.
 
-What must not happen is the reverse: an artifact moved out with *only* a path in a manifest,
+What must not happen is the reverse: an artifact moved out with _only_ a path in a manifest,
 or a placeholder that assumes the reader holds the archive.
 
 **The archive path is a convenience, not the contract.** It should be kept accurate — if you reorganise the archive, grep the repository and repair the references in the same change, exactly as you would a breaking rename — but a reader without the archive must still be able to recover the file from the placeholder alone. Verification therefore tests the placeholder's completeness, not whether the path resolves on this machine.
@@ -777,14 +777,14 @@ ruling, and do not turn a research record into a legal analysis. Note it and mov
 **Default: identical SHA-256 is the only reason to keep a single copy. Anything else, keep both.**
 
 1. **Byte-identical** → keep one; record the other URL as an additional source. Do not store the same bytes twice.
-2. **Same name and version, different hash** → **keep both and investigate.** Differing bytes under one version is itself a finding: vendors re-issue documents silently, mirrors lag, and PDF exports differ. Name each copy for its source and state which one the hardware was designed against. *(One chip datasheet was held in three copies — the chip maker's and two board-vendor mirrors — with three different SHA-256 values and sizes. Not redundant copies: different revisions from different portals, indistinguishable without hashing.)*
+2. **Same name and version, different hash** → **keep both and investigate.** Differing bytes under one version is itself a finding: vendors re-issue documents silently, mirrors lag, and PDF exports differ. Name each copy for its source and state which one the hardware was designed against. _(One chip datasheet was held in three copies — the chip maker's and two board-vendor mirrors — with three different SHA-256 values and sizes. Not redundant copies: different revisions from different portals, indistinguishable without hashing.)_
 3. **The same document in two languages** → keep both. Retain the **English** copy in the repository when it is small enough, and archive the rest with a placeholder. State whether the translation is equivalent in substance — that finding saves the next reader from mining it. **If a translation carries material the English lacks, or if no English version exists at all, the non-English document is the primary source** and belongs in the repository on its own merits; say so, and note which language it is.
 
 For bundled libraries, SDKs, source trees, fonts, media, firmware payloads, and generated assets:
 
 4. Identify whether each tree is an unmodified commonly available release, a pinned upstream commit, a patched fork, generated output, or unknown.
 5. Compare release/version strings, Git hashes when present, file hashes, directory structure, and representative diffs against upstream sources.
-6. **If it differs from upstream, determine why before discarding anything.** Extract the delta as a patch, keep it beside the vendored copy, note what each hunk does and whether it is a local modification or merely an older upstream revision, and **retain the pinned upstream source the patch applies to** so the patch stays meaningful and reproducible. A non-empty diff is *not* proof of a fork — read the hunks; most vendored copies are simply stale.
+6. **If it differs from upstream, determine why before discarding anything.** Extract the delta as a patch, keep it beside the vendored copy, note what each hunk does and whether it is a local modification or merely an older upstream revision, and **retain the pinned upstream source the patch applies to** so the patch stays meaningful and reproducible. A non-empty diff is _not_ proof of a fork — read the hunks; most vendored copies are simply stale.
 7. Record the exact version, commit hash, release/tag, dates, vendor source archive/member path, upstream URL, license, local modifications, and confidence.
 8. If reproducible from upstream, offer to omit or ignore the bulky copy while keeping detailed reconstruction instructions. Include both the original vendor source and canonical upstream source because the vendor copy may contain patches.
 9. If modified or not reproducible, summarize the differences and explain why retaining the vendor copy may matter.
@@ -800,24 +800,43 @@ For large binaries and archives, test lossless compression with appropriate broa
 > Product ID, revision/region status, release status and research retrieval date.
 
 ## Identity and variants
+
 ## What it is and visual identification
+
 ## Product history, family and culture
+
 ## Key specifications
+
 ## Architecture and components
+
 ## Common uses and representative projects
+
 ## Distinctive strengths
+
 ## Shortcomings and constraints
+
 ## Performance summary
+
 ## Pricing and availability
+
 ## Competitors, equivalents and clones
+
 ## Launch-era versus current market fit
+
 ## When to use / when not to use
+
 ## Alternatives by tier
+
 ## Images and teardown/PCB views
+
 ## Community, editorial and project coverage
+
 ## Common tasks / How do I...?
+
 ## Documentation map
+
 ## Artifact layout
+
 ## Known conflicts and unresolved identities
 ```
 
@@ -906,7 +925,7 @@ Common traps include family versus exact part numbers, inherited driver filename
 
 Each of the following has produced a real error in practice. Guard against them explicitly.
 
-**Never promote a candidate to a finding.** Comparison shortlists, "families to check the top marking against", suspected part numbers and search hypotheses must be visually distinct from readings, and must never be copied forward as fact. A part number that differs by one character from a real part on a *different* board is a particularly common trap. Before creating any component record, confirm the designator and part actually appear in the evidence.
+**Never promote a candidate to a finding.** Comparison shortlists, "families to check the top marking against", suspected part numbers and search hypotheses must be visually distinct from readings, and must never be copied forward as fact. A part number that differs by one character from a real part on a _different_ board is a particularly common trap. Before creating any component record, confirm the designator and part actually appear in the evidence.
 
 **Prove absence, not just presence.** When testing whether a part or net exists, enumerate the full set — a complete reference-designator census across every sheet — rather than searching for the one you expect. Gaps in a designator sequence are themselves evidence, usually that a sheet was never published.
 
@@ -914,7 +933,7 @@ Each of the following has produced a real error in practice. Guard against them 
 
 **Distinguish an explicit no-connect from an omission.** A drawn no-connect marker is a positive assertion by the designer; a blank cell is merely unknown. They justify different confidence.
 
-**Verify the text layer before trusting extracted text.** PDFs may use glyph subsetting or a uniform code-point offset that yields *human-legible but wrong* text — the most dangerous failure, because it looks fine. Cross-check extracted strings against a known heading, and fall back to the publisher's HTML build or a rendered page image. Never transcribe values from a text layer you have not validated.
+**Verify the text layer before trusting extracted text.** PDFs may use glyph subsetting or a uniform code-point offset that yields _human-legible but wrong_ text — the most dangerous failure, because it looks fine. Cross-check extracted strings against a known heading, and fall back to the publisher's HTML build or a rendered page image. Never transcribe values from a text layer you have not validated.
 
 **Read a document's own metadata.** Title fields, producer strings, footers and draft markings frequently betray that a datasheet was derived by editing another part's document, which explains inherited conventions and tells you which source to trust when they disagree.
 
@@ -937,7 +956,7 @@ Multiple agents may write to the same knowledge base concurrently.
 
 ## Verification
 
-**Verify as you go.** These are the properties the work must hold, not a batch job to run once at the end. Check each one *at the moment you create the thing it applies to* — hash an artifact when you download it, write the placeholder when you move the file, cite the component when you add the device row. A final pass then **confirms** rather than **discovers**, and takes minutes instead of unpicking a week of accumulated drift.
+**Verify as you go.** These are the properties the work must hold, not a batch job to run once at the end. Check each one _at the moment you create the thing it applies to_ — hash an artifact when you download it, write the placeholder when you move the file, cite the component when you add the device row. A final pass then **confirms** rather than **discovers**, and takes minutes instead of unpicking a week of accumulated drift.
 
 Re-running every check across every file on every pass is wasteful and, worse, encourages skipping them. Run the full sweep when finishing a device, when reorganising anything shared, or when auditing someone else's work.
 
@@ -977,11 +996,11 @@ Before completion:
 32. Confirm every meaningful component/feature has a compatibility/status record including negative or conflicting evidence.
 33. Verify every useful artifact not tracked in Git satisfies the [placeholder contract](#placeholders-must-stand-alone) — hash, byte size, version or commit, retrieval date, and at least one reacquisition URL — so it can be recovered **without** access to the archive. Record blocked or lost reacquisition honestly rather than omitting instructions.
 34. Confirm no useful or uniquely acquired artifact/information remains only in temporary storage.
-35a. Confirm available vendor driver/firmware source was audited against the component datasheets, with findings citing file, line and the contradicting datasheet section, and active defects distinguished from inert ones.
-35b. Confirm no component record, part number or designator was created from a candidate list, suspicion or near-miss part number rather than a direct reading.
-35c. Confirm refuted hypotheses and confirmed-correct existing documentation are recorded with evidence and date.
-35d. Confirm extracted PDF text was validated against a known heading or rendered page before any value was transcribed.
-35e. Confirm tree digests record their exact recipe including locale, and that artifacts were hash-deduplicated after parallel work.
+    35a. Confirm available vendor driver/firmware source was audited against the component datasheets, with findings citing file, line and the contradicting datasheet section, and active defects distinguished from inert ones.
+    35b. Confirm no component record, part number or designator was created from a candidate list, suspicion or near-miss part number rather than a direct reading.
+    35c. Confirm refuted hypotheses and confirmed-correct existing documentation are recorded with evidence and date.
+    35d. Confirm extracted PDF text was validated against a known heading or rendered page before any value was transcribed.
+    35e. Confirm tree digests record their exact recipe including locale, and that artifacts were hash-deduplicated after parallel work.
 35. Validate `commands.md` preserves consequential commands with context, versions, expected results and success/failure status, and that reusable multi-step workflows have scripts where practical.
 36. Confirm forums, blogs, reviews, social posts, videos, teardowns and public projects were searched where applicable and cataloged by medium/evidence type.
 37. Verify community claims distinguish measurement, firsthand report, demonstrated project, interpretation, opinion, hearsay and unsupported assertion; reject prevalence claims without defensible sampling.

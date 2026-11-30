@@ -14,15 +14,15 @@ Related: [`crosspoint-simulator` in the tooling record](README.md) ·
 
 ## What was built
 
-| Item | Value |
-|---|---|
-| Firmware | `crosspoint-reader/crosspoint-reader` @ **`e6139861a2a8c634aa18c333b7e214ee51a9965c`** |
-| Submodule | `Free-Ink/freeink-sdk` @ **`68425f8eec1246a0be0c0f311540f60ad733fa76`** |
-| Simulator | `crosspoint-reader/crosspoint-simulator` @ **`c55f168bc0e677fdb32312c8be4b5874469465e6`** |
-| Host | NixOS, x86-64, **GCC 15.3.0**, PlatformIO Core 6.1.19, SDL2 2.32.70 (sdl2-compat) |
-| Output | `.pio/build/simulator/program`, **6,649,712 bytes** |
-| Build time | ~51 s cold, ~8 s incremental |
-| Run | Executes; with `SDL_VIDEODRIVER=dummy` it runs to the timeout with **no errors** once its virtual SD card exists |
+| Item       | Value                                                                                                            |
+| ---------- | ---------------------------------------------------------------------------------------------------------------- |
+| Firmware   | `crosspoint-reader/crosspoint-reader` @ **`e6139861a2a8c634aa18c333b7e214ee51a9965c`**                           |
+| Submodule  | `Free-Ink/freeink-sdk` @ **`68425f8eec1246a0be0c0f311540f60ad733fa76`**                                          |
+| Simulator  | `crosspoint-reader/crosspoint-simulator` @ **`c55f168bc0e677fdb32312c8be4b5874469465e6`**                        |
+| Host       | NixOS, x86-64, **GCC 15.3.0**, PlatformIO Core 6.1.19, SDL2 2.32.70 (sdl2-compat)                                |
+| Output     | `.pio/build/simulator/program`, **6,649,712 bytes**                                                              |
+| Build time | ~51 s cold, ~8 s incremental                                                                                     |
+| Run        | Executes; with `SDL_VIDEODRIVER=dummy` it runs to the timeout with **no errors** once its virtual SD card exists |
 
 ## Seven portability problems, and their fixes
 
@@ -30,14 +30,14 @@ The simulator README warns that platforms other than macOS and Ubuntu-under-WSL
 "may need additional libraries or platform-specific stubs". This is what that
 meant in practice. **None of these are in the sample config.**
 
-### 1. The simulator must *not* inherit the SDK's hardware libraries
+### 1. The simulator must _not_ inherit the SDK's hardware libraries
 
 The single most important finding, and the one that costs the most time.
 
 The firmware's `[base]` env declares `lib_deps` pulling in fourteen `freeink-sdk`
 libraries. **The simulator provides its own stubs for those** — it ships
 `Arduino.h`, `BoardConfig.h`, `EInkDisplay.h`, `BatteryMonitor.h`, `ESP.cpp` and
-more. Inheriting `${base.lib_deps}` compiles the *real* hardware libraries, which
+more. Inheriting `${base.lib_deps}` compiles the _real_ hardware libraries, which
 then fail on `pinMode`, `digitalWrite`, `HIGH`, `LOW`, `SPISettings` — Arduino
 symbols that do not exist natively.
 
@@ -219,7 +219,7 @@ Modest but real, and previously unavailable:
 - **It runs headless** under `SDL_VIDEODRIVER=dummy` — so it is usable in CI or
   a container, not only on a desktop with a display.
 
-## Limits — what this does *not* establish
+## Limits — what this does _not_ establish
 
 - **No frame was captured.** Under the dummy video driver nothing renders to a
   file, and no screenshot mechanism was found. Display output is unverified.

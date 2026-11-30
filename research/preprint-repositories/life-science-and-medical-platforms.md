@@ -16,16 +16,16 @@ Almost everything in this record shares one structural property that makes it di
 from arXiv, bioRxiv or Zenodo: **you cannot just deposit there.** Access is gated on a
 relationship with the sponsor.
 
-| Gate type | Examples |
-|---|---|
-| **You must be funded by the sponsor** | Wellcome Open Research, Gates Open Research, HRB Open Research, AMRC Open Research, Open Research Africa, Open Research Europe |
-| **You must be submitting to the sponsor's journals** | Cell Press Sneak Peek, Preprints with The Lancet, JMIR Preprints, ARPHA Preprints, Beilstein Archives |
-| **Open, but publisher-run and now closed** | PeerJ Preprints, Nature Precedings |
+| Gate type                                            | Examples                                                                                                                       |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **You must be funded by the sponsor**                | Wellcome Open Research, Gates Open Research, HRB Open Research, AMRC Open Research, Open Research Africa, Open Research Europe |
+| **You must be submitting to the sponsor's journals** | Cell Press Sneak Peek, Preprints with The Lancet, JMIR Preprints, ARPHA Preprints, Beilstein Archives                          |
+| **Open, but publisher-run and now closed**           | PeerJ Preprints, Nature Precedings                                                                                             |
 
 Three consequences follow, and they are the reason this record exists:
 
 1. **They are not archives, they are shop windows.** A "preprint server" whose corpus is
-   defined by "manuscripts on their way into *our* journals" cannot be used to survey a
+   defined by "manuscripts on their way into _our_ journals" cannot be used to survey a
    field. Coverage is a function of the sponsor's market share, not of the science. When
    you search Cell Press Sneak Peek you are searching Cell Press's review queue.
 2. **The eligibility gate suppresses volume by one to three orders of magnitude.**
@@ -48,25 +48,25 @@ here.
 
 ## 1. Status table — probed 2026-09-01
 
-| Platform | URL | Operator | Launched | **Status** | Size (source) |
-|---|---|---|---|---|---|
-| **F1000Research** | f1000research.com | F1000 Research Ltd | 2012 | **ALIVE**, ~2,000 articles/yr | **12,442** distinct articles (18,667 versioned DOIs) [API] |
-| **Wellcome Open Research** | wellcomeopenresearch.org | Wellcome + F1000 | 2016/17 | **ALIVE**, growing | **4,009** [API] |
-| **Gates Open Research** | gatesopenresearch.org | Gates Foundation + F1000 | 2017 | **ALIVE but draining** → new work routes via **VeriXiv** since Aug 2024 | **563** [API] |
-| **AAS Open Research** | aasopenresearch.org | AAS + F1000 | 2018 | **RENAMED** — 301 → openresearchafrica.org; no records after 2022 | **114** [API] |
-| **Open Research Africa** | openresearchafrica.org | (AAS successor) + F1000 | 2019 | **ALIVE**, small but reviving | **138** [API] |
-| **AMRC Open Research** | amrcopenresearch.org | AMRC + F1000 | 2019 | **MORIBUND** — nothing registered since 2022 | **27** [API] |
-| **HRB Open Research** | hrbopenresearch.org | Health Research Board (IE) + F1000 | 2018 | **ALIVE** | **731** [API] |
-| **PeerJ Preprints** | peerj.com/preprints | PeerJ | 2013 | **CLOSED to new deposits (2019)**; content live, DOIs resolve | **5,068** distinct (6,446 versioned) [API] |
-| **Preprints with The Lancet** | ssrn.com/…/the-lancet | Elsevier / SSRN | [NOT-VERIFIED] | **ALIVE** — contrary to expectation | **25,550** papers displayed [WEB] |
-| **Cell Press Sneak Peek** | ssrn.com/…/cell-press-sneak-peek | Elsevier / SSRN | [NOT-VERIFIED] | **ALIVE** | **12,404** papers displayed [WEB] |
-| **Nature Precedings** | ~~precedings.nature.com~~ → nature.com/npre | Nature Publishing Group | 2007 | **DEFUNCT since 2012**; original host **refuses connections**; **content preserved** | **3,449** records [WEB] |
-| **JMIR Preprints** | preprints.jmir.org | JMIR Publications | 2009 (claimed) | **ALIVE**, very large | **41,766** `posted-content` DOIs [API] |
-| **ARPHA Preprints** | preprints.arphahub.com | Pensoft | 2020 | **ALIVE**, growing | **1,058** [API] |
-| **Beilstein Archives** | beilstein-archives.org | Beilstein-Institut | 2019 | **ALIVE but declining** | **726** [API] |
-| **agriRxiv** | ~~agrirxiv.org~~ → cabidigitallibrary.org | CABI (+ Open Access India) | 2017 | **DOMAIN DEAD** (parked); **service migrated**, DOIs resolve | **1,054** DOIs under `10.31220` [API] |
+| Platform                      | URL                                         | Operator                           | Launched       | **Status**                                                                           | Size (source)                                              |
+| ----------------------------- | ------------------------------------------- | ---------------------------------- | -------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| **F1000Research**             | f1000research.com                           | F1000 Research Ltd                 | 2012           | **ALIVE**, ~2,000 articles/yr                                                        | **12,442** distinct articles (18,667 versioned DOIs) [API] |
+| **Wellcome Open Research**    | wellcomeopenresearch.org                    | Wellcome + F1000                   | 2016/17        | **ALIVE**, growing                                                                   | **4,009** [API]                                            |
+| **Gates Open Research**       | gatesopenresearch.org                       | Gates Foundation + F1000           | 2017           | **ALIVE but draining** → new work routes via **VeriXiv** since Aug 2024              | **563** [API]                                              |
+| **AAS Open Research**         | aasopenresearch.org                         | AAS + F1000                        | 2018           | **RENAMED** — 301 → openresearchafrica.org; no records after 2022                    | **114** [API]                                              |
+| **Open Research Africa**      | openresearchafrica.org                      | (AAS successor) + F1000            | 2019           | **ALIVE**, small but reviving                                                        | **138** [API]                                              |
+| **AMRC Open Research**        | amrcopenresearch.org                        | AMRC + F1000                       | 2019           | **MORIBUND** — nothing registered since 2022                                         | **27** [API]                                               |
+| **HRB Open Research**         | hrbopenresearch.org                         | Health Research Board (IE) + F1000 | 2018           | **ALIVE**                                                                            | **731** [API]                                              |
+| **PeerJ Preprints**           | peerj.com/preprints                         | PeerJ                              | 2013           | **CLOSED to new deposits (2019)**; content live, DOIs resolve                        | **5,068** distinct (6,446 versioned) [API]                 |
+| **Preprints with The Lancet** | ssrn.com/…/the-lancet                       | Elsevier / SSRN                    | [NOT-VERIFIED] | **ALIVE** — contrary to expectation                                                  | **25,550** papers displayed [WEB]                          |
+| **Cell Press Sneak Peek**     | ssrn.com/…/cell-press-sneak-peek            | Elsevier / SSRN                    | [NOT-VERIFIED] | **ALIVE**                                                                            | **12,404** papers displayed [WEB]                          |
+| **Nature Precedings**         | ~~precedings.nature.com~~ → nature.com/npre | Nature Publishing Group            | 2007           | **DEFUNCT since 2012**; original host **refuses connections**; **content preserved** | **3,449** records [WEB]                                    |
+| **JMIR Preprints**            | preprints.jmir.org                          | JMIR Publications                  | 2009 (claimed) | **ALIVE**, very large                                                                | **41,766** `posted-content` DOIs [API]                     |
+| **ARPHA Preprints**           | preprints.arphahub.com                      | Pensoft                            | 2020           | **ALIVE**, growing                                                                   | **1,058** [API]                                            |
+| **Beilstein Archives**        | beilstein-archives.org                      | Beilstein-Institut                 | 2019           | **ALIVE but declining**                                                              | **726** [API]                                              |
+| **agriRxiv**                  | ~~agrirxiv.org~~ → cabidigitallibrary.org   | CABI (+ Open Access India)         | 2017           | **DOMAIN DEAD** (parked); **service migrated**, DOIs resolve                         | **1,054** DOIs under `10.31220` [API]                      |
 
-*Bonus finds not in the brief but part of the same family:* **Open Research Europe**
+_Bonus finds not in the brief but part of the same family:_ **Open Research Europe**
 (European Commission, F1000-powered, 2021–) — **1,513** distinct articles, growing fast
 (628 in 2025) [API]; **VeriXiv** (verixiv.org, Gates + F1000, 2024–) — live, size not
 measured.
@@ -84,7 +84,7 @@ measured.
   ~2,000/year: 1,898 (2022), 2,063 (2023), 2,195 (2024), 2,031 (2025), 1,868 to 2026-09-01.
 
 **The model, properly.** F1000Research is not a preprint server bolted onto a journal; it
-is a *publish-then-review platform*, and the mechanism is worth understanding because
+is a _publish-then-review platform_, and the mechanism is worth understanding because
 several other entries here are literally the same software (§3). From F1000's own
 documentation (S2) [DOC]:
 
@@ -112,7 +112,7 @@ documentation (S2) [DOC]:
    slides and "documents" are never peer reviewed and never indexed.
 
 **Why this is genuinely distinctive.** The reviewer's identity, verdict and full report
-are attached to the object permanently, and the *object's own indexing status* encodes
+are attached to the object permanently, and the _object's own indexing status_ encodes
 whether it passed. So — unlike every conventional preprint server in this collection — an
 F1000Research article carries its own machine-readable review outcome. You can look at an
 article and see three named people saying "Approved" or one saying "Not Approved". The
@@ -150,15 +150,15 @@ funder rather than the author.
 Sizes and activity windows, all from Crossref facets on prefix `10.12688`, retrieved
 **2026-09-01** (S1) [API]:
 
-| Platform | Sponsor | Records | Distinct articles | Active years | Recent volume |
-|---|---|---|---|---|---|
-| Wellcome Open Research | Wellcome Trust | 5,468 | **4,009** | 2016–2026 | 908 (2024), 822 (2025), 702 (2026 ytd) |
-| Open Research Europe | European Commission | 2,429 | **1,513** | 2021–2026 | 463 (2024), 628 (2025), 532 (2026 ytd) |
-| HRB Open Research | Health Research Board (Ireland) | 1,134 | **731** | 2018–2026 | 128 (2024), 192 (2025), 115 (2026 ytd) |
-| Gates Open Research | Gates Foundation | 887 | **563** | 2017–2026 | 87 (2024), **42 (2025), 25 (2026 ytd)** |
-| Open Research Africa | (AAS successor) | 181 | **138** | 2019–2026 | 13 (2024), 36 (2025), 62 (2026 ytd) |
-| **AAS Open Research** | African Academy of Sciences | 172 | **114** | **2018–2022** | 38 (2021), **3 (2022), then nothing** |
-| **AMRC Open Research** | Assoc. of Medical Research Charities | 38 | **27** | **2019–2022** | 16 (2021), **4 (2022), then nothing** |
+| Platform               | Sponsor                              | Records | Distinct articles | Active years  | Recent volume                           |
+| ---------------------- | ------------------------------------ | ------- | ----------------- | ------------- | --------------------------------------- |
+| Wellcome Open Research | Wellcome Trust                       | 5,468   | **4,009**         | 2016–2026     | 908 (2024), 822 (2025), 702 (2026 ytd)  |
+| Open Research Europe   | European Commission                  | 2,429   | **1,513**         | 2021–2026     | 463 (2024), 628 (2025), 532 (2026 ytd)  |
+| HRB Open Research      | Health Research Board (Ireland)      | 1,134   | **731**           | 2018–2026     | 128 (2024), 192 (2025), 115 (2026 ytd)  |
+| Gates Open Research    | Gates Foundation                     | 887     | **563**           | 2017–2026     | 87 (2024), **42 (2025), 25 (2026 ytd)** |
+| Open Research Africa   | (AAS successor)                      | 181     | **138**           | 2019–2026     | 13 (2024), 36 (2025), 62 (2026 ytd)     |
+| **AAS Open Research**  | African Academy of Sciences          | 172     | **114**           | **2018–2022** | 38 (2021), **3 (2022), then nothing**   |
+| **AMRC Open Research** | Assoc. of Medical Research Charities | 38      | **27**            | **2019–2022** | 16 (2021), **4 (2022), then nothing**   |
 
 Three status findings, each independently probed:
 
@@ -170,7 +170,7 @@ Three status findings, each independently probed:
 - **AMRC Open Research is effectively dead.** **27 distinct articles ever**, none
   registered since 2022 (S1). The site itself could not be evaluated:
   `https://amrcopenresearch.org/` returned **HTTP 403 with `cf-mitigated: challenge`,
-  `server: cloudflare`** to all four user-agents tried (S4) — a bot challenge, *not* a
+  `server: cloudflare`** to all four user-agents tried (S4) — a bot challenge, _not_ a
   404, so the site is probably still served to browsers. **The Crossref record is the
   evidence, not the HTTP status.** Same 403-challenge situation for
   `https://hrbopenresearch.org/`, which is clearly alive from its Crossref activity.
@@ -184,7 +184,7 @@ Three status findings, each independently probed:
   again) (S4) [WEB/INF].
 
 **Assessment.** These are good platforms — open named review, CC BY, funder-paid, fast —
-and Wellcome Open Research at 4,009 articles is a real body of work. But as *archives*
+and Wellcome Open Research at 4,009 articles is a real body of work. But as _archives_
 they are useless: the corpus of Wellcome Open Research is, by construction, "things
 Wellcome paid for". And the family's durability record over eight years is one rename, one
 abandonment and one internal succession out of seven instances.
@@ -217,9 +217,9 @@ frozen but intact archive.
 6,446 records carry CC BY 4.0, 325 CC BY 3.0, 30 CC0 (S5) [API].
 
 **Why it matters to a software reader:** PeerJ Preprints is where **QIIME 2** was
-announced. *"QIIME 2: Reproducible, interactive, scalable, and extensible microbiome data
-science"*, `10.7287/peerj.preprints.27295v2`, posted **2018-12-03**, later *Nature
-Biotechnology* 2019 (S6) [API]. One of the most-used pieces of scientific software in
+announced. _"QIIME 2: Reproducible, interactive, scalable, and extensible microbiome data
+science"_, `10.7287/peerj.preprints.27295v2`, posted **2018-12-03**, later _Nature
+Biotechnology_ 2019 (S6) [API]. One of the most-used pieces of scientific software in
 microbiology has its preprint of record on a server that no longer accepts submissions.
 
 ## 5. Preprints with The Lancet (Elsevier / SSRN) — alive
@@ -232,22 +232,22 @@ microbiology has its preprint of record on a server that no longer accepts submi
 
 Self-description, verbatim (S7) [DOC]: "a collaboration between The Lancet Group of
 journals and SSRN to facilitate the open sharing of preprints for early engagement,
-community comment, and collaboration. **Preprints available here are not *Lancet*
-publications or necessarily under review with a *Lancet* journal.** … **The usual SSRN
-checks and a *Lancet*-specific check for appropriateness and transparency have been
+community comment, and collaboration. **Preprints available here are not _Lancet_
+publications or necessarily under review with a _Lancet_ journal.** … **The usual SSRN
+checks and a _Lancet_-specific check for appropriateness and transparency have been
 applied.** The findings should not be used for clinical or public health decision-making
 or presented without highlighting these facts."
 
-Two things to note. The disclaimer that a posting is not necessarily under *Lancet* review
+Two things to note. The disclaimer that a posting is not necessarily under _Lancet_ review
 makes this closer to a genuine open preprint server than Cell Sneak Peek (§6). And SSRN's
 footer asserts "**All rights are reserved, including those for text and data mining, AI
 training, and similar technologies**" (S7) — SSRN is an Elsevier property and its default
 posture is restrictive, per-paper licences notwithstanding. **Do not plan on bulk TDM
 here.**
 
-*(Caveat: I report "25550" as the figure the page displayed under the heading "Preprints
+_(Caveat: I report "25550" as the figure the page displayed under the heading "Preprints
 with The Lancet Papers". Whether that counter is scoped to this series or to a wider SSRN
-grouping is [NOT-VERIFIED].)*
+grouping is [NOT-VERIFIED].)_
 
 ## 6. Cell Press Sneak Peek (Elsevier / SSRN) — alive
 
@@ -273,7 +273,7 @@ Reports Sustainability 0 (S8).
 
 **Assessment:** useful for one narrow purpose — seeing a specific paper months before Cell
 publishes it — and useless for anything else. Not an archive, not comprehensive, and the
-selection is doubly filtered (Cell Press sent it for review *and* the author opted in).
+selection is doubly filtered (Cell Press sent it for review _and_ the author opted in).
 
 ## 7. Nature Precedings (2007–2012) — defunct, but the content survived
 
@@ -285,9 +285,9 @@ selection is doubly filtered (Cell Press sent it for review *and* the author opt
   2026-09-01 (S9) [WEB]. A live DNS record pointing at a dead host is the worst
   combination: link checkers see a name that resolves, users see nothing.
 - **The content is alive at a different URL.** `https://www.nature.com/npre` returns
-  **HTTP 200, 126,578 B**, headed *"Welcome to Nature Precedings — Pre-publication
+  **HTTP 200, 126,578 B**, headed _"Welcome to Nature Precedings — Pre-publication
   research and preliminary findings for the Life Science community **from 2007 until
-  2012**"*, with a browsable, dated article listing (S9) [WEB].
+  2012**"_, with a browsable, dated article listing (S9) [WEB].
 - **Size: 3,449 records** — 2,837 "Research" plus 612 "Multimedia" — from the
   nature.com search facet `journal=npre`, 2026-09-01 (S9) [WEB].
 - **DOIs still resolve.** `https://doi.org/10.1038/npre.2012.7027.1` → **HTTP 200** at
@@ -297,16 +297,16 @@ selection is doubly filtered (Cell Press sent it for review *and* the author opt
 
 **The lesson.** Nature Publishing Group shut a preprint server after five years — this is
 the canonical case of a major publisher closing one — and yet, fourteen years on, every
-citation to a Precedings DOI still lands on the paper. What broke was the *hostname*.
-What held was the *DOI* plus the publisher's willingness to keep serving the objects under
+citation to a Precedings DOI still lands on the paper. What broke was the _hostname_.
+What held was the _DOI_ plus the publisher's willingness to keep serving the objects under
 its main domain. If you are choosing where to deposit, note carefully which of those two
 things you are actually relying on. Note also the asymmetry of luck: Nature is still in
 business. A publisher that had folded would have taken the content with it.
 
 Content skews to 2007–2012 life science, and includes instrumentation work — the
-2012-04-04 listing alone includes *"A novel apparatus/protocol designed for optogenetic
+2012-04-04 listing alone includes _"A novel apparatus/protocol designed for optogenetic
 manipulation and recording of individual neurons during a motivation and working memory
-task in the rodent"* (S9).
+task in the rodent"_ (S9).
 
 ## 8. JMIR Preprints (JMIR Publications)
 
@@ -320,7 +320,7 @@ task in the rodent"* (S9).
   than resolving it — **the 2009 date is [NOT-VERIFIED]**, and a 2016/2017 effective start
   is what the DOI record supports [INF].
 
-**The model:** JMIR Preprints is the *open-peer-review-of-submissions* variant. Manuscripts
+**The model:** JMIR Preprints is the _open-peer-review-of-submissions_ variant. Manuscripts
 submitted to a JMIR journal are, at the author's option, posted immediately as preprints
 and opened to public review while the formal editorial process runs. So it sits between
 Cell Sneak Peek (pure preview, no public review) and F1000Research (publish-then-review as
@@ -346,10 +346,10 @@ same thing.
 **Gate:** limited to manuscripts being submitted to ARPHA/Pensoft journals — the same
 publisher-tied pattern. Content reflects Pensoft's specialisms: biodiversity, taxonomy,
 ecology, natural-history collections and their data infrastructure. The front page on
-2026-09-01 was showing, among others, *"From collection trays to AI-ready data: An
-operational framework…"* and EU-project deliverables *"D3.1 Availability of image & sound
-datasets for training…"* and *"D5.1 Strategy for establishing a European-wide
-consortium…"* (S4). That last pair is worth noting: **ARPHA Preprints is used as a
+2026-09-01 was showing, among others, _"From collection trays to AI-ready data: An
+operational framework…"_ and EU-project deliverables _"D3.1 Availability of image & sound
+datasets for training…"_ and _"D5.1 Strategy for establishing a European-wide
+consortium…"_ (S4). That last pair is worth noting: **ARPHA Preprints is used as a
 citable home for EU project deliverables**, which is a genuinely useful niche and not
 something bioRxiv would accept.
 
@@ -361,8 +361,8 @@ biodiversity-informatics data infrastructure.
 - **URL:** https://www.beilstein-archives.org/ → 200 at `/xiv/`, 85,673 B, 2026-09-01
   (S4) [WEB]
 - **Operator:** the **Beilstein-Institut**, a German non-profit foundation; the same body
-  that publishes the *Beilstein Journal of Organic Chemistry* and *Beilstein Journal of
-  Nanotechnology*, both fully open access and free to authors.
+  that publishes the _Beilstein Journal of Organic Chemistry_ and _Beilstein Journal of
+  Nanotechnology_, both fully open access and free to authors.
 - **Launched 2019.** **Size: 726 preprints** (Crossref `posted-content` under prefix
   `10.3762`) (S10) [API].
 - **Status: ALIVE but shrinking** — 161 (2019), 145, 93, 92, 68, 73, **66 (2025)**, 28
@@ -383,9 +383,9 @@ The most instructive failure in this record, because the two halves came apart.
 
 - **`https://agrirxiv.org/` times out** (connection timed out after 30 s, 2026-09-01).
   `http://agrirxiv.org/` redirects to `https://www.agrirxiv.org/`, which returns **HTTP
-  200, 2,963 bytes** — and the body is a **Namecheap domain-parking page**: *"has been
+  200, 2,963 bytes** — and the body is a **Namecheap domain-parking page**: _"has been
   recently registered with namecheap.com … Want a domain name like this? Discover domains
-  on auction now."* DNS confirms it: `www.agrirxiv.org` resolves to
+  on auction now."_ DNS confirms it: `www.agrirxiv.org` resolves to
   `parkingpage.namecheap.com` (S11) [WEB]. **The agriRxiv domain has lapsed and been
   re-registered by a parking service.**
 - **But the DOIs are fine.** Crossref prefix `10.31220` (CABI) holds **1,054 records**,
@@ -409,9 +409,9 @@ service, and the current host bot-challenges. Anyone Googling "agriRxiv" in 2026
 a domain auction. This is a governance failure, not a technical one — nobody renewed the
 domain. **The DOIs saved it, again.**
 
-*(Operator note: the brief lists agriRxiv as CABI + Open Access India, 2017. The 2017 start
+_(Operator note: the brief lists agriRxiv as CABI + Open Access India, 2017. The 2017 start
 and CABI's DOI prefix are confirmed (S12); the Open Access India co-founding role is
-**[NOT-VERIFIED]** here.)*
+**[NOT-VERIFIED]** here.)_
 
 ## 12. Sources
 

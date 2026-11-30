@@ -12,19 +12,19 @@ The battery charger of the M5Stack DinMeter (`U2`), and of many M5Stack products
 
 ## 1. Identity and headline specification
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part | **TP4057** | datasheet cover; DinMeter schematic `U2` value text |
-| Package | **SOT23-6** | datasheet |
-| Function | complete linear Li-ion charger, **no external MOSFET, sense resistor or blocking diode** | datasheet |
-| Max programmable charge current | **500 mA** | datasheet |
-| **Float voltage** | **4.24 V ±1 %** | datasheet — **note: 4.24 V, not the usual 4.2 V** |
-| Charge current | set by an external resistor on `PROG` | datasheet |
-| Termination | when current falls to 1/10 of the programmed value | datasheet |
-| Sleep current (input removed) | battery drain **< 1 µA** | datasheet |
-| Shutdown quiescent | 25 µA | datasheet |
-| Other features | thermal regulation (folds back current when hot), battery-temperature monitoring, UVLO, auto-recharge, **two status pins** (`CHRG`, `STDBY`) | datasheet |
-| Pins | `VCC`, `BAT`, `CHRG`, `STDBY`, `PROG`, `GND` | datasheet; DinMeter schematic `U2` |
+| Property                        | Value                                                                                                                                        | Evidence                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Part                            | **TP4057**                                                                                                                                   | datasheet cover; DinMeter schematic `U2` value text |
+| Package                         | **SOT23-6**                                                                                                                                  | datasheet                                           |
+| Function                        | complete linear Li-ion charger, **no external MOSFET, sense resistor or blocking diode**                                                     | datasheet                                           |
+| Max programmable charge current | **500 mA**                                                                                                                                   | datasheet                                           |
+| **Float voltage**               | **4.24 V ±1 %**                                                                                                                              | datasheet — **note: 4.24 V, not the usual 4.2 V**   |
+| Charge current                  | set by an external resistor on `PROG`                                                                                                        | datasheet                                           |
+| Termination                     | when current falls to 1/10 of the programmed value                                                                                           | datasheet                                           |
+| Sleep current (input removed)   | battery drain **< 1 µA**                                                                                                                     | datasheet                                           |
+| Shutdown quiescent              | 25 µA                                                                                                                                        | datasheet                                           |
+| Other features                  | thermal regulation (folds back current when hot), battery-temperature monitoring, UVLO, auto-recharge, **two status pins** (`CHRG`, `STDBY`) | datasheet                                           |
+| Pins                            | `VCC`, `BAT`, `CHRG`, `STDBY`, `PROG`, `GND`                                                                                                 | datasheet; DinMeter schematic `U2`                  |
 
 **Language.** The mirrored datasheet is **Chinese only**; no English version was located. It is
 therefore the primary source and is retained in the repository.
@@ -34,16 +34,16 @@ the part's documented behaviour, not a board choice.
 
 ## 2. Artifacts
 
-| File | Size | SHA-256 | Language | Licence | Redistribution | Disposition |
-|---|---:|---|---|---|---|---|
-| [`artifacts/tp4057-datasheet-cn-m5stack-mirror.pdf`](artifacts/tp4057-datasheet-cn-m5stack-mirror.pdf) | 628 588 | `c949a7c3ef589ca575b2eaecd454f901e81f6b0896e6a706fa8cb4157aa0377b` | zh-CN | unknown | `unknown` | `repository` |
+| File                                                                                                   |    Size | SHA-256                                                            | Language | Licence | Redistribution | Disposition  |
+| ------------------------------------------------------------------------------------------------------ | ------: | ------------------------------------------------------------------ | -------- | ------- | -------------- | ------------ |
+| [`artifacts/tp4057-datasheet-cn-m5stack-mirror.pdf`](artifacts/tp4057-datasheet-cn-m5stack-mirror.pdf) | 628 588 | `c949a7c3ef589ca575b2eaecd454f901e81f6b0896e6a706fa8cb4157aa0377b` | zh-CN    | unknown | `unknown`      | `repository` |
 
 Retrieved 2026-09-04 from
 `https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/core/M5DinMeter/tp4057.pdf`
 (HTTP 200, `%PDF` validated). Renamed from upstream `tp4057.pdf` to record that it is an
 M5Stack mirror rather than a vendor-hosted copy — no vendor host was located. Linked from **both**
 DinMeter documentation pages. Note the URL path is under `products/core/M5DinMeter/`: M5Stack
-files this chip datasheet under the *board*, which is exactly the filing error this repository's
+files this chip datasheet under the _board_, which is exactly the filing error this repository's
 convention avoids — it lives here, under the component.
 
 ---
@@ -58,7 +58,7 @@ resistor `R13` = **3.3 kΩ**; M5Stack specifies the resulting charge current as 
 (charging a 250 mA·h bundled cell at ~0.4 C). Status pins drive indicator LEDs
 `D1`/`D2`/`D3` through `R17`/`R19` (10 kΩ / 100 kΩ). Decoupling `C15` 10 µF, `C21` 10 µF.
 
-The charger sits *upstream* of the battery power path (`Q3`/`Q6` AP40P05 P-FETs) and the boost
+The charger sits _upstream_ of the battery power path (`Q3`/`Q6` AP40P05 P-FETs) and the boost
 converter, so charging and running are independent.
 
 → [`devices/m5stack/dinmeter/features/power-and-battery.md`](../../../devices/m5stack/dinmeter/features/power-and-battery.md)
@@ -90,4 +90,4 @@ Records: [v1.0](../../../devices/m5stack/cardputer-v1.0/README.md) ·
 give them; they are not reconciled here. Logged in
 [`research/passes/index-merge/corrections-requiring-review.md`](../../../research/passes/index-merge/corrections-requiring-review.md).
 
-*Added 2026-09-07 from `archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md` §3.7.*
+_Added 2026-09-07 from `archive/devices/m5stack/shared-artifacts/cardputer/research-scratch/index-fragments.md` §3.7._

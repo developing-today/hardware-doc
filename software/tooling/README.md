@@ -13,17 +13,17 @@ device. For the firmware itself see
 
 ## The set
 
-| Tool | ★ | Language | Licence | HEAD | Last push | What it does |
-|---|---|---|---|---|---|---|
-| [`xteink-flasher`](https://github.com/crosspoint-reader/xteink-flasher) | 136 | TypeScript | MIT | `2b09cb43` | 2026-05-20 | **Browser-based flasher** (Web Serial) |
-| [`xtlibre`](https://github.com/shakogegia/xtlibre) | 81 | TypeScript | MIT | `9d2c47a3` | 2026-04-07 | Self-hosted companion app — *third-party* |
-| [`crosspoint-simulator`](https://github.com/crosspoint-reader/crosspoint-simulator) | 55 | C++ | MIT | `c55f168b` | 2026-09-02 | **Run the firmware without a device** |
-| [`crosspoint-sync`](https://github.com/crosspoint-reader/crosspoint-sync) | 42 | TypeScript | MIT | `a986b3ce` | 2026-08-19 | Lightweight **KoSync** server for progress/stats |
-| [`crosspoint-tools`](https://github.com/crosspoint-reader/crosspoint-tools) | 35 | JavaScript | MIT | `a3f0abf6` | 2026-09-01 | Website and browser tools |
-| [`crosspoint-fonts`](https://github.com/crosspoint-reader/crosspoint-fonts) | 21 | — | **none** | `e435b40d` | 2026-08-20 | Prebuilt device fonts |
-| [`Murphy`](https://github.com/crosspoint-reader/Murphy) | 15 | HTML | MIT | `78ef80e6` | 2026-08-13 | Firmware dumps + support docs for Hamgeek M3/M4 |
-| [`escape-hatch`](https://github.com/crosspoint-reader/escape-hatch) | 10 | C++ | **none** | `90841adf` | 2026-08-22 | **400 kB SD-card recovery flasher** |
-| [`community-sdk`](https://github.com/crosspoint-reader/community-sdk) | 5 | C++ | MIT | `198ad267` | 2026-06-24 | The pre-FreeInk SDK — historical |
+| Tool                                                                                | ★   | Language   | Licence  | HEAD       | Last push  | What it does                                     |
+| ----------------------------------------------------------------------------------- | --- | ---------- | -------- | ---------- | ---------- | ------------------------------------------------ |
+| [`xteink-flasher`](https://github.com/crosspoint-reader/xteink-flasher)             | 136 | TypeScript | MIT      | `2b09cb43` | 2026-05-20 | **Browser-based flasher** (Web Serial)           |
+| [`xtlibre`](https://github.com/shakogegia/xtlibre)                                  | 81  | TypeScript | MIT      | `9d2c47a3` | 2026-04-07 | Self-hosted companion app — _third-party_        |
+| [`crosspoint-simulator`](https://github.com/crosspoint-reader/crosspoint-simulator) | 55  | C++        | MIT      | `c55f168b` | 2026-09-02 | **Run the firmware without a device**            |
+| [`crosspoint-sync`](https://github.com/crosspoint-reader/crosspoint-sync)           | 42  | TypeScript | MIT      | `a986b3ce` | 2026-08-19 | Lightweight **KoSync** server for progress/stats |
+| [`crosspoint-tools`](https://github.com/crosspoint-reader/crosspoint-tools)         | 35  | JavaScript | MIT      | `a3f0abf6` | 2026-09-01 | Website and browser tools                        |
+| [`crosspoint-fonts`](https://github.com/crosspoint-reader/crosspoint-fonts)         | 21  | —          | **none** | `e435b40d` | 2026-08-20 | Prebuilt device fonts                            |
+| [`Murphy`](https://github.com/crosspoint-reader/Murphy)                             | 15  | HTML       | MIT      | `78ef80e6` | 2026-08-13 | Firmware dumps + support docs for Hamgeek M3/M4  |
+| [`escape-hatch`](https://github.com/crosspoint-reader/escape-hatch)                 | 10  | C++        | **none** | `90841adf` | 2026-08-22 | **400 kB SD-card recovery flasher**              |
+| [`community-sdk`](https://github.com/crosspoint-reader/community-sdk)               | 5   | C++        | MIT      | `198ad267` | 2026-06-24 | The pre-FreeInk SDK — historical                 |
 
 All but two are MIT. `crosspoint-fonts` and **`escape-hatch` carry no licence
 file**, which for a recovery tool people are told to use when their device is
@@ -37,7 +37,7 @@ wrangling beyond the OS recognising the port. Web Serial means **Chrome or Edge
 only** — Firefox and Safari have declined to implement it — and it needs HTTPS or
 localhost.
 
-**`escape-hatch`** exists for when that cannot work. It is a *firmware* — a
+**`escape-hatch`** exists for when that cannot work. It is a _firmware_ — a
 minimal SD-card flasher, deliberately **400 kB** — that you flash onto the device
 so it can then flash something else from an SD card. Its reason to exist is the
 ecosystem's own recovery problem: an ecosystem finding recorded elsewhere in this
@@ -83,8 +83,8 @@ first-hand observation.
 
 ## Sync — and a good standards decision
 
-`crosspoint-sync` is a *"Lightweight KoSync Server for Syncing
-Crosspoint/CrossInk stats & progress"*.
+`crosspoint-sync` is a _"Lightweight KoSync Server for Syncing
+Crosspoint/CrossInk stats & progress"_.
 
 **KoSync is KOReader's sync protocol.** Rather than inventing a format, the
 ecosystem implemented an existing one — so a CrossPoint device can share reading
@@ -92,7 +92,7 @@ position with KOReader clients and with any existing KoSync server. That is a
 better decision than it looks: it means progress sync is not locked to one
 firmware's lifetime.
 
-Note it explicitly serves **CrossPoint *and* CrossInk**, which fits the
+Note it explicitly serves **CrossPoint _and_ CrossInk**, which fits the
 [fork network's](../ecosystems/crosspoint-freeink/fork-network.md) division of
 labour — upstream defers stats to forks, and shared infrastructure serves both.
 
@@ -120,8 +120,8 @@ if you have a toolchain → `escape-hatch` + SD card if USB is blocked or the
 device is locked.
 
 **Before flashing anything, save a full flash dump.** An ecosystem finding
-recorded in this knowledge base is that most "bricks" are a short restore *if a
-dump exists* — and locked devices cannot produce one, which is exactly when you
+recorded in this knowledge base is that most "bricks" are a short restore _if a
+dump exists_ — and locked devices cannot produce one, which is exactly when you
 most want it.
 
 **Serial permissions** are a separate problem from any of these tools and are

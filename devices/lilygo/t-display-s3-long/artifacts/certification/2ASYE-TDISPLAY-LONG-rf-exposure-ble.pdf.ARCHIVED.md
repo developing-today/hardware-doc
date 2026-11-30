@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/lilygo/t-display-s3-long/artifacts/certification/2ASYE-TDISPLAY-LONG-rf-exposure-ble.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-s3-long/artifacts/certification/2ASYE-TDISPLAY-LONG-rf-exposure-ble.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 169,460 B (0.16 MiB) |
-| SHA-256 | `6af1e686fa63f85bd4e469d66e8116e42cce5f4044e39cacac652dc690b95054` |
-| FCC ID | **`2ASYE-TDISPLAY-LONG`** |
-| Exhibit type | **RF Exposure Info** |
-| Exhibit title, as filed | RF Exposure - BLE |
-| FCC document id | 7134150 |
-| Upstream publication date | 2024-02-23 |
-| Grant date | 2024-02-23 |
-| Equipment class | T-Display-S3-Long, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳 |
-| Test firm | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN) |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/lilygo/t-display-s3-long/artifacts/certification/2ASYE-TDISPLAY-LONG-rf-exposure-ble.pdf`                                                                       |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/lilygo/t-display-s3-long/artifacts/certification/2ASYE-TDISPLAY-LONG-rf-exposure-ble.pdf`                                  |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 169,460 B (0.16 MiB)                                                                                                                                                     |
+| SHA-256                   | `6af1e686fa63f85bd4e469d66e8116e42cce5f4044e39cacac652dc690b95054`                                                                                                       |
+| FCC ID                    | **`2ASYE-TDISPLAY-LONG`**                                                                                                                                                |
+| Exhibit type              | **RF Exposure Info**                                                                                                                                                     |
+| Exhibit title, as filed   | RF Exposure - BLE                                                                                                                                                        |
+| FCC document id           | 7134150                                                                                                                                                                  |
+| Upstream publication date | 2024-02-23                                                                                                                                                               |
+| Grant date                | 2024-02-23                                                                                                                                                               |
+| Equipment class           | T-Display-S3-Long, 2402-2480 MHz, 2412-2462 MHz                                                                                                                          |
+| Applicant                 | Shenzhen Xin Yuan Electronic Technology Co., Ltd. 🇨🇳                                                                                                                     |
+| Test firm                 | CHINA CERTIFICATION ICT CO., LTD (DONGGUAN)                                                                                                                              |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

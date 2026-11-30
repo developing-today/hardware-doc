@@ -5,27 +5,27 @@
 
 ## 1. Why this board is used for TinyML
 
-| Property | Value | Why it matters |
-|---|---|---|
-| **8 MB octal PSRAM** | in-package | Model arena + camera framebuffers. The binding constraint on most ESP32 boards |
-| **ESP32-S3 vector ISA** | PIE / SIMD | The S3's headline advantage over the original ESP32 for inference |
-| Dual-core @ 240 MHz | Xtensa LX7 | Inference on one core, capture/networking on the other |
-| **Integrated camera + mic** | on the daughterboard | No wiring needed to get a sensor stream |
-| Price | $13.99 | Cheapest credible vision-ML platform |
+| Property                    | Value                | Why it matters                                                                 |
+| --------------------------- | -------------------- | ------------------------------------------------------------------------------ |
+| **8 MB octal PSRAM**        | in-package           | Model arena + camera framebuffers. The binding constraint on most ESP32 boards |
+| **ESP32-S3 vector ISA**     | PIE / SIMD           | The S3's headline advantage over the original ESP32 for inference              |
+| Dual-core @ 240 MHz         | Xtensa LX7           | Inference on one core, capture/networking on the other                         |
+| **Integrated camera + mic** | on the daughterboard | No wiring needed to get a sensor stream                                        |
+| Price                       | $13.99               | Cheapest credible vision-ML platform                                           |
 
-The ESP32-S3 has **no NPU**. All inference runs on the CPU, accelerated by hand-written vector kernels (ESP-NN). Expect *hundreds of milliseconds* for image classification, not real-time video analytics.
+The ESP32-S3 has **no NPU**. All inference runs on the CPU, accelerated by hand-written vector kernels (ESP-NN). Expect _hundreds of milliseconds_ for image classification, not real-time video analytics.
 
 ## 2. Three toolchains — pick one
 
-| | **Edge Impulse** | **SSCMA / SenseCraft** | **ESP-DL** |
-|---|---|---|---|
-| Vendor | Edge Impulse | **Seeed** | Espressif |
-| Workflow | Web IDE → Arduino library | Roboflow/Colab → web flasher | C++ / ESP-IDF |
-| Best for | Custom models, audio + vision | Vision, fastest path to a working demo | Maximum control |
-| Model formats | its own pipeline | TFLite int8 via SenseCraft | TFLite, ONNX-ish |
-| Output | `..._inferencing.zip` Arduino lib | flashed model + firmware | IDF component |
-| Difficulty | Medium | **Lowest** | Highest |
-| Wiki | [`EdgeImpulse.md`](../artifacts/wiki-snapshot/) | [`XIAO_ESP32S3_SSCMA.md`](../artifacts/wiki-snapshot/) | Espressif docs |
+|               | **Edge Impulse**                                | **SSCMA / SenseCraft**                                 | **ESP-DL**       |
+| ------------- | ----------------------------------------------- | ------------------------------------------------------ | ---------------- |
+| Vendor        | Edge Impulse                                    | **Seeed**                                              | Espressif        |
+| Workflow      | Web IDE → Arduino library                       | Roboflow/Colab → web flasher                           | C++ / ESP-IDF    |
+| Best for      | Custom models, audio + vision                   | Vision, fastest path to a working demo                 | Maximum control  |
+| Model formats | its own pipeline                                | TFLite int8 via SenseCraft                             | TFLite, ONNX-ish |
+| Output        | `..._inferencing.zip` Arduino lib               | flashed model + firmware                               | IDF component    |
+| Difficulty    | Medium                                          | **Lowest**                                             | Highest          |
+| Wiki          | [`EdgeImpulse.md`](../artifacts/wiki-snapshot/) | [`XIAO_ESP32S3_SSCMA.md`](../artifacts/wiki-snapshot/) | Espressif docs   |
 
 **Recommendation:** start with **SSCMA/SenseCraft** if you want a working object detector today (Seeed's own path, web-based flashing, no build environment). Use **Edge Impulse** when you need a custom dataset, audio models, or a portable Arduino library. Use **ESP-DL** only if you are already an ESP-IDF user and need to control memory placement.
 
@@ -45,10 +45,10 @@ Replacement ESP-NN: <https://github.com/Mjrovai/XIAO-ESP32S3-Sense/blob/main/ESP
 
 I checked this directly rather than leaving it as a maybe. Two archives, both retained locally:
 
-| Archive | ESP32-S3 `.c` files | **ESP32-S3 `.S` assembly kernels** |
-|---|---:|---:|
-| Seeed's shipped Edge Impulse export ([`xiao-esp32s3-fruits-classify-inferencing.zip`](../artifacts/originals/xiao-esp32s3-fruits-classify-inferencing.zip)) | 3 | **0** |
-| Mjrovai replacement ([`ESP-NN.zip`](../artifacts/tinyml/ESP-NN.zip)) | — | **19** |
+| Archive                                                                                                                                                     | ESP32-S3 `.c` files | **ESP32-S3 `.S` assembly kernels** |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------: | ---------------------------------: |
+| Seeed's shipped Edge Impulse export ([`xiao-esp32s3-fruits-classify-inferencing.zip`](../artifacts/originals/xiao-esp32s3-fruits-classify-inferencing.zip)) |                   3 |                              **0** |
+| Mjrovai replacement ([`ESP-NN.zip`](../artifacts/tinyml/ESP-NN.zip))                                                                                        |                   — |                             **19** |
 
 The stock export **does** contain an `ESP-NN` directory with S3-aware C sources (`esp_nn_conv_esp32s3.c`, `esp_nn_depthwise_conv_s8_esp32s3.c`, `esp_nn_esp32s3.h`) — which is exactly why the omission is easy to miss. It looks like S3 support is present.
 
@@ -62,6 +62,7 @@ esp_nn_depthwise_conv_s8_mult1_3x3_padded_* esp_nn_add_s8_esp32s3.S
 esp_nn_depthwise_conv_s16_mult{1,4,8}_*     esp_nn_mul_s8_esp32s3.S
 esp_nn_multiply_by_quantized_mult_*         esp_nn_relu_s8_esp32s3.S
 ```
+
 (19 files: 8 convolution/depthwise, 2 pooling, 2 basic math, 1 fully-connected, 1 activation, 3 common/quantisation, plus variants.)
 
 **Those assembly routines are what actually use the ESP32-S3's PIE/SIMD vector unit.** Without them you fall back to scalar C, and the S3's main advantage over an original ESP32 for ML evaporates — silently, with no warning and no error.
@@ -72,13 +73,13 @@ esp_nn_multiply_by_quantized_mult_*         esp_nn_relu_s8_esp32s3.S
 
 Non-negotiable, on top of the [standard camera settings](camera.md#4-why-esp_camera_init-fails):
 
-| Setting | Value |
-|---|---|
-| **PSRAM** | **OPI PSRAM** — required |
+| Setting              | Value                                                   |
+| -------------------- | ------------------------------------------------------- |
+| **PSRAM**            | **OPI PSRAM** — required                                |
 | **Partition Scheme** | **Huge APP (3 MB, no OTA)** — model libraries are large |
-| Board | `XIAO_ESP32S3` |
-| Camera frame size | **`FRAMESIZE_QVGA`** (320 × 240) |
-| `fb_location` | `CAMERA_FB_IN_PSRAM` |
+| Board                | `XIAO_ESP32S3`                                          |
+| Camera frame size    | **`FRAMESIZE_QVGA`** (320 × 240)                        |
+| `fb_location`        | `CAMERA_FB_IN_PSRAM`                                    |
 
 From the Edge Impulse tutorial's own source:
 
@@ -167,13 +168,14 @@ Workflow: label in **Roboflow** → train in **Google Colab** → deploy via the
 
 The multiple transport examples are the interesting part: SSCMA is designed so the XIAO acts as a **vision co-processor** reporting results to a host MCU, not just a standalone device.
 
-⚠ **Naming confusion:** much SSCMA documentation targets the **Grove Vision AI V2** (Himax WiseEye2), a *different* product with a dedicated NPU. Ensure any tutorial you follow specifies the XIAO ESP32S3 — performance expectations differ enormously between CPU inference and the Himax NPU.
+⚠ **Naming confusion:** much SSCMA documentation targets the **Grove Vision AI V2** (Himax WiseEye2), a _different_ product with a dedicated NPU. Ensure any tutorial you follow specifies the XIAO ESP32S3 — performance expectations differ enormously between CPU inference and the Himax NPU.
 
 ## 8. Performance
 
 **No inference benchmark was located from any source — vendor or community — and none was run here.**
 
 What can be stated:
+
 - The ESP32-S3 has **no NPU**; everything runs on CPU vector kernels.
 - **ESP-NN must be manually replaced** (§3) or you lose most of the acceleration.
 - Raw capture is capped at QVGA (§4).
@@ -185,13 +187,13 @@ See [`../performance.md`](../performance.md).
 
 ## 9. Worked examples
 
-| Project | What it shows |
-|---|---|
-| [`on-device-vision-ai`](../examples/selected/on-device-vision-ai/) | Full pipeline — capture, train, quantise, deploy. Best write-up |
-| [`Seeed_Arduino_SSCMA`](../examples/selected/Seeed_Arduino_SSCMA/) | Vendor library, 10 transport/application examples |
-| `Mjrovai/XIAO-ESP32S3-Sense` | Largest teaching repo; **source of the ESP-NN replacement**. Metadata-only (93 MB) — see [`../examples/best.md`](../examples/best.md) |
-| `mpous/xiao-esp32s3-camera-edgeimpulse` | Minimal Edge Impulse + camera |
-| `SolomonGithu/tinyml_dog_bark_and_howl_classification` | Audio TinyML on this board |
+| Project                                                            | What it shows                                                                                                                         |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [`on-device-vision-ai`](../examples/selected/on-device-vision-ai/) | Full pipeline — capture, train, quantise, deploy. Best write-up                                                                       |
+| [`Seeed_Arduino_SSCMA`](../examples/selected/Seeed_Arduino_SSCMA/) | Vendor library, 10 transport/application examples                                                                                     |
+| `Mjrovai/XIAO-ESP32S3-Sense`                                       | Largest teaching repo; **source of the ESP-NN replacement**. Metadata-only (93 MB) — see [`../examples/best.md`](../examples/best.md) |
+| `mpous/xiao-esp32s3-camera-edgeimpulse`                            | Minimal Edge Impulse + camera                                                                                                         |
+| `SolomonGithu/tinyml_dog_bark_and_howl_classification`             | Audio TinyML on this board                                                                                                            |
 
 ## 10. Reality check
 
@@ -204,6 +206,7 @@ On-device inference on this board is real but modest: small classifiers and dete
 .
 
 ## 11. Related
+
 - [`camera.md`](camera.md) — capture configuration this depends on
 - [`microphone.md`](microphone.md) — audio input for keyword spotting
 - [`../resources-and-conflicts.md`](../resources-and-conflicts.md) — PSRAM and DMA budgets

@@ -4,41 +4,41 @@
 >
 > **There is no PaperMono in this session and none could be bought — the product
 > has been out of stock since nine minutes after launch.** Every command below
-> operates on *documents, archives and binaries*: HTTP fetches, PDF parsing,
+> operates on _documents, archives and binaries_: HTTP fetches, PDF parsing,
 > `git` clones, hash checks and static binary inspection. The one section that
 > describes touching a device — [Vendor build and flash procedure](#vendor-build-and-flash-procedure)
 > — is transcribed from vendor documentation and is marked **`reported-working`**,
-> which means *the vendor says so and nobody here has tried it*.
+> which means _the vendor says so and nobody here has tried it_.
 >
 > Nothing in this file may be cited as evidence of device behaviour.
 
 ## Status vocabulary
 
-| Status | Meaning |
-|---|---|
-| **`executed-success`** | Run in this session; the stated output was observed |
-| **`executed-failed`** | Run; failed. Recorded because the failure is the finding |
-| **`reported-working`** | Published by the vendor or a third party as working. **Not run here** |
-| **`inferred`** | Reconstructed from observed artifacts; plausible but not itself executed as written |
-| **`not-tested`** | Written down, never run, no external claim either |
+| Status                 | Meaning                                                                             |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| **`executed-success`** | Run in this session; the stated output was observed                                 |
+| **`executed-failed`**  | Run; failed. Recorded because the failure is the finding                            |
+| **`reported-working`** | Published by the vendor or a third party as working. **Not run here**               |
+| **`inferred`**         | Reconstructed from observed artifacts; plausible but not itself executed as written |
+| **`not-tested`**       | Written down, never run, no external claim either                                   |
 
 ## Environment
 
 Every `executed-*` command below was run on this host on **2026-09-01**.
 
-| | |
-|---|---|
-| OS / kernel | Linux 6.18.44 (NixOS) |
-| Shell | GNU bash 5.3.15(1)-release, x86_64-pc-linux-gnu |
-| `curl` | **8.21.0** (OpenSSL 3.6.3, zlib 1.3.2, brotli 1.2.0, zstd 1.5.7), release 2026-06-24 |
-| `python3` | **3.14.7** (confirmed by the `cpython-314` bytecode cache left beside the tools) |
-| `git` | **2.55.0** |
-| `gh` | **2.97.0** (nixpkgs) |
-| `sha256sum`, `od`, `stat` | GNU coreutils **9.11** |
+|                                    |                                                                                                           |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| OS / kernel                        | Linux 6.18.44 (NixOS)                                                                                     |
+| Shell                              | GNU bash 5.3.15(1)-release, x86_64-pc-linux-gnu                                                           |
+| `curl`                             | **8.21.0** (OpenSSL 3.6.3, zlib 1.3.2, brotli 1.2.0, zstd 1.5.7), release 2026-06-24                      |
+| `python3`                          | **3.14.7** (confirmed by the `cpython-314` bytecode cache left beside the tools)                          |
+| `git`                              | **2.55.0**                                                                                                |
+| `gh`                               | **2.97.0** (nixpkgs)                                                                                      |
+| `sha256sum`, `od`, `stat`          | GNU coreutils **9.11**                                                                                    |
 | `pdftotext`, `pdftoppm`, `pdfinfo` | poppler **26.06.0**, supplied ephemerally by `nix-shell -p poppler-utils` — **not installed on the host** |
 
 > **A version caveat worth stating.** The user-agent ladder used by the fetch
-> helpers hardcodes the string `curl/8.5.0`. That is a *chosen identity*, not this
+> helpers hardcodes the string `curl/8.5.0`. That is a _chosen identity_, not this
 > host's real default, which is `curl/8.21.0`. Wherever this record says "plain
 > curl worked", it means "a request identifying itself as `curl/8.5.0` worked".
 
@@ -47,13 +47,13 @@ Every `executed-*` command below was run on this host on **2026-09-01**.
 All working directories are given **as this repository sees them** — relative to
 the `hardware-doc` repository root:
 
-| Path here | What it is |
-|---|---|
+| Path here                                      | What it is                                                                              |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `archive/devices/m5stack/papermono/artifacts/` | the working tree for this pass (a symlink into `../repo-archive/scratch/hardware-doc/`) |
-| `devices/m5stack/papermono/artifacts/` | the artifacts kept in this repository |
-| `tools/` | the repo's parsers, including the three Altium tools below |
+| `devices/m5stack/papermono/artifacts/`         | the artifacts kept in this repository                                                   |
+| `tools/`                                       | the repo's parsers, including the three Altium tools below                              |
 
-From the *consuming* repository the same paths are reachable as
+From the _consuming_ repository the same paths are reachable as
 `doc/hardware/scratch/…` and `doc/hardware/tools/…`.
 
 ---
@@ -75,16 +75,16 @@ From the *consuming* repository the same paths are reachable as
 
 ### 1.1 Fetch a vendor document and record its provenance
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Retrieve the PDFs and HTML pages listed in [`sources.md`](sources.md) and record status, decoded size, SHA-256 and retrieval time in a `.meta` sidecar beside each file |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/` |
-| **Shell / OS** | bash 5.3.15 on Linux 6.18.44 |
-| **Tool + version** | `curl` 8.21.0; `sha256sum`/`stat` coreutils 9.11 |
-| **Prerequisites** | Network access. No credentials — every URL in this record is public |
-| **Generated files** | `<outbase>.html`, `<outbase>.headers`, `<outbase>.meta` |
-| **Status** | **`executed-success`** — 13 documentation pages, 9 store URLs and 5 M5Burner URLs; every one returned on the **first** request with the Chrome 131 UA, no fallback needed |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Source / purpose**  | Retrieve the PDFs and HTML pages listed in [`sources.md`](sources.md) and record status, decoded size, SHA-256 and retrieval time in a `.meta` sidecar beside each file   |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/`                                                                                                      |
+| **Shell / OS**        | bash 5.3.15 on Linux 6.18.44                                                                                                                                              |
+| **Tool + version**    | `curl` 8.21.0; `sha256sum`/`stat` coreutils 9.11                                                                                                                          |
+| **Prerequisites**     | Network access. No credentials — every URL in this record is public                                                                                                       |
+| **Generated files**   | `<outbase>.html`, `<outbase>.headers`, `<outbase>.meta`                                                                                                                   |
+| **Status**            | **`executed-success`** — 13 documentation pages, 9 store URLs and 5 M5Burner URLs; every one returned on the **first** request with the Chrome 131 UA, no fallback needed |
+| **Date**              | 2026-09-01                                                                                                                                                                |
 
 ```bash
 # _tools/fetch.sh <url> <outbase>
@@ -109,16 +109,16 @@ Full script: `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/
 
 ### 1.2 Validate a downloaded document by content, not by extension
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Establish that a file claiming to be a PDF *is* a PDF, and that a firmware download is an ESP32 image rather than an HTML error page |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/pdf/` (PDFs) · `…/docs/firmware/` (binaries) |
-| **Shell / OS** | bash 5.3.15 on Linux |
-| **Tool + version** | `od`, `head`, `sha256sum`, `stat` — coreutils 9.11 |
-| **Prerequisites** | The file downloaded |
-| **Expected output** | `%PDF` for a PDF; `e9` for an ESP32 image; no `<html`/`<?xml` in the first 512 bytes |
-| **Status** | **`executed-success`** — all 11 PDFs began `%PDF`; both binaries began `0xE9`; **no download was rejected** |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Source / purpose**  | Establish that a file claiming to be a PDF _is_ a PDF, and that a firmware download is an ESP32 image rather than an HTML error page |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/pdf/` (PDFs) · `…/docs/firmware/` (binaries)                           |
+| **Shell / OS**        | bash 5.3.15 on Linux                                                                                                                 |
+| **Tool + version**    | `od`, `head`, `sha256sum`, `stat` — coreutils 9.11                                                                                   |
+| **Prerequisites**     | The file downloaded                                                                                                                  |
+| **Expected output**   | `%PDF` for a PDF; `e9` for an ESP32 image; no `<html`/`<?xml` in the first 512 bytes                                                 |
+| **Status**            | **`executed-success`** — all 11 PDFs began `%PDF`; both binaries began `0xE9`; **no download was rejected**                          |
+| **Date**              | 2026-09-01                                                                                                                           |
 
 ```bash
 # PDF magic — check the bytes, never the Content-Type
@@ -140,18 +140,18 @@ sha256sum C153-PaperMono-UserDemo-v1.2.bin
 > `Content-Type: text/html`** for URLs that do serve a real PDF — status and
 > content-type both lie, and only the leading `%PDF` tells the truth. The same
 > discipline applied here caught nothing, which is itself the result worth
-> recording: *zero rejections across 13 downloads.* The helper writes a rejected
+> recording: _zero rejections across 13 downloads._ The helper writes a rejected
 > payload to `<name>.REJECTED.txt` rather than deleting it; no such file exists.
 
 ### 1.3 Hash every retained artifact
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Produce the fingerprints quoted in [`sources.md`](sources.md) and in each component record |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/pdf/` |
-| **Tool + version** | coreutils 9.11 |
-| **Status** | **`executed-success`** |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| **Source / purpose**  | Produce the fingerprints quoted in [`sources.md`](sources.md) and in each component record |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/pdf/`                        |
+| **Tool + version**    | coreutils 9.11                                                                             |
+| **Status**            | **`executed-success`**                                                                     |
+| **Date**              | 2026-09-01                                                                                 |
 
 ```bash
 for f in *.pdf *.PDF; do
@@ -186,14 +186,14 @@ rather than being elided.
 
 ### 2.1 Document metadata and page counts
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Establish each document's own revision, producer and date — the `Published/updated` column of [`sources.md`](sources.md) |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/pdf/` |
-| **Tool + version** | `pdfinfo`, poppler 26.06.0, via `nix-shell` |
-| **Prerequisites** | Nix with a channel able to resolve `poppler-utils`; network on first use |
-| **Status** | **`executed-success`** |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Source / purpose**  | Establish each document's own revision, producer and date — the `Published/updated` column of [`sources.md`](sources.md) |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/pdf/`                                                      |
+| **Tool + version**    | `pdfinfo`, poppler 26.06.0, via `nix-shell`                                                                              |
+| **Prerequisites**     | Nix with a channel able to resolve `poppler-utils`; network on first use                                                 |
+| **Status**            | **`executed-success`**                                                                                                   |
+| **Date**              | 2026-09-01                                                                                                               |
 
 ```bash
 nix-shell -p poppler-utils --run "pdfinfo PaperMono_SCH_V0.6.2_20260522.pdf"
@@ -228,15 +228,15 @@ nix-shell -p poppler-utils --run "pdfinfo C153_PaperMono_model_size.pdf"
 
 ### 2.2 Layout-preserving text extraction
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Read revision blocks, register tables and specification tables out of the datasheets and the schematic without opening a viewer |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/` |
-| **Tool + version** | `pdftotext`, poppler 26.06.0 |
-| **Prerequisites** | The PDFs from §1 |
-| **Generated files** | `pdf/sch-p{1..6}.txt`, `pdf/sch-all.txt` (557 153 B), `pdf/model-size.txt` |
-| **Status** | **`executed-success`** |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Source / purpose**  | Read revision blocks, register tables and specification tables out of the datasheets and the schematic without opening a viewer |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/`                                                                                  |
+| **Tool + version**    | `pdftotext`, poppler 26.06.0                                                                                                    |
+| **Prerequisites**     | The PDFs from §1                                                                                                                |
+| **Generated files**   | `pdf/sch-p{1..6}.txt`, `pdf/sch-all.txt` (557 153 B), `pdf/model-size.txt`                                                      |
+| **Status**            | **`executed-success`**                                                                                                          |
+| **Date**              | 2026-09-01                                                                                                                      |
 
 ```bash
 # whole schematic, and one file per sheet
@@ -253,7 +253,7 @@ nix-shell -p poppler-utils --run "pdftotext -layout pdf/C153_PaperMono_model_siz
 **`-layout` is not optional here.** Without it, the schematic's title blocks and
 the datasheets' revision tables lose their column association and become
 unreadable; the same applies to the vendor HTML pages, whose specifications live
-in `<table>` elements (the HTML-to-text helper preserves cells joined with ` | `
+in `<table>` elements (the HTML-to-text helper preserves cells joined with `|`
 for exactly this reason).
 
 Revision extraction, verbatim, for the rows in [`sources.md`](sources.md):
@@ -285,14 +285,14 @@ nix-shell -p poppler-utils --run \
 
 ### 2.3 Word bounding boxes — the input to the Altium tooling
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Produce the per-page XML that the three schematic parsers consume. **Nothing in §3 works without this step** |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/` |
-| **Tool + version** | `pdftotext`, poppler 26.06.0 |
-| **Generated files** | `pdf/bbox-p{1..6}.xml` (61 006 / 101 824 / 59 009 / 107 504 / 25 060 / 49 966 B) |
-| **Status** | **`executed-success`** |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Source / purpose**  | Produce the per-page XML that the three schematic parsers consume. **Nothing in §3 works without this step** |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/`                                                               |
+| **Tool + version**    | `pdftotext`, poppler 26.06.0                                                                                 |
+| **Generated files**   | `pdf/bbox-p{1..6}.xml` (61 006 / 101 824 / 59 009 / 107 504 / 25 060 / 49 966 B)                             |
+| **Status**            | **`executed-success`**                                                                                       |
+| **Date**              | 2026-09-01                                                                                                   |
 
 ```bash
 for p in 1 2 3 4 5 6; do
@@ -303,14 +303,14 @@ done
 
 ### 2.4 Rasterising pages for human reading
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Render sheets and manual pages as images so that extraction results could be **checked by eye** before being asserted. This is the verification step that makes §3 admissible |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/` |
-| **Tool + version** | `pdftoppm`, poppler 26.06.0 |
-| **Generated files** | `sheets/sch-1.png`, `sheets/sch-2.png` (2339 × 1653 each) · `epd-pages/pg-01…pg-26.png` |
-| **Status** | **`executed-success`** |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Source / purpose**  | Render sheets and manual pages as images so that extraction results could be **checked by eye** before being asserted. This is the verification step that makes §3 admissible |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/`                                                                                                                                |
+| **Tool + version**    | `pdftoppm`, poppler 26.06.0                                                                                                                                                   |
+| **Generated files**   | `sheets/sch-1.png`, `sheets/sch-2.png` (2339 × 1653 each) · `epd-pages/pg-01…pg-26.png`                                                                                       |
+| **Status**            | **`executed-success`**                                                                                                                                                        |
+| **Date**              | 2026-09-01                                                                                                                                                                    |
 
 ```bash
 # schematic sheets 1-2 at 200 dpi -> 2339 x 1653 px for A4 landscape
@@ -350,11 +350,11 @@ schematic. They exist because of a **negative result**: `m5stack/M5_Hardware`
 contains no C153 directory, so there is no `.kicad_pcb`, no `.SchDoc` and no
 netlist — the PDF is the only schematic that exists.
 
-**What they actually do.** Altium's PDF publisher emits *invisible* marker text at
+**What they actually do.** Altium's PDF publisher emits _invisible_ marker text at
 schematic objects: `CO<designator>` at a component outline, `PI<designator><pin>`
 at a pin instance, `NL<netname>` at a net label. Non-alphanumerics are replaced by
 `0`, so the markers are lossy (`G0_BOOT_OUT` → `NLG00BOOT0OUT`) and serve only to
-*locate* objects; the human-readable text beside them supplies the real name.
+_locate_ objects; the human-readable text beside them supplies the real name.
 
 > ### Read this before trusting any output
 >
@@ -385,14 +385,14 @@ at a pin instance, `NL<netname>` at a net label. Non-alphanumerics are replaced 
 
 ### 3.1 `altium_pdf_netlist.py` — marker classification and designator census
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Parse the bbox XML into word records, split glued marker/text runs, and enumerate every reference designator in the document. Also the shared library for the other two tools |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/` |
-| **Tool + version** | `python3` 3.14.7 |
-| **Expected output** | `total distinct designators: <n>` followed by a sorted JSON list |
-| **Status** | **`executed-success`** |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Source / purpose**  | Parse the bbox XML into word records, split glued marker/text runs, and enumerate every reference designator in the document. Also the shared library for the other two tools |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/`                                                                                                                                |
+| **Tool + version**    | `python3` 3.14.7                                                                                                                                                              |
+| **Expected output**   | `total distinct designators: <n>` followed by a sorted JSON list                                                                                                              |
+| **Status**            | **`executed-success`**                                                                                                                                                        |
+| **Date**              | 2026-09-01                                                                                                                                                                    |
 
 ```bash
 python3 tools/altium_pdf_netlist.py
@@ -412,15 +412,15 @@ NFC sub-board).
 
 ### 3.2 `altium_pdf_pin_table.py` — per-component pin/net table
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | For one component on one sheet, list every pin with the text inside the symbol body (the pin name) and the text outside it (the attached net). **This is the tool that produced the pin tables in [`pinouts-and-buses.md`](pinouts-and-buses.md) and resolved the `PYG` ambiguity** |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/` |
-| **Invocation** | `python3 tools/altium_pdf_pin_table.py <page> <designator> [row-band]` — the optional third argument is the vertical tolerance in points, default `3.5` |
-| **Tool + version** | `python3` 3.14.7 |
-| **Generated files** | `pins/p<page>-<designator>.txt` × 43 |
-| **Status** | **`executed-success`** |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                                                                                                                                                                                                               |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Source / purpose**  | For one component on one sheet, list every pin with the text inside the symbol body (the pin name) and the text outside it (the attached net). **This is the tool that produced the pin tables in [`pinouts-and-buses.md`](pinouts-and-buses.md) and resolved the `PYG` ambiguity** |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/`                                                                                                                                                                                                                                      |
+| **Invocation**        | `python3 tools/altium_pdf_pin_table.py <page> <designator> [row-band]` — the optional third argument is the vertical tolerance in points, default `3.5`                                                                                                                             |
+| **Tool + version**    | `python3` 3.14.7                                                                                                                                                                                                                                                                    |
+| **Generated files**   | `pins/p<page>-<designator>.txt` × 43                                                                                                                                                                                                                                                |
+| **Status**            | **`executed-success`**                                                                                                                                                                                                                                                              |
+| **Date**              | 2026-09-01                                                                                                                                                                                                                                                                          |
 
 ```bash
 # the M5PM1 power-management coprocessor on sheet 2
@@ -473,15 +473,15 @@ Three empty results were also produced and are kept deliberately:
 
 ### 3.3 `altium_pdf_render_sheet.py` — ordered text rendering of a sheet
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Render a sheet as row-ordered text with the invisible markers stripped and re-attached inline as `[D.pin]` / `<D>`, so a whole sheet can be read — and a §3.2 result checked — without a PDF viewer |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/` |
-| **Invocation** | `python3 tools/altium_pdf_render_sheet.py <page> [row-tolerance]` — tolerance in points, default `3.0` |
-| **Tool + version** | `python3` 3.14.7 |
-| **Generated files** | `pdf/render-p{1..6}.txt` (6 256 / 8 340 / 5 176 / 8 421 / 2 196 / 4 147 B) |
-| **Status** | **`executed-success`** |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                                                                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Source / purpose**  | Render a sheet as row-ordered text with the invisible markers stripped and re-attached inline as `[D.pin]` / `<D>`, so a whole sheet can be read — and a §3.2 result checked — without a PDF viewer |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/`                                                                                                                                                      |
+| **Invocation**        | `python3 tools/altium_pdf_render_sheet.py <page> [row-tolerance]` — tolerance in points, default `3.0`                                                                                              |
+| **Tool + version**    | `python3` 3.14.7                                                                                                                                                                                    |
+| **Generated files**   | `pdf/render-p{1..6}.txt` (6 256 / 8 340 / 5 176 / 8 421 / 2 196 / 4 147 B)                                                                                                                          |
+| **Status**            | **`executed-success`**                                                                                                                                                                              |
+| **Date**              | 2026-09-01                                                                                                                                                                                          |
 
 ```bash
 for p in 1 2 3 4 5 6; do
@@ -519,13 +519,13 @@ correction than it saved. Recorded so nobody re-writes it.
 
 ### 4.1 Recovering the API from the SPA bundle
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | The firmware pages are React shells with an empty `<div id="root">`. The download endpoint is not in the HTML |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/burner/` |
-| **Tool + version** | `curl` 8.21.0, `grep` |
-| **Status** | **`executed-success`** |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Source / purpose**  | The firmware pages are React shells with an empty `<div id="root">`. The download endpoint is not in the HTML |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/burner/`                                   |
+| **Tool + version**    | `curl` 8.21.0, `grep`                                                                                         |
+| **Status**            | **`executed-success`**                                                                                        |
+| **Date**              | 2026-09-01                                                                                                    |
 
 ```bash
 # 1. the page: 2735 bytes, no content
@@ -541,7 +541,7 @@ grep -o 'var Kn = [^;]*' js-http.js
 ```
 
 **The asset filenames are build-hashed and will change on the next deploy.** The
-durable finding is the *shape*: the API base is `/api/v1`, and
+durable finding is the _shape_: the API base is `/api/v1`, and
 
 ```bash
 curl -s -A "$UA" 'https://burner.m5stack.com/api/firmwares/2089640807996628993'
@@ -553,14 +553,14 @@ curl -s -A "$UA" 'https://burner.m5stack.com/api/v1/firmwares/208964080799662899
 
 ### 4.2 Public metadata
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Establish firmware identity, source type, developer, version and `binFileName` — sources S33–S36 |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/burner/` |
-| **Tool + version** | `curl` 8.21.0 |
-| **Prerequisites** | None. **No authentication** |
-| **Status** | **`executed-success`** |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| **Source / purpose**  | Establish firmware identity, source type, developer, version and `binFileName` — sources S33–S36 |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/burner/`                      |
+| **Tool + version**    | `curl` 8.21.0                                                                                    |
+| **Prerequisites**     | None. **No authentication**                                                                      |
+| **Status**            | **`executed-success`**                                                                           |
+| **Date**              | 2026-09-01                                                                                       |
 
 ```bash
 for id in 2089640807996628993 2091144466157694978; do
@@ -583,15 +583,15 @@ image.
 
 ### 4.3 Download, with content validation before naming
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Retrieve the two firmware images (S38, S39) |
+| Field                 | Value                                                                         |
+| --------------------- | ----------------------------------------------------------------------------- |
+| **Source / purpose**  | Retrieve the two firmware images (S38, S39)                                   |
 | **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/firmware/` |
-| **Tool + version** | `curl` 8.21.0, `od`/`sha256sum`/`stat` coreutils 9.11 |
-| **Prerequisites** | The version ids from §4.2 |
-| **Generated files** | `<name>.bin` and `<name>.bin.meta`; on failure `<name>.REJECTED.txt` |
-| **Status** | **`executed-success`** — both images, `first_byte=0xe9`, **no rejections** |
-| **Date** | 2026-09-01T05:05:22Z and 05:05:25Z |
+| **Tool + version**    | `curl` 8.21.0, `od`/`sha256sum`/`stat` coreutils 9.11                         |
+| **Prerequisites**     | The version ids from §4.2                                                     |
+| **Generated files**   | `<name>.bin` and `<name>.bin.meta`; on failure `<name>.REJECTED.txt`          |
+| **Status**            | **`executed-success`** — both images, `first_byte=0xe9`, **no rejections**    |
+| **Date**              | 2026-09-01T05:05:22Z and 05:05:25Z                                            |
 
 ```bash
 # _tools/getfw.sh <firmwareId> <versionId> <outname>
@@ -644,15 +644,15 @@ retrieved_utc=2026-09-01T05:05:22Z
 
 ## 5. Firmware image inspection
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Parse the ESP32 image header, the partition table at `0x8000` and `esp_app_desc_t` at `0x10020`; recover corroborating log strings |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/firmware/` |
-| **Tool + version** | `python3` 3.14.7 (`_tools/espimg.py`, standard library only); `strings` (GNU binutils) |
-| **Prerequisites** | The `.bin` files from §4.3. **`esptool` was not used and no serial port was opened** |
-| **Generated files** | `esp-image-analysis.txt`, `*.strings.txt` |
-| **Status** | **`executed-success`** — static analysis of a file on disk only |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Source / purpose**  | Parse the ESP32 image header, the partition table at `0x8000` and `esp_app_desc_t` at `0x10020`; recover corroborating log strings |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/research-scratch/docs/firmware/`                                                      |
+| **Tool + version**    | `python3` 3.14.7 (`_tools/espimg.py`, standard library only); `strings` (GNU binutils)                                             |
+| **Prerequisites**     | The `.bin` files from §4.3. **`esptool` was not used and no serial port was opened**                                               |
+| **Generated files**   | `esp-image-analysis.txt`, `*.strings.txt`                                                                                          |
+| **Status**            | **`executed-success`** — static analysis of a file on disk only                                                                    |
+| **Date**              | 2026-09-01                                                                                                                         |
 
 ```bash
 python3 ../_tools/espimg.py C153-PaperMono-UserDemo-v1.2.bin       > esp-image-analysis.txt
@@ -695,14 +695,14 @@ idf_version   v5.5.1
 
 ## 6. Source repository acquisition and verification
 
-| Field | Value |
-|---|---|
-| **Source / purpose** | Acquire the vendor libraries and demos (S41–S47) and check two specific vendor claims |
-| **Working directory** | `archive/devices/m5stack/papermono/artifacts/source-snapshots/` |
-| **Tool + version** | `git` 2.55.0; `gh` 2.97.0 for metadata |
-| **Prerequisites** | `gh auth login` already done. **The token is never printed and appears nowhere in this repository** — reference it only as `$(gh auth token)` at point of use |
-| **Status** | **`executed-success`** |
-| **Date** | 2026-09-01 |
+| Field                 | Value                                                                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Source / purpose**  | Acquire the vendor libraries and demos (S41–S47) and check two specific vendor claims                                                                         |
+| **Working directory** | `archive/devices/m5stack/papermono/artifacts/source-snapshots/`                                                                                               |
+| **Tool + version**    | `git` 2.55.0; `gh` 2.97.0 for metadata                                                                                                                        |
+| **Prerequisites**     | `gh auth login` already done. **The token is never printed and appears nowhere in this repository** — reference it only as `$(gh auth token)` at point of use |
+| **Status**            | **`executed-success`**                                                                                                                                        |
+| **Date**              | 2026-09-01                                                                                                                                                    |
 
 ```bash
 cd archive/devices/m5stack/papermono/artifacts/source-snapshots/
@@ -764,16 +764,16 @@ register and address taken from them is transcribed from source text at a cited
 > three of the conflicts in [`gaps-and-conflicts.md`](gaps-and-conflicts.md) were
 > found.
 
-| Field | Value |
-|---|---|
-| **Source** | [`docs.m5stack.com/en/arduino/papermono/program`](https://docs.m5stack.com/en/arduino/papermono/program) (S07) and the product page (S01) |
-| **Working directory** | a PlatformIO or Arduino project directory — n/a here |
-| **Shell / OS** | vendor does not state; Arduino IDE is cross-platform |
-| **Tool + version** | Arduino IDE with the M5Stack board package; or PlatformIO with `platform = espressif32@6.12.0`. **The vendor states no Arduino IDE version and no board-package version anywhere** |
-| **Prerequisites** | A PaperMono; a USB-C cable; the libraries below |
-| **Expected output** | Sketch uploads; the example runs on the panel |
-| **Status** | **`reported-working`** |
-| **Date of transcription** | 2026-09-01 |
+| Field                     | Value                                                                                                                                                                              |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Source**                | [`docs.m5stack.com/en/arduino/papermono/program`](https://docs.m5stack.com/en/arduino/papermono/program) (S07) and the product page (S01)                                          |
+| **Working directory**     | a PlatformIO or Arduino project directory — n/a here                                                                                                                               |
+| **Shell / OS**            | vendor does not state; Arduino IDE is cross-platform                                                                                                                               |
+| **Tool + version**        | Arduino IDE with the M5Stack board package; or PlatformIO with `platform = espressif32@6.12.0`. **The vendor states no Arduino IDE version and no board-package version anywhere** |
+| **Prerequisites**         | A PaperMono; a USB-C cable; the libraries below                                                                                                                                    |
+| **Expected output**       | Sketch uploads; the example runs on the panel                                                                                                                                      |
+| **Status**                | **`reported-working`**                                                                                                                                                             |
+| **Date of transcription** | 2026-09-01                                                                                                                                                                         |
 
 **1. Install the libraries.** The Arduino page names seven:
 
@@ -787,7 +787,7 @@ PlatformIO `lib_deps` on both product pages, while the product pages pin
 `M5Unified` to `#develop`, which this page never mentions — and §6 above shows
 that pin is unnecessary as of the snapshot date.
 
-**2. Select the board.** *"Select the **M5PaperMono** board."* Independently
+**2. Select the board.** _"Select the **M5PaperMono** board."_ Independently
 corroborated: the shipped binary contains `[Autodetect] board_M5PaperMono` (§5).
 
 **3. Enter download mode.**

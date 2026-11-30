@@ -1,13 +1,11 @@
 ## Three small datasets to support proof of concept for a fully on device machine learning pipeline
 
-
 ### Dataset A barebones, hand drawn circles for a two class test. About 9 images per class
 
 ```
 #define NUM_CLASSES 2
 String myClassLabels[NUM_CLASSES] = {"0Blank", "1Circle"};
 ```
-
 
 ### Dataset B Testing, The main dataset used in the paper. About 39 images per class
 

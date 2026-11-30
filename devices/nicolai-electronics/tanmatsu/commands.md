@@ -196,10 +196,10 @@ FreeCAD was **not available** in this environment.
 
 ## Not attempted
 
-| Task | Why |
-|---|---|
-| Building any firmware | No ESP-IDF toolchain installed; no hardware to validate against |
-| Flashing anything | No hardware |
-| Parsing `production/netlist.ipc` | Time; pin data obtained from BSP instead. **Would allow independent verification** |
-| Opening the FreeCAD files | FreeCAD unavailable |
-| Reading `production/tanmatsu.zip` | Not opened — presumed Gerbers |
+| Task                              | Why                                                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------- |
+| Building any firmware             | No ESP-IDF toolchain installed; no hardware to validate against                    |
+| Flashing anything                 | No hardware                                                                        |
+| Parsing `production/netlist.ipc`  | Time; pin data obtained from BSP instead. **Would allow independent verification** |
+| Opening the FreeCAD files         | FreeCAD unavailable                                                                |
+| Reading `production/tanmatsu.zip` | Not opened — presumed Gerbers                                                      |

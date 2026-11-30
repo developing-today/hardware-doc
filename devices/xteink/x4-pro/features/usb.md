@@ -3,10 +3,10 @@
 > ESP32-S3 native USB-OTG. Data only — **charging is over pogo pins.**
 > Evidence: SDK-stated; MSC not ported. 2026-09-04.
 
-| Signal | GPIO |
-|---|---:|
-| D− | **19** |
-| D+ | **20** |
+| Signal |   GPIO |
+| ------ | -----: |
+| D−     | **19** |
+| D+     | **20** |
 
 Native ESP32-S3 USB peripheral, no external bridge IC.
 

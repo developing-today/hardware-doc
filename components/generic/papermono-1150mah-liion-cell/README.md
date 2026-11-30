@@ -1,50 +1,50 @@
 # PaperMono 1150 mAh Li-ion cell (maker and part **unidentified**)
 
 > The **1150 mAh single-cell lithium-ion battery** shipped in the [M5Stack PaperMono](../../../devices/m5stack/papermono/README.md) (SKU C153) **and** the [PaperMono-Lite](../../../devices/m5stack/papermono-lite/README.md) (C153-Lite). It attaches at **`J2` on sheet 2** through a **2-pin** `CON2_SMD` connector.
-> Research snapshot **2026-09-01**. **The cell's maker, model, dimensions and protection arrangement are not published.** What *is* established is the connector, the charge path and — contrary to other wording in this repository — that **the temperature sensor is not in the pack** ([§5](#5--the-thermistor-is-not-in-the-pack)).
+> Research snapshot **2026-09-01**. **The cell's maker, model, dimensions and protection arrangement are not published.** What _is_ established is the connector, the charge path and — contrary to other wording in this repository — that **the temperature sensor is not in the pack** ([§5](#5--the-thermistor-is-not-in-the-pack)).
 > **No hardware was available. Nothing here was measured.**
 
 ---
 
 ## Evidence labelling
 
-| Marker | Meaning | Status |
-|---|---|---|
-| **[SCH-V]** | Read off sheet 2 rendered to PNG at 200 dpi | `executed-success` for the reading |
-| **[SCH-T]** | Read from the schematic text layer | `executed-success` for the extraction |
-| **[DOC]** | `docs.m5stack.com` PaperMono / PaperMono-Lite product pages, retrieved 2026-09-01 | `not-tested` |
-| **[IP]** | Injoinic IP2315 datasheet, held under the [IP2315 record](../../injoinic/ip2315/README.md) | `not-tested` |
-| **[INF]** | Inference, flagged as such | `inferred` |
+| Marker      | Meaning                                                                                    | Status                                |
+| ----------- | ------------------------------------------------------------------------------------------ | ------------------------------------- |
+| **[SCH-V]** | Read off sheet 2 rendered to PNG at 200 dpi                                                | `executed-success` for the reading    |
+| **[SCH-T]** | Read from the schematic text layer                                                         | `executed-success` for the extraction |
+| **[DOC]**   | `docs.m5stack.com` PaperMono / PaperMono-Lite product pages, retrieved 2026-09-01          | `not-tested`                          |
+| **[IP]**    | Injoinic IP2315 datasheet, held under the [IP2315 record](../../injoinic/ip2315/README.md) | `not-tested`                          |
+| **[INF]**   | Inference, flagged as such                                                                 | `inferred`                            |
 
 ---
 
 ## 1. What is established
 
-| Property | Value | Evidence |
-|---|---|---|
-| **Capacity** | **1150 mAh** | **[DOC]** |
-| Chemistry | Lithium-ion / lithium-polymer, **1S** | **[INF]** from the charger topology |
-| Nominal voltage | **3.7 V** (1S Li-ion convention) | **[INF]** |
-| Charge termination | **≈ 4.2 V** — the IP2315 is a 1S charger | **[IP]** |
-| Rail name | **`VBAT_L0`** | **[SCH-V]** |
-| **Connector** | **`J2`**, footprint **`CON2_SMD`**, **2 pins** | **[SCH-V]** |
-| Pin 1 | **GND** (−) | **[SCH-V]** |
-| Pin 2 | **`VBAT_L0`** (+) | **[SCH-V]** |
-| Local decoupling | **`C13` = 22 µF/10 V** across the connector | **[SCH-V]** |
-| Trace requirement | the schematic annotates **`20mil min`** on this net | **[SCH-V]** |
-| Charge current | sheet 1 annotates **`充电电流 0.5C`** — "charge current 0.5 C", ≈ **575 mA** | **[SCH-T]** |
-| **Same on both SKUs** | **yes — 1150 mAh on C153 and C153-Lite alike** | **[DOC]** |
+| Property              | Value                                                                        | Evidence                            |
+| --------------------- | ---------------------------------------------------------------------------- | ----------------------------------- |
+| **Capacity**          | **1150 mAh**                                                                 | **[DOC]**                           |
+| Chemistry             | Lithium-ion / lithium-polymer, **1S**                                        | **[INF]** from the charger topology |
+| Nominal voltage       | **3.7 V** (1S Li-ion convention)                                             | **[INF]**                           |
+| Charge termination    | **≈ 4.2 V** — the IP2315 is a 1S charger                                     | **[IP]**                            |
+| Rail name             | **`VBAT_L0`**                                                                | **[SCH-V]**                         |
+| **Connector**         | **`J2`**, footprint **`CON2_SMD`**, **2 pins**                               | **[SCH-V]**                         |
+| Pin 1                 | **GND** (−)                                                                  | **[SCH-V]**                         |
+| Pin 2                 | **`VBAT_L0`** (+)                                                            | **[SCH-V]**                         |
+| Local decoupling      | **`C13` = 22 µF/10 V** across the connector                                  | **[SCH-V]**                         |
+| Trace requirement     | the schematic annotates **`20mil min`** on this net                          | **[SCH-V]**                         |
+| Charge current        | sheet 1 annotates **`充电电流 0.5C`** — "charge current 0.5 C", ≈ **575 mA** | **[SCH-T]**                         |
+| **Same on both SKUs** | **yes — 1150 mAh on C153 and C153-Lite alike**                               | **[DOC]**                           |
 
 ### 1.1 What is **not** established
 
-| Unknown | Why it matters |
-|---|---|
-| **Maker and model number** | No repair source; no way to match a replacement exactly |
-| **Physical dimensions** | A replacement must fit the enclosure. The dimension code is not published |
-| **Protection circuit (PCM/PCB) presence and thresholds** | §4 — this is the important one |
-| **Connector polarity as wired to the pack** | §3 — this is the dangerous one |
-| **Discharge C-rate and internal resistance** | Governs whether Wi-Fi TX bursts sag the rail |
-| **Cycle life, cell vendor grade** | Governs long-term capacity retention |
+| Unknown                                                  | Why it matters                                                            |
+| -------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Maker and model number**                               | No repair source; no way to match a replacement exactly                   |
+| **Physical dimensions**                                  | A replacement must fit the enclosure. The dimension code is not published |
+| **Protection circuit (PCM/PCB) presence and thresholds** | §4 — this is the important one                                            |
+| **Connector polarity as wired to the pack**              | §3 — this is the dangerous one                                            |
+| **Discharge C-rate and internal resistance**             | Governs whether Wi-Fi TX bursts sag the rail                              |
+| **Cycle life, cell vendor grade**                        | Governs long-term capacity retention                                      |
 
 **No part number is guessed.** M5Stack publishes a capacity and nothing else.
 
@@ -56,17 +56,17 @@ This repository already contains a record for an
 **[LiPo 102035 battery](../lipo-102035/README.md)**. It is a **different cell for
 a different board** and the two must not be conflated:
 
-| | **This record** | [`lipo-102035`](../lipo-102035/README.md) |
-|---|---|---|
-| Device | **M5Stack PaperMono** (C153) and PaperMono-Lite | **Waveshare ESP32-S3-Knob-Touch-LCD-1.8** |
-| Designation | none published | `102035` (a dimension code) |
-| Capacity | **1150 mAh, stated by the vendor** | **unknown** — that record works with 500 mAh as an explicitly-labelled placeholder |
-| Supplied with the device? | **yes, fitted** | **no** — an optional accessory |
-| Connector | **`J2`, `CON2_SMD`, 2-pin, designator known** | designator not legible in the published sheets; **PH1.25 vs PH2.0 unresolved** |
-| Charger | **[IP2315](../../injoinic/ip2315/README.md), identified** | **no charger IC identifiable in the published sheets** |
+|                           | **This record**                                           | [`lipo-102035`](../lipo-102035/README.md)                                          |
+| ------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Device                    | **M5Stack PaperMono** (C153) and PaperMono-Lite           | **Waveshare ESP32-S3-Knob-Touch-LCD-1.8**                                          |
+| Designation               | none published                                            | `102035` (a dimension code)                                                        |
+| Capacity                  | **1150 mAh, stated by the vendor**                        | **unknown** — that record works with 500 mAh as an explicitly-labelled placeholder |
+| Supplied with the device? | **yes, fitted**                                           | **no** — an optional accessory                                                     |
+| Connector                 | **`J2`, `CON2_SMD`, 2-pin, designator known**             | designator not legible in the published sheets; **PH1.25 vs PH2.0 unresolved**     |
+| Charger                   | **[IP2315](../../injoinic/ip2315/README.md), identified** | **no charger IC identifiable in the published sheets**                             |
 
 **They are cross-linked rather than merged**, because almost everything specific
-differs. What the two records genuinely share is the *class* of problem — an
+differs. What the two records genuinely share is the _class_ of problem — an
 unidentified single-cell Li-ion behind an under-documented connector — and the
 `lipo-102035` record's
 [safety section](../lipo-102035/README.md#7-safety) and
@@ -110,16 +110,16 @@ is unknown**, and a replacement lead cannot be specified from this record.
 
 **The board provides charge control. It does not provide cell protection.**
 
-| Function | Provided by | Where |
-|---|---|---|
-| CC/CV charging to ~4.2 V | **[IP2315](../../injoinic/ip2315/README.md)** synchronous buck charger | `U1`, sheet 2 |
-| Charge current programming | `R17` = 15 kΩ on `ICHGSET` | sheet 2 — ⚠ **not a datasheet-tabulated value**, see the [thermistor record §2.3](../100k-rntc-thermistor/README.md#23-a-related-resolution-from-the-same-render) |
-| Temperature qualification | **[`100K-RNTC`](../100k-rntc-thermistor/README.md)** `R15` ∥ `R16` = 82 kΩ on the charger's `NTC` pin | sheet 2 — ⚠ **§5** |
-| Input over-voltage | [AW32901FCR](../../awinic/aw32901/README.md), 5.95 V threshold | `U2`, sheet 2 |
-| Battery voltage measurement | the [`Q1` CJ3439KDW gated divider](../../changjing/cj3439kdw/README.md#3-what-it-actually-switches-sch-v) → M5PM1 `BAT_ADC` | sheet 2 |
-| **Over-discharge cut-off** | **not on the schematic** | — |
-| **Over-current / short-circuit cut-off** | **not on the schematic** | — |
-| **Cell over-voltage backstop** | **not on the schematic** | — |
+| Function                                 | Provided by                                                                                                                 | Where                                                                                                                                                              |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CC/CV charging to ~4.2 V                 | **[IP2315](../../injoinic/ip2315/README.md)** synchronous buck charger                                                      | `U1`, sheet 2                                                                                                                                                      |
+| Charge current programming               | `R17` = 15 kΩ on `ICHGSET`                                                                                                  | sheet 2 — ⚠ **not a datasheet-tabulated value**, see the [thermistor record §2.3](../100k-rntc-thermistor/README.md#23-a-related-resolution-from-the-same-render) |
+| Temperature qualification                | **[`100K-RNTC`](../100k-rntc-thermistor/README.md)** `R15` ∥ `R16` = 82 kΩ on the charger's `NTC` pin                       | sheet 2 — ⚠ **§5**                                                                                                                                                |
+| Input over-voltage                       | [AW32901FCR](../../awinic/aw32901/README.md), 5.95 V threshold                                                              | `U2`, sheet 2                                                                                                                                                      |
+| Battery voltage measurement              | the [`Q1` CJ3439KDW gated divider](../../changjing/cj3439kdw/README.md#3-what-it-actually-switches-sch-v) → M5PM1 `BAT_ADC` | sheet 2                                                                                                                                                            |
+| **Over-discharge cut-off**               | **not on the schematic**                                                                                                    | —                                                                                                                                                                  |
+| **Over-current / short-circuit cut-off** | **not on the schematic**                                                                                                    | —                                                                                                                                                                  |
+| **Cell over-voltage backstop**           | **not on the schematic**                                                                                                    | —                                                                                                                                                                  |
 
 The last three are the functions of a **pack-mounted protection circuit (PCM)**,
 which single-cell pouch cells normally ship with, bonded to the tab and hidden
@@ -146,18 +146,18 @@ recorded as a conflict rather than silently corrected.**
 The following places describe the battery as NTC-sensed and place the thermistor
 at `J2`:
 
-| Where | Wording |
-|---|---|
-| [`README.md`](../../../devices/m5stack/papermono/README.md) | "Battery \| 1150 mAh Li-ion, **NTC-sensed**" |
+| Where                                                                                                     | Wording                                                                                                    |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [`README.md`](../../../devices/m5stack/papermono/README.md)                                               | "Battery \| 1150 mAh Li-ion, **NTC-sensed**"                                                               |
 | [`features/battery-and-charging.md`](../../../devices/m5stack/papermono/features/battery-and-charging.md) | "battery (**J2**, 1150 mAh **+ 100K NTC**)"; "Cell \| 1150 mAh Li-ion **at `J2`**, `100K-RNTC` thermistor" |
-| [`pinouts-and-buses.md`](../../../devices/m5stack/papermono/pinouts-and-buses.md) | "`J2` … Battery, **with a `100K-RNTC` thermistor**" |
+| [`pinouts-and-buses.md`](../../../devices/m5stack/papermono/pinouts-and-buses.md)                         | "`J2` … Battery, **with a `100K-RNTC` thermistor**"                                                        |
 
 **The schematic does not support that.** **[SCH-V]**
 
-| Claim | Evidence |
-|---|---|
-| **`J2` has exactly two contacts** | Rendered at 200 dpi: a 2-pin symbol, pin 2 → `VBAT_L0`, pin 1 → GND, `CON2_SMD` beneath, `C13` across. **No third contact exists**, so no thermistor wire can reach the board |
-| **`R15` is a mainboard component** | It carries a sheet-2 `R`-series designator, sits beside the IP2315, and connects the charger's `NTC` pin (26) to ground in parallel with `R16` |
+| Claim                              | Evidence                                                                                                                                                                      |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`J2` has exactly two contacts**  | Rendered at 200 dpi: a 2-pin symbol, pin 2 → `VBAT_L0`, pin 1 → GND, `CON2_SMD` beneath, `C13` across. **No third contact exists**, so no thermistor wire can reach the board |
+| **`R15` is a mainboard component** | It carries a sheet-2 `R`-series designator, sits beside the IP2315, and connects the charger's `NTC` pin (26) to ground in parallel with `R16`                                |
 
 So the temperature qualification measures **board temperature near the charger**,
 not cell temperature. Two consequences, both `inferred`, both safety-relevant:
@@ -174,8 +174,8 @@ the cell so that it is thermally coupled — a legitimate design when the pack h
 no NTC, and one that no schematic can show. **A board photograph or a thermal
 measurement settles it; neither was available.**
 
-Pending that, the accurate phrasing is *"the charger performs NTC-based
-temperature qualification"* rather than *"the pack contains a thermistor"*.
+Pending that, the accurate phrasing is _"the charger performs NTC-based
+temperature qualification"_ rather than _"the pack contains a thermistor"_.
 Date 2026-09-01. Full detail in the
 [thermistor record §4](../100k-rntc-thermistor/README.md#4--conflict-this-does-not-measure-the-cell)
 and
@@ -212,7 +212,7 @@ so no adapter can shorten the charge time.
 ## 7. Runtime — what can and cannot be said
 
 **Nothing here is measured**, and no current figure for this board exists in any
-source held. What *can* be said:
+source held. What _can_ be said:
 
 - **1150 mAh at 3.7 V ≈ 4.26 Wh.**
 - Conversion losses are real: `VBAT_L0` feeds the
@@ -227,7 +227,7 @@ source held. What *can* be said:
 - **Known standing drains identified by this pass:** ~4 µA through `R3` = 1 MΩ in
   the sense-divider gate, and up to 0.3–1.2 mA of reverse leakage through
   [`D2`](../../rohm/rb162vam-20tr/README.md#12--the-reverse-leakage-is-large-and-it-is-a-standby-current-term)
-  *if* the frontlight rail is biased. Neither dominates on its own.
+  _if_ the frontlight rail is biased. Neither dominates on its own.
 
 **Refusing a runtime estimate is the honest position.** See
 [`features/battery-and-charging.md`](../../../devices/m5stack/papermono/features/battery-and-charging.md)
@@ -247,7 +247,7 @@ Fitted as shipped.
 → [M5Stack PaperMono-Lite (C153-Lite)](../../../devices/m5stack/papermono-lite/README.md).
 **The same 1150 mAh cell** — explicitly, on both product pages, and noted in the
 [compatibility record](../../../devices/m5stack/papermono/compatibility-and-status.md):
-*"including the 1150 mAh battery — the Lite does not get a smaller cell."*
+_"including the 1150 mAh battery — the Lite does not get a smaller cell."_
 **[DOC]** The Lite's schematic is published only as a 4-sheet `PRJ` PDF, so its
 `J2` wiring was **not** read directly; the connector is `inferred` to be the same.
 
@@ -309,12 +309,12 @@ BOM, not a catalogue query.
 
 ## Authoritative sources
 
-| ID | Title | Publisher | Class | URL | Retrieved | Version | Establishes | Local path |
-|---|---|---|---|---|---|---|---|---|
-| S1 | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack | primary | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | V0.6.2, 6 sheets | **`J2` is 2-pin**, `CON2_SMD`, pin 2 = `VBAT_L0`, pin 1 = GND, `C13` = 22 µF/10 V, `20mil min`; `R15`/`R16`/`R17` placement; the `充电电流 0.5C` annotation | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
-| W1 | PaperMono product page | M5Stack | primary | <https://docs.m5stack.com/en/core/PaperMono> | 2026-09-01 | — | **1150 mAh** | `../../../archive/devices/m5stack/papermono/artifacts/research-scratch/docs/pages/` |
-| W2 | PaperMono-Lite product page | M5Stack | primary | <https://docs.m5stack.com/en/core/PaperMono%20Lite> | 2026-09-01 | — | **1150 mAh on the Lite too** | `../../../archive/devices/m5stack/papermono/artifacts/research-scratch/docs/pages/` |
-| D1 | IP2315 datasheet | Injoinic | primary | see the [IP2315 record](../../injoinic/ip2315/README.md#manufacturer) | 2026-09-01 | V1.0 (cn), 16 pp | 1S CC/CV charging; the `ICHGSET` value table that 15 kΩ is absent from; the NTC worked example | `../../injoinic/ip2315/artifacts/` |
+| ID  | Title                               | Publisher | Class   | URL                                                                   | Retrieved  | Version          | Establishes                                                                                                                                                 | Local path                                                                                 |
+| --- | ----------------------------------- | --------- | ------- | --------------------------------------------------------------------- | ---------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| S1  | `PaperMono_SCH_V0.6.2_20260522.pdf` | M5Stack   | primary | <https://docs.m5stack.com/en/core/PaperMono>                          | 2026-09-01 | V0.6.2, 6 sheets | **`J2` is 2-pin**, `CON2_SMD`, pin 2 = `VBAT_L0`, pin 1 = GND, `C13` = 22 µF/10 V, `20mil min`; `R15`/`R16`/`R17` placement; the `充电电流 0.5C` annotation | `../../../devices/m5stack/papermono/artifacts/schematic/PaperMono_SCH_V0.6.2_20260522.pdf` |
+| W1  | PaperMono product page              | M5Stack   | primary | <https://docs.m5stack.com/en/core/PaperMono>                          | 2026-09-01 | —                | **1150 mAh**                                                                                                                                                | `../../../archive/devices/m5stack/papermono/artifacts/research-scratch/docs/pages/`        |
+| W2  | PaperMono-Lite product page         | M5Stack   | primary | <https://docs.m5stack.com/en/core/PaperMono%20Lite>                   | 2026-09-01 | —                | **1150 mAh on the Lite too**                                                                                                                                | `../../../archive/devices/m5stack/papermono/artifacts/research-scratch/docs/pages/`        |
+| D1  | IP2315 datasheet                    | Injoinic  | primary | see the [IP2315 record](../../injoinic/ip2315/README.md#manufacturer) | 2026-09-01 | V1.0 (cn), 16 pp | 1S CC/CV charging; the `ICHGSET` value table that 15 kΩ is absent from; the NTC worked example                                                              | `../../injoinic/ip2315/artifacts/`                                                         |
 
 **Local artifacts** — **none.** The cell is unidentified; there is no datasheet to
 hold, and this is a recorded negative result rather than an unattempted one.
@@ -328,8 +328,8 @@ have established the pin count from it.
 ## The cell label, read from the FCC internal photographs (2026-09-20)
 
 This record's §1.1 lists **maker/model** and **physical dimensions** as
-unestablished, with the note *"No part number is guessed. M5Stack publishes a
-capacity and nothing else."* The PaperMono's FCC internal-photograph exhibit
+unestablished, with the note _"No part number is guessed. M5Stack publishes a
+capacity and nothing else."_ The PaperMono's FCC internal-photograph exhibit
 (`2AN3WM5PAPERMONO`, pages 4 and 5) shows the cell removed from the housing with
 its label facing the camera and legible.
 
@@ -340,15 +340,15 @@ its label facing the camera and legible.
 +  3.7V 4.255Wh  2603
 ```
 
-| Field | Reading | Status |
-|---|---|---|
-| **Capacity** | **1150 mAh** | **legible** — confirms M5Stack's published figure from hardware |
-| **Nominal voltage** | **3.7 V** | **legible** — the record's `[INF]` becomes a reading |
-| **Energy** | **4.255 Wh** | **legible, new.** 4.255 Wh ÷ 3.7 V = 1.150 Ah — internally consistent |
-| **Size/type code** | **`414250`** | **legible, new** |
-| Vendor prefix | `YS` | **legible**, but `YS` is not attributable to a maker from the photograph alone |
-| Date/lot | `2603` | **legible**, not interpreted. Consistent with 2026 week 03, but that is a convention, not a reading |
-| Terminal marking | `−` above, `+` below, with black and red leads visible | **legible** |
+| Field               | Reading                                                | Status                                                                                              |
+| ------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| **Capacity**        | **1150 mAh**                                           | **legible** — confirms M5Stack's published figure from hardware                                     |
+| **Nominal voltage** | **3.7 V**                                              | **legible** — the record's `[INF]` becomes a reading                                                |
+| **Energy**          | **4.255 Wh**                                           | **legible, new.** 4.255 Wh ÷ 3.7 V = 1.150 Ah — internally consistent                               |
+| **Size/type code**  | **`414250`**                                           | **legible, new**                                                                                    |
+| Vendor prefix       | `YS`                                                   | **legible**, but `YS` is not attributable to a maker from the photograph alone                      |
+| Date/lot            | `2603`                                                 | **legible**, not interpreted. Consistent with 2026 week 03, but that is a convention, not a reading |
+| Terminal marking    | `−` above, `+` below, with black and red leads visible | **legible**                                                                                         |
 
 ### What this closes, and what it does not
 
@@ -362,8 +362,8 @@ scale check is what makes it credible.
 
 **Maker — still not closed.** `YS` is a two-letter prefix, not a manufacturer
 name, and no logo is legible. **No part number is guessed here either.** A
-replacement should be specified as *"1S Li-polymer, 414250, ≥ 1150 mAh, 2-wire,
-polarity verified before connection"* — and the polarity warning in §3 of this
+replacement should be specified as _"1S Li-polymer, 414250, ≥ 1150 mAh, 2-wire,
+polarity verified before connection"_ — and the polarity warning in §3 of this
 record still stands, because the photograph shows the leads but not how they map
 to `J2`.
 

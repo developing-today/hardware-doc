@@ -24,13 +24,13 @@ the [FreeInk SDK](../../frameworks/freeink-sdk/README.md) as a framework.
 
 Build environments on `develop`, retrieved 2026-09-04:
 
-| Env family | Board | Device |
-|---|---|---|
-| `default`, `gh_release`, `gh_release_rc`, `slim` | `esp32-c3-devkitm-1` | Xteink X3 / C3-class — **the tightest target, and it sets the memory ceiling** |
-| `sticky`, `sticky-gh_release`, `sticky-gh_release_rc` | `esp32-s3-devkitc1-n16r8` | Seeed reTerminal Sticky |
-| `x4pro`, `x4pro-gh_release`, `x4pro-gh_release_rc` | `esp32-s3-devkitc1-n16r8` | Xteink X4 Pro |
-| `x4c`, `x4c-gh_release` | `esp32-s3-devkitc1-n16r8` | Xteink X4C |
-| **`papermono`, `papermono-gh_release`, `papermono-gh_release_rc`** | `esp32-s3-devkitc1-n16r8` | **M5Stack PaperMono** |
+| Env family                                                         | Board                     | Device                                                                         |
+| ------------------------------------------------------------------ | ------------------------- | ------------------------------------------------------------------------------ |
+| `default`, `gh_release`, `gh_release_rc`, `slim`                   | `esp32-c3-devkitm-1`      | Xteink X3 / C3-class — **the tightest target, and it sets the memory ceiling** |
+| `sticky`, `sticky-gh_release`, `sticky-gh_release_rc`              | `esp32-s3-devkitc1-n16r8` | Seeed reTerminal Sticky                                                        |
+| `x4pro`, `x4pro-gh_release`, `x4pro-gh_release_rc`                 | `esp32-s3-devkitc1-n16r8` | Xteink X4 Pro                                                                  |
+| `x4c`, `x4c-gh_release`                                            | `esp32-s3-devkitc1-n16r8` | Xteink X4C                                                                     |
+| **`papermono`, `papermono-gh_release`, `papermono-gh_release_rc`** | `esp32-s3-devkitc1-n16r8` | **M5Stack PaperMono**                                                          |
 
 Fifteen environments across five device families, both ESP32-C3 and ESP32-S3.
 Note every S3 target shares one `esp32-s3-devkitc1-n16r8` board definition —
@@ -83,15 +83,15 @@ hobby scope.
 `SCOPE.md` is worth reading in full; it is one of the clearer statements of
 project boundaries in this ecosystem.
 
-**Mission:** *"a dedicated e-reader should do one thing exceptionally well:
-facilitate focused reading."* Explicitly **not** a kitchen-sink firmware, and
+**Mission:** _"a dedicated e-reader should do one thing exceptionally well:
+facilitate focused reading."_ Explicitly **not** a kitchen-sink firmware, and
 explicitly **not Xteink-only** — it is broadening across ESP32 e-reader hardware.
 
 **The acceptance test for new work** is three questions:
 
 1. Does the stock firmware already do this well? (If so, meet or beat that bar.)
 2. **Is another popular CrossPoint fork already solving this well?** If yes,
-   *defer to that fork* unless it is core reading experience — statistics is the
+   _defer to that fork_ unless it is core reading experience — statistics is the
    named example.
 3. Does it improve reading or long-term maintainability? If not, out of scope.
 
@@ -99,7 +99,7 @@ Question 2 is the interesting one. **Upstream explicitly delegates
 non-core features to its own fork network** rather than absorbing them. That is a
 deliberate ecosystem design, and it explains why 1,621 forks exist and why forks
 like [CrossPlay](../../applications/crossplay/README.md) (games) and CrossInk
-(stats and reading extras) are *complementary* to upstream rather than
+(stats and reading extras) are _complementary_ to upstream rather than
 competitive with it. CrossPlay's `LOCAL_SCOPE.md` — "reading stays upstream's to
 own… anything that makes reading better belongs upstream, so send it there" — is
 the downstream half of the same bargain.
@@ -111,14 +111,14 @@ make the multi-device work harder.
 
 ## Maintenance signals
 
-| Signal | Value | Reading |
-|---|---|---|
-| Stars / forks | 7,538 / **1,621** | A ~21 % fork ratio — extremely high. Consistent with a project designed to be forked |
-| Open issues | **497** | High in absolute terms; expected at this fork ratio and age |
-| Default branch | `develop`, not `main` | Contribute against `develop` |
-| Age | created 2025-12-03 | Nine months old at snapshot |
-| Activity | pushed 2026-09-04 | Actively developed |
-| Repo size | ~100 MB | Large — mostly generated font and hyphenation assets |
+| Signal         | Value                 | Reading                                                                              |
+| -------------- | --------------------- | ------------------------------------------------------------------------------------ |
+| Stars / forks  | 7,538 / **1,621**     | A ~21 % fork ratio — extremely high. Consistent with a project designed to be forked |
+| Open issues    | **497**               | High in absolute terms; expected at this fork ratio and age                          |
+| Default branch | `develop`, not `main` | Contribute against `develop`                                                         |
+| Age            | created 2025-12-03    | Nine months old at snapshot                                                          |
+| Activity       | pushed 2026-09-04     | Actively developed                                                                   |
+| Repo size      | ~100 MB               | Large — mostly generated font and hyphenation assets                                 |
 
 **On the "C" language label:** GitHub reports C. A prior analysis in this project
 found this is Linguist counting ~294 generated font/hyphenation headers
@@ -132,13 +132,13 @@ from that analysis, not re-derived here.
 CrossPoint anchors a large fork network. From the earlier survey — **`reported-working`,
 not re-verified in this pass**:
 
-| Fork | ★ | Note |
-|---|---|---|
-| `uxjulia/CrossInk` | ~1,431 | The major second-tier fork; itself heavily forked |
-| `yattsu/biscuit` | ~461 | 2nd most starred, but ~596 commits behind and long untouched |
-| `franssjz/cpr-vcodex` | ~408 | |
-| `trilwu/crosspet` | ~216 | |
-| [`ma-r-s/crossplay`](../../applications/crossplay/README.md) | ~15 | Games and tools; **has `papermono` envs** |
+| Fork                                                         | ★      | Note                                                         |
+| ------------------------------------------------------------ | ------ | ------------------------------------------------------------ |
+| `uxjulia/CrossInk`                                           | ~1,431 | The major second-tier fork; itself heavily forked            |
+| `yattsu/biscuit`                                             | ~461   | 2nd most starred, but ~596 commits behind and long untouched |
+| `franssjz/cpr-vcodex`                                        | ~408   |                                                              |
+| `trilwu/crosspet`                                            | ~216   |                                                              |
+| [`ma-r-s/crossplay`](../../applications/crossplay/README.md) | ~15    | Games and tools; **has `papermono` envs**                    |
 
 Two ecosystem findings worth carrying forward, both from that earlier survey:
 
@@ -154,14 +154,14 @@ server), `crosspoint-tools`, `escape-hatch` (400-byte SD-card recovery flasher),
 
 ## Sources
 
-| ID | What | URL | Retrieved |
-|---|---|---|---|
-| CR01 | Repository metadata | `api.github.com/repos/crosspoint-reader/crosspoint-reader` | 2026-09-04 |
-| CR02 | `platformio.ini` — the 15 environments | `raw.githubusercontent.com/crosspoint-reader/crosspoint-reader/develop/platformio.ini` | 2026-09-04 |
-| CR03 | `.gitmodules` — the FreeInk submodule | same host | 2026-09-04 |
-| CR04 | `SCOPE.md` — mission, acceptance test, closed areas | same host | 2026-09-04 |
-| CR05 | `docs/` listing | `api.github.com/.../contents/docs?ref=develop` | 2026-09-04 |
-| CR06 | `ROADMAP.md`, `GOVERNANCE.md`, `partitions.csv` | same host | 2026-09-04 |
+| ID   | What                                                | URL                                                                                    | Retrieved  |
+| ---- | --------------------------------------------------- | -------------------------------------------------------------------------------------- | ---------- |
+| CR01 | Repository metadata                                 | `api.github.com/repos/crosspoint-reader/crosspoint-reader`                             | 2026-09-04 |
+| CR02 | `platformio.ini` — the 15 environments              | `raw.githubusercontent.com/crosspoint-reader/crosspoint-reader/develop/platformio.ini` | 2026-09-04 |
+| CR03 | `.gitmodules` — the FreeInk submodule               | same host                                                                              | 2026-09-04 |
+| CR04 | `SCOPE.md` — mission, acceptance test, closed areas | same host                                                                              | 2026-09-04 |
+| CR05 | `docs/` listing                                     | `api.github.com/.../contents/docs?ref=develop`                                         | 2026-09-04 |
+| CR06 | `ROADMAP.md`, `GOVERNANCE.md`, `partitions.csv`     | same host                                                                              | 2026-09-04 |
 
 ## Open questions
 

@@ -5,7 +5,7 @@
 
 A vendor schematic PDF is usually treated as a picture to be squinted at. For the large majority
 of them that is wrong: they are **vector documents with a complete, coordinate-accurate text
-layer**, and several EDA tools additionally emit *invisible* helper tokens that name every pin
+layer**, and several EDA tools additionally emit _invisible_ helper tokens that name every pin
 and every net. Once you know that, a schematic becomes a database you can query, and a net list
 can be recovered without opening a viewer.
 
@@ -26,12 +26,12 @@ nix-shell -p poppler-utils --run 'pdftotext -layout in.pdf - | wc -w'
 
 Read the three results together:
 
-| Signature | Verdict |
-|---|---|
-| `Creator: Altium Designer` / `KiCad` / `OrCAD`, **0** rows from `pdfimages -list`, thousands of words | **Vector, fully traceable.** The best case, and by far the most common for hobbyist-market vendor schematics. |
-| **1** full-page image the size of the page, `pdftotext` yields 0 words | **Raster scan. Not traceable by text.** Say so and stop. OCR is a different job with different error characteristics, and an OCR'd net name is not evidence. |
-| 0 words but 0 images either | **Vector paths with no text**, i.e. the net labels were converted to outlined glyphs. Not traceable. Rare but real. |
-| Healthy word count, but the words are all part values and no net names | Partly traceable: you can census designators and values, not connectivity. |
+| Signature                                                                                             | Verdict                                                                                                                                                      |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Creator: Altium Designer` / `KiCad` / `OrCAD`, **0** rows from `pdfimages -list`, thousands of words | **Vector, fully traceable.** The best case, and by far the most common for hobbyist-market vendor schematics.                                                |
+| **1** full-page image the size of the page, `pdftotext` yields 0 words                                | **Raster scan. Not traceable by text.** Say so and stop. OCR is a different job with different error characteristics, and an OCR'd net name is not evidence. |
+| 0 words but 0 images either                                                                           | **Vector paths with no text**, i.e. the net labels were converted to outlined glyphs. Not traceable. Rare but real.                                          |
+| Healthy word count, but the words are all part values and no net names                                | Partly traceable: you can census designators and values, not connectivity.                                                                                   |
 
 `pdfimages -list` printing only its two header lines means **zero** embedded images. That is a
 positive signal, not a failure.
@@ -66,7 +66,7 @@ Coordinates are PDF points (1/72 inch) with **y increasing downwards** — poppl
 top-left origin, which is the opposite of PDF user space. Get this backwards and every
 above/below test inverts.
 
-Note also: a *rotated* word has a small x-extent and a large y-extent. Comparing `xMax-xMin`
+Note also: a _rotated_ word has a small x-extent and a large y-extent. Comparing `xMax-xMin`
 against `yMax-yMin` is a reliable rotation detector, and you will need it (§8).
 
 ## 3. The invisible token layer — the part nobody uses
@@ -76,11 +76,11 @@ are invisible on screen (they are drawn in the same colour as the background, or
 `pdftotext` extracts them, and **each is placed at the exact schematic coordinate of the thing
 it names**:
 
-| Token | Meaning | Placed at |
-|---|---|---|
-| `CO<designator>` | component outline | the symbol's origin |
-| `PI<designator><pin>` | pin instance | the pin's **electrical end point** |
-| `NL<netname>` | net label | the label's anchor |
+| Token                 | Meaning           | Placed at                          |
+| --------------------- | ----------------- | ---------------------------------- |
+| `CO<designator>`      | component outline | the symbol's origin                |
+| `PI<designator><pin>` | pin instance      | the pin's **electrical end point** |
+| `NL<netname>`         | net label         | the label's anchor                 |
 
 So `PIU7014` is U7 pin 14, `COR13` is R13's body, `NLG8` is the net label `G8`.
 
@@ -92,7 +92,7 @@ Two decoding rules that are not obvious and will silently corrupt a net list:
    Altium zero-pads the pin number to two digits, so strip one leading `0` afterwards.
 2. **`NL` tokens substitute `0` for every non-alphanumeric character.** `NLLCD0RS` is the net
    `LCD_RS`; `NLESP0EN` is `ESP_EN`; `NL05VIN` is `+5VIN`. If you read those literally you will
-   invent nets that do not exist. Cross-check against the *visible* text at the same coordinate,
+   invent nets that do not exist. Cross-check against the _visible_ text at the same coordinate,
    which is unmangled.
 
 **Not every export carries them.** Of the 19 sheets bboxed for this guide, 9 had `NL` tokens and
@@ -108,7 +108,7 @@ it names. In poppler's top-left coordinates that means the label's y is a few po
 than the wire's y.
 
 This matters more than it sounds. Pins on a symbol are typically 7 pt apart and the label floats
-~3.2–4.2 pt above its wire — so a label is *nearly equidistant* from the pin above it and the
+~3.2–4.2 pt above its wire — so a label is _nearly equidistant_ from the pin above it and the
 pin below it. Picking the nearest one gives you a net list that is plausible and off by one row.
 
 Worked example, Cardputer ADV sheet 3, the BMI270 at `U7`:
@@ -126,7 +126,7 @@ gives SDO=G8, SDX=G9 and leaves SCX unlabelled.
 **Do not resolve this by preference — find a known answer on the same sheet and calibrate.**
 Here, pin 1 (`SDO`) turned out to carry a 3.3 kΩ resistor `R43` up to `+3.3V`, and the sheet
 prints `7-bit Address 69H` beside the symbol. A BMI270's SDO pin selects the I²C address, so
-SDO *must* be strapped, not driven by a GPIO. That settles it: labels sit **above**, and the
+SDO _must_ be strapped, not driven by a GPIO. That settles it: labels sit **above**, and the
 correct binding is SDX=G8 (SDA), SCX=G9 (SCL). Every other net on the sheet then followed.
 
 A second, independent confirmation arrived two sheets later: the same board's TCA8418 keyboard
@@ -147,17 +147,17 @@ Three practical rules.
 **Bbox the whole document at once, not page by page.** `pdftotext -bbox-layout` emits one
 `<page>` element per sheet in a single XHTML, and you need cross-sheet lookups constantly:
 a net labelled on sheet 1 is consumed on sheet 3, and the `CO` designator set you use to split
-`PI` tokens must be harvested from *all* pages or pins on a sheet whose symbol origin fell
+`PI` tokens must be harvested from _all_ pages or pins on a sheet whose symbol origin fell
 elsewhere will fail to parse.
 
 **Off-sheet connectivity is by name, not by geometry.** A net that appears exactly once in the
-whole document is a red flag: either it is genuinely unterminated, or the other end is a *port*
-or *power port* symbol whose text you have classified as something else. Count occurrences of
+whole document is a red flag: either it is genuinely unterminated, or the other end is a _port_
+or _power port_ symbol whose text you have classified as something else. Count occurrences of
 every net name across all pages as a sanity pass. On the Cap CC1101 sheets, `CC1101_RF_SW0`
 appears on pages 1 and 3 — that is the off-sheet link, and it is the only evidence of it.
 
 **Power ports are not net labels.** `GND`, `+3.3V`, `VBUS`, `+5VIN` are drawn as symbols with
-the text *inline with* the wire (dy ≈ 0) rather than floating above it, and on many exports they
+the text _inline with_ the wire (dy ≈ 0) rather than floating above it, and on many exports they
 get no `NL` token at all. Treat them as a separate class with their own geometry, or you will
 report dozens of pins as unconnected when they are simply grounded.
 
@@ -228,7 +228,7 @@ earned its place twice in this session:
 - On the Cardputer ADV, two net labels extracted as the strings `GI` and `GO`. Both `G0` and
   `G1` exist elsewhere on the same sheet and extract correctly, so this was not a font-mapping
   fault. A 300 dpi crop showed the module symbol's own pin names beside them — `G1` and `G2`,
-  in an unmistakable digit glyph. The net *names* really are the letters `GI`/`GO`: a vendor
+  in an unmistakable digit glyph. The net _names_ really are the letters `GI`/`GO`: a vendor
   typo. The electrical answer (Grove SCL = GPIO1, SDA = GPIO2) was only obtainable by looking.
 - On the Cap-Bus connector, two red labels sit on each wire. Only the render shows that **both**
   are net labels — a functional alias and a host-GPIO alias on the same net — rather than one
@@ -241,7 +241,7 @@ sheet, poppler emitted a single `<line>` reading `R13 IBAT (mA) = 580`. No such 
 It is a vertical resistor designator `R13` and a separate rotated note `IBAT (mA) = 580`, drawn
 in the same narrow x-band and glued together by poppler's line grouping. Detect this by checking
 the inter-word gaps — genuine spaces within a rotated line are uniform (~1.2 pt here), and the
-merge point often is too, so gap analysis alone is *not* sufficient. Render the crop.
+merge point often is too, so gap analysis alone is _not_ sufficient. Render the crop.
 
 **Greedy designator/pin splitting.** Covered in §3. `PIU7014` parsed naively as `U701` pin `4`
 produced a plausible-looking but entirely fictional symbol.
@@ -253,9 +253,9 @@ label belonging to the neighbouring pin. Rank by the sign of the offset, not by 
 perfectly extracted text and still be unreadable as `-layout` output. Judge traceability from
 `pdfimages -list` and the producer string, not from word count.
 
-**Absence of a label is not proof of no connection** — but absence of *anything* is close to it.
+**Absence of a label is not proof of no connection** — but absence of _anything_ is close to it.
 On the Cardputer ADV, BMI270 `INT1` (pin 4) and `INT2` (pin 9) have no net label. The stronger
-statement available is that a row query across the *entire* sheet at those two y coordinates
+statement available is that a row query across the _entire_ sheet at those two y coordinates
 returns **only** U7's own pin tokens: no other component pin, no label, no power port lies at
 that height anywhere on the page. Combined with the same being true of the unused OIS pins on
 the same symbol, that supports "not routed". State the query you ran, not just the conclusion.

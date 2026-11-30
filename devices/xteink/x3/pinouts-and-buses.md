@@ -13,8 +13,8 @@ Permalink:
 The Chinese teardown author writes:
 
 > 主要管脚均使用万用表测量，并于crosspoint项目代码进行交叉验证。
-> *"The main pins were all measured with a multimeter and cross-validated against
-> the CrossPoint project source code."*
+> _"The main pins were all measured with a multimeter and cross-validated against
+> the CrossPoint project source code."_
 > — [`sunwoods/Xteink-X3`](https://github.com/sunwoods/Xteink-X3) README
 
 That makes the X3 pinout the **only one in this family with independent physical
@@ -24,29 +24,29 @@ treat individual part numbers with more caution than the pins.
 
 ## Complete GPIO map
 
-| GPIO | Signal | Dir | Bus / role | Notes |
-|---:|---|---|---|---|
-| **0** | Battery voltage ADC **and** I²C **SCL** | — | **dual-assigned** | See conflict below |
-| **1** | Button ADC ladder group 1 | in | ADC1_CH1 | Back / Confirm / Left / Right |
-| **2** | Button ADC ladder group 2 | in | ADC1_CH2 | Up / Down |
-| **3** | Power button | in | digital | active-LOW |
-| **4** | EPD **DC** | out | display | |
-| **5** | EPD **RST** | out | display | |
-| **6** | EPD **BUSY** | in | display | |
-| **7** | SD **MISO** | in | shared SPI | |
-| **8** | **SCLK** | out | shared SPI | display **and** SD |
-| **10** | **MOSI / SDA** | out/io | shared SPI | display **and** SD. Released to input for the controller-ID read |
-| **12** | SD **CS** | out | shared SPI | |
-| **13** | **SD power enable** | out | power | **active-HIGH.** `digitalWrite(13,HIGH)` in setup; **LOW** on every deep sleep |
-| **20** | I²C **SDA** — *and* `usbDetect` | io | **dual-assigned** | See conflict below |
-| **21** | EPD **CS** | out | display | |
+|   GPIO | Signal                                  | Dir    | Bus / role        | Notes                                                                          |
+| -----: | --------------------------------------- | ------ | ----------------- | ------------------------------------------------------------------------------ |
+|  **0** | Battery voltage ADC **and** I²C **SCL** | —      | **dual-assigned** | See conflict below                                                             |
+|  **1** | Button ADC ladder group 1               | in     | ADC1_CH1          | Back / Confirm / Left / Right                                                  |
+|  **2** | Button ADC ladder group 2               | in     | ADC1_CH2          | Up / Down                                                                      |
+|  **3** | Power button                            | in     | digital           | active-LOW                                                                     |
+|  **4** | EPD **DC**                              | out    | display           |                                                                                |
+|  **5** | EPD **RST**                             | out    | display           |                                                                                |
+|  **6** | EPD **BUSY**                            | in     | display           |                                                                                |
+|  **7** | SD **MISO**                             | in     | shared SPI        |                                                                                |
+|  **8** | **SCLK**                                | out    | shared SPI        | display **and** SD                                                             |
+| **10** | **MOSI / SDA**                          | out/io | shared SPI        | display **and** SD. Released to input for the controller-ID read               |
+| **12** | SD **CS**                               | out    | shared SPI        |                                                                                |
+| **13** | **SD power enable**                     | out    | power             | **active-HIGH.** `digitalWrite(13,HIGH)` in setup; **LOW** on every deep sleep |
+| **20** | I²C **SDA** — _and_ `usbDetect`         | io     | **dual-assigned** | See conflict below                                                             |
+| **21** | EPD **CS**                              | out    | display           |                                                                                |
 
 ## Two dual-assignment conflicts in the SDK
 
-| GPIO | Assignment A | Assignment B |
-|---:|---|---|
-| **0** | `batteryAdc = 0` (ADC1_CH0, ÷2 divider) | `X3_I2C_SCL = 0` |
-| **20** | `usbDetect = 20` | `X3_I2C_SDA = 20` |
+|   GPIO | Assignment A                            | Assignment B      |
+| -----: | --------------------------------------- | ----------------- |
+|  **0** | `batteryAdc = 0` (ADC1_CH0, ÷2 divider) | `X3_I2C_SCL = 0`  |
+| **20** | `usbDetect = 20`                        | `X3_I2C_SDA = 20` |
 
 Both pins are given two roles in the **same SDK, same commit**. These cannot both
 be live simultaneously.
@@ -63,18 +63,18 @@ read in detail** — the cheapest open action on this device.
 
 ## Display bus
 
-| Signal | GPIO |
-|---|---:|
-| SCLK | **8** |
+| Signal     |   GPIO |
+| ---------- | -----: |
+| SCLK       |  **8** |
 | MOSI / SDA | **10** |
-| CS | **21** |
-| DC | **4** |
-| RST | **5** |
-| BUSY | **6** |
+| CS         | **21** |
+| DC         |  **4** |
+| RST        |  **5** |
+| BUSY       |  **6** |
 
 **Identical to the X4.** Only the controller and the panel geometry differ.
 
-Clock **20 MHz** — UC8253 datasheet maximum (*"Clock rate up to 20 MHz"*, serial
+Clock **20 MHz** — UC8253 datasheet maximum (_"Clock rate up to 20 MHz"_, serial
 write timing `TSCYCW`; the SDK cites
 `https://www.elecrow.com/download/product/DIE01237S/UC8253_Datasheet.pdf`).
 UC8279 is rated the same. A prior fork (Witch Reader) ran a conservative
@@ -97,13 +97,13 @@ other than `0x03` (which is why the matcher deliberately does not pin the value)
 
 ## SD card — shared SPI, but with a power rail
 
-| Signal | GPIO |
-|---|---:|
-| SCLK | **8** (shared with display) |
-| MOSI | **10** (shared) |
-| MISO | **7** |
-| CS | **12** |
-| **powerEnable** | **13**, **active-HIGH** |
+| Signal          |                        GPIO |
+| --------------- | --------------------------: |
+| SCLK            | **8** (shared with display) |
+| MOSI            |             **10** (shared) |
+| MISO            |                       **7** |
+| CS              |                      **12** |
+| **powerEnable** |     **13**, **active-HIGH** |
 
 The power enable is the X3's advantage over the X4, and the SDK explains exactly
 why it matters:
@@ -121,11 +121,11 @@ between them.**
 
 ## I²C bus — SDA 20 / SCL 0 @ 400 kHz
 
-| Address | Device | Component | Probe used by `XteinkDetect` |
-|---|---|---|---|
-| **0x55** | **BQ27220** fuel gauge | [`texas-instruments/bq27220`](../../../components/texas-instruments/bq27220/README.md) | SoC reg `0x2C`, voltage reg `0x08` |
-| **0x68** | **DS-series RTC** | [`unidentified/…/rtc-ds-series`](../../../components/unidentified/xteink-x3-x4/rtc-ds-series/README.md) | seconds reg `0x00` |
-| **0x6B** (alt **0x6A**) | **QMI8658** 6-axis IMU | [`qst/qmi8658a`](../../../components/qst/qmi8658a/README.md) | `WHO_AM_I` reg `0x00` == **`0x05`** |
+| Address                 | Device                 | Component                                                                                               | Probe used by `XteinkDetect`        |
+| ----------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| **0x55**                | **BQ27220** fuel gauge | [`texas-instruments/bq27220`](../../../components/texas-instruments/bq27220/README.md)                  | SoC reg `0x2C`, voltage reg `0x08`  |
+| **0x68**                | **DS-series RTC**      | [`unidentified/…/rtc-ds-series`](../../../components/unidentified/xteink-x3-x4/rtc-ds-series/README.md) | seconds reg `0x00`                  |
+| **0x6B** (alt **0x6A**) | **QMI8658** 6-axis IMU | [`qst/qmi8658a`](../../../components/qst/qmi8658a/README.md)                                            | `WHO_AM_I` reg `0x00` == **`0x05`** |
 
 **This bus is the X3/X4 discriminator.** One C3 binary serves both devices;
 `XteinkDetect::detectXteinkVerdict()` scores the presence of these three parts.
@@ -142,7 +142,7 @@ actively harmful.
 power on GPIO3 active-LOW, `ADC_11db`. Same thresholds, same three-device
 calibration data. See [`../x4/features/buttons.md`](../x4/features/buttons.md).
 
-Owner-reported difference: the X3's buttons are *"somewhat mushy and quieter"*
+Owner-reported difference: the X3's buttons are _"somewhat mushy and quieter"_
 than the X4's — a moulding/switch difference, not an electrical one.
 
 ## NFC
@@ -154,11 +154,11 @@ no host bus, in no board profile, and in no firmware. See
 
 ## Resource conflicts
 
-| Resource | Contenders |
-|---|---|
-| SPI 8/10 | EPD **and** microSD — only CS separates them |
-| GPIO10 | SPI MOSI **and** the half-duplex controller-ID read (released to input) |
-| GPIO0 | `batteryAdc` **and** I²C SCL — **unresolved** |
-| GPIO20 | `usbDetect` **and** I²C SDA — **unresolved** |
-| GPIO13 | SD rail (X3) vs battery latch (X4) vs unused (S3 models) |
-| ADC1 | battery sense + two button ladders |
+| Resource | Contenders                                                              |
+| -------- | ----------------------------------------------------------------------- |
+| SPI 8/10 | EPD **and** microSD — only CS separates them                            |
+| GPIO10   | SPI MOSI **and** the half-duplex controller-ID read (released to input) |
+| GPIO0    | `batteryAdc` **and** I²C SCL — **unresolved**                           |
+| GPIO20   | `usbDetect` **and** I²C SDA — **unresolved**                            |
+| GPIO13   | SD rail (X3) vs battery latch (X4) vs unused (S3 models)                |
+| ADC1     | battery sense + two button ladders                                      |

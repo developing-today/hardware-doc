@@ -6,9 +6,9 @@
 
 ## What is established
 
-| Fact | Source |
-|---|---|
-| An **ISO/IEC 14443A NFC Tag** is fitted | **[CN]** [`sunwoods/Xteink-X3`](https://github.com/sunwoods/Xteink-X3) BOM — listed as `***ISO/IEC 14443a NFC Tag`, asterisked by the author as notable |
+| Fact                                          | Source                                                                                                                                                                                                           |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An **ISO/IEC 14443A NFC Tag** is fitted       | **[CN]** [`sunwoods/Xteink-X3`](https://github.com/sunwoods/Xteink-X3) BOM — listed as `***ISO/IEC 14443a NFC Tag`, asterisked by the author as notable                                                          |
 | **"NFC support"** is an advertised X3 feature | **[VENDOR]** launch announcement, [r/xteinkereader `1pi6ezd`](https://old.reddit.com/r/xteinkereader/comments/1pi6ezd/) and [`1pjw3ay`](https://old.reddit.com/r/xteinkereader/comments/1pjw3ay/), 2025-12-09/11 |
 
 Component record:
@@ -17,8 +17,8 @@ Component record:
 ## What is not established — which is almost everything
 
 - **The part number.** Unknown.
-- **Whether it is a passive tag or a reader/writer.** The Chinese BOM says *"Tag"*,
-  which implies **passive** — an NFC tag the *phone* reads, not a reader the device
+- **Whether it is a passive tag or a reader/writer.** The Chinese BOM says _"Tag"_,
+  which implies **passive** — an NFC tag the _phone_ reads, not a reader the device
   uses.
 - **What it is connected to.** It appears in **no** board profile, **no** firmware
   string, **no** driver, and on **no** host bus in the FreeInk SDK. If it is a
@@ -28,12 +28,12 @@ Component record:
 
 ## Candidate explanations — all speculation, none supported
 
-| Hypothesis | Argument for | Argument against |
-|---|---|---|
-| **Phone hand-off** — tap the reader to open the web file manager | The stock firmware serves `http://bofi.xteink.cn/index.html?ip=` — an NFC tag encoding that URL would be a neat pairing gesture | No evidence anyone has observed this |
-| **Case / accessory identification** | The X3 has a strong magnetic-accessory ecosystem | A passive tag on the *device* cannot identify an accessory |
-| **Authenticity / anti-counterfeit** | Common in Shenzhen consumer hardware | No vendor statement |
-| **Manufacturing / QC marker** | Plausible for line tracking | Would not be advertised as a user feature — and it **was** advertised |
+| Hypothesis                                                       | Argument for                                                                                                                    | Argument against                                                      |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Phone hand-off** — tap the reader to open the web file manager | The stock firmware serves `http://bofi.xteink.cn/index.html?ip=` — an NFC tag encoding that URL would be a neat pairing gesture | No evidence anyone has observed this                                  |
+| **Case / accessory identification**                              | The X3 has a strong magnetic-accessory ecosystem                                                                                | A passive tag on the _device_ cannot identify an accessory            |
+| **Authenticity / anti-counterfeit**                              | Common in Shenzhen consumer hardware                                                                                            | No vendor statement                                                   |
+| **Manufacturing / QC marker**                                    | Plausible for line tracking                                                                                                     | Would not be advertised as a user feature — and it **was** advertised |
 
 The vendor advertising it as a user-facing feature argues against the purely
 internal explanations, and for something a phone interacts with.

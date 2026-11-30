@@ -9,20 +9,20 @@
 
 ## TL;DR comparison
 
-| | OV2640 | OV3660 ← *what new units ship with* | OV5640 |
-|---|---|---|---|
-| Status | **Discontinued** (pre-2025-06 units) | **Current** | Sold separately as upgrade |
-| Array | 1600 × 1200 (**UXGA**, 2 MP) | 2048 × 1536 (**QXGA**, 3 MP) | 2592 × 1944 (**QSXGA/5MP**) |
-| Optical format | 1/4″ | **1/5″** | 1/4″ |
-| Pixel size | 2.2 µm (datasheet) | ≈2 µm (*computed from format*) | 1.4 µm (datasheet) |
-| Max framesize in driver | `FRAMESIZE_UXGA` | `FRAMESIZE_QXGA` | `FRAMESIZE_QSXGA` |
-| JPEG output | Yes (on-chip) | Yes (`support_jpeg = true`) | Yes (on-chip) |
-| Typical fps | ~30 @ VGA, ~15 @ 720p ᶜ | ~60 @ VGA, **45 @ 720p**, 8 @ QXGA ᶜ | ~90 @ VGA, 30 @ 720p, 5 @ QSXGA ᶜ |
-| Autofocus | No | No | **Optional AF variant** (sold by Seeed with AF) |
-| Low light | Average | **Good** (newer fab generation) ᶜ | Average |
-| Heat | Fine | Fine (lower power than OV2640) | Runs hot — ships with heatsinks |
-| SCCB address | 0x30 | 0x3C | 0x3C |
-| PID (`id.PID`) | **0x26** | **0x3660** | **0x5640** |
+|                         | OV2640                               | OV3660 ← _what new units ship with_  | OV5640                                          |
+| ----------------------- | ------------------------------------ | ------------------------------------ | ----------------------------------------------- |
+| Status                  | **Discontinued** (pre-2025-06 units) | **Current**                          | Sold separately as upgrade                      |
+| Array                   | 1600 × 1200 (**UXGA**, 2 MP)         | 2048 × 1536 (**QXGA**, 3 MP)         | 2592 × 1944 (**QSXGA/5MP**)                     |
+| Optical format          | 1/4″                                 | **1/5″**                             | 1/4″                                            |
+| Pixel size              | 2.2 µm (datasheet)                   | ≈2 µm (_computed from format_)       | 1.4 µm (datasheet)                              |
+| Max framesize in driver | `FRAMESIZE_UXGA`                     | `FRAMESIZE_QXGA`                     | `FRAMESIZE_QSXGA`                               |
+| JPEG output             | Yes (on-chip)                        | Yes (`support_jpeg = true`)          | Yes (on-chip)                                   |
+| Typical fps             | ~30 @ VGA, ~15 @ 720p ᶜ              | ~60 @ VGA, **45 @ 720p**, 8 @ QXGA ᶜ | ~90 @ VGA, 30 @ 720p, 5 @ QSXGA ᶜ               |
+| Autofocus               | No                                   | No                                   | **Optional AF variant** (sold by Seeed with AF) |
+| Low light               | Average                              | **Good** (newer fab generation) ᶜ    | Average                                         |
+| Heat                    | Fine                                 | Fine (lower power than OV2640)       | Runs hot — ships with heatsinks                 |
+| SCCB address            | 0x30                                 | 0x3C                                 | 0x3C                                            |
+| PID (`id.PID`)          | **0x26**                             | **0x3660**                           | **0x5640**                                      |
 
 ᶜ community-measured figures ([espboards.dev comparison]), not vendor-datasheet numbers. Treat as indicative.
 
@@ -30,7 +30,7 @@
 
 No. What actually changes between these parts:
 
-1. **Pixel size ≠ equal.** More megapixels on the same optical format means *smaller*
+1. **Pixel size ≠ equal.** More megapixels on the same optical format means _smaller_
    pixels: the OV5640's 1.4 µm pixels collect less light per pixel than the 2.2 µm
    pixels of the OV2640. Resolution up, per-pixel sensitivity down. The OV3660 pairs
    its 3 MP with a smaller 1/5″ format but a newer process node, which is why the
@@ -81,12 +81,12 @@ this is why Seeed could keep the wiki examples unchanged through the transition.
 
 Sense-specific operating figures from Seeed's spec table:
 
-| Scenario | Type-C (5 V) | Battery (3.8 V) |
-|---|---|---|
-| Webcam web app — average | ~140 mA | ~155 mA |
-| Webcam web app — peak (image capture) | ~347 mA | ~366 mA |
-| Mic recording + SD write — average | 54.58 mA | 64.5 mA |
-| Mic recording + SD write — peak | 86.7 mA | 109.3 mA |
+| Scenario                              | Type-C (5 V) | Battery (3.8 V) |
+| ------------------------------------- | ------------ | --------------- |
+| Webcam web app — average              | ~140 mA      | ~155 mA         |
+| Webcam web app — peak (image capture) | ~347 mA      | ~366 mA         |
+| Mic recording + SD write — average    | 54.58 mA     | 64.5 mA         |
+| Mic recording + SD write — peak       | 86.7 mA      | 109.3 mA        |
 
 Low-power modes (3.8 V supply): modem-sleep **44 mA**, light-sleep **5 mA**,
 deep sleep **3 mA** ⚠ — that deep-sleep figure is almost certainly wrong (it equals
@@ -115,7 +115,7 @@ The mechanical catch is the OV5640 upgrade kit: taller module + required heatsin
 - [espboards.dev: ESP32 camera modules compared](https://www.espboards.dev/blog/esp32-camera-modules-compared/) —
   community fps/low-light measurements behind the ᶜ flags above
 - Seeed wiki — XIAO ESP32S3 Series (OV2640-discontinuation statement) and
-  *PCN XIAO ESP32-S3 Sense Series Camera Upgrade* PDF (2025-06-30 change record)
+  _PCN XIAO ESP32-S3 Sense Series Camera Upgrade_ PDF (2025-06-30 change record)
 - OmniVision datasheets are NDA-gated; public register-level documentation effectively
   means reading the esp32-camera driver sources themselves. Linux-kernel ports
   (`drivers/media/i2c/ov5640.c`, `ov2640.c`) are a second usable register reference.

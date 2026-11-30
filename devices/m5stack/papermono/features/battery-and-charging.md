@@ -18,19 +18,19 @@ USB-C ──▶ AW32901FCR (U2, OVP 5.95 V) ──▶ IP2315 charger (U1) ──
                                           M5IOE1 IO11   ◀── the gate
 ```
 
-| Element | Part | Record |
-|---|---|---|
-| Charger | Injoinic **IP2315**, I²C `0x75` | [`components/injoinic/ip2315`](../../../../components/injoinic/ip2315/README.md) |
-| USB input protection | Awinic **AW32901FCR**, `OVP = 5.95 V` | [`components/awinic/aw32901`](../../../../components/awinic/aw32901/README.md) |
-| Bus gate | M5IOE1 `IO11` | [`components/m5stack/m5ioe1`](../../../../components/m5stack/m5ioe1/README.md) · [`io-expander.md`](io-expander.md) |
-| Battery telemetry | M5PM1 `BAT_ADC_EN` / `BAT_ADC_IN`, registers `0x22`/`0x23` | [`components/m5stack/m5pm1`](../../../../components/m5stack/m5pm1/README.md) |
-| Cell | 1150 mAh Li-ion at `J2`, `100K-RNTC` thermistor | — |
+| Element              | Part                                                       | Record                                                                                                              |
+| -------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Charger              | Injoinic **IP2315**, I²C `0x75`                            | [`components/injoinic/ip2315`](../../../../components/injoinic/ip2315/README.md)                                    |
+| USB input protection | Awinic **AW32901FCR**, `OVP = 5.95 V`                      | [`components/awinic/aw32901`](../../../../components/awinic/aw32901/README.md)                                      |
+| Bus gate             | M5IOE1 `IO11`                                              | [`components/m5stack/m5ioe1`](../../../../components/m5stack/m5ioe1/README.md) · [`io-expander.md`](io-expander.md) |
+| Battery telemetry    | M5PM1 `BAT_ADC_EN` / `BAT_ADC_IN`, registers `0x22`/`0x23` | [`components/m5stack/m5pm1`](../../../../components/m5stack/m5pm1/README.md)                                        |
+| Cell                 | 1150 mAh Li-ion at `J2`, `100K-RNTC` thermistor            | —                                                                                                                   |
 
 > **Naming trap.** `VBUS_L0` is **not** USB VBUS. USB 5 V is `VUSB_IN`; `VBUS_L0` is the
 > internal battery/system bus, tied to `VBAT_L0` through a 0 Ω link (`R20`). Reading
 > `VBUS` as "USB power" inverts the entire tree.
 
-## 2. ⚠ The charger is normally *off* the I²C bus — and a scan not finding `0x75` is correct
+## 2. ⚠ The charger is normally _off_ the I²C bus — and a scan not finding `0x75` is correct
 
 **This is the board's sharpest design quirk, and M5Stack documents it themselves.**
 
@@ -140,15 +140,15 @@ gate bracketed (`Power_Class.cpp:2398–2410`).
 
 ## 4. Charging parameters — mostly unresolved
 
-| Parameter | Value | Status |
-|---|---|---|
-| Cell capacity | **1150 mAh** | vendor spec |
-| Charge current | Sheet 1 annotates `充电电流 0.5C` → **~575 mA** | **`inferred`** from the annotation and capacity |
-| `ICHGSET` programming resistor | **Not resolved from the schematic** | Open gap |
-| Input | USB Type-C, **DC 5 V** | vendor spec |
-| OVP | **5.95 V** | schematic annotation on `U2` |
-| NTC | `100K-RNTC` at `J2` | schematic |
-| Charge-complete detection | IP2315 `0xC7` bit 7 | M5Unified source + M5Stack's measured note |
+| Parameter                      | Value                                           | Status                                          |
+| ------------------------------ | ----------------------------------------------- | ----------------------------------------------- |
+| Cell capacity                  | **1150 mAh**                                    | vendor spec                                     |
+| Charge current                 | Sheet 1 annotates `充电电流 0.5C` → **~575 mA** | **`inferred`** from the annotation and capacity |
+| `ICHGSET` programming resistor | **Not resolved from the schematic**             | Open gap                                        |
+| Input                          | USB Type-C, **DC 5 V**                          | vendor spec                                     |
+| OVP                            | **5.95 V**                                      | schematic annotation on `U2`                    |
+| NTC                            | `100K-RNTC` at `J2`                             | schematic                                       |
+| Charge-complete detection      | IP2315 `0xC7` bit 7                             | M5Unified source + M5Stack's measured note      |
 
 So the 0.5 C figure rests on a single schematic annotation, with the resistor that would
 confirm it unread. Treat it as approximate.
@@ -160,23 +160,23 @@ advertise a plain sink, but the **IP2315's own `CC1`/`CC2` sense pins are unpopu
 (`R1`, `R2` marked `NC`). Combined with the 5.95 V OVP upstream, this is a **5 V-only
 input**; the charger's PD capability is deliberately depopulated.
 
-*(Two earlier readings of this circuit disagreed — one saw only the `NC` resistors and
+_(Two earlier readings of this circuit disagreed — one saw only the `NC` resistors and
 concluded there were no CC resistors at all. Both resistor groups exist; they are on
-different parts. Recorded so the question is not re-opened.)*
+different parts. Recorded so the question is not re-opened.)_
 
 Practical consequence: **any USB-C source will supply 5 V and nothing more.** A PD-only
 charger that refuses to provide 5 V without negotiation will not charge this board.
 
 ## 6. Resources consumed
 
-| Resource | Value |
-|---|---|
-| I²C address | `0x75`, **gated**, on the shared bus |
-| Expander pin | `IO11` — the gate. `PWM3`-capable, used here as a digital output |
-| M5PM1 pins | `BAT_ADC_EN_OD`, `BAT_ADC_IN`, `5VIN_ADC_IN`, `5VOUT_ADC_IN`, `CHG_EN_PP` |
-| M5PM1 registers | `0x22`/`0x23` VBAT, `0x24`/`0x25` VIN, `0x26`/`0x27` 5VINOUT, `0x04` `PWR_SRC`, `0x08` `BATT_LVP` |
-| IP2315 registers used by M5Unified | `0x01` bit 0 (charge enable), `0xC7` bit 7 (charge status) |
-| ESP32-S3 GPIO | **none** |
+| Resource                           | Value                                                                                             |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------- |
+| I²C address                        | `0x75`, **gated**, on the shared bus                                                              |
+| Expander pin                       | `IO11` — the gate. `PWM3`-capable, used here as a digital output                                  |
+| M5PM1 pins                         | `BAT_ADC_EN_OD`, `BAT_ADC_IN`, `5VIN_ADC_IN`, `5VOUT_ADC_IN`, `CHG_EN_PP`                         |
+| M5PM1 registers                    | `0x22`/`0x23` VBAT, `0x24`/`0x25` VIN, `0x26`/`0x27` 5VINOUT, `0x04` `PWR_SRC`, `0x08` `BATT_LVP` |
+| IP2315 registers used by M5Unified | `0x01` bit 0 (charge enable), `0xC7` bit 7 (charge status)                                        |
+| ESP32-S3 GPIO                      | **none**                                                                                          |
 
 ## 7. Minimal procedure (`inferred`)
 
@@ -208,37 +208,37 @@ library's `M5IOE1_PIN_*` enum. See [`io-expander.md`](io-expander.md) before mix
 
 ## 8. Silicon / board / framework / observed limits
 
-| Class | Limit |
-|---|---|
-| **Silicon (IP2315)** | I²C pins double as LED driver pins and must be `VBAT`-referenced; a missing NACK on a final read byte can wedge the bus |
-| **Board** | The charger is **gated off the bus** and only reachable through M5IOE1 `IO11` |
-| **Board** | **No USB-PD** — CC sense pins depopulated (§5); 5.95 V OVP |
-| **Board** | No fuel gauge. Voltage-only state of charge |
-| **Framework (M5Unified)** | 64-attempt scan loop before giving up on the charger; `isCharging()` short-circuits when there is no external supply |
-| **Observed (M5Stack)** | `0xC7` = `0x82` charging / `0x45` complete / `0x00` disabled |
-| **Unknown** | Charge current (0.5 C `inferred`), `ICHGSET` resistor, actual runtime on any workload |
+| Class                     | Limit                                                                                                                   |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Silicon (IP2315)**      | I²C pins double as LED driver pins and must be `VBAT`-referenced; a missing NACK on a final read byte can wedge the bus |
+| **Board**                 | The charger is **gated off the bus** and only reachable through M5IOE1 `IO11`                                           |
+| **Board**                 | **No USB-PD** — CC sense pins depopulated (§5); 5.95 V OVP                                                              |
+| **Board**                 | No fuel gauge. Voltage-only state of charge                                                                             |
+| **Framework (M5Unified)** | 64-attempt scan loop before giving up on the charger; `isCharging()` short-circuits when there is no external supply    |
+| **Observed (M5Stack)**    | `0xC7` = `0x82` charging / `0x45` complete / `0x00` disabled                                                            |
+| **Unknown**               | Charge current (0.5 C `inferred`), `ICHGSET` resistor, actual runtime on any workload                                   |
 
 ## 9. Conflicts and simultaneous use
 
-| Combination | Verdict | Mechanism |
-|---|---|---|
-| Charger + six other I²C devices | ⚠ **the documented hazard on this board** | Leave the gate open and bus stability degrades. Open it, transact, close it |
-| Charger access + [NFC](nfc.md) polling | ⚠ | Both are on the one bus, and NFC polling is chatty. Do not gate the charger on inside an NFC scan window |
-| Charger + [sleep](power-and-sleep.md) | ✅ | Charging proceeds independently of the M5PM1 power state |
-| Charging + [display](epaper-display.md) + [Wi-Fi](wifi-and-bluetooth.md) | ⚠ unmeasured | No current budget exists for any combination |
-| Charger + very low battery | ⚠ **the specific documented failure** | The IP2315 may fail to enter I²C mode and disturb the other six devices |
-| Charger + USB-PD-only supply | ❌ | §5 |
+| Combination                                                              | Verdict                                    | Mechanism                                                                                                |
+| ------------------------------------------------------------------------ | ------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Charger + six other I²C devices                                          | ⚠ **the documented hazard on this board** | Leave the gate open and bus stability degrades. Open it, transact, close it                              |
+| Charger access + [NFC](nfc.md) polling                                   | ⚠                                         | Both are on the one bus, and NFC polling is chatty. Do not gate the charger on inside an NFC scan window |
+| Charger + [sleep](power-and-sleep.md)                                    | ✅                                         | Charging proceeds independently of the M5PM1 power state                                                 |
+| Charging + [display](epaper-display.md) + [Wi-Fi](wifi-and-bluetooth.md) | ⚠ unmeasured                              | No current budget exists for any combination                                                             |
+| Charger + very low battery                                               | ⚠ **the specific documented failure**     | The IP2315 may fail to enter I²C mode and disturb the other six devices                                  |
+| Charger + USB-PD-only supply                                             | ❌                                         | §5                                                                                                       |
 
 ## 10. Debugging
 
-| Symptom | Cause |
-|---|---|
-| `0x75` absent from an I²C scan | **Correct behaviour** (§2). Assert `IO11` first |
-| Other I²C devices become unreliable | The gate was left open. Close it |
-| Bus wedged entirely | **Short press of the power button** — M5Stack's documented recovery |
+| Symptom                                         | Cause                                                                   |
+| ----------------------------------------------- | ----------------------------------------------------------------------- |
+| `0x75` absent from an I²C scan                  | **Correct behaviour** (§2). Assert `IO11` first                         |
+| Other I²C devices become unreliable             | The gate was left open. Close it                                        |
+| Bus wedged entirely                             | **Short press of the power button** — M5Stack's documented recovery     |
 | `isCharging()` always false with USB plugged in | The M5PM1 `PWR_SRC` short-circuit fires first; check `getPowerSource()` |
-| Board will not charge from a particular charger | PD-only source; there is no PD here (§5) |
-| Battery percentage jumps under load | Voltage-only estimation with no coulomb counting |
+| Board will not charge from a particular charger | PD-only source; there is no PD here (§5)                                |
+| Battery percentage jumps under load             | Voltage-only estimation with no coulomb counting                        |
 
 ## 11. Unresolved questions
 
@@ -248,13 +248,13 @@ library's `M5IOE1_PIN_*` enum. See [`io-expander.md`](io-expander.md) before mix
 
 ## Applicability
 
-| Field | Value |
-|---|---|
-| Hardware revision | **V0.6.2**; battery and charger identical on C153 and C153-LITE (**both are 1150 mAh** — the Lite does not get a smaller cell) |
-| Framework range | M5Unified 0.2.21 · M5PM1 1.0.7 · M5IOE1 1.0.9 |
-| Evidence | Gating hazard: **vendor-documented**, `reported-working`. M5Unified behaviour and register numbers: **read from source**. Charge current: **`inferred`**. Sketch: **`inferred`** |
-| Confidence | High on the bus-gate mechanism; **low on every electrical figure** |
-| Last verified | **2026-09-01** |
+| Field             | Value                                                                                                                                                                            |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hardware revision | **V0.6.2**; battery and charger identical on C153 and C153-LITE (**both are 1150 mAh** — the Lite does not get a smaller cell)                                                   |
+| Framework range   | M5Unified 0.2.21 · M5PM1 1.0.7 · M5IOE1 1.0.9                                                                                                                                    |
+| Evidence          | Gating hazard: **vendor-documented**, `reported-working`. M5Unified behaviour and register numbers: **read from source**. Charge current: **`inferred`**. Sketch: **`inferred`** |
+| Confidence        | High on the bus-gate mechanism; **low on every electrical figure**                                                                                                               |
+| Last verified     | **2026-09-01**                                                                                                                                                                   |
 
 ## Related
 

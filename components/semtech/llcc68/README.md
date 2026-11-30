@@ -1,13 +1,12 @@
 # Semtech LLCC68 — "LoRa Smart Home", the cost-reduced SX1262 that cannot do SF12
 
 > **Lineage:** [`guides/hardware/lora-radio-generations.md`](../../../guides/hardware/lora-radio-generations.md).
-> **Domain:** [`guides/lora`](../../../guides/lora/README.md). **Full sibling record:**
-> [`sx1262`](../sx1262/README.md) — read that for the register model, `BUSY` handshake, DIO2/DIO3
+> **Domain:** [`guides/lora`](../../../guides/lora/README.md). **Full sibling record:** > [`sx1262`](../sx1262/README.md) — read that for the register model, `BUSY` handshake, DIO2/DIO3
 > behaviour and the four mandatory errata workarounds. **All of it applies here unchanged.**
 
 - **Category:** sub-GHz **LoRa / (G)FSK** transceiver, SPI command interface, **+22 dBm**
-- **Generation:** **2** — an SX1262 sibling. ⚠ Not named in `DS.LR20xx` §23.8, which lists one or two representatives per generation; assigning it to Gen 2 is **[INF]**, from *"Pin-to-pin compatible to SX1262"* **[PP]**
-- **Package:** *"QFN (same as SX1262)"* — i.e. QFN24, 4 × 4 mm **[PP]**
+- **Generation:** **2** — an SX1262 sibling. ⚠ Not named in `DS.LR20xx` §23.8, which lists one or two representatives per generation; assigning it to Gen 2 is **[INF]**, from _"Pin-to-pin compatible to SX1262"_ **[PP]**
+- **Package:** _"QFN (same as SX1262)"_ — i.e. QFN24, 4 × 4 mm **[PP]**
 - **Research depth:** ⚠ **light record.** The LLCC68 datasheet is behind Semtech's Salesforce gate and **was not obtained**. Content here is Semtech's product page, RadioLib source, and the SX1262 record.
 - **Retrieved:** 2026-09-04
 
@@ -20,19 +19,19 @@ interchangeable.** They share a pinout, a package, a command set, a register map
 class. What differs is the LoRa configuration space, and it differs in the direction that matters
 most for range.
 
-| | **SX1262** | **LLCC68** |
-|---|---|---|
-| Max link budget **[PP]** | **170 dB** | **151 dB** |
-| Best sensitivity **[PP]** | **−148 dBm** | **−129 dBm** |
-| **Max SF at BW 125 kHz** | **SF12** | ⚠ **SF9** |
-| **Max SF at BW 250 kHz** | SF12 | ⚠ **SF10** |
-| **Max SF at BW 500 kHz** | SF12 | ⚠ **SF11** |
-| **Bandwidths below 100 kHz** | ✅ down to 7.81 kHz | ❌ **none** |
-| LoRa bit-rate range **[PP]** | up to 62.5 kbps | **1.76 – 62.5 kbps** |
-| Max Tx | +22 dBm | +22 dBm |
-| RX current | 4.6 mA | 4.6 mA |
-| FSK | to 300 kbps | to 300 kbps |
-| Pinout | — | **pin-to-pin compatible** |
+|                              | **SX1262**          | **LLCC68**                |
+| ---------------------------- | ------------------- | ------------------------- |
+| Max link budget **[PP]**     | **170 dB**          | **151 dB**                |
+| Best sensitivity **[PP]**    | **−148 dBm**        | **−129 dBm**              |
+| **Max SF at BW 125 kHz**     | **SF12**            | ⚠ **SF9**                |
+| **Max SF at BW 250 kHz**     | SF12                | ⚠ **SF10**               |
+| **Max SF at BW 500 kHz**     | SF12                | ⚠ **SF11**               |
+| **Bandwidths below 100 kHz** | ✅ down to 7.81 kHz | ❌ **none**               |
+| LoRa bit-rate range **[PP]** | up to 62.5 kbps     | **1.76 – 62.5 kbps**      |
+| Max Tx                       | +22 dBm             | +22 dBm                   |
+| RX current                   | 4.6 mA              | 4.6 mA                    |
+| FSK                          | to 300 kbps         | to 300 kbps               |
+| Pinout                       | —                   | **pin-to-pin compatible** |
 
 **19 dB of link budget.** That is roughly the difference between a 2 km link and a 200 m one, and it
 is invisible from the schematic, the footprint and the module photo.
@@ -74,7 +73,7 @@ Two things to take from that beyond the numbers:
    20.8, 31.25, 41.7, 62.5 kHz — are **all unavailable**. Semtech's marketing line only mentions the
    SF ceiling; the bandwidth floor is at least as consequential, and is the reason a "just use a
    lower bandwidth instead" workaround does not exist.
-2. ⚠ **The SF check reads the *current* bandwidth.** Set SF before BW and you can get a spurious
+2. ⚠ **The SF check reads the _current_ bandwidth.** Set SF before BW and you can get a spurious
    rejection, or pass a check against the wrong limit. **Always set bandwidth first.**
 
 ### 1.3 What it means in practice
@@ -119,14 +118,14 @@ SX1262 with a smaller configuration space.
 
 ## 3. Software support
 
-| Stack | Status |
-|---|---|
-| **RadioLib** | ✅ `src/modules/LLCC68`, **deriving from `SX1262`** and overriding exactly two methods (§1.2). MIT **[RL]** |
+| Stack                       | Status                                                                                                                                                   |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **RadioLib**                | ✅ `src/modules/LLCC68`, **deriving from `SX1262`** and overriding exactly two methods (§1.2). MIT **[RL]**                                              |
 | **Semtech `llcc68_driver`** | ✅ standalone repository, **BSD-3-Clause-Clear**, last push **2025-10-15** — same day as `sx126x_driver`, so the two are maintained in lockstep **[GH]** |
-| **`one_channel_hub`** | Semtech's ESP-IDF one-channel hub explicitly *"with support of sx1261, sx1262, sx1268 and llcc68 Semtech radio chips"* **[GH]** |
-| **Meshtastic** | ✅ `LLCC68_RADIO` in `LoRaRadioType`, present in **v2.7.26 stable** **[MT]** |
-| **USP** | "buildable" on SX126x shields; the LLCC68 is not separately called out **[GH]** |
-| Linux kernel | ❌ none |
+| **`one_channel_hub`**       | Semtech's ESP-IDF one-channel hub explicitly _"with support of sx1261, sx1262, sx1268 and llcc68 Semtech radio chips"_ **[GH]**                          |
+| **Meshtastic**              | ✅ `LLCC68_RADIO` in `LoRaRadioType`, present in **v2.7.26 stable** **[MT]**                                                                             |
+| **USP**                     | "buildable" on SX126x shields; the LLCC68 is not separately called out **[GH]**                                                                          |
+| Linux kernel                | ❌ none                                                                                                                                                  |
 
 ⚠ **The LLCC68 has a standalone Semtech driver while the Gen-4 LR20xx does not**
 ([LR2021 G11](../lr2021/README.md)). Worth knowing when you are weighing ecosystem maturity.
@@ -135,16 +134,16 @@ SX1262 with a smaller configuration space.
 
 ## 4. Caveats and gaps
 
-| # | Issue |
-|---|---|
+| #      | Issue                                                                                                                                                                                                                            |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **L1** | ⚠ **The datasheet was not obtained.** Salesforce-gated ([vendor guide §4](../../../vendors/semtech/README.md)). Every figure here is from the product page or RadioLib source. **No datasheet section is cited in this record** |
-| **L2** | ⚠ **The SF/BW restriction is the whole point of the part** (§1) and is invisible from the footprint |
-| **L3** | ⚠ **Bandwidths below 100 kHz are unavailable** — a restriction Semtech's marketing line does not mention (§1.2) |
-| **L4** | ⚠ **Set bandwidth before spreading factor** — the SF check reads the current BW (§1.2) |
-| **L5** | **Pin-to-pin compatibility makes silent substitution easy.** A vendor can change die between runs without changing the PCB |
-| **L6** | **Generation assignment is `inferred`**, not stated by Semtech (§0) |
-| **L7** | **Nothing measured**; no LLCC68 hardware in this knowledge base |
-| **L8** | **Introduction date not established.** `unresolved` |
+| **L2** | ⚠ **The SF/BW restriction is the whole point of the part** (§1) and is invisible from the footprint                                                                                                                             |
+| **L3** | ⚠ **Bandwidths below 100 kHz are unavailable** — a restriction Semtech's marketing line does not mention (§1.2)                                                                                                                 |
+| **L4** | ⚠ **Set bandwidth before spreading factor** — the SF check reads the current BW (§1.2)                                                                                                                                          |
+| **L5** | **Pin-to-pin compatibility makes silent substitution easy.** A vendor can change die between runs without changing the PCB                                                                                                       |
+| **L6** | **Generation assignment is `inferred`**, not stated by Semtech (§0)                                                                                                                                                              |
+| **L7** | **Nothing measured**; no LLCC68 hardware in this knowledge base                                                                                                                                                                  |
+| **L8** | **Introduction date not established.** `unresolved`                                                                                                                                                                              |
 
 ---
 
@@ -170,7 +169,7 @@ gap; `artifacts/` does not exist for this component.
 ## 7. Related components
 
 - [**Semtech SX1262**](../sx1262/README.md) — **the record to read.** Everything except §1 applies
-- [**Semtech SX1268**](../sx1268/README.md) — the other SX1262 sibling; a *band* restriction rather than an SF/BW one
+- [**Semtech SX1268**](../sx1268/README.md) — the other SX1262 sibling; a _band_ restriction rather than an SF/BW one
 - [**Semtech LR2021**](../lr2021/README.md) — **Gen 4** · [**LR1121**](../lr1121/README.md) — **Gen 3** · [**SX1276**](../sx1276/README.md) — **Gen 1**
 - [`guides/hardware/lora-radio-generations.md`](../../../guides/hardware/lora-radio-generations.md) · [`guides/lora` §4](../../../guides/lora/README.md) — the existing SX1261/62/68 comparison · [`vendors/semtech/README.md`](../../../vendors/semtech/README.md) · [Components index](../../README.md)
 
@@ -178,10 +177,10 @@ gap; `artifacts/` does not exist for this component.
 
 ## 8. Sources
 
-| ID | Title | Publisher | Class | Medium | URL | Retrieved | Establishes |
-|---|---|---|---|---|---|---|---|
-| C-1 | LoRa Connect for Smart Home (LLCC68) product page | Semtech | primary | vendor page | `www.semtech.com/products/wireless-rf/lora-connect/llcc68` | 2026-09-04 | §1, §1.1 — including *"Pin-to-pin compatible to SX1262"* and the SF/BW sentence |
-| C-2 | RadioLib `src/modules/LLCC68/LLCC68.cpp`, `LLCC68.h` | jgromes | community | source | `github.com/jgromes/RadioLib` | 2026-09-04 | §1.2 — the restriction as executable code; §1.4 |
-| C-3 | `LoRa-Net/llcc68_driver`, `one_channel_hub` | Semtech | primary | source | `github.com/LoRa-Net` | 2026-09-04 | §3; BSD-3-Clause-Clear, last push 2025-10-15 |
-| C-4 | Meshtastic `src/detect/LoRaRadioType.h` @ `v2.7.26.54e0d8d` | Meshtastic | community | source | `github.com/meshtastic/firmware` | 2026-09-04 | §3 |
-| C-5 | SX1262 component record | this repository | derived | record | [`components/semtech/sx1262/README.md`](../sx1262/README.md) | 2026-09-04 | §2 |
+| ID  | Title                                                       | Publisher       | Class     | Medium      | URL                                                          | Retrieved  | Establishes                                                                     |
+| --- | ----------------------------------------------------------- | --------------- | --------- | ----------- | ------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------- |
+| C-1 | LoRa Connect for Smart Home (LLCC68) product page           | Semtech         | primary   | vendor page | `www.semtech.com/products/wireless-rf/lora-connect/llcc68`   | 2026-09-04 | §1, §1.1 — including _"Pin-to-pin compatible to SX1262"_ and the SF/BW sentence |
+| C-2 | RadioLib `src/modules/LLCC68/LLCC68.cpp`, `LLCC68.h`        | jgromes         | community | source      | `github.com/jgromes/RadioLib`                                | 2026-09-04 | §1.2 — the restriction as executable code; §1.4                                 |
+| C-3 | `LoRa-Net/llcc68_driver`, `one_channel_hub`                 | Semtech         | primary   | source      | `github.com/LoRa-Net`                                        | 2026-09-04 | §3; BSD-3-Clause-Clear, last push 2025-10-15                                    |
+| C-4 | Meshtastic `src/detect/LoRaRadioType.h` @ `v2.7.26.54e0d8d` | Meshtastic      | community | source      | `github.com/meshtastic/firmware`                             | 2026-09-04 | §3                                                                              |
+| C-5 | SX1262 component record                                     | this repository | derived   | record      | [`components/semtech/sx1262/README.md`](../sx1262/README.md) | 2026-09-04 | §2                                                                              |

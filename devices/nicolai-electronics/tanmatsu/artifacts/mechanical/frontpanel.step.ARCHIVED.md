@@ -7,23 +7,23 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/nicolai-electronics/tanmatsu/artifacts/mechanical/frontpanel.step` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/nicolai-electronics/tanmatsu/artifacts/mechanical/frontpanel.step` |
-| Type | file |
-| Size | 11,383,533 B (10.86 MiB) |
-| SHA-256 | `10e29eb3f83d7bc9001fa8f9e172c568f588ae09e1c0b39e9d96a23a1ea23ae6` |
-| Last modified (mtime) | 2026-08-26 15:01:51Z |
-| Upstream repository | Nicolai-Electronics/tanmatsu-mechanical |
-| Commit | `c623cd548c9cafb95773624fe775001984449a89` |
-| Tag / release | `release-5-3-gc623cd5` |
-| Author / committer | Renze Nicolai <renze@rnplus.nl> |
-| Commit date | 2026-07-03T21:42:07+02:00 |
-| Retrieved | 2026-08-26 |
-| License | CERN-OHL-P |
-| Path within upstream repo | `frontpanel.step` |
-| Difficulty to re-obtain | easy - public GitHub repository |
+| Field                     | Value                                                                                                            |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Original repo path        | `devices/nicolai-electronics/tanmatsu/artifacts/mechanical/frontpanel.step`                                      |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/nicolai-electronics/tanmatsu/artifacts/mechanical/frontpanel.step` |
+| Type                      | file                                                                                                             |
+| Size                      | 11,383,533 B (10.86 MiB)                                                                                         |
+| SHA-256                   | `10e29eb3f83d7bc9001fa8f9e172c568f588ae09e1c0b39e9d96a23a1ea23ae6`                                               |
+| Last modified (mtime)     | 2026-08-26 15:01:51Z                                                                                             |
+| Upstream repository       | Nicolai-Electronics/tanmatsu-mechanical                                                                          |
+| Commit                    | `c623cd548c9cafb95773624fe775001984449a89`                                                                       |
+| Tag / release             | `release-5-3-gc623cd5`                                                                                           |
+| Author / committer        | Renze Nicolai <renze@rnplus.nl>                                                                                  |
+| Commit date               | 2026-07-03T21:42:07+02:00                                                                                        |
+| Retrieved                 | 2026-08-26                                                                                                       |
+| License                   | CERN-OHL-P                                                                                                       |
+| Path within upstream repo | `frontpanel.step`                                                                                                |
+| Difficulty to re-obtain   | easy - public GitHub repository                                                                                  |
 
 ## How to get it back
 
@@ -63,4 +63,3 @@ echo "10e29eb3f83d7bc9001fa8f9e172c568f588ae09e1c0b39e9d96a23a1ea23ae6  frontpan
 If every URL above is dead, try the Wayback Machine:
 
     https://web.archive.org/web/2/https://raw.githubusercontent.com/Nicolai-Electronics/tanmatsu-mechanical/c623cd548c9cafb95773624fe775001984449a89/frontpanel.step
-

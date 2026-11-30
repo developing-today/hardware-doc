@@ -132,8 +132,16 @@
       "repo_state": "untracked",
       "mirror_of": "X-Powers primary — no accessible primary URL found in this pass",
       "failed_attempts": [
-        {"url": "https://files.waveshare.com/wiki/common/AXP2101.pdf", "result": "HTTP 404, body is XML", "retained": false},
-        {"url": "https://github.com/lewisxhe/XPowersLib/raw/master/datasheet/AXP2101_Datasheet_V1.0_en.pdf", "result": "HTTP 404, body is 267330 bytes of HTML", "retained": false}
+        {
+          "url": "https://files.waveshare.com/wiki/common/AXP2101.pdf",
+          "result": "HTTP 404, body is XML",
+          "retained": false
+        },
+        {
+          "url": "https://github.com/lewisxhe/XPowersLib/raw/master/datasheet/AXP2101_Datasheet_V1.0_en.pdf",
+          "result": "HTTP 404, body is 267330 bytes of HTML",
+          "retained": false
+        }
       ],
       "reacquisition": "automatic"
     },
@@ -281,8 +289,20 @@
       "disposition": "reference-only",
       "repo_state": "not-downloaded",
       "vendored_dependencies": [
-        {"name": "XPowersLib", "upstream": "https://github.com/lewisxhe/XPowersLib", "path": "ESP-IDF/08_ESP32-S3_e-Paper-3.97/components/axpPower/src", "version": "unknown", "modification_status": "unknown — not diffed against upstream this pass"},
-        {"name": "SensorLib", "upstream": "https://github.com/lewisxhe/SensorLib", "path": "Arduino/libraries/SensorLib", "version": "unknown", "modification_status": "unknown — not diffed against upstream this pass"}
+        {
+          "name": "XPowersLib",
+          "upstream": "https://github.com/lewisxhe/XPowersLib",
+          "path": "ESP-IDF/08_ESP32-S3_e-Paper-3.97/components/axpPower/src",
+          "version": "unknown",
+          "modification_status": "unknown — not diffed against upstream this pass"
+        },
+        {
+          "name": "SensorLib",
+          "upstream": "https://github.com/lewisxhe/SensorLib",
+          "path": "Arduino/libraries/SensorLib",
+          "version": "unknown",
+          "modification_status": "unknown — not diffed against upstream this pass"
+        }
       ],
       "reacquisition": "automatic"
     }

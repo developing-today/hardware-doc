@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/cap-lora-1262/artifacts/certification/2AN3WM5CAPLORA1262-user-manual.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/m5stack/cap-lora-1262/artifacts/certification/2AN3WM5CAPLORA1262-user-manual.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 765,439 B (0.73 MiB) |
-| SHA-256 | `fb81cff4fb9a5d09f23128457c153b0b1723e0d2749978e3218b9e415b534de9` |
-| FCC ID | **`2AN3WM5CAPLORA1262`** |
-| Exhibit type | **Users Manual** |
-| Exhibit title, as filed | User Manual |
-| FCC document id | 9086484 |
-| Upstream publication date | 2026-02-12 |
-| Grant date | 2026-02-12 |
-| Equipment class | M5Cap LoRa-1262, 903-914.9 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Shenzhen Accurate Technology Co., Ltd. |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/cap-lora-1262/artifacts/certification/2AN3WM5CAPLORA1262-user-manual.pdf`                                                                               |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/m5stack/cap-lora-1262/artifacts/certification/2AN3WM5CAPLORA1262-user-manual.pdf`                                          |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 765,439 B (0.73 MiB)                                                                                                                                                     |
+| SHA-256                   | `fb81cff4fb9a5d09f23128457c153b0b1723e0d2749978e3218b9e415b534de9`                                                                                                       |
+| FCC ID                    | **`2AN3WM5CAPLORA1262`**                                                                                                                                                 |
+| Exhibit type              | **Users Manual**                                                                                                                                                         |
+| Exhibit title, as filed   | User Manual                                                                                                                                                              |
+| FCC document id           | 9086484                                                                                                                                                                  |
+| Upstream publication date | 2026-02-12                                                                                                                                                               |
+| Grant date                | 2026-02-12                                                                                                                                                               |
+| Equipment class           | M5Cap LoRa-1262, 903-914.9 MHz                                                                                                                                           |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Shenzhen Accurate Technology Co., Ltd.                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

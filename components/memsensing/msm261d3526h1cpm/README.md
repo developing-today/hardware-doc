@@ -3,7 +3,7 @@
 - **Category:** MEMS **PDM digital microphone**, bottom-port, omnidirectional
 - **Manufacturer:** MEMSensing Microsystems (Suzhou) Co., Ltd. — 敏芯微电子
 - **Retrieved:** 2026-08-24
-- **Evidence:** **primary** — reference designator `MIC1`, value `MSM261D3526H1CPM`, in the EAGLE BOM of the *XIAO ESP32S3 Sense expansion board v1.0* schematic. Library part `MIC-MSM261D3526H1CPM`.
+- **Evidence:** **primary** — reference designator `MIC1`, value `MSM261D3526H1CPM`, in the EAGLE BOM of the _XIAO ESP32S3 Sense expansion board v1.0_ schematic. Library part `MIC-MSM261D3526H1CPM`.
 
 > **This part number was widely repeated online but unconfirmed until this research pass.** It is now established from Seeed's own schematic.
 
@@ -15,13 +15,13 @@ Sibling already documented here: [MSM261D4030H1CPM](../msm261d4030h1cpm/README.m
 
 ## Pinout as wired
 
-| Pin | Signal | Connection on the Sense daughterboard |
-|---|---|---|
-| `VDD` | supply | **`VCC_3V3`** — the XIAO's 3.3 V rail directly (no local LDO) |
-| `CLK` | PDM clock in | via solder jumper **JP1** → `IO42/PDM_CLK` → B2B pad 27 |
-| `DATA` | PDM data out | via solder jumper **JP2** → `IO41/PDM_DATA` → B2B pad 26 |
-| **`L/R`** | channel select | **tied to GND** |
-| `GND` ×2 | ground | GND |
+| Pin       | Signal         | Connection on the Sense daughterboard                         |
+| --------- | -------------- | ------------------------------------------------------------- |
+| `VDD`     | supply         | **`VCC_3V3`** — the XIAO's 3.3 V rail directly (no local LDO) |
+| `CLK`     | PDM clock in   | via solder jumper **JP1** → `IO42/PDM_CLK` → B2B pad 27       |
+| `DATA`    | PDM data out   | via solder jumper **JP2** → `IO41/PDM_DATA` → B2B pad 26      |
+| **`L/R`** | channel select | **tied to GND**                                               |
+| `GND` ×2  | ground         | GND                                                           |
 
 **`L/R` tied to GND selects the LEFT channel.** This is the hardware reason the device is mono, and why PDM configurations requesting the right channel return silence — the microphone only drives its data line during one half of the clock period.
 
@@ -29,13 +29,13 @@ Sibling already documented here: [MSM261D4030H1CPM](../msm261d4030h1cpm/README.m
 
 Typical for the MSM261D-series PDM part. ⚠ **No MEMSensing datasheet was obtained in this pass** — the table below is indicative, not established.
 
-| Parameter | Typical |
-|---|---|
-| Interface | PDM, 1-bit, single data line |
-| Supply | 1.6–3.6 V (here: 3.3 V) |
-| Clock | ~1–3.25 MHz |
-| Directionality | Omnidirectional |
-| Port | Bottom |
+| Parameter      | Typical                      |
+| -------------- | ---------------------------- |
+| Interface      | PDM, 1-bit, single data line |
+| Supply         | 1.6–3.6 V (here: 3.3 V)      |
+| Clock          | ~1–3.25 MHz                  |
+| Directionality | Omnidirectional              |
+| Port           | Bottom                       |
 
 **Sensitivity, SNR, AOP and frequency response are NOT established here.** Obtain the MEMSensing datasheet before making any acoustic-performance claim.
 
@@ -58,5 +58,6 @@ Driven by the ESP32-S3's I²S peripheral in **PDM RX mode**, available on **`I2S
 Usage guide: [`features/microphone.md`](../../../devices/seeed-studio/xiao-esp32s3-sense/features/microphone.md) · Board detail: [`sense-daughterboard.md`](../../../devices/seeed-studio/xiao-esp32s3-sense/sense-daughterboard.md)
 
 ## Related
+
 - [MSM261D4030H1CPM](../msm261d4030h1cpm/README.md) — larger-package sibling
 - [ESP32-S3R8](../../espressif/esp32-s3r8/README.md) · [DF40C-30DP-0.4V](../../hirose/df40c-30dp-0.4v/README.md)

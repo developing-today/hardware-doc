@@ -8,6 +8,7 @@ Clean-clone reproduction, in execution order. All entries verified **2026-09-07*
 gh auth login          # api.github.com limits per identity: 60/h anonymous, 5000/h with a token
 python3 --version      # 3.9+
 ```
+
 `curl` is sufficient for everything; `gh` is only needed for the API enumeration steps.
 
 ## 1. Tracked artifacts — already in the repository
@@ -41,11 +42,11 @@ EOF
 
 Filed under their components, not here, per repository policy:
 
-| Artifact | Destination |
-|---|---|
+| Artifact                | Destination                                                                                    |
+| ----------------------- | ---------------------------------------------------------------------------------------------- |
 | `ST7789V_SPEC_V1.4.pdf` | [`components/sitronix/st7789v/artifacts/`](../../../../components/sitronix/st7789v/artifacts/) |
-| CST816S register guide | [`components/hynitron/cst816d/artifacts/`](../../../../components/hynitron/cst816d/artifacts/) |
-| CST328 datasheet V2.2 | [`components/hynitron/cst328/artifacts/`](../../../../components/hynitron/cst328/artifacts/) |
+| CST816S register guide  | [`components/hynitron/cst816d/artifacts/`](../../../../components/hynitron/cst816d/artifacts/) |
+| CST328 datasheet V2.2   | [`components/hynitron/cst328/artifacts/`](../../../../components/hynitron/cst328/artifacts/)   |
 
 Reacquisition commands are in each component's own record.
 
@@ -76,6 +77,7 @@ or the Software Heritage archive.
 curl -sS -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' \
   'https://lilygo.cc/collections/all/products.json?limit=250&page=1'
 ```
+
 **Reacquisition: automatic, but the data changes daily.** The 2026-09-07 snapshot is in
 scratch; the derived table is in [`../market-and-pricing.md`](../market-and-pricing.md).
 
@@ -93,9 +95,9 @@ exists. Every artifact in this record passed; no HTML was retained under a binar
 
 ## 6. Expected failure modes
 
-| Symptom | Cause | Action |
-|---|---|---|
-| HTTP 403 with `X-RateLimit-Remaining: 0` | GitHub API limit, not bot-blocking | authenticate; do **not** rotate User-Agent |
-| HTTP 404 on `raw.githubusercontent.com` | the commit or path is wrong | LilyGO force-pushes; re-resolve the tip with `gh api repos/…/commits/<branch>` and record the new SHA |
-| `products.json` returns HTML | Shopify bot protection | retry with the browser User-Agent above |
-| Default branch is not `main`/`master` | **normal for LilyGO** — `T-Display-S3-Long` defaults to `T-Display-S3-Long-cst3530`, `T-Display-S3-AMOLED-1.64` to `arduino-esp32-libs_V2.0.14` | always read `.default_branch`; never assume |
+| Symptom                                  | Cause                                                                                                                                           | Action                                                                                                |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| HTTP 403 with `X-RateLimit-Remaining: 0` | GitHub API limit, not bot-blocking                                                                                                              | authenticate; do **not** rotate User-Agent                                                            |
+| HTTP 404 on `raw.githubusercontent.com`  | the commit or path is wrong                                                                                                                     | LilyGO force-pushes; re-resolve the tip with `gh api repos/…/commits/<branch>` and record the new SHA |
+| `products.json` returns HTML             | Shopify bot protection                                                                                                                          | retry with the browser User-Agent above                                                               |
+| Default branch is not `main`/`master`    | **normal for LilyGO** — `T-Display-S3-Long` defaults to `T-Display-S3-Long-cst3530`, `T-Display-S3-AMOLED-1.64` to `arduino-esp32-libs_V2.0.14` | always read `.default_branch`; never assume                                                           |

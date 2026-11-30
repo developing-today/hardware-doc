@@ -10,17 +10,17 @@ This guide covers how to extract that connectivity for the three cases encounter
 
 ## 1. Decide which file to parse
 
-| Have | Parse | Difficulty | Gives you |
-|---|---|---|---|
-| `.kicad_pcb` | **This one, first** | Easy | **Resolved net names per pad** — ground truth |
-| `.kicad_sch` | Second | Hard (geometric) | Component-level detail the PCB flattens |
-| EAGLE `.sch` | This one | Easy (XML) | Explicit `<nets>` section — connectivity is *stated* |
-| EAGLE `.brd` | Optional | Easy (XML) | Placement, side, board outline |
-| PDF only | Try text extraction | Varies | Often nothing — see §5 |
+| Have         | Parse               | Difficulty       | Gives you                                            |
+| ------------ | ------------------- | ---------------- | ---------------------------------------------------- |
+| `.kicad_pcb` | **This one, first** | Easy             | **Resolved net names per pad** — ground truth        |
+| `.kicad_sch` | Second              | Hard (geometric) | Component-level detail the PCB flattens              |
+| EAGLE `.sch` | This one            | Easy (XML)       | Explicit `<nets>` section — connectivity is _stated_ |
+| EAGLE `.brd` | Optional            | Easy (XML)       | Placement, side, board outline                       |
+| PDF only     | Try text extraction | Varies           | Often nothing — see §5                               |
 
 **The single most useful rule: for KiCad, parse the `.kicad_pcb`, not the `.kicad_sch`.**
 
-KiCad schematics store **no netlist**. Connectivity is *implied* by wire geometry — two things are connected because their coordinates coincide. Reconstructing that requires resolving symbol pin positions, applying each instance's rotation and mirror transform, snapping to a grid, and running union-find over the wire segments. It works, but it is error-prone.
+KiCad schematics store **no netlist**. Connectivity is _implied_ by wire geometry — two things are connected because their coordinates coincide. Reconstructing that requires resolving symbol pin positions, applying each instance's rotation and mirror transform, snapping to a grid, and running union-find over the wire segments. It works, but it is error-prone.
 
 The **PCB file stores resolved net names on every pad**. That is what the copper actually does. One regex pass gets you the answer.
 
@@ -118,11 +118,11 @@ Conversely, **KiCad PDF exports usually do have a text layer**, and dumping it i
 
 A netlist you reconstructed is a hypothesis until something independent agrees with it. The cheapest corroboration is the **vendor's board-support code**:
 
-| Source | Gives |
-|---|---|
-| `arduino-esp32/variants/<BOARD>/pins_arduino.h` | Pin aliases, `LED_BUILTIN`, USB VID/PID, bus defaults |
-| `camera_pins.h`, board headers | Peripheral pin maps |
-| ESP-IDF board components, Zephyr devicetree, `platformio` board JSON | Same, other ecosystems |
+| Source                                                               | Gives                                                 |
+| -------------------------------------------------------------------- | ----------------------------------------------------- |
+| `arduino-esp32/variants/<BOARD>/pins_arduino.h`                      | Pin aliases, `LED_BUILTIN`, USB VID/PID, bus defaults |
+| `camera_pins.h`, board headers                                       | Peripheral pin maps                                   |
+| ESP-IDF board components, Zephyr devicetree, `platformio` board JSON | Same, other ecosystems                                |
 
 Three independent chains agreeing (PCB netlist, schematic, vendor header) is strong. Where they disagree, **record the disagreement** rather than silently picking one — the mismatch is usually itself the finding.
 
@@ -134,9 +134,9 @@ Patterns worth looking for once you have a netlist:
 
 - **No-connect pins on the main SoC** — reveals which GPIOs are consumed internally (in-package PSRAM, flash) and must never be used.
 - **Shared nets** — two "different" functions on one pin. This is the classic source of silent data corruption, and vendors document the two functions on separate pages without ever connecting them.
-- **DNP / 0 Ω strap pairs** — a fitted 0 Ω beside an unpopulated position is a *designed-in alternative configuration*. Moving one resistor can change a chip-select, a supply source, or a pull-up rail. Vendors rarely document these, and they frequently explain apparent contradictions in vendor pin tables.
+- **DNP / 0 Ω strap pairs** — a fitted 0 Ω beside an unpopulated position is a _designed-in alternative configuration_. Moving one resistor can change a chip-select, a supply source, or a pull-up rail. Vendors rarely document these, and they frequently explain apparent contradictions in vendor pin tables.
 - **Solder jumpers** — user-serviceable disconnects for peripherals.
-- **Pull-up/pull-down strapping on connector pins** — a peripheral signal tied off rather than routed tells you a capability is *disabled by design*, not absent from the part.
+- **Pull-up/pull-down strapping on connector pins** — a peripheral signal tied off rather than routed tells you a capability is _disabled by design_, not absent from the part.
 - **Designer annotations** in the schematic text layer — component-value formulas that let you compute what changing a resistor does.
 
 ---

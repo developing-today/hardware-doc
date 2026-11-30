@@ -11,14 +11,14 @@ the digitiser into the display driver is unusual and is the board's defining cha
 
 ## 1. Identity
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part | **AXS15231** (LilyGO and every driver write it **AXS15231B**) | datasheet title page |
-| Datasheet version | **V0.4**, dated **2022-11-08** | cover page, read directly |
-| Copyright notice | *"The information contained herein is the exclusive property of **AXS Technology Corp.** and shall not be distributed, reproduced, or disclosed in whole or in part without prior written permission of AXS Technology Corp."* | cover page, read directly |
-| Local artifact | [`artifacts/axs15231-datasheet-v0.4-20221108-lilygo-mirror.pdf`](artifacts/axs15231-datasheet-v0.4-20221108-lilygo-mirror.pdf) — 8 808 542 B, SHA-256 `61281aff757afeda3ae6fd75267439b8b841d5019e0190e47380be9eb613cff4` |
-| Mirror source | `Xinyuan-LilyGO/T-Display-S3-Long` → `datasheet/AXS15231_Datasheet_V0.4_20221108.pdf` @ `37a7e83af79a98bb395012200f811777e52b9cfc` |
-| Touch note | [`artifacts/axs15231b-touch-register-note-20240719-lilygo.pdf`](artifacts/axs15231b-touch-register-note-20240719-lilygo.pdf) — 63 044 B, SHA-256 `7e9d8c3fa2302fed51b60bd08c9f3ac65cdee7625db7c98cf15a8f46fcff50ef` |
+| Property          | Value                                                                                                                                                                                                                          | Evidence                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
+| Part              | **AXS15231** (LilyGO and every driver write it **AXS15231B**)                                                                                                                                                                  | datasheet title page      |
+| Datasheet version | **V0.4**, dated **2022-11-08**                                                                                                                                                                                                 | cover page, read directly |
+| Copyright notice  | _"The information contained herein is the exclusive property of **AXS Technology Corp.** and shall not be distributed, reproduced, or disclosed in whole or in part without prior written permission of AXS Technology Corp."_ | cover page, read directly |
+| Local artifact    | [`artifacts/axs15231-datasheet-v0.4-20221108-lilygo-mirror.pdf`](artifacts/axs15231-datasheet-v0.4-20221108-lilygo-mirror.pdf) — 8 808 542 B, SHA-256 `61281aff757afeda3ae6fd75267439b8b841d5019e0190e47380be9eb613cff4`       |
+| Mirror source     | `Xinyuan-LilyGO/T-Display-S3-Long` → `datasheet/AXS15231_Datasheet_V0.4_20221108.pdf` @ `37a7e83af79a98bb395012200f811777e52b9cfc`                                                                                             |
+| Touch note        | [`artifacts/axs15231b-touch-register-note-20240719-lilygo.pdf`](artifacts/axs15231b-touch-register-note-20240719-lilygo.pdf) — 63 044 B, SHA-256 `7e9d8c3fa2302fed51b60bd08c9f3ac65cdee7625db7c98cf15a8f46fcff50ef`            |
 
 > ⚠ **Redistribution.** The cover page carries an explicit no-distribution notice, quoted above.
 > The copy is retained here because it is a **unique, hard-to-obtain document** — AXS Technology
@@ -45,21 +45,21 @@ Three things follow, and all three catch people:
 1. **The I²C address is `0x3B`.**
 2. **You do not read a register — you write a formatted command block and then read a
    response.** This is why generic touch libraries do not work with it.
-3. **A valid touch requires *both* a finger count of 1 *and* event code `0x08`.** Treating
+3. **A valid touch requires _both_ a finger count of 1 _and_ event code `0x08`.** Treating
    either alone as a touch produces spurious events. This is stated once, in a two-page PDF,
    in slightly awkward English, and it is the single most important line about this part.
 
 ## 3. Display interface as used
 
-| Property | Value | Source |
-|---|---|---|
-| Bus | **QSPI** | `pins_config.h` @ `37a7e83` |
-| Clock | 32 MHz, mode 0, `SPI2_HOST` | same |
-| Resolution | 180 × 640 | vendor README |
-| Transfer chunk | `SEND_BUF_SIZE (28800/2)` RGB565 | `pins_config.h` |
-| Driver | `Arduino_GFX` with an AXS15231B init; the repo vendors `Arduino_GFX-1.3.7` | tree listing |
-| `TFT_eSPI` | **cannot drive it** — no QSPI transport | — |
-| ESPHome | **no model exists** for this controller as of 2026-09-07 | `esphome/components/mipi_spi/models/` |
+| Property       | Value                                                                      | Source                                |
+| -------------- | -------------------------------------------------------------------------- | ------------------------------------- |
+| Bus            | **QSPI**                                                                   | `pins_config.h` @ `37a7e83`           |
+| Clock          | 32 MHz, mode 0, `SPI2_HOST`                                                | same                                  |
+| Resolution     | 180 × 640                                                                  | vendor README                         |
+| Transfer chunk | `SEND_BUF_SIZE (28800/2)` RGB565                                           | `pins_config.h`                       |
+| Driver         | `Arduino_GFX` with an AXS15231B init; the repo vendors `Arduino_GFX-1.3.7` | tree listing                          |
+| `TFT_eSPI`     | **cannot drive it** — no QSPI transport                                    | —                                     |
+| ESPHome        | **no model exists** for this controller as of 2026-09-07                   | `esphome/components/mipi_spi/models/` |
 
 ## 4. What was verified, and how
 
@@ -86,6 +86,7 @@ into this record.
 ## 6. Used by
 
 ### LilyGO T-Display-S3 Long
+
 → [`devices/lilygo/t-display-s3-long`](../../../devices/lilygo/t-display-s3-long/README.md)
 
 Sole display driver **and** the original touch controller. QSPI on GPIO 12 (CS), 17 (SCK),

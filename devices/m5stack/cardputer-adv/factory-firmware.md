@@ -6,18 +6,18 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Repository | `github.com/m5stack/M5Cardputer-UserDemo` |
-| **Branch for the ADV** | **`CardputerADV`** — the ADV firmware is a *branch*, not the default |
-| Commit at snapshot | **`b549eac0a3c65bc108186c276b8fac0a214aaa4e`**, 2026-06-08, *"Merge pull request #40 from wdoekes/feat/CardputerADV-improve-boot-ux"* |
-| `main` branch (v1.0/v1.1) | `a34d7ebcd508fb903a2b1123be8c8b54abd55d07`, 2026-07-17 |
-| Licence | **MIT** (repository), ⚠ vendors/pins **RadioLib** which is **LGPL-3.0** upstream |
-| Framework | **ESP-IDF 5.4.2** (from the generated `sdkconfig.defaults` header) |
-| Target | `esp32s3`, 8 MB flash |
-| Stars | ★343 |
+| Field                     | Value                                                                                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Repository                | `github.com/m5stack/M5Cardputer-UserDemo`                                                                                             |
+| **Branch for the ADV**    | **`CardputerADV`** — the ADV firmware is a _branch_, not the default                                                                  |
+| Commit at snapshot        | **`b549eac0a3c65bc108186c276b8fac0a214aaa4e`**, 2026-06-08, _"Merge pull request #40 from wdoekes/feat/CardputerADV-improve-boot-ux"_ |
+| `main` branch (v1.0/v1.1) | `a34d7ebcd508fb903a2b1123be8c8b54abd55d07`, 2026-07-17                                                                                |
+| Licence                   | **MIT** (repository), ⚠ vendors/pins **RadioLib** which is **LGPL-3.0** upstream                                                     |
+| Framework                 | **ESP-IDF 5.4.2** (from the generated `sdkconfig.defaults` header)                                                                    |
+| Target                    | `esp32s3`, 8 MB flash                                                                                                                 |
+| Stars                     | ★343                                                                                                                                  |
 
-The ADV image is *not* built from `main`. Anyone diffing the two branches is looking at the real
+The ADV image is _not_ built from `main`. Anyone diffing the two branches is looking at the real
 generational delta in M5Stack's own application code.
 
 ## Partition table
@@ -34,11 +34,11 @@ factory,  app,  factory, 0x10000, 4M,
 
 Observations:
 
-* **A single `factory` app slot and no OTA slots**, despite an `otadata` partition existing.
+- **A single `factory` app slot and no OTA slots**, despite an `otadata` partition existing.
   Over-the-air update is not possible with this layout.
-* **4 MB of 8 MB is allocated.** Roughly 3.9 MB is unclaimed — which is exactly the room the
+- **4 MB of 8 MB is allocated.** Roughly 3.9 MB is unclaimed — which is exactly the room the
   community's memory-mapped-font trick uses (see [`projects-and-community.md`](projects-and-community.md)).
-* Application base offset **`0x10000`**.
+- Application base offset **`0x10000`**.
 
 ## Build configuration
 
@@ -139,11 +139,11 @@ resets configuration without touching the application.
 
 ## Evidence status
 
-| Claim | Status |
-|---|---|
-| Branch, commit, licence, IDF version | **official** — repository at a pinned commit |
-| Partition table, sdkconfig, pin list | **official** — files quoted verbatim |
-| Stale dependency pins | **derived** — `repos.json` compared to current heads on 2026-09-04 |
+| Claim                                         | Status                                                                   |
+| --------------------------------------------- | ------------------------------------------------------------------------ |
+| Branch, commit, licence, IDF version          | **official** — repository at a pinned commit                             |
+| Partition table, sdkconfig, pin list          | **official** — files quoted verbatim                                     |
+| Stale dependency pins                         | **derived** — `repos.json` compared to current heads on 2026-09-04       |
 | Flash offsets for a manual esptool invocation | **inferred** from the partition table; **not verified against a binary** |
-| Image hash, build date, app version | **unknown — no binary retrieved** |
-| RadioLib licence conflict | **flagged, unresolved** |
+| Image hash, build date, app version           | **unknown — no binary retrieved**                                        |
+| RadioLib licence conflict                     | **flagged, unresolved**                                                  |

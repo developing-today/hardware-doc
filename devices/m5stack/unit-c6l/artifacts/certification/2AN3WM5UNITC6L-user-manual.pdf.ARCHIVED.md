@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/unit-c6l/artifacts/certification/2AN3WM5UNITC6L-user-manual.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/m5stack/unit-c6l/artifacts/certification/2AN3WM5UNITC6L-user-manual.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 440,093 B (0.42 MiB) |
-| SHA-256 | `c464ca0b385d85e3e280ac1684752a983dd0700a39cc102a8188bf49c99e8dae` |
-| FCC ID | **`2AN3WM5UNITC6L`** |
-| Exhibit type | **Users Manual** |
-| Exhibit title, as filed | User Manual |
-| FCC document id | 8610519 |
-| Upstream publication date | 2025-08-26 |
-| Grant date | 2025-08-26 |
-| Equipment class | M5Unit C6L, 2402-2480 MHz, 2412-2462 MHz, 902.3-914.9 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Shenzhen Accurate Technology Co., Ltd. |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/unit-c6l/artifacts/certification/2AN3WM5UNITC6L-user-manual.pdf`                                                                                        |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/m5stack/unit-c6l/artifacts/certification/2AN3WM5UNITC6L-user-manual.pdf`                                                   |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 440,093 B (0.42 MiB)                                                                                                                                                     |
+| SHA-256                   | `c464ca0b385d85e3e280ac1684752a983dd0700a39cc102a8188bf49c99e8dae`                                                                                                       |
+| FCC ID                    | **`2AN3WM5UNITC6L`**                                                                                                                                                     |
+| Exhibit type              | **Users Manual**                                                                                                                                                         |
+| Exhibit title, as filed   | User Manual                                                                                                                                                              |
+| FCC document id           | 8610519                                                                                                                                                                  |
+| Upstream publication date | 2025-08-26                                                                                                                                                               |
+| Grant date                | 2025-08-26                                                                                                                                                               |
+| Equipment class           | M5Unit C6L, 2402-2480 MHz, 2412-2462 MHz, 902.3-914.9 MHz                                                                                                                |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Shenzhen Accurate Technology Co., Ltd.                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

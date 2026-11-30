@@ -38,14 +38,14 @@ Its third life began in **2026**, and is the reason this record is a cautionary 
 
 Crossref work types under prefix `10.22541`, retrieved 2026-09-01 (S1) [API]:
 
-| Type | Works |
-|---|---|
+| Type                            | Works      |
+| ------------------------------- | ---------- |
 | Posted Content (i.e. preprints) | **80,496** |
-| Dataset | 103 |
-| **Total** | **80,599** |
+| Dataset                         | 103        |
+| **Total**                       | **80,599** |
 
-There is no subject taxonomy comparable to arXiv's. Content is organised by *which branded
-archive* it belongs to, which is expressed in the **DOI infix** (§4).
+There is no subject taxonomy comparable to arXiv's. Content is organised by _which branded
+archive_ it belongs to, which is expressed in the **DOI infix** (§4).
 
 ## 3. Size and growth
 
@@ -53,13 +53,13 @@ archive* it belongs to, which is expressed in the **DOI infix** (§4).
 
 By publication year (S1) [API]:
 
-| Year | Works | | Year | Works |
-|---|---|---|---|---|
-| 2017 | 81 | | 2022 | 9,345 |
-| 2018 | 87 | | 2023 | 12,744 |
-| 2019 | 317 | | 2024 | **17,508** |
-| 2020 | **11,076** | | 2025 | 16,229 |
-| 2021 | 7,426 | | 2026 | **5,683** |
+| Year | Works      |     | Year | Works      |
+| ---- | ---------- | --- | ---- | ---------- |
+| 2017 | 81         |     | 2022 | 9,345      |
+| 2018 | 87         |     | 2023 | 12,744     |
+| 2019 | 317        |     | 2024 | **17,508** |
+| 2020 | **11,076** |     | 2025 | 16,229     |
+| 2021 | 7,426      |     | 2026 | **5,683**  |
 
 Two inflection points matter.
 
@@ -74,7 +74,7 @@ mirrored into a preprint archive. [INF]
 and submission suspension described in §5. My Crossref counts and Wikipedia's account were
 obtained independently and agree.
 
-**Wikipedia conflict:** the *List of preprint repositories* records Authorea's size as
+**Wikipedia conflict:** the _List of preprint repositories_ records Authorea's size as
 **">10,000"** and its operator as **Atypon** (S5) [WEB]. The size is technically true but
 understates by 8×; the operator is one corporate layer out of date (Atypon is the
 subsidiary; Wiley is the owner, S3/S4). Both entries are stale rather than wrong.
@@ -84,10 +84,10 @@ subsidiary; Wiley is the owner, S3/S4). Both entries are stale rather than wrong
 **One DOI prefix, multiple archives, distinguished by infix.** From a random sample of 100
 works under `10.22541` (S1) [API]:
 
-| Resource host | Share of sample |
-|---|---|
-| `www.authorea.com` | 83 |
-| `essopenarchive.org` | 17 |
+| Resource host        | Share of sample |
+| -------------------- | --------------- |
+| `www.authorea.com`   | 83              |
+| `essopenarchive.org` | 17              |
 
 The DOI patterns map onto those hosts:
 
@@ -177,7 +177,7 @@ citation checking and archival crawlers**, which is itself a durability defect.
 
 A useful discriminator emerged: `doi.org` returns **404** for an unregistered DOI
 (`10.36227/techrxiv.999999999` → 404) but passes through to the target's **403** for a
-registered one. So a 403 here *confirms* the record exists even though it cannot be read
+registered one. So a 403 here _confirms_ the record exists even though it cannot be read
 (S2) [API].
 
 ### 5.4 How to sanity-check an Authorea record
@@ -234,12 +234,12 @@ items as all-rights-reserved unless the item itself states otherwise.
    should verify current status first.
 4. **Demo content carries DOIs** (§5.1).
 5. **The platform is closed to machines** (§5.3), which compromises independent verification
-   — including this record's. Every claim here about Authorea's *content* is mediated through
+   — including this record's. Every claim here about Authorea's _content_ is mediated through
    Crossref, not through reading the site.
 6. **Wikipedia is load-bearing for the 2026 migration narrative.** The Research Exchange
    Preprints migration, the May 2026 suspension date and the quoted Wiley rationale all rest
    on S3, since the primary notice sits on a page I cannot load. My independent Crossref
-   evidence corroborates the *timing and magnitude* of a submission stoppage but not the
+   evidence corroborates the _timing and magnitude_ of a submission stoppage but not the
    stated reasons. Flagged as partially **[NOT-VERIFIED]**.
 
 ## 10. Sources
@@ -258,14 +258,14 @@ items as all-rights-reserved unless the item itself states otherwise.
   `https://www.authorea.com/` and `https://essopenarchive.org/` under seven User-Agents.
   Retrieved 2026-09-01. Supports: §4 version-suffix requirement, §5.3 bot-block findings and
   the 403-vs-404 discriminator.
-- **S3** — Wikipedia, *Authorea*, retrieved via the MediaWiki API 2026-09-01. Supports:
+- **S3** — Wikipedia, _Authorea_, retrieved via the MediaWiki API 2026-09-01. Supports:
   February 2013 launch by Alberto Pepe and Nathan Jenkins with Matteo Cantiello (met at
   CERN), 2018 Atypon acquisition, Wiley ownership, branded partner archives including ESSOAr
   and TechRxiv, Wiley "Under Review" auto-posting, the 2026 migration to Research Exchange
   Preprints, and the May 2026 suspension of direct submissions with the quoted rationale.
-- **S4** — Wikipedia, *Atypon*, retrieved via the MediaWiki API 2026-09-01. Supports:
+- **S4** — Wikipedia, _Atypon_, retrieved via the MediaWiki API 2026-09-01. Supports:
   Atypon founded 1996, Literatum platform, **owned by John Wiley & Sons since October 2016**
   — the link that makes Authorea a Wiley property.
-- **S5** — Wikipedia, *List of preprint repositories*, wikitext via MediaWiki API,
+- **S5** — Wikipedia, _List of preprint repositories_, wikitext via MediaWiki API,
   2026-09-01. Supports: the ">10,000" size entry, 2013 launch year, and "Atypon" as listed
   operator, all compared against measured values in §3.

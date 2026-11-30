@@ -1,14 +1,14 @@
 # Ethernet — the RJ45
 
-**Question:** *There's an RJ45 on a handheld. How do I use it, and what is behind it?*
+**Question:** _There's an RJ45 on a handheld. How do I use it, and what is behind it?_
 
-| | |
-|---|---|
-| Interface | `eth0` |
-| Physical | RJ45, confirmed present by product photography and community observation |
+|            |                                                                                                                |
+| ---------- | -------------------------------------------------------------------------------------------------------------- |
+| Interface  | `eth0`                                                                                                         |
+| Physical   | RJ45, confirmed present by product photography and community observation                                       |
 | Controller | **USB-attached.** Claimed [RTL8152B](../../../../components/realtek/rtl8152b/README.md), 100 Mbps, IEEE 802.3u |
-| Speed | **100 Mbit/s** |
-| Evidence | `reported-working` for `eth0`; the controller identity is **unresolved** — [`GC-3`](../gaps-and-conflicts.md) |
+| Speed      | **100 Mbit/s**                                                                                                 |
+| Evidence   | `reported-working` for `eth0`; the controller identity is **unresolved** — [`GC-3`](../gaps-and-conflicts.md)  |
 
 ## Why it is USB
 
@@ -56,17 +56,17 @@ zcat /proc/config.gz | grep -i rtl8152
 
 ## Realistic uses
 
-The obvious one, from the launch thread: *"I can hot glue this to the back of a starlink dish and
-connect ethernet."* Reply: *"That's a bit of a waste of the screen. There are existing boards
-with Ethernet for that task."* Both fair. The port makes most sense as a **provisioning and
+The obvious one, from the launch thread: _"I can hot glue this to the back of a starlink dish and
+connect ethernet."_ Reply: _"That's a bit of a waste of the screen. There are existing boards
+with Ethernet for that task."_ Both fair. The port makes most sense as a **provisioning and
 recovery path** when Wi-Fi is unavailable — which, given SSH-based launcher deployment
 (`deploy_launcher.sh <ip>`), is exactly how a developer will use it.
 
 ## Limits
 
-| Limit | Value | Class |
-|---|---|---|
-| Speed | 100 Mbit/s | board |
-| MAC | none on SoC | **silicon** |
-| PoE | none | board |
-| Measured throughput | **none published** | unmeasured |
+| Limit               | Value              | Class       |
+| ------------------- | ------------------ | ----------- |
+| Speed               | 100 Mbit/s         | board       |
+| MAC                 | none on SoC        | **silicon** |
+| PoE                 | none               | board       |
+| Measured throughput | **none published** | unmeasured  |

@@ -38,13 +38,13 @@ on a shallow repository also succeeds without warning, so no step in the chain r
 All twenty sources were unshallowed from their live upstreams and rebundled. The recoveries were
 not marginal:
 
-| Repository | Before | After |
-|---|---:|---:|
-| `MingRZou/PaperMono-Launcher` | 1 commit | **817** |
-| `uxjulia/CrossInk` | 3,181 | **3,739** |
-| `m5stack/M5Unified` | 1 | **780** |
-| `Xinyuan-LilyGO/T-Display-K230` | 1 | **377** |
-| `crosspoint-reader/crosspoint-simulator` | 1 | **145** |
+| Repository                               |   Before |     After |
+| ---------------------------------------- | -------: | --------: |
+| `MingRZou/PaperMono-Launcher`            | 1 commit |   **817** |
+| `uxjulia/CrossInk`                       |    3,181 | **3,739** |
+| `m5stack/M5Unified`                      |        1 |   **780** |
+| `Xinyuan-LilyGO/T-Display-K230`          |        1 |   **377** |
+| `crosspoint-reader/crosspoint-simulator` |        1 |   **145** |
 
 No shallow bundles remain, and **all 81 were tested by actual `git clone`**, not by verification.
 If you add a bundle, clone-test it.
@@ -56,12 +56,12 @@ independent copy exists on GitHub's infrastructure), **fewer than ten stars**, *
 mirror or package manager will carry it), and a **personal rather than organisational account**.
 Three or more → HIGH, two → MED, at most one → LOW. Upstream already 404 → CRITICAL.
 
-| Tier | Repos | Size | Meaning |
-|---|---:|---:|---|
-| CRITICAL | 1 | 252 MB | upstream gone; this is the only copy |
-| HIGH | 30 | 405 MB | no fork, no licence, personal account |
-| MED | 12 | 158 MB | vendor-owned but thinly mirrored |
-| LOW | 37 | 1.19 GB | well-mirrored; re-clonable |
+| Tier     | Repos |    Size | Meaning                               |
+| -------- | ----: | ------: | ------------------------------------- |
+| CRITICAL |     1 |  252 MB | upstream gone; this is the only copy  |
+| HIGH     |    30 |  405 MB | no fork, no licence, personal account |
+| MED      |    12 |  158 MB | vendor-owned but thinly mirrored      |
+| LOW      |    37 | 1.19 GB | well-mirrored; re-clonable            |
 
 The tier boundary is recorded in the bundle manifest, so dropping LOW later is a one-line
 `.gitignore` change rather than a restructuring.
@@ -76,7 +76,7 @@ files. It is the only copy known to exist.
 ## Submodules are not included in bundles
 
 `git bundle --all` records a submodule as a gitlink and **omits its objects**. Submodules also
-carry `.git` as a *file*, not a directory, so a `find -name .git -type d` scan does not see them.
+carry `.git` as a _file_, not a directory, so a `find -name .git -type d` scan does not see them.
 
 Of **21 declared submodules, 5 are populated** and all 5 are covered — four are
 `Free-Ink/freeink-sdk`, whose gitlink commits were each verified present inside the existing
@@ -112,7 +112,7 @@ Both are recorded because each verified clean and looked correct.
 **A 1.3 GB bundle of the wrong repository.**
 `upstream-clones/konsool-expansion-template/` holds a `.git` with `config`, `HEAD`, `hooks` and
 `info` but **no `objects/` and no `refs/`** — an aborted clone. Git does not recognise it as a
-repository, so `git -C` there silently resolves to the *parent*, and the bundling run produced a
+repository, so `git -C` there silently resolves to the _parent_, and the bundling run produced a
 1.3 GB file that was the whole of `repo-archive` under a Tanmatsu part name. All 81 were audited
 for the same defect: one affected, eighty clean. No upstream by that name exists.
 

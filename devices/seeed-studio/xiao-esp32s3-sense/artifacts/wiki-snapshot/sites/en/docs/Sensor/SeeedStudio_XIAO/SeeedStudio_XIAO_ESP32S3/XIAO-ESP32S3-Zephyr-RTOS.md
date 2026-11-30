@@ -8,8 +8,8 @@ slug: /xiao_esp32s3_zephyr_rtos
 last_update:
   date: 3/20/2024
   author: timo614
-createdAt: '2023-07-26'
-updatedAt: '2025-09-11'
+createdAt: "2023-07-26"
+updatedAt: "2025-09-11"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_zephyr_rtos/
 ---
 
@@ -27,7 +27,7 @@ The [**Zephyr**](https://www.zephyrproject.org/) OS is based on a small-footprin
 
 For each supported device Zephyr has a [devicetree](https://docs.zephyrproject.org/latest/build/dts/index.html) file that describes the board and its features. The [Xiao ESP32S3 Zephyr board page](https://docs.zephyrproject.org/latest/boards/seeed/xiao_esp32s3/doc/index.html#supported-features) describes the supported features currently available which is defined by the [board's dts file](https://github.com/zephyrproject-rtos/zephyr/blob/main/boards/seeed/xiao_esp32s3/xiao_esp32s3_esp32s3_procpu.yaml#L7).
 
-*Reference: [**Zephyr Project**](https://docs.zephyrproject.org/latest/introduction/index.html#)*
+_Reference: [**Zephyr Project**](https://docs.zephyrproject.org/latest/introduction/index.html#)_
 
 ## Getting Started
 
@@ -95,15 +95,15 @@ git clone https://github.com/Cosmic-Bee/xiao-zephyr-examples
 
 #### XIAO Expansion Board
 
-  In order to use Grove modules with Seeed Studio XIAO ESP32S3, we will use a [Seeed Studio Expansion Base for XIAO](https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html) and connect XIAO ESP32S3 on it.
+In order to use Grove modules with Seeed Studio XIAO ESP32S3, we will use a [Seeed Studio Expansion Base for XIAO](https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html) and connect XIAO ESP32S3 on it.
 
-  After that, the Grove connectors on the board can be used to connect Grove modules
+After that, the Grove connectors on the board can be used to connect Grove modules
 
   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/C3-ESPHome-full_function/29.png"style={{width:700, height:'auto'}}/></div>
 
 #### Pin Definitions
 
-  You need to follow the graphic below to use the appropriate internal pin numbers when connecting the Grove modules to the Grove connectors on Grove Shield for Seeed Studio XIAO.
+You need to follow the graphic below to use the appropriate internal pin numbers when connecting the Grove modules to the Grove connectors on Grove Shield for Seeed Studio XIAO.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/2.jpg"style={{width:900, height:'auto'}}/></div>
 
@@ -529,16 +529,16 @@ For this example we'll use SPI to connect to a 1.69 inch LCD with a 240x280 reso
 
 First connect your board to the LCD screen using the following image as a guide (in this case we're using the Xiao ESP32S3 but the same pin layout is used for connecting here).
 
-| 1.69-inch LCD SPI Display| XIAO ESP32S3 |
-| ------------- | ------------------------- |
-| VCC | 3V3 |
-| GND | GND |
-| DIN | D10 |
-| CLK | D8 |
-| CS | D1 |
-| DC | D3 |
-| RST | D0 |
-| BL | D6 |
+| 1.69-inch LCD SPI Display | XIAO ESP32S3 |
+| ------------------------- | ------------ |
+| VCC                       | 3V3          |
+| GND                       | GND          |
+| DIN                       | D10          |
+| CLK                       | D8           |
+| CS                        | D1           |
+| DC                        | D3           |
+| RST                       | D0           |
+| BL                        | D6           |
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/lcd_spi_display/10.png" style={{width:700, height:'auto'}}/></div>
 

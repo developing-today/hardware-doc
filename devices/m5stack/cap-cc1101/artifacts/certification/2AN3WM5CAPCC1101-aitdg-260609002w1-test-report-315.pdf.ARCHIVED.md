@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/m5stack/cap-cc1101/artifacts/certification/2AN3WM5CAPCC1101-aitdg-260609002w1-test-report-315.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/devices/m5stack/cap-cc1101/artifacts/certification/2AN3WM5CAPCC1101-aitdg-260609002w1-test-report-315.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 886,164 B (0.85 MiB) |
-| SHA-256 | `da6829ba562a367a83cbcd74c3eaf139a6825b527838c8f199202e40a19acae8` |
-| FCC ID | **`2AN3WM5CAPCC1101`** |
-| Exhibit type | **Test Report** |
-| Exhibit title, as filed | AiTDG-260609002W1_Test Report-315 |
-| FCC document id | 9617157 |
-| Upstream publication date | 2026-09-02 |
-| Grant date | 2026-09-02 |
-| Equipment class | M5Cap CC1101, 902.3-923.4 MHz |
-| Applicant | M5Stack Technology Co.,Ltd 🇨🇳 |
-| Test firm | Dongguan Yaxu (AiT) Technology Limited |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `devices/m5stack/cap-cc1101/artifacts/certification/2AN3WM5CAPCC1101-aitdg-260609002w1-test-report-315.pdf`                                                              |
+| Archived to               | `/home/user/repo-archive/hardware-doc/devices/m5stack/cap-cc1101/artifacts/certification/2AN3WM5CAPCC1101-aitdg-260609002w1-test-report-315.pdf`                         |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 886,164 B (0.85 MiB)                                                                                                                                                     |
+| SHA-256                   | `da6829ba562a367a83cbcd74c3eaf139a6825b527838c8f199202e40a19acae8`                                                                                                       |
+| FCC ID                    | **`2AN3WM5CAPCC1101`**                                                                                                                                                   |
+| Exhibit type              | **Test Report**                                                                                                                                                          |
+| Exhibit title, as filed   | AiTDG-260609002W1_Test Report-315                                                                                                                                        |
+| FCC document id           | 9617157                                                                                                                                                                  |
+| Upstream publication date | 2026-09-02                                                                                                                                                               |
+| Grant date                | 2026-09-02                                                                                                                                                               |
+| Equipment class           | M5Cap CC1101, 902.3-923.4 MHz                                                                                                                                            |
+| Applicant                 | M5Stack Technology Co.,Ltd 🇨🇳                                                                                                                                            |
+| Test firm                 | Dongguan Yaxu (AiT) Technology Limited                                                                                                                                   |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

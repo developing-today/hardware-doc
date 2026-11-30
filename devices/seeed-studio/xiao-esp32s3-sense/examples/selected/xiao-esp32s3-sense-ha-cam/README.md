@@ -26,6 +26,7 @@ The first validated milestone is a **fully working camera** on the Seeed Studio 
 ## Next goal
 
 Turn this into a **Home Assistant control screen**:
+
 - UI/UX definition
 - Display selection + drivers
 - ESPHome display stack (LVGL or display component)
@@ -38,14 +39,17 @@ See [`ROADMAP.md`](ROADMAP.md).
 
 ## Quick install
 
-1) Add secrets (or reuse your existing `secrets.yaml`), based on [`esphome/secrets.yaml.example`](esphome/secrets.yaml.example):
+1. Add secrets (or reuse your existing `secrets.yaml`), based on [`esphome/secrets.yaml.example`](esphome/secrets.yaml.example):
+
 - `wifi_ssid`, `wifi_password`, `api_encryption_key`, `ota_password`
 
-2) Flash from ESPHome Builder/Dashboard:
+2. Flash from ESPHome Builder/Dashboard:
+
 - Use the config in [`esphome/minicam-esp32.yaml`](esphome/minicam-esp32.yaml)
 - Install via USB for first flash, then OTA
 
-3) Verify:
+3. Verify:
+
 - Stream: `http://<IP>:8080`
 - Snapshot: `http://<IP>:8081`
 

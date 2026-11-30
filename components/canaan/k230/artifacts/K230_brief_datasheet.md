@@ -49,10 +49,10 @@ The main people to whom this document (this guide) applies:
 
 ### Revision history
 
-| Version Number | Author    | Revision Date | Revision Notes                                                    |
-|----------------|----------------|--------------|-------------------------------------------------------------------|
-| V1.0           | Zhenming Huang | 2023-6-10    | Re-format to markdown document based on K230 Brief Datasheet_Complete_Apr_2023_v1 |
-|                |                |              |           |
+| Version Number | Author         | Revision Date | Revision Notes                                                                    |
+| -------------- | -------------- | ------------- | --------------------------------------------------------------------------------- |
+| V1.0           | Zhenming Huang | 2023-6-10     | Re-format to markdown document based on K230 Brief Datasheet_Complete_Apr_2023_v1 |
+|                |                |               |                                                                                   |
 
 ## Overview
 
@@ -83,6 +83,7 @@ K230 can be used in various smart hardware products, such as smart door locks, h
 ### D Engine
 
 - 2D(GDMA) Engine:
+
   - OSD/CSC/X-Mirror/Y-Mirror/Rotation（90/180/270）
   - Typical image rotation capability：
     - 2 x 1080\*1280 YUV400 @15fps + 1 x 1080\*1920 YUV420 @30fps
@@ -95,14 +96,14 @@ K230 can be used in various smart hardware products, such as smart door locks, h
 - Using 3D structured light depth calculation
 
 - Support multiple operators, including Img_check / LCN / SAD / Post_proc / Align
-/ Disptodepth
+  / Disptodepth
 - The maximum resolution of the landscape image is 1920\*1080, and the maximum resolution of the portrait image is 1080\*1440
 - Typical performance is 1280\*800@30fps, 1280\*1080@15fps,1920\*1080@9fps
 
 ### Memory
 
 - DRAM: DDR3L / LPDDR4 with 16/32bit,
-LPDDR3 with 32bit
+  LPDDR3 with 32bit
 
 - DRAM frequency：
   - DDR3L@1600Mbps / LPDDR3@2133Mbps
@@ -135,6 +136,7 @@ LPDDR3 with 32bit
 ### Video Codec
 
 - Video encoding
+
   - H.264 Baseline / Main Profile / High Profile
   - H.265 Main Profile
   - JPEG / MJPEG
@@ -168,6 +170,7 @@ LPDDR3 with 32bit
 ### Peripherals
 
 - Low-speed interface
+
   - 5 x UART / 5 x I2C / 6 x PWM
   - GPIO (multiplexed with function pins):
     - 64 x GPIO + 8 x PMU GPIO
@@ -197,6 +200,7 @@ LPDDR3 with 32bit
 ### Other Features
 
 - Decompression module:
+
   - decompression bandwidth ≥ 400MB/s, GZIP format
 
 - 4096-point FFT / IFFT unit
@@ -212,10 +216,10 @@ LPDDR3 with 32bit
 
 ## Typical Applications　　
 
-- 3D Face Lock Integrated Application Solution　　
+- 3D Face Lock Integrated Application Solution
 
 ![K230_application_1.png](images/K230_application_1.png)
 
-- Smart Dictionary Pen Application Solution　　
+- Smart Dictionary Pen Application Solution
 
 ![K230_application_2.png](images/K230_application_2.png)

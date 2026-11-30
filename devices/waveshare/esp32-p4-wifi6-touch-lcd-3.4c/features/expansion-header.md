@@ -7,8 +7,8 @@
 
 **This is not a Raspberry Pi header, and 12 of its 40 pins have unidentified power/ground roles.**
 
-| | This board | Raspberry Pi |
-|---|---|---|
+|                | This board                                  | Raspberry Pi                              |
+| -------------- | ------------------------------------------- | ----------------------------------------- |
 | Power/GND pins | 1, 2, 3, 10, 14, 17, 24, 25, 30, 33, 38, 40 | 1, 2, 4, 6, 9, 14, 17, 20, 25, 30, 34, 39 |
 
 Only six of twelve coincide, and the mismatches are decisive:
@@ -17,7 +17,7 @@ Only six of twelve coincide, and the mismatches are decisive:
 - **Pin 6 is a GPIO here, but GND on a Pi.**
 
 A HAT built to Pi conventions would drive 5 V into a GPIO. Waveshare's own wording is
-*"compatible with **some** Raspberry Pi HATs (**requires pin header adapter**)"* — read both
+_"compatible with **some** Raspberry Pi HATs (**requires pin header adapter**)"_ — read both
 qualifiers literally.
 
 **Verify every connection with a meter before fitting any HAT.**
@@ -26,15 +26,15 @@ qualifiers literally.
 
 Designator **`J8`**, 2 × 20, 2.54 mm pitch.
 
-| Group | Signals |
-|---|---|
+| Group     | Signals                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------ |
 | GPIO (24) | 2, 3, 4, 5, 20, 21, 22, 28, 29, 30, 31, 32, 34, 35, 36, 37, 38, 46, 47, 48, 49, 50, 51, 52 |
-| I²C | `ESP_I2C_SDA` (GPIO7) pin 39, `ESP_I2C_SCL` (GPIO8) pin 37 |
-| USB | `USB1P1_N` pin 15, `USB1P1_P` pin 16 |
-| Power | `ESP_3V3`, `VCC_5V`, 9 × `GND` — **positions not individually identified** |
+| I²C       | `ESP_I2C_SDA` (GPIO7) pin 39, `ESP_I2C_SCL` (GPIO8) pin 37                                 |
+| USB       | `USB1P1_N` pin 15, `USB1P1_P` pin 16                                                       |
+| Power     | `ESP_3V3`, `VCC_5V`, 9 × `GND` — **positions not individually identified**                 |
 
 **28 signal pins + 12 power/GND = 40.** That split is corroborated: Waveshare's Chinese storefront
-states *"引出 **28** 个剩余可编程 GPIO 接口"* — 28 remaining programmable GPIO interfaces. Two
+states _"引出 **28** 个剩余可编程 GPIO 接口"_ — 28 remaining programmable GPIO interfaces. Two
 independent derivations agreeing is good evidence none were missed, though it still does not tell
 you which pin is 5 V.
 
@@ -76,14 +76,14 @@ GPIOs are distinct from the display, audio, SD and touch pins, but confirm rathe
 
 ## Limits and unknowns
 
-| Item | Status |
-|---|---|
-| Signal pins | **28**, mapped |
-| Power/GND pins | **12, roles unidentified** |
-| Logic level | 3.3 V (ESP32-P4) |
-| Per-pin current | Not established for this board |
-| 5 V rail current budget | **Unknown** |
-| Pi HAT compatibility | **Per-HAT; not general** |
+| Item                    | Status                         |
+| ----------------------- | ------------------------------ |
+| Signal pins             | **28**, mapped                 |
+| Power/GND pins          | **12, roles unidentified**     |
+| Logic level             | 3.3 V (ESP32-P4)               |
+| Per-pin current         | Not established for this board |
+| 5 V rail current budget | **Unknown**                    |
+| Pi HAT compatibility    | **Per-HAT; not general**       |
 
 ## No example exists
 

@@ -4,8 +4,7 @@
 > Record created **2026-09-20**, when the drawing was filed out of scratch.
 > Filed under `components/generic/` because **the drawing names no manufacturer** — see §4.
 > Document: 产品名称 **"(1.25) 卧式连接器"** ("(1.25) horizontal connector"), 间距 **1.25 mm**,
-> scale 1:1, sheet 1 of 1, 初始日期 (initial date) **2011-06-16**, revision block **blank**
-> **[DWG]**.
+> scale 1:1, sheet 1 of 1, 初始日期 (initial date) **2011-06-16**, revision block **blank** > **[DWG]**.
 
 **Evidence codes.** **[DWG]** = this drawing · **[SCH]** = DinMeter schematic ·
 **[DOC]** = M5Stack DinMeter product/doc page.
@@ -24,16 +23,16 @@ dimensions change with pole count.
 
 Series table **[DWG]** — the first row is the fitted part:
 
-| Variant | `A` (pin span) | `B` (body) | `C` (overall, incl. tabs) |
-|---|---:|---:|---:|
-| **1.25WT-2P** | **1.25 mm** | **4.42 mm** | **7.55 mm** |
-| 1.25WT-3P | 2.50 | 5.67 | 8.80 |
-| 1.25WT-4P | 3.75 | 6.92 | 10.05 |
-| 1.25WT-5P | 5.00 | 8.17 | 11.30 |
-| 1.25WT-6P | 6.25 | 9.42 | 12.55 |
-| 1.25WT-8P | 8.75 | 11.92 | 15.05 |
-| 1.25WT-10P | 11.25 | 14.42 | 17.55 |
-| 1.25WT-20P | 23.75 | 26.92 | 30.05 |
+| Variant       | `A` (pin span) |  `B` (body) | `C` (overall, incl. tabs) |
+| ------------- | -------------: | ----------: | ------------------------: |
+| **1.25WT-2P** |    **1.25 mm** | **4.42 mm** |               **7.55 mm** |
+| 1.25WT-3P     |           2.50 |        5.67 |                      8.80 |
+| 1.25WT-4P     |           3.75 |        6.92 |                     10.05 |
+| 1.25WT-5P     |           5.00 |        8.17 |                     11.30 |
+| 1.25WT-6P     |           6.25 |        9.42 |                     12.55 |
+| 1.25WT-8P     |           8.75 |       11.92 |                     15.05 |
+| 1.25WT-10P    |          11.25 |       14.42 |                     17.55 |
+| 1.25WT-20P    |          23.75 |       26.92 |                     30.05 |
 
 (The sheet lists every pole count from 2 to 20; the rows above are a representative subset. Note
 the arithmetic: `A = (N−1) × 1.25`, `B = A + 3.17`, `C = A + 6.30`.)
@@ -46,31 +45,32 @@ Recommended footprint **[DWG]**: signal pads on the **1.25 mm** pitch, **0.80 mm
 **3.00 mm** pad-row spacing, retention-tab pads offset **2.10 mm**, tab pad pitch **3.00 mm**.
 
 General tolerance table **[DWG]**: ≤3 mm → ±0.10 · >3–10 → ±0.15 · >10–20 → ±0.2 ·
->20 → ±0.25 (未注公差 — "unspecified tolerances").
+
+> 20 → ±0.25 (未注公差 — "unspecified tolerances").
 
 Material **[DWG]**: `Nylon 9tul 94v-0 or ul` — i.e. a nylon housing with a **UL94 V-0**
 flammability rating. The sheet carries a **RoHS** mark.
 
-## 3. ⚠ What the drawing does *not* tell you
+## 3. ⚠ What the drawing does _not_ tell you
 
 This is a **mechanical drawing only**. It is complete for layout and **useless for electrical
 design**. Absent from the sheet:
 
-| Not specified | Why it matters |
-|---|---|
-| **Current rating** | The DinMeter charges and discharges a 250 mAh cell through it. Nothing here bounds that |
-| **Voltage rating** | — |
-| **Contact resistance** | — |
-| **Contact material and plating** | Determines corrosion behaviour and mating cycles |
-| **Mating cycles** | These are small, springy contacts; the number is usually 30 or fewer in this family |
-| **Insertion / withdrawal force** | — |
-| **Operating temperature** | Only the housing material is given |
-| **Mating housing / crimp terminal part numbers** | You cannot order the cable half from this sheet |
+| Not specified                                    | Why it matters                                                                          |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| **Current rating**                               | The DinMeter charges and discharges a 250 mAh cell through it. Nothing here bounds that |
+| **Voltage rating**                               | —                                                                                       |
+| **Contact resistance**                           | —                                                                                       |
+| **Contact material and plating**                 | Determines corrosion behaviour and mating cycles                                        |
+| **Mating cycles**                                | These are small, springy contacts; the number is usually 30 or fewer in this family     |
+| **Insertion / withdrawal force**                 | —                                                                                       |
+| **Operating temperature**                        | Only the housing material is given                                                      |
+| **Mating housing / crimp terminal part numbers** | You cannot order the cable half from this sheet                                         |
 
 > For a battery connector, the missing **current rating** is the one that matters. If you need a
 > number, take it from a branded equivalent whose datasheet you actually hold (JST GH is rated
 > **1 A** per contact with AWG 28–32) — and **record that you substituted the rating**, because
-> this drawing does not support it. *(inferred; the fitted part's rating is unknown.)*
+> this drawing does not support it. _(inferred; the fitted part's rating is unknown.)_
 
 ## 4. ⚠ Unattributed — and deliberately filed as generic
 
@@ -88,7 +88,7 @@ branded equivalent is later confirmed for the fitted part, this record should li
 than be replaced — other records cite this path.
 
 > ⚠ **Correction to [`devices/m5stack/dinmeter/sources.md`](../../../devices/m5stack/dinmeter/sources.md)
-> row S-27**, which describes this file as *"No text layer — image-only scan"*.
+> row S-27**, which describes this file as _"No text layer — image-only scan"_.
 > **It is not a scan.** It is a **vector CAD export** (`Producer: ODA PDF Export v4.2.1.0`,
 > page size 7086 × 5011 pt), and it renders crisply at any resolution. It has no text layer
 > because the annotations are stroked geometry, not glyphs — which is why `pdftotext` returns
@@ -122,8 +122,8 @@ plausible rating for the family.
 
 ## Artifacts
 
-| File | Bytes | SHA-256 | Notes |
-|---|---:|---|---|
+| File                                                                                               |     Bytes | SHA-256                                                            | Notes                                                                                             |
+| -------------------------------------------------------------------------------------------------- | --------: | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | [`artifacts/1.25wt-2p-drawing-m5stack-mirror.pdf`](artifacts/1.25wt-2p-drawing-m5stack-mirror.pdf) | 1 110 811 | `743d2118e45770340869efb7de84fe5dfa2625de9f36bb6524d95d24c9d5ea31` | 1 page, 7086 × 5011 pt. Vector, **no text layer**. Retrieved **2026-09-04**, filed **2026-09-20** |
 
 Source URL (M5Stack mirror — filed under **M5Dial's** path, not DinMeter's):
@@ -141,23 +141,23 @@ portability; the dot in `1.25wt` is retained because it is part of the designati
 PDF metadata: `Producer: ODA PDF Export v4.2.1.0`, `CreationDate` **2018-04-17**,
 `ModDate` **2024-02-18**. Note the **creation date (2018) is seven years after the drawing's own
 初始日期 (2011)** — the PDF is a later re-export of an older DWG, so the 2018/2024 timestamps date
-the *file*, not the *drawing*.
+the _file_, not the _drawing_.
 
 ## Substitutes
 
-| Family | Note |
-|---|---|
+| Family                                    | Note                                                                                                                                                                                                                                                       |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **JST GH** (`SM02B-GHS-TB` and relatives) | Same 1.25 mm pitch and closely similar geometry; a branded part with a real datasheet, including a current rating. ⚠ **Not guaranteed to intermate** — verify the housing latch and polarisation against the fitted part before assuming a cable will fit |
-| "MX1.25" / `A1251` generics | What is usually actually sold. Same caveat, and no datasheet at all |
-| **JST PH 2.0 mm** | **Not a substitute** — different pitch. Worth naming because it is the *other* common LiPo connector (the Tanmatsu uses PH-2.0), and the two are easy to confuse in photographs |
+| "MX1.25" / `A1251` generics               | What is usually actually sold. Same caveat, and no datasheet at all                                                                                                                                                                                        |
+| **JST PH 2.0 mm**                         | **Not a substitute** — different pitch. Worth naming because it is the _other_ common LiPo connector (the Tanmatsu uses PH-2.0), and the two are easy to confuse in photographs                                                                            |
 
 ## Gaps
 
-* **No manufacturer** (§4) and therefore **no vendor sourcing guide**.
-* **No electrical ratings at all** (§3) — current, voltage, contact resistance, mating cycles and
+- **No manufacturer** (§4) and therefore **no vendor sourcing guide**.
+- **No electrical ratings at all** (§3) — current, voltage, contact resistance, mating cycles and
   temperature range are all unknown for the fitted part.
-* **The mating cable housing and crimp terminal are not identified.**
-* **Pin-1 polarity is not marked on the drawing** and must be taken from the schematic.
-* Whether M5Stack's DinMeter actually fits a part built to *this* drawing, as opposed to a
+- **The mating cable housing and crimp terminal are not identified.**
+- **Pin-1 polarity is not marked on the drawing** and must be taken from the schematic.
+- Whether M5Stack's DinMeter actually fits a part built to _this_ drawing, as opposed to a
   look-alike, is **unverified** — the link is that M5Stack published this sheet for this
   connector.

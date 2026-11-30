@@ -42,15 +42,15 @@ A compact retro-styled digital camera built on the Seeed Studio XIAO ESP32-S3 Se
 
 ## Hardware
 
-| Component | Part |
-|---|---|
+| Component       | Part                                                          |
+| --------------- | ------------------------------------------------------------- |
 | Microcontroller | Seeed Studio XIAO ESP32-S3 Sense (OV2640 + SD card expansion) |
-| Display | 2.0" TFT LCD — ST7789VW, 240×320, SPI |
-| Rotary Encoder | EC11 with push button (CLK: GPIO 6, DT: GPIO 43, SW: GPIO 44) |
-| Shutter button | 1× tactile button (GPIO 5 to GND) |
-| LED Flashlights | 2× 5mm white LEDs with 100Ω resistor (GPIO 4) |
-| Storage | MicroSD card, FAT32 formatted |
-| Power | 3.7 V Li-ion battery or USB-C |
+| Display         | 2.0" TFT LCD — ST7789VW, 240×320, SPI                         |
+| Rotary Encoder  | EC11 with push button (CLK: GPIO 6, DT: GPIO 43, SW: GPIO 44) |
+| Shutter button  | 1× tactile button (GPIO 5 to GND)                             |
+| LED Flashlights | 2× 5mm white LEDs with 100Ω resistor (GPIO 4)                 |
+| Storage         | MicroSD card, FAT32 formatted                                 |
+| Power           | 3.7 V Li-ion battery or USB-C                                 |
 
 ---
 
@@ -102,10 +102,10 @@ The enclosure is fully 3D-printable. STL files for the camera case are included 
 
 ### Camera Case (included in repo)
 
-| File | Description |
-|---|---|
-| [`box_final.stl`](models/box_final.stl) | Main body / enclosure box |
-| [`cam_final.stl`](models/cam_final.stl) | Front camera mount |
+| File                                              | Description                          |
+| ------------------------------------------------- | ------------------------------------ |
+| [`box_final.stl`](models/box_final.stl)           | Main body / enclosure box            |
+| [`cam_final.stl`](models/cam_final.stl)           | Front camera mount                   |
 | [`2inc_tft_final.stl`](models/2inc_tft_final.stl) | Rear TFT display frame (2.0" ST7789) |
 
 **Assembly hardware:** 8× M3×5.75 brass heat-set inserts + 8× M3×5 screws.
@@ -117,17 +117,17 @@ The enclosure is fully 3D-printable. STL files for the camera case are included 
 
 ### XIAO ESP32-S3 Sense Case
 
-| File | Source |
-|---|---|
+| File                                                | Source                                                                                                                             |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | [`xiao_case_right.stl`](models/xiao_case_right.stl) | [XIAO Sense Case – Printables #681623](https://www.printables.com/model/681623-xiao-sense-case-seeed-studio-xiao-esp32s3-sense-ca) |
-| [`xiao_case_left.stl`](models/xiao_case_left.stl) | Same source (left half) |
+| [`xiao_case_left.stl`](models/xiao_case_left.stl)   | Same source (left half)                                                                                                            |
 
 ### External Parts (MakerWorld)
 
-| Part | Link |
-|---|---|
+| Part                                                     | Link                                                                                                    |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | Shutter Button Assembly (18 mm cap for 6 mm push button) | [MakerWorld #628744](https://makerworld.com/tr/models/628744-18mm-button-assembly-for-6mm-push-buttons) |
-| EC11 Encoder Knob (split shaft) | [MakerWorld #2430821](https://makerworld.com/tr/models/2430821-ec11-encoder-knob-split-shaft) |
+| EC11 Encoder Knob (split shaft)                          | [MakerWorld #2430821](https://makerworld.com/tr/models/2430821-ec11-encoder-knob-split-shaft)           |
 
 ---
 
@@ -155,17 +155,20 @@ The enclosure is fully 3D-printable. STL files for the camera case are included 
 ## Usage
 
 ### Taking a Photo
+
 - **Short press** (< 1 s) the shutter button
 - Camera switches to HD mode, captures, saves → `/pic_N.jpg`
 - Screen shows "HOLD ON…" then "PIC SAVED #N"
 
 ### Recording Video
+
 - **Long press** (> 1 s) the shutter button to start
 - Records MJPEG + PCM audio → `/vid_N.avi`
 - Screen shows blinking red indicator + elapsed time HH:MM:SS, and physical LED blinks at 1 Hz (or acts as continuous video light if flashlight is enabled)
 - **Press again** to stop (minimum 2 s of recording)
 
 ### WiFi File Manager
+
 - Select **WiFi Transfer** from the main menu (requires SD card)
 - The TFT shows a **split-screen pairing display**: text credentials on the left (SSID, password, IP) and a **scannable QR code** on the right
   - **Phone users:** point your camera at the QR code — iOS and Android recognise the `WIFI:` URI format and offer a one-tap "Connect to WiFi" prompt, no password typing needed
@@ -178,17 +181,20 @@ The enclosure is fully 3D-printable. STL files for the camera case are included 
 - Press the encoder click/long to exit WiFi mode and resume camera
 
 ### SD Card Status
+
 - **Green dot** (bottom-right) = SD ready
 - **Red dot** = card missing, full, or error
 - Recording auto-stops if card is removed or full
 
 ### Menu System
+
 - **Encoder click** from Idle → Main Menu
 - **Turn** (CW / CCW) to highlight an option, **click** to select
 - **Long press** at any level = go back (universal)
 - Menu items: **Gallery**, **WiFi Transfer**, **Settings**, **Timelapse**, **Slideshow**, **Exit**
 
 ### Gallery (Photos & Videos)
+
 - Select "Gallery" from the main menu → Gallery type selector (Photos / Videos)
 - **CW / CCW** to switch between types, **click** to enter
 - **Grid View (4×3 thumbnails):**
@@ -203,6 +209,7 @@ The enclosure is fully 3D-printable. STL files for the camera case are included 
 - **Shutter button** exits any menu/gallery state immediately (emergency exit)
 
 ### Taking a Photo — Self-Timer
+
 - Open **Settings → Self Timer** and choose 3s, 5s, or 10s (default: Off)
 - Press the shutter button — the screen shows a large digit countdown with LED blink cues
 - LED blinks slowly for the first N-1 seconds, then rapidly in the final second (classic camera cue)
@@ -210,6 +217,7 @@ The enclosure is fully 3D-printable. STL files for the camera case are included 
 - At 0 the photo is taken automatically via the normal HD capture path
 
 ### Camera Settings
+
 - Select "Settings" from the main menu
 - **CW / CCW** to browse the 15 parameters (scrollable list)
 - **Click** to enter edit mode (highlighted row turns yellow)
@@ -221,6 +229,7 @@ The enclosure is fully 3D-printable. STL files for the camera case are included 
 - **Reset Counter:** Resets the photo and video file counters in NVS to 0. Uses a two-step confirm (No / YES) to prevent accidental resets. After confirming, a warning screen reminds you to back up your files via WiFi and delete them from the SD card before capturing new ones (the camera will skip over existing filenames automatically, but gallery display will be out of order until the SD is clean)
 
 ### Slideshow Mode
+
 - Select **Slideshow** from the main menu (requires SD card with at least one photo)
 - Photos cycle full-screen automatically at the configured interval (Settings → Slide Interval: 3s / 5s / 10s)
 - Header bar shows current position (e.g. "Slideshow 2 / 8") and filename
@@ -230,6 +239,7 @@ The enclosure is fully 3D-printable. STL files for the camera case are included 
 - **Shutter long press** — exit slideshow and immediately start video recording
 
 ### Timelapse Mode
+
 - Select "Timelapse" from the main menu (requires SD card)
 - Camera switches to HD mode; captures photos at the configured interval
 - TFT shows countdown to next capture, photo count, and elapsed time
@@ -237,29 +247,29 @@ The enclosure is fully 3D-printable. STL files for the camera case are included 
 - **Long press** the encoder or **press shutter** to stop → returns to idle
 
 ---
+
 ### Source Code Structure
 
-| File | Responsibility |
-|---|---|
-| `shared.h` | Common includes, defines, structs, enums, LGFX class, extern declarations, prototypes |
-| `main.cpp` | setup/loop, FreeRTOS tasks (capture, display, recorder, input, SD monitor), ISRs, camera/mic init |
-| `avi_writer.cpp` | AVI file creation: startAVI, writeAVIFrameFromBuf, writeAVIAudioChunk, endAVI |
-| `wifi_server.cpp` | WiFi AP + async web server with tabbed HTML file manager |
-| `gallery.cpp` | On-device gallery: photo/video browsing, AVI frame extraction, video playback |
-| `settings.cpp` | Camera settings: NVS load/save, applySettings, settings & main menu UI |
-| `qr_render.cpp` | WiFi pairing screen: QR code generation (WIFI: URI) + split-screen TFT layout |
-
+| File              | Responsibility                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------- |
+| `shared.h`        | Common includes, defines, structs, enums, LGFX class, extern declarations, prototypes             |
+| `main.cpp`        | setup/loop, FreeRTOS tasks (capture, display, recorder, input, SD monitor), ISRs, camera/mic init |
+| `avi_writer.cpp`  | AVI file creation: startAVI, writeAVIFrameFromBuf, writeAVIAudioChunk, endAVI                     |
+| `wifi_server.cpp` | WiFi AP + async web server with tabbed HTML file manager                                          |
+| `gallery.cpp`     | On-device gallery: photo/video browsing, AVI frame extraction, video playback                     |
+| `settings.cpp`    | Camera settings: NVS load/save, applySettings, settings & main menu UI                            |
+| `qr_render.cpp`   | WiFi pairing screen: QR code generation (WIFI: URI) + split-screen TFT layout                     |
 
 ## Technical Details
 
 ### Recording Configuration
 
-| Setting | Live Preview | Photo | Video |
-|---|---|---|---|
-| Format | RGB565 | JPEG | JPEG |
-| Resolution | QVGA 320×240 | HD 1280×720 | HVGA 480×320 |
-| Target FPS | — | — | 10 |
-| JPEG Quality | — | 12 | 12 |
+| Setting      | Live Preview | Photo       | Video        |
+| ------------ | ------------ | ----------- | ------------ |
+| Format       | RGB565       | JPEG        | JPEG         |
+| Resolution   | QVGA 320×240 | HD 1280×720 | HVGA 480×320 |
+| Target FPS   | —            | —           | 10           |
+| JPEG Quality | —            | 12          | 12           |
 
 ### A/V Synchronisation
 
@@ -279,22 +289,23 @@ Every video frame always receives one audio chunk (zero-padded if the DMA hasn't
 
 ### File Storage
 
-| File | Path pattern | Counter storage |
-|---|---|---|
+| File  | Path pattern    | Counter storage       |
+| ----- | --------------- | --------------------- |
 | Photo | `/hd_pic_N.jpg` | NVS (`cnt` namespace) |
-| Video | `/vid_N.avi` | NVS (`cnt` namespace) |
+| Video | `/vid_N.avi`    | NVS (`cnt` namespace) |
 
 ### FreeRTOS Task Architecture
 
-| Task | Core | Priority | Stack | Responsibility |
-|---|---|---|---|---|
-| taskSDMonitor | 0 | 1 | 4 KB | SD health, free space, removal detection (skips SPI polling during recording) |
-| taskInput | 0 | 2 | 4 KB | Button/encoder debounce, menu state machine |
-| taskRecorder | 0 | 4 | 8 KB | SD write, I2S audio read, AVI chunk output |
-| taskDisplay | 1 | 3 | 16 KB | TFT frame rendering, menus, gallery UI, video playback |
-| taskCapture | 1 | 6 | 8 KB | Camera capture, state transitions, display/recorder buffer copy |
+| Task          | Core | Priority | Stack | Responsibility                                                                |
+| ------------- | ---- | -------- | ----- | ----------------------------------------------------------------------------- |
+| taskSDMonitor | 0    | 1        | 4 KB  | SD health, free space, removal detection (skips SPI polling during recording) |
+| taskInput     | 0    | 2        | 4 KB  | Button/encoder debounce, menu state machine                                   |
+| taskRecorder  | 0    | 4        | 8 KB  | SD write, I2S audio read, AVI chunk output                                    |
+| taskDisplay   | 1    | 3        | 16 KB | TFT frame rendering, menus, gallery UI, video playback                        |
+| taskCapture   | 1    | 6        | 8 KB  | Camera capture, state transitions, display/recorder buffer copy               |
 
 **Synchronisation primitives:**
+
 - `spiMutex` — serialises all SPI bus access (TFT + SD share `SPI2_HOST`)
 - `std::atomic<int>` — dispWriteSlot, dispReadSlot, dispRendering (inter-core display state)
 - `recFrameQueue` — decouples capture from SD write (3-slot PSRAM pool)
@@ -312,25 +323,25 @@ Components are soldered on perfboard, powered by a 3.7 V 18650 Li-ion cell.
 
 ## Troubleshooting
 
-| Symptom | Check |
-|---|---|
-| "Cam init error" in serial | USB power ≥ 500 mA; OV2640 ribbon cable seated |
-| Inverted colours on TFT | Toggle `pcfg.invert` in `initCamera()` |
-| SD not detected | FAT32 format; < 32 GB recommended; check GPIO 21 CS |
-| AVI won't play | Use VLC; some players don't support MJPEG in AVI |
+| Symptom                                       | Check                                                                                                                                                                                                            |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Cam init error" in serial                    | USB power ≥ 500 mA; OV2640 ribbon cable seated                                                                                                                                                                   |
+| Inverted colours on TFT                       | Toggle `pcfg.invert` in `initCamera()`                                                                                                                                                                           |
+| SD not detected                               | FAT32 format; < 32 GB recommended; check GPIO 21 CS                                                                                                                                                              |
+| AVI won't play                                | Use VLC; some players don't support MJPEG in AVI                                                                                                                                                                 |
 | Green / overexposed viewfinder after long use | A camera watchdog reinits the OV2640 every 30 s in IDLE mode to prevent AEC/AGC gain drift; if it occurs before the watchdog fires, press the encoder to enter and exit the menu (this triggers a camera reinit) |
 
 ---
 
 ## Performance
 
-| Metric | Typical value |
-|---|---|
-| Viewfinder FPS | 15–25 FPS |
-| Photo save time | 3–5 seconds |
-| Video recording FPS | 9–10 FPS |
-| RAM usage | ~18.0% of 320 KB |
-| Flash usage | ~38.5% of 3.3 MB |
+| Metric              | Typical value    |
+| ------------------- | ---------------- |
+| Viewfinder FPS      | 15–25 FPS        |
+| Photo save time     | 3–5 seconds      |
+| Video recording FPS | 9–10 FPS         |
+| RAM usage           | ~18.0% of 320 KB |
+| Flash usage         | ~38.5% of 3.3 MB |
 
 ---
 

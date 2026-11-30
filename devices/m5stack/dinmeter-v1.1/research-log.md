@@ -11,16 +11,16 @@ This page records only what was v1.1-specific.
 
 ## 1. v1.1-specific discovery
 
-| Query / action | Result |
-|---|---|
-| `GET https://docs.m5stack.com/en/core/DinMeter_v1.1` | HTTP 200, 142 090 B |
-| `GET https://docs.m5stack.com/en/core/DinMeter` | **HTTP 404** — negative control |
-| Sitemap filtered for `Din` | **6 URLs only**: `/en/core/M5DinMeter`, `/en/core/DinMeter_v1.1`, 9 Arduino tutorial pages and 1 UiFlow2 page. **There is no separate v1.1 tutorial set** — the v1.1 page links the same `/en/arduino/m5dinmeter/*` pages |
-| `GET .../products/m5stack-din-meter-v1-1-with-m5stamps3a.js` | HTTP 200 — SKU, price, launch date |
-| `GET .../products/m5stack-din-meter-with-m5stamps3.js` | **HTTP 404** — wrong slug guess |
-| `GET .../products/m5stack-din-meter-w-m5stamps3.js` | HTTP 200 — `[EOL]`, out of stock. Slug recovered from a link in `bmorcelli/Launcher`'s README, **not** from M5Stack |
-| GitHub repo search for a v1.1-specific project | **none exist.** No repository, board file or fork distinguishes v1.1 from v1.0 |
-| `grep -r "StampS3A\|board_M5DinMeter" M5Unified/src` | **no v1.1 or S3A enum.** A negative finding, and the load-bearing evidence for the predicted RGB-LED failure |
+| Query / action                                               | Result                                                                                                                                                                                                                    |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET https://docs.m5stack.com/en/core/DinMeter_v1.1`         | HTTP 200, 142 090 B                                                                                                                                                                                                       |
+| `GET https://docs.m5stack.com/en/core/DinMeter`              | **HTTP 404** — negative control                                                                                                                                                                                           |
+| Sitemap filtered for `Din`                                   | **6 URLs only**: `/en/core/M5DinMeter`, `/en/core/DinMeter_v1.1`, 9 Arduino tutorial pages and 1 UiFlow2 page. **There is no separate v1.1 tutorial set** — the v1.1 page links the same `/en/arduino/m5dinmeter/*` pages |
+| `GET .../products/m5stack-din-meter-v1-1-with-m5stamps3a.js` | HTTP 200 — SKU, price, launch date                                                                                                                                                                                        |
+| `GET .../products/m5stack-din-meter-with-m5stamps3.js`       | **HTTP 404** — wrong slug guess                                                                                                                                                                                           |
+| `GET .../products/m5stack-din-meter-w-m5stamps3.js`          | HTTP 200 — `[EOL]`, out of stock. Slug recovered from a link in `bmorcelli/Launcher`'s README, **not** from M5Stack                                                                                                       |
+| GitHub repo search for a v1.1-specific project               | **none exist.** No repository, board file or fork distinguishes v1.1 from v1.0                                                                                                                                            |
+| `grep -r "StampS3A\|board_M5DinMeter" M5Unified/src`         | **no v1.1 or S3A enum.** A negative finding, and the load-bearing evidence for the predicted RGB-LED failure                                                                                                              |
 
 ## 2. The three findings that came from hashing rather than reading
 
@@ -55,16 +55,16 @@ GPIO38 note. Result: [`stamp-s3-to-s3a-delta.md`](stamp-s3-to-s3a-delta.md). Ret
 
 ## 4. Searched and found nothing (v1.1-specific)
 
-| Question | Result |
-|---|---|
-| ST7789P3 datasheet | **not found** anywhere — Sitronix, M5Stack mirrors, general web |
-| Stamp-S3A `U4` part number | **not printed on the schematic**; not stated on any page |
-| A v1.1-specific schematic, STL, footprint or BOM | **none published** |
-| A v1.1-specific library release or board enum | **none** |
-| A v1.1 teardown or PCB photograph | **none found** |
-| A v1.1-specific community project | **none** |
-| An M5Unified issue/PR about the GPIO38 RGB-LED change | **none found** |
-| M5Stack forum threads about v1.1 | **inaccessible** — API HTTP 401, HTML is a NodeBB JS shell |
+| Question                                              | Result                                                          |
+| ----------------------------------------------------- | --------------------------------------------------------------- |
+| ST7789P3 datasheet                                    | **not found** anywhere — Sitronix, M5Stack mirrors, general web |
+| Stamp-S3A `U4` part number                            | **not printed on the schematic**; not stated on any page        |
+| A v1.1-specific schematic, STL, footprint or BOM      | **none published**                                              |
+| A v1.1-specific library release or board enum         | **none**                                                        |
+| A v1.1 teardown or PCB photograph                     | **none found**                                                  |
+| A v1.1-specific community project                     | **none**                                                        |
+| An M5Unified issue/PR about the GPIO38 RGB-LED change | **none found**                                                  |
+| M5Stack forum threads about v1.1                      | **inaccessible** — API HTTP 401, HTML is a NodeBB JS shell      |
 
 ## 5. Exclusions
 

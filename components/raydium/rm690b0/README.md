@@ -9,14 +9,14 @@ brightest panel in the T-Display-S3 family.
 
 ## 1. Identity and artifact
 
-| Property | Value |
-|---|---|
-| Part | **RM690B0** |
-| Datasheet version | **V0.2** per LilyGO's filename |
-| Native resolution | **480 × 600** per ESPHome's base `DriverChip("RM690B0", width=480, height=600)`; the T4-S3 panel is **450** wide and sits at **`offset_width=16`** |
-| Local artifact | [`artifacts/rm690b0-datasheet-v0.2-lilygo-mirror.pdf`](artifacts/rm690b0-datasheet-v0.2-lilygo-mirror.pdf) — 4 199 504 B, SHA-256 `2f21e71e83d818e6ac8285b6c883ff586951dcbce9037b3bdb2f4ee5a6350e7e` |
-| Mirror source | `Xinyuan-LilyGO/LilyGo-AMOLED-Series` → `datasheet/RM690B0 DataSheet_V0.2.pdf` @ `6d1dc008b94578cc34ba4a0f3b223dd808ca963f` |
-| Licence | Raydium copyright; repository MIT does not cover it. **Redistribution status: unknown** |
+| Property          | Value                                                                                                                                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Part              | **RM690B0**                                                                                                                                                                                          |
+| Datasheet version | **V0.2** per LilyGO's filename                                                                                                                                                                       |
+| Native resolution | **480 × 600** per ESPHome's base `DriverChip("RM690B0", width=480, height=600)`; the T4-S3 panel is **450** wide and sits at **`offset_width=16`**                                                   |
+| Local artifact    | [`artifacts/rm690b0-datasheet-v0.2-lilygo-mirror.pdf`](artifacts/rm690b0-datasheet-v0.2-lilygo-mirror.pdf) — 4 199 504 B, SHA-256 `2f21e71e83d818e6ac8285b6c883ff586951dcbce9037b3bdb2f4ee5a6350e7e` |
+| Mirror source     | `Xinyuan-LilyGO/LilyGo-AMOLED-Series` → `datasheet/RM690B0 DataSheet_V0.2.pdf` @ `6d1dc008b94578cc34ba4a0f3b223dd808ca963f`                                                                          |
+| Licence           | Raydium copyright; repository MIT does not cover it. **Redistribution status: unknown**                                                                                                              |
 
 ## 2. Initialisation, from an independent source
 
@@ -35,11 +35,11 @@ interface. Anyone writing an RM690B0 driver from scratch can start here.
 
 ## 3. Software
 
-| Route | Note |
-|---|---|
-| **`LilyGo-AMOLED-Series`** | auto-detects T4-S3 |
-| ESPHome | `mipi_spi` model `T4-S3` extending `RM690B0`, `bus_mode=QUAD`, `requires psram` |
-| `TFT_eSPI` | **cannot drive it** (QSPI) |
+| Route                      | Note                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------- |
+| **`LilyGo-AMOLED-Series`** | auto-detects T4-S3                                                              |
+| ESPHome                    | `mipi_spi` model `T4-S3` extending `RM690B0`, `bus_mode=QUAD`, `requires psram` |
+| `TFT_eSPI`                 | **cannot drive it** (QSPI)                                                      |
 
 ## 4. What was not verified
 
@@ -49,6 +49,7 @@ names above are ESPHome's symbolic constants, which are themselves an interpreta
 ## 5. Used by
 
 ### LilyGO T4-S3
+
 → [`devices/lilygo/t4-s3`](../../../devices/lilygo/t4-s3/README.md).
 QSPI on GPIO 11 (CS), 15 (SCK), 14/10/16/12 (D0–D3), 13 (RST). Panel 450 × 600 at 550 nits,
 window offset 16. Touch is a separate Hynitron **CST226SE** on I²C (SDA 6 / SCL 7, IRQ 8,

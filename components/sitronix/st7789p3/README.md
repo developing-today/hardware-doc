@@ -15,16 +15,16 @@ The display controller specified for the **M5Stack DinMeter v1.1 (K134-V11)**, r
 
 ## 1. What is actually established
 
-| Property | Value | Evidence |
-|---|---|---|
-| Part string | **`ST7789P3`** | M5Stack DinMeter v1.1 page, in **three** places: Features list ("ST7789P3 display"), Specifications row *Display Driver*, and the PinMap section heading. Retrieved 2026-09-04 |
-| Panel it drives on DinMeter v1.1 | 1.14 in, **135 × 240** | same page, *Display Resolution* row |
-| Interface | 4-wire SPI, write-only | DinMeter schematic (`FPC1`, 8-pin 0.5 mm FPC) — **unchanged** from v1.0 |
-| Pin assignment | CS G7, SCK G6, RS G4, MOSI G5, RESET G8, BL G9 | v1.1 PinMap — **identical to v1.0** |
-| Datasheet on `docs.m5stack.com` | **none.** The v1.1 page's *Datasheets* section lists BM8563, tp4057, the DC connector and the battery seat — and **no display part**. The v1.0 page did link `ST7789V2_SPEC_V1.0.pdf` | verified 2026-09-04 |
-| Mentioned in M5Stack's own v1.0↔v1.1 comparison table | **no** — that table has one row, *Main Controller* | verified 2026-09-04 |
+| Property                                               | Value                                                                                                                                                                                 | Evidence                                                                                                                                                                       |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Part string                                            | **`ST7789P3`**                                                                                                                                                                        | M5Stack DinMeter v1.1 page, in **three** places: Features list ("ST7789P3 display"), Specifications row _Display Driver_, and the PinMap section heading. Retrieved 2026-09-04 |
+| Panel it drives on DinMeter v1.1                       | 1.14 in, **135 × 240**                                                                                                                                                                | same page, _Display Resolution_ row                                                                                                                                            |
+| Interface                                              | 4-wire SPI, write-only                                                                                                                                                                | DinMeter schematic (`FPC1`, 8-pin 0.5 mm FPC) — **unchanged** from v1.0                                                                                                        |
+| Pin assignment                                         | CS G7, SCK G6, RS G4, MOSI G5, RESET G8, BL G9                                                                                                                                        | v1.1 PinMap — **identical to v1.0**                                                                                                                                            |
+| Datasheet on `docs.m5stack.com`                        | **none.** The v1.1 page's _Datasheets_ section lists BM8563, tp4057, the DC connector and the battery seat — and **no display part**. The v1.0 page did link `ST7789V2_SPEC_V1.0.pdf` | verified 2026-09-04                                                                                                                                                            |
+| Mentioned in M5Stack's own v1.0↔v1.1 comparison table | **no** — that table has one row, _Main Controller_                                                                                                                                    | verified 2026-09-04                                                                                                                                                            |
 
-## 2. What is *not* established
+## 2. What is _not_ established
 
 - **No datasheet.** Not on `sitronix.com.tw`, not mirrored by M5Stack, not found in this pass.
 - **No register map, no command set, no differences from ST7789V2/V/VW.**
@@ -46,7 +46,7 @@ and did not list the display in its own comparison table. M5GFX/LovyanGFX and ES
 the +52 / +40 GRAM gap and the `INVON` inversion.
 
 **Evidence status: `inferred`.** Supported by the absence of any contrary evidence and by the
-framework's silence, which is weak positive evidence. It is *not* verified, and a driver author
+framework's silence, which is weak positive evidence. It is _not_ verified, and a driver author
 targeting register-level behaviour should not rely on it. What would settle it: an ST7789P3
 datasheet, or a teardown photograph of a v1.1 unit's FPC-side controller marking.
 

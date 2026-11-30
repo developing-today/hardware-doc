@@ -13,7 +13,7 @@ and carries no design intent that is not already in the live project files besid
 
 **Why removal was OK:**
 
-1. **Nothing unique.** These are intermediate save states of the *panelised* project whose final
+1. **Nothing unique.** These are intermediate save states of the _panelised_ project whose final
    state is still present, uncompressed, in the parent directory. The design's real revision
    history lives in upstream git.
 2. **Fully reacquirable.** The entire `zerowriter_ink` snapshot in this repository was verified on
@@ -28,28 +28,28 @@ and 3D-printable outputs all remain in place.
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/zw_keyboard/Kicad/CAD/Zerowriter Keyboard-backups` |
-| Archived to | `archive/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/zw_keyboard/Kicad/CAD/Zerowriter Keyboard-backups` |
-| Type | directory of ZIP archives |
-| Size | **1327732 B** |
-| File count | **2** ZIP files |
-| Extracted-tree digest (`LC_ALL=C`) | `3b4efb9a836e93da061f2b9e092808f3ceaefd9d3b4ee413757c097eb87a2528` |
-| Producer | KiCad automatic project backup |
-| Author | Adam Wilk / Zerowriter |
-| Upstream repository | <https://github.com/zerowriter/zerowriter_ink> |
-| Upstream commit | `996207aca0677300ed5f1fdf762d9c9ec79f516e` ("source files") |
-| Upstream author / date | Adam Wilk `<adamwilk@MacBook-Air-3.local>` · 2026-05-13T19:02:20-04:00 |
-| Path within upstream repo | `design/zw_keyboard/Kicad/CAD/Zerowriter Keyboard-backups` |
-| License | **GPL-3.0** (`zerowriter_ink/LICENSE` — GNU GPL v3, 29 June 2007) |
-| Redistribution status | allowed (GPL-3.0; copyleft — redistribution must carry the license and source) |
-| Backup timestamps | encoded in the filenames below. The mtimes are all 2026-05-13 — the clone date, not the save date. |
+| Field                              | Value                                                                                                                                          |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original repo path                 | `devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/zw_keyboard/Kicad/CAD/Zerowriter Keyboard-backups`         |
+| Archived to                        | `archive/devices/zerowriter/zerowriter-ink/artifacts/source-snapshots/zerowriter_ink/design/zw_keyboard/Kicad/CAD/Zerowriter Keyboard-backups` |
+| Type                               | directory of ZIP archives                                                                                                                      |
+| Size                               | **1327732 B**                                                                                                                                  |
+| File count                         | **2** ZIP files                                                                                                                                |
+| Extracted-tree digest (`LC_ALL=C`) | `3b4efb9a836e93da061f2b9e092808f3ceaefd9d3b4ee413757c097eb87a2528`                                                                             |
+| Producer                           | KiCad automatic project backup                                                                                                                 |
+| Author                             | Adam Wilk / Zerowriter                                                                                                                         |
+| Upstream repository                | <https://github.com/zerowriter/zerowriter_ink>                                                                                                 |
+| Upstream commit                    | `996207aca0677300ed5f1fdf762d9c9ec79f516e` ("source files")                                                                                    |
+| Upstream author / date             | Adam Wilk `<adamwilk@MacBook-Air-3.local>` · 2026-05-13T19:02:20-04:00                                                                         |
+| Path within upstream repo          | `design/zw_keyboard/Kicad/CAD/Zerowriter Keyboard-backups`                                                                                     |
+| License                            | **GPL-3.0** (`zerowriter_ink/LICENSE` — GNU GPL v3, 29 June 2007)                                                                              |
+| Redistribution status              | allowed (GPL-3.0; copyleft — redistribution must carry the license and source)                                                                 |
+| Backup timestamps                  | encoded in the filenames below. The mtimes are all 2026-05-13 — the clone date, not the save date.                                             |
 
 ### Files (these are the compressed originals; sizes are pre-extraction)
 
-| File | Bytes | mtime | SHA-256 |
-|---|---:|---|---|
+| File                                        |  Bytes | mtime      | SHA-256                                                            |
+| ------------------------------------------- | -----: | ---------- | ------------------------------------------------------------------ |
 | `Zerowriter Keyboard-2026-02-17_161947.zip` | 663866 | 2026-05-13 | `1f1016b4faddb7dde6c480616d07907cdaac43290fcc912d9528ba3c77d96a6b` |
 | `Zerowriter Keyboard-2026-04-06_171853.zip` | 663866 | 2026-05-13 | `1f1016b4faddb7dde6c480616d07907cdaac43290fcc912d9528ba3c77d96a6b` |
 
@@ -60,11 +60,11 @@ uncompressed in the parent directory. Inspect on demand with `unzip -l` / `unzip
 
 This material is **not standalone**. It is part of a snapshot of [`zerowriter/zerowriter_ink`](https://github.com/zerowriter/zerowriter_ink) taken at a single pinned commit; re-acquiring it means fetching that commit, not hunting the file individually.
 
-| Field | Value |
-| --- | --- |
-| Base repository | [`zerowriter/zerowriter_ink`](https://github.com/zerowriter/zerowriter_ink) |
-| Base commit | [`996207aca0677300ed5f1fdf762d9c9ec79f516e`](https://github.com/zerowriter/zerowriter_ink/tree/996207aca0677300ed5f1fdf762d9c9ec79f516e) |
-| Tree at that commit | <https://github.com/zerowriter/zerowriter_ink/tree/996207aca0677300ed5f1fdf762d9c9ec79f516e> |
+| Field               | Value                                                                                                                                    |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Base repository     | [`zerowriter/zerowriter_ink`](https://github.com/zerowriter/zerowriter_ink)                                                              |
+| Base commit         | [`996207aca0677300ed5f1fdf762d9c9ec79f516e`](https://github.com/zerowriter/zerowriter_ink/tree/996207aca0677300ed5f1fdf762d9c9ec79f516e) |
+| Tree at that commit | <https://github.com/zerowriter/zerowriter_ink/tree/996207aca0677300ed5f1fdf762d9c9ec79f516e>                                             |
 
 ```bash
 git clone https://github.com/zerowriter/zerowriter_ink

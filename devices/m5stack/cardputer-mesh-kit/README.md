@@ -8,20 +8,20 @@ A bundle, not a new board: a **Cardputer ADV in a green back shell** plus a **Ca
 an antenna and hardware, pre-flashed with Meshtastic and — uniquely — **eligible for Meshtastic
 device registration**.
 
-| Component | Record |
-|---|---|
-| Cardputer ADV (host) | [`../cardputer-adv/`](../cardputer-adv/README.md) — **full depth** |
-| Cap LoRa-1262 (module) | [`../cap-lora-1262/`](../cap-lora-1262/README.md) — *owned by a different session* |
+| Component                   | Record                                                                               |
+| --------------------------- | ------------------------------------------------------------------------------------ |
+| Cardputer ADV (host)        | [`../cardputer-adv/`](../cardputer-adv/README.md) — **full depth**                   |
+| Cap LoRa-1262 (module)      | [`../cap-lora-1262/`](../cap-lora-1262/README.md) — _owned by a different session_   |
 | The host-side CAP interface | [`../cardputer-adv/features/cap-header.md`](../cardputer-adv/features/cap-header.md) |
 
 ## Contents
 
-* 1 × Cardputer-Adv (**Green Back Shell Version** — the only place this colourway is sold)
-* 1 × Cap LoRa-1262
-* 1 × LoRa rubber-duck antenna, **RP-SMA**, 108 × 9.3 mm, 3 dBi
-* 2 × M2 × 4 mm cap-head machine screws
-* 1 × 1.5 mm hex key
-* 1 × safety-warning sticker
+- 1 × Cardputer-Adv (**Green Back Shell Version** — the only place this colourway is sold)
+- 1 × Cap LoRa-1262
+- 1 × LoRa rubber-duck antenna, **RP-SMA**, 108 × 9.3 mm, 3 dBi
+- 2 × M2 × 4 mm cap-head machine screws
+- 1 × 1.5 mm hex key
+- 1 × safety-warning sticker
 
 **Bundle arithmetic:** ADV $29.90 + Cap LoRa-1262 $14.50 = $44.40 versus **$48.00**. The $3.60
 premium buys the antenna, the fasteners, the green shell — and the registration entitlement.
@@ -34,8 +34,8 @@ M5Stack states it plainly:
 > are **not eligible** for Meshtastic authorization registration."
 
 Registration flow: flash Meshtastic (pre-flashed at the factory) → attach the Cap →
-USB-C to a computer → `https://meshtastic-reg.m5stack.com/` → *Connect Device* → select port →
-*Connect*. After success the Meshtastic app shows the device model and an authorisation mark.
+USB-C to a computer → `https://meshtastic-reg.m5stack.com/` → _Connect Device_ → select port →
+_Connect_. After success the Meshtastic app shows the device model and an authorisation mark.
 
 **Practical consequence:** an ADV plus a separately bought Cap LoRa-1262 runs identical firmware
 and joins the same mesh, but cannot claim the licensed-device badge. If that matters, buy the
@@ -45,22 +45,22 @@ kit; if it does not, buy the parts and save $3.60.
 
 Host specs are the ADV's. The kit adds:
 
-| Item | Value |
-|---|---|
-| LoRa transceiver | **SX1262** |
-| Frequency | 868 – 923 MHz |
-| Programmable bit rate | up to 300 kbps |
-| TX power | **+22 dBm** |
-| RX sensitivity | **−147 dBm** (low data rate) |
-| Modulations | FSK / GFSK / MSK / LoRa / OOK |
-| LoRa operating current | DC 5 V @ 163.4 mA |
-| Antenna | RP-SMA (female), 108 × 9.3 mm, 3 dBi |
-| GNSS module | **[ATGM336H-6N](../../../components/zhongkewei/atgm336h-6n/README.md) @ [AT6668](../../../components/zhongkewei/at6668/README.md)** — via the bundled Cap LoRa-1262 |
-| GNSS interface | UART, **115200 8N1** |
-| Constellations | GPS / QZSS / BD2 / BD3 / GAL / GLO, 50 channels |
-| GNSS accuracy | < 1.5 m CEP50, up to 10 Hz |
-| TTFF | cold 23 s, hot 1 s |
-| Cap size / kit weight | 84.0 × 24.0 × 15.2 mm; 77.2 g product, 127.2 g gross |
+| Item                   | Value                                                                                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LoRa transceiver       | **SX1262**                                                                                                                                                          |
+| Frequency              | 868 – 923 MHz                                                                                                                                                       |
+| Programmable bit rate  | up to 300 kbps                                                                                                                                                      |
+| TX power               | **+22 dBm**                                                                                                                                                         |
+| RX sensitivity         | **−147 dBm** (low data rate)                                                                                                                                        |
+| Modulations            | FSK / GFSK / MSK / LoRa / OOK                                                                                                                                       |
+| LoRa operating current | DC 5 V @ 163.4 mA                                                                                                                                                   |
+| Antenna                | RP-SMA (female), 108 × 9.3 mm, 3 dBi                                                                                                                                |
+| GNSS module            | **[ATGM336H-6N](../../../components/zhongkewei/atgm336h-6n/README.md) @ [AT6668](../../../components/zhongkewei/at6668/README.md)** — via the bundled Cap LoRa-1262 |
+| GNSS interface         | UART, **115200 8N1**                                                                                                                                                |
+| Constellations         | GPS / QZSS / BD2 / BD3 / GAL / GLO, 50 channels                                                                                                                     |
+| GNSS accuracy          | < 1.5 m CEP50, up to 10 Hz                                                                                                                                          |
+| TTFF                   | cold 23 s, hot 1 s                                                                                                                                                  |
+| Cap size / kit weight  | 84.0 × 24.0 × 15.2 mm; 77.2 g product, 127.2 g gross                                                                                                                |
 
 Component records: [`semtech/sx1262`](../../../components/semtech/sx1262/README.md) (existing);
 the ATGM336H, PI4IOE5V6408 and FM8625H belong to the
@@ -78,21 +78,21 @@ the ATGM336H, PI4IOE5V6408 and FM8625H belong to the
 
 The Cap consumes **every** CAP signal pin:
 
-| Cap function | Host GPIO | Host role |
-|---|---|---|
-| LoRa `NSS` | **G5** | SPI CS |
-| LoRa `RST` | **G3** | out |
-| LoRa `IRQ`/`DIO1` | **G4** | in |
-| LoRa `BUSY` | **G6** | in |
-| LoRa SPI | G40 / G14 / G39 | **shared with the microSD card** |
-| GNSS → host | **G15** | host **RX** |
-| host → GNSS | **G13** | host **TX** |
-| I²C (PI4IOE5V6408, HY2.0-4P) | G8 / G9 | **the host's internal bus** — shares with TCA8418 `0x34`, ES8311 `0x18`, BMI270 `0x69` |
+| Cap function                 | Host GPIO       | Host role                                                                              |
+| ---------------------------- | --------------- | -------------------------------------------------------------------------------------- |
+| LoRa `NSS`                   | **G5**          | SPI CS                                                                                 |
+| LoRa `RST`                   | **G3**          | out                                                                                    |
+| LoRa `IRQ`/`DIO1`            | **G4**          | in                                                                                     |
+| LoRa `BUSY`                  | **G6**          | in                                                                                     |
+| LoRa SPI                     | G40 / G14 / G39 | **shared with the microSD card**                                                       |
+| GNSS → host                  | **G15**         | host **RX**                                                                            |
+| host → GNSS                  | **G13**         | host **TX**                                                                            |
+| I²C (PI4IOE5V6408, HY2.0-4P) | G8 / G9         | **the host's internal bus** — shares with TCA8418 `0x34`, ES8311 `0x18`, BMI270 `0x69` |
 
 With a Cap fitted the ADV has **no free GPIO left** apart from the Grove port.
 
-**The step people miss:** M5Stack states that initialising the radio requires *"Enable the RF
-antenna switch: set **P0 of the PI4IOE I/O expander to HIGH**"*. That expander is on the host's
+**The step people miss:** M5Stack states that initialising the radio requires _"Enable the RF
+antenna switch: set **P0 of the PI4IOE I/O expander to HIGH**"_. That expander is on the host's
 internal I²C bus. Omit it and the SX1262 transmits into a disconnected antenna.
 
 ## ⚠ A documentation defect on this product's page
@@ -107,21 +107,21 @@ firmware `uart_set_pin(port, GPIO_NUM_13 /*tx*/, GPIO_NUM_15 /*rx*/)`, and Mesht
 
 ## Firmware
 
-| Route | Notes |
-|---|---|
-| **Meshtastic upstream** | env `m5stack-cardputer-adv`, `board = m5stack-stamps3`, `default_8MB.csv`. HEAD `be2f68b5` (2026-09-03). **This is what ships.** |
-| M5Stack factory `CardputerADV` branch | includes `main/hal/cap_lora868/` — SX1262 via a vendored RadioLib HAL, `TinyGPSPlus`, and `app_lora_chat` |
-| `d4rkmen/plai` | ADV-only Meshtastic client. A user reports it *"automatically detected the lora cap and switched configurations"* (r/CardPuter, 2026-08-05) |
-| MeshCore ports ×3 | `Stachugit`, `sosprz`, `MultiMote` — a different mesh protocol on the same hardware |
-| `ratspeak/rsCardputer` | Reticulum / LXMF |
+| Route                                 | Notes                                                                                                                                       |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Meshtastic upstream**               | env `m5stack-cardputer-adv`, `board = m5stack-stamps3`, `default_8MB.csv`. HEAD `be2f68b5` (2026-09-03). **This is what ships.**            |
+| M5Stack factory `CardputerADV` branch | includes `main/hal/cap_lora868/` — SX1262 via a vendored RadioLib HAL, `TinyGPSPlus`, and `app_lora_chat`                                   |
+| `d4rkmen/plai`                        | ADV-only Meshtastic client. A user reports it _"automatically detected the lora cap and switched configurations"_ (r/CardPuter, 2026-08-05) |
+| MeshCore ports ×3                     | `Stachugit`, `sosprz`, `MultiMote` — a different mesh protocol on the same hardware                                                         |
+| `ratspeak/rsCardputer`                | Reticulum / LXMF                                                                                                                            |
 
 Tutorial: `https://docs.m5stack.com/en/guide/lora/meshtastic/cardputer_mesh_kit`
 (recorded, **not fetched** in this pass).
 
 ## Where it fits
 
-Before the kit existed, an r/meshtastic thread of **2026-03-11** asked *"Any reason not to just
-get a Cardputer with lora cap for 55 bucks total even after ship?"* (19 comments). The kit is
+Before the kit existed, an r/meshtastic thread of **2026-03-11** asked _"Any reason not to just
+get a Cardputer with lora cap for 55 bucks total even after ship?"_ (19 comments). The kit is
 M5Stack's answer: the same idea, cheaper, in one box, with a licence.
 
 Against a dedicated Meshtastic node it wins on **input** — a keyboard means composing messages

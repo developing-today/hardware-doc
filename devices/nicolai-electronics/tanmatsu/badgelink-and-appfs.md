@@ -4,13 +4,13 @@
 > Snapshot **2026-08-24**. Sources: [`badgeteam/esp32-component-badgelink`](https://github.com/badgeteam/esp32-component-badgelink) @ `3e3e695` (2026-05-01, **MIT**) and the launcher firmware @ `20022fce`.
 > **Nothing was built, flashed or run** — this is source reading.
 
-The vendor documentation covers *using* BadgeLink ([`development.md` §5](development.md#5-badgelink--managing-the-device-over-usb)). This page covers *how it works*, which matters if you want to write your own client, debug a transfer, or understand the failure modes.
+The vendor documentation covers _using_ BadgeLink ([`development.md` §5](development.md#5-badgelink--managing-the-device-over-usb)). This page covers _how it works_, which matters if you want to write your own client, debug a transfer, or understand the failure modes.
 
 ---
 
 ## 1. BadgeLink in one paragraph
 
-BadgeLink is a **Protobuf-over-COBS-over-USB-vendor-class** protocol for managing **NVS settings, AppFS applications and FAT filesystem contents** on ESP-IDF devices. It exists because the ESP32-P4 can swap its USB PHY away from USB-serial/JTAG to a TinyUSB vendor device — so the same USB-C port is either a debugger *or* a management interface, never both at once.
+BadgeLink is a **Protobuf-over-COBS-over-USB-vendor-class** protocol for managing **NVS settings, AppFS applications and FAT filesystem contents** on ESP-IDF devices. It exists because the ESP32-P4 can swap its USB PHY away from USB-serial/JTAG to a TinyUSB vendor device — so the same USB-C port is either a debugger _or_ a management interface, never both at once.
 
 Its own README is two lines long; the **authoritative specification is [`badgelink.proto`](https://github.com/badgeteam/esp32-component-badgelink/blob/main/badgelink.proto)**, 234 lines of proto3.
 
@@ -22,14 +22,14 @@ Its own README is two lines long; the **authoritative specification is [`badgeli
  Protobuf message  ->  COBS encode  ->  NUL terminator  ->  31-byte USB fragments
 ```
 
-| Layer | Detail |
-|---|---|
-| Serialisation | **proto3**, compiled with **nanopb** (vendored in-tree) |
-| Framing | **COBS** (Consistent Overhead Byte Stuffing), `cobs.c` — © 2025 Julian Scheffers, MIT |
-| Delimiter | COBS emits a **NUL terminator**; decode expects it still present |
-| Fragment | **31 bytes payload + 1 length byte = 32 bytes** (`fragment_t { uint8_t data[31]; uint8_t len; }`) |
-| RX queue | `CONFIG_BADGELINK_QUEUE_SIZE`, default **256 fragments**, range 16–1024 |
-| Transport | USB **vendor class** (TinyUSB), plus WebUSB from Chromium browsers |
+| Layer         | Detail                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| Serialisation | **proto3**, compiled with **nanopb** (vendored in-tree)                                           |
+| Framing       | **COBS** (Consistent Overhead Byte Stuffing), `cobs.c` — © 2025 Julian Scheffers, MIT            |
+| Delimiter     | COBS emits a **NUL terminator**; decode expects it still present                                  |
+| Fragment      | **31 bytes payload + 1 length byte = 32 bytes** (`fragment_t { uint8_t data[31]; uint8_t len; }`) |
+| RX queue      | `CONFIG_BADGELINK_QUEUE_SIZE`, default **256 fragments**, range 16–1024                           |
+| Transport     | USB **vendor class** (TinyUSB), plus WebUSB from Chromium browsers                                |
 
 COBS is the right choice here: it guarantees no NUL byte appears inside an encoded frame, so a single NUL unambiguously delimits messages on a byte stream — no escaping, no length prefix needed, worst-case overhead of 1 byte per 254.
 
@@ -69,16 +69,16 @@ Every packet carries a **`uint64` serial** for request/response correlation, and
 
 ### Requests
 
-| Request | Purpose |
-|---|---|
-| `appfs_action` | Manage installed applications |
-| `fs_action` | FAT filesystem operations |
-| `nvs_action` | Read/write NVS settings |
-| `upload_chunk` | Bulk data in |
-| `xfer_ctrl` | `XferContinue` / `XferAbort` / `XferFinish` |
-| `start_app` | Launch an app by slug, **with an argument string** |
-| `set_usb_mode` | `UsbModeDebug` ⇄ `UsbModeDevice` |
-| `version_req` | Negotiate |
+| Request        | Purpose                                            |
+| -------------- | -------------------------------------------------- |
+| `appfs_action` | Manage installed applications                      |
+| `fs_action`    | FAT filesystem operations                          |
+| `nvs_action`   | Read/write NVS settings                            |
+| `upload_chunk` | Bulk data in                                       |
+| `xfer_ctrl`    | `XferContinue` / `XferAbort` / `XferFinish`        |
+| `start_app`    | Launch an app by slug, **with an argument string** |
+| `set_usb_mode` | `UsbModeDebug` ⇄ `UsbModeDevice`                   |
+| `version_req`  | Negotiate                                          |
 
 Responses carry a `StatusCode` plus an optional payload (`download_chunk`, `appfs_resp`, `fs_resp`, `nvs_resp`, `version_resp`).
 
@@ -88,7 +88,7 @@ Responses carry a `StatusCode` plus an optional payload (`download_chunk`, `appf
 
 `FsActionType` — 11 operations:
 
-`List` · `Delete` · `Mkdir` · `Upload` · `Download` · `Stat` · **`Crc23`** *(sic — CRC-32, the enum name is a typo)* · `GetUsage` · `Rmdir` · `Copy` · `Rename`
+`List` · `Delete` · `Mkdir` · `Upload` · `Download` · `Stat` · **`Crc23`** _(sic — CRC-32, the enum name is a typo)_ · `GetUsage` · `Rmdir` · `Copy` · `Rename`
 
 `FsStat` returns `size`, **`mtime`/`ctime`/`atime` as `uint64`**, and `is_dir`. `FsUsage` returns `size` + `used`, so a client can show free space.
 
@@ -120,7 +120,7 @@ message AppfsMetadata {
 }
 ```
 
-Four fields only — **`slug`, `title`, `version`, `size`**. Note what is *absent*: no author, no signature, no checksum, no dependency list, no permissions. Richer metadata (categories, icons, licence, author) lives in the **app repository's `metadata.json`**, not on the device — see [`software-and-apps.md`](software-and-apps.md).
+Four fields only — **`slug`, `title`, `version`, `size`**. Note what is _absent_: no author, no signature, no checksum, no dependency list, no permissions. Richer metadata (categories, icons, licence, author) lives in the **app repository's `metadata.json`**, not on the device — see [`software-and-apps.md`](software-and-apps.md).
 
 Listing is paginated the same way (`list_offset` / `total_size`), and `AppfsActionResp` can return `FsUsage` so a client can show remaining app space.
 
@@ -128,9 +128,9 @@ Listing is paginated the same way (`list_offset` / `total_size`), and `AppfsActi
 
 From `tanmatsu-launcher/main/appfs_settings.c`, NVS namespace **`"appfs"`**:
 
-| Setting | Behaviour |
-|---|---|
-| `auto_cleanup` | Automatic removal of apps |
+| Setting              | Behaviour                            |
+| -------------------- | ------------------------------------ |
+| `auto_cleanup`       | Automatic removal of apps            |
 | `mismatch_reinstall` | Reinstall on version/target mismatch |
 
 Neither appears in the vendor documentation.
@@ -144,7 +144,7 @@ ln -s managed_components/badgeteam__appfs bootloader_components/appfs
 ln -s managed_components/badgeteam__appfs/bootloader_main bootloader_components/main
 ```
 
-⚠ **The symlink step is mandatory and easy to miss.** Adding the dependency exposes the API but does *not* apply the bootloader modification — you get a build that compiles cleanly and cannot launch apps. Apps themselves need no changes; only a *launcher* needs the component.
+⚠ **The symlink step is mandatory and easy to miss.** Adding the dependency exposes the API but does _not_ apply the bootloader modification — you get a build that compiles cleanly and cannot launch apps. Apps themselves need no changes; only a _launcher_ needs the component.
 
 ## 8. USB mode switching
 
@@ -165,7 +165,7 @@ Stated as design facts, not criticisms — the threat model for a hacker badge i
 
 - **No authentication anywhere in the protocol.** Anything that can open the USB vendor interface can read and write NVS, the FAT filesystem and AppFS, and launch arbitrary installed apps.
 - **No signature or integrity field on `AppfsMetadata`.** CRC-32 protects transfers against corruption, not tampering — it is not a MAC.
-- **Secure boot is permanently disabled by design** on Tanmatsu, *"to prevent accidental bricking"*.
+- **Secure boot is permanently disabled by design** on Tanmatsu, _"to prevent accidental bricking"_.
 - **WebUSB means a web page can drive all of this**, subject to the browser's device-permission prompt.
 
 For a device intended to be modified this is a coherent set of choices. Just do not treat a Tanmatsu as a trusted store for secrets, and be deliberate about which pages you grant WebUSB access.
@@ -178,14 +178,14 @@ Because the schema is plain proto3, **you can generate a client in any language*
 
 ## 11. Gaps
 
-| Question | Status |
-|---|---|
-| USB VID/PID for the vendor interface | **Not found** in the component source — likely set by the host firmware's TinyUSB descriptor, not by BadgeLink |
-| AppFS **on-flash** layout (headers, page tables) | **Partially resolved** — real component now fetched (`esp32-component-appfs` @ `eee29be`). Boot selection and OTA-slot substitution documented in §12; the sector/page allocation format is still not fully transcribed |
-| What `sync` does exactly | Present in `Packet`; handler not traced |
-| Are protocol versions 1 and 2 documented anywhere? | **No** — only `min()` negotiation is visible |
-| Practical transfer throughput | **Unmeasured** — no hardware |
-| `FsActionCrc23` naming | Enum typo for CRC-32; harmless but will confuse generated clients |
+| Question                                           | Status                                                                                                                                                                                                                  |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| USB VID/PID for the vendor interface               | **Not found** in the component source — likely set by the host firmware's TinyUSB descriptor, not by BadgeLink                                                                                                          |
+| AppFS **on-flash** layout (headers, page tables)   | **Partially resolved** — real component now fetched (`esp32-component-appfs` @ `eee29be`). Boot selection and OTA-slot substitution documented in §12; the sector/page allocation format is still not fully transcribed |
+| What `sync` does exactly                           | Present in `Packet`; handler not traced                                                                                                                                                                                 |
+| Are protocol versions 1 and 2 documented anywhere? | **No** — only `min()` negotiation is visible                                                                                                                                                                            |
+| Practical transfer throughput                      | **Unmeasured** — no hardware                                                                                                                                                                                            |
+| `FsActionCrc23` naming                             | Enum typo for CRC-32; harmless but will confuse generated clients                                                                                                                                                       |
 
 ---
 
@@ -241,13 +241,13 @@ coprocessor**, backed by a 32.768 kHz watch crystal (`Y3`) and kept alive by the
 (`LR8341A-M25`) fed from the LiPo — see [`keyboard.md` §1.10](keyboard.md). So the clock survives
 "off", but from the main battery, not a CR2032. Remove the LiPo and you lose the time.
 
-| | AppFS boot selection | Timekeeping |
-|---|---|---|
-| Where | ESP32-P4 RTC retained SRAM | CH32V203 coprocessor + 32.768 kHz crystal |
-| Powered by | `+3.3V` main rail | 2.5 V standby LDO from the LiPo |
-| Survives reset | ✅ | ✅ |
-| Survives power off | ❌ (and need not) | ✅ while a LiPo is connected |
-| Coin cell | **none** | **none** |
+|                    | AppFS boot selection       | Timekeeping                               |
+| ------------------ | -------------------------- | ----------------------------------------- |
+| Where              | ESP32-P4 RTC retained SRAM | CH32V203 coprocessor + 32.768 kHz crystal |
+| Powered by         | `+3.3V` main rail          | 2.5 V standby LDO from the LiPo           |
+| Survives reset     | ✅                         | ✅                                        |
+| Survives power off | ❌ (and need not)          | ✅ while a LiPo is connected              |
+| Coin cell          | **none**                   | **none**                                  |
 
 ### The bootloader's decision
 
@@ -292,7 +292,7 @@ That is a genuinely good safety property, and it explains why "reboot" is the un
 > **Is the launcher "included"?**
 
 The launcher is **ordinary firmware in `ota_0`** — it is not part of AppFS and AppFS does not contain
-it. AppFS is a *separate partition* the bootloader can be redirected into. **The launcher is the
+it. AppFS is a _separate partition_ the bootloader can be redirected into. **The launcher is the
 default boot target**; an app only runs when a valid one-shot selection is present in RTC memory.
 
 Flashing your own firmware to `ota_0` replaces the launcher and you simply never get the app menu
@@ -321,13 +321,25 @@ matches the launcher side, where `plugin.json`'s `permissions` array is
 `idf_component.yml` at `eee29be`:
 
 ```yaml
-targets: [esp32, esp32s3, esp32c6, esp32p4, esp32c5, esp32c3, esp32c61, esp32h2, esp32s31, esp32c2]
+targets:
+  [
+    esp32,
+    esp32s3,
+    esp32c6,
+    esp32p4,
+    esp32c5,
+    esp32c3,
+    esp32c61,
+    esp32h2,
+    esp32s31,
+    esp32c2,
+  ]
 dependencies: { idf: ">=6.0.2", cmake_utilities: "0.*" }
 license: Apache-2.0
 ```
 
-Substantially wider than the documentation's *"bootloader modifications for the ESP32, ESP32-C6 and
-ESP32-P4 included. Other ESP32 variants are not supported yet"* — that statement is **stale**. See
+Substantially wider than the documentation's _"bootloader modifications for the ESP32, ESP32-C6 and
+ESP32-P4 included. Other ESP32 variants are not supported yet"_ — that statement is **stale**. See
 [`portability.md`](portability.md).
 
 ## Related

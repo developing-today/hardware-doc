@@ -7,26 +7,26 @@
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| Original repo path | `components/espressif/esp32-s3-wroom-1u/artifacts/certification/2AC7Z-ESPS3WROOM1U-user-manual.pdf` |
-| Archived to | `/home/user/repo-archive/hardware-doc/components/espressif/esp32-s3-wroom-1u/artifacts/certification/2AC7Z-ESPS3WROOM1U-user-manual.pdf` |
-| Type | file (PDF, magic-byte validated `%PDF`) |
-| Size | 683,156 B (0.65 MiB) |
-| SHA-256 | `5cc0887f55ee8649188fd38b926130f7d72ece3ac3d821f69a17f7d725619c13` |
-| FCC ID | **`2AC7Z-ESPS3WROOM1U`** |
-| Exhibit type | **Users Manual** |
-| Exhibit title, as filed | User manual |
-| FCC document id | 5786851 |
-| Upstream publication date | 2022-09-27 |
-| Grant date | 2022-03-31 |
-| Equipment class | 2.4GHz Wi-Fi & BT IoT Module, 2402-2480 MHz, 2412-2462 MHz |
-| Applicant | ESPRESSIF SYSTEMS (SHANGHAI) CO., LTD 🇨🇳 |
-| Test firm | Sporton International Inc. (Kunshan) |
-| Retrieved | 2026-09-11 |
-| Licence | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
-| Redistribution status | **`allowed`** |
-| Disposition | `archive`, placeholder in repository |
+| Field                     | Value                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Original repo path        | `components/espressif/esp32-s3-wroom-1u/artifacts/certification/2AC7Z-ESPS3WROOM1U-user-manual.pdf`                                                                      |
+| Archived to               | `/home/user/repo-archive/hardware-doc/components/espressif/esp32-s3-wroom-1u/artifacts/certification/2AC7Z-ESPS3WROOM1U-user-manual.pdf`                                 |
+| Type                      | file (PDF, magic-byte validated `%PDF`)                                                                                                                                  |
+| Size                      | 683,156 B (0.65 MiB)                                                                                                                                                     |
+| SHA-256                   | `5cc0887f55ee8649188fd38b926130f7d72ece3ac3d821f69a17f7d725619c13`                                                                                                       |
+| FCC ID                    | **`2AC7Z-ESPS3WROOM1U`**                                                                                                                                                 |
+| Exhibit type              | **Users Manual**                                                                                                                                                         |
+| Exhibit title, as filed   | User manual                                                                                                                                                              |
+| FCC document id           | 5786851                                                                                                                                                                  |
+| Upstream publication date | 2022-09-27                                                                                                                                                               |
+| Grant date                | 2022-03-31                                                                                                                                                               |
+| Equipment class           | 2.4GHz Wi-Fi & BT IoT Module, 2402-2480 MHz, 2412-2462 MHz                                                                                                               |
+| Applicant                 | ESPRESSIF SYSTEMS (SHANGHAI) CO., LTD 🇨🇳                                                                                                                                 |
+| Test firm                 | Sporton International Inc. (Kunshan)                                                                                                                                     |
+| Retrieved                 | 2026-09-11                                                                                                                                                               |
+| Licence                   | **US Government public record.** FCC equipment-authorisation exhibits are published by a federal agency under 47 CFR §2.1033 and carry no copyright claim by the agency. |
+| Redistribution status     | **`allowed`**                                                                                                                                                            |
+| Disposition               | `archive`, placeholder in repository                                                                                                                                     |
 
 ## How to get it back
 

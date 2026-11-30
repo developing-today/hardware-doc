@@ -5,15 +5,15 @@
 
 ## Capability summary
 
-| Property | Value |
-|---|---|
-| Resolution | 800 × 480, native landscape scan |
-| Depth | **1 bpp black/white.** No grayscale path on this board |
-| Controller | **SSD1677** or **UC8179** or **UC8279**, batch-dependent |
-| Bus | 4-wire SPI, write-only (no MISO on the normal path) |
-| Clock | 20 MHz (FreeInk) · 5 MHz (OEM) |
-| Orientation | `NO_FLIP` — pending hardware confirmation |
-| Power | Controller's **internal booster** (`0x0C` soft-start). No PMIC, no charge pump |
+| Property    | Value                                                                          |
+| ----------- | ------------------------------------------------------------------------------ |
+| Resolution  | 800 × 480, native landscape scan                                               |
+| Depth       | **1 bpp black/white.** No grayscale path on this board                         |
+| Controller  | **SSD1677** or **UC8179** or **UC8279**, batch-dependent                       |
+| Bus         | 4-wire SPI, write-only (no MISO on the normal path)                            |
+| Clock       | 20 MHz (FreeInk) · 5 MHz (OEM)                                                 |
+| Orientation | `NO_FLIP` — pending hardware confirmation                                      |
+| Power       | Controller's **internal booster** (`0x0C` soft-start). No PMIC, no charge pump |
 
 ## Hardware path
 
@@ -60,10 +60,10 @@ exception — it has no MISO at all and NVS is its only source of truth.)
 
 ## Refresh modes
 
-| Mode | Update-control byte (7.4.4) |
-|---|---|
-| Full | `0x22 = 0xF7` |
-| Fast / partial (DU) | `0x22 = 0xFC` |
+| Mode                | Update-control byte (7.4.4) |
+| ------------------- | --------------------------- |
+| Full                | `0x22 = 0xF7`               |
+| Fast / partial (DU) | `0x22 = 0xFC`               |
 
 Both then issue master activation `0x20` and wait BUSY. Border is set
 `0x3C = 0xC0` first.
@@ -79,16 +79,16 @@ and `applyXteinkDisplayController()` selects at boot.
 
 ## Limits and pitfalls
 
-| Limit | Kind | Note |
-|---|---|---|
-| 20 MHz SPI write | **silicon** | SSD1677 datasheet max for write mode |
-| 40 MHz | **out of spec** | The `Ssd1677Driver` 0-default is 40 MHz; boards leaving `displaySpiHz = 0` run out of spec |
-| ~38 ms/refresh plane write @20 MHz | **measured, on the X4** | Same controller; treat as indicative here |
-| 1 bpp only | **board** | No grayscale banks tuned for this device |
-| Bezel insets `{9,7,3,7}` | **board** | Without them, screens draw under the glass |
+| Limit                              | Kind                    | Note                                                                                       |
+| ---------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------ |
+| 20 MHz SPI write                   | **silicon**             | SSD1677 datasheet max for write mode                                                       |
+| 40 MHz                             | **out of spec**         | The `Ssd1677Driver` 0-default is 40 MHz; boards leaving `displaySpiHz = 0` run out of spec |
+| ~38 ms/refresh plane write @20 MHz | **measured, on the X4** | Same controller; treat as indicative here                                                  |
+| 1 bpp only                         | **board**               | No grayscale banks tuned for this device                                                   |
+| Bezel insets `{9,7,3,7}`           | **board**               | Without them, screens draw under the glass                                                 |
 
 **Pitfall — the app0 pin map.** If you derive pins from a dump, confirm which
-app slot `otadata` selects. app0 is a *different variant* and its map is wrong
+app slot `otadata` selects. app0 is a _different variant_ and its map is wrong
 here. See [`../factory-firmware.md`](../factory-firmware.md).
 
 ## Debugging
@@ -99,6 +99,6 @@ over serial, plus the MTP header (`RMTP 0xA2`) when the status line was driven �
 
 ## Status
 
-`hardware-confirmed` — *"the panel WORKS… it paints normally using the plain X4
+`hardware-confirmed` — _"the panel WORKS… it paints normally using the plain X4
 OTP waveform, no custom LUT, no explicit voltages, no PMIC, no GPIO
-power-enable."* **Open:** panel mount orientation.
+power-enable."_ **Open:** panel mount orientation.

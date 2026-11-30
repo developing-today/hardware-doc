@@ -9,8 +9,8 @@ sidebar_position: 2
 last_update:
   date: 04/08/2025
   author: rcsim
-createdAt: '2025-02-14'
-updatedAt: '2025-09-11'
+createdAt: "2025-02-14"
+updatedAt: "2025-09-11"
 url: https://wiki.seeedstudio.com/xiao_esp32s3_nuttx/
 ---
 
@@ -34,25 +34,25 @@ The Nuttx documentation provides a [guide](https://nuttx.apache.org/docs/latest/
 
 1. Download Espressif esptool(https://docs.espressif.com/projects/esptool/en/latest/esp32/):
 
-    ```bash
-    ~/nuttxspace/nuttx$ esptool.py version
-    esptool.py v4.8.1
-    4.8.1
-    ```
+   ```bash
+   ~/nuttxspace/nuttx$ esptool.py version
+   esptool.py v4.8.1
+   4.8.1
+   ```
 
 2. Create a workspace
 
-    ```bash
-    mkdir nuttxspace
-    ```
+   ```bash
+   mkdir nuttxspace
+   ```
 
 3. Clone the repositories
 
-    ```bash
-    cd nuttxspace
-    git clone https://github.com/apache/nuttx.git nuttx
-    git clone https://github.com/apache/nuttx-apps apps
-    ```
+   ```bash
+   cd nuttxspace
+   git clone https://github.com/apache/nuttx.git nuttx
+   git clone https://github.com/apache/nuttx-apps apps
+   ```
 
 The Apache Nuttx it's divided into two project:
 
@@ -75,20 +75,20 @@ Also it's possible to check the list of board-supported a running the command:
 
 4. Build NuttX (build process will generate the firmware binaries, including nuttx.uf2):
 
-    ```bash
-    cd nuttx
-    make distclean
-    ./tools/configure.sh xiao-esp32s3:nsh
-    make V=1
-    ```
+   ```bash
+   cd nuttx
+   make distclean
+   ./tools/configure.sh xiao-esp32s3:nsh
+   make V=1
+   ```
 
 5. The RESET and BOOT buttons can be used to enter “Bootloader” mode by press and hold the BOOT key while powering up and then press the RESET key once.
 
 6. Load the firmware using esptool.py:
 
-    ```bash
-    make flash ESPTOOL_PORT=/dev/ttyACM0 ESPTOOL_BINDIR=./
-    ```
+   ```bash
+   make flash ESPTOOL_PORT=/dev/ttyACM0 ESPTOOL_BINDIR=./
+   ```
 
 ## Hands-on
 
@@ -223,12 +223,13 @@ IO_INPUT_PIN_PULLDOWN
 To confirm the GPIO device files were created, type `ls/dev`. After typing, you can see some gpios were declared define on boards/arm/ra/xiao-esp32s3/include/board.h, which represent :
 
 - On board LED:
-  - Yellow            -> GPIO21
+
+  - Yellow -> GPIO21
 
 - GPIOs
-  - 1 Input           -> GPIO1
-  - 1 Input w/ IRQ    -> GPIO3
-  - 1 Output          -> GPIO2
+  - 1 Input -> GPIO1
+  - 1 Input w/ IRQ -> GPIO3
+  - 1 Output -> GPIO2
 
 ```bash
 nsh> ls /dev

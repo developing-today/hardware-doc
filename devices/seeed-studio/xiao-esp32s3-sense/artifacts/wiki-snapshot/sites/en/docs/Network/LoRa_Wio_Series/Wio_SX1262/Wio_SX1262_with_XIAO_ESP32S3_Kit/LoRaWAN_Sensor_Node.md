@@ -8,8 +8,8 @@ sidebar_position: 4
 last_update:
   date: 10/23/2024
   author: Evelyn Chen
-createdAt: '2024-10-25'
-updatedAt: '2026-01-07'
+createdAt: "2024-10-25"
+updatedAt: "2026-01-07"
 url: https://wiki.seeedstudio.com/wio_sx1262_xiao_esp32s3_for_lora_sensor_node/
 ---
 
@@ -145,7 +145,7 @@ The code is written in Arduino and is designed to configure a Wio-SX1262 module 
 Refer to https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/#software-preparation.
 
 - Install `DHT20` sensor library
-package:
+  package:
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/DHT.zip" target="_blank" rel="noopener noreferrer">
@@ -154,7 +154,7 @@ package:
 </div>
 
 - Install `RadioLib` library
-Note. Install **version 6.6.0**, otherwise the code will not compile.
+  Note. Install **version 6.6.0**, otherwise the code will not compile.
 
 ### Setup
 
@@ -272,8 +272,8 @@ function decodeUplink(input) {
   return {
     data: {
       temperature: temperature,
-      humidity: humidity
-    }
+      humidity: humidity,
+    },
   };
 }
 ```

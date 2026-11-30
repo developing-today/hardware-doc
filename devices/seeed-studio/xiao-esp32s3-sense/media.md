@@ -5,11 +5,11 @@
 
 ## Rights
 
-| Group | Source | Licence | Redistribution |
-|---|---|---|---|
-| Block diagram | Extracted from the CC BY-SA 4.0 schematic package | **CC BY-SA 4.0** | `allowed` (attribution: Seeed Studio) |
-| Official pinout diagrams | `files.seeedstudio.com/wiki/...` | none stated | **`unknown`** |
-| Product / assembly photography | `files.seeedstudio.com/wiki/...` | none stated | **`unknown`** |
+| Group                          | Source                                            | Licence          | Redistribution                        |
+| ------------------------------ | ------------------------------------------------- | ---------------- | ------------------------------------- |
+| Block diagram                  | Extracted from the CC BY-SA 4.0 schematic package | **CC BY-SA 4.0** | `allowed` (attribution: Seeed Studio) |
+| Official pinout diagrams       | `files.seeedstudio.com/wiki/...`                  | none stated      | **`unknown`**                         |
+| Product / assembly photography | `files.seeedstudio.com/wiki/...`                  | none stated      | **`unknown`**                         |
 
 No watermarks were removed and no image was altered other than renaming. Original filenames are recorded in the manifest.
 
@@ -27,15 +27,15 @@ The editable source is also retained as [`media/block-diagram-v1.5.drawio`](medi
 
 High-resolution, and the most practically useful images Seeed publishes.
 
-| File | Shows |
-|---|---|
-| `XIAO_ESP32-S3_Sense_front_pinout.png` (5.1 MB) | **Sense**, front — pin labels and functions |
-| `XIAO_ESP32-S3_Sense_back_pinout.png` (2.1 MB) | **Sense**, back — including the `BAT+`/`BAT−` pads |
-| `XIAO_ESP32-S3_front_pinout.png` (2.7 MB) | Plain XIAO ESP32S3, front |
-| `XIAO_ESP32-S3_back_pinout.png` (2.1 MB) | Plain XIAO ESP32S3, back |
-| `XIAO_ESP32-S3_Plus_front_pinout.png` (2.5 MB) | **Plus** variant, front — 18 GPIO |
-| `XIAO_ESP32-S3_Plus_back_pinout.png` (2.6 MB) | Plus variant, back |
-| `xiao-esp32s3-sense-pinout.jpg` (118 KB) | Compact combined pinout |
+| File                                            | Shows                                              |
+| ----------------------------------------------- | -------------------------------------------------- |
+| `XIAO_ESP32-S3_Sense_front_pinout.png` (5.1 MB) | **Sense**, front — pin labels and functions        |
+| `XIAO_ESP32-S3_Sense_back_pinout.png` (2.1 MB)  | **Sense**, back — including the `BAT+`/`BAT−` pads |
+| `XIAO_ESP32-S3_front_pinout.png` (2.7 MB)       | Plain XIAO ESP32S3, front                          |
+| `XIAO_ESP32-S3_back_pinout.png` (2.1 MB)        | Plain XIAO ESP32S3, back                           |
+| `XIAO_ESP32-S3_Plus_front_pinout.png` (2.5 MB)  | **Plus** variant, front — 18 GPIO                  |
+| `XIAO_ESP32-S3_Plus_back_pinout.png` (2.6 MB)   | Plus variant, back                                 |
+| `xiao-esp32s3-sense-pinout.jpg` (118 KB)        | Compact combined pinout                            |
 
 The Plus diagrams are included deliberately: the Plus is the most likely alternative purchase, and its **B2B connector is not compatible with the Sense camera board** — comparing the two back views makes the difference visible. See [`comparisons-and-recommendations.md` §6](comparisons-and-recommendations.md#6-versus-the-xiao-esp32s3-plus--examined-from-the-schematics).
 
@@ -43,23 +43,23 @@ The Plus diagrams are included deliberately: the Plus is the most likely alterna
 
 ## Product and assembly
 
-| File | Shows |
-|---|---|
-| `xiaoesp32s3sense.jpg` | Product shot — the board as sold |
-| `xiao-esp32-s3-sense-overview.png` | Annotated feature overview |
+| File                               | Shows                                                                                   |
+| ---------------------------------- | --------------------------------------------------------------------------------------- |
+| `xiaoesp32s3sense.jpg`             | Product shot — the board as sold                                                        |
+| `xiao-esp32-s3-sense-overview.png` | Annotated feature overview                                                              |
 | `sense-daughterboard-detached.jpg` | **Mainboard and daughterboard separated** — the clearest view of the two-board sandwich |
-| `b2b-connector-detail.png` | Close-up of the board-to-board connector region |
-| `sense-assembly.png` | Assembly / mating |
+| `b2b-connector-detail.png`         | Close-up of the board-to-board connector region                                         |
+| `sense-assembly.png`               | Assembly / mating                                                                       |
 
 `sense-daughterboard-detached.jpg` is the most useful for identification: it shows that the camera, microphone and microSD are all on the removable board, and that the mainboard alone is a plain XIAO ESP32S3.
 
 ## Board renders (from the archived 3D models)
 
-| File | Shows |
-|---|---|
-| [`board-bottom-view.jpg`](media/board-bottom-view.jpg) | **Bottom face — the most legible view of the labelled pads anywhere.** `MTDO` `MTDI` `GND` `EN` `MTCK` `MTMS` `D+` `D−` and `BAT +/−` |
-| [`board-top-view.jpg`](media/board-top-view.jpg) | Top face — shield can with `FCC ID:Z4T-XIAOESP32S3`, `R`/`B` button silkscreen, U.FL connector, B2B footprint |
-| [`sense-assembled-render.jpg`](media/sense-assembled-render.jpg) | Sense stack assembled, camera fitted |
+| File                                                             | Shows                                                                                                                                 |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [`board-bottom-view.jpg`](media/board-bottom-view.jpg)           | **Bottom face — the most legible view of the labelled pads anywhere.** `MTDO` `MTDI` `GND` `EN` `MTCK` `MTMS` `D+` `D−` and `BAT +/−` |
+| [`board-top-view.jpg`](media/board-top-view.jpg)                 | Top face — shield can with `FCC ID:Z4T-XIAOESP32S3`, `R`/`B` button silkscreen, U.FL connector, B2B footprint                         |
+| [`sense-assembled-render.jpg`](media/sense-assembled-render.jpg) | Sense stack assembled, camera fitted                                                                                                  |
 
 These were mined out of Seeed's 3D-model ZIPs before those were archived — see
 [`artifacts/cad/ARCHIVED-3D-MODELS.md`](artifacts/cad/ARCHIVED-3D-MODELS.md). The bottom view
@@ -70,7 +70,7 @@ is what confirmed that **all four JTAG signals are broken out as user pads**, qu
 
 Stated plainly:
 
-- ~~No PCB photography~~ — **partly resolved**: the vendor 3D renders above show both faces clearly. Still no *teardown* or daughterboard component close-ups, no daughterboard component close-ups. This is why the [microphone part number](gaps-and-conflicts.md#7-microphone-part-number-not-established--resolved-2026-08-24) remains unidentified: a single sharp photo of the daughterboard silkscreen would likely settle it.
+- ~~No PCB photography~~ — **partly resolved**: the vendor 3D renders above show both faces clearly. Still no _teardown_ or daughterboard component close-ups, no daughterboard component close-ups. This is why the [microphone part number](gaps-and-conflicts.md#7-microphone-part-number-not-established--resolved-2026-08-24) remains unidentified: a single sharp photo of the daughterboard silkscreen would likely settle it.
 - **No revision-marking photographs** — nothing showing how to tell a v1.1 board from a v1.3 in hand.
 - **No thermal imagery**, despite thermals being a [recurring community complaint](community.md#42-a-hard-thermal-datum).
 - **No independent photography.** Everything here is vendor-produced, so it shows the product as marketed. Note the product photos show the **OV2640-era** camera; current units ship an OV3660.
@@ -78,6 +78,7 @@ Stated plainly:
 Regulatory filings (FCC internal photos) would supply several of these and were not mined.
 
 ## Related
+
 - [`media/manifest.json`](media/manifest.json) — hashes, source URLs, original filenames
 - [`pinouts-and-buses.md`](pinouts-and-buses.md) — authoritative netlist-derived pin data
 - [`README.md`](README.md) — device overview
