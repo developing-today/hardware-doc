@@ -1,3 +1,5 @@
 .github
 archive
 *.pdf
+**/*.html
+**/*.htm
