@@ -210,12 +210,12 @@ firmware but cannot claim the authorised-device mark. See
 | Duty-cycle handling         | none in any vendor code                                                                                    |
 
 Practical consequence, reported repeatedly by owners: **North-American buyers get an
-868 MHz antenna and have to source a 915 MHz one.** u/Hyena_Triangles, 2026-08-22:
-_"your antennae is 868MHz and for North America you need 915MHz … Edit: new antenna
+868 MHz antenna and have to source a 915 MHz one.** u/Hyena*Triangles, 2026-08-22:
+*"your antennae is 868MHz and for North America you need 915MHz … Edit: new antenna
 worked."_ ([r/CardPuter](https://old.reddit.com/r/CardPuter/comments/1vvlcs9/)). Another
 owner in the same thread reports the stock antenna working fine in NA, which is what you
 would expect from a mismatched-but-not-catastrophic whip. u/goattrybe: _"the 868mhz antenna
-will work for 915 btw … just a tiny difference in size"_
+will work for 915 btw … just a tiny difference in size"\_
 ([r/M5Stack, 2026-02-03](https://old.reddit.com/r/M5Stack/comments/1pzazbe/)). **[COM]**
 Three reports across the ~217 threads reviewed; that is enough to say the problem occurs,
 not enough to quantify how often.

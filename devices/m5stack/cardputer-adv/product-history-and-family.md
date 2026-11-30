@@ -80,8 +80,8 @@ magnetometer, an **RTC**, a **fuel gauge**, an **M5IOE1** I/O expander, USB host
 and Ethernet. The family resemblance is industrial design plus two component choices.
 
 The r/CardPuter thread of 2026-05-31 captures the confusion this causes better than any spec
-sheet. u/G33K_FISH: _"FYI, the ADV and the Zero are different. The Zero will be linux based. You
-can do things on the Zero you can not do on the ADV and vise versa."_
+sheet. u/G33K*FISH: *"FYI, the ADV and the Zero are different. The Zero will be linux based. You
+can do things on the Zero you can not do on the ADV and vise versa."\_
 
 ## Culture
 

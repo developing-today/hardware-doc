@@ -39,8 +39,8 @@ product**, recorded as such.
 **The recurring question, correctly answered twice:** can the CC1101 do LoRa? No — see
 [README §6](README.md).
 
-**What it is for**, per u/No_Confusion7932: _"Copy/read/transmit signals on the specified
-frequencies, and jam. The CC1101 also has a longer range."_ The "jam" part is illegal
+**What it is for**, per u/No*Confusion7932: *"Copy/read/transmit signals on the specified
+frequencies, and jam. The CC1101 also has a longer range."\_ The "jam" part is illegal
 essentially everywhere; recorded because it is what the community says, not as a
 recommendation. Same commenter links a YouTube demonstration of CC1101 use under Bruce
 firmware on a different device (`youtube.com/watch?v=BUwrWKDqtak`, 7:28–8:51) — **not
@@ -53,8 +53,8 @@ website."_ So **Bruce does not support this Cap yet** as of 2026-08-28.
 ## 3. Ordering intent (all the field evidence there is)
 
 u/Zatoichi80: _"I have mine ordered with the Zero, good to see more info on it."_
-u/Awkward_Can_1516: _"Ordered!"_ — 4 upvotes each. u/zellotron on the P4: _"Very keen …
-but it better damn well have PSRAM!"_
+u/Awkward*Can_1516: *"Ordered!"_ — 4 upvotes each. u/zellotron on the P4: _"Very keen …
+but it better damn well have PSRAM!"\_
 
 **No owner has posted a photograph, a measurement, or a working result.**
 

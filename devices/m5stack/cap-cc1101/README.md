@@ -187,10 +187,10 @@ Two independent, correct answers followed within the hour:
 
 - u/dargerlick: _"LoRa uses chirp spread spectrum modulation which is not supported on
   CC1101 chips."_
-- u/No_Confusion7932: _"No LoRa. … LoRa uses a proprietary spread spectrum modulation that
+- u/No*Confusion7932: *"No LoRa. … LoRa uses a proprietary spread spectrum modulation that
   is similar to and a derivative of chirp spread spectrum (CSS) modulation. Texas
   Instruments does not manufacture its own LoRa chips. LoRa technology and its associated
-  patents belong to Semtech."_
+  patents belong to Semtech."\_
 
 ([r/CardPuter 2026-08-28](https://old.reddit.com/r/CardPuter/comments/1w0nwti/)) **[COM]**
 
@@ -200,8 +200,8 @@ complain about explicitly.
 
 What the CC1101 _is_ good for: the same territory as a Flipper Zero's sub-GHz radio —
 capture, replay and analysis of OOK/FSK remotes, Wireless M-Bus at 868 MHz, and
-point-to-point FSK links. u/No_Confusion7932 again: _"It's like the Sub-GHz CC1101 on the
-Flipper Zero, except this Cap for the Cardputer has a longer range"_ — attributed to the
+point-to-point FSK links. u/No*Confusion7932 again: *"It's like the Sub-GHz CC1101 on the
+Flipper Zero, except this Cap for the Cardputer has a longer range"\_ — attributed to the
 external antenna and the per-band matching, which is a plausible interpretation but **not a
 measurement**.
 

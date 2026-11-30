@@ -65,9 +65,9 @@ filing, which was already at the FCC when this was posted.
 
 ### R1 — pre-release unit, positive
 
-[r/XTEINK `1w7wjw2`](https://old.reddit.com/r/XTEINK/comments/1w7wjw2/), u/Which_Heart_983,
-2026-09-05, **279 pts / 120 comments**. Self-identified: _"I was lucky to receive
-this sneak peek version."_ **Firsthand use of a vendor-supplied unit.**
+[r/XTEINK `1w7wjw2`](https://old.reddit.com/r/XTEINK/comments/1w7wjw2/), u/Which*Heart_983,
+2026-09-05, **279 pts / 120 comments**. Self-identified: *"I was lucky to receive
+this sneak peek version."\_ **Firsthand use of a vendor-supplied unit.**
 
 Claims, each a subjective firsthand impression unless noted:
 
@@ -88,8 +88,8 @@ Claims, each a subjective firsthand impression unless noted:
 
 ### R2 — pre-release unit, mixed
 
-[r/XTEINK `1w8bfew`](https://old.reddit.com/r/XTEINK/comments/1w8bfew/), u/Comprehensive_Oil426,
-2026-09-05, 98 pts. _"I had the privilege of receiving an X4C to review."_
+[r/XTEINK `1w8bfew`](https://old.reddit.com/r/XTEINK/comments/1w8bfew/), u/Comprehensive*Oil426,
+2026-09-05, 98 pts. *"I had the privilege of receiving an X4C to review."\_
 
 - _"This device is thin! … I thought I might break it if I squeezed too hard"_
 - _"much more faster and intuitive than the X3"_ — **stock firmware**, no
@@ -119,7 +119,7 @@ already have an X4 or X3, save your coins."_**
 ### R4 — X4 vs X4 Classic side by side
 
 [r/XTEINK `1wdo4sa`](https://old.reddit.com/r/XTEINK/comments/1wdo4sa/), 2026-09-11,
-u/Every_Purpose_1152 owns _"each iteration of the XTEINK devices"_. Cross-posted
+u/Every*Purpose_1152 owns *"each iteration of the XTEINK devices"\_. Cross-posted
 to r/xteinkereader as [`1wdo7xw`](https://old.reddit.com/r/xteinkereader/comments/1wdo7xw/).
 
 ### R5 — retail-store review, verbatim from the vendor's own page

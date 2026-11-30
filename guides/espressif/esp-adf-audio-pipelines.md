@@ -139,8 +139,8 @@ Counted by occurrence across the guide: **ES8388** (dominant, on the LyraT board
 
 ## 5. The audio memory budget — the most useful table in the document
 
-> "The spare internal Data-RAM is about **290 kB** with 'hello_world' example. For audio system this may be insufficient, and therefore the ESP32 incorporates the ability to use up to **4 MB** of external SPI RAM (i.e. PSRAM)…"
-> — ADF § 3.2.1 _Memory_, p. 332
+> "The spare internal Data-RAM is about **290 kB** with 'hello*world' example. For audio system this may be insufficient, and therefore the ESP32 incorporates the ability to use up to **4 MB** of external SPI RAM (i.e. PSRAM)…"
+> — ADF § 3.2.1 \_Memory*, p. 332
 
 > ⚠ "**Bluetooth and Wi-Fi can not coexist without PSRAM** because it will not leave enough memory for an audio application."
 > — ADF § 3.2.1, p. 332

@@ -67,15 +67,15 @@ Everything below gives the citation and the detail behind each cell. The display
 
 **This is the row people most often get wrong: ESP32 has _eight_ units, S3 and P4 have _four_.**
 
-| Property                  | ESP32                                                                                            | ESP32-S3                           | ESP32-P4                    |
-| ------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------- | --------------------------- |
-| Units                     | **8** (`PULSE_CNT_U0…U7`)                                                                        | **4** (`n` = 0…3)                  | **4** (`n` = 0…3)           |
-| Channels per unit         | **2** (`ch0`, `ch1`), functionally identical, sharing one counter                                | **2**                              | **2**                       |
-| Counter                   | **16-bit signed** up/down                                                                        | 16-bit, "count from 1 to 65535"    | **16-bit signed**           |
-| Clock                     | APB_CLK                                                                                          | APB_CLK (the _only_ clock in PCNT) | APB_CLK                     |
-| Max input pulse frequency | **40 MHz**                                                                                       | not stated in the feature list     | **f<sub>APB_CLK</sub> / 2** |
-| Glitch filter             | per-channel, on both signal and control inputs                                                   | yes                                | yes                         |
-| Per-channel controls      | `POS_MODE`/`NEG_MODE` (edge action) modified by `LCTRL_MODE`/`HCTRL_MODE` (control-signal level) | same model                         | same model                  |
+| Property                  | ESP32                                                                                            | ESP32-S3                            | ESP32-P4                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------- | --------------------------- |
+| Units                     | **8** (`PULSE_CNT_U0…U7`)                                                                        | **4** (`n` = 0…3)                   | **4** (`n` = 0…3)           |
+| Channels per unit         | **2** (`ch0`, `ch1`), functionally identical, sharing one counter                                | **2**                               | **2**                       |
+| Counter                   | **16-bit signed** up/down                                                                        | 16-bit, "count from 1 to 65535"     | **16-bit signed**           |
+| Clock                     | APB_CLK                                                                                          | APB*CLK (the \_only* clock in PCNT) | APB_CLK                     |
+| Max input pulse frequency | **40 MHz**                                                                                       | not stated in the feature list      | **f<sub>APB_CLK</sub> / 2** |
+| Glitch filter             | per-channel, on both signal and control inputs                                                   | yes                                 | yes                         |
+| Per-channel controls      | `POS_MODE`/`NEG_MODE` (edge action) modified by `LCTRL_MODE`/`HCTRL_MODE` (control-signal level) | same model                          | same model                  |
 
 **Citations [DOC]:**
 

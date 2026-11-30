@@ -139,7 +139,7 @@ Two of the LCD adapter's signals are **not** carried on the FPC and must be jump
 ## 7. Known limitations
 
 - **Flash is capped at 80 MHz with no auto-suspend.** 120 MHz and auto-suspend require contacting Espressif (S1). If your benchmark assumes 120 MHz flash, it does not apply here.
-- **This board cannot demonstrate the P4's sleep-current figures.** Espressif's own note: LDO_VO3/LDO_VO4 power on-board VDD domains and must be configured in software; leaving them on in Light/Deep-sleep gives "relatively high" consumption, and _"even when turned off, the total power consumption may still exceed the typical low-power specifications listed in the chip datasheet due to the board-level power architecture"_ (S1). Espressif recommends optimising the power architecture in your own hardware. Do not benchmark P4 sleep power here.
+- **This board cannot demonstrate the P4's sleep-current figures.** Espressif's own note: LDO*VO3/LDO_VO4 power on-board VDD domains and must be configured in software; leaving them on in Light/Deep-sleep gives "relatively high" consumption, and *"even when turned off, the total power consumption may still exceed the typical low-power specifications listed in the chip datasheet due to the board-level power architecture"\_ (S1). Espressif recommends optimising the power architecture in your own hardware. Do not benchmark P4 sleep power here.
 - **USB Type-C (HS) and USB Type-A (HS host) are mutually exclusive.**
 - **The C6 module has no USB path**; it needs an ESP-Prog on the module programming connector.
 - **The LCD and camera are optional accessories.** A bare board has no display and no camera.

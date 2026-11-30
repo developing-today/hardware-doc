@@ -213,11 +213,11 @@ The recurring worry is fragmentation, and the recurring answer is §8 of the com
 - u/304769 → u/Time-Guidance-5150, r/meshcore, 2026-06-06: _"Would this make our current HW garbage
   due to incompatibility?"_ → _"It should be compatible on subg band. I use it in experimental MC
   repeater now."_ (**firsthand-ownership**)
-- u/mosaic_hops, r/meshtastic, 2025-03-13 (19 pts) — the best early read anyone posted:
-  _"Multi-SF receive which could make a huge difference in mesh efficiency by enabling different SF
+- u/mosaic*hops, r/meshtastic, 2025-03-13 (19 pts) — the best early read anyone posted:
+  *"Multi-SF receive which could make a huge difference in mesh efficiency by enabling different SF
   for both legs of an asymmetric link along with support for Very Long Slow **without a TCXO**. Also
   some interesting opptys to use 2.4 GHz for near neighbors to take some load off of the Sub-GHz
-  band."_ (**informed-interpretation** — and it identified the two features that turned out to
+  band."\_ (**informed-interpretation** — and it identified the two features that turned out to
   matter, 14 months before hardware.)
 - u/ShakataGaNai, r/meshtastic, 2025-03-13 (**informed-interpretation**, and a useful corrective):
   _"This is nowhere close … These LoRa chips are integrated into larger packages by other parties,

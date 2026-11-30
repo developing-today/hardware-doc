@@ -1008,8 +1008,8 @@ This part please refer to《K230_PINOUT_V1.0_20230524》document.
 |                                                   |        |      |           |         |           |
 | Note：                                            |        |      |           |         |           |
 
-1. BP_DAT _represent the DDR_DQ_ Pins
-1. BP_A _represent the DDR_CA_ Pins
+1. BP*DAT \_represent the DDR_DQ* Pins
+1. BP*A \_represent the DDR_CA* Pins
 
 <div align=center>Table 3-3-4 common AC input conditions </div>
 

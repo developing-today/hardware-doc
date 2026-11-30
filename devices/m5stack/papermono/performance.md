@@ -120,8 +120,8 @@ second_, and the ratio between them is roughly 15–70×. The DKE panel manual's
 weak but real cross-source agreement about the magnitude.
 
 **One independent observation exists about refresh quality, and it is not a measurement.**
-CNX-Software noted "epd_fastest – 0.07 s; **note: ghosting visible in demo**" — an observation of
-M5Stack's own demo _video_, not of hardware. Consistent with the vendor's own precaution to
+CNX-Software noted "epd*fastest – 0.07 s; **note: ghosting visible in demo**" — an observation of
+M5Stack's own demo \_video*, not of hardware. Consistent with the vendor's own precaution to
 perform a full refresh after roughly ten partial refreshes.
 
 ## 3. Component-level specifications

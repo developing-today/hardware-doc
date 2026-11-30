@@ -163,8 +163,8 @@ This is where the three chips differ most, and it is genuinely well documented i
 
 ### 4.1 ESP32 — the 1.8 V trap (can destroy hardware)
 
-> "Some PSRAM chips are 1.8 V devices and some are 3.3 V. **The working voltage of the PSRAM chip must match the working voltage of the flash component.** … For a 1.8 V PSRAM chip, make sure to either set the **MTDI pin to a high signal level on bootup**, or program ESP32 eFuses to always use the VDD_SIO level of 1.8 V. **Not doing this can damage the PSRAM and/or flash chip.**"
-> — IDF-32 § _Support for External RAM_, p. 2443
+> "Some PSRAM chips are 1.8 V devices and some are 3.3 V. **The working voltage of the PSRAM chip must match the working voltage of the flash component.** … For a 1.8 V PSRAM chip, make sure to either set the **MTDI pin to a high signal level on bootup**, or program ESP32 eFuses to always use the VDD*SIO level of 1.8 V. **Not doing this can damage the PSRAM and/or flash chip.**"
+> — IDF-32 § \_Support for External RAM*, p. 2443
 
 ### 4.2 ESP32 — the 64 Mbit PSRAM silicon bug and 2T mode
 

@@ -58,9 +58,9 @@ the question is not re-opened.)_
 Hold the power button ~2 seconds until the red LED blinks, then release.
 ```
 
-This is stated by the **product page** (EN, zh_CN and ja) and by the **UiFlow2 page**.
-The **Arduino quick-start page contradicts it**, saying _"press and hold the reset button
-on the side of the device"_.
+This is stated by the **product page** (EN, zh*CN and ja) and by the **UiFlow2 page**.
+The **Arduino quick-start page contradicts it**, saying *"press and hold the reset button
+on the side of the device"\_.
 
 **The Arduino page is wrong.** The schematic shows exactly three switches on the KEY/RGB
 sub-board — `S1` (`PWR_BTN`), `S2` (`G2_KEY1`), `S3` (`G3_KEY2`) — and **no separate reset

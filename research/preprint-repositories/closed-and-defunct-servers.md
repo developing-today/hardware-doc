@@ -188,10 +188,10 @@ Ranked by observed durability:
 
 1. **Large shared scholarly hosts — OSF, HAL, Zenodo, Wikimedia, `nature.com`.** Zero
    observed losses. Content from services shut down in 2020 is still API-addressable in 2026. Twelve of the eighteen rows in §1 are alive because of this.
-2. **University-operated static file trees.** mp_arc (Apache at UT Austin, 1991 PostScript
+2. **University-operated static file trees.** mp*arc (Apache at UT Austin, 1991 PostScript
    still byte-identical and served — the gzip header still records a 1997-04-26 mtime),
    RoA (Rutgers SAS), CogPrints (Southampton's web archive). Slightly worse than (1) in that
-   finding aids get lost, far better in that the _bytes_ are untouched for decades.
+   finding aids get lost, far better in that the \_bytes* are untouched for decades.
 3. **Commercial-publisher platforms.** Fine until the publisher's strategy changes, then
    fine anyway because publishers maintain DOI resolution — but you must have used the DOI.
    Increasingly guarded by Cloudflare, which breaks scripted access without breaking
@@ -229,15 +229,15 @@ Do these in order. Each is cheap.
 5. **Prefer servers with a named dark archive.** Portico and CLOCKSS/LOCKSS agreements are
    the only _contractual_ preservation guarantees in this landscape; everything else is a
    promise by an institution. Of the servers in this record I found **no** explicit dark-archive
-   statement for mp_arc, RoA, LingBuzz or any OSF-hosted provider — COS's own language is
-   _"as part of COS's ongoing commitment to Open Science"_ (S3) [DOC], which is a commitment,
+   statement for mp*arc, RoA, LingBuzz or any OSF-hosted provider — COS's own language is
+   *"as part of COS's ongoing commitment to Open Science"\_ (S3) [DOC], which is a commitment,
    not a contract. **[NOT-VERIFIED]:** whether OSF preprints are covered by any third-party
    dark archive. Treat this as an open question, not as a gap.
 6. **Sanity-check liveness properly, because the obvious signals lie.** In this dataset:
    HTTP 200 did not mean alive (OSF's 4,207-byte SPA shell for non-existent providers;
-   mp_arc's 174-byte "Found no abstract" at status 200); a valid TLS certificate did not
+   mp*arc's 174-byte "Found no abstract" at status 200); a valid TLS certificate did not
    mean alive (§2.5); and a professionally rendering front page did not mean alive (§2.6).
-   What _did_ work: **an API or OAI-PMH count**, and **the date of the newest item**.
+   What \_did* work: **an API or OAI-PMH count**, and **the date of the newest item**.
 7. **When the HTML is defended, try the machine interface.** Repeatedly true here: hprints'
    web front is behind an Anubis proof-of-work wall while the HAL Solr API answers a bare
    `curl`; ESS Open Archive 403s every user-agent while Crossref serves its whole corpus;

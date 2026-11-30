@@ -112,11 +112,11 @@ the largest in the family: _"CARDPUTER ZERO 😱"_ (r/CardPuter 2026-03-06, ↑6
 _"CardputerZero KickStarter !!!"_ (2026-04-16, ↑283/**140 comments**), and an AMA
 (2026-04-17, ↑151/114). _"Cardputer Zero is the same thickness as the ADV!"_ (2026-05-05, ↑370).
 
-The recurring confusion is exactly the one this record exists to clear up. u/G33K_FISH,
-r/CardPuter 2026-05-31: _"FYI, the ADV and the Zero are different. The Zero will be linux based.
+The recurring confusion is exactly the one this record exists to clear up. u/G33K*FISH,
+r/CardPuter 2026-05-31: *"FYI, the ADV and the Zero are different. The Zero will be linux based.
 You can do things on the Zero you can not do on the ADV and vise versa."_
 And a skeptical counterpoint from r/CardPuterZero (2026-07-16): _"Everyone is waiting for the
-Cardputer Zero, but you know that your phone can do the same…"_ (41 comments).
+Cardputer Zero, but you know that your phone can do the same…"\_ (41 comments).
 
 ## Not researched in this pass
 
